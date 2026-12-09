@@ -1,0 +1,27 @@
+{
+ "topic": "North Meets South: Attraction and Repulsion",
+ "subject": "Physics",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "b602e935-e6aa-49cf-9d2a-224e5d6c94bf",
+ "created_utc": "2026-11-26T10:20:57.359188",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "obsidian_lab",
+ "qa_notes": [
+  "physics reel without the motion simulator after one repair: This is a physics reel but no scene uses the motion simulator (`sim`), a mechanism prefab or the graph prefab. Show moti",
+  "scene 1 (beat 1): the subject fills only 3% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 1 (beat 1): pop word \"poles\" is not spoken in this scene's narration, so it is not shown",
+  "scene 2 (beat 2): the subject fills only 3% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 4 (beat 4): \"al\" is cropped by the edge of the 3D window (42% visible): move the camera back or re-target it",
+  "scene 4 (beat 4): \"br\" is cropped by the edge of the 3D window (42% visible): move the camera back or re-target it"
+ ],
+ "narration": [
+  "What invisible force makes two magnets pull together, or shove each other away? Every magnet has two ends called poles, a north pole and a south pole.",
+  "Bring a north pole near a south pole and the magnets snap together. We say unlike poles attract.",
+  "Now turn one magnet around, so two north poles face each other. They push apart, because like poles repel.",
+  "That gives you a test. A plain iron bar can only be pulled, never pushed, so if two ends push apart, both are magnets.",
+  "Remember: like poles repel, unlike poles attract. Try the quiz!"
+ ]
+}

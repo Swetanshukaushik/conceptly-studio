@@ -1,0 +1,23 @@
+{
+ "topic": "The Salt March",
+ "subject": "History",
+ "class_level": 10,
+ "exam_type": "SCHOOL",
+ "tier": "PREMIUM",
+ "job_id": "fc0086e0-f71e-4aea-bdd2-4eee2d781f1b",
+ "created_utc": "2026-10-28T08:36:02.612996",
+ "status": "test render, not published, not reviewed",
+ "layout": "full",
+ "look": "warm_archive",
+ "qa_notes": [
+  "beat 7: cannot share the previous still, gets its own",
+  "beat 2: shares beat 1's still to stay within 6 images",
+  "beat 8: shares beat 7's still to stay within 6 images"
+ ],
+ "narration": [
+  "Why did breaking the mighty British Empire begin with a pinch of ordinary salt? Let us reflect... on this profound mystery.",
+  "Colonial law strictly forbade Indians from collecting their own coastal salt, imposing an unjust tax. Many leaders thought a kitchen ingredient appeared far too humble for revolution. But Mahatma Gandhi recognized what politicians missed — salt sustains human life, uniting rich and poor across every divide in shared grievance.",
+  "Leaving Sabarmati Ashram, Gandhi marched across dusty plains toward the Arabian Sea at Dandi. There, beside crashing waves, he bent down, lifted natural crystals from the mud — and shattered imperial monopoly! In that breathless moment, unjust authority crumbled before the moral courage of peaceful defiance.",
+  "That defiant act ignited the Civil Disobedience Movement across the entire subcontinent. True national power flows not from imperial decree... but from universal justice. Are you ready to test your understanding of this historic turning point? Prove your mastery in our checkpoint quiz!"
+ ]
+}

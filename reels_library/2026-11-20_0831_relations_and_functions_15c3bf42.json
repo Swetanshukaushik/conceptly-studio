@@ -1,0 +1,20 @@
+{
+ "topic": "Relations and Functions",
+ "subject": "Mathematics",
+ "class_level": 12,
+ "exam_type": "SCHOOL",
+ "tier": "FREE",
+ "job_id": "15c3bf42-8c5f-4763-aded-721c70262479",
+ "created_utc": "2026-11-20T08:31:00.859498",
+ "status": "test render, not published, not reviewed",
+ "layout": "maths",
+ "look": "maths_navy",
+ "qa_notes": null,
+ "narration": [
+  "Can a mathematical relation link every number together... and still fail to be a function?",
+  "Observe carefully! Any collection of ordered pairs is a relation, because it merely connects inputs to outputs without restrictions. But nature and mathematics require determinism. A machine cannot produce multiple outcomes for the exact same input, which makes multi-valued mappings unacceptable as functions.",
+  "Let us test the squaring function. Evaluating two squared yields four. Evaluating negative two squared also yields four. Here, different inputs share the exact same output, so the rule remains a valid function!",
+  "The fatal failure occurs in reverse. If an individual input is linked to multiple outputs, predictability shatters, which forces the relation to be rejected as a function.",
+  "Therefore, many inputs may share a common destination, but every domain element must possess a unique image — try the quiz!"
+ ]
+}

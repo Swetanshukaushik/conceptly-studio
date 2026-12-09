@@ -1,0 +1,24 @@
+{
+ "topic": "Life Cycle Of A Frog",
+ "subject": "Biology",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "0d3cda73-c8b5-47f5-80fd-5d5d9d0bc249",
+ "created_utc": "2026-12-01T10:33:39.937550",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "daylight_studio",
+ "qa_notes": [
+  "scene 1 (beat 1): \"pond\" is cropped by the edge of the 3D window (78% visible): move the camera back or re-target it",
+  "scene 1 (beat 1): the title \"From Egg To Frog\" sits on a bright area (white text is hard to read): move the camera/subject or use another anchor",
+  "scene 2 (beat 2): \"pond\" is cropped by the edge of the 3D window (90% visible): move the camera back or re-target it"
+ ],
+ "narration": [
+  "How does a swimming tadpole with no legs turn into a frog? It begins life as a tiny egg in the water, and the change takes many weeks.",
+  "A frog lays its eggs in water. An egg hatches into a tadpole, which breathes through gills and swims with its tail.",
+  "The tadpole slowly grows back legs, then front legs, and its tail begins to shrink.",
+  "In the end it has lungs, four legs and no tail, so it can live on land and in water. Then it lays eggs of its own.",
+  "Egg, tadpole, young frog, adult frog: that is the life cycle. Try this at home: look for tadpoles in a pond, with an adult. Try the quiz!"
+ ]
+}

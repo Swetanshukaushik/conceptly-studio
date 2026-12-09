@@ -1,0 +1,20 @@
+{
+ "topic": "Transparent, Translucent And Opaque Materials",
+ "subject": "Chemistry",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "82b6c0c3-6b8b-4f86-b57a-eb49f99ee1f6",
+ "created_utc": "2026-12-01T11:10:47.037262",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "obsidian_lab",
+ "qa_notes": null,
+ "narration": [
+  "Why can you see clearly through a window, but only a blurry shape through frosted glass? Materials treat light differently.",
+  "A transparent material, like clear glass, lets almost all the light pass straight through, so you see things clearly.",
+  "A translucent material, like frosted glass or tracing paper, lets some light through but scatters it, so things look blurry.",
+  "An opaque material, like wood or metal, blocks the light completely, and it casts a shadow.",
+  "Transparent is clear, translucent is blurry, and opaque is blocked. Try this at home: look at a lamp through a glass, a paper and a book. Try the quiz!"
+ ]
+}

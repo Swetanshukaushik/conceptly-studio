@@ -1,0 +1,27 @@
+{
+ "topic": "A Broken Magnet Still Has Two Poles",
+ "subject": "Physics",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "6b94f380-4a8c-46af-945d-f09de36b311e",
+ "created_utc": "2026-11-26T12:59:11.581832",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "obsidian_lab",
+ "qa_notes": [
+  "physics reel without the motion simulator after one repair: This is a physics reel but no scene uses the motion simulator (`sim`), a mechanism prefab or the graph prefab. Show moti",
+  "scene 1 (beat 1): the subject fills only 3% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 2 (beat 2): the subject fills only 2% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 3 (beat 3): the subject fills only 2% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 4 (beat 4): the subject fills only 1% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 6 (beat 6): the subject fills only 0% of the picture: move the camera closer or make the objects bigger so the viewer can read them"
+ ],
+ "narration": [
+  "If you cut a magnet in half, do you get one north pole and one south pole? Let us try it.",
+  "Snap a bar magnet in the middle. Each half grows its own north pole and its own south pole.",
+  "Cut the pieces again, and again, and each tiny piece is still a complete magnet with two poles.",
+  "A single pole on its own has never been found, so poles always come in pairs.",
+  "Every piece of a magnet has two poles. Try the quiz!"
+ ]
+}

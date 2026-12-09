@@ -1,0 +1,22 @@
+{
+ "topic": "Threshing And Winnowing",
+ "subject": "Chemistry",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "5429bdb5-4406-4138-81c7-c26e66c12b81",
+ "created_utc": "2026-12-01T11:25:23.685748",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "obsidian_lab",
+ "qa_notes": [
+  "scene 6 (beat 6): the callout card \"Lighter things travel further\" covers 90% of \"gnd\": use another anchor, shrink the card, or move the subject"
+ ],
+ "narration": [
+  "How does a farmer separate light husk from heavy grain using only the wind? There is an old and clever method.",
+  "After the crop is cut, the grains are separated from the stalks by threshing, which means beating the crop so the grains fall out.",
+  "Then comes winnowing. The farmer pours the mixture from a height, and the wind blows the light husk away while the heavy grain falls straight down.",
+  "It works because husk is lighter than grain, so the wind carries it further before it lands.",
+  "Threshing frees the grain, and winnowing sorts it with wind. Try this at home: pour rice mixed with paper scraps in front of a gentle fan. Try the quiz!"
+ ]
+}

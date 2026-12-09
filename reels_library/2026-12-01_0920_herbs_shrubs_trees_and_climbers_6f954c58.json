@@ -1,0 +1,36 @@
+{
+ "topic": "Herbs, Shrubs, Trees And Climbers",
+ "subject": "Biology",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "6f954c58-adef-432c-bbb9-1012b27697d7",
+ "created_utc": "2026-12-01T09:20:53.723599",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "daylight_studio",
+ "qa_notes": [
+  "scene 1 (beat 1): the subject fills only 3% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 1 (beat 1): the title \"Four Kinds Of Plants\" sits on a bright area (white text is hard to read): move the camera/subject or use another anchor",
+  "scene 2 (beat 2): the subject fills only 4% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 3 (beat 3): \"ground\" is cropped by the edge of the 3D window (48% visible): move the camera back or re-target it",
+  "scene 3 (beat 3): \"tree\" is cropped by the edge of the 3D window (8% visible): move the camera back or re-target it",
+  "scene 3 (beat 3): \"climber\" is cropped by the edge of the 3D window (0% visible): move the camera back or re-target it",
+  "scene 3 (beat 3): the title \"Herb\" sits on a bright area (white text is hard to read): move the camera/subject or use another anchor",
+  "scene 3 (beat 3): \"shrub\" is cropped by the edge of the 3D window (88% visible): move the camera back or re-target it",
+  "scene 4 (beat 4): \"ground\" is cropped by the edge of the 3D window (71% visible): move the camera back or re-target it",
+  "scene 4 (beat 4): \"tree\" is cropped by the edge of the 3D window (66% visible): move the camera back or re-target it",
+  "scene 4 (beat 4): \"climber\" is cropped by the edge of the 3D window (0% visible): move the camera back or re-target it",
+  "scene 4 (beat 4): the title \"Shrub\" sits on a bright area (white text is hard to read): move the camera/subject or use another anchor",
+  "scene 5 (beat 5): \"ground\" is cropped by the edge of the 3D window (79% visible): move the camera back or re-target it",
+  "scene 5 (beat 5): \"herb\" is cropped by the edge of the 3D window (0% visible): move the camera back or re-target it",
+  "scene 5 (beat 5): \"shrub\" is cropped by the edge of the 3D window (89% visible): move the camera back or re-target it"
+ ],
+ "narration": [
+  "How do you tell a tiny grass from a mighty tree? Scientists look closely at the stem, and sort plants into four groups.",
+  "A herb is small, with a soft green stem, like grass or mint.",
+  "A shrub is taller, with many hard woody stems that branch near the ground, like a rose.",
+  "A tree has one tall, thick, woody trunk, like a mango tree. A climber has a weak stem and needs support to rise, like a pea plant.",
+  "Herb, shrub, tree, climber: just look at the stem. Try the quiz!"
+ ]
+}

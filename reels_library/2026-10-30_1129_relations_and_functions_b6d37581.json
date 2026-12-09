@@ -1,0 +1,22 @@
+{
+ "topic": "Relations and Functions",
+ "subject": "Mathematics",
+ "class_level": 12,
+ "exam_type": "SCHOOL",
+ "tier": "FREE",
+ "job_id": "b6d37581-f296-43a8-a10f-8420b7bdf75c",
+ "created_utc": "2026-10-30T11:29:32.758776",
+ "status": "test render, not published, not reviewed",
+ "layout": "maths",
+ "look": "maths_navy",
+ "qa_notes": [
+  "scene 3 (beat 3): the subject fills only 0% of the picture: move the camera closer or make the objects bigger so the viewer can read them"
+ ],
+ "narration": [
+  "A relation links inputs to outputs, but a function is stricter. Every input must have exactly one output.",
+  "Take f of x equals x squared. Two squared is four, and minus two squared is also four.",
+  "Two inputs may share one output, and that is fine. But one input can never give two outputs.",
+  "The vertical line test shows it. Any vertical line cuts the graph of a function at most once.",
+  "The inputs form the domain, and the outputs that actually appear form the range. Try the quiz!"
+ ]
+}

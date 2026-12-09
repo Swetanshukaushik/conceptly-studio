@@ -1,0 +1,22 @@
+{
+ "topic": "How A Compass Finds North",
+ "subject": "Physics",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "f281897f-e71c-4fae-88ea-69e95469b222",
+ "created_utc": "2026-11-26T12:58:19.420890",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "obsidian_lab",
+ "qa_notes": [
+  "physics reel without the motion simulator after one repair: This is a physics reel but no scene uses the motion simulator (`sim`), a mechanism prefab or the graph prefab. Show moti"
+ ],
+ "narration": [
+  "How can a tiny needle always know which way north is? The answer is a magnet that is free to turn.",
+  "Hang a bar magnet from a thread so it can swing freely. It slowly settles pointing north and south, and it does so every time.",
+  "A compass is a small magnetic needle balanced on a pin. The end that points north is marked, so you can find your direction.",
+  "This happens because Earth behaves like a huge magnet, and the needle lines up with Earth's magnetic field.",
+  "A freely turning magnet always settles north and south. Try the quiz!"
+ ]
+}

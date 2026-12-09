@@ -1,0 +1,27 @@
+{
+ "topic": "What A Seed Needs To Germinate",
+ "subject": "Biology",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "5bcd56c2-1519-470a-b6b4-b43b1f251105",
+ "created_utc": "2026-11-26T10:35:54.080318",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "daylight_studio",
+ "qa_notes": [
+  "scene 3 (beat 3): \"soil\" is cropped by the edge of the 3D window (79% visible): move the camera back or re-target it",
+  "scene 3 (beat 3): \"sun\" is cropped by the edge of the 3D window (82% visible): move the camera back or re-target it",
+  "scene 4 (beat 4): \"soil\" is cropped by the edge of the 3D window (79% visible): move the camera back or re-target it",
+  "scene 4 (beat 4): \"sun\" is cropped by the edge of the 3D window (82% visible): move the camera back or re-target it",
+  "scene 5 (beat 5): \"sun\" is cropped by the edge of the 3D window (86% visible): move the camera back or re-target it",
+  "scene 6 (beat 6): \"soil\" is cropped by the edge of the 3D window (82% visible): move the camera back or re-target it"
+ ],
+ "narration": [
+  "A dry seed can sleep for years. So what wakes it up?",
+  "First, a seed needs water. It soaks up water, swells, and its hard coat softens.",
+  "It also needs air, so the baby plant inside can breathe, and the right warmth, because a seed in freezing cold stays asleep.",
+  "Then the root grows down into the soil, and the shoot grows up towards the light.",
+  "Water, air and warmth wake up a seed. Try the quiz!"
+ ]
+}

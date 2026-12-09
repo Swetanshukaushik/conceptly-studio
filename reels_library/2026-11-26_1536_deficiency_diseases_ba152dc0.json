@@ -1,0 +1,24 @@
+{
+ "topic": "Deficiency Diseases",
+ "subject": "Biology",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "ba152dc0-b45d-4ca7-b57d-44df0855ef17",
+ "created_utc": "2026-11-26T15:36:44.510608",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "daylight_studio",
+ "qa_notes": [
+  "scene 1 (beat 1): the title \"A Missing Nutrient\" sits on a bright area (white text is hard to read): move the camera/subject or use another anchor",
+  "scene 2 (beat 2): the subject fills only 3% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 3 (beat 3): the subject fills only 3% of the picture: move the camera closer or make the objects bigger so the viewer can read them"
+ ],
+ "narration": [
+  "Why can too little vitamin A make it hard to see in dim light? A missing nutrient can cause real problems.",
+  "Our body needs each nutrient in the right amount. If one is missing for a long time, we can get a deficiency disease.",
+  "Too little vitamin A can cause night blindness. Too little calcium or vitamin D can weaken bones, and too little iron can leave us tired and pale.",
+  "Eating a variety of foods such as carrots, milk, eggs, green vegetables and pulses helps to prevent these problems.",
+  "A varied diet keeps every nutrient in balance. Try the quiz!"
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "topic": "The Solar System",
+ "subject": "Physics",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "2edb20a2-6bee-423c-8d31-e312e7f0ae32",
+ "created_utc": "2026-12-01T10:41:36.822144",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "obsidian_lab",
+ "qa_notes": [
+  "physics reel without the motion simulator after one repair: This is a physics reel but no scene uses the motion simulator (`sim`), a mechanism prefab or the graph prefab. Show moti"
+ ],
+ "narration": [
+  "How many planets travel around our Sun, and which one is the closest? Let us take a tour of the solar system.",
+  "Eight planets go around the Sun, each in its own path called an orbit. Mercury is the closest to the Sun, and Neptune is the farthest.",
+  "The four inner planets, Mercury, Venus, Earth and Mars, are small and rocky. The four outer planets, Jupiter, Saturn, Uranus and Neptune, are giants.",
+  "Pluto, once called a planet, is now classed as a dwarf planet. Many smaller asteroids and comets also travel around the Sun.",
+  "Eight planets travel around one Sun. Try this at home: draw the planets in order from the Sun. Try the quiz!"
+ ]
+}

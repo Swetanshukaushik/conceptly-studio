@@ -1,0 +1,23 @@
+{
+ "topic": "Find The Pole Star With The Big Dipper",
+ "subject": "Physics",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "8464a840-e06c-4c47-adff-adae92fa6daa",
+ "created_utc": "2026-11-26T10:33:51.233608",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "obsidian_lab",
+ "qa_notes": [
+  "physics reel without the motion simulator after one repair: This is a physics reel but no scene uses the motion simulator (`sim`), a mechanism prefab or the graph prefab. Show moti",
+  "scene 1 (beat 1): the subject fills only 0% of the picture: move the camera closer or make the objects bigger so the viewer can read them"
+ ],
+ "narration": [
+  "How did travellers find north at night, long before compasses? They looked up at the stars.",
+  "The Big Dipper is a pattern of seven stars shaped like a big spoon.",
+  "Follow the two stars at the end of its bowl, called the pointer stars, upward. About five times the gap between them, you reach the Pole Star.",
+  "The Pole Star sits almost exactly above the north pole, so it hardly moves. The other stars seem to circle around it, because Earth rotates.",
+  "A pattern of stars like the Big Dipper is called a constellation. Try the quiz!"
+ ]
+}

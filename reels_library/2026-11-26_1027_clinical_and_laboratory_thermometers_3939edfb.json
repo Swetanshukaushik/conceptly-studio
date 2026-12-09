@@ -1,0 +1,28 @@
+{
+ "topic": "Clinical And Laboratory Thermometers",
+ "subject": "Physics",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "3939edfb-49f9-458e-835c-660794fbc0ea",
+ "created_utc": "2026-11-26T10:27:00.808276",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "obsidian_lab",
+ "qa_notes": [
+  "physics reel without the motion simulator after one repair: This is a physics reel but no scene uses the motion simulator (`sim`), a mechanism prefab or the graph prefab. Show moti",
+  "scene 1 (beat 1): the subject fills only 5% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 1 (beat 1): pop word \"kink\" is not spoken in this scene's narration, so it is not shown",
+  "scene 2 (beat 2): the subject fills only 3% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 2 (beat 2): the pop card \"kink\" covers 87% of \"abulb\": use another anchor, shrink the card, or move the subject",
+  "scene 9 (beat 9): the subject fills only 4% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 9 (beat 9): the stat card \"37 °C\" covers 75% of \"abulb\": use another anchor, shrink the card, or move the subject"
+ ],
+ "narration": [
+  "Why does a doctor's thermometer keep its reading after you take it out of your mouth? The secret is a tiny kink in the glass tube.",
+  "Inside is a thin thread of mercury. When it warms up, it expands and climbs the tube.",
+  "When you take it out, the mercury cools and tries to fall, but the kink stops it, so the reading stays. A laboratory thermometer has no kink, so its mercury falls at once.",
+  "That is why you shake a clinical thermometer before use. Its scale covers only thirty five to forty two degrees, while a laboratory thermometer reads from minus ten to one hundred and ten.",
+  "Normal body temperature is thirty seven degrees Celsius. Try the quiz!"
+ ]
+}

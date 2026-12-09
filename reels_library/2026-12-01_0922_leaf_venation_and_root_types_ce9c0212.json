@@ -1,0 +1,22 @@
+{
+ "topic": "Leaf Venation And Root Types",
+ "subject": "Biology",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "ce9c0212-1768-4c66-9acc-3b1c5d4b4595",
+ "created_utc": "2026-12-01T09:22:26.175187",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "daylight_studio",
+ "qa_notes": [
+  "scene 1 (beat 1): the title \"Leaf Veins Are A Clue\" sits on a bright area (white text is hard to read): move the camera/subject or use another anchor"
+ ],
+ "narration": [
+  "Look at a blade of grass and a rose leaf. How can their veins tell us about the roots hiding underground? The pattern is a clue.",
+  "In grass and maize, the veins run side by side in parallel lines. These plants usually have many thin roots spreading out, called fibrous roots.",
+  "In a mango or a rose, the veins branch out like a net. These plants usually have one main root with smaller side roots, called a tap root.",
+  "So just by looking at the veins of a leaf, you can often guess the kind of roots below.",
+  "Parallel veins go with fibrous roots, and net veins go with a tap root. Try the quiz!"
+ ]
+}

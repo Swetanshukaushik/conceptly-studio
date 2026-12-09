@@ -1,0 +1,24 @@
+{
+ "topic": "How To Read A Thermometer Correctly",
+ "subject": "Physics",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "38cfcb7c-7612-497a-b8d8-479a6295ec72",
+ "created_utc": "2026-11-26T13:10:33.766706",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "obsidian_lab",
+ "qa_notes": [
+  "physics reel without the motion simulator after one repair: This is a physics reel but no scene uses the motion simulator (`sim`), a mechanism prefab or the graph prefab. Show moti",
+  "scene 4 (beat 4): the subject fills only 3% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 6 (beat 6): the subject fills only 2% of the picture: move the camera closer or make the objects bigger so the viewer can read them"
+ ],
+ "narration": [
+  "How do you read a thermometer without making a mistake? Follow three simple rules.",
+  "First, keep the thermometer upright, with its bulb fully in the liquid but not touching the bottom or the sides of the container.",
+  "Second, wait until the mercury stops moving, then read the scale with your eye level with the top of the mercury.",
+  "Third, find the smallest division on the scale. If one degree is split into ten parts, each part is point one of a degree.",
+  "Keep it upright, read at eye level, and know the smallest division. Try the quiz!"
+ ]
+}

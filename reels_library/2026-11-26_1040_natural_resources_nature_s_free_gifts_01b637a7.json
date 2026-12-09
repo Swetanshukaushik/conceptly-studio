@@ -1,0 +1,23 @@
+{
+ "topic": "Natural Resources: Nature's Free Gifts",
+ "subject": "Environmental Science",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "01b637a7-e925-4876-b55f-6ac030f50dc6",
+ "created_utc": "2026-11-26T10:40:48.268547",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "daylight_studio",
+ "qa_notes": [
+  "scene 1 (beat 1): the title \"Nature's Free Gifts\" sits on a bright area (white text is hard to read): move the camera/subject or use another anchor",
+  "scene 4 (beat 4): the title \"Natural Resources\" sits on a bright area (white text is hard to read): move the camera/subject or use another anchor"
+ ],
+ "narration": [
+  "What do you use every day that nature gave you for free? Look around you.",
+  "Air to breathe, water to drink, soil to grow food, and sunlight for light and warmth.",
+  "Forests give us wood and shelter, and rocks give us minerals and metals.",
+  "All these gifts are called natural resources, and we must use them wisely, because some can run out.",
+  "Use less, reuse and recycle, so nature's treasures last. Try the quiz!"
+ ]
+}

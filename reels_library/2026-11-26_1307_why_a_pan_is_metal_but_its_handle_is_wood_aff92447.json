@@ -1,0 +1,22 @@
+{
+ "topic": "Why A Pan Is Metal But Its Handle Is Wood",
+ "subject": "Chemistry",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "aff92447-b9f8-4efd-86ad-f987dc105ba5",
+ "created_utc": "2026-11-26T13:07:42.689435",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "obsidian_lab",
+ "qa_notes": [
+  "scene 5 (beat 5): the subject fills only 3% of the picture: move the camera closer or make the objects bigger so the viewer can read them"
+ ],
+ "narration": [
+  "Why is a cooking pan made of metal, but its handle made of wood or plastic? Every material is chosen for its properties.",
+  "Metal lets heat travel through it quickly, so the heat from the flame spreads across the pan and cooks the food.",
+  "Wood and plastic let heat pass very slowly, so the handle stays cool enough for your hand to hold.",
+  "The right material makes things safe and useful. A glass window lets light in, and a rubber tyre grips the road.",
+  "Choose a material by its properties. Try the quiz!"
+ ]
+}

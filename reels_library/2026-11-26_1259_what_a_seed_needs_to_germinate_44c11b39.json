@@ -1,0 +1,30 @@
+{
+ "topic": "What A Seed Needs To Germinate",
+ "subject": "Biology",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "44c11b39-9064-4e34-9d88-8e82a226145e",
+ "created_utc": "2026-11-26T12:59:40.453023",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "daylight_studio",
+ "qa_notes": [
+  "scene 1 (beat 1): \"soil\" is cropped by the edge of the 3D window (83% visible): move the camera back or re-target it",
+  "scene 1 (beat 1): the title \"What Wakes A Seed?\" sits on a bright area (white text is hard to read): move the camera/subject or use another anchor",
+  "scene 3 (beat 3): \"soil\" is cropped by the edge of the 3D window (79% visible): move the camera back or re-target it",
+  "scene 3 (beat 3): \"sun\" is cropped by the edge of the 3D window (82% visible): move the camera back or re-target it",
+  "scene 4 (beat 4): \"soil\" is cropped by the edge of the 3D window (79% visible): move the camera back or re-target it",
+  "scene 4 (beat 4): \"sun\" is cropped by the edge of the 3D window (82% visible): move the camera back or re-target it",
+  "scene 5 (beat 5): \"sun\" is cropped by the edge of the 3D window (88% visible): move the camera back or re-target it",
+  "scene 6 (beat 6): \"sun\" is cropped by the edge of the 3D window (75% visible): move the camera back or re-target it",
+  "scene 7 (beat 7): \"soil\" is cropped by the edge of the 3D window (82% visible): move the camera back or re-target it"
+ ],
+ "narration": [
+  "A dry seed can sleep for years, waiting quietly in the dark soil. So what wakes it up?",
+  "First, a seed needs water. It soaks up the water, swells up, and its hard outer coat becomes soft, so the tiny plant inside can push out.",
+  "It also needs air, so the baby plant inside can breathe, and the right warmth, because a seed in freezing cold stays asleep.",
+  "Then the root grows down into the soil to hold the plant and drink water, and the shoot grows up towards the light to make food.",
+  "Water, air and warmth wake up a seed. Try the quiz!"
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "topic": "The Seven Parts Of Food And Their Jobs",
+ "subject": "Biology",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "45b3b68f-173a-48fa-8ebb-2a61b1883ea3",
+ "created_utc": "2026-11-26T15:35:41.495069",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "daylight_studio",
+ "qa_notes": [
+  "scene 1 (beat 1): the title \"What Is In Your Food?\" sits on a bright area (white text is hard to read): move the camera/subject or use another anchor",
+  "scene 2 (beat 2): the subject fills only 4% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 2 (beat 2): \"pl\" is cropped by the edge of the 3D window (88% visible): move the camera back or re-target it",
+  "scene 3 (beat 3): the subject fills only 5% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 3 (beat 3): \"pl\" is cropped by the edge of the 3D window (88% visible): move the camera back or re-target it",
+  "scene 4 (beat 4): the subject fills only 1% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 6 (beat 6): the subject fills only 3% of the picture: move the camera closer or make the objects bigger so the viewer can read them"
+ ],
+ "narration": [
+  "What do you actually get from a plate of dal, rice and vegetables? Your food holds seven useful parts.",
+  "Carbohydrates, like those in rice and bread, and fats give you energy. Proteins, from dal, milk and eggs, help you grow and repair your body.",
+  "Vitamins and minerals protect you from disease and keep your body working well, and fibre helps your food move through the gut.",
+  "The seventh part is water. It carries nutrients around your body and helps to remove waste.",
+  "Carbohydrates, fats, proteins, vitamins, minerals, fibre and water. Try the quiz!"
+ ]
+}

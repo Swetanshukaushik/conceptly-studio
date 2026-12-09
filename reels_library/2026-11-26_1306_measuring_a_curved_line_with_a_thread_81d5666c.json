@@ -1,0 +1,22 @@
+{
+ "topic": "Measuring A Curved Line With A Thread",
+ "subject": "Physics",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "81d5666c-df20-4948-ba4f-e415168f1164",
+ "created_utc": "2026-11-26T13:06:46.302917",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "obsidian_lab",
+ "qa_notes": [
+  "physics reel without the motion simulator after one repair: This is a physics reel but no scene uses the motion simulator (`sim`), a mechanism prefab or the graph prefab. Show moti"
+ ],
+ "narration": [
+  "How do you measure a winding road on a map when a ruler only goes straight? You can use a piece of thread.",
+  "Place one end of the thread at the start of the curve, then lay it carefully along every bend until you reach the end, and mark that point on the thread.",
+  "Now pull the thread straight beside a ruler, with its starting end at zero.",
+  "Read the ruler at the mark you made, and that number is the length of the curved line.",
+  "A thread turns any curve into a straight length you can read. Try the quiz!"
+ ]
+}

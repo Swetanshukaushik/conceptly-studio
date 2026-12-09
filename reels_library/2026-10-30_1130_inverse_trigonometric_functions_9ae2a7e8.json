@@ -1,0 +1,22 @@
+{
+ "topic": "Inverse Trigonometric Functions",
+ "subject": "Mathematics",
+ "class_level": 12,
+ "exam_type": "SCHOOL",
+ "tier": "FREE",
+ "job_id": "9ae2a7e8-6b96-48cb-9738-88339a18abb5",
+ "created_utc": "2026-10-30T11:30:30.134477",
+ "status": "test render, not published, not reviewed",
+ "layout": "maths",
+ "look": "maths_navy",
+ "qa_notes": [
+  "scene 5 (beat 5): the formula card \"\\sin^{-1}\\left(\\tfrac{1}{2}\\ri\" runs past the edge of the 3D window: shorten it, shrink it or use another anchor"
+ ],
+ "narration": [
+  "If the sine of an angle is one half, which angle is it? Inverse sine answers that question.",
+  "On the unit circle, sine is the height of a point. Reading that height back gives you the angle.",
+  "But many angles share one height, so the inverse uses a principal range. For inverse sine it runs from minus ninety to ninety degrees.",
+  "So inverse sine of one half is thirty degrees, and its graph is the sine curve reflected across the line y equals x.",
+  "Inverse functions undo each other inside their principal ranges. Try the quiz!"
+ ]
+}

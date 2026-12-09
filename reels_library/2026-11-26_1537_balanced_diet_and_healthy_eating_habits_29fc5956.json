@@ -1,0 +1,22 @@
+{
+ "topic": "Balanced Diet And Healthy Eating Habits",
+ "subject": "Biology",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "29fc5956-7b27-4148-ae7e-2364ff82b7f1",
+ "created_utc": "2026-11-26T15:37:45.002044",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "daylight_studio",
+ "qa_notes": [
+  "scene 1 (beat 1): the title \"A Balanced Plate\" sits on a bright area (white text is hard to read): move the camera/subject or use another anchor"
+ ],
+ "narration": [
+  "Should a growing child eat only rice every day, or only fruit? Neither one alone is enough.",
+  "A balanced diet has a little of every nutrient: grains for energy, pulses and milk for proteins, and fruits and vegetables for vitamins and minerals.",
+  "How much you need depends on your age, how active you are and your health. A sportsperson needs more energy than someone resting.",
+  "Eat fresh, clean food, keep salt, sugar and oily snacks low, and never waste food.",
+  "A balanced plate has variety and no waste. Try the quiz!"
+ ]
+}

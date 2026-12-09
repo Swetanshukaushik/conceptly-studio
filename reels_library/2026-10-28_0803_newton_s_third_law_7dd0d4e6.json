@@ -1,0 +1,16 @@
+{
+ "topic": "Newton's Third Law",
+ "subject": "Physics",
+ "class_level": 9,
+ "exam_type": "SCHOOL",
+ "tier": "DEFAULT",
+ "job_id": "7dd0d4e6-4ef1-4ee5-8f4e-f5fcba06fe49",
+ "created_utc": "2026-10-28T08:03:47.329517",
+ "status": "test render, not published, not reviewed",
+ "layout": "full",
+ "look": "obsidian_lab",
+ "qa_notes": null,
+ "narration": [
+  "If you push against a massive brick wall with one hundred Newtons, why does your hand hurt?"
+ ]
+}

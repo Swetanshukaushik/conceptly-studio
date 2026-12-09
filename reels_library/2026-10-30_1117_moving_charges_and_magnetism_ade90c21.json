@@ -1,0 +1,27 @@
+{
+ "topic": "Moving Charges and Magnetism",
+ "subject": "Physics",
+ "class_level": 12,
+ "exam_type": "SCHOOL",
+ "tier": "FREE",
+ "job_id": "ade90c21-f2a3-4589-9d99-a7dd8c4e10ca",
+ "created_utc": "2026-10-30T11:17:03.057915",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "obsidian_lab",
+ "qa_notes": [
+  "scene 2 (beat 2): the subject fills only 1% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 3 (beat 3): the subject fills only 1% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 4 (beat 4): the subject fills only 1% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 5 (beat 5): the subject fills only 1% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 6 (beat 6): the subject fills only 1% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 6 (beat 6): the formula card \"r = \\frac{mv}{qB}\" runs past the edge of the 3D window: shorten it, shrink it or use another anchor"
+ ],
+ "narration": [
+  "Why does a wire carrying current push a compass needle sideways? Because moving charges create a magnetic field.",
+  "That field circles around the wire. Point your right thumb along the current and your curled fingers show the way the field goes.",
+  "Now send a moving charge through a magnetic field. The force acts at right angles to its motion, so it bends the path instead of speeding the charge up.",
+  "That is why a charge in a steady field travels in a circle, and the radius equals mass times speed divided by charge times field.",
+  "The same sideways push on moving charges spins every electric motor. Try the quiz!"
+ ]
+}

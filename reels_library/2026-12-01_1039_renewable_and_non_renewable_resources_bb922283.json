@@ -1,0 +1,23 @@
+{
+ "topic": "Renewable And Non-Renewable Resources",
+ "subject": "Environmental Science",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "bb922283-37f0-4100-8cfe-0d2d823c4c89",
+ "created_utc": "2026-12-01T10:39:20.046953",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "daylight_studio",
+ "qa_notes": [
+  "scene 1 (beat 1): the title \"Will It Run Out?\" sits on a bright area (white text is hard to read): move the camera/subject or use another anchor",
+  "scene 1 (beat 1): \"ground\" is cropped by the edge of the 3D window (89% visible): move the camera back or re-target it"
+ ],
+ "narration": [
+  "The wind keeps blowing and the Sun keeps shining every day. But what about coal and petrol? Can they run out?",
+  "Sunlight and moving air are renewable resources, because nature supplies them again and again. Forests too, if we plant new trees.",
+  "Coal, petroleum and natural gas are non-renewable. They took millions of years to form, and once used up they cannot be replaced soon.",
+  "That is why we use more solar and wind energy, and save fuel by walking, cycling or sharing rides.",
+  "Renewable resources are replaced, and non-renewable ones run out. Try this at home: list some renewable and some non-renewable things you use. Try the quiz!"
+ ]
+}

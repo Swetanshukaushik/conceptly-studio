@@ -1,0 +1,25 @@
+{
+ "topic": "Electric Charges and Fields",
+ "subject": "Physics",
+ "class_level": 12,
+ "exam_type": "SCHOOL",
+ "tier": "FREE",
+ "job_id": "003eba12-3ae7-4201-bdfd-65d921ed54a2",
+ "created_utc": "2026-10-30T11:11:53.797581",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "obsidian_lab",
+ "qa_notes": [
+  "physics reel without the motion simulator after one repair: This is a physics reel but no scene uses the motion simulator (`sim`), a mechanism prefab or the graph prefab. Show moti",
+  "scene 3 (beat 3): the formula card \"F = qE\" runs past the edge of the 3D window: shorten it, shrink it or use another anchor",
+  "scene 4 (beat 4): the subject fills only 1% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 7 (beat 7): \"card\" and \"ring\" overlap each other on screen: move them apart or re-frame"
+ ],
+ "narration": [
+  "Why can a rubbed comb lift paper without touching it? Nothing crosses the gap... yet the paper leaps!",
+  "The secret is the electric field. A positive charge pushes field lines outward, and a negative charge pulls them inward.",
+  "Put a second charge in the field and it feels a force equal to its charge times the field. Two hundred newtons per coulomb on three coulombs gives six hundred newtons.",
+  "Opposite charges attract because the lines run from positive into negative. Like charges repel because their lines bend apart.",
+  "So a charge never reaches across empty space. It changes the space itself, and every other charge responds to that field. Tap the quiz button below to test your mastery!"
+ ]
+}

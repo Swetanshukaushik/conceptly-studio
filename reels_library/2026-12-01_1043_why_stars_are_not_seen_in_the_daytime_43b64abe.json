@@ -1,0 +1,24 @@
+{
+ "topic": "Why Stars Are Not Seen In The Daytime",
+ "subject": "Physics",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "43b64abe-4dc0-4fcd-8c4d-0d1b836789c6",
+ "created_utc": "2026-12-01T10:43:47.534469",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "obsidian_lab",
+ "qa_notes": [
+  "physics reel without the motion simulator after one repair: This is a physics reel but no scene uses the motion simulator (`sim`), a mechanism prefab or the graph prefab. Show moti",
+  "scene 3 (beat 3): the subject fills only 4% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 4 (beat 4): the subject fills only 4% of the picture: move the camera closer or make the objects bigger so the viewer can read them"
+ ],
+ "narration": [
+  "Where do all the stars go when the Sun comes up? It looks as if they have vanished.",
+  "They have not gone anywhere. The stars are in the sky all day long, just as they are at night.",
+  "The Sun is so bright that its light spreads through the air and fills the sky, which hides the faint light of the stars. A candle also looks dim in a sunlit room.",
+  "When the Sun sets, the sky darkens and the stars appear again. But never look at the Sun directly to search for them, because it can harm your eyes.",
+  "Stars are always there, but daylight hides them. Try this at home: watch the sky at dusk as the first stars appear. Try the quiz!"
+ ]
+}

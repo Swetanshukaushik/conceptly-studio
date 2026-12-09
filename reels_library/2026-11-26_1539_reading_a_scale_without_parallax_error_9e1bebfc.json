@@ -1,0 +1,22 @@
+{
+ "topic": "Reading A Scale Without Parallax Error",
+ "subject": "Physics",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "9e1bebfc-f7ba-4bd5-b765-fc525c8dd906",
+ "created_utc": "2026-11-26T15:39:48.860662",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "obsidian_lab",
+ "qa_notes": [
+  "physics reel without the motion simulator after one repair: This is a physics reel but no scene uses the motion simulator (`sim`), a mechanism prefab or the graph prefab. Show moti"
+ ],
+ "narration": [
+  "Why does the same pencil seem to measure twelve centimetres from one angle and thirteen from another? The mistake is where your eye is.",
+  "First, place the zero mark of the ruler exactly at one end of the pencil, so you start counting from the right place.",
+  "Then read the scale with your eye straight above the other end. If you look from the side, the end seems to line up with a different mark, and that error is called parallax.",
+  "So always look straight down at the mark, with your eye directly above it, and the reading will be accurate.",
+  "Start at zero, and keep your eye straight above the mark. Try the quiz!"
+ ]
+}

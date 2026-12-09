@@ -1,0 +1,22 @@
+{
+ "topic": "Separating Potato, Salt And Sawdust",
+ "subject": "Chemistry",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "998eeeeb-c8ab-4049-ac15-cee4d2acef39",
+ "created_utc": "2026-11-26T13:18:24.464367",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "daylight_studio",
+ "qa_notes": [
+  "scene 1 (beat 1): the title \"A Mixed-Up Bowl\" sits on a bright area (white text is hard to read): move the camera/subject or use another anchor"
+ ],
+ "narration": [
+  "A bowl holds potato pieces, salt and sawdust all mixed up. How do you separate all three? You can combine methods.",
+  "First, add water. The sawdust floats on top, the potato pieces sink, and the salt dissolves.",
+  "Scoop off the sawdust, then pour the rest through a sieve. The potato pieces stay in the sieve, and the salty water passes through.",
+  "Finally, heat the salty water in a pan. The water evaporates as vapour, and the salt is left behind.",
+  "Each step uses a different property of the mixture. Try the quiz!"
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "topic": "Electric Charges and Fields",
+ "subject": "Physics",
+ "class_level": 12,
+ "exam_type": "SCHOOL",
+ "tier": "FREE",
+ "job_id": "ed499ca5-96cf-4c00-a622-6f73bae5bf53",
+ "created_utc": "2026-10-30T10:59:08.168070",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "obsidian_lab",
+ "qa_notes": [
+  "scene 2 (beat 2): the callout card \"Charge creates an invisible el\" covers 58% of \"table_base\": use another anchor, shrink the card, or move the subject",
+  "scene 2 (beat 2): the pop card \"field\" covers 78% of \"comb_spine\": use another anchor, shrink the card, or move the subject",
+  "scene 4 (beat 4): the derivation card \"\" covers 49% of \"plate_left\": use another anchor, shrink the card, or move the subject",
+  "scene 4 (beat 4): the derivation card \"\" covers 49% of \"plate_right\": use another anchor, shrink the card, or move the subject",
+  "scene 4 (beat 4): the derivation card \"\" covers 49% of \"sim_charge\": use another anchor, shrink the card, or move the subject",
+  "scene 5 (beat 5): \"electron_cloud\" and \"f_attract\" overlap each other on screen: move them apart or re-frame",
+  "scene 6 (beat 6): \"surrounding_rings\" and \"surrounding_rings\" overlap each other on screen: move them apart or re-frame",
+  "scene 6 (beat 6): \"surrounding_rings\" and \"chamber_floor\" overlap each other on screen: move them apart or re-frame",
+  "scene 6 (beat 6): \"surrounding_rings\" and \"mobile_charge_1\" overlap each other on screen: move them apart or re-frame",
+  "scene 6 (beat 6): \"surrounding_rings\" and \"mobile_charge_2\" overlap each other on screen: move them apart or re-frame",
+  "scene 6 (beat 6): \"surrounding_rings\" is cropped by the edge of the 3D window (47% visible): move the camera back or re-target it",
+  "scene 6 (beat 6): the formula card \"\\vec{F} = q\\vec{E}\" covers 43% of \"wall_left_mesh\": use another anchor, shrink the card, or move the subject",
+  "scene 6 (beat 6): the formula card \"\\vec{F} = q\\vec{E}\" covers 43% of \"wall_right_mesh\": use another anchor, shrink the card, or move the subject",
+  "scene 6 (beat 6): the formula card \"\\vec{F} = q\\vec{E}\" covers 100% of \"mobile_charge_1\": use another anchor, shrink the card, or move the subject",
+  "scene 6 (beat 6): the callout card \"Charges shape space with field\" covers 100% of \"chamber_floor\": use another anchor, shrink the card, or move the subject",
+  "scene 6 (beat 6): \"chamber_floor\" and \"mobile_charge_2\" overlap each other on screen: move them apart or re-frame",
+  "vision QA unavailable (Spend cap $0.100 would be exceeded by judge_frames (spent $0.206, in flight $0.000, next $0.000))"
+ ],
+ "narration": [
+  "Why does a charged comb attract neutral paper without touching it? No particles cross the gap... yet the paper leaps upward!",
+  "This happens because a charge alters the very fabric of space around itself, establishing an invisible web called an electric field.",
+  "If a field of 200 Newtons per Coulomb meets a tiny test charge of 3 Coulombs, the field exerts exactly 600 Newtons of force—calculated simply as force equals charge times electric field.",
+  "This field polarizes neutral atoms—which makes opposite charges shift closer, so attractive force dominates repulsive force. Therefore, a charge creates an electric field in empty space, which forces nearby charges to move without direct contact—solve the checkpoint quiz!"
+ ]
+}

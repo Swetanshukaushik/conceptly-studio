@@ -1,0 +1,22 @@
+{
+ "topic": "Magnetic And Non-Magnetic Materials",
+ "subject": "Physics",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "6583f351-84b7-4153-b592-ab679bdfb77a",
+ "created_utc": "2026-12-01T11:03:16.062697",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "obsidian_lab",
+ "qa_notes": [
+  "physics reel without the motion simulator after one repair: This is a physics reel but no scene uses the motion simulator (`sim`), a mechanism prefab or the graph prefab. Show moti"
+ ],
+ "narration": [
+  "Why does a magnet grab a paper clip but ignore a plastic spoon? Some materials are magnetic and some are not.",
+  "Iron, steel, nickel and cobalt are magnetic, so a magnet pulls on them. That is why it picks up a paper clip and a steel nail.",
+  "Wood, plastic, glass, rubber, copper and aluminium are not magnetic, so a magnet does not pull on them.",
+  "So not every metal is magnetic. A copper coin and an aluminium foil ignore a magnet, while an iron nail jumps to it.",
+  "Magnets attract iron and steel, but not wood, plastic or glass. Try this at home: test coins, a spoon and a pencil with a magnet. Try the quiz!"
+ ]
+}

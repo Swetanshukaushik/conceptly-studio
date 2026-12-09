@@ -1,0 +1,28 @@
+{
+ "topic": "Getting Salt From Sea Water By Evaporation",
+ "subject": "Chemistry",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "01fbb3e4-6640-4b95-940c-a9cd30b59d4b",
+ "created_utc": "2026-11-26T13:17:28.237258",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "daylight_studio",
+ "qa_notes": [
+  "scene 1 (beat 1): \"sun\" is cropped by the edge of the 3D window (72% visible): move the camera back or re-target it",
+  "scene 1 (beat 1): the title \"Salt From The Sea\" sits on a bright area (white text is hard to read): move the camera/subject or use another anchor",
+  "scene 2 (beat 2): \"sun\" is cropped by the edge of the 3D window (67% visible): move the camera back or re-target it",
+  "scene 3 (beat 3): the callout card \"Sun evaporates the water\" covers 48% of \"pan\": use another anchor, shrink the card, or move the subject",
+  "scene 3 (beat 3): \"sun\" is cropped by the edge of the 3D window (87% visible): move the camera back or re-target it",
+  "scene 4 (beat 4): the callout card \"Sun evaporates the water\" covers 48% of \"pan\": use another anchor, shrink the card, or move the subject",
+  "scene 4 (beat 4): \"sun\" is cropped by the edge of the 3D window (87% visible): move the camera back or re-target it"
+ ],
+ "narration": [
+  "How can you get salt out of sea water when you cannot even see it? The Sun can do the job.",
+  "Salt dissolves in sea water, so it is mixed in completely, and a filter cannot catch it.",
+  "Pour the salty water into a shallow pan and leave it in the Sun. The water slowly turns to vapour and escapes into the air.",
+  "But salt does not evaporate, so white crystals are left behind in the pan. This is how salt is made near the sea.",
+  "Evaporation separates dissolved salt from water. Try the quiz!"
+ ]
+}

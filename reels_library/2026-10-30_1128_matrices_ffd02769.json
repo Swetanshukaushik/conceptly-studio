@@ -1,0 +1,22 @@
+{
+ "topic": "Matrices",
+ "subject": "Mathematics",
+ "class_level": 12,
+ "exam_type": "SCHOOL",
+ "tier": "FREE",
+ "job_id": "ffd02769-2578-48b0-9cec-bec770729d03",
+ "created_utc": "2026-10-30T11:28:13.383749",
+ "status": "test render, not published, not reviewed",
+ "layout": "maths",
+ "look": "maths_navy",
+ "qa_notes": [
+  "scene 4 (beat 4): \"rowhl\" is cropped by the edge of the 3D window (85% visible): move the camera back or re-target it"
+ ],
+ "narration": [
+  "How can a whole grid of numbers be added and multiplied? With a matrix.",
+  "A matrix is a rectangular grid of numbers in rows and columns, and each number is called an element.",
+  "To add two matrices of the same size, add matching elements. Two plus one is three, and four plus zero is four.",
+  "To multiply, run each row of the first matrix across each column of the second, multiply the pairs and add them up.",
+  "That is why matrices power graphics, engineering and equation solving. Try the quiz!"
+ ]
+}

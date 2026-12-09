@@ -1,0 +1,22 @@
+{
+ "topic": "Using The Scientific Method On A Boiling Pot",
+ "subject": "Science",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "92a4dbf8-2c71-478d-a8ed-149aa641a4c4",
+ "created_utc": "2026-11-26T15:29:57.048920",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "daylight_studio",
+ "qa_notes": [
+  "scene 1 (beat 1): the title \"The Dancing Lid\" sits on a bright area (white text is hard to read): move the camera/subject or use another anchor"
+ ],
+ "narration": [
+  "Why does the lid of a pot of boiling water start rattling and jumping? Let us solve it like a scientist.",
+  "First, observe: steam is coming out and the lid is lifting. Then guess: perhaps the steam is pushing the lid up.",
+  "Now test the guess. Put a heavier lid on the same pot. If steam is pushing, the heavier lid should jump less, and it does.",
+  "The evidence agrees with the guess, so we keep it for now. If a new test disagrees, we change the idea.",
+  "Observe, guess, test, and follow the evidence. Try the quiz!"
+ ]
+}

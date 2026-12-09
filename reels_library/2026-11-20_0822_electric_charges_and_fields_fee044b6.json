@@ -1,0 +1,35 @@
+{
+ "topic": "Electric Charges and Fields",
+ "subject": "Physics",
+ "class_level": 12,
+ "exam_type": "SCHOOL",
+ "tier": "FREE",
+ "job_id": "fee044b6-848d-4996-8931-5484267abc08",
+ "created_utc": "2026-11-20T08:22:14.635872",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "obsidian_lab",
+ "qa_notes": [
+  "scene 1 (beat 1): the subject fills only 3% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 2 (beat 2): \"comparison_graph\" and \"stand_base\" overlap each other on screen: move them apart or re-frame",
+  "scene 4 (beat 4): \"core_point\" and \"equator_ring\" overlap each other on screen: move them apart or re-frame",
+  "scene 4 (beat 4): the formula card \"A = 4\\pi r^2\" runs past the edge of the 3D window: shorten it, shrink it or use another anchor",
+  "scene 5 (beat 5): simulated body \"c1\" is tiny on screen (the motion covers too large an area): shorten the run, slow it with timeScale, add a floor or wall to stop it, or enlarge the body",
+  "scene 5 (beat 5): simulated body \"c2\" is tiny on screen (the motion covers too large an area): shorten the run, slow it with timeScale, add a floor or wall to stop it, or enlarge the body",
+  "scene 5 (beat 5): the subject fills only 1% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 7 (beat 7): \"coulomb_graph\" and \"platform_base\" overlap each other on screen: move them apart or re-frame",
+  "scene 8 (beat 8): \"inner_gaussian\" and \"flux_ray_1\" overlap each other on screen: move them apart or re-frame",
+  "scene 8 (beat 8): \"inner_gaussian\" and \"flux_ray_2\" overlap each other on screen: move them apart or re-frame",
+  "scene 10 (beat 10): \"shell_ring_outer\" is cropped by the edge of the 3D window (75% visible): move the camera back or re-target it",
+  "scene 10 (beat 10): the formula card \"F = \\frac{1}{4\\pi \\varepsilon_\" covers 64% of \"master_charge\": use another anchor, shrink the card, or move the subject",
+  "scene 10 (beat 10): the formula card \"F = \\frac{1}{4\\pi \\varepsilon_\" covers 50% of \"shell_ring_inner\": use another anchor, shrink the card, or move the subject",
+  "scene 10 (beat 10): the formula card \"F = \\frac{1}{4\\pi \\varepsilon_\" covers 41% of \"shell_ring_outer\": use another anchor, shrink the card, or move the subject"
+ ],
+ "narration": [
+  "Why does doubling the distance between two charges cut their electrostatic push to one-fourth, not half?",
+  "Many believe force fades linearly because empty space absorbs electric energy — yet charges never touch. Instead, a charge radiates an electric field outward in all directions, so the influence spreads across an expanding spherical surface.",
+  "This drop happens because the area of that sphere scales with the distance squared. Imagine two charges pushing with 36 newtons at 1 meter. When distance doubles to 2 meters, the area quadruples, which forces the field to spread out. Therefore, 36 newtons divided by 4 equals 9 newtons.",
+  "Notice the secret... not a single bit of electric field was destroyed! The field lines merely spread across more space, which makes their density dilute fourfold in three dimensions.",
+  "Electrostatic force obeys an inverse-square law because the electric field dilutes over an expanding spherical area — try the quiz."
+ ]
+}

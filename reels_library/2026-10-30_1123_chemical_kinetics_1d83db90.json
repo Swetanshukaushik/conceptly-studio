@@ -1,0 +1,22 @@
+{
+ "topic": "Chemical Kinetics",
+ "subject": "Chemistry",
+ "class_level": 12,
+ "exam_type": "SCHOOL",
+ "tier": "FREE",
+ "job_id": "1d83db90-6250-4621-b56d-6b6e3897f47e",
+ "created_utc": "2026-10-30T11:23:35.765144",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "daylight_studio",
+ "qa_notes": [
+  "scene 1 (beat 1): the title \"Why Heat Speeds Reactions\" sits on a bright area (white text is hard to read): move the camera/subject or use another anchor"
+ ],
+ "narration": [
+  "Why does a reaction speed up when you heat it? Molecules only react when they collide hard enough.",
+  "Most collisions just bounce apart. Only those with at least the activation energy break old bonds and make new ones.",
+  "Heating makes molecules move faster, so more collisions pass that energy hurdle. More concentration packs in more collisions too.",
+  "A catalyst lowers the hurdle itself, so many more collisions succeed at the same temperature.",
+  "So rate depends on how many collisions clear the activation energy each second. Try the quiz!"
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "topic": "Ice, Water And Steam: Three States Of Water",
+ "subject": "Chemistry",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "9675ff90-9e31-4bde-b4e5-923dee7824af",
+ "created_utc": "2026-11-26T13:13:29.981593",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "obsidian_lab",
+ "qa_notes": null,
+ "narration": [
+  "Ice, water and steam look so different. Are they really the same thing? Yes, all three are water.",
+  "In ice, the tiny particles are packed tightly and only wiggle in place, so ice keeps its own shape.",
+  "In liquid water, the particles slide past each other, so water flows and takes the shape of its container.",
+  "In steam, the particles move far apart and very fast, so steam spreads out to fill any space.",
+  "Heating melts ice into water and boils water into steam, and cooling reverses it. Try the quiz!"
+ ]
+}

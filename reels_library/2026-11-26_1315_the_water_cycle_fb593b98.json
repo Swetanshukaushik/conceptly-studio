@@ -1,0 +1,20 @@
+{
+ "topic": "The Water Cycle",
+ "subject": "Chemistry",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "fb593b98-c0a8-4f29-8ba8-77f349208558",
+ "created_utc": "2026-11-26T13:15:22.584478",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "obsidian_lab",
+ "qa_notes": null,
+ "narration": [
+  "Where does the rain come from, and where does it go? The answer is a never-ending journey called the water cycle.",
+  "The Sun heats the oceans, rivers and lakes, and some water evaporates as invisible vapour that rises into the sky.",
+  "High up, the air is cool, so the vapour condenses into tiny droplets that gather to form clouds.",
+  "When the drops grow heavy, they fall as rain or snow, and the water flows back down rivers to the sea.",
+  "Then the cycle begins again, and the same water is used over and over. Try the quiz!"
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "topic": "Clinical And Laboratory Thermometers",
+ "subject": "Physics",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "b5d46882-cd19-4048-8724-cf04d52fee22",
+ "created_utc": "2026-12-01T11:15:38.229219",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "obsidian_lab",
+ "qa_notes": [
+  "physics reel without the motion simulator after one repair: This is a physics reel but no scene uses the motion simulator (`sim`), a mechanism prefab or the graph prefab. Show moti"
+ ],
+ "narration": [
+  "Why does a doctor's thermometer keep its reading after you take it out of your mouth? The secret is a tiny kink in the glass tube.",
+  "Inside is a thin thread of mercury. When it warms up, it expands and climbs the tube.",
+  "When you take it out, the mercury cools and tries to fall, but the kink stops it, so the reading stays. A laboratory thermometer has no kink, so its mercury falls at once.",
+  "That is why you shake a clinical thermometer before use. Its scale covers only thirty five to forty two degrees, while a laboratory thermometer reads from minus ten to one hundred and ten.",
+  "Normal body temperature is thirty seven degrees Celsius. Try this at home: ask an adult to show you a clinical thermometer. Try the quiz!"
+ ]
+}

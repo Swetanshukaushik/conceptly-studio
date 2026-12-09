@@ -1,0 +1,25 @@
+{
+ "topic": "Electrostatic Potential and Capacitance",
+ "subject": "Physics",
+ "class_level": 12,
+ "exam_type": "SCHOOL",
+ "tier": "FREE",
+ "job_id": "ecbe2167-9e5e-4670-83cd-e660ed06df30",
+ "created_utc": "2026-10-30T11:15:05.755602",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "obsidian_lab",
+ "qa_notes": [
+  "physics reel without the motion simulator after one repair: This is a physics reel but no scene uses the motion simulator (`sim`), a mechanism prefab or the graph prefab. Show moti",
+  "scene 4 (beat 4): the formula card \"C = \\frac{Q}{V}\" runs past the edge of the 3D window: shorten it, shrink it or use another anchor",
+  "scene 6 (beat 6): \"bot\" and \"w2\" overlap each other on screen: move them apart or re-frame",
+  "scene 6 (beat 6): \"top\" and \"w1\" overlap each other on screen: move them apart or re-frame"
+ ],
+ "narration": [
+  "How can two metal plates store energy with only air between them? Connect a battery and watch the charge pile up.",
+  "The battery pulls electrons off one plate and pushes them onto the other. One plate turns positive, the other negative, so an electric field fills the gap.",
+  "More charge on the plates means a stronger field and more stored energy. Capacitance is the charge held per volt.",
+  "A capacitor of two microfarads at ten volts holds twenty microcoulombs.",
+  "Now join the plates through a bulb and the stored charge flows back as current, lighting it briefly. The energy was waiting in the field all along. Try the quiz!"
+ ]
+}

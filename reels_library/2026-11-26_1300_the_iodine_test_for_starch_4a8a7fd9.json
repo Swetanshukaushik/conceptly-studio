@@ -1,0 +1,28 @@
+{
+ "topic": "The Iodine Test For Starch",
+ "subject": "Chemistry",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "4a8a7fd9-f200-4c87-8196-9ff45e258457",
+ "created_utc": "2026-11-26T13:00:23.003519",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "daylight_studio",
+ "qa_notes": [
+  "scene 1 (beat 1): the title \"The Iodine Test\" sits on a bright area (white text is hard to read): move the camera/subject or use another anchor",
+  "scene 1 (beat 1): \"plate2\" is cropped by the edge of the 3D window (87% visible): move the camera back or re-target it",
+  "scene 1 (beat 1): \"dr\" is cropped by the edge of the 3D window (83% visible): move the camera back or re-target it",
+  "scene 2 (beat 2): \"dr\" is cropped by the edge of the 3D window (67% visible): move the camera back or re-target it",
+  "scene 2 (beat 2): the title \"Potato: Blue-Black\" sits on a bright area (white text is hard to read): move the camera/subject or use another anchor",
+  "scene 4 (beat 4): \"dr\" is cropped by the edge of the 3D window (67% visible): move the camera back or re-target it",
+  "scene 4 (beat 4): the title \"Sugar: Stays Brown\" sits on a bright area (white text is hard to read): move the camera/subject or use another anchor"
+ ],
+ "narration": [
+  "How can one drop of brown liquid prove there is starch in your food? It is called the iodine test.",
+  "Iodine solution is brown. Put a drop on a slice of potato, and the spot turns blue-black.",
+  "Potato is rich in starch, a carbohydrate that gives us energy, and iodine reacts with starch to make that dark colour.",
+  "Now try a drop on sugar. The colour stays brown, so there is no starch in it.",
+  "Blue-black means starch, and no change means none. Try the quiz!"
+ ]
+}

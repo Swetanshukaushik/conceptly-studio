@@ -1,0 +1,22 @@
+{
+ "topic": "The Fair Test",
+ "subject": "Science",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "6c96d621-e65e-4ea9-b393-cd1e31192f42",
+ "created_utc": "2026-12-01T10:47:56.977372",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "daylight_studio",
+ "qa_notes": [
+  "scene 1 (beat 1): the title \"The Fair Test\" sits on a bright area (white text is hard to read): move the camera/subject or use another anchor"
+ ],
+ "narration": [
+  "You want to find out whether plants grow better in sunlight. What must you keep the same? A fair test has one big rule.",
+  "Take two identical plants. Give both the same kind of soil, the same amount of water and the same size of pot.",
+  "Now change just one thing. Put one plant on a sunny window sill and the other inside a dark cupboard.",
+  "If only one thing is different, any difference in how tall they grow must be because of that one thing.",
+  "A fair test changes only one thing. Try this at home: grow two seeds, changing only the light. Try the quiz!"
+ ]
+}

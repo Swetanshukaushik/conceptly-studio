@@ -1,0 +1,24 @@
+{
+ "topic": "Characteristics Of Living Things",
+ "subject": "Biology",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "87cc593f-57a1-4ff2-b097-d2626f0fd0f1",
+ "created_utc": "2026-11-26T15:42:41.081857",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "daylight_studio",
+ "qa_notes": [
+  "scene 1 (beat 1): the title \"Alive Or Not?\" sits on a bright area (white text is hard to read): move the camera/subject or use another anchor",
+  "scene 5 (beat 5): the subject fills only 2% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 6 (beat 6): the subject fills only 2% of the picture: move the camera closer or make the objects bigger so the viewer can read them"
+ ],
+ "narration": [
+  "A stone does not move, and a sleeping cat hardly moves. So how do we know which one is alive? We use a checklist.",
+  "A living thing needs food and air, and it gets rid of waste. A cat does all of this, but a stone does not.",
+  "A living thing grows and responds to its surroundings. A plant bends towards light, and a cat jumps at a sudden noise.",
+  "Living things also reproduce, which means they make young ones like themselves, and in the end every living thing dies.",
+  "No single sign is enough, so check the whole list. Try the quiz!"
+ ]
+}

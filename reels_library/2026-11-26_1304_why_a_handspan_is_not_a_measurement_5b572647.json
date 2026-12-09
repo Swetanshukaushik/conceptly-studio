@@ -1,0 +1,25 @@
+{
+ "topic": "Why A Handspan Is Not A Measurement",
+ "subject": "Physics",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "5b572647-0370-4c96-b939-8a857efe7c09",
+ "created_utc": "2026-11-26T13:04:58.395846",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "obsidian_lab",
+ "qa_notes": [
+  "physics reel without the motion simulator after one repair: This is a physics reel but no scene uses the motion simulator (`sim`), a mechanism prefab or the graph prefab. Show moti",
+  "scene 1 (beat 1): the subject fills only 3% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 2 (beat 2): the subject fills only 4% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 4 (beat 4): the subject fills only 4% of the picture: move the camera closer or make the objects bigger so the viewer can read them"
+ ],
+ "narration": [
+  "Two friends measure the same desk with their handspans and get different answers. Who is right? Both are, and that is the problem.",
+  "A handspan changes from person to person, so it cannot be a fair measure. We need a unit that is the same for everyone.",
+  "That unit is the metre, the standard unit of length. We use centimetres for small things and kilometres for long distances.",
+  "One metre is one hundred centimetres, and one kilometre is one thousand metres.",
+  "Standard units let everyone get the same answer. Try the quiz!"
+ ]
+}

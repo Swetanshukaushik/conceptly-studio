@@ -1,0 +1,23 @@
+{
+ "topic": "Evaporation: Why Wet Clothes Dry",
+ "subject": "Chemistry",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "b8177c50-4795-4a46-941c-e1d558f675ab",
+ "created_utc": "2026-11-26T10:30:52.267359",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "obsidian_lab",
+ "qa_notes": [
+  "scene 1 (beat 1): pop word \"vapour\" is not spoken in this scene's narration, so it is not shown",
+  "scene 4 (beat 4): pop word \"wind\" is not spoken in this scene's narration, so it is not shown"
+ ],
+ "narration": [
+  "Why do wet clothes dry faster on a windy, sunny day? The water does not vanish. It escapes into the air as vapour.",
+  "Water changing into vapour at its surface, below the boiling point, is called evaporation.",
+  "Heat gives water particles the energy to escape. Wind carries the vapour away so more can leave. A wider surface lets more escape at once.",
+  "Evaporation takes heat from whatever is left behind, so wet skin feels cool.",
+  "Warmer, windier and more spread out means faster drying. Try the quiz!"
+ ]
+}

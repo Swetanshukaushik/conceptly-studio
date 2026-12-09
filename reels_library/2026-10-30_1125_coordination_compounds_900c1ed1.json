@@ -1,0 +1,23 @@
+{
+ "topic": "Coordination Compounds",
+ "subject": "Chemistry",
+ "class_level": 12,
+ "exam_type": "SCHOOL",
+ "tier": "FREE",
+ "job_id": "900c1ed1-df13-4e1e-a0e7-77b4ff998fd4",
+ "created_utc": "2026-10-30T11:25:14.001211",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "daylight_studio",
+ "qa_notes": [
+  "scene 1 (beat 1): the title \"Why Metals Have Colours\" sits on a bright area (white text is hard to read): move the camera/subject or use another anchor",
+  "scene 2 (beat 2): \"cplx\" is cropped by the edge of the 3D window (26% visible): move the camera back or re-target it"
+ ],
+ "narration": [
+  "What makes a copper solution blue and an iron one red? The metal is never alone.",
+  "A central metal ion binds neighbouring molecules or ions called ligands, and each ligand donates a pair of electrons to the metal.",
+  "The number of ligands fixes the shape. Four can sit in a tetrahedron or a flat square, and six form an octahedron.",
+  "Those ligands change the metal's energy levels, which is why complexes show vivid colours and work in medicines and in blood.",
+  "So a coordination compound is a metal wrapped by ligands in a set shape. Try the quiz!"
+ ]
+}

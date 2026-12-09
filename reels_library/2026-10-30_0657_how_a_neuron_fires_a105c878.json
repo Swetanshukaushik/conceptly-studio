@@ -1,0 +1,22 @@
+{
+ "topic": "How a neuron fires",
+ "subject": "Biology",
+ "class_level": 10,
+ "exam_type": "SCHOOL",
+ "tier": "PREMIUM_VIDEO",
+ "job_id": "a105c878-f29f-4417-b328-8520b6c3d787",
+ "created_utc": "2026-10-30T06:57:07.675330",
+ "status": "test render, not published, not reviewed",
+ "layout": "full",
+ "look": "daylight_studio",
+ "qa_notes": [
+  "beat 9: shares beat 8's still to stay within 6 images",
+  "beat 9: no clip (a shared, pinned or archive-photo beat stays a still)"
+ ],
+ "narration": [
+  "Your brain does not send electricity through your nerves like copper wires! No electrons flow down your spine...",
+  "Instead, an axon acts like a battery. Pumps constantly push positive sodium out, so the inside sits at negative seventy millivolts.",
+  "When a stimulus arrives, voltage gates snap open. A steep concentration gradient forces sodium ions to rush inside, which rapidly depolarizes the membrane to positive thirty millivolts!",
+  "This sudden charge flip triggers neighboring gates down the line... Therefore, a thought travels not because particles drift forward, but because gates open in domino cascade. Test your intuition in the quiz!"
+ ]
+}

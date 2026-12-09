@@ -1,0 +1,20 @@
+{
+ "topic": "Condensation On A Cold Glass",
+ "subject": "Chemistry",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "4601fbfc-fb34-4ba7-ac12-ddde4594209c",
+ "created_utc": "2026-11-26T13:14:24.773861",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "obsidian_lab",
+ "qa_notes": null,
+ "narration": [
+  "Why does a cold glass of water get wet on the outside? The water has not leaked through the glass.",
+  "The air around us always holds invisible water vapour, which you cannot see.",
+  "When the vapour touches the cold glass, it loses heat, cools down and turns back into tiny drops of liquid water.",
+  "This change of vapour into liquid is called condensation, and the drops collect on the glass, growing bigger until they run down.",
+  "Water vapour cools on a cold glass and condenses into drops. Try the quiz!"
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "topic": "Trees, Soil And The Cost Of Cutting Forests",
+ "subject": "Environmental Science",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "bbeb79d2-35a0-47f6-9c44-d3936a781686",
+ "created_utc": "2026-12-01T10:40:23.397493",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "daylight_studio",
+ "qa_notes": [
+  "scene 1 (beat 1): \"hill\" is cropped by the edge of the 3D window (87% visible): move the camera back or re-target it",
+  "scene 1 (beat 1): the title \"Why Forests Matter\" sits on a bright area (white text is hard to read): move the camera/subject or use another anchor",
+  "scene 3 (beat 3): \"hill\" is cropped by the edge of the 3D window (87% visible): move the camera back or re-target it",
+  "scene 4 (beat 4): \"hill\" is cropped by the edge of the 3D window (87% visible): move the camera back or re-target it",
+  "scene 5 (beat 5): \"hill\" is cropped by the edge of the 3D window (87% visible): move the camera back or re-target it"
+ ],
+ "narration": [
+  "What happens to the soil on a hillside when the forest is cut down? The hill slowly loses its good soil.",
+  "Tree roots grip the soil like fingers, and fallen leaves rot and add food for the soil.",
+  "Without trees, heavy rain washes the loose soil away, which is called soil erosion, and the land becomes poor for growing crops.",
+  "Fewer trees also means less shade, less clean air and less rain, and animals lose the homes they need to survive.",
+  "So plant trees and protect forests. Try this at home: plant a seed or a sapling and look after it. Try the quiz!"
+ ]
+}

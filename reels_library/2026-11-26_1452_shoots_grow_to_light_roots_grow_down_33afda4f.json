@@ -1,0 +1,24 @@
+{
+ "topic": "Shoots Grow To Light, Roots Grow Down",
+ "subject": "Biology",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "33afda4f-a6a6-41c0-aead-005851ee44eb",
+ "created_utc": "2026-11-26T14:52:19.006647",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "daylight_studio",
+ "qa_notes": [
+  "scene 6 (beat 6): the callout card \"Light above, water below\" covers 57% of \"ground\": use another anchor, shrink the card, or move the subject",
+  "scene 6 (beat 6): the callout card \"Light above, water below\" covers 57% of \"soil\": use another anchor, shrink the card, or move the subject",
+  "scene 6 (beat 6): \"ground\" is cropped by the edge of the 3D window (89% visible): move the camera back or re-target it"
+ ],
+ "narration": [
+  "Turn a young plant on its side, and its shoot still bends upward while its root bends downward. How does a plant know which way to grow?",
+  "A shoot grows towards light, because leaves need sunlight to make food. A plant on a window sill bends towards the window.",
+  "A root grows downward, pulled by gravity into the soil. There it holds the plant firmly and takes in water.",
+  "Shoot up and root down means the plant gets light above the ground and water below it.",
+  "Shoots seek light and roots go down. Try the quiz!"
+ ]
+}

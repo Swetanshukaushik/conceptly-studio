@@ -1,0 +1,19 @@
+{
+ "topic": "Relations and Functions",
+ "subject": "Mathematics",
+ "class_level": 12,
+ "exam_type": "SCHOOL",
+ "tier": "FREE",
+ "job_id": "83d36882-5db6-48cd-9f3f-523c36d13df9",
+ "created_utc": "2026-11-23T07:01:53.551628",
+ "status": "test render, not published, not reviewed",
+ "layout": "maths",
+ "look": "maths_navy",
+ "qa_notes": null,
+ "narration": [
+  "Why is a relation where two inputs share one output a function, yet one input giving two outputs fails? Let us examine the rule...",
+  "Take the equation y equals x squared. If input x equals negative two, its square is four; if x equals positive two, its square is also four. This works because a function requires each input to have only one output, so two roads may meet at one destination.",
+  "Now reverse it to y squared equals x. When input x equals four, y can be positive two or negative two! This relation fails because the single input four splits into two outputs, which forces the rule of uniqueness to break.",
+  "Therefore, a function is a deterministic machine: every domain element must map to exactly one output, which makes predictability absolute — try the quiz!"
+ ]
+}

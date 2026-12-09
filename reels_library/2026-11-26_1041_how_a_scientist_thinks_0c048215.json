@@ -1,0 +1,24 @@
+{
+ "topic": "How A Scientist Thinks",
+ "subject": "Science",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "0c048215-ecb2-4c3e-a59b-9f2141bf2db8",
+ "created_utc": "2026-11-26T10:41:32.854386",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "daylight_studio",
+ "qa_notes": [
+  "scene 1 (beat 1): the title \"How A Scientist Thinks\" sits on a bright area (white text is hard to read): move the camera/subject or use another anchor",
+  "scene 2 (beat 2): the subject fills only 2% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 2 (beat 2): the title \"Observe And Ask\" sits on a bright area (white text is hard to read): move the camera/subject or use another anchor"
+ ],
+ "narration": [
+  "What is the first thing every scientist does before finding any answer? They notice something curious.",
+  "First, observe closely, and then ask why it happens.",
+  "Next, test your idea with a fair experiment, where only one thing changes at a time.",
+  "Then record what you find honestly, even if the result surprises you.",
+  "Observe, ask, test, record: that is how science works. Try the quiz!"
+ ]
+}

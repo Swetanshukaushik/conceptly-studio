@@ -1,0 +1,26 @@
+{
+ "topic": "Unexpected Results And Discovery",
+ "subject": "Science",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "44f9a921-bdc3-4711-9a60-4897f3f81914",
+ "created_utc": "2026-11-26T15:31:05.561694",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "daylight_studio",
+ "qa_notes": [
+  "scene 1 (beat 1): the subject fills only 1% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 1 (beat 1): the title \"A Surprise!\" sits on a bright area (white text is hard to read): move the camera/subject or use another anchor",
+  "scene 2 (beat 2): the subject fills only 1% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 6 (beat 6): the subject fills only 3% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 7 (beat 7): the subject fills only 2% of the picture: move the camera closer or make the objects bigger so the viewer can read them"
+ ],
+ "narration": [
+  "What should a scientist do when an experiment gives a result nobody expected? Many people would hide it, but good scientists do not.",
+  "First, check that the test was fair and repeat it. Then record exactly what happened, even if it looks strange.",
+  "In 1928, Alexander Fleming noticed that a mould had stopped bacteria from growing around it on a dish. That surprise led to penicillin, the first antibiotic.",
+  "An unexpected result can show that an old idea is incomplete, and that is how science grows.",
+  "Record surprises honestly and follow them up. Try the quiz!"
+ ]
+}

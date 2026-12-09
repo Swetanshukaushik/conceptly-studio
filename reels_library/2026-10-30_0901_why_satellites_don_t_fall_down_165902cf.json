@@ -1,0 +1,23 @@
+{
+ "topic": "Why satellites don't fall down",
+ "subject": "Physics",
+ "class_level": 10,
+ "exam_type": "SCHOOL",
+ "tier": "PREMIUM_VIDEO",
+ "job_id": "165902cf-e778-4ab4-84d6-98a6d84ee181",
+ "created_utc": "2026-10-30T09:01:59.269109",
+ "status": "test render, not published, not reviewed",
+ "layout": "full",
+ "look": "obsidian_lab",
+ "qa_notes": [
+  "beat 2: shares beat 1's still to stay within 5 images",
+  "beat 4: shares beat 3's still to stay within 5 images",
+  "beat 2: no clip (a shared, pinned or archive-photo beat stays a still)"
+ ],
+ "narration": [
+  "Satellites do fall down—they just fall around Earth's curve forever! Most believe zero gravity floats them, but Earth pulls strongly in orbit.",
+  "Rockets provide sideways speed, so momentum carries the satellite horizontally without needing running engines.",
+  "In one second, gravity pulls an object down five meters, which makes it drop—yet Earth curves downward five meters every eight kilometers!",
+  "Therefore, moving at eight kilometers per second, the ground drops away as fast as the satellite falls, which forces a perpetual orbit—try the quiz!"
+ ]
+}

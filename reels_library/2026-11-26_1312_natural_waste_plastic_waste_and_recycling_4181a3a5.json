@@ -1,0 +1,24 @@
+{
+ "topic": "Natural Waste, Plastic Waste And Recycling",
+ "subject": "Chemistry",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "4181a3a5-f286-4841-b932-f6616c81eb41",
+ "created_utc": "2026-11-26T13:12:34.973556",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "obsidian_lab",
+ "qa_notes": [
+  "scene 4 (beat 4): the subject fills only 2% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 5 (beat 5): the subject fills only 1% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 6 (beat 6): the subject fills only 2% of the picture: move the camera closer or make the objects bigger so the viewer can read them"
+ ],
+ "narration": [
+  "A banana peel vanishes in a few weeks, but a plastic bag can last for hundreds of years. Why is there such a difference?",
+  "Peels and paper come from nature, so tiny living things in the soil slowly break them down until they disappear.",
+  "Plastic is made by people and does not rot, so it stays for hundreds of years and piles up as waste.",
+  "That is why we reduce what we use, reuse things, repair what breaks, and recycle. A cloth bag is better than a plastic one.",
+  "Natural waste rots, plastic stays. Reduce, reuse, repair, recycle. Try the quiz!"
+ ]
+}

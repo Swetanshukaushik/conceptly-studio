@@ -1,0 +1,22 @@
+{
+ "topic": "Stars, Planets And Moons",
+ "subject": "Physics",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "a148e986-a51f-417b-92b3-4d7a63067685",
+ "created_utc": "2026-12-01T10:44:53.745253",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "obsidian_lab",
+ "qa_notes": [
+  "physics reel without the motion simulator after one repair: This is a physics reel but no scene uses the motion simulator (`sim`), a mechanism prefab or the graph prefab. Show moti"
+ ],
+ "narration": [
+  "Why does the Moon shine so brightly at night if it makes no light of its own? Some space objects make light, and some only borrow it.",
+  "Stars, like our Sun, are huge balls of hot glowing gas that make their own light and heat.",
+  "Planets and moons make no light. They shine only because they reflect sunlight, and that is why they shine steadily while stars seem to twinkle.",
+  "The Moon is Earth's natural satellite. We see the half that faces the Sun lit up and the other half in shadow.",
+  "Stars make light, and planets and moons reflect it. Try this at home: shine a torch at a ball in a dark room to see reflected light. Try the quiz!"
+ ]
+}

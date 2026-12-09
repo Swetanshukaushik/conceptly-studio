@@ -1,0 +1,23 @@
+{
+ "topic": "Four Kinds of Motion",
+ "subject": "Physics",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "38911c43-d9b1-4285-8965-63227141e910",
+ "created_utc": "2026-12-01T11:04:25.559202",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "obsidian_lab",
+ "qa_notes": [
+  "physics reel without the motion simulator after one repair: This is a physics reel but no scene uses the motion simulator (`sim`), a mechanism prefab or the graph prefab. Show moti",
+  "scene 2 (beat 2): the pop card \"kinds\" covers 52% of \"road\": use another anchor, shrink the card, or move the subject"
+ ],
+ "narration": [
+  "Is a spinning fan blade moving the same way as a car on a straight road? Scientists sort motion into kinds.",
+  "A car on a straight road moves along a line. That is linear motion.",
+  "A fan blade moves around a fixed point in a circle. That is circular motion.",
+  "A swing moves to and fro about a middle position. That is oscillatory motion. When a motion repeats after equal times, like a pendulum clock, it is also periodic.",
+  "So motion can follow a line, a circle, or go to and fro. Try this at home: watch a fan, a swing and a rolling ball, and name each motion. Try the quiz!"
+ ]
+}

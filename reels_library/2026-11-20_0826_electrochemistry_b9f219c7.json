@@ -1,0 +1,41 @@
+{
+ "topic": "Electrochemistry",
+ "subject": "Chemistry",
+ "class_level": 12,
+ "exam_type": "SCHOOL",
+ "tier": "FREE",
+ "job_id": "b9f219c7-ac97-4076-8321-7a8fdb2395df",
+ "created_utc": "2026-11-20T08:26:21.199434",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "daylight_studio",
+ "qa_notes": [
+  "scene 1 (beat 1): \"beaker_zn\" and \"bench_slab\" overlap each other on screen: move them apart or re-frame",
+  "scene 1 (beat 1): \"liquid_zn\" and \"bench_slab\" overlap each other on screen: move them apart or re-frame",
+  "scene 1 (beat 1): \"beaker_cu\" and \"bench_slab\" overlap each other on screen: move them apart or re-frame",
+  "scene 1 (beat 1): \"liquid_cu\" and \"bench_slab\" overlap each other on screen: move them apart or re-frame",
+  "scene 1 (beat 1): the title \"Why does pulling the bridge ki\" sits on a bright area (white text is hard to read): move the camera/subject or use another anchor",
+  "scene 1 (beat 1): \"beaker_zn\" and \"electrode_zn\" overlap each other on screen: move them apart or re-frame",
+  "scene 1 (beat 1): \"beaker_cu\" and \"electrode_cu\" overlap each other on screen: move them apart or re-frame",
+  "scene 1 (beat 1): \"wire\" and \"salt_bridge\" overlap each other on screen: move them apart or re-frame",
+  "scene 2 (beat 2): the formula card \"\\ce{Zn(s) -> Zn^{2+}(aq) + 2e^\" runs past the edge of the 3D window: shorten it, shrink it or use another anchor",
+  "scene 3 (beat 3): \"beaker_zn_b3\" and \"plate_zn_b3\" overlap each other on screen: move them apart or re-frame",
+  "scene 3 (beat 3): \"beaker_zn_b3\" and \"ground_table\" overlap each other on screen: move them apart or re-frame",
+  "scene 3 (beat 3): \"beaker_cu_b3\" and \"plate_cu_b3\" overlap each other on screen: move them apart or re-frame",
+  "scene 3 (beat 3): \"beaker_cu_b3\" and \"ground_table\" overlap each other on screen: move them apart or re-frame",
+  "scene 3 (beat 3): \"ground_table\" is cropped by the edge of the 3D window (79% visible): move the camera back or re-target it",
+  "scene 5 (beat 5): the callout card \"Zn2+ buildup creates a positiv\" covers 42% of \"pullback_arrow\": use another anchor, shrink the card, or move the subject",
+  "scene 6 (beat 6): \"cu_electrode_deposit\" and \"deposited_cu_layer\" overlap each other on screen: move them apart or re-frame",
+  "scene 6 (beat 6): \"repel_copper_arrow\" is cropped by the edge of the 3D window (63% visible): move the camera back or re-target it",
+  "scene 6 (beat 6): the callout card \"Excess SO4^2- anions repel inc\" covers 79% of \"repel_copper_arrow\": use another anchor, shrink the card, or move the subject",
+  "scene 6 (beat 6): \"cu_electrode_deposit\" and \"repel_copper_arrow\" overlap each other on screen: move them apart or re-frame",
+  "scene 8 (beat 8): the sticker card \"IONS KEEP SOLUTIONS NEUTRAL\" covers 42% of \"beaker_left_final\": use another anchor, shrink the card, or move the subject",
+  "scene 8 (beat 8): the sticker card \"IONS KEEP SOLUTIONS NEUTRAL\" covers 42% of \"beaker_right_final\": use another anchor, shrink the card, or move the subject"
+ ],
+ "narration": [
+  "Why does pulling a simple salt tube instantly kill a battery's current? In a Daniell cell, zinc releases electrons because zinc oxidizes more readily than copper.",
+  "With zinc at negative zero point seven six volts and copper at positive zero point three four volts, the wire pushes electrons under a potential of one point one zero volts. But wait... electrons cannot swim through water!",
+  "As zinc dissolves into positive ions, that positive charge builds up, which forces escaping electrons backward. Simultaneously, copper ions leave behind negative sulfate ions. Therefore, without a salt bridge, this charge imbalance halts the current in microseconds.",
+  "The salt bridge supplies mobile ions — never electrons — so potassium and chloride migrate to neutralize both solutions, which makes continuous current possible. Current flows because ions keep solutions neutral; now try the quiz!"
+ ]
+}

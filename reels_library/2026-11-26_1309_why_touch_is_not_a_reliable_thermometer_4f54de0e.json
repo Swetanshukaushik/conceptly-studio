@@ -1,0 +1,24 @@
+{
+ "topic": "Why Touch Is Not A Reliable Thermometer",
+ "subject": "Physics",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "4f54de0e-976b-4ff4-a6b6-1b7d48aa0d07",
+ "created_utc": "2026-11-26T13:09:33.595064",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "obsidian_lab",
+ "qa_notes": [
+  "physics reel without the motion simulator after one repair: This is a physics reel but no scene uses the motion simulator (`sim`), a mechanism prefab or the graph prefab. Show moti",
+  "scene 4 (beat 4): the subject fills only 4% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 5 (beat 5): the subject fills only 4% of the picture: move the camera closer or make the objects bigger so the viewer can read them"
+ ],
+ "narration": [
+  "Dip one hand in hot water and the other in cold water, then put both in lukewarm water. Why do your hands disagree?",
+  "The hand that was in hot water feels the lukewarm water cold, while the hand from cold water feels it warm, yet the water is the same.",
+  "Touch only tells us how hot something feels compared with what our skin was just used to, so it can easily fool us.",
+  "That is why we use a thermometer, which gives the same reliable reading for everyone.",
+  "Touch can mislead, but a thermometer measures temperature correctly. Try the quiz!"
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "topic": "Muddy Water To Clear Water",
+ "subject": "Chemistry",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "bbe7a475-0d2e-428e-a1f8-565ae6412634",
+ "created_utc": "2026-11-26T10:38:06.817167",
+ "status": "test render, not published, not reviewed",
+ "layout": "explainer_window",
+ "look": "obsidian_lab",
+ "qa_notes": [
+  "scene 6 (beat 6): the subject fills only 3% of the picture: move the camera closer or make the objects bigger so the viewer can read them"
+ ],
+ "narration": [
+  "How do you get clear water out of a glass of muddy water? You can do it in three simple steps.",
+  "First, let it stand. The heavy mud sinks to the bottom, and this is called sedimentation.",
+  "Next, pour the clear water off gently without disturbing the mud. This step is decantation.",
+  "To catch the tiny bits that are left, pour the water through filter paper. The paper holds back the particles and lets the water through. This is filtration.",
+  "Settle, pour, filter: that is how muddy water becomes clear. Try the quiz!"
+ ]
+}
