@@ -89,14 +89,14 @@ def test_a_failed_clip_never_fails_the_reel_and_auth_errors_stop_further_clips(t
     assert res["premium"]["images"]["generated"] > 0 and res["premium"]["cost"]["spent_usd"] > 0
 
 
-def test_a_transient_clip_error_retries_once(tmp_path):
+def test_a_transient_clip_error_is_not_retried_by_default(tmp_path):
     gw = _gw(clip=FakeClipProvider(fail_on=[1], status=500))
     (res, _) = _go(tmp_path, gw)
-    assert res["premium"]["clips"]["made"] == 2 and len(gw.clip_provider.calls) == 3
+    assert res["premium"]["clips"]["made"] == 1 and len(gw.clip_provider.calls) == 2
 
 
 def test_the_spend_cap_holds_before_any_clip_call(tmp_path):
-    gw = _gw(cap=0.45)   # enough for the stills, not for a 6 s clip reservation
+    gw = _gw(cap=0.45)   # enough for the stills, not for a clip reservation
     (res, _) = _go(tmp_path, gw)
     assert res["premium"]["clips"]["made"] == 0 and len(gw.clip_provider.calls) == 0 and res["premium"]["cost"]["spent_usd"] <= 0.45
 
@@ -140,3 +140,14 @@ def test_gate_flags_a_video_reel_with_no_clips(tmp_path):
     (res2, _) = _go(tmp_path, _gw(), assets_dir=str(tmp_path / "ok" / "assets"))
     chk2 = {c["id"]: c for c in quality_gate.evaluate({"storyboard": res2["storyboard"].dict(), "premium": res2["premium"]})["checks"]}
     assert chk2["clips_generated"]["ok"] and chk2["clip_quality"]["ok"]
+
+
+@pytest.mark.parametrize("payload,expect", [
+    ([{"error": {"code": 400, "message": "image rejected"}}], "image rejected"),
+    ({"error": {"message": "quota"}}, "quota"),
+    ("plain text failure", "plain text failure"),
+])
+def test_clip_errors_are_readable_whatever_shape_the_api_returns(payload, expect):
+    with pytest.raises(ProviderError) as e:
+        GeminiClipProvider("k", transport=lambda u, b, h: (400, payload)).generate(ClipRequest(b"i", "image/png", "m"))
+    assert expect in str(e.value) and "unexpected" not in str(e.value)

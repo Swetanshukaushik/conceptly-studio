@@ -76,6 +76,11 @@ class Studio3DEngine:
         """Settings for the on-screen narrator character, from the routed pack's persona (config/characters, config/narrator.json)."""
         cfg = load_json("narrator.json")
         persona = (route or {}).get("persona") or {}
+        if (route or {}).get("pack"):   # a stored job follows today's pack setting, so pausing a persona in config also pauses it on reels made earlier
+            from src.services.concept_router import load_packs
+            pack = load_packs().get(route["pack"])
+            if pack is not None:
+                persona = pack.get("persona") or {}
         if not cfg.get("enabled") or persona.get("status") != "ready" or not persona.get("archetype"):
             return None
         from src.services.config_loader import CONFIG_DIR

@@ -1,0 +1,12 @@
+{
+  "canvas": {"width": 720, "height": 1280, "fps": 24, "video_offset_y": 10, "blur": "28:6", "dim": -0.25},
+  "title": {"font_size": 34, "y": 175, "color": [255, 226, 150, 255], "stroke": 4},
+  "captions": {"font_size": 40, "y": 1010, "words_per_chunk": 4, "color": [255, 255, 255, 255], "stroke": 5, "side_margin": 60},
+  "font": "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+  "pad_seconds": 0.3,
+  "max_slowdown": 1.5,
+  "min_speedup": 0.85,
+  "watermark": {"x": 1126, "y": 568, "w": 64, "h": 64},
+  "zoom_crop": 1.25,
+  "crf": 20
+}

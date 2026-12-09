@@ -35,7 +35,7 @@
   "persona": null,
   "tiers": {
     "free": "partial",
-    "premium": "partial"
+    "premium": "ready"
   },
   "prompt": "packs/history_civics.md"
 }

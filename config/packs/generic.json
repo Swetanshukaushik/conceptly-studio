@@ -17,7 +17,7 @@
   "persona": null,
   "tiers": {
     "free": "partial",
-    "premium": "planned"
+    "premium": "ready"
   },
   "prompt": "packs/generic.md"
 }

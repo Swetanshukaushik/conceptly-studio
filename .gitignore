@@ -52,3 +52,6 @@ Thumbs.db
 
 # Finished test renders (large binaries; kept locally, not in git)
 reels_library/*.mp4
+
+# Local voice model and its isolated Python environment (large, downloaded per machine)
+models/

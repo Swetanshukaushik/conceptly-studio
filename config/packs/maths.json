@@ -27,7 +27,7 @@
   "persona": null,
   "tiers": {
     "free": "partial",
-    "premium": "not_needed"
+    "premium": "ready"
   },
   "prompt": "packs/maths.md",
   "claims": {

@@ -5,7 +5,7 @@ Figure and quiz consistency live in this module too: numbers drawn on screen mus
 verifier checked, and the quiz key must agree with the narration.
 """
 import re
-from typing import Any, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional
 
 from pydantic import BaseModel, Field
 
@@ -51,6 +51,23 @@ def figure_problems(script: Dict[str, Any]) -> List[str]:
     return list(dict.fromkeys(problems))
 
 
+def explain_problems(script: Dict[str, Any]) -> List[str]:
+    """Free, rule-based check that the narration explains why or how instead of only describing: it needs causal links, concrete specifics (numbers,
+    names, places) and no filler phrases. It cannot judge whether the causes are right (the fact check does that); it catches the generic script."""
+    cfg = _cfg()["explain"]; text = _narration(script); low = " " + re.sub(r"[^\w' ]+", " ", text.lower()) + " "
+    problems = []
+    causal = sum(len(re.findall(r"(?<!\w)" + re.escape(m.strip()) + r"(?!\w)", low)) for m in cfg["causal_markers"])
+    if causal < cfg["min_causal_links"]:
+        problems.append(f"only {causal} cause-and-effect links (needs {cfg['min_causal_links']}): the narration describes more than it explains")
+    sentences = re.split(r"(?<=[.!?])\s+", text)
+    names = sum(1 for s in sentences for w in re.findall(r"\b[A-Z][a-z]+", " ".join(s.split()[1:])))
+    specifics = names + len(numbers_in(text))
+    if specifics < cfg["min_specifics"]:
+        problems.append(f"only {specifics} concrete names, places or numbers (needs {cfg['min_specifics']})")
+    problems += [f"filler phrase \"{f}\"" for f in cfg["filler_phrases"] if f in low]
+    return problems
+
+
 class _QuestionVerdict(BaseModel):
     id: str
     ok: bool = True
@@ -84,6 +101,43 @@ def quiz_problems(quiz: Dict[str, Any], script: Dict[str, Any], tier: Any = None
     return [f"{v.id}: {v.issue or 'answer key disagrees with the narration'}" for v in verdict.questions if not v.ok]
 
 
+class _HookVerdict(BaseModel):
+    ok: bool = False
+    reason: str = ""
+
+
+def _first_beat(script: Dict[str, Any]) -> Dict[str, Any]:
+    scenes = (script.get("storyboard") or {}).get("scenes", [])
+    return scenes[0] if scenes else {}
+
+
+def keyword_hook(line: str) -> bool:
+    return any(m in line.lower() for m in _cfg()["hook"]["markers"])
+
+
+def review_hook(script: Dict[str, Any], tier: Any = None, provider: str = "AUTO", ask: Optional[Callable] = None) -> Optional[Dict[str, Any]]:
+    """The keyword list misses good openers, so when it fails one small model call judges the line instead. Returns None when the keywords already pass
+    (no call is made) and {"line", "ok", "reason"} otherwise; a failed call returns None and the keyword result stands. Never raises."""
+    line = str(_first_beat(script).get("spoken_line", ""))
+    if not line or keyword_hook(line):
+        return None
+    prompt = _cfg()["hook_prompt"].replace("{topic}", str(script.get("topic_title", ""))).replace("{line}", line)
+    try:
+        from src.services.media.usage import check_budget
+        check_budget("hook review")
+        if ask:
+            v = ask(prompt)
+        else:
+            from src.services.llm_factory import LLMFactory
+            if tier is None:
+                from src.models.schemas import ReelGenerationTier
+                tier = ReelGenerationTier.FREE
+            v = LLMFactory.generate_json(system_prompt="You are a sharp short-form video editor.", user_prompt=prompt, response_model=_HookVerdict, tier=tier, provider=provider, profile="lite")
+        return {"line": line, "ok": bool(v.ok), "reason": str(v.reason)[:160]}
+    except Exception:
+        return None
+
+
 def evaluate(script: Dict[str, Any], quiz_issues: Optional[List[str]] = None, tier_limits: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """Returns {passed, score, checks: [{id, label, ok, blocking, detail}]}."""
     cfg = _cfg(); sb = script.get("storyboard") or {}; scenes = sb.get("scenes", [])
@@ -101,8 +155,10 @@ def evaluate(script: Dict[str, Any], quiz_issues: Optional[List[str]] = None, ti
 
     first = scenes[0] if scenes else {}; first_len = first.get("end_sec", 0) - first.get("start_sec", 0)
     line = str(first.get("spoken_line", "")).lower()
-    add("hook", "Opens with a hook in the first beat", first_len <= cfg["hook"]["max_first_beat_seconds"] and any(m in line for m in cfg["hook"]["markers"]),
-        f"{first_len:.1f} s: \"{line[:70]}\"")
+    rev = script.get("hook_review") or {}   # a model judged this exact line when the keywords missed it
+    judged = bool(rev.get("ok")) and rev.get("line") == str(first.get("spoken_line", ""))
+    add("hook", "Opens with a hook in the first beat", first_len <= cfg["hook"]["max_first_beat_seconds"] and (any(m in line for m in cfg["hook"]["markers"]) or judged),
+        f"{first_len:.1f} s: \"{line[:70]}\"" + (f" (reviewer: {rev.get('reason', '')})" if judged else ""))
 
     header = sb.get("header") or []
     add("header", f"Header lines at most {cfg['max_header_line_chars']} characters", all(len(h) <= cfg["max_header_line_chars"] for h in header), " / ".join(header))
@@ -125,6 +181,8 @@ def evaluate(script: Dict[str, Any], quiz_issues: Optional[List[str]] = None, ti
         add("variety", f"At least {cfg['min_distinct_overlay_kinds']} kinds of on-screen elements", len(kinds) >= cfg["min_distinct_overlay_kinds"], ", ".join(sorted(k for k in kinds if k)))
 
     add("quiz", "Quiz answers agree with the narration", not quiz_issues, "; ".join(quiz_issues or [])[:200])
+    why = explain_problems(script)
+    add("explains_why", "Narration explains why or how, with specifics", not why, "; ".join(why)[:200] or "causal links and specifics present")
 
     prem = script.get("premium")
     if prem:

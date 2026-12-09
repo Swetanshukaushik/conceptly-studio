@@ -211,6 +211,9 @@
       </button>
     </div>
 
+    <!-- Spend and queue health -->
+    <div id="spend_panel" class="glass rounded-2xl px-5 py-3 mb-4 text-xs text-slate-300 flex flex-wrap items-center gap-x-6 gap-y-1"></div>
+
     <!-- Active Reel Jobs & Gates Container -->
     <div class="glass rounded-2xl overflow-hidden space-y-4 p-5 sm:p-6">
       <!-- Section Title, Subtitle & View Mode Toggle -->
@@ -225,11 +228,11 @@
         <div class="flex items-center space-x-2">
           <!-- View Mode Toggle -->
           <div class="flex items-center p-1 bg-brand-card rounded-xl border border-brand-border text-xs">
-            <button id="view_grouped_btn" onclick="setViewMode('grouped')" class="px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1.5 bg-blue-600 text-white transition shadow">
+            <button id="view_grouped_btn" onclick="setViewMode('grouped')" class="px-3 py-1.5 rounded-lg text-xs font-medium flex items-center space-x-1.5 text-slate-400 hover:text-white transition">
               <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
               <span>Grouped</span>
             </button>
-            <button id="view_table_btn" onclick="setViewMode('table')" class="px-3 py-1.5 rounded-lg text-xs font-medium flex items-center space-x-1.5 text-slate-400 hover:text-white transition">
+            <button id="view_table_btn" onclick="setViewMode('table')" class="px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1.5 bg-blue-600 text-white transition shadow">
               <i data-lucide="table" class="w-3.5 h-3.5"></i>
               <span>Table</span>
             </button>
@@ -295,12 +298,12 @@
       </div>
 
       <!-- Main Display Area: Grouped View (Default) -->
-      <div id="groupedViewContainer" class="space-y-6 pt-2">
+      <div id="groupedViewContainer" class="hidden space-y-6 pt-2">
         <!-- Rendered by renderGroupedView() -->
       </div>
 
       <!-- Table View (Hidden by default, toggled via switcher) -->
-      <div id="tableViewContainer" class="hidden overflow-x-auto rounded-xl border border-brand-border">
+      <div id="tableViewContainer" class="overflow-x-auto rounded-xl border border-brand-border">
         <table class="w-full text-left text-sm">
           <thead class="bg-brand-card/70 text-xs text-slate-400 uppercase tracking-wider border-b border-brand-border font-mono">
             <tr>
@@ -323,30 +326,63 @@
   </main>
 
   <!-- MODAL 1: Create New Reel -->
-  <div id="createModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
-    <div class="glass max-w-2xl w-full rounded-2xl overflow-hidden shadow-2xl">
-      <div class="p-5 border-b border-brand-border flex items-center justify-between">
-        <div class="flex items-center space-x-2.5">
-          <div class="w-8 h-8 rounded-lg bg-blue-600/20 text-blue-400 border border-blue-500/30 flex items-center justify-center font-bold">
-            ⚡
-          </div>
+  <div id="createModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden z-50 flex items-center justify-center p-3 sm:p-4">
+    <div class="glass max-w-3xl w-full rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-[94vh]">
+      <div class="px-5 py-4 border-b border-brand-border flex items-center justify-between shrink-0">
+        <div class="flex items-center space-x-3">
+          <div class="w-9 h-9 rounded-xl bg-blue-600/20 text-blue-400 border border-blue-500/30 flex items-center justify-center font-bold">⚡</div>
           <div>
-            <h3 class="font-bold text-lg text-white">Launch New Reel Generator</h3>
-            <p class="text-[11px] text-slate-400">Autonomous curriculum ingestion, blueprint scripting, and video synthesis</p>
+            <h3 class="font-bold text-base text-white leading-tight">New reel</h3>
+            <p class="text-[11px] text-slate-400">Pick a topic and a quality tier. The studio writes, designs, voices and renders it.</p>
           </div>
         </div>
-        <button onclick="closeModal('createModal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button type="button" onclick="closeModal('createModal')" class="p-1 text-slate-400 hover:text-white" aria-label="Close"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <form onsubmit="handleCreateJob(event)" class="p-5 space-y-4">
-        
-        <!-- Tier selector (rendered from config/tiers.json via /api/reels/system/config-status) -->
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider">Generation Tier</label>
-            <button type="button" onclick="closeModal('createModal'); openModal('pricingModal')" class="text-[10px] text-slate-400 hover:text-white hover:underline">Compare tiers &rarr;</button>
-          </div>
-          <div id="tierSelector" class="grid grid-cols-1 sm:grid-cols-3 gap-2 p-1.5 bg-brand-dark rounded-xl border border-brand-border"></div>
 
+      <form onsubmit="handleCreateJob(event)" class="flex flex-col flex-1 min-h-0">
+        <div class="p-5 space-y-5 overflow-y-auto flex-1 min-h-0">
+
+          <!-- 1. What is it about -->
+          <section class="space-y-3">
+            <div class="flex items-center space-x-2"><span class="w-5 h-5 rounded-full bg-blue-600/30 text-blue-300 text-[10px] font-bold flex items-center justify-center">1</span><h4 class="text-xs font-semibold text-slate-200 uppercase tracking-wider">Topic</h4></div>
+            <input type="text" id="topic_title" placeholder="e.g. The Sinking of the Titanic, Projectile Motion, How DNA is copied" value="" required autocomplete="off"
+                   class="w-full bg-brand-card border border-brand-border rounded-xl px-4 py-3 text-base focus:border-brand-cobalt focus:outline-none">
+            <textarea id="custom_prompt" rows="3" maxlength="1500" placeholder="Optional: key points to cover (one per line). The writer uses them as guidance and leaves out anything that is wrong."
+                      class="w-full bg-brand-card border border-brand-border rounded-xl px-4 py-2 text-sm focus:border-brand-cobalt focus:outline-none"></textarea>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="subject" class="block text-[11px] font-medium text-slate-400 mb-1">Subject</label>
+                <input type="text" id="subject" value="Physics" required list="subjectSuggestions" class="w-full bg-brand-card border border-brand-border rounded-lg px-3 py-2 text-sm focus:border-brand-cobalt focus:outline-none">
+                <datalist id="subjectSuggestions"><option value="Physics"><option value="Chemistry"><option value="Mathematics"><option value="Biology"><option value="History"><option value="Polity & History"><option value="Science"></datalist>
+              </div>
+              <div>
+                <label for="exam_type" class="block text-[11px] font-medium text-slate-400 mb-1">Exam track</label>
+                <select id="exam_type" onchange="onExamTypeChanged()" class="w-full bg-brand-card border border-brand-border rounded-lg px-3 py-2 text-sm focus:border-brand-cobalt focus:outline-none">
+                  <option value="SCHOOL">NCERT (School)</option>
+                  <option value="IIT_JEE">IIT-JEE (Advanced)</option>
+                  <option value="NEET">NEET (Medical)</option>
+                  <option value="UPSC">UPSC Civil Services</option>
+                </select>
+              </div>
+              <div>
+                <label for="class_level" class="block text-[11px] font-medium text-slate-400 mb-1">Class level</label>
+                <select id="class_level" class="w-full bg-brand-card border border-brand-border rounded-lg px-3 py-2 text-sm focus:border-brand-cobalt focus:outline-none">
+                  <option value="9">Class 9</option>
+                  <option value="10">Class 10</option>
+                  <option value="11">Class 11</option>
+                  <option value="12">Class 12</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Quality tier (rendered from config/tiers.json via /api/reels/system/config-status) -->
+          <section class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-2"><span class="w-5 h-5 rounded-full bg-blue-600/30 text-blue-300 text-[10px] font-bold flex items-center justify-center">2</span><h4 class="text-xs font-semibold text-slate-200 uppercase tracking-wider">Quality tier</h4></div>
+              <button type="button" onclick="closeModal('createModal'); openModal('pricingModal')" class="text-[11px] text-slate-400 hover:text-white hover:underline">Compare tiers &rarr;</button>
+            </div>
+            <div id="tierSelector" class="grid grid-cols-2 sm:grid-cols-4 gap-2 p-1.5 bg-brand-dark rounded-xl border border-brand-border"></div>
           <div id="create_tier_info_banner" class="mt-2.5 p-2.5 rounded-xl bg-brand-card/70 border border-brand-border flex items-center justify-between text-xs transition">
             <div class="flex items-center space-x-2.5 overflow-hidden">
               <span id="tier_info_icon" class="text-lg shrink-0">⚡</span>
@@ -360,39 +396,15 @@
             </div>
             <button id="tier_info_btn" type="button" onclick="openApiKeyModal()" class="shrink-0 ml-3 px-2.5 py-1 text-[11px] font-bold rounded-lg border transition">Key Setup</button>
           </div>
-        </div>
+          </section>
 
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1">Exam Track</label>
-            <select id="exam_type" onchange="onExamTypeChanged()" class="w-full bg-brand-card border border-brand-border rounded-lg px-3 py-2 text-sm focus:border-brand-cobalt focus:outline-none">
-              <option value="SCHOOL">NCERT (School)</option>
-              <option value="IIT_JEE">IIT-JEE (Advanced)</option>
-              <option value="NEET">NEET (Medical)</option>
-              <option value="UPSC">UPSC Civil Services</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1">Class Level</label>
-            <select id="class_level" class="w-full bg-brand-card border border-brand-border rounded-lg px-3 py-2 text-sm focus:border-brand-cobalt focus:outline-none">
-              <option value="9">Class 9</option>
-              <option value="10">Class 10</option>
-              <option value="11">Class 11</option>
-              <option value="12">Class 12</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1">Subject</label>
-          <input type="text" id="subject" value="Physics" required class="w-full bg-brand-card border border-brand-border rounded-lg px-3 py-2 text-sm focus:border-brand-cobalt focus:outline-none">
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1">Topic Title</label>
-          <input type="text" id="topic_title" placeholder="e.g. Projectile Motion" value="" required class="w-full bg-brand-card border border-brand-border rounded-lg px-3 py-2 text-sm focus:border-brand-cobalt focus:outline-none">
-        </div>
-
+          <!-- 3. Optional settings, collapsed: the defaults are right for most reels -->
+          <details class="group rounded-xl border border-brand-border bg-brand-dark/40">
+            <summary class="flex items-center justify-between cursor-pointer select-none px-4 py-3 list-none">
+              <div class="flex items-center space-x-2"><span class="w-5 h-5 rounded-full bg-slate-700/60 text-slate-300 text-[10px] font-bold flex items-center justify-center">3</span><h4 class="text-xs font-semibold text-slate-200 uppercase tracking-wider">Advanced</h4><span id="advanced_summary" class="text-[11px] text-slate-400 normal-case font-normal">Script engine: Auto · Teacher: Auto</span></div>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition group-open:rotate-180"></i>
+            </summary>
+            <div class="px-4 pb-4 space-y-4">
         <!-- Script Generator Engine Selector -->
         <div class="p-3 bg-brand-dark/80 rounded-xl border border-brand-border space-y-2">
           <div class="flex items-center justify-between">
@@ -481,12 +493,19 @@
           </div>
         </div>
 
-        <div class="pt-2 flex justify-end space-x-3">
-          <button type="button" onclick="closeModal('createModal')" class="px-4 py-2 text-sm text-slate-400 hover:text-white">Cancel</button>
-          <button type="submit" class="px-5 py-2 text-sm font-medium bg-brand-cobalt hover:bg-blue-600 rounded-lg text-white shadow-lg shadow-brand-cobalt/30 transition flex items-center space-x-2">
-            <span>Launch Reel Production</span>
-            <i data-lucide="sparkles" class="w-4 h-4"></i>
-          </button>
+            </div>
+          </details>
+        </div>
+
+        <div class="shrink-0 px-5 py-3 flex items-center justify-between gap-3 bg-slate-900/95 border-t border-brand-border">
+          <div class="min-w-0 text-[11px] text-slate-400 truncate"><span id="create_cost_hint">Estimated cost: $0.00</span><span class="hidden sm:inline"> · 30–70 s vertical reel</span></div>
+          <div class="flex items-center space-x-3 shrink-0">
+            <button type="button" onclick="closeModal('createModal')" class="px-4 py-2 text-sm text-slate-400 hover:text-white">Cancel</button>
+            <button type="submit" class="px-5 py-2 text-sm font-medium bg-brand-cobalt hover:bg-blue-600 rounded-lg text-white shadow-lg shadow-brand-cobalt/30 transition flex items-center space-x-2">
+              <span>Create reel</span>
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </button>
+          </div>
         </div>
       </form>
     </div>
@@ -558,6 +577,7 @@
             <span class="text-[11px] text-slate-400">💡 Edit prompts or camera motion, then click Re-roll to preview new visuals</span>
           </div>
 
+          <div id="g1_clips_panel" class="hidden mb-3 p-3 bg-brand-card/70 rounded-xl border border-brand-border text-xs text-slate-300"></div>
           <div id="g1_storyboard_grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             <!-- Dynamically populated with scene cards -->
           </div>
@@ -1331,12 +1351,15 @@
     let selectedSubject = "ALL";
     let selectedStatus = "ALL";
     let selectedTier = "ALL";
-    let currentViewMode = "grouped"; // 'grouped' or 'table'
+    let currentViewMode = "table"; // 'grouped' or 'table'; table is the default
     let collapsedSubjects = {};
 
     async function init() {
       initTheme();
       lucide.createIcons();
+      let savedView = "table";
+      try { savedView = localStorage.getItem("viewMode") || "table"; } catch (e) {}
+      setViewMode(savedView === "grouped" ? "grouped" : "table");
       if (!currentToken) {
         await loginDefaultAdmin();
       } else {
@@ -1358,7 +1381,32 @@
       await fetchAvatars();
       initTierSelectors();
       await fetchJobs();
+      loadSpend();
       setInterval(fetchJobs, 4000);
+      setInterval(loadSpend, 30000);
+    }
+
+    async function loadSpend() {
+      const el = document.getElementById("spend_panel");
+      if (!el || !currentToken) return;
+      try {
+        const res = await fetch("/api/reels/system/spend", { headers: { "Authorization": `Bearer ${currentToken}` } });
+        if (!res.ok) return;
+        const r = await res.json();
+        const warn = (on) => on ? "text-amber-400 font-semibold" : "text-slate-200";
+        const brk = r.breaker && r.breaker.open
+          ? `<span class="text-red-400 font-semibold">Queue paused (${r.breaker.klass}): ${r.breaker.reason} <button class="underline ml-1" onclick="resetBreaker()">Resume</button></span>`
+          : (r.can_start && !r.can_start.ok ? `<span class="text-amber-400 font-semibold">Waiting: ${r.can_start.why}</span>` : `<span class="text-emerald-400">Queue running</span>`);
+        el.innerHTML = `<span class="text-slate-400 uppercase tracking-wider font-mono">Spend</span>
+          <span>Today <b class="${warn(r.daily_alert)}">$${r.today_usd.toFixed(2)}</b> / $${r.daily_cap_usd.toFixed(0)}</span>
+          <span>7 days <b class="text-slate-200">$${r.week_usd.toFixed(2)}</b></span>
+          <span>Month <b class="${warn(r.monthly_alert)}">$${r.month_usd.toFixed(2)}</b> / $${r.monthly_cap_usd.toFixed(0)}</span>${brk}`;
+      } catch (e) {}
+    }
+
+    async function resetBreaker() {
+      await fetch("/api/reels/system/breaker/reset", { method: "POST", headers: { "Authorization": `Bearer ${currentToken}` } });
+      loadSpend();
     }
 
     function initTierSelectors() {
@@ -1468,6 +1516,7 @@
       emerald: { border: "has-[:checked]:border-emerald-500", text: "text-emerald-400", chip: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30", btn: "bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border-emerald-500/30", box: "border-emerald-500/30" },
       blue:    { border: "has-[:checked]:border-blue-500",    text: "text-blue-400",    chip: "bg-blue-500/10 text-blue-400 border-blue-500/30",       btn: "bg-blue-500/10 hover:bg-blue-500/20 text-blue-300 border-blue-500/30",       box: "border-blue-500/30" },
       amber:   { border: "has-[:checked]:border-amber-400",   text: "text-amber-400",   chip: "bg-amber-500/10 text-amber-400 border-amber-500/30",     btn: "bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border-amber-500/30",   box: "border-amber-500/30" },
+      violet:  { border: "has-[:checked]:border-violet-500",  text: "text-violet-400",  chip: "bg-violet-500/10 text-violet-400 border-violet-500/30",  btn: "bg-violet-500/10 hover:bg-violet-500/20 text-violet-300 border-violet-500/30", box: "border-violet-500/30" },
     };
 
     function tierList() { return (systemConfig && systemConfig.tier_catalog) ? systemConfig.tier_catalog.tiers : []; }
@@ -1508,7 +1557,7 @@
         sel.innerHTML = list.map(t => {
           const a = TIER_ACCENT[t.accent] || TIER_ACCENT.emerald;
           const locked = t.status !== "available";
-          return `<label class="relative flex flex-col justify-between p-2.5 rounded-xl transition border border-transparent has-[:checked]:bg-brand-card ${a.border} text-center ${locked ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer hover:border-brand-border/80'}">
+          return `<label class="relative flex flex-col justify-between p-2.5 rounded-xl transition border border-transparent has-[:checked]:bg-brand-card ${a.border} text-center min-h-[96px] ${locked ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer hover:border-brand-border/80'}">
             <input type="radio" name="generation_tier" value="${t.key}" ${t.key === chosen && !locked ? 'checked' : ''} ${locked ? 'disabled' : ''} class="hidden">
             <div class="text-xl mb-0.5">${t.icon}</div>
             <div class="text-xs font-bold text-white">${t.label}</div>
@@ -1589,6 +1638,18 @@
         ? "shrink-0 ml-3 px-2.5 py-1 text-[11px] font-bold rounded-lg border transition bg-emerald-500/10 text-emerald-300 border-emerald-500/30"
         : "shrink-0 ml-3 px-2.5 py-1 text-[11px] font-bold rounded-lg border transition bg-rose-500/20 text-rose-300 border-rose-500/40 hover:bg-rose-500/30";
       btnEl.innerHTML = isEnabled ? "✓ Ready" : "Configure Key &rarr;";
+      const hint = document.getElementById("create_cost_hint");
+      if (hint) hint.textContent = `${t.label}: ${t.price_label} per reel`;
+    }
+
+    function updateAdvancedSummary() {
+      const el = document.getElementById("advanced_summary");
+      if (!el) return;
+      const eng = document.querySelector('input[name="script_generator"]:checked');
+      const av = document.getElementById("avatar_id");
+      const engLabel = {AUTO: "Auto", GEMINI: "Gemini", OPENAI: "OpenAI"}[eng ? eng.value : "AUTO"] || "Auto";
+      const avLabel = av && av.value !== "AUTO" ? av.options[av.selectedIndex].text.replace(/^\S+\s/, "").split(" (")[0] : "Auto";
+      el.textContent = `Script engine: ${engLabel} · Teacher: ${avLabel}`;
     }
 
     function selectTierAndOpen(tierKey) {
@@ -1609,7 +1670,7 @@
     function getTierBadgeHtml(tier) {
       const key = resolveTierKey(tier);
       const t = tierList().find(x => x.key === key);
-      const a = TIER_ACCENT[(t && t.accent) || "emerald"];
+      const a = TIER_ACCENT[(t && t.accent) || "emerald"] || TIER_ACCENT.emerald;   // a tier with a colour the page does not know still gets a badge
       const label = t ? `${t.icon} ${t.label}` : "⚡ Free";
       return `<span class="px-2 py-0.5 text-[10px] font-bold rounded-md border ${a.chip}">${label}</span>`;
     }
@@ -2084,6 +2145,7 @@
 
     function setViewMode(mode) {
       currentViewMode = mode;
+      try { localStorage.setItem("viewMode", mode); } catch (e) {}
       const groupedBtn = document.getElementById("view_grouped_btn");
       const tableBtn = document.getElementById("view_table_btn");
       const groupedContainer = document.getElementById("groupedViewContainer");
@@ -2345,6 +2407,9 @@
           actionBtn = `<button onclick="openGate3Modal('${j.id}')" class="px-3 py-1 text-xs font-medium bg-brand-card hover:bg-slate-800 text-slate-300 rounded-lg border border-brand-border transition">View Reel</button>`;
         } else if (j.status === "PROCESSING") {
           statusBadge = `<span class="px-2.5 py-1 text-xs font-medium rounded-full bg-indigo-500/20 text-indigo-400 animate-pulse">Rendering Video...</span>`;
+        } else if (j.status === "FAILED") {
+          statusBadge = `<span class="px-2.5 py-1 text-xs font-bold rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30" title="${(j.error_message || '').replace(/"/g, "'")}">Failed</span>`;
+          actionBtn = `<button onclick="retryJob('${j.id}')" class="px-3 py-1 text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white rounded-lg transition" title="Resumes at the failed stage and keeps the work already done">Retry</button>`;
         }
 
         const tierBadge = getTierBadgeHtml(j.generation_tier);
@@ -2394,6 +2459,7 @@
         class_level: parseInt(document.getElementById("class_level").value),
         subject: document.getElementById("subject").value,
         generation_tier: tier,
+        custom_prompt: (document.getElementById("custom_prompt") || {}).value || null,
         script_generator: scriptGenerator,
         avatar_id: document.getElementById("avatar_id") ? document.getElementById("avatar_id").value : "AUTO"
       };
@@ -2540,11 +2606,14 @@
                   <i data-lucide="refresh-cw" class="w-3 h-3 text-brand-amber"></i>
                   <span>Re-roll</span>
                 </button>
+                ${((s.premium && s.premium.clips && (s.premium.clips.beats || []).some(b => b.beat === scene.scene_number)) || (s.premium && s.premium.per_beat && s.premium.per_beat[scene.scene_number] && s.premium.per_beat[scene.scene_number].clip)) ? `<button type="button" onclick="regenerateClip(${scene.scene_number})" title="Pays for one new clip for this scene (about $${((s.premium.clips && s.premium.clips.estimate_usd) ? s.premium.clips.estimate_usd / Math.max(1, s.premium.clips.planned) : 0.85).toFixed(2)})" class="py-1.5 px-2 text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg text-slate-200">New clip</button>` : ''}
               </div>
             </div>
           `;
         }).join('');
       }
+
+      renderClipsPanel(s);
 
       // 2. Populate Screenplay Acts Container
       const actsContainer = document.getElementById("g1_acts_container");
@@ -2684,6 +2753,55 @@
       switchGate1Tab(scenes.length > 0 ? 'storyboard' : 'script');
       lucide.createIcons();
       openModal("gate1Modal");
+    }
+
+    function renderClipsPanel(s) {
+      const el = document.getElementById("g1_clips_panel");
+      if (!el) return;
+      const c = s.premium && s.premium.clips;
+      if (!c) { el.classList.add("hidden"); return; }
+      el.classList.remove("hidden");
+      const spent = (s.premium.cost && s.premium.cost.spent_usd) || 0;
+      if (c.held && !c.planned) {
+        el.innerHTML = `<div class="font-bold text-white mb-1">No video clips planned</div><div>No beat was long and plain enough to need a clip, so this reel stays on pictures. Spent so far: $${spent.toFixed(3)}.</div>`;
+      } else if (c.held) {
+        const beats = (c.beats || []).map(b => `<li>Scene ${b.beat}: ${b.motion}${b.camera ? ' (camera: ' + b.camera + ')' : ''}</li>`).join("");
+        el.innerHTML = `<div class="font-bold text-white mb-1">Video clips are on hold — nothing has been paid for yet</div>
+          <div class="mb-2">Spent so far: $${spent.toFixed(3)}. Making ${c.planned} clips is expected to cost about $${(c.estimate_usd || 0).toFixed(2)}. Review the pictures first; a clip is made from the accepted picture.</div>
+          <ul class="list-disc ml-4 mb-2 text-slate-400">${beats}</ul>
+          <button type="button" id="g1_clips_btn" onclick="approveClips(${c.estimate_usd || 0})" class="px-3 py-1.5 font-semibold bg-brand-amber text-slate-900 rounded-lg">Make ${c.planned} clips (~$${(c.estimate_usd || 0).toFixed(2)})</button>`;
+      } else {
+        el.innerHTML = `<span class="font-bold text-white">${c.made} of ${c.planned} video clips made</span> • clips cost $${(c.cost_usd || 0).toFixed(2)} • total spend $${spent.toFixed(3)}${(c.notes || []).length ? '<ul class="list-disc ml-4 mt-1 text-slate-400">' + c.notes.map(n => `<li>${n}</li>`).join("") + '</ul>' : ''}`;
+      }
+    }
+
+    async function _clipCall(url, body, btn) {
+      const orig = btn ? btn.innerHTML : "";
+      if (btn) { btn.disabled = true; btn.innerText = "Making clips... (about a minute each)"; }
+      try {
+        const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": `Bearer ${currentToken}` }, body: JSON.stringify(body) });
+        const out = await res.json();
+        if (!res.ok) { alert("Clip request failed: " + (out.detail || "Server error")); return; }
+        await openGate1Modal(activeJob.id);   // reloads the job and redraws the storyboard with the new clips
+      } catch (err) {
+        alert("Request failed: " + err);
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerHTML = orig; }
+      }
+    }
+
+    function approveClips(estimate) {
+      if (!activeJob) return;
+      if (!confirm(`Make the planned clips now? Expected cost about $${estimate.toFixed(2)} (capped). Earlier pictures and voice are not paid for again.`)) return;
+      _clipCall(`/api/reels/${activeJob.id}/clips`, { confirm_usd: estimate }, document.getElementById("g1_clips_btn"));
+    }
+
+    function regenerateClip(sceneNum) {
+      if (!activeJob) return;
+      const c = (activeJob.script_data.premium || {}).clips || {};
+      const est = c.estimate_usd ? c.estimate_usd / Math.max(1, c.planned) : 0.85;
+      if (!confirm(`Make one new clip for scene ${sceneNum}? Expected cost about $${est.toFixed(2)}. Other clips are untouched.`)) return;
+      _clipCall(`/api/reels/${activeJob.id}/scenes/${sceneNum}/clip`, { confirm_usd: est, force: true }, null);
     }
 
     async function regenerateScene(sceneNum) {
@@ -2889,6 +3007,10 @@
       openModal("createModal"); 
       updateTierBanner();
       onAvatarSelectionChange();
+      updateAdvancedSummary();
+      document.querySelectorAll('input[name="script_generator"]').forEach(r => r.onchange = updateAdvancedSummary);
+      document.getElementById("avatar_id").addEventListener("change", updateAdvancedSummary);
+      setTimeout(() => { const t = document.getElementById("topic_title"); if (t) t.focus(); }, 50);
     }
     function openPricingModal() { 
       checkApiConfiguration();

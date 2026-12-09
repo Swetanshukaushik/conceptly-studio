@@ -29,6 +29,7 @@ class ReelJob(Base):
     subject = Column(String(100), nullable=False)
     topic_title = Column(String(255), nullable=False)
     topic_id = Column(String(100), nullable=True)  # Conceptly Core UUID
+    custom_prompt = Column(Text, nullable=True)  # creator's key points for the script (optional)
     
     # Pipeline Status & Gating
     # Statuses: PENDING -> GATE_1_READY -> GATE_1_APPROVED -> GATE_2_READY -> GATE_2_APPROVED -> PROCESSING -> GATE_3_READY -> PUBLISHED | FAILED
@@ -76,3 +77,24 @@ class ReelArtifact(Base):
     created_at = Column(DateTime, default=datetime.utcnow)
     
     job = relationship("ReelJob", back_populates="artifacts")
+
+
+class QueuedTask(Base):
+    """One unit of pipeline work (a stage of a reel). Survives a server restart: a task that was running when the process died is found by its expired lease and run again,
+    and every stage resumes from its saved checkpoints, so nothing finished is paid for twice."""
+    __tablename__ = "queued_tasks"
+
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    job_id = Column(String(36), ForeignKey("reel_jobs.id"), index=True, nullable=False)
+    task = Column(String(40), nullable=False)          # end_to_end | stage1 | stage2 | stage3
+    args = Column(Text, nullable=True)                 # JSON
+    state = Column(String(20), default="queued", index=True)   # queued | running | done | failed
+    attempts = Column(Integer, default=0)
+    max_attempts = Column(Integer, default=3)
+    run_after = Column(DateTime, default=datetime.utcnow)
+    lease_until = Column(DateTime, nullable=True)
+    worker = Column(String(60), nullable=True)
+    error_class = Column(String(20), nullable=True)    # quota | provider | validation | bug
+    error = Column(Text, nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)

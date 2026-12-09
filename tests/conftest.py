@@ -24,3 +24,18 @@ def pytest_collection_modifyitems(config, items):
     for item in items:
         if "live" in item.keywords:
             item.add_marker(skip)
+
+
+@pytest.fixture(autouse=True)
+def _keep_test_renders_out_of_the_reels_library(monkeypatch):
+    """The reels library holds real renders for review; no test may add to it."""
+    from src.pipeline.orchestrator import PipelineOrchestrator
+    monkeypatch.setattr(PipelineOrchestrator, "_archive_reel", staticmethod(lambda *a, **k: None))
+
+
+@pytest.fixture(scope="session", autouse=True)
+def _database_has_the_current_columns():
+    """Tests that write job rows directly need a database that has every column the models define (the app does this at startup)."""
+    from src.database.session import ensure_columns
+    from src.models import entities  # noqa: F401  registers the models
+    ensure_columns()

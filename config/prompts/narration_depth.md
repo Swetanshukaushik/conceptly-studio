@@ -1,0 +1,13 @@
+Explanation depth (applies to every topic, most of all "why did X happen" and "how does X work"):
+- By the last line the viewer must be able to explain the answer to someone else. A narration that only describes the topic fails.
+- Give the actual causes or steps, each as a specific link in a chain ("because A, B happened; because B, C"). Name the real actors, places, dates, numbers, quantities or mechanisms. Never use filler such as "tensions rose", "things changed", "a powerful force", "led to a conflict".
+- Each beat adds one new concrete fact that the next beat builds on. No beat may repeat a point already made.
+- For a historical cause: state who wanted what, what they did about it, and what that made possible. For a mechanism: state what moves or changes, what drives it, and what results.
+- Spend the first beat on the hook, then at least three beats on distinct causes or steps, then one beat on the outcome in specific terms (what ended, what began, by how much).
+- Use only facts you are confident are true; when a number is disputed say "about" or leave it out.
+- Say why each step happens, not only that it happens: name the driving force or reason behind it (a difference in concentration, a pull, a pressure, a motive, a rule) in the same beat, in the form "X happens because Y" or "Y makes X happen".
+- If the opening beat asks "how" or "why", a later beat must answer that question plainly in one sentence, and the last beat must restate the answer as the takeaway. Do not leave the opening question hanging.
+- Include the one point that separates the real mechanism from the common wrong picture (for example why something does not fade, stop or go the other way), stated as a cause.
+- Across the whole narration use at least four explicit cause words (because, so, which forces, which makes, therefore).
+- Separate what starts a process from what keeps it going. If the process continues without a continuing cause (inertia, momentum, stored energy, a balance of forces), say so plainly, and never describe it as continuously driven or powered. Do not name a cause that your own explanation shows is not the real one.
+- End on the takeaway sentence itself. A quiz invitation, if any, is at most four words added to that sentence, never a sentence or a beat of its own, and never praise such as "test your mastery".

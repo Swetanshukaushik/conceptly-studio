@@ -1,0 +1,185 @@
+{
+ "note": "The fixed topic set every engine change is measured on. Do not edit casually: a changed set breaks comparison with the baseline.",
+ "topics": [
+  {
+   "id": "phy1",
+   "subject": "Physics",
+   "class_level": 12,
+   "topic": "Electric Charges and Fields"
+  },
+  {
+   "id": "phy2",
+   "subject": "Physics",
+   "class_level": 12,
+   "topic": "Electrostatic Potential and Capacitance"
+  },
+  {
+   "id": "phy3",
+   "subject": "Physics",
+   "class_level": 12,
+   "topic": "Moving Charges and Magnetism"
+  },
+  {
+   "id": "phy4",
+   "subject": "Physics",
+   "class_level": 12,
+   "topic": "Electromagnetic Induction"
+  },
+  {
+   "id": "phy5",
+   "subject": "Physics",
+   "class_level": 12,
+   "topic": "Ray Optics and Optical Instruments"
+  },
+  {
+   "id": "phy6",
+   "subject": "Physics",
+   "class_level": 12,
+   "topic": "Dual Nature of Radiation and Matter"
+  },
+  {
+   "id": "che1",
+   "subject": "Chemistry",
+   "class_level": 12,
+   "topic": "Electrochemistry"
+  },
+  {
+   "id": "che2",
+   "subject": "Chemistry",
+   "class_level": 12,
+   "topic": "Chemical Kinetics"
+  },
+  {
+   "id": "che3",
+   "subject": "Chemistry",
+   "class_level": 12,
+   "topic": "Coordination Compounds"
+  },
+  {
+   "id": "che4",
+   "subject": "Chemistry",
+   "class_level": 12,
+   "topic": "Haloalkanes and Haloarenes"
+  },
+  {
+   "id": "che5",
+   "subject": "Chemistry",
+   "class_level": 12,
+   "topic": "Aldehydes, Ketones and Carboxylic Acids"
+  },
+  {
+   "id": "che6",
+   "subject": "Chemistry",
+   "class_level": 12,
+   "topic": "Biomolecules"
+  },
+  {
+   "id": "mat1",
+   "subject": "Mathematics",
+   "class_level": 12,
+   "topic": "Relations and Functions"
+  },
+  {
+   "id": "mat2",
+   "subject": "Mathematics",
+   "class_level": 12,
+   "topic": "Inverse Trigonometric Functions"
+  },
+  {
+   "id": "mat3",
+   "subject": "Mathematics",
+   "class_level": 12,
+   "topic": "Matrices"
+  },
+  {
+   "id": "mat4",
+   "subject": "Mathematics",
+   "class_level": 12,
+   "topic": "Determinants"
+  },
+  {
+   "id": "mat5",
+   "subject": "Mathematics",
+   "class_level": 12,
+   "topic": "Continuity and Differentiability"
+  },
+  {
+   "id": "mat6",
+   "subject": "Mathematics",
+   "class_level": 12,
+   "topic": "Applications of Derivatives"
+  },
+  {
+   "id": "bio1",
+   "subject": "Biology",
+   "class_level": 10,
+   "topic": "How a neuron fires"
+  },
+  {
+   "id": "bio2",
+   "subject": "Biology",
+   "class_level": 10,
+   "topic": "How the human heart pumps blood"
+  },
+  {
+   "id": "bio3",
+   "subject": "Biology",
+   "class_level": 10,
+   "topic": "How DNA is copied"
+  },
+  {
+   "id": "bio4",
+   "subject": "Biology",
+   "class_level": 10,
+   "topic": "Photosynthesis"
+  },
+  {
+   "id": "bio5",
+   "subject": "Biology",
+   "class_level": 10,
+   "topic": "How vaccines train the immune system"
+  },
+  {
+   "id": "bio6",
+   "subject": "Biology",
+   "class_level": 10,
+   "topic": "Mendel's laws of inheritance"
+  },
+  {
+   "id": "his1",
+   "subject": "History",
+   "class_level": 10,
+   "topic": "The Salt March"
+  },
+  {
+   "id": "his2",
+   "subject": "History",
+   "class_level": 10,
+   "topic": "The Revolt of 1857"
+  },
+  {
+   "id": "his3",
+   "subject": "History",
+   "class_level": 10,
+   "topic": "How the Indian Constitution was drafted"
+  },
+  {
+   "id": "his4",
+   "subject": "History",
+   "class_level": 10,
+   "topic": "The Battle of Plassey"
+  },
+  {
+   "id": "his5",
+   "subject": "History",
+   "class_level": 10,
+   "topic": "The French Revolution"
+  },
+  {
+   "id": "his6",
+   "subject": "History",
+   "class_level": 10,
+   "topic": "Why the Mughal Empire declined"
+  }
+ ]
+}

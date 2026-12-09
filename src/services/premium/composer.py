@@ -51,7 +51,9 @@ def compose_scene(shot: Any, still: Dict[str, Any], beat: Dict[str, Any], backdr
                "appear": {"at": 0, "duration": 0.5, "style": "fade"}}
         clip = still.get("clip")
         if clip:   # frame sequence played by the renderer; the still stays as the first frame and the fallback
-            obj.update({"frames": clip["dir"], "frame_count": clip["count"], "frame_fps": clip["fps"]})
+            clip_len, beat_len = clip["count"] / clip["fps"], float(beat.get("seconds") or 0)
+            slow = min(max(1.0, beat_len / clip_len), float(cfg["clips"]["max_stretch"])) if clip_len > 0 else 1.0   # a clip a little shorter than its beat is slowed to fit, never past max_stretch
+            obj.update({"frames": clip["dir"], "frame_count": clip["count"], "frame_fps": round(clip["fps"] / slow, 3)})
         objects.append(obj)
     else:
         objects.append({"id": "glow_bg", "type": "glow", "color": "primary", "size": 14, "intensity": 0.6, "position": [0, 0, -1]})
@@ -69,6 +71,10 @@ def compose_scene(shot: Any, still: Dict[str, Any], beat: Dict[str, Any], backdr
         overlays.append({"kind": "title", "text": shot.title, "anchor": "top", "at": 0.3, "until": max(2.0, min(4.5, beat["seconds"] - 0.3))})
     if shot.pop_word:
         overlays.append({"kind": "pop", "word": shot.pop_word, "anchor": "center"})
+    if shot.formula:   # exact content is a card over the picture, never part of the generated image
+        overlays.append({"kind": "formula", "latex": shot.formula, **({"caption": shot.formula_caption} if shot.formula_caption else {}), "anchor": "lower", "at": 1.0})
+    if shot.stat_value:
+        overlays.append({"kind": "stat", "value": shot.stat_value, "label": shot.stat_label or "", "anchor": "upper", "at": 1.0})
     return {"beat": beat["beat"], "intent": shot.prompt[:140], "staging": f"{shot.shot_type} video clip, steady camera" if still.get("clip") else f"{shot.shot_type} still, camera {shot.motion.replace('_', ' ')}",
             "params": {}, "camera": camera_for("hold" if still.get("clip") else shot.motion), "objects": objects, "overlays": overlays, "floor": False}
 

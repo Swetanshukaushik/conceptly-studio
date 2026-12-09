@@ -198,13 +198,13 @@ def test_gemini_tts_writes_audio_charges_ledger_and_falls_back(tmp_path):
     assert seen.get("edge") and led2.spent == 0 and led2.reserved == 0
 
 
-def test_premium_tier_is_available_and_routes_only_supported_packs():
+def test_premium_tier_is_available_and_supports_every_subject():
     from src.services.tiers import require_available
     from src.services.config_loader import load_json
     t = require_available("premium")
     assert t["renderer"] == "studio3d" and t["scene_mode"] == "generated_stills"
     sup = load_json("premium.json")["supported_packs"]
-    assert "history_civics" in sup and "biology" in sup and "maths" not in sup and "physics" not in sup and "chemistry" not in sup
+    assert {"history_civics", "biology", "maths", "physics", "chemistry", "tech", "generic"} <= set(sup)   # Premium is generated imagery for every subject
 
 
 def _shots(n, **over):
@@ -322,3 +322,77 @@ def test_premium_beats_use_the_measured_voice_pace_and_writer_range():
 def Scene3DDirectorBeats(script, wps):
     from src.agents.scene3d_director import Scene3DDirector
     return Scene3DDirector.split_beats(script, wps=wps)
+
+
+def test_voice_is_chosen_by_tier(monkeypatch):
+    from src.core.config import settings
+    from src.engines.tts import tts_engine
+    from src.engines.tts.tts_engine import EdgeTTSEngine, GeminiTTSEngine, KokoroEngine, TTSFactory
+    from src.models.schemas import ReelGenerationTier as T
+    monkeypatch.setattr(settings, "GEMINI_API_KEY", "test-key")
+    monkeypatch.setattr(settings, "ELEVENLABS_API_KEY", "")
+    monkeypatch.setattr(KokoroEngine, "available", classmethod(lambda cls: True))
+    for tier in (T.FREE, T.TIER_1_FLASH):
+        assert isinstance(TTSFactory.get_engine(tier), KokoroEngine)   # free tiers use the local model
+    for tier in (T.PREMIUM, T.PREMIUM_VIDEO):
+        assert isinstance(TTSFactory.get_engine(tier), GeminiTTSEngine)   # paid tiers use the house voice
+    monkeypatch.setattr(KokoroEngine, "available", classmethod(lambda cls: False))
+    monkeypatch.setattr(settings, "GEMINI_API_KEY", "")
+    assert isinstance(TTSFactory.get_engine(T.FREE), EdgeTTSEngine)   # model not installed on this machine: Edge
+
+
+def test_local_voice_failure_falls_back_to_edge(monkeypatch, tmp_path):
+    from src.engines.tts import tts_engine
+    monkeypatch.setattr(tts_engine.EdgeTTSEngine, "synthesize", lambda self, text, path, **k: ["edge"])
+    eng = tts_engine.KokoroEngine()
+    monkeypatch.setattr("subprocess.run", lambda *a, **k: type("R", (), {"returncode": 1, "stderr": "boom", "stdout": ""})())
+    assert eng.synthesize("hello there", str(tmp_path / "a.wav")) == ["edge"]
+
+
+def test_visible_text_gets_extra_tries_and_is_never_kept(tmp_path):
+    seen = []
+    def judge(p, s, n):
+        seen.append(p); return {"score": 9, "has_text": True, "issues": []}
+    gw = _gw()
+    res, _ = _run(tmp_path, gw, judge=judge)   # no archive photo for these shots
+    per = res["premium"]["per_beat"]
+    dropped = [b for b, v in per.items() if "visible text" in (v.get("note") or "") or "visible text" in " ".join(v.get("issues") or [])]
+    assert dropped and all(per[b]["source"] == "none" and not per[b].get("score") for b in dropped)
+    assert not any(v["source"] == "generated" for v in per.values())
+    assert len(seen) > res["premium"]["shots"] * 2 - 1 or len(seen) == style.cfg()["max_images_per_reel"]   # more than one retry per shot
+    assert any(style.cfg()["judge"]["text_avoid"] in c.prompt for c in gw.image_provider.calls)
+
+
+def test_text_mentioned_in_issues_caps_the_score_even_without_the_flag():
+    v = stills.apply_text_rule({"score": 8, "issues": ["garbled labels on the diagram"]})
+    assert v["text"] and v["score"] <= style.cfg()["judge"]["text_score_cap"]
+    ok = stills.apply_text_rule({"score": 8, "issues": ["bottom edge gradient overlay"]})
+    assert not ok["text"] and ok["score"] == 8
+
+
+def test_named_person_shot_is_composed_without_a_face():
+    out = style.sanitize_prompt("Gandhi leading a crowd on the beach", ["Mahatma Gandhi"])
+    assert "Gandhi" not in out["prompt"] and "face not visible" in out["prompt"]
+    assert "face not visible" not in style.sanitize_prompt("a crowd on a beach", [])["prompt"]
+
+
+def test_long_article_keeps_the_paragraphs_the_narration_is_about():
+    filler = "\n\n".join(f"Section {i} discusses unrelated background material about history and geography number {i}. " * 12 for i in range(40))
+    key = "Myelin sheath speeds the action potential along the axon to roughly one hundred metres per second."
+    text = "A neuron is a cell that transmits signals.\n\n" + filler + "\n\n" + key + "\n\n" + filler
+    out = facts.select_passages(text, "The myelin sheath makes the action potential travel faster along the axon.", 3000)
+    assert len(out) <= 3000 and "Myelin sheath speeds" in out and out.startswith("A neuron is a cell")
+    assert facts.select_passages("short text", "anything", 3000) == "short text"
+
+
+def test_a_near_identical_description_in_the_same_style_reuses_an_accepted_picture_but_a_different_one_does_not(tmp_path):
+    from src.services.media.cache import ImageCache
+    c = ImageCache(str(tmp_path))
+    style_a = "STYLE A. "; shot1 = "A glowing neuron cell with branching dendrites in neutral space, soft light"
+    c.put("m", style_a + shot1, b"img1", "image/png", 8.0, shot1)
+    near = "A glowing neuron cell with branching dendrites, neutral space, soft light"
+    assert c.get_similar("m", style_a + near, near, 0.8)["data"] == b"img1"
+    assert c.get_similar("m", style_a + "A red sodium channel protein in a membrane", "A red sodium channel protein in a membrane", 0.8) is None   # different picture
+    assert c.get_similar("m", "STYLE B. " + near, near, 0.8) is None    # a different look never matches
+    assert c.get_similar("m2", style_a + near, near, 0.8) is None        # nor a different model
+    assert c.get_similar("m", style_a + near, near, 0) is None           # and 0 turns it off

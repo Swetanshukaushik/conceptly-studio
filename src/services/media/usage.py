@@ -146,6 +146,9 @@ def record_anthropic(message: Any, model: str, label: str = "") -> None:
 def genai_module():
     """google.generativeai with generate_content wrapped once: blocked in tests, priced and recorded otherwise."""
     global _patched
+    from src.services.config_loader import load_json
+    if load_json("llm_models.json").get("transport") == "rest":   # no SDK: the same calls over REST (src/services/media/gemini_rest.py)
+        return _rest_module()
     import google.generativeai as genai
     with _lock:
         if not _patched:
@@ -163,5 +166,28 @@ def genai_module():
             _patched = True
     return genai
 
+
+def _rest_module():
+    """The REST stand-in for the SDK, with the same blocking and pricing wrapper around generate_content."""
+    global _rest_patched
+    from src.services.media import gemini_rest as rest
+    with _lock:
+        if not _rest_patched:
+            original = rest.GenerativeModel.generate_content
+
+            def generate_content(self, *args: Any, **kwargs: Any):
+                check_live("Gemini")
+                response = original(self, *args, **kwargs)
+                try:
+                    record_gemini_response(self.model_name, response)
+                except Exception:
+                    pass
+                return response
+            rest.GenerativeModel.generate_content = generate_content
+            _rest_patched = True
+    return rest
+
+
+_rest_patched = False
 
 SpendLedger.sink = write_log

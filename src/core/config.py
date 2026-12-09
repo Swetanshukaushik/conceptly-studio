@@ -9,7 +9,7 @@ class Settings(BaseSettings):
     API_V1_STR: str = "/api"
     
     # Server & CORS
-    HOST: str = "0.0.0.0"
+    HOST: str = "127.0.0.1"   # this computer only; set HOST=0.0.0.0 in .env to share on your network
     PORT: int = 8000
     CORS_ORIGINS: List[str] = ["http://localhost:3000", "http://localhost:5173", "http://127.0.0.1:5173", "*"]
     

@@ -2,6 +2,7 @@
 judge's objections, and fall back to an archival photo when the cap, the provider or the judge says no."""
 import hashlib
 import os
+import re
 import time
 from typing import Any, Callable, Dict, List, Optional
 
@@ -15,7 +16,19 @@ def default_judge(path: str, shot_prompt: str, narration: str) -> Dict[str, Any]
     from src.services.vision_judge import ask_image
     prompt = style.cfg()["judge_prompt"].replace("{narration}", narration).replace("{prompt}", shot_prompt)
     data = ask_image(path, prompt)
-    return {"score": float(data.get("score", 0)), "issues": [str(i) for i in data.get("issues", [])][:4]}
+    return {"score": float(data.get("score", 0)), "has_text": bool(data.get("has_text")), "issues": [str(i) for i in data.get("issues", [])][:4]}
+
+
+def apply_text_rule(verdict: Dict[str, Any]) -> Dict[str, Any]:
+    """Visible text is a hard reject whatever the overall score: the reviewer's own flag, or any issue that mentions writing, caps the score."""
+    j = style.cfg()["judge"]
+    issues = verdict.get("issues") or []
+    verdict["text"] = bool(verdict.get("has_text")) or any(re.search(j["text_issue_pattern"], i, re.I) for i in issues)
+    if verdict["text"]:
+        verdict["score"] = min(verdict["score"], j["text_score_cap"]) if verdict.get("score") is not None else j["text_score_cap"]
+        if not any(re.search(j["text_issue_pattern"], i, re.I) for i in issues):
+            verdict["issues"] = ["visible text or labels in the image"] + list(issues)
+    return verdict
 
 
 def default_resolver(query: str, assets_dir: str, narration: str) -> Dict[str, Any]:
@@ -64,6 +77,7 @@ def produce_stills(shots: List[Any], beats: List[Dict[str, Any]], pack: Optional
     stop_generating = False
     generated = 0       # paid generations this reel (cache hits are free and not counted)
     first_hero_used = False
+    reel_keys: set = set()   # cache keys of pictures made for this reel: similar-picture reuse must come from an earlier reel
 
     def archive(shot, kind: str, why: str = "") -> Optional[Dict[str, Any]]:
         query = shot.real_photo_query or " ".join(filter(None, [topic, shot.title or ""])).strip()
@@ -101,18 +115,20 @@ def produce_stills(shots: List[Any], beats: List[Dict[str, Any]], pack: Optional
                 if on_result:
                     on_result(shot.beat, hit)
                 continue
-        best: Optional[Dict[str, Any]] = None; avoid: List[str] = []; note = ""
+        best: Optional[Dict[str, Any]] = None; avoid: List[str] = []; note = ""; text_fails = 0
         attempts = 0; max_attempts = 1 + int(cfg["regenerations_per_shot"])
         can_generate = not stop_generating and generated < int(cfg["max_images_per_reel"])
         if not can_generate and not stop_generating:
             note = f"image limit of {cfg['max_images_per_reel']} per reel reached"
-        while can_generate and attempts < max_attempts:
+        while can_generate and attempts < max_attempts + min(text_fails, int(cfg["judge"]["text_regenerations"])):   # text gets extra tries
             attempts += 1
             hero = allow_hero and cfg["hero"]["enabled"] and (not cfg["hero"]["first_shot_only"] or (not first_hero_used and attempts == 1))
             model = gateway.hero_model() if hero else None
             req = ImageRequest(style.full_prompt(pack, shot.prompt, avoid), model=model, label=f"beat {shot.beat}")
             eff_model = req.model or gateway.default_model()
             hit = cache.get(eff_model, req.prompt) if cache else None
+            if cache and not hit and attempts == 1:   # a near-identical description made for an earlier reel in this style: the same picture, free
+                hit = cache.get_similar(eff_model, req.prompt, shot.prompt, float(cfg["cache"].get("similarity", 0)), reel_keys)
             if hit:   # reviewed and accepted in an earlier run: free
                 name = _save(assets_dir, hit["data"], hit["mime"], f"{shot.beat}-cache")
                 gateway.ledger.note_free("image", eff_model, f"beat {shot.beat}", from_cache=True)
@@ -146,20 +162,26 @@ def produce_stills(shots: List[Any], beats: List[Dict[str, Any]], pack: Optional
                 verdict = judge(os.path.join(assets_dir, name), shot.prompt, narr[shot.beat])
             except Exception as e:
                 verdict = {"score": None, "issues": [f"image review unavailable ({str(e)[:80]})"]}
+            verdict = apply_text_rule(verdict)
             cand = {"src": name, "source": "generated", "aspect": 0.5625, "score": verdict["score"], "issues": verdict["issues"], "attempts": attempts}
+            if verdict["text"]:
+                cand["has_text"] = True; text_fails += 1
             if best is None or (cand["score"] or 0) > (best["score"] or 0):
                 best = cand
             if cand["score"] is not None and cand["score"] >= cfg["judge"]["min_score"] and cache:
-                cache.put(eff_model, req.prompt, res.data, res.mime, cand["score"])
+                cache.put(eff_model, req.prompt, res.data, res.mime, cand["score"], shot.prompt); reel_keys.add(cache.key(eff_model, req.prompt))
             if cand["score"] is None or cand["score"] >= cfg["judge"]["min_score"]:
                 break
-            avoid = verdict["issues"]
+            avoid = verdict["issues"] + ([cfg["judge"]["text_avoid"]] if verdict["text"] else [])
         if best and (best["score"] is None or best["score"] >= cfg["judge"]["min_score"]):
             best["note"] = note; results[shot.beat] = best
         else:
             fb = archive(shot, "archive_fallback", note or "generated image rejected by the reviewer")
             if fb:
                 fb["issues"] = (best or {}).get("issues", []); results[shot.beat] = fb
+            elif best and best.get("has_text"):   # never ship an image with writing in it: the scene goes without a picture and the gate says so
+                results[shot.beat] = {"src": None, "source": "none", "aspect": None, "score": None, "issues": best["issues"], "attempts": attempts,
+                                      "note": (note + " " if note else "") + "every attempt had visible text and no archive photo exists; image dropped"}
             elif best:
                 best["note"] = (note + " " if note else "") + "below the review score and no archive photo found; kept the best attempt"; results[shot.beat] = best
             else:

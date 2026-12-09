@@ -17,7 +17,7 @@ class ReelGenerationTier(str, Enum):
     ULTRA = "ULTRA"
     DEFAULT = "DEFAULT"
 
-PREMIUM_FAMILY = (ReelGenerationTier.PREMIUM, ReelGenerationTier.PREMIUM_VIDEO)   # tiers with generated imagery and the premium voice
+PREMIUM_FAMILY = (ReelGenerationTier.PREMIUM, ReelGenerationTier.PREMIUM_VIDEO, ReelGenerationTier.ULTRA)   # tiers with generated imagery and the premium voice
 
 
 class JobStatus(str, Enum):
@@ -216,6 +216,11 @@ class SceneRegenerateRequest(BaseModel):
     visual_prompt: Optional[str] = None
     camera_motion: Optional[CameraMotion] = None
     visual_modality: Optional[VisualModality] = None
+
+class ClipRequestBody(BaseModel):
+    confirm_usd: float = 0.0          # the price the caller was shown and accepts; a paid call is refused when it is lower than the estimate
+    motion: Optional[str] = None      # a new motion description for one beat's clip (a different clip)
+    force: bool = False               # ask the model for a new take of a clip that already exists
 
 class Gate1ApprovalRequest(BaseModel):
     script_data: ReelScript

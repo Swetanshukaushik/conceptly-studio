@@ -4,7 +4,7 @@
     "free": {
       "label": "Free",
       "subtitle": "In-house",
-      "icon": "⚡",
+      "icon": "\u26a1",
       "accent": "emerald",
       "status": "available",
       "aliases": [
@@ -15,11 +15,11 @@
         "TIER_3_STEM"
       ],
       "renderer": "studio3d",
-      "est_cost_usd": 0.0,
-      "cost_cap_usd": 0.05,
-      "price_label": "$0.00",
-      "tagline": "Our own 3D engine. Zero per-reel render cost.",
-      "summary": "Declarative 3D scenes (three.js), real physics simulation, KaTeX maths, synced neural voice and captions. Runs on your machine; only the script LLM call costs anything.",
+      "est_cost_usd": 0.2,
+      "cost_cap_usd": 0.4,
+      "price_label": "~$0.10\u2013$0.30",
+      "tagline": "Our own 3D engine. No image or video cost; only the writing and scene-design calls are paid.",
+      "summary": "Declarative 3D scenes (three.js), real physics simulation, KaTeX maths, a free local narration voice (Kokoro) and synced captions. Rendering runs on your machine; the script and scene-design text calls cost about $0.10 to $0.30 per reel (measured $0.21 on one Class 12 physics reel).",
       "highlights": [
         "3D scenes, graphs, derivations, particle labs",
         "Physics simulator checked against textbook formulas",
@@ -50,7 +50,7 @@
     "premium": {
       "label": "Premium",
       "subtitle": "Generated imagery with camera moves",
-      "icon": "🎬",
+      "icon": "\ud83c\udfac",
       "accent": "blue",
       "status": "available",
       "status_note": "",
@@ -61,8 +61,8 @@
       "renderer": "studio3d",
       "est_cost_usd": 0.35,
       "cost_cap_usd": 0.75,
-      "price_label": "~$0.15–$0.75",
-      "tagline": "Generated imagery for history, civics and biology.",
+      "price_label": "~$0.15\u2013$0.75",
+      "tagline": "Generated imagery for every subject.",
       "summary": "Generated stills with in-house camera moves and depth, archival photo fallback, source-checked facts, and a premium narration voice. A hard spend cap is enforced before every paid call.",
       "highlights": [
         "Generated stills with slow camera moves",
@@ -96,7 +96,7 @@
     "premium_video": {
       "label": "Premium Video",
       "subtitle": "Generated stills + real video clips",
-      "icon": "🎞️",
+      "icon": "\ud83c\udf9e\ufe0f",
       "accent": "violet",
       "status": "available",
       "status_note": "",
@@ -104,9 +104,9 @@
         "PREMIUM_VIDEO"
       ],
       "renderer": "studio3d",
-      "est_cost_usd": 1.9,
+      "est_cost_usd": 2.4,
       "cost_cap_usd": 3.0,
-      "price_label": "~$1–$3",
+      "price_label": "~$1.5\u2013$3",
       "tagline": "Everything in Premium, with real generated video on the beats that need motion.",
       "summary": "Premium's stills, voice and fact checks, plus a few short generated video clips on the beats where motion teaches. Each clip starts from an image the reviewer already accepted, is checked for drift, and falls back to the still with a camera move if anything goes wrong. A hard spend cap is enforced before every paid call.",
       "highlights": [
@@ -143,45 +143,50 @@
     "ultra": {
       "label": "Ultra",
       "subtitle": "Cinematic",
-      "icon": "👑",
+      "icon": "\ud83d\udc51",
       "accent": "amber",
-      "status": "later",
-      "status_note": "Later",
+      "status": "available",
+      "status_note": "",
       "aliases": [
         "ULTRA",
         "TIER_5_KURZGESAGT"
       ],
-      "renderer": "studio3d+generative_video",
-      "est_cost_usd": 10.0,
-      "cost_cap_usd": 15.0,
-      "price_label": "TBD",
-      "tagline": "Full cinematic generation. Not being built yet.",
-      "summary": "Reserved for a later phase once Free and Premium are solid.",
+      "renderer": "studio3d",
+      "est_cost_usd": 5.0,
+      "cost_cap_usd": 7.0,
+      "price_label": "~$4\u2013$7",
+      "tagline": "Real generated video on nearly every beat.",
+      "summary": "Premium Video with a clip planned for every beat that is long enough, so most of the reel moves instead of being a picture with a camera move. Every clip starts from a reviewed still, is checked for drift and falls back to the still if anything goes wrong. About $0.80 per clip, so a typical reel costs $4 to $7; a hard spend cap is enforced before every paid call.",
       "highlights": [
-        "Longer generated video coverage",
-        "Highest-fidelity models",
-        "Scope and pricing to be decided"
+        "A video clip on every beat that can take one",
+        "Every clip starts from a reviewed still and is checked for drift",
+        "Falls back to a still with a camera move, never fails the reel",
+        "Premium voice, source-checked facts",
+        "Hard spend cap enforced before every call"
       ],
-      "required_keys": [],
+      "required_keys": [
+        "GEMINI_API_KEY"
+      ],
       "providers": {
         "llm": [
+          "gemini",
           "anthropic"
         ],
         "images": [
-          "image_model"
+          "gemini_image"
         ],
         "tts": [
-          "tts_premium"
+          "gemini_tts"
         ],
         "video": [
-          "video_model"
+          "gemini_omni_video"
         ]
       },
       "limits": {
-        "min_seconds": 25,
-        "max_seconds": 75,
-        "generative_video_seconds": 45
-      }
+        "min_seconds": 30,
+        "max_seconds": 70
+      },
+      "scene_mode": "generated_clips"
     }
   }
 }

@@ -29,12 +29,12 @@ def _script():
                       total_word_count=26, acts=acts)
 
 
-def test_tier_aliases_resolve_to_three_tiers():
+def test_tier_aliases_resolve_to_the_four_tiers():
     assert tiers.resolve_tier("DEFAULT") == "free"
     assert tiers.resolve_tier("TIER_5_KURZGESAGT") == "ultra"
     assert tiers.resolve_tier("premium") == "premium"
-    with pytest.raises(RuntimeError):
-        tiers.require_available("ULTRA")
+    assert tiers.require_available("ULTRA")["key"] == "ultra"   # Ultra is available (clips on nearly every beat)
+    assert tiers.get_tier("ULTRA")["scene_mode"] == "generated_clips"
 
 
 def test_split_beats_keeps_narration_verbatim():
@@ -212,6 +212,8 @@ def test_one_call_writer_returns_all_three_parts(monkeypatch):
         seen.update(kw)
         return WriterOutput(dossier=dossier, script=script, quiz=quiz)
     monkeypatch.setattr("src.agents.writer_agent.LLMFactory.generate_json", fake)
+    from src.services.config_loader import load_json
+    monkeypatch.setitem(load_json("pipeline.json")["narration_rewrite"], "enabled", False)   # this test is about the one-call contract, not the optional rewrite
     d, s, q = WriterAgent.write("Pulleys", "SCHOOL", 9, "Physics", ReelGenerationTier.FREE, topic_id="tid")
     assert seen["response_model"] is WriterOutput and seen["profile"] == "writer"
     assert "PART A" in seen["system_prompt"] and "PART B" in seen["system_prompt"] and "PART C" in seen["system_prompt"]
@@ -405,11 +407,13 @@ def test_narrator_follows_the_routed_pack_persona():
     from src.services.concept_router import route
     physics = Studio3DEngine.narrator_spec(route("Physics", "x", use_llm=False))
     chem = Studio3DEngine.narrator_spec(route("Chemistry", "x", use_llm=False))
-    assert physics["name"] == "einstein_photo" and physics["kind"] == "photo" and physics["photo"]["voice"]["id"]
+    assert physics is None   # the Einstein photo narrator is paused (config/packs/physics.json) until the 3D Einstein exists
+    ready = Studio3DEngine.narrator_spec({"persona": {"archetype": "einstein_photo", "status": "ready", "fallback": "einstein_like"}})   # the code and the character files are kept and still work
+    assert ready["name"] == "einstein_photo" and ready["kind"] == "photo" and ready["photo"]["voice"]["id"]
     assert chem["name"] == "rutherford_like" and chem["kind"] == "rig"
     assert Studio3DEngine.narrator_spec(route("Mathematics", "x", use_llm=False)) is None
     assert Studio3DEngine.narrator_spec(None) is None
-    assert {"distance", "pose_by_overlay", "default_pose", "voice", "photo"} <= set(physics) and "params" in chem
+    assert {"distance", "pose_by_overlay", "default_pose", "voice", "photo"} <= set(ready) and "params" in chem
 
 
 def test_character_configs_only_set_parameters_the_narrator_prefab_has():
@@ -442,11 +446,14 @@ def test_build_spec_embeds_the_narrator_and_the_director_is_told_to_keep_the_cor
     from src.agents.scene3d_director import Scene3DDirector
     from src.services.concept_router import route
     scene = SimpleNamespace(scene_number=1, scene3d={"beat": 1, "camera": {"position": [0, 1, 6], "target": [0, 1, 0]}, "objects": []}, start_sec=0, end_sec=3)
-    sb = SimpleNamespace(scenes=[scene], layout="explainer_window", header=["A", "B"], route=route("Physics", "x", use_llm=False))
-    assert Studio3DEngine.build_spec(sb, look="obsidian_lab")["narrator"]["name"] == "einstein_photo"
+    sb = SimpleNamespace(scenes=[scene], layout="explainer_window", header=["A", "B"], route={"persona": {"archetype": "einstein_photo", "status": "ready", "fallback": "einstein_like"}})
+    assert Studio3DEngine.build_spec(sb, look="obsidian_lab")["narrator"]["name"] == "einstein_photo"   # the code works when the persona is switched back on
+    sb.route = route("Physics", "x", use_llm=False)
+    assert "narrator" not in Studio3DEngine.build_spec(sb, look="obsidian_lab")   # and it is paused in the config for now
     sb.route = route("Mathematics", "x", use_llm=False)
     assert "narrator" not in Studio3DEngine.build_spec(sb, look="maths_navy")
-    assert "narrator character stands" in Scene3DDirector._system_prompt("physics")
+    assert "narrator character stands" in Scene3DDirector._system_prompt("chemistry")   # a ready persona keeps the corner free
+    assert "narrator character stands" not in Scene3DDirector._system_prompt("physics")   # the paused Einstein does not
     assert "narrator character stands" not in Scene3DDirector._system_prompt("maths")
 
 
@@ -460,7 +467,8 @@ def test_photo_narrator_has_its_source_and_licence_recorded_and_falls_back_to_th
     assert os.path.exists(os.path.join(os.path.dirname(STUDIO_DIR), photo["image"].lstrip("/")))
     from src.services.concept_router import route
     monkeypatch.setattr("os.path.exists", lambda p: False if str(p).endswith("_puppet.jpg") else os.path.isfile(p) or os.path.isdir(p))
-    assert Studio3DEngine.narrator_spec(route("Physics", "x", use_llm=False))["kind"] == "rig"   # photo missing: cartoon rig fallback
+    einstein = {"persona": {"archetype": "einstein_photo", "status": "ready", "fallback": "einstein_like"}}
+    assert Studio3DEngine.narrator_spec(einstein)["kind"] == "rig"   # photo missing: cartoon rig fallback
 
 
 def test_photo_narrator_demo_lints_clean():

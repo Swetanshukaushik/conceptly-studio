@@ -29,7 +29,7 @@
   },
   "tiers": {
     "free": "partial",
-    "premium": "planned"
+    "premium": "ready"
   },
   "prompt": "packs/chemistry.md",
   "claims": {

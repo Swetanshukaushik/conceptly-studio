@@ -1,0 +1,7 @@
+{
+  "intermediates_days": 14,
+  "unfinished_days": 30,
+  "orphan_days": 3,
+  "intermediates": ["speech_raw.wav", "audio_mixed_bgm.wav", "storyboard_frames", "debug"],
+  "note": "Used by scripts/maintain.py. The final video, poster, writer_checkpoint.json, premium_checkpoint.json and speech_meta.json are never listed."
+}

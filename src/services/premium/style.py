@@ -1,13 +1,40 @@
 """Style bible and people policy for generated stills: one style block shared by every image of a reel, a negative list, and
 a sanitiser that keeps prompts free of text requests, named people and likeness hooks."""
+import contextlib
+import contextvars
+import copy
 import re
 from typing import Any, Dict, List, Optional
 
 from src.services.config_loader import load_json
 
 
+_TIER: contextvars.ContextVar = contextvars.ContextVar("premium_tier", default=None)
+
+
+def _merge(base: Dict[str, Any], over: Dict[str, Any]) -> Dict[str, Any]:
+    out = copy.deepcopy(base)
+    for k, v in over.items():
+        out[k] = _merge(out[k], v) if isinstance(v, dict) and isinstance(out.get(k), dict) else copy.deepcopy(v)
+    return out
+
+
 def cfg() -> Dict[str, Any]:
-    return load_json("premium.json")
+    """config/premium.json, with the running tier's `tier_overrides` laid over it (see `tier_scope`). A tier with no overrides gets the file itself."""
+    base = load_json("premium.json")
+    over = (base.get("tier_overrides") or {}).get(_TIER.get() or "")
+    return _merge(base, over) if over else base
+
+
+@contextlib.contextmanager
+def tier_scope(tier: Any):
+    """Everything inside the block reads that tier's settings, so a tier can change the clip limit or rules without a second copy of the pipeline."""
+    from src.services.tiers import get_tier
+    token = _TIER.set(get_tier(getattr(tier, "value", tier))["key"])
+    try:
+        yield
+    finally:
+        _TIER.reset(token)
 
 
 def style_for(pack: Optional[str]) -> Dict[str, Any]:
@@ -32,6 +59,9 @@ def sanitize_prompt(prompt: str, named_people: Optional[List[str]] = None) -> Di
         if re.search(re.escape(phrase), text, flags=re.I):
             text = re.sub(re.escape(phrase), "", text, flags=re.I); notes.append(f"removed '{phrase}'")
     text = " ".join(text.split())[: policy["max_prompt_chars"]]
+    if any(n and n.strip() for n in (named_people or [])):   # a real person was in mind: the picture may not show a face at all
+        text = text.rstrip() + policy["named_person_composition"]
+        notes.append("real person in mind: composed from behind or in silhouette, no face")
     return {"prompt": text, "notes": notes}
 
 

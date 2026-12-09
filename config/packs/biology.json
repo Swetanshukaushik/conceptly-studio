@@ -23,7 +23,7 @@
   "persona": null,
   "tiers": {
     "free": "partial",
-    "premium": "partial"
+    "premium": "ready"
   },
   "prompt": "packs/biology.md"
 }

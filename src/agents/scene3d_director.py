@@ -14,6 +14,7 @@ from src.models.scene3d import ReelVisualPlan
 from src.services.config_loader import load_json, load_looks, load_text
 from src.services.image_resolver import resolve_images
 from src.services.llm_factory import LLMFactory
+from src.services import layout_fix
 from src.engines.render.tier_free.studio3d_engine import Studio3DEngine
 
 
@@ -49,7 +50,8 @@ class Scene3DDirector:
                     cur_act, cur_title = act.act_number, act.title
                 if words > hi:  # very long sentence: split on clause boundaries
                     for part in re.split(r"(?<=[,;:])\s+", sent):
-                        if cur and sum(len(c.split()) for c in cur) + len(part.split()) > hi:
+                        have_now = sum(len(c.split()) for c in cur)
+                        if cur and have_now >= lo and have_now + len(part.split()) > hi:   # never cut off a fragment shorter than a beat ("However,")
                             flush(); cur_act, cur_title = act.act_number, act.title
                         cur.append(part)
                 else:
@@ -192,6 +194,72 @@ class Scene3DDirector:
                 out.setdefault(beat, []).append(msg)
         return out
 
+    @classmethod
+    def _recipe_system_prompt(cls) -> str:
+        from src.services import recipes
+        sims = "\n".join(f"- {n}: {r['about']}" for n, r in load_json("sim_recipes.json").items())
+        labs = "\n".join(f"- {n}: {r['about']}" for n, r in load_json("chem_recipes.json").items())
+        return (load_text("prompts", "scene3d_recipe_director.md").replace("{{RECIPES}}", "\n".join(f"- {n}: {d}" for n, d in recipes.DOCS.items()))
+                .replace("{{SIM}}", sims).replace("{{LAB}}", labs))
+
+    @classmethod
+    def _recipe_plan(cls, script: ReelScript, subject: str, class_level: Optional[int], exam_type: str, beats: List[Dict[str, Any]], route: Dict[str, Any],
+                     tier: ReelGenerationTier, provider: str) -> Optional[ReelVisualPlan]:
+        """Recipe-first design: one small call picks a recipe and parameters per beat, code builds the scenes, and only beats no recipe fits go to the full designer.
+        Returns None (so the full designer runs for the whole reel) when the compact answer is unusable. Never raises."""
+        from src.models.scene3d import SceneDirection
+        from src.services import recipes
+        try:
+            compact = LLMFactory.generate_json(system_prompt=cls._recipe_system_prompt(), user_prompt=cls._user_prompt(script, subject, class_level, exam_type, beats),
+                                               response_model=recipes.CompactPlan, tier=tier, provider=provider, profile="director_compact")
+            by_beat = {c.beat: c for c in compact.scenes}
+            built: Dict[int, Dict[str, Any]] = {}
+            for b in beats:
+                spec = by_beat.get(b["beat"])
+                scene = recipes.compile_scene(spec) if spec else None
+                if scene is not None:
+                    built[b["beat"]] = scene
+            mode = load_json("pipeline.json").get("director_mode", "full")
+            missing = [b for b in beats if b["beat"] not in built]
+            if missing and mode == "recipe":
+                return None
+            if len(built) * 2 < len(beats):   # the recipes cover under half: the full designer will do better with the whole reel in view
+                return None
+            header = compact.header or [w.upper() for w in script.topic_title.split()[:2]]
+            look = compact.look if compact.look in load_looks() else load_looks().__iter__().__next__()
+            if missing:
+                jobs = [{"beat": b, "current": {"beat": b["beat"], "intent": "", "staging": "", "camera": {"position": [0, 2, 10], "target": [0, 1, 0]}, "objects": [], "overlays": []},
+                         "instruction": "No design exists yet: design this beat from scratch following the rules."} for b in missing]
+                built.update(cls._redesign_beats(script.topic_title, jobs, look, compact.layout, header, tier, provider, route["pack"]))
+            scenes = [SceneDirection.model_validate({**built[b["beat"]], "beat": b["beat"]}) for b in beats]
+            return ReelVisualPlan(look=look, layout=compact.layout, header=header, scenes=scenes)
+        except Exception as e:
+            print(f"⚠️ recipe designer unusable ({type(e).__name__}); using the full designer")
+            return None
+
+    @classmethod
+    def _autofix(cls, designs: Dict[int, Dict[str, Any]], beats: List[Dict[str, Any]], plan: Any, report: Dict[int, List[str]]) -> Dict[int, List[str]]:
+        """Applies layout_fix to the beats the renderer flagged, keeps a fix only when the re-check shows fewer problems, and returns the new report.
+        Free: the check is the same local renderer lint. Controlled by qa.json `autofix_passes` (0 turns it off)."""
+        passes = int(load_json("qa.json").get("autofix_passes", 2))
+        for _ in range(passes):
+            changed = False
+            for b, msgs in list(report.items()):
+                real = [m for m in msgs if not layout_fix.ignorable(m)]
+                if not real or b not in designs:
+                    continue
+                new, done = layout_fix.apply_fixes(designs[b], real)
+                if not done:
+                    continue
+                trial = dict(designs); trial[b] = new
+                after = cls._lint_beats(trial, beats, plan.look, plan.layout, plan.header).get(b, [])
+                if len([m for m in after if not layout_fix.ignorable(m)]) < len(real) and not any(not cls._is_soft(m) for m in after):
+                    designs[b] = new; changed = True
+            report = cls._lint_beats(designs, beats, plan.look, plan.layout, plan.header)
+            if not changed:
+                break
+        return report
+
     LAB_FIXED = ("a", "b", "c", "d", "nA", "nB", "nC", "nD", "cA", "cB", "cC", "cD", "lA", "lB", "lC", "lD", "rA", "rB", "rC", "rD", "maxN", "rc", "h0")
 
     @classmethod
@@ -218,9 +286,10 @@ class Scene3DDirector:
     @classmethod
     def _redesign_beats(
         cls, topic_title: str, jobs: List[Dict[str, Any]], look: str, layout: str, header: Optional[List[str]],
-        tier: ReelGenerationTier, provider: str, pack: Optional[str] = None,
+        tier: ReelGenerationTier, provider: str, pack: Optional[str] = None, profile: str = "director_repair",
     ) -> Dict[int, Dict[str, Any]]:
-        """ONE LLM call that re-designs several beats. jobs: [{beat: {beat, text, seconds}, current, instruction}]."""
+        """ONE LLM call that re-designs several beats. jobs: [{beat: {beat, text, seconds}, current, instruction}]. `profile` picks the model chain:
+        the cheap repair chain by default, the full designer's when the cheap one could not fix a hard problem."""
         blocks = "\n\n".join(
             f"Beat {j['beat']['beat']} | ~{j['beat']['seconds']}s | \"{j['beat']['text']}\"\nWhat must change: {j['instruction']}\nThe current design:\n{json.dumps(j['current'])}"
             for j in jobs
@@ -229,7 +298,7 @@ class Scene3DDirector:
             f"Topic: {topic_title}\nUse the look \"{look}\" and the layout \"{layout}\"" + (f" with header {header}" if header else "") + ".\n\n"
             f"Re-design ONLY these {len(jobs)} beat(s). Return `scenes` with exactly one entry per listed beat, and repeat look, layout and header unchanged.\n\n{blocks}"
         )
-        plan = LLMFactory.generate_json(system_prompt=cls._system_prompt(pack), user_prompt=user, response_model=ReelVisualPlan, tier=tier, provider=provider, profile="director")
+        plan = LLMFactory.generate_json(system_prompt=cls._system_prompt(pack), user_prompt=user, response_model=ReelVisualPlan, tier=tier, provider=provider, profile=profile)   # a fix-these-beats call: the cheaper model first, the full one only if it fails
         got = {sc.beat: sc.model_dump(exclude_none=True) for sc in plan.scenes}
         missing = [j["beat"]["beat"] for j in jobs if j["beat"]["beat"] not in got]
         if missing:
@@ -264,7 +333,11 @@ class Scene3DDirector:
             raise Scene3DPlanError("Script has no narration to visualise.")
         system = cls._system_prompt(route["pack"])
         user = cls._user_prompt(script, subject, class_level, exam_type, beats)
-        plan = LLMFactory.generate_json(system_prompt=system, user_prompt=user, response_model=ReelVisualPlan, tier=tier, provider=provider, profile="director")
+        plan = None
+        if load_json("pipeline.json").get("director_mode", "full") in ("hybrid", "recipe"):
+            plan = cls._recipe_plan(script, subject, class_level, exam_type, beats, route, tier, provider)   # a tenth of the output tokens; None falls back to the full designer
+        if plan is None:
+            plan = LLMFactory.generate_json(system_prompt=system, user_prompt=user, response_model=ReelVisualPlan, tier=tier, provider=provider, profile="director")
 
         # Whole-plan structure check (look exists, every beat covered once); one whole-plan repair if it fails
         looks = load_looks(); want = [b["beat"] for b in beats]
@@ -297,9 +370,10 @@ class Scene3DDirector:
         qa_notes: List[str] = list(qa_pre)
         # Per-beat renderer checks, one auto-retry per failing beat
         report = cls._lint_beats(designs, beats, plan.look, plan.layout, plan.header)
+        report = cls._autofix(designs, beats, plan, report)   # code fixes what code can (camera distance, card position) before the model is asked anything
         retries = int(load_json("qa.json").get("max_retries_per_beat", 1))
         for attempt in range(retries):
-            failing = sorted(b for b in report if b != 0)
+            failing = sorted(b for b in report if b != 0 and any(not layout_fix.ignorable(m) for m in report[b]))
             if not failing:
                 break
             jobs = [{"beat": next(x for x in beats if x["beat"] == b), "current": designs[b],
@@ -307,6 +381,14 @@ class Scene3DDirector:
             designs.update(cls._redesign_beats(script.topic_title, jobs, plan.look, plan.layout, plan.header, tier, provider, route["pack"]))
             cls._unify_labs(designs)
             report = cls._lint_beats(designs, beats, plan.look, plan.layout, plan.header)
+        if load_json("qa.json").get("escalate_hard_repairs", True):   # the cheap model could not fix a hard problem: one more try with the full designer, only for those beats
+            hard_beats = sorted(b for b, msgs in report.items() if b != 0 and any(not cls._is_soft(m) for m in msgs))
+            if hard_beats:
+                jobs = [{"beat": next(x for x in beats if x["beat"] == b), "current": designs[b],
+                         "instruction": "Fix these problems found by the renderer: " + "; ".join(m for m in report[b] if not cls._is_soft(m))} for b in hard_beats]
+                designs.update(cls._redesign_beats(script.topic_title, jobs, plan.look, plan.layout, plan.header, tier, provider, route["pack"], profile="director"))
+                cls._unify_labs(designs)
+                report = cls._lint_beats(designs, beats, plan.look, plan.layout, plan.header)
         hard = [m for b, msgs in report.items() for m in msgs if not cls._is_soft(m)]
         if hard:
             try:   # keep the failing plan for diagnosis
@@ -316,7 +398,7 @@ class Scene3DDirector:
             except Exception:
                 pass
             raise Scene3DPlanError("3D scene plan failed validation:\n- " + "\n- ".join(hard[:15]))
-        qa_notes += [m for msgs in report.values() for m in msgs]
+        qa_notes += [m for msgs in report.values() for m in msgs if not layout_fix.ignorable(m)]
 
         t = 0.0; scenes: List[SceneBeat] = []
         for b in beats:

@@ -18,6 +18,12 @@
       "min_wps": 1.65,
       "max_wps": 2.05,
       "note": "Measured on the Gemini TTS voice: about 2.0 words per second (the free voice is about 2.6)"
+    },
+    "ultra": {
+      "words_per_second": 2.0,
+      "min_wps": 1.65,
+      "max_wps": 2.05,
+      "note": "Measured on the Gemini TTS voice: about 2.0 words per second (the free voice is about 2.6)"
     }
   }
 }

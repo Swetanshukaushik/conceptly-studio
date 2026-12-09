@@ -57,8 +57,30 @@
         "temperature": 0.7,
         "max_output_tokens": 16384
       }
+    },
+    "director_repair": {
+      "models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.8-flash"
+      ],
+      "generation": {
+        "temperature": 0.4,
+        "max_output_tokens": 32768
+      }
+    },
+    "director_compact": {
+      "models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.8-flash"
+      ],
+      "generation": {
+        "temperature": 0.4,
+        "max_output_tokens": 8192
+      }
     }
   },
   "request_timeout_seconds": 180,
-  "attempts_per_model": 2
+  "attempts_per_model": 2,
+  "transport": "rest",
+  "transport_note": "rest = direct REST calls (src/services/media/gemini_rest.py, no deprecated SDK; verified live on text and image). sdk = the old google.generativeai package."
 }

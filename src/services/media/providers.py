@@ -168,12 +168,36 @@ def probe_seconds(data: bytes) -> Optional[float]:
             return None
 
 
+def _error_message(payload: Any) -> str:
+    """The API's error text whether it comes back as {"error": {...}}, a list of those, or plain text."""
+    items = payload if isinstance(payload, list) else [payload]
+    for it in items:
+        err = it.get("error") if isinstance(it, dict) else None
+        if isinstance(err, dict) and err.get("message"):
+            return str(err["message"])[:200]
+        if isinstance(err, str):
+            return err[:200]
+    return str(payload)[:200]
+
+
+def _keep_unreadable(payload: Any) -> None:
+    import json, os, time
+    try:
+        from src.core.config import settings
+        d = os.path.join(settings.LOCAL_STORAGE_DIR, "clip_responses"); os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, f"{int(time.time())}.json"), "w", encoding="utf-8") as f:
+            json.dump(payload, f)
+    except Exception:
+        pass
+
+
 class ClipProvider:
     name = "base"
 
     def estimate(self, req: ClipRequest) -> float:
         cfg = load_json("premium.json")["clips"]
-        return clip_price_per_second(req.model or video_config()["default_model"]) * float(cfg["reserve_seconds"])
+        seconds = getattr(self, "reserve_seconds", None) or float(cfg["reserve_seconds"])   # after a real clip, the length the model actually returned
+        return clip_price_per_second(req.model or video_config()["default_model"]) * seconds
 
     def generate(self, req: ClipRequest) -> ClipResult:
         raise NotImplementedError
@@ -231,16 +255,17 @@ class GeminiClipProvider(ClipProvider):
         except Exception as exc:
             raise ProviderError(f"video request failed: {type(exc).__name__}", retryable=True)
         if status != 200:
-            message = ((payload or {}).get("error") or {}).get("message", "")[:160]
-            raise ProviderError(f"{model} returned {status}: {message}", status=status, retryable=status >= 500)
-        for step in (payload or {}).get("steps") or []:
-            for item in step.get("content") or []:
-                if item.get("type") == "video" and item.get("data"):
+            raise ProviderError(f"{model} returned {status}: {_error_message(payload)}", status=status, retryable=status >= 500)
+        steps = payload.get("steps") if isinstance(payload, dict) else None
+        for step in steps if isinstance(steps, list) else []:
+            for item in (step.get("content") or []) if isinstance(step, dict) else []:
+                if isinstance(item, dict) and item.get("type") == "video" and item.get("data"):
                     data = base64.b64decode(item["data"])
                     secs = probe_seconds(data)
                     est_secs = float(load_json("premium.json")["clips"]["reserve_seconds"])
                     return ClipResult(data, item.get("mime_type") or "video/mp4", model, secs or est_secs, clip_price_per_second(model) * (secs or est_secs),
                                       {"length_measured": secs is not None})
+        _keep_unreadable(payload)   # a 200 that held no video we could read may still have been billed: keep it for inspection
         raise ProviderError(f"{model} returned no video")
 
 

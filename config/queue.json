@@ -1,0 +1,9 @@
+{
+  "workers": 2,
+  "poll_seconds": 2,
+  "lease_seconds": 120,
+  "heartbeat_seconds": 30,
+  "max_attempts": 3,
+  "backoff_seconds": 30,
+  "note": "workers = reels processed at the same time (renders are CPU heavy; keep this near the number of cores). A provider error is retried with growing delays; a credit error pauses the queue; a validation error or bug is parked as failed with its message."
+}

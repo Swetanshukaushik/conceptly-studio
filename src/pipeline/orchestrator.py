@@ -217,7 +217,8 @@ class PipelineOrchestrator:
                 except (OSError, ValueError, KeyError):
                     dossier, script, pending_quiz = WriterAgent.write(
                         topic_title=job.topic_title, exam_type=job.exam_type, class_level=job.class_level, subject=job.subject,
-                        tier=tier, avatar_name=f"{avatar.name} ({avatar.title})", provider=script_gen, topic_id=job.topic_id
+                        tier=tier, avatar_name=f"{avatar.name} ({avatar.title})", provider=script_gen, topic_id=job.topic_id,
+                        notes=getattr(job, "custom_prompt", None)
                     )
                     os.makedirs(os.path.dirname(writer_ckpt), exist_ok=True)
                     with open(writer_ckpt, "w", encoding="utf-8") as f:
@@ -351,6 +352,9 @@ class PipelineOrchestrator:
                 script_dict["quiz_check"] = {"dropped_pending_quiz": quiz_issues}
             if use_3d and premium_record is not None:
                 script_dict["premium"] = premium_record
+            hook = quality_gate.review_hook(script_dict, tier=tier, provider=script_gen)   # only called when the keyword check misses the opener
+            if hook:
+                script_dict["hook_review"] = hook
             script_dict["quality_gate"] = quality_gate.evaluate(script_dict, tier_limits=get_tier(job.generation_tier).get("limits"))
             job.script_data = json.dumps(script_dict)
 

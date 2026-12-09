@@ -5,7 +5,11 @@
   "transient_backoff_seconds": 3,
   "judge": {
     "min_score": 6,
-    "profile": "vision"
+    "profile": "vision",
+    "text_score_cap": 3,
+    "text_regenerations": 2,
+    "text_issue_pattern": "\\b(text|letters?|lettering|words?|numbers?|numerals?|labels?|labelled|captions?|writing|typograph\\w*|inscriptions?|signage|watermarks?)\\b",
+    "text_avoid": "Draw every structure with NO writing of any kind: no labels, no letters, no numbers, no arrows with text, no captions. Leave labelled areas as plain unmarked shapes."
   },
   "consistency": {
     "min_score": 6,
@@ -41,6 +45,38 @@
       "lighting": "soft cinematic light",
       "lens": "35mm cinematic framing",
       "era_note": ""
+    },
+    "maths": {
+      "look": "daylight_studio",
+      "medium": "clean modern educational illustration, flat shapes with soft shading, like a high-end explainer",
+      "palette": "deep navy and soft cream with one bright teal accent and one warm orange accent",
+      "lighting": "even soft light, subtle depth",
+      "lens": "straight-on or slight three-quarter view, centred subject",
+      "era_note": "simple geometric shapes and everyday objects that make the idea concrete; no clutter"
+    },
+    "physics": {
+      "look": "obsidian_lab",
+      "medium": "cinematic physical-science illustration, clean and dimensional, like a premium science documentary graphic",
+      "palette": "deep slate and charcoal background with luminous cyan and amber accents for forces, motion and energy",
+      "lighting": "controlled studio light with soft glow on moving parts",
+      "lens": "orthographic or slight three-quarter view, centred subject",
+      "era_note": "real apparatus and real-world scenes drawn plainly; no clutter"
+    },
+    "chemistry": {
+      "look": "daylight_studio",
+      "medium": "clean modern chemistry illustration, like a textbook cutaway with soft dimensional shading",
+      "palette": "neutral light background, particles in distinct saturated colours (one colour per kind of atom), glassware in pale blue-grey",
+      "lighting": "even soft studio light, subtle rim light",
+      "lens": "orthographic or slight three-quarter view, centred subject",
+      "era_note": "laboratory glassware and particle-level pictures drawn plainly; no hazards shown, no clutter"
+    },
+    "tech": {
+      "look": "obsidian_lab",
+      "medium": "clean modern product and systems illustration, isometric where it helps, like a premium engineering explainer",
+      "palette": "dark graphite background with soft violet and mint accents, white-grey components",
+      "lighting": "soft ambient glow, subtle edge light on components",
+      "lens": "isometric or slight three-quarter view, centred subject",
+      "era_note": "generic devices and abstract components; no brand logos, no readable screen text"
     }
   },
   "style_template": "Style for the whole video (keep identical in every image): {medium}. Palette: {palette}. Lighting: {lighting}. Camera: {lens}. {era_note} Vertical 9:16 composition with the main subject large and centred in the middle 60 percent of the frame, the top fifth and bottom fifth calm and uncluttered.",
@@ -58,7 +94,8 @@
       "photo of the real"
     ],
     "named_person_replacement": "a figure in period dress",
-    "max_prompt_chars": 700
+    "max_prompt_chars": 700,
+    "named_person_composition": " Shown only from behind, at a distance or in silhouette, with the face not visible."
   },
   "motions": {
     "push_in": {
@@ -168,25 +205,77 @@
     "enabled": true,
     "count": 45
   },
-  "judge_prompt": "You review one generated still for a short educational video. Narration for this moment: \"{narration}\". The picture was requested as: \"{prompt}\". Score 0-10 how well it shows what the narration needs, as a clean, correct, usable image. Deduct heavily for: any visible text, letters or numbers; garbled or extra hands, fingers, limbs or faces; anachronisms (modern objects in a historical scene); wrong anatomy for biology; a subject that does not match the request; any face that looks like a specific real, recognisable person (a politician, celebrity or historical figure), which must score 3 or lower; a cluttered or off-centre composition. Reply with JSON only: {\"score\": 0-10, \"issues\": [\"short issue\"]}",
+  "judge_prompt": "You review one generated still for a short educational video. Narration for this moment: \"{narration}\". The picture was requested as: \"{prompt}\". Score 0-10 how well it shows what the narration needs, as a clean, correct, usable image. Deduct heavily for: any visible text, letters or numbers; garbled or extra hands, fingers, limbs or faces; anachronisms (modern objects in a historical scene); wrong anatomy for biology; a subject that does not match the request; any face that looks like a specific real, recognisable person (a politician, celebrity or historical figure), which must score 3 or lower; a cluttered or off-centre composition; and a picture that contradicts the cause the narration gives, meaning it draws an effect that implies a cause the narration denies or never mentions (an exhaust flame or thrust trail on something that coasts, a hand pushing something the narration says moves by itself, power cables on something running on stored energy), which must score 5 or lower and say what contradicts the narration in the issues. Also answer has_text: true if ANY letters, numbers, labels, captions or writing-like marks are visible anywhere, even tiny or garbled, else false. Reply with JSON only: {\"score\": 0-10, \"has_text\": true|false, \"issues\": [\"short issue\"]}",
   "consistency_prompt": "This image is a contact sheet of the stills of ONE short video, in order. Judge ONLY the visual style: same medium (painting or illustration versus photo-real), palette, lighting and level of detail. Ignore differences in subject, place, time of day or indoor versus outdoor, because the story moves between scenes. Score 0-10 how consistent the style is. Reply with JSON only: {\"score\": 0-10, \"issues\": [\"short issue\"]}",
   "facts": {
-    "max_sources": 4,
+    "max_sources": 5,
     "max_source_chars": 6000,
     "max_claims": 12,
     "min_supported_fraction": 0.5,
-    "prompt": "You fact-check a short educational narration against source extracts. First list the checkable claims the narration states (dates, years, names, places, titles, quantities, causal statements about events). Then judge each against the sources only. A claim is \\\"supported\\\" when the sources state the same core fact, even if the wording, detail or colour adjectives differ. Ignore metaphors and purely descriptive wording; they are not claims. Arithmetic that follows correctly from numbers stated in the narration is supported. Verdicts: \"supported\" (a source says the same), \"contradicted\" (a source says something different), or \"unverified\" (the sources do not cover it; do not use your own memory). Reply with JSON only: {\"claims\": [{\"claim\": \"short claim\", \"verdict\": \"supported|contradicted|unverified\", \"source\": \"source title or empty\", \"note\": \"one short sentence\"}]}.\n\nNarration:\n{narration}\n\nSources:\n{sources}"
+    "prompt": "You fact-check a short educational narration against source extracts. First list the checkable claims the narration states (dates, years, names, places, titles, quantities, causal statements about events). Then judge each against the sources only. A claim is \\\"supported\\\" when the sources state the same core fact, even if the wording, detail or colour adjectives differ. Ignore metaphors and purely descriptive wording; they are not claims. Arithmetic that follows correctly from numbers stated in the narration is supported. Verdicts: \"supported\" (a source says the same), \"contradicted\" (a source says something different), or \"unverified\" (the sources do not cover it; do not use your own memory). Reply with JSON only: {\"claims\": [{\"claim\": \"short claim\", \"verdict\": \"supported|contradicted|unverified\", \"source\": \"source title or empty\", \"note\": \"one short sentence\"}]}.\n\nNarration:\n{narration}\n\nSources:\n{sources}",
+    "stopwords": [
+      "that",
+      "this",
+      "with",
+      "from",
+      "they",
+      "their",
+      "there",
+      "which",
+      "were",
+      "have",
+      "been",
+      "into",
+      "than",
+      "then",
+      "them",
+      "what",
+      "when",
+      "where",
+      "while",
+      "about",
+      "after",
+      "before",
+      "also",
+      "each",
+      "other",
+      "these",
+      "those",
+      "some",
+      "such",
+      "only",
+      "over",
+      "more",
+      "most",
+      "very",
+      "much",
+      "many",
+      "your"
+    ],
+    "narration_query_terms": 8,
+    "max_suggested_titles": 6,
+    "title_prompt": "You help find encyclopedia sources for fact-checking a short educational narration. Name up to {max} English Wikipedia article titles (exact titles, as they appear on Wikipedia) that together would contain the facts, definitions, dates, numbers or laws the narration states. Prefer specific articles about the exact concept over broad ones or over lists. Reply with JSON only: {\"titles\": [\"Title one\", \"Title two\"]}.\n\nTopic: {topic}\nSubject: {subject}\n\nNarration:\n{narration}",
+    "skip_title_pattern": "^(List|Lists|Index|Outline|Glossary|Timeline|Category|Portal)\\b"
   },
   "voice": {
     "provider": "gemini_tts",
     "model": "gemini-3.8-flash-tts",
     "voice_name": "Kore",
+    "tiers": [
+      "premium",
+      "premium_video",
+      "ultra"
+    ],
     "price_per_10s_usd": 0.00225,
     "sample_rate": 24000
   },
   "supported_packs": [
     "history_civics",
     "biology",
+    "maths",
+    "physics",
+    "chemistry",
+    "tech",
     "generic"
   ],
   "hero": {
@@ -206,17 +295,18 @@
   },
   "cache": {
     "enabled": true,
-    "dir": "cache/premium_images"
+    "dir": "cache/premium_images",
+    "similarity": 0.88
   },
   "clips": {
     "enabled": true,
     "max_clips_per_reel": 3,
-    "reserve_seconds": 6,
-    "max_clip_seconds": 7,
+    "reserve_seconds": 8.5,
+    "max_clip_seconds": 10,
     "fps": 24,
     "frame_width": 720,
     "frame_quality": 4,
-    "min_beat_seconds": 3.5,
+    "min_beat_seconds": 5.0,
     "min_still_score": 7,
     "min_score": 6,
     "stop_on_status": [
@@ -225,7 +315,91 @@
       403,
       429
     ],
-    "prompt": "Animate this exact image as realistic footage. Camera: {camera}. Motion: {motion}. Keep every subject, the setting, the lighting and the style exactly as in the image. No text, captions, letters or logos appear. No faces become close-ups. Natural, slow, gentle movement. No cuts.",
-    "judge_prompt": "You are checking a short generated video clip, shown as a contact sheet of frames in time order (left to right, top to bottom), against the narration it illustrates.\nNarration: {narration}\nIntended motion: {motion}\nScore 1-10 for how well it works as footage in an educational video. Score 3 or less when: the subject morphs, melts or changes identity between frames; limbs or objects distort; the scene jumps or cuts; text or watermarks appear; a recognisable real person's likeness appears; or the motion contradicts the narration. Score 6 or more when the frames form one stable, continuous shot with the intended motion.\nReply with JSON only: {\"score\": 7, \"issues\": [\"short issue\"]}"
+    "judge_prompt": "You are checking a short generated video clip, shown as a contact sheet of frames in time order (left to right, top to bottom), against the narration it illustrates.\nNarration: {narration}\nIntended motion: {motion}\nScore 1-10 for how well it works as footage in an educational video. Score 3 or less when: the subject morphs, melts or changes identity between frames; limbs or objects distort; the scene jumps or cuts; text or watermarks appear; a recognisable real person's likeness appears; or the motion contradicts the narration. Score 6 or more when the frames form one stable, continuous shot with the intended motion.\nReply with JSON only: {\"score\": 7, \"issues\": [\"short issue\"]}",
+    "target_seconds": 8,
+    "auto_retries": 0,
+    "include_style_anchor": true,
+    "cameras": {
+      "static": "locked off, no camera movement",
+      "push_in": "a very slow, steady push forward toward the main subject",
+      "pull_out": "a very slow, steady pull back that reveals more of the scene",
+      "pan_left": "a very slow, smooth pan to the left",
+      "pan_right": "a very slow, smooth pan to the right",
+      "tilt_up": "a very slow, smooth tilt upward",
+      "drift": "a barely perceptible, gentle drift"
+    },
+    "default_camera": {
+      "detail": "static",
+      "diagram": "static",
+      "establishing": "push_in",
+      "wide": "push_in",
+      "medium": "drift",
+      "_": "drift"
+    },
+    "prompt_lines": [
+      "Vertical 9:16 video, {seconds} seconds, one continuous shot, no cuts.",
+      "Start exactly from the supplied image. It defines every subject, the setting, the composition, the colours, the lighting and the style, and all of them stay identical through the whole clip.",
+      "Style to preserve: {style}.",
+      "Motion: {motion}.",
+      "Ambient motion: {ambient}.",
+      "Camera: {camera}.",
+      "Everything else in the frame stays still and unchanged.",
+      "Pace: slow, natural and gentle, with the movement starting softly from the first second.",
+      "Figures stay small, generic and seen from a distance; faces never become close-ups and no recognisable real person appears.",
+      "No text, captions, letters, numbers or logos appear anywhere.",
+      "Audio: soft natural ambient sound only, no speech, no narration, no music."
+    ],
+    "motion_lint": {
+      "max_words": 45,
+      "rules": [
+        {
+          "pattern": "\\b(then|after that|next|suddenly|meanwhile|later|cuts? to|dissolves?|fades? (in|out|to))\\b",
+          "why": "more than one event or a cut; describe one continuous action"
+        },
+        {
+          "pattern": "\\b(rapid\\w*|fast|quick\\w*|explod\\w*|crash\\w*|sprint\\w*|racing|burst\\w*|slam\\w*|fl(y|ies|ing) )\\b",
+          "why": "fast or violent motion distorts in video models; use slow verbs"
+        },
+        {
+          "pattern": "\\b(turns? (to|toward|towards) (the )?camera|looks? (at|into|toward) (the )?camera|close-?ups?|smil\\w+|speak\\w*|talk\\w*|shout\\w*|say\\w*|lips?|mouths?)\\b",
+          "why": "faces and speech are not animated reliably"
+        },
+        {
+          "pattern": "\\b(text|letters?|writing|written|signs?|words?|captions?|logos?|numbers?)\\b",
+          "why": "readable text is not allowed in clips"
+        },
+        {
+          "pattern": "\\b(enters?|appears?|arrives?|emerges?|walks? in|comes? into view|new )\\b",
+          "why": "a new subject entering is not in the picture; animate only what is already visible"
+        },
+        {
+          "pattern": "\\b(transforms?|turns? into|morph\\w*|becomes?|changes? into|melts?|grows? into)\\b",
+          "why": "transformations are the main cause of drift"
+        }
+      ]
+    },
+    "motion_check": {
+      "enabled": true,
+      "fps": 8,
+      "width": 96,
+      "cut_diff": 25,
+      "cut_ratio": 8,
+      "frozen_median": 0.15,
+      "chaotic_median": 12
+    },
+    "max_stretch": 1.25,
+    "fit_window_seconds": 1.5,
+    "choose_rule": "A clip costs real money, so choose only the beats where movement itself teaches or carries the point (a procession walking, water flowing, an army holding its line, a cell dividing, smoke rising, a hand lifting an object).",
+    "fill_all": false
+  },
+  "tier_overrides": {
+    "ultra": {
+      "clips": {
+        "max_clips_per_reel": 12,
+        "min_beat_seconds": 3.5,
+        "fill_all": true,
+        "choose_rule": "This tier makes most of the video move: give a clip to EVERY eligible beat. For each one choose the single slow motion that best shows what that beat's narration says is happening."
+      }
+    }
   }
 }

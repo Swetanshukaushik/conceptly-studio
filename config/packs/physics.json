@@ -22,12 +22,13 @@
   ],
   "persona": {
     "archetype": "einstein_photo",
-    "status": "ready",
-    "fallback": "einstein_like"
+    "status": "paused",
+    "fallback": "einstein_like",
+    "note": "Paused: the photo narrator is off until a real 3D Einstein who goes into space exists. Set status back to \"ready\" to bring it back; the code, character files and photo are kept."
   },
   "tiers": {
     "free": "ready",
-    "premium": "planned"
+    "premium": "ready"
   },
   "prompt": "packs/physics.md",
   "claims": {

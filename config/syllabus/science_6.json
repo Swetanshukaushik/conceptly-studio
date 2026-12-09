@@ -1,0 +1,651 @@
+{
+ "edition": "NCERT Class 6 Science, 'Curiosity' (new textbook, 12 chapters). Titles confirmed from a public study site (Teachoo) index; topics summarised from its chapter pages and the question lists; check against your printed copy before sign-off.",
+ "class_level": 6,
+ "exam_type": "NCERT",
+ "audience": "age 11 to 12, first year of formal science: plain words, one idea per beat, activities students can do at home",
+ "status_key": {
+  "todo": "not started",
+  "plan": "script and plan reviewed",
+  "reel": "reel rendered",
+  "approved": "reviewed and approved by you"
+ },
+ "chapters": [
+  {
+   "no": 1,
+   "title": "The Wonderful World of Science",
+   "pack": "generic",
+   "topics": [
+    "Science begins with observation and curiosity",
+    "Questions, testable explanations and fair tests",
+    "Measuring, recording honestly, using evidence",
+    "An unexpected result is a prompt to rethink"
+   ],
+   "reels": [
+    {
+     "title": "How A Scientist Thinks",
+     "topic": "How A Scientist Thinks",
+     "slug": "ch1_how_a_scientist_thinks",
+     "tier": "free",
+     "status": "reel",
+     "job": "1a3c8f1a",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/01_the_wonderful_world_of_science/ch1_how_a_scientist_thinks.mp4"
+    },
+    {
+     "title": "The Dancing Lid",
+     "topic": "Using The Scientific Method On A Boiling Pot",
+     "slug": "ch1_the_dancing_lid",
+     "tier": "free",
+     "status": "reel",
+     "job": "928a1a2c",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/01_the_wonderful_world_of_science/ch1_the_dancing_lid.mp4"
+    },
+    {
+     "title": "The Fair Test",
+     "topic": "The Fair Test",
+     "slug": "ch1_the_fair_test",
+     "tier": "free",
+     "status": "reel",
+     "job": "6c96d621",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/01_the_wonderful_world_of_science/ch1_the_fair_test.mp4"
+    },
+    {
+     "title": "When The Result Surprises You",
+     "topic": "Unexpected Results And Discovery",
+     "slug": "ch1_when_the_result_surprises_you",
+     "tier": "free",
+     "status": "reel",
+     "job": "afc90795",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/01_the_wonderful_world_of_science/ch1_when_the_result_surprises_you.mp4"
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "title": "Diversity in the Living World",
+   "pack": "biology",
+   "topics": [
+    "Herbs, shrubs, trees and climbers",
+    "Leaf venation (parallel, reticulate) and roots (tap, fibrous)",
+    "Animal groups, habitats and adaptations",
+    "Why biodiversity matters"
+   ],
+   "reels": [
+    {
+     "title": "Built For Survival",
+     "topic": "Adaptations Of Animals To Their Habitats",
+     "slug": "ch2_built_for_survival",
+     "tier": "free",
+     "status": "reel",
+     "job": "9ba27b1e",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/02_diversity_in_the_living_world/ch2_built_for_survival.mp4"
+    },
+    {
+     "title": "Herb, Shrub, Tree Or Climber",
+     "topic": "Herbs, Shrubs, Trees And Climbers",
+     "slug": "ch2_herb_shrub_tree_climber",
+     "tier": "free",
+     "status": "reel",
+     "job": "81728efa",
+     "gate": "11/13",
+     "file": "scratch/free6_reels/by_chapter/02_diversity_in_the_living_world/ch2_herb_shrub_tree_climber.mp4"
+    },
+    {
+     "title": "What Leaf Veins Reveal",
+     "topic": "Leaf Venation And Root Types",
+     "slug": "ch2_what_leaf_veins_reveal",
+     "tier": "free",
+     "status": "reel",
+     "job": "59c3f01e",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/02_diversity_in_the_living_world/ch2_what_leaf_veins_reveal.mp4"
+    },
+    {
+     "title": "Why Every Species Matters",
+     "topic": "Biodiversity And Food Webs",
+     "slug": "ch2_why_every_species_matters",
+     "tier": "free",
+     "status": "reel",
+     "job": "237fcc18",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/02_diversity_in_the_living_world/ch2_why_every_species_matters.mp4"
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "title": "Mindful Eating: A Path to a Healthy Body",
+   "pack": "biology",
+   "topics": [
+    "Carbohydrates, fats, proteins, vitamins, minerals, fibre, water",
+    "Iodine test for starch",
+    "Deficiency diseases",
+    "Balanced diet, millets and pulses, food hygiene and waste"
+   ],
+   "reels": [
+    {
+     "title": "Build A Balanced Plate",
+     "topic": "Balanced Diet And Healthy Eating Habits",
+     "slug": "ch3_build_a_balanced_plate",
+     "tier": "free",
+     "status": "reel",
+     "job": "8e92a9a7",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/03_mindful_eating_a_path_to_a_healthy_body/ch3_build_a_balanced_plate.mp4"
+    },
+    {
+     "title": "The Iodine Test",
+     "topic": "The Iodine Test For Starch",
+     "slug": "ch3_iodine_test",
+     "tier": "free",
+     "status": "reel",
+     "job": "56d2c899",
+     "gate": "11/13",
+     "file": "scratch/free6_reels/by_chapter/03_mindful_eating_a_path_to_a_healthy_body/ch3_iodine_test.mp4"
+    },
+    {
+     "title": "What Your Food Gives You",
+     "topic": "The Seven Parts Of Food And Their Jobs",
+     "slug": "ch3_what_your_food_gives_you",
+     "tier": "free",
+     "status": "reel",
+     "job": "68dd6e88",
+     "gate": "11/13",
+     "file": "scratch/free6_reels/by_chapter/03_mindful_eating_a_path_to_a_healthy_body/ch3_what_your_food_gives_you.mp4"
+    },
+    {
+     "title": "When A Nutrient Goes Missing",
+     "topic": "Deficiency Diseases",
+     "slug": "ch3_when_a_nutrient_goes_missing",
+     "tier": "free",
+     "status": "reel",
+     "job": "93ccafee",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/03_mindful_eating_a_path_to_a_healthy_body/ch3_when_a_nutrient_goes_missing.mp4"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "title": "Exploring Magnets",
+   "pack": "physics",
+   "topics": [
+    "Magnetic and non-magnetic materials",
+    "Poles: like repel, unlike attract",
+    "A suspended magnet points north-south: the compass",
+    "Making a temporary magnet; a broken magnet still has two poles"
+   ],
+   "reels": [
+    {
+     "title": "Cut A Magnet In Half",
+     "topic": "A Broken Magnet Still Has Two Poles",
+     "slug": "ch4_cut_a_magnet_in_half",
+     "tier": "free",
+     "status": "reel",
+     "job": "27f291e0",
+     "gate": "11/13",
+     "file": "scratch/free6_reels/by_chapter/04_exploring_magnets/ch4_cut_a_magnet_in_half.mp4"
+    },
+    {
+     "title": "How A Compass Finds North",
+     "topic": "How A Compass Finds North",
+     "slug": "ch4_how_a_compass_finds_north",
+     "tier": "free",
+     "status": "reel",
+     "job": "ff215226",
+     "gate": "13/13",
+     "file": "scratch/free6_reels/by_chapter/04_exploring_magnets/ch4_how_a_compass_finds_north.mp4"
+    },
+    {
+     "title": "North Meets South",
+     "topic": "North Meets South: Attraction and Repulsion",
+     "slug": "ch4_north_meets_south",
+     "tier": "free",
+     "status": "reel",
+     "job": "cf8393b5",
+     "gate": "13/13",
+     "file": "scratch/free6_reels/by_chapter/04_exploring_magnets/ch4_north_meets_south.mp4"
+    },
+    {
+     "title": "What Does A Magnet Pick Up?",
+     "topic": "Magnetic And Non-Magnetic Materials",
+     "slug": "ch4_what_does_a_magnet_pick_up",
+     "tier": "free",
+     "status": "reel",
+     "job": "6583f351",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/04_exploring_magnets/ch4_what_does_a_magnet_pick_up.mp4"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "title": "Measurement of Length and Motion",
+   "pack": "physics",
+   "topics": [
+    "Standard units: metre, cm, km",
+    "Reading a scale: zero mark, eye level, parallax",
+    "Measuring curved lines",
+    "Linear, circular, oscillatory and periodic motion; rest and motion are relative"
+   ],
+   "reels": [
+    {
+     "title": "Four Kinds of Motion",
+     "topic": "Four Kinds of Motion",
+     "slug": "ch5_four_motions",
+     "tier": "free",
+     "status": "reel",
+     "job": "38911c43",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/05_measurement_of_length_and_motion/ch5_four_motions.mp4"
+    },
+    {
+     "title": "Measure A Curved Line",
+     "topic": "Measuring A Curved Line With A Thread",
+     "slug": "ch5_measure_a_curved_line",
+     "tier": "free",
+     "status": "reel",
+     "job": "6e08f2de",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/05_measurement_of_length_and_motion/ch5_measure_a_curved_line.mp4"
+    },
+    {
+     "title": "Read A Ruler Without The Mistake",
+     "topic": "Reading A Scale Without Parallax Error",
+     "slug": "ch5_read_a_ruler_parallax",
+     "tier": "free",
+     "status": "reel",
+     "job": "b9d9acf9",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/05_measurement_of_length_and_motion/ch5_read_a_ruler_parallax.mp4"
+    },
+    {
+     "title": "Why A Handspan Is Not A Measurement",
+     "topic": "Why A Handspan Is Not A Measurement",
+     "slug": "ch5_why_a_handspan_is_not_a_measure",
+     "tier": "free",
+     "status": "reel",
+     "job": "7905ba69",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/05_measurement_of_length_and_motion/ch5_why_a_handspan_is_not_a_measure.mp4"
+    }
+   ]
+  },
+  {
+   "no": 6,
+   "title": "Materials Around Us",
+   "pack": "chemistry",
+   "topics": [
+    "Properties: lustre, hardness, flexibility, solubility, floating",
+    "Transparent, translucent, opaque",
+    "Choosing materials for a job",
+    "Reuse, repair and waste"
+   ],
+   "reels": [
+    {
+     "title": "Dissolve, Float Or Sink?",
+     "topic": "Soluble, Insoluble, Floating And Sinking",
+     "slug": "ch6_dissolve_float_or_sink",
+     "tier": "free",
+     "status": "reel",
+     "job": "23eb1e8e",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/06_materials_around_us/ch6_dissolve_float_or_sink.mp4"
+    },
+    {
+     "title": "Metal Pan, Wooden Handle",
+     "topic": "Why A Pan Is Metal But Its Handle Is Wood",
+     "slug": "ch6_metal_pan_wooden_handle",
+     "tier": "free",
+     "status": "reel",
+     "job": "39a34cc0",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/06_materials_around_us/ch6_metal_pan_wooden_handle.mp4"
+    },
+    {
+     "title": "See-Through, Blurry Or Blocked",
+     "topic": "Transparent, Translucent And Opaque Materials",
+     "slug": "ch6_see_through_blurry_blocked",
+     "tier": "free",
+     "status": "reel",
+     "job": "82b6c0c3",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/06_materials_around_us/ch6_see_through_blurry_blocked.mp4"
+    },
+    {
+     "title": "Where Does Waste Go?",
+     "topic": "Natural Waste, Plastic Waste And Recycling",
+     "slug": "ch6_where_does_waste_go",
+     "tier": "free",
+     "status": "reel",
+     "job": "7dd92fc8",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/06_materials_around_us/ch6_where_does_waste_go.mp4"
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "title": "Temperature and its Measurement",
+   "pack": "physics",
+   "topics": [
+    "Touch is not a reliable thermometer",
+    "Celsius and Fahrenheit; body temperature 37 C",
+    "Clinical vs laboratory thermometer; reading and holding it",
+    "Heat is not the same as temperature"
+   ],
+   "reels": [
+    {
+     "title": "Heat Or Temperature?",
+     "topic": "Heat And Temperature Are Different",
+     "slug": "ch7_heat_or_temperature",
+     "tier": "free",
+     "status": "reel",
+     "job": "d4e565ed",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/07_temperature_and_its_measurement/ch7_heat_or_temperature.mp4"
+    },
+    {
+     "title": "Read A Thermometer Properly",
+     "topic": "How To Read A Thermometer Correctly",
+     "slug": "ch7_read_a_thermometer_properly",
+     "tier": "free",
+     "status": "reel",
+     "job": "42babef4",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/07_temperature_and_its_measurement/ch7_read_a_thermometer_properly.mp4"
+    },
+    {
+     "title": "Why The Thermometer Has A Kink",
+     "topic": "Clinical And Laboratory Thermometers",
+     "slug": "ch7_thermometer_kink",
+     "tier": "free",
+     "status": "reel",
+     "job": "b5d46882",
+     "gate": "13/13",
+     "file": "scratch/free6_reels/by_chapter/07_temperature_and_its_measurement/ch7_thermometer_kink.mp4"
+    },
+    {
+     "title": "Your Hand Is A Bad Thermometer",
+     "topic": "Why Touch Is Not A Reliable Thermometer",
+     "slug": "ch7_your_hand_is_a_bad_thermometer",
+     "tier": "free",
+     "status": "reel",
+     "job": "18d05b8d",
+     "gate": "13/13",
+     "file": "scratch/free6_reels/by_chapter/07_temperature_and_its_measurement/ch7_your_hand_is_a_bad_thermometer.mp4"
+    }
+   ]
+  },
+  {
+   "no": 8,
+   "title": "A Journey through States of Water",
+   "pack": "chemistry",
+   "topics": [
+    "Ice, water, vapour; melting and freezing",
+    "Evaporation and what speeds it up",
+    "Condensation: droplets on a cold glass",
+    "The water cycle"
+   ],
+   "reels": [
+    {
+     "title": "Why Wet Clothes Dry",
+     "topic": "Evaporation: Why Wet Clothes Dry",
+     "slug": "ch8_evaporation",
+     "tier": "free",
+     "status": "reel",
+     "job": "088a9bd3",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/08_a_journey_through_states_of_water/ch8_evaporation.mp4"
+    },
+    {
+     "title": "The Water Cycle",
+     "topic": "The Water Cycle",
+     "slug": "ch8_the_water_cycle",
+     "tier": "free",
+     "status": "reel",
+     "job": "36b206c5",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/08_a_journey_through_states_of_water/ch8_the_water_cycle.mp4"
+    },
+    {
+     "title": "Three Faces Of Water",
+     "topic": "Ice, Water And Steam: Three States Of Water",
+     "slug": "ch8_three_faces_of_water",
+     "tier": "free",
+     "status": "reel",
+     "job": "6404aeca",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/08_a_journey_through_states_of_water/ch8_three_faces_of_water.mp4"
+    },
+    {
+     "title": "Why A Cold Glass Gets Wet",
+     "topic": "Condensation On A Cold Glass",
+     "slug": "ch8_why_a_cold_glass_gets_wet",
+     "tier": "free",
+     "status": "reel",
+     "job": "05387c47",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/08_a_journey_through_states_of_water/ch8_why_a_cold_glass_gets_wet.mp4"
+    }
+   ]
+  },
+  {
+   "no": 9,
+   "title": "Methods of Separation in Everyday Life",
+   "pack": "chemistry",
+   "topics": [
+    "Handpicking, threshing, winnowing, sieving",
+    "Sedimentation, decantation, filtration",
+    "Evaporation recovers dissolved salt",
+    "Choose a method by the property that differs"
+   ],
+   "reels": [
+    {
+     "title": "From Muddy To Clear",
+     "topic": "Muddy Water To Clear Water",
+     "slug": "ch9_muddy_to_clear",
+     "tier": "free",
+     "status": "reel",
+     "job": "4e3c7485",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/09_methods_of_separation_in_everyday_life/ch9_muddy_to_clear.mp4"
+    },
+    {
+     "title": "Potato, Salt And Sawdust",
+     "topic": "Separating Potato, Salt And Sawdust",
+     "slug": "ch9_potato_salt_and_sawdust",
+     "tier": "free",
+     "status": "reel",
+     "job": "9915cebe",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/09_methods_of_separation_in_everyday_life/ch9_potato_salt_and_sawdust.mp4"
+    },
+    {
+     "title": "Salt From Sea Water",
+     "topic": "Getting Salt From Sea Water By Evaporation",
+     "slug": "ch9_salt_from_sea_water",
+     "tier": "free",
+     "status": "reel",
+     "job": "39ac1660",
+     "gate": "11/13",
+     "file": "scratch/free6_reels/by_chapter/09_methods_of_separation_in_everyday_life/ch9_salt_from_sea_water.mp4"
+    },
+    {
+     "title": "Winnowing: Wind Does The Sorting",
+     "topic": "Threshing And Winnowing",
+     "slug": "ch9_winnowing_wind_does_the_sorting",
+     "tier": "free",
+     "status": "reel",
+     "job": "5429bdb5",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/09_methods_of_separation_in_everyday_life/ch9_winnowing_wind_does_the_sorting.mp4"
+    }
+   ]
+  },
+  {
+   "no": 10,
+   "title": "Living Creatures: Exploring their Characteristics",
+   "pack": "biology",
+   "topics": [
+    "What makes something alive",
+    "Seed germination needs water, air, warmth",
+    "Shoots grow to light, roots grow down",
+    "Life cycles of plants and animals"
+   ],
+   "reels": [
+    {
+     "title": "Alive Or Not?",
+     "topic": "Characteristics Of Living Things",
+     "slug": "ch10_alive_or_not",
+     "tier": "free",
+     "status": "reel",
+     "job": "1302c154",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/10_living_creatures_exploring_their_characteristics/ch10_alive_or_not.mp4"
+    },
+    {
+     "title": "From Egg To Frog",
+     "topic": "Life Cycle Of A Frog",
+     "slug": "ch10_from_egg_to_frog",
+     "tier": "free",
+     "status": "reel",
+     "job": "0d3cda73",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/10_living_creatures_exploring_their_characteristics/ch10_from_egg_to_frog.mp4"
+    },
+    {
+     "title": "What Wakes A Seed",
+     "topic": "What A Seed Needs To Germinate",
+     "slug": "ch10_what_wakes_a_seed",
+     "tier": "free",
+     "status": "reel",
+     "job": "fb468926",
+     "gate": "11/13",
+     "file": "scratch/free6_reels/by_chapter/10_living_creatures_exploring_their_characteristics/ch10_what_wakes_a_seed.mp4"
+    },
+    {
+     "title": "Why Shoots Climb And Roots Dive",
+     "topic": "Shoots Grow To Light, Roots Grow Down",
+     "slug": "ch10_why_shoots_climb_and_roots_dive",
+     "tier": "free",
+     "status": "reel",
+     "job": "2a08b424",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/10_living_creatures_exploring_their_characteristics/ch10_why_shoots_climb_and_roots_dive.mp4"
+    }
+   ]
+  },
+  {
+   "no": 11,
+   "title": "Nature's Treasures",
+   "pack": "generic",
+   "topics": [
+    "Natural resources: air, water, soil, sunlight, forests, minerals",
+    "Renewable and non-renewable resources",
+    "Fossil fuels take millions of years",
+    "Reduce, reuse, repair, recycle"
+   ],
+   "reels": [
+    {
+     "title": "A Million-Year Recipe",
+     "topic": "How Coal And Petroleum Form",
+     "slug": "ch11_a_million_year_recipe",
+     "tier": "free",
+     "status": "reel",
+     "job": "80e0ae53",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/11_nature_s_treasures/ch11_a_million_year_recipe.mp4"
+    },
+    {
+     "title": "Nature's Free Gifts",
+     "topic": "Natural Resources: Nature's Free Gifts",
+     "slug": "ch11_natures_free_gifts",
+     "tier": "free",
+     "status": "reel",
+     "job": "b9ad4a79",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/11_nature_s_treasures/ch11_natures_free_gifts.mp4"
+    },
+    {
+     "title": "Renewable Or Not?",
+     "topic": "Renewable And Non-Renewable Resources",
+     "slug": "ch11_renewable_or_not",
+     "tier": "free",
+     "status": "reel",
+     "job": "bb922283",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/11_nature_s_treasures/ch11_renewable_or_not.mp4"
+    },
+    {
+     "title": "Why Forests Matter",
+     "topic": "Trees, Soil And The Cost Of Cutting Forests",
+     "slug": "ch11_why_forests_matter",
+     "tier": "free",
+     "status": "reel",
+     "job": "bbeb79d2",
+     "gate": "11/13",
+     "file": "scratch/free6_reels/by_chapter/11_nature_s_treasures/ch11_why_forests_matter.mp4"
+    }
+   ]
+  },
+  {
+   "no": 12,
+   "title": "Beyond Earth",
+   "pack": "physics",
+   "topics": [
+    "Stars make light, planets and moons reflect it",
+    "Constellations and the Pole Star; stars appear to move as Earth rotates",
+    "The Solar System and Pluto as a dwarf planet",
+    "Why stars fade at dawn; never look at the Sun"
+   ],
+   "reels": [
+    {
+     "title": "A Tour Of The Solar System",
+     "topic": "The Solar System",
+     "slug": "ch12_a_tour_of_the_solar_system",
+     "tier": "free",
+     "status": "reel",
+     "job": "2edb20a2",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/12_beyond_earth/ch12_a_tour_of_the_solar_system.mp4"
+    },
+    {
+     "title": "Finding North By Night",
+     "topic": "Find The Pole Star With The Big Dipper",
+     "slug": "ch12_find_the_pole_star",
+     "tier": "free",
+     "status": "reel",
+     "job": "8d874ed1",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/12_beyond_earth/ch12_find_the_pole_star.mp4"
+    },
+    {
+     "title": "Where Do Stars Go In The Day?",
+     "topic": "Why Stars Are Not Seen In The Daytime",
+     "slug": "ch12_where_do_stars_go_in_the_day",
+     "tier": "free",
+     "status": "reel",
+     "job": "43b64abe",
+     "gate": "12/13",
+     "file": "scratch/free6_reels/by_chapter/12_beyond_earth/ch12_where_do_stars_go_in_the_day.mp4"
+    },
+    {
+     "title": "Who Makes Light, Who Borrows It?",
+     "topic": "Stars, Planets And Moons",
+     "slug": "ch12_who_makes_light_who_borrows_it",
+     "tier": "free",
+     "status": "reel",
+     "job": "a148e986",
+     "gate": "13/13",
+     "file": "scratch/free6_reels/by_chapter/12_beyond_earth/ch12_who_makes_light_who_borrows_it.mp4"
+    }
+   ]
+  }
+ ],
+ "note": "Free-tier reels made with hand-written scripts and scene plans (no API spend); render, voice, captions, quiz and quality gate from the engine."
+}

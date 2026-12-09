@@ -53,6 +53,13 @@ app.include_router(avatars_router, prefix=settings.API_V1_STR)
 def on_startup():
     # 1. Create tables if not existing
     Base.metadata.create_all(bind=engine)
+    from src.database.session import ensure_columns
+    ensure_columns()   # a column added to a model after the database was created
+    if settings.HOST != "127.0.0.1" and getattr(settings, "ADMIN_PASSWORD", "") == "admin123456":
+        print("⚠️ The default admin password is in use while the server is shared on the network: set ADMIN_PASSWORD in .env.")
+    if not os.environ.get("CONCEPTLY_NO_WORKER"):
+        from src.services.queue import start_worker
+        start_worker()   # runs queued reel tasks; a task left running by a stopped server is resumed
     
     # 2. Seed initial admin user if not present
     db = SessionLocal()

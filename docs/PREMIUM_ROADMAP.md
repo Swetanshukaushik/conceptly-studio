@@ -1,5 +1,8 @@
 # Premium tier: readiness verdict and roadmap
 
+> **Status note (2026-11-20):** this is the original plan. Several decisions in it changed: Premium now covers every subject (not only history and biology), Premium Video and Ultra exist, and the Free tier keeps its own engine. For what each tier does today and what it costs, see `docs/TIERS.md`.
+
+
 Status as of 2026-10-27. Written after the Free tier reached a working quality gate and Conceptly Core publishing.
 
 ## Verdict

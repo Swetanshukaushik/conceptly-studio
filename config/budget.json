@@ -1,0 +1,7 @@
+{
+  "daily_usd": 10.0,
+  "monthly_usd": 150.0,
+  "alert_fraction": 0.8,
+  "breaker_minutes": {"quota": 30, "provider": 5},
+  "note": "Real spend only (test rows are ignored). Raise these when you are ready to produce more; a job that would start past a cap waits instead of failing."
+}

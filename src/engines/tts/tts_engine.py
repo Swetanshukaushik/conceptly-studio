@@ -321,6 +321,42 @@ class GeminiTTSEngine(BaseTTSEngine):
             return EdgeTTSEngine().synthesize(text, output_audio_path)
 
 
+class KokoroEngine(BaseTTSEngine):
+    """Free local narration (Kokoro-82M through ONNX). Runs in its own Python environment (config/local_voice.json) so its numpy and
+    onnxruntime never touch this project's. The model gives no word timings, so they are spread over the real duration by word length.
+    Any failure falls back to EdgeTTS."""
+
+    @staticmethod
+    def _root() -> str:
+        return os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+
+    @classmethod
+    def available(cls) -> bool:
+        from src.services.config_loader import load_json
+        cfg = load_json("local_voice.json")
+        return all(os.path.exists(os.path.join(cls._root(), cfg[k])) for k in ("python", "model", "voices"))
+
+    def synthesize(self, text: str, output_audio_path: str, voice: Optional[str] = None, **_: object) -> List[WordTimestamp]:
+        import json
+        import subprocess
+        from src.services.config_loader import load_json
+        cfg = load_json("local_voice.json"); root = self._root()
+        speech_text = AcousticTextNormalizer.normalize_for_speech(text) or text
+        try:
+            os.makedirs(os.path.dirname(os.path.abspath(output_audio_path)), exist_ok=True)
+            job = {"text": speech_text, "out": os.path.abspath(output_audio_path), "voice": voice if voice and "Neural" not in voice else cfg["voice"],
+                   "speed": cfg["speed"], "lang": cfg["lang"], "model": os.path.join(root, cfg["model"]), "voices": os.path.join(root, cfg["voices"])}
+            run = subprocess.run([os.path.join(root, cfg["python"]), os.path.join(os.path.dirname(os.path.abspath(__file__)), "kokoro_worker.py")],
+                                 input=json.dumps(job), capture_output=True, text=True, timeout=cfg["timeout_seconds"])
+            if run.returncode != 0:
+                raise RuntimeError(run.stderr.strip().splitlines()[-1] if run.stderr.strip() else f"exit {run.returncode}")
+            duration = json.loads(run.stdout.strip().splitlines()[-1])["duration"]
+            return GeminiTTSEngine._weighted_timestamps(speech_text, duration)
+        except Exception as e:
+            print(f"⚠️ Kokoro failed: {e}. Falling back to EdgeTTS...")
+            return EdgeTTSEngine().synthesize(text, output_audio_path)
+
+
 class MockTTSEngine(BaseTTSEngine):
     """
     Offline Mock Audio Generator:
@@ -382,9 +418,16 @@ class MockTTSEngine(BaseTTSEngine):
 class TTSFactory:
     @staticmethod
     def get_engine(tier: ReelGenerationTier = ReelGenerationTier.FREE, ledger=None) -> BaseTTSEngine:
-        if tier in (ReelGenerationTier.PREMIUM, ReelGenerationTier.PREMIUM_VIDEO) and settings.GEMINI_API_KEY:
+        from src.services.config_loader import load_json
+        from src.services.tiers import get_tier
+        local = load_json("local_voice.json")
+        if local["provider"] == "kokoro" and get_tier(getattr(tier, "value", tier))["key"] in local["tiers"] and KokoroEngine.available():
+            return KokoroEngine()   # free tiers speak with the local model; the paid voice is for the tiers that list it
+        if settings.GEMINI_API_KEY:   # the Kore narration profile is the house voice; config says which tiers use it
             from src.services.config_loader import load_json
-            if load_json("premium.json")["voice"]["provider"] == "gemini_tts":
+            from src.services.tiers import get_tier
+            voice = load_json("premium.json")["voice"]
+            if voice["provider"] == "gemini_tts" and get_tier(getattr(tier, "value", tier))["key"] in voice["tiers"]:
                 return GeminiTTSEngine(ledger=ledger)
         if tier in (ReelGenerationTier.ULTRA, ReelGenerationTier.PREMIUM, ReelGenerationTier.PREMIUM_VIDEO) and settings.ELEVENLABS_API_KEY:
             return ElevenLabsEngine()

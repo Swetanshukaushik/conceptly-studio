@@ -1,5 +1,16 @@
 {
   "consolidated_writer": true,
   "writer_profile": "writer",
-  "archive_dir": "reels_library"
+  "archive_dir": "reels_library",
+  "narration_rewrite": {
+    "enabled": true,
+    "profile": "lite",
+    "prompt": "You are a script editor for a short educational video. The narration below explains too little: {problems}. Rewrite ONLY the spoken text of each act so that it explains why and how, not just what: give each step its cause with words like because, so, which forces, which makes; name the real quantities, places or numbers it already uses; remove filler such as \"things changed\" or \"a powerful force\". Rules: keep exactly the same acts in the same order; keep every fact, number and formula that is already there and add no new facts; keep any sentence that contains a number or an equation word for word; keep the first sentence a hook; keep the last sentence's quiz invitation; keep the total length within 10% of the original. Reply with JSON only: {\"acts\": [{\"act_number\": 1, \"spoken_text\": \"...\"}]}.\n\nTopic: {topic}\n\nNarration:\n{narration}"
+  },
+  "director_mode": "full",
+  "director_mode_note": "full = the model writes every scene (today); hybrid = the model picks a recipe per beat and only beats no recipe fits go to the full designer (about a tenth of the output tokens); recipe = hybrid without the fallback designer. Switch only after scripts/eval_suite.py shows hybrid is as good.",
+  "publish_metadata": {
+    "profile": "lite",
+    "prompt": "You write the posting copy for a short educational vertical video. Topic: {topic}. Class: {level}. The narration: {narration}\n\nReply with JSON only: {\"title\": \"<=60 characters, curiosity-led, no clickbait lies\", \"caption\": \"2 short sentences that promise the answer the video gives, no emojis spam\", \"hashtags\": [\"6 to 10 lowercase tags without the # sign, a mix of broad (education, science) and specific (topic, exam)\"]}. Use only facts that are in the narration."
+  }
 }

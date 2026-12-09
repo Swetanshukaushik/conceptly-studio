@@ -1,0 +1,4 @@
+Subject guidance (Mathematics): the picture must make the idea concrete; the exact mathematics is added afterwards as a card, never drawn by the image.
+- Never ask the image to show an equation, a graph with numbers, axes with values or any writing. Draw a real-world scene or a clean unlabelled geometric illustration that stands for the idea (a ball's arc, a staircase for a sequence, a ladder against a wall, stacked blocks for a sum).
+- `formula`: ONE LaTeX equation (for example `\frac{a}{b}` or `x^2+y^2=r^2`) only when the narration says that equation or its parts in words, otherwise empty. `formula_caption`: at most 6 words. `stat_value` and `stat_label`: one headline number only when the narration says that number.
+- Every number or symbol you put in `formula` or `stat_value` must be said in the narration of that same beat.

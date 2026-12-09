@@ -7,9 +7,7 @@ Designed for NCERT (Classes 6–10), IIT-JEE, NEET, and UPSC curricula, conformi
 
 ## ⚡ Key Highlights
 
-* **Dual-Tier Generation Engine:**
-  * **⚡ Default Mode (Fast & Free):** Powered by **Google Gemini 1.5 Flash** + **Microsoft Azure Neural TTS (`edge-tts`)** + Procedural Motion Cards. Renders in **10–15 seconds** at **~$0.0015 / reel**.
-  * **💎 Premium Mode (Cinematic):** Powered by **Anthropic Claude 3.5 Sonnet / GPT-4o** + **ElevenLabs Neural Voice** + Enhanced Motion Visuals. Renders in **30–45 seconds** at **~$0.055 / reel**.
+* **Four generation tiers:** Free (animated 3D engine, local voice), Premium (generated pictures, premium voice, source-checked facts), Premium Video (a few generated clips, approved by price) and Ultra (a clip on most beats). What each does, measured costs and limits: [`docs/TIERS.md`](docs/TIERS.md).
 * **Strategic 3-Gate Human-in-the-Loop (HITL) Workflow:**
   * **Gate 1:** Creative Blueprint & 4-Act Screenplay Review (Word meter, hook paradox, visual directions).
   * **Gate 2:** Pedagogical Assessment Checkpoint (MCQs, distractors, and explanations).
@@ -78,6 +76,8 @@ Run the complete platform in a single container with pre-bundled FFmpeg and syst
 docker compose up -d
 ```
 The Studio Web UI and REST API will be live on port `8000`.
+
+Without Docker, run it directly with `scripts/run_local.sh` (auto-reload, http://localhost:8000).
 
 ---
 

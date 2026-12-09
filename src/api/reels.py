@@ -15,6 +15,7 @@ from src.models.schemas import (
     Gate2ApprovalRequest,
     Gate3PublishRequest,
     SceneRegenerateRequest,
+    ClipRequestBody,
     SceneBeat,
     ReelGenerationTier,
     JobStatus
@@ -23,7 +24,7 @@ from src.engines.visuals.visual_factory import VisualAssetFactory
 from src.api.auth import get_current_user
 from src.pipeline.orchestrator import PipelineOrchestrator
 from src.services.llm_factory import LLMFactory
-from src.services.tiers import catalog as tiers_catalog, require_available
+from src.services.tiers import catalog as tiers_catalog, get_tier, require_available
 
 router = APIRouter(prefix="/reels", tags=["reels"])
 
@@ -98,6 +99,48 @@ def preview_route(subject: str, topic_title: str = "", current_user: User = Depe
     """Which pack would handle this topic? Rule-based routing only: no LLM call, so it is free."""
     from src.services.concept_router import route
     return route(subject, topic_title, use_llm=False)
+
+
+@router.get("/system/spend")
+def system_spend(current_user: User = Depends(get_current_user)):
+    """Spend today, this week and this month against the caps in config/budget.json, by tier and model, plus whether work is paused."""
+    from src.services import reliability
+    return {**reliability.spend_report(), "can_start": reliability.can_start_paid_work()}
+
+
+@router.post("/system/breaker/reset")
+def reset_breaker(current_user: User = Depends(get_current_user)):
+    """Resume the queue after a credit or provider pause (for example once credits are topped up)."""
+    from src.services import reliability
+    reliability.Breaker.reset()
+    return {"breaker": reliability.Breaker.status()}
+
+
+@router.get("/system/queue")
+def queue_summary(db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    """What is waiting, running and parked as failed, with the failure class of each failed task."""
+    from src.models.entities import QueuedTask
+    counts = {}
+    for st, in db.query(QueuedTask.state).all():
+        counts[st] = counts.get(st, 0) + 1
+    failed = db.query(QueuedTask).filter(QueuedTask.state == "failed").order_by(QueuedTask.updated_at.desc()).limit(50).all()
+    return {"counts": counts, "failed": [{"task_id": t.id, "job_id": t.job_id, "task": t.task, "attempts": t.attempts, "error_class": t.error_class, "error": (t.error or "")[:200]} for t in failed]}
+
+
+@router.post("/{job_id}/metadata")
+def make_publish_metadata(job_id: str, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    """Writes a title, caption and hashtags for a finished reel (one cheap call) and stores them with the job."""
+    from src.services import metadata
+    job = db.query(ReelJob).filter(ReelJob.id == job_id).first()
+    if not job or not job.script_data:
+        raise HTTPException(status_code=404, detail="Job not found or has no script")
+    script = json.loads(job.script_data)
+    meta = metadata.generate(script, job.topic_title, job.class_level, tier=ReelGenerationTier(job.generation_tier) if job.generation_tier in ReelGenerationTier.__members__ else None)
+    if not meta:
+        raise HTTPException(status_code=502, detail="Could not write the posting copy; try again")
+    script["publish_meta"] = meta
+    job.script_data = json.dumps(script); db.commit()
+    return meta
 
 
 @router.get("/system/config-status")
@@ -504,6 +547,7 @@ def create_reel_job(
         subject=payload.subject,
         topic_title=payload.topic_title,
         topic_id=payload.topic_id,
+        custom_prompt=(payload.custom_prompt or "").strip()[:1500] or None,
         status=JobStatus.PENDING.value
     )
     db.add(job)
@@ -531,10 +575,8 @@ def create_reel_job(
     db.refresh(job)
     
     # Trigger Direct End-to-End Pipeline in Background (or Stage 1 Blueprint if direct_synthesis is False)
-    if getattr(payload, "direct_synthesis", True):
-        background_tasks.add_task(PipelineOrchestrator.run_pipeline_end_to_end, job.id, payload.avatar_id)
-    else:
-        background_tasks.add_task(PipelineOrchestrator.run_stage1_blueprint, job.id, payload.avatar_id)
+    from src.services import queue as job_queue   # durable: survives a restart, retried by failure class, paused on credit errors
+    job_queue.enqueue(db, job.id, "end_to_end" if getattr(payload, "direct_synthesis", True) else "stage1", {"avatar_id": payload.avatar_id})
     
     return format_job_response(job)
 
@@ -648,6 +690,97 @@ def regenerate_scene_visual(
     db.commit()
     return scene
 
+def _premium_clip_job(job_id: str, db: Session):
+    job = db.query(ReelJob).filter(ReelJob.id == job_id).first()
+    if not job:
+        raise HTTPException(status_code=404, detail="Job not found")
+    script_dict = json.loads(job.script_data) if job.script_data else {}
+    storyboard, premium = script_dict.get("storyboard"), script_dict.get("premium")
+    if not storyboard or not premium or "clips" not in premium:
+        raise HTTPException(status_code=400, detail="This job has no Premium Video clip plan")
+    return job, script_dict, storyboard, premium
+
+
+def _save_clip_job(job: ReelJob, script_dict: dict, premium: dict) -> None:
+    """Stores the job after a clip change: later stages continue from this cost total, and the quality gate is checked again on the new clips."""
+    from src.services import quality_gate
+    script_dict["cost"] = premium["cost"]
+    if script_dict.get("quality_gate"):
+        script_dict["quality_gate"] = quality_gate.evaluate(script_dict, quiz_issues=(script_dict.get("quiz_check") or {}).get("issues"),
+                                                            tier_limits=get_tier(job.generation_tier).get("limits"))
+    job.script_data = json.dumps(script_dict)
+
+
+def _refresh_previews(job_id: str, storyboard: dict, beats: List[int]) -> None:
+    from src.engines.render.tier_free.studio3d_engine import Studio3DEngine
+    from src.models.schemas import Storyboard
+    job_dir = os.path.join(settings.LOCAL_STORAGE_DIR, "jobs", job_id)
+    frames_dir, assets_dir = os.path.join(job_dir, "storyboard_frames"), os.path.join(job_dir, "assets")
+    os.makedirs(frames_dir, exist_ok=True)
+    for n in beats:   # a new preview frame for just the scenes that changed
+        sc = SceneBeat.parse_obj(next(s for s in storyboard["scenes"] if s["scene_number"] == n))
+        spec = Studio3DEngine.build_spec(Storyboard(topic_title=storyboard.get("topic_title", ""), total_scenes=1, layout=storyboard.get("layout"), header=storyboard.get("header"), scenes=[sc]), look=storyboard.get("style_bible") or "")
+        still = Studio3DEngine.render_stills(spec, [sc.start_sec + 0.55 * (sc.end_sec - sc.start_sec)], frames_dir, assets_dir=assets_dir)[0]
+        os.replace(still, os.path.join(frames_dir, f"scene_{n:02d}.png"))
+
+
+@router.get("/{job_id}/clips")
+def clip_plan(job_id: str, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    """The clip plan and what approving it will cost; nothing is spent by asking."""
+    from src.services.premium import clips as clips_mod
+    job, script_dict, storyboard, premium = _premium_clip_job(job_id, db)
+    c = premium["clips"]
+    waiting = [b for b in (c.get("beats") or []) if not (premium.get("per_beat", {}).get(str(b["beat"])) or {}).get("clip")]
+    return {**c, "waiting": len(waiting), "estimate_usd": clips_mod.estimate_usd(len(waiting)) if c.get("held") else 0.0,
+            "spent_usd": (premium.get("cost") or {}).get("spent_usd", 0.0)}
+
+
+@router.post("/{job_id}/clips")
+def approve_clips(job_id: str, payload: ClipRequestBody, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    """Pays for the planned clips once, from the pictures already made. Refused unless `confirm_usd` covers the estimate; earlier paid work is never repeated."""
+    from src.services.premium import clips as clips_mod
+    from src.services.premium.director import make_held_clips
+    job, script_dict, storyboard, premium = _premium_clip_job(job_id, db)
+    waiting = [b for b in (premium["clips"].get("beats") or []) if not (premium.get("per_beat", {}).get(str(b["beat"])) or {}).get("clip")]
+    estimate = clips_mod.estimate_usd(len(waiting))
+    if not waiting:
+        return {"made": [], "spent_usd": 0.0, "clips": premium["clips"]}
+    if payload.confirm_usd + 1e-9 < estimate:
+        raise HTTPException(status_code=409, detail=f"These {len(waiting)} clips are expected to cost ${estimate:.2f}; confirm that amount to continue.")
+    assets_dir = os.path.join(settings.LOCAL_STORAGE_DIR, "jobs", job_id, "assets")
+    before = (premium.get("cost") or {}).get("spent_usd", 0.0)
+    try:
+        made = make_held_clips(storyboard, premium, assets_dir)
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+    _refresh_previews(job_id, storyboard, [b["beat"] for b in waiting])
+    _save_clip_job(job, script_dict, premium)
+    db.commit()
+    return {"made": made, "spent_usd": round(premium["cost"]["spent_usd"] - before, 6), "clips": premium["clips"]}
+
+
+@router.post("/{job_id}/scenes/{scene_number}/clip")
+def regenerate_scene_clip(job_id: str, scene_number: int, payload: ClipRequestBody, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    """Redoes one beat's clip only. Free when nothing changed; a new motion or `force` pays for exactly one clip and needs `confirm_usd`."""
+    from src.services.premium import clips as clips_mod
+    from src.services.premium.director import regenerate_beat_clip
+    job, script_dict, storyboard, premium = _premium_clip_job(job_id, db)
+    has = bool((premium.get("per_beat", {}).get(str(scene_number)) or {}).get("clip"))
+    estimate = clips_mod.estimate_usd(1) if (payload.force or payload.motion or not has) else 0.0
+    if payload.confirm_usd + 1e-9 < estimate:
+        raise HTTPException(status_code=409, detail=f"One new clip is expected to cost ${estimate:.2f}; confirm that amount to continue.")
+    assets_dir = os.path.join(settings.LOCAL_STORAGE_DIR, "jobs", job_id, "assets")
+    before = (premium.get("cost") or {}).get("spent_usd", 0.0)
+    try:
+        ok = regenerate_beat_clip(storyboard, premium, scene_number, assets_dir, new_motion=payload.motion, force=payload.force)
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+    _refresh_previews(job_id, storyboard, [scene_number])
+    _save_clip_job(job, script_dict, premium)
+    db.commit()
+    return {"made": ok, "spent_usd": round(premium["cost"]["spent_usd"] - before, 6), "clips": premium["clips"]}
+
+
 @router.post("/{job_id}/retry", response_model=ReelJobRead)
 def retry_failed_job(
     job_id: str,
@@ -662,19 +795,13 @@ def retry_failed_job(
         raise HTTPException(status_code=404, detail="Job not found")
     if job.status != JobStatus.FAILED.value:
         raise HTTPException(status_code=400, detail="Only a failed job can be retried")
+    from src.services import queue as job_queue
     job.error_message = None
-    if not job.script_data:
-        job.status = JobStatus.PENDING.value
-        task = PipelineOrchestrator.run_stage1_blueprint
-    elif not job.quiz_data:
-        job.status = JobStatus.GATE_1_APPROVED.value
-        task = PipelineOrchestrator.run_stage2_quiz
-    else:
-        job.status = JobStatus.GATE_2_APPROVED.value
-        task = PipelineOrchestrator.run_stage3_video_synthesis
+    task = job_queue.runnable_stage(job)
+    job.status = job_queue.START_STATUS[task]
     db.commit()
     db.refresh(job)
-    background_tasks.add_task(task, job.id)
+    job_queue.enqueue(db, job.id, task)
     return format_job_response(job)
 
 @router.post("/{job_id}/gate1/approve", response_model=ReelJobRead)
@@ -703,7 +830,8 @@ def approve_gate1_script(
     db.refresh(job)
     
     # Trigger Stage 2 Quiz Generation in Background based on approved script
-    background_tasks.add_task(PipelineOrchestrator.run_stage2_quiz, job.id)
+    from src.services import queue as job_queue
+    job_queue.enqueue(db, job.id, "stage2")
     
     return format_job_response(job)
 
@@ -726,7 +854,8 @@ def approve_gate2_quiz(
     db.refresh(job)
     
     # Trigger Stage 3 Video Synthesis in Background
-    background_tasks.add_task(PipelineOrchestrator.run_stage3_video_synthesis, job.id)
+    from src.services import queue as job_queue
+    job_queue.enqueue(db, job.id, "stage3")
     
     return format_job_response(job)
 
