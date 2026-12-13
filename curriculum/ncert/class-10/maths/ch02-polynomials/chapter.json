@@ -1,0 +1,11 @@
+{
+ "class": 10,
+ "subject": "maths",
+ "chapter_no": 2,
+ "title": "Polynomials",
+ "title_confirmed": true,
+ "topics": [
+  "Zeros Of A Polynomial",
+  "Sum And Product Of Zeros"
+ ]
+}

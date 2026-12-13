@@ -1,0 +1,131 @@
+{
+ "version": 1,
+ "look": "field_real",
+ "layout": "full",
+ "fps": 30,
+ "duration": 7,
+ "units_per_metre": 5,
+ "captions": [],
+ "scenes": [
+  {
+   "beat": 1,
+   "start": 0,
+   "end": 7,
+   "floor": false,
+   "camera": {
+    "fit": [
+     "pond",
+     "rim"
+    ],
+    "elevation": 9,
+    "orbit": 8,
+    "push": 0.08,
+    "margin": 1.0
+   },
+   "shafts": {
+    "enabled": true,
+    "sun": [
+     -0.25,
+     0.35,
+     -1
+    ],
+    "threshold": 0.35,
+    "strength": 0.8
+   },
+   "objects": [
+    {
+     "id": "pond",
+     "type": "water",
+     "shape": "ellipse",
+     "size": [
+      9,
+      5
+     ],
+     "position": [
+      0.3,
+      0.03,
+      -1.2
+     ]
+    },
+    {
+     "id": "rim",
+     "type": "torus",
+     "radius": 3.3,
+     "tube": 0.28,
+     "rotation": [
+      90,
+      0,
+      0
+     ],
+     "position": [
+      0.3,
+      0.06,
+      -1.2
+     ],
+     "material": {
+      "texture": "rock",
+      "tile": 0.8,
+      "color": "#a49c90"
+     }
+    },
+    {
+     "id": "vapour",
+     "type": "atmosphere",
+     "preset": "steam",
+     "source": [
+      0.3,
+      0.1,
+      -1.2
+     ],
+     "area": [
+      6,
+      4.5,
+      4
+     ],
+     "spread": 1.6,
+     "count": 520,
+     "opacity": 0.09,
+     "speed": 0.6,
+     "size": 0.55
+    },
+    {
+     "id": "dust",
+     "type": "atmosphere",
+     "preset": "pollen",
+     "position": [
+      0,
+      2.2,
+      1
+     ],
+     "area": [
+      9,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "plant",
+     "type": "model",
+     "asset": "potted_plant_01",
+     "position": [
+      -3.0,
+      0,
+      1.6
+     ],
+     "sway": {
+      "amount": 0.03,
+      "speed": 1.4
+     }
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "title",
+     "text": "Evaporation",
+     "anchor": "top",
+     "at": 0.3
+    }
+   ]
+  }
+ ]
+}

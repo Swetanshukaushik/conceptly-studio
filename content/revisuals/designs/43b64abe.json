@@ -1,0 +1,543 @@
+{
+ "title": "Where Do Stars Go In The Day?",
+ "look": "outdoor_daylight",
+ "layout": "full",
+ "narrator": false,
+ "scenes": {
+  "1": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0,0,smooth(0,1,p))",
+     "mix(1.6,1.6,smooth(0,1,p))",
+     "mix(7.5,7.0,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     2.4,
+     -4
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "ground",
+     "type": "box",
+     "size": [
+      80,
+      0.1,
+      80
+     ],
+     "bevel": 0,
+     "material": {
+      "texture": "grass",
+      "tile": 2.2,
+      "color": "#5d6e52"
+     },
+     "position": [
+      0,
+      -0.05,
+      0
+     ]
+    },
+    {
+     "id": "plant",
+     "type": "model",
+     "asset": "potted_plant_01",
+     "position": [
+      -0.9,
+      0,
+      -1.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "real_scale": 1.4
+    },
+    {
+     "id": "stars",
+     "type": "particles",
+     "count": 140,
+     "x": "-5+10*hash(i*1.3)",
+     "y": "1+8*hash(i*2.7)",
+     "z": "-8",
+     "size": 0.05,
+     "color": "#ffffff",
+     "opacity": "1"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "title",
+     "text": "Where Do Stars Go?",
+     "anchor": "top",
+     "at": 0.2,
+     "until": 4.6
+    }
+   ],
+   "sky": "stars",
+   "skyIntensity": 0.6,
+   "look": "deep_space"
+  },
+  "2": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0,0,smooth(0,1,p))",
+     "mix(1.6,1.6,smooth(0,1,p))",
+     "mix(7.5,7.0,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     2.4,
+     -4
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "ground",
+     "type": "box",
+     "size": [
+      80,
+      0.1,
+      80
+     ],
+     "bevel": 0,
+     "material": {
+      "texture": "grass",
+      "tile": 2.2,
+      "color": "#c9e0a8"
+     },
+     "position": [
+      0,
+      -0.05,
+      0
+     ]
+    },
+    {
+     "id": "plant",
+     "type": "model",
+     "asset": "potted_plant_01",
+     "position": [
+      -0.9,
+      0,
+      -1.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "real_scale": 1.4
+    },
+    {
+     "id": "stars",
+     "type": "particles",
+     "count": 140,
+     "x": "-5+10*hash(i*1.3)",
+     "y": "1+8*hash(i*2.7)",
+     "z": "-8",
+     "size": 0.05,
+     "color": "#ffffff",
+     "opacity": "0.12"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "The stars are still there all day",
+     "anchor": "upper",
+     "at": 0.4,
+     "until": 5.2
+    }
+   ],
+   "look": "outdoor_daylight"
+  },
+  "3": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0,0,smooth(0,1,p))",
+     "mix(1.8,1.8,smooth(0,1,p))",
+     "mix(8,7.5,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     3.2,
+     -4
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "ground",
+     "type": "box",
+     "size": [
+      80,
+      0.1,
+      80
+     ],
+     "bevel": 0,
+     "material": {
+      "texture": "grass",
+      "tile": 2.2,
+      "color": "#c9e0a8"
+     },
+     "position": [
+      0,
+      -0.05,
+      0
+     ]
+    },
+    {
+     "id": "sun",
+     "type": "sphere",
+     "radius": 0.45,
+     "position": [
+      2.2,
+      5.2,
+      -6
+     ],
+     "material": {
+      "color": "#fff6d8",
+      "emissive": "#fff2c4",
+      "emissiveIntensity": 2.2
+     }
+    },
+    {
+     "id": "air",
+     "type": "particles",
+     "count": 220,
+     "x": "-4+8*hash(i)",
+     "y": "0.5+6*hash(i*1.9)",
+     "z": "-3-2*hash(i*4.1)",
+     "size": 0.04,
+     "color": "#9cc8ff",
+     "opacity": "0.6+0.4*sin(3*t+6.28*hash(i))"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "Sunlight spreads through the air",
+     "anchor": "upper",
+     "at": 0.4,
+     "until": 4.4
+    }
+   ],
+   "look": "outdoor_daylight"
+  },
+  "4": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0,0,smooth(0,1,p))",
+     "mix(1.2,1.1,smooth(0,1,p))",
+     "mix(4.2,3.6,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     0.6,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "ground",
+     "type": "box",
+     "size": [
+      80,
+      0.1,
+      80
+     ],
+     "bevel": 0,
+     "material": {
+      "texture": "wood",
+      "tile": 2.2
+     },
+     "position": [
+      0,
+      -0.05,
+      0
+     ]
+    },
+    {
+     "id": "candle",
+     "type": "cylinder",
+     "radius": 0.12,
+     "height": 0.6,
+     "position": [
+      0,
+      0.3,
+      0
+     ],
+     "material": {
+      "color": "#f3ead8",
+      "roughness": 0.6
+     }
+    },
+    {
+     "id": "flame",
+     "type": "sphere",
+     "radius": 0.05,
+     "scale": [
+      0.7,
+      1.4,
+      0.7
+     ],
+     "position": [
+      0,
+      0.68,
+      0
+     ],
+     "material": {
+      "color": "#ffd08a",
+      "emissive": "#ffb347",
+      "emissiveIntensity": 1.6
+     }
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "A candle looks dim in a sunlit room",
+     "anchor": "upper",
+     "at": 0.4,
+     "until": 4.6
+    }
+   ],
+   "look": "outdoor_daylight"
+  },
+  "5": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0,0,smooth(0,1,p))",
+     "mix(1.6,1.6,smooth(0,1,p))",
+     "mix(7.5,7.0,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     2.4,
+     -4
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "ground",
+     "type": "box",
+     "size": [
+      80,
+      0.1,
+      80
+     ],
+     "bevel": 0,
+     "material": {
+      "texture": "grass",
+      "tile": 2.2,
+      "color": "#6f8263"
+     },
+     "position": [
+      0,
+      -0.05,
+      0
+     ]
+    },
+    {
+     "id": "plant",
+     "type": "model",
+     "asset": "potted_plant_01",
+     "position": [
+      -0.9,
+      0,
+      -1.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "real_scale": 1.4
+    },
+    {
+     "id": "stars",
+     "type": "particles",
+     "count": 140,
+     "x": "-5+10*hash(i*1.3)",
+     "y": "1+8*hash(i*2.7)",
+     "z": "-8",
+     "size": 0.05,
+     "color": "#ffffff",
+     "opacity": "smooth(0.3,3.0,t)"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "At sunset the stars appear",
+     "anchor": "upper",
+     "at": 0.4,
+     "until": 3.4
+    }
+   ],
+   "look": "lab_photoreal",
+   "background": {
+    "top": "#0b1630",
+    "bottom": "#e7895b"
+   }
+  },
+  "6": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0,0,smooth(0,1,p))",
+     "mix(1.8,1.8,smooth(0,1,p))",
+     "mix(8,7.6,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     3.2,
+     -4
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "ground",
+     "type": "box",
+     "size": [
+      80,
+      0.1,
+      80
+     ],
+     "bevel": 0,
+     "material": {
+      "texture": "grass",
+      "tile": 2.2,
+      "color": "#c9e0a8"
+     },
+     "position": [
+      0,
+      -0.05,
+      0
+     ]
+    },
+    {
+     "id": "sun",
+     "type": "sphere",
+     "radius": 0.5,
+     "position": [
+      0,
+      5.0,
+      -6
+     ],
+     "material": {
+      "color": "#fff6d8",
+      "emissive": "#fff2c4",
+      "emissiveIntensity": 2.2
+     }
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "Never look straight at the Sun",
+     "anchor": "upper",
+     "at": 0.4,
+     "until": 4.7
+    }
+   ],
+   "look": "outdoor_daylight"
+  },
+  "7": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0,0,smooth(0,1,p))",
+     "mix(1.6,1.6,smooth(0,1,p))",
+     "mix(7.5,6.8,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     2.4,
+     -4
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "ground",
+     "type": "box",
+     "size": [
+      80,
+      0.1,
+      80
+     ],
+     "bevel": 0,
+     "material": {
+      "texture": "grass",
+      "tile": 2.2,
+      "color": "#6f8263"
+     },
+     "position": [
+      0,
+      -0.05,
+      0
+     ]
+    },
+    {
+     "id": "plant",
+     "type": "model",
+     "asset": "potted_plant_01",
+     "position": [
+      -0.9,
+      0,
+      -1.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "real_scale": 1.4
+    },
+    {
+     "id": "stars",
+     "type": "particles",
+     "count": 140,
+     "x": "-5+10*hash(i*1.3)",
+     "y": "1+8*hash(i*2.7)",
+     "z": "-8",
+     "size": 0.05,
+     "color": "#ffffff",
+     "opacity": "smooth(0.2,2.5,t)"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "Daylight hides the stars",
+     "anchor": "upper",
+     "at": 0.4,
+     "until": 4.4
+    },
+    {
+     "kind": "sticker",
+     "text": "Try the quiz!",
+     "anchor": "upper",
+     "at": 4.6
+    }
+   ],
+   "look": "lab_photoreal",
+   "background": {
+    "top": "#0b1630",
+    "bottom": "#e7895b"
+   }
+  }
+ }
+}

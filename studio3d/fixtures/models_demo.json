@@ -1,0 +1,388 @@
+{
+ "version": 1,
+ "look": "lab_photoreal",
+ "layout": "full",
+ "fps": 30,
+ "duration": 20,
+ "scenes": [
+  {
+   "beat": 1,
+   "start": 0,
+   "end": 5,
+   "floor": false,
+   "units_per_metre": 10,
+   "camera": {
+    "position": [
+     "mix(0.6,0.2,smooth(0,1,p))",
+     "mix(4.2,3.8,smooth(0,1,p))",
+     "mix(13,11.6,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     1.5,
+     0
+    ],
+    "fov": 32
+   },
+   "objects": [
+    {
+     "id": "table",
+     "type": "box",
+     "size": [
+      40,
+      0.1,
+      30
+     ],
+     "material": {
+      "preset": "matte",
+      "color": "#242b35",
+      "roughness": 0.6
+     },
+     "position": [
+      0,
+      -0.05,
+      0
+     ],
+     "bevel": 0
+    },
+    {
+     "id": "vintage_microscope",
+     "type": "model",
+     "asset": "vintage_microscope",
+     "position": [
+      1.0,
+      0,
+      -0.2
+     ],
+     "rotation": [
+      0,
+      -30,
+      0
+     ]
+    },
+    {
+     "id": "bunsen_burner",
+     "type": "model",
+     "asset": "bunsen_burner",
+     "position": [
+      -1.2,
+      0,
+      0.1
+     ],
+     "rotation": [
+      0,
+      20,
+      0
+     ]
+    },
+    {
+     "id": "magnifying_glass_01",
+     "type": "model",
+     "asset": "magnifying_glass_01",
+     "position": [
+      -0.3,
+      0,
+      1.6
+     ],
+     "rotation": [
+      0,
+      35,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "beat": 2,
+   "start": 5,
+   "end": 10,
+   "floor": false,
+   "units_per_metre": 10,
+   "camera": {
+    "position": [
+     "mix(0,0,smooth(0,1,p))",
+     "mix(5.0,4.4,smooth(0,1,p))",
+     "mix(10.5,9.4,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     0.4,
+     0.3
+    ],
+    "fov": 32
+   },
+   "objects": [
+    {
+     "id": "table",
+     "type": "box",
+     "size": [
+      40,
+      0.1,
+      30
+     ],
+     "material": {
+      "preset": "matte",
+      "color": "#242b35",
+      "roughness": 0.6
+     },
+     "position": [
+      0,
+      -0.05,
+      0
+     ],
+     "bevel": 0
+    },
+    {
+     "id": "seeding_tray_01",
+     "type": "model",
+     "asset": "seeding_tray_01",
+     "position": [
+      -0.6,
+      0,
+      -0.9
+     ],
+     "rotation": [
+      0,
+      10,
+      0
+     ]
+    },
+    {
+     "id": "food_apple_01",
+     "type": "model",
+     "asset": "food_apple_01",
+     "position": [
+      -1.2,
+      0,
+      0.9
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "lemon",
+     "type": "model",
+     "asset": "lemon",
+     "position": [
+      0.0,
+      0,
+      1.1
+     ],
+     "rotation": [
+      0,
+      30,
+      0
+     ]
+    },
+    {
+     "id": "yellow_onion",
+     "type": "model",
+     "asset": "yellow_onion",
+     "position": [
+      1.2,
+      0,
+      0.6
+     ],
+     "rotation": [
+      0,
+      -20,
+      0
+     ]
+    },
+    {
+     "id": "sweet_potato",
+     "type": "model",
+     "asset": "sweet_potato",
+     "position": [
+      0.8,
+      0,
+      -0.5
+     ],
+     "rotation": [
+      0,
+      70,
+      0
+     ]
+    },
+    {
+     "id": "lambis_shell",
+     "type": "model",
+     "asset": "lambis_shell",
+     "position": [
+      1.6,
+      0,
+      1.6
+     ],
+     "rotation": [
+      0,
+      -30,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "beat": 3,
+   "start": 10,
+   "end": 15,
+   "floor": false,
+   "units_per_metre": 10,
+   "camera": {
+    "position": [
+     "mix(0.6,0.2,smooth(0,1,p))",
+     "mix(5.5,5.0,smooth(0,1,p))",
+     "mix(14.5,13.0,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     1.1,
+     0
+    ],
+    "fov": 32
+   },
+   "objects": [
+    {
+     "id": "table",
+     "type": "box",
+     "size": [
+      40,
+      0.1,
+      30
+     ],
+     "material": {
+      "preset": "matte",
+      "color": "#242b35",
+      "roughness": 0.6
+     },
+     "position": [
+      0,
+      -0.05,
+      0
+     ],
+     "bevel": 0
+    },
+    {
+     "id": "circuit_board",
+     "type": "model",
+     "asset": "circuit_board",
+     "position": [
+      0.6,
+      0,
+      0.8
+     ],
+     "rotation": [
+      0,
+      15,
+      0
+     ]
+    },
+    {
+     "id": "retro_multimeter",
+     "type": "model",
+     "asset": "retro_multimeter",
+     "position": [
+      -1.6,
+      0,
+      -0.6
+     ],
+     "rotation": [
+      0,
+      25,
+      0
+     ]
+    },
+    {
+     "id": "lightbulb_01",
+     "type": "model",
+     "asset": "lightbulb_01",
+     "position": [
+      1.9,
+      0,
+      -0.9
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "beat": 4,
+   "start": 15,
+   "end": 20,
+   "floor": false,
+   "units_per_metre": 10,
+   "camera": {
+    "position": [
+     "6.2*sin(0.3+0.08*t)",
+     "2.2",
+     "6.2*cos(0.3+0.08*t)"
+    ],
+    "target": [
+     0,
+     0.5,
+     0
+    ],
+    "fov": 32
+   },
+   "objects": [
+    {
+     "id": "ground",
+     "type": "box",
+     "size": [
+      40,
+      0.1,
+      40
+     ],
+     "bevel": 0,
+     "material": {
+      "preset": "matte",
+      "color": "#3b3b3d",
+      "roughness": 0.95
+     },
+     "position": [
+      0,
+      -0.05,
+      0
+     ]
+    },
+    {
+     "id": "moon_rock_01",
+     "type": "model",
+     "asset": "moon_rock_01",
+     "position": [
+      -0.5,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "moon_rock_03",
+     "type": "model",
+     "asset": "moon_rock_03",
+     "position": [
+      1.2,
+      0,
+      0.7
+     ],
+     "rotation": [
+      0,
+      70,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "captions": []
+}

@@ -1,0 +1,1145 @@
+{
+ "look": "outdoor_daylight",
+ "layout": "full",
+ "units_per_metre": 6,
+ "scenes": {
+  "1": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0.3,0,smooth(0,1,p))",
+     "mix(2.9,2.6,smooth(0,1,p))",
+     "mix(13.0,11.6,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     0.45,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "ground",
+     "type": "box",
+     "size": [
+      80,
+      0.1,
+      80
+     ],
+     "bevel": 0,
+     "material": {
+      "texture": "grass",
+      "tile": 2.2,
+      "color": "#c9e0a8"
+     },
+     "position": [
+      0,
+      -0.05,
+      0
+     ]
+    },
+    {
+     "id": "stone",
+     "type": "model",
+     "asset": "rock_07",
+     "position": [
+      -0.75,
+      0,
+      0.9
+     ],
+     "rotation": [
+      0,
+      30,
+      0
+     ],
+     "envMapIntensity": 0.3
+    },
+    {
+     "id": "cat",
+     "type": "model",
+     "asset": "animal_cat",
+     "position": [
+      0.45,
+      0,
+      -0.5
+     ],
+     "rotation": [
+      0,
+      -135,
+      0
+     ],
+     "clip": "idle",
+     "clipSpeed": 0.35
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "title",
+     "text": "Alive Or Not?",
+     "anchor": "top",
+     "at": 0.3,
+     "until": 5.2
+    }
+   ]
+  },
+  "2": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(-0.4,0.3,smooth(0,1,p))",
+     "mix(2.7,2.5,smooth(0,1,p))",
+     "mix(11.8,10.8,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     0.4,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "ground",
+     "type": "box",
+     "size": [
+      80,
+      0.1,
+      80
+     ],
+     "bevel": 0,
+     "material": {
+      "texture": "grass",
+      "tile": 2.2,
+      "color": "#c9e0a8"
+     },
+     "position": [
+      0,
+      -0.05,
+      0
+     ]
+    },
+    {
+     "id": "cat",
+     "type": "model",
+     "asset": "animal_cat",
+     "position": [
+      0.35,
+      0,
+      -0.4
+     ],
+     "rotation": [
+      0,
+      -135,
+      0
+     ],
+     "clip": "idle"
+    },
+    {
+     "id": "bowl",
+     "type": "model",
+     "asset": "wooden_bowl_01",
+     "position": [
+      -0.55,
+      0,
+      0.9
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "apple",
+     "type": "model",
+     "asset": "food_apple_01",
+     "position": [
+      -0.55,
+      0.22,
+      0.9
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "tag",
+     "target": "apple",
+     "text": "food",
+     "style": "pin",
+     "side": "up",
+     "at": 1.4,
+     "until": 4.6
+    },
+    {
+     "kind": "tag",
+     "target": "cat",
+     "text": "air",
+     "style": "pin",
+     "side": "up",
+     "at": 2.0,
+     "until": 4.6
+    },
+    {
+     "kind": "callout",
+     "text": "Needs food and air, gets rid of waste",
+     "anchor": "upper",
+     "at": 0.4,
+     "until": 4.6
+    }
+   ]
+  },
+  "3": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0,0,smooth(0,1,p))",
+     "mix(2.8,2.7,smooth(0,1,p))",
+     "mix(13.0,12.4,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     0.45,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "ground",
+     "type": "box",
+     "size": [
+      80,
+      0.1,
+      80
+     ],
+     "bevel": 0,
+     "material": {
+      "texture": "grass",
+      "tile": 2.2,
+      "color": "#c9e0a8"
+     },
+     "position": [
+      0,
+      -0.05,
+      0
+     ]
+    },
+    {
+     "id": "stone",
+     "type": "model",
+     "asset": "rock_07",
+     "position": [
+      -0.6,
+      0,
+      1.0
+     ],
+     "rotation": [
+      0,
+      30,
+      0
+     ],
+     "envMapIntensity": 0.3
+    },
+    {
+     "id": "cat",
+     "type": "model",
+     "asset": "animal_cat",
+     "position": [
+      "-0.9+0.5*t",
+      0,
+      -0.6
+     ],
+     "rotation": [
+      0,
+      180,
+      0
+     ],
+     "clip": "walking"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "tag",
+     "target": "cat",
+     "text": "alive",
+     "style": "pin",
+     "side": "up",
+     "at": 0.4,
+     "until": 2.7
+    },
+    {
+     "kind": "tag",
+     "target": "stone",
+     "text": "not alive",
+     "style": "pin",
+     "side": "up",
+     "at": 0.9,
+     "until": 2.7
+    }
+   ]
+  },
+  "4": {
+   "floor": false,
+   "units_per_metre": 6,
+   "camera": {
+    "position": [
+     "mix(-0.1,0.3,smooth(3.9,4.6,t))",
+     "mix(1.5,2.6,smooth(3.9,4.6,t))",
+     "mix(5.2,11.5,smooth(3.9,4.6,t))"
+    ],
+    "target": [
+     "mix(-0.45,0.1,smooth(3.9,4.6,t))",
+     "mix(0.45,0.5,smooth(3.9,4.6,t))",
+     "mix(0.6,0,smooth(3.9,4.6,t))"
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "ground",
+     "type": "box",
+     "size": [
+      80,
+      0.1,
+      80
+     ],
+     "bevel": 0,
+     "material": {
+      "texture": "grass",
+      "tile": 2.2,
+      "color": "#c9e0a8"
+     },
+     "position": [
+      0,
+      -0.05,
+      0
+     ]
+    },
+    {
+     "id": "soil",
+     "type": "box",
+     "size": [
+      1.22,
+      0.06,
+      1.22
+     ],
+     "bevel": 0,
+     "material": {
+      "preset": "matte",
+      "color": "#3b2a1f",
+      "roughness": 1
+     },
+     "position": [
+      -0.45,
+      0.3,
+      0.6
+     ]
+    },
+    {
+     "id": "tray",
+     "type": "model",
+     "asset": "seeding_tray_01",
+     "position": [
+      -0.45,
+      0,
+      0.6
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "cat",
+     "type": "model",
+     "asset": "animal_cat",
+     "position": [
+      1.5,
+      "0.8*max(0,sin(3.1416*clamp((t-4.7)/0.55,0,1)))",
+      -1.6
+     ],
+     "rotation": [
+      0,
+      -135,
+      0
+     ],
+     "clip": "idle"
+    },
+    {
+     "id": "sun",
+     "type": "glow",
+     "color": "#fff3cf",
+     "size": 2.4,
+     "position": [
+      3.2,
+      4.8,
+      -3
+     ]
+    },
+    {
+     "id": "stem0",
+     "type": "rope",
+     "points": [
+      [
+       "-0.72+(0.85*smooth(0.4,3.6,t))*0.8*0.0000",
+       "0.0800",
+       0.33
+      ],
+      [
+       "-0.72+(0.85*smooth(0.4,3.6,t))*0.8*0.0156",
+       "0.1800",
+       0.33
+      ],
+      [
+       "-0.72+(0.85*smooth(0.4,3.6,t))*0.8*0.0625",
+       "0.2800",
+       0.33
+      ],
+      [
+       "-0.72+(0.85*smooth(0.4,3.6,t))*0.8*0.1406",
+       "0.3800",
+       0.33
+      ],
+      [
+       "-0.72+(0.85*smooth(0.4,3.6,t))*0.8*0.2500",
+       "0.4800",
+       0.33
+      ],
+      [
+       "-0.72+(0.85*smooth(0.4,3.6,t))*0.8*0.3906",
+       "0.5800",
+       0.33
+      ],
+      [
+       "-0.72+(0.85*smooth(0.4,3.6,t))*0.8*0.5625",
+       "0.6800",
+       0.33
+      ],
+      [
+       "-0.72+(0.85*smooth(0.4,3.6,t))*0.8*0.7656",
+       "0.7800",
+       0.33
+      ],
+      [
+       "-0.72+(0.85*smooth(0.4,3.6,t))*0.8*1.0000",
+       "0.8800",
+       0.33
+      ]
+     ],
+     "radius": 0.03,
+     "material": {
+      "preset": "organic",
+      "color": "#8fcf63"
+     }
+    },
+    {
+     "id": "leaf0b",
+     "type": "sphere",
+     "radius": 0.075,
+     "scale": [
+      1.25,
+      0.18,
+      0.6
+     ],
+     "material": {
+      "preset": "organic",
+      "color": "#67b34f"
+     },
+     "position": [
+      "-0.72+(0.85*smooth(0.4,3.6,t))*0.8+0.07",
+      "0.900",
+      0.33
+     ],
+     "rotation": [
+      0,
+      0,
+      "-18-35*(0.85*smooth(0.4,3.6,t))"
+     ]
+    },
+    {
+     "id": "leaf0a",
+     "type": "sphere",
+     "radius": 0.075,
+     "scale": [
+      1.25,
+      0.18,
+      0.6
+     ],
+     "material": {
+      "preset": "organic",
+      "color": "#67b34f"
+     },
+     "position": [
+      "-0.72+(0.85*smooth(0.4,3.6,t))*0.8+-0.07",
+      "0.900",
+      0.33
+     ],
+     "rotation": [
+      0,
+      0,
+      "18-35*(0.85*smooth(0.4,3.6,t))"
+     ]
+    },
+    {
+     "id": "stem1",
+     "type": "rope",
+     "points": [
+      [
+       "-0.18+(0.85*smooth(0.4,3.6,t))*0.9*0.0000",
+       "0.0800",
+       0.33
+      ],
+      [
+       "-0.18+(0.85*smooth(0.4,3.6,t))*0.9*0.0156",
+       "0.1925",
+       0.33
+      ],
+      [
+       "-0.18+(0.85*smooth(0.4,3.6,t))*0.9*0.0625",
+       "0.3050",
+       0.33
+      ],
+      [
+       "-0.18+(0.85*smooth(0.4,3.6,t))*0.9*0.1406",
+       "0.4175",
+       0.33
+      ],
+      [
+       "-0.18+(0.85*smooth(0.4,3.6,t))*0.9*0.2500",
+       "0.5300",
+       0.33
+      ],
+      [
+       "-0.18+(0.85*smooth(0.4,3.6,t))*0.9*0.3906",
+       "0.6425",
+       0.33
+      ],
+      [
+       "-0.18+(0.85*smooth(0.4,3.6,t))*0.9*0.5625",
+       "0.7550",
+       0.33
+      ],
+      [
+       "-0.18+(0.85*smooth(0.4,3.6,t))*0.9*0.7656",
+       "0.8675",
+       0.33
+      ],
+      [
+       "-0.18+(0.85*smooth(0.4,3.6,t))*0.9*1.0000",
+       "0.9800",
+       0.33
+      ]
+     ],
+     "radius": 0.03,
+     "material": {
+      "preset": "organic",
+      "color": "#8fcf63"
+     }
+    },
+    {
+     "id": "leaf1b",
+     "type": "sphere",
+     "radius": 0.075,
+     "scale": [
+      1.25,
+      0.18,
+      0.6
+     ],
+     "material": {
+      "preset": "organic",
+      "color": "#67b34f"
+     },
+     "position": [
+      "-0.18+(0.85*smooth(0.4,3.6,t))*0.9+0.07",
+      "1.000",
+      0.33
+     ],
+     "rotation": [
+      0,
+      0,
+      "-18-35*(0.85*smooth(0.4,3.6,t))"
+     ]
+    },
+    {
+     "id": "leaf1a",
+     "type": "sphere",
+     "radius": 0.075,
+     "scale": [
+      1.25,
+      0.18,
+      0.6
+     ],
+     "material": {
+      "preset": "organic",
+      "color": "#67b34f"
+     },
+     "position": [
+      "-0.18+(0.85*smooth(0.4,3.6,t))*0.9+-0.07",
+      "1.000",
+      0.33
+     ],
+     "rotation": [
+      0,
+      0,
+      "18-35*(0.85*smooth(0.4,3.6,t))"
+     ]
+    },
+    {
+     "id": "stem2",
+     "type": "rope",
+     "points": [
+      [
+       "-0.72+(0.85*smooth(0.4,3.6,t))*0.72*0.0000",
+       "0.0800",
+       0.87
+      ],
+      [
+       "-0.72+(0.85*smooth(0.4,3.6,t))*0.72*0.0156",
+       "0.1700",
+       0.87
+      ],
+      [
+       "-0.72+(0.85*smooth(0.4,3.6,t))*0.72*0.0625",
+       "0.2600",
+       0.87
+      ],
+      [
+       "-0.72+(0.85*smooth(0.4,3.6,t))*0.72*0.1406",
+       "0.3500",
+       0.87
+      ],
+      [
+       "-0.72+(0.85*smooth(0.4,3.6,t))*0.72*0.2500",
+       "0.4400",
+       0.87
+      ],
+      [
+       "-0.72+(0.85*smooth(0.4,3.6,t))*0.72*0.3906",
+       "0.5300",
+       0.87
+      ],
+      [
+       "-0.72+(0.85*smooth(0.4,3.6,t))*0.72*0.5625",
+       "0.6200",
+       0.87
+      ],
+      [
+       "-0.72+(0.85*smooth(0.4,3.6,t))*0.72*0.7656",
+       "0.7100",
+       0.87
+      ],
+      [
+       "-0.72+(0.85*smooth(0.4,3.6,t))*0.72*1.0000",
+       "0.8000",
+       0.87
+      ]
+     ],
+     "radius": 0.03,
+     "material": {
+      "preset": "organic",
+      "color": "#8fcf63"
+     }
+    },
+    {
+     "id": "leaf2b",
+     "type": "sphere",
+     "radius": 0.075,
+     "scale": [
+      1.25,
+      0.18,
+      0.6
+     ],
+     "material": {
+      "preset": "organic",
+      "color": "#67b34f"
+     },
+     "position": [
+      "-0.72+(0.85*smooth(0.4,3.6,t))*0.72+0.07",
+      "0.820",
+      0.87
+     ],
+     "rotation": [
+      0,
+      0,
+      "-18-35*(0.85*smooth(0.4,3.6,t))"
+     ]
+    },
+    {
+     "id": "leaf2a",
+     "type": "sphere",
+     "radius": 0.075,
+     "scale": [
+      1.25,
+      0.18,
+      0.6
+     ],
+     "material": {
+      "preset": "organic",
+      "color": "#67b34f"
+     },
+     "position": [
+      "-0.72+(0.85*smooth(0.4,3.6,t))*0.72+-0.07",
+      "0.820",
+      0.87
+     ],
+     "rotation": [
+      0,
+      0,
+      "18-35*(0.85*smooth(0.4,3.6,t))"
+     ]
+    },
+    {
+     "id": "stem3",
+     "type": "rope",
+     "points": [
+      [
+       "-0.18+(0.85*smooth(0.4,3.6,t))*0.85*0.0000",
+       "0.0800",
+       0.87
+      ],
+      [
+       "-0.18+(0.85*smooth(0.4,3.6,t))*0.85*0.0156",
+       "0.1862",
+       0.87
+      ],
+      [
+       "-0.18+(0.85*smooth(0.4,3.6,t))*0.85*0.0625",
+       "0.2925",
+       0.87
+      ],
+      [
+       "-0.18+(0.85*smooth(0.4,3.6,t))*0.85*0.1406",
+       "0.3987",
+       0.87
+      ],
+      [
+       "-0.18+(0.85*smooth(0.4,3.6,t))*0.85*0.2500",
+       "0.5050",
+       0.87
+      ],
+      [
+       "-0.18+(0.85*smooth(0.4,3.6,t))*0.85*0.3906",
+       "0.6112",
+       0.87
+      ],
+      [
+       "-0.18+(0.85*smooth(0.4,3.6,t))*0.85*0.5625",
+       "0.7175",
+       0.87
+      ],
+      [
+       "-0.18+(0.85*smooth(0.4,3.6,t))*0.85*0.7656",
+       "0.8237",
+       0.87
+      ],
+      [
+       "-0.18+(0.85*smooth(0.4,3.6,t))*0.85*1.0000",
+       "0.9300",
+       0.87
+      ]
+     ],
+     "radius": 0.03,
+     "material": {
+      "preset": "organic",
+      "color": "#8fcf63"
+     }
+    },
+    {
+     "id": "leaf3b",
+     "type": "sphere",
+     "radius": 0.075,
+     "scale": [
+      1.25,
+      0.18,
+      0.6
+     ],
+     "material": {
+      "preset": "organic",
+      "color": "#67b34f"
+     },
+     "position": [
+      "-0.18+(0.85*smooth(0.4,3.6,t))*0.85+0.07",
+      "0.950",
+      0.87
+     ],
+     "rotation": [
+      0,
+      0,
+      "-18-35*(0.85*smooth(0.4,3.6,t))"
+     ]
+    },
+    {
+     "id": "leaf3a",
+     "type": "sphere",
+     "radius": 0.075,
+     "scale": [
+      1.25,
+      0.18,
+      0.6
+     ],
+     "material": {
+      "preset": "organic",
+      "color": "#67b34f"
+     },
+     "position": [
+      "-0.18+(0.85*smooth(0.4,3.6,t))*0.85+-0.07",
+      "0.950",
+      0.87
+     ],
+     "rotation": [
+      0,
+      0,
+      "18-35*(0.85*smooth(0.4,3.6,t))"
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "Seedlings bend towards the light",
+     "anchor": "upper",
+     "at": 0.6,
+     "until": 4.2
+    },
+    {
+     "kind": "callout",
+     "text": "A cat jumps at a sudden noise",
+     "anchor": "upper",
+     "at": 4.4,
+     "until": 7.0
+    }
+   ]
+  },
+  "5": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0.2,0.4,smooth(0,1,p))",
+     "mix(2.6,2.5,smooth(0,1,p))",
+     "mix(12.6,12.0,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     0.35,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "ground",
+     "type": "box",
+     "size": [
+      80,
+      0.1,
+      80
+     ],
+     "bevel": 0,
+     "material": {
+      "texture": "grass",
+      "tile": 2.2,
+      "color": "#c9e0a8"
+     },
+     "position": [
+      0,
+      -0.05,
+      0
+     ]
+    },
+    {
+     "id": "cat",
+     "type": "model",
+     "asset": "animal_cat",
+     "position": [
+      "-0.3+0.18*t",
+      0,
+      -0.3
+     ],
+     "rotation": [
+      0,
+      210,
+      0
+     ],
+     "clip": "walking"
+    },
+    {
+     "id": "kit1",
+     "type": "model",
+     "asset": "animal_cat",
+     "position": [
+      "-0.95+0.18*t",
+      0,
+      0.35
+     ],
+     "rotation": [
+      0,
+      210,
+      0
+     ],
+     "clip": "walking",
+     "scale": 0.45,
+     "clipSpeed": 1.4
+    },
+    {
+     "id": "kit2",
+     "type": "model",
+     "asset": "animal_cat",
+     "position": [
+      "-1.35+0.18*t",
+      0,
+      -0.05
+     ],
+     "rotation": [
+      0,
+      210,
+      0
+     ],
+     "clip": "walking",
+     "scale": 0.45,
+     "clipSpeed": 1.4
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "They make young ones like themselves",
+     "anchor": "upper",
+     "at": 0.5,
+     "until": 4.4
+    },
+    {
+     "kind": "callout",
+     "text": "In the end, every living thing dies",
+     "anchor": "upper",
+     "at": 4.6,
+     "until": 6.8
+    }
+   ]
+  },
+  "6": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0,0,smooth(0,1,p))",
+     "mix(3.2,3.0,smooth(0,1,p))",
+     "mix(14.5,13.6,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     0.9,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "ground",
+     "type": "box",
+     "size": [
+      80,
+      0.1,
+      80
+     ],
+     "bevel": 0,
+     "material": {
+      "texture": "grass",
+      "tile": 2.2,
+      "color": "#c9e0a8"
+     },
+     "position": [
+      0,
+      -0.05,
+      0
+     ]
+    },
+    {
+     "id": "stone",
+     "type": "model",
+     "asset": "rock_07",
+     "position": [
+      -0.9,
+      0,
+      1.0
+     ],
+     "rotation": [
+      0,
+      30,
+      0
+     ],
+     "envMapIntensity": 0.3
+    },
+    {
+     "id": "plant",
+     "type": "model",
+     "asset": "potted_plant_01",
+     "position": [
+      -0.15,
+      0,
+      -1.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "real_scale": 2.2
+    },
+    {
+     "id": "cat",
+     "type": "model",
+     "asset": "animal_cat",
+     "position": [
+      1.0,
+      0,
+      0.5
+     ],
+     "rotation": [
+      0,
+      -135,
+      0
+     ],
+     "clip": "idle"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "Check the whole list",
+     "anchor": "upper",
+     "at": 0.3,
+     "until": 2.9
+    }
+   ]
+  },
+  "7": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(-0.5,0.5,smooth(0,1,p))",
+     "mix(3.2,3.0,smooth(0,1,p))",
+     "mix(14.5,13.6,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     0.9,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "ground",
+     "type": "box",
+     "size": [
+      80,
+      0.1,
+      80
+     ],
+     "bevel": 0,
+     "material": {
+      "texture": "grass",
+      "tile": 2.2,
+      "color": "#c9e0a8"
+     },
+     "position": [
+      0,
+      -0.05,
+      0
+     ]
+    },
+    {
+     "id": "stone",
+     "type": "model",
+     "asset": "rock_07",
+     "position": [
+      -0.9,
+      0,
+      1.0
+     ],
+     "rotation": [
+      0,
+      30,
+      0
+     ],
+     "envMapIntensity": 0.3
+    },
+    {
+     "id": "plant",
+     "type": "model",
+     "asset": "potted_plant_01",
+     "position": [
+      -0.15,
+      0,
+      -1.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "real_scale": 2.2
+    },
+    {
+     "id": "cat",
+     "type": "model",
+     "asset": "animal_cat",
+     "position": [
+      1.0,
+      0,
+      0.5
+     ],
+     "rotation": [
+      0,
+      -135,
+      0
+     ],
+     "clip": "idle"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "tag",
+     "target": "plant",
+     "text": "alive",
+     "style": "pin",
+     "side": "up",
+     "at": 1.2,
+     "until": 6.4
+    },
+    {
+     "kind": "tag",
+     "target": "cat",
+     "text": "alive",
+     "style": "pin",
+     "side": "up",
+     "at": 1.8,
+     "until": 6.4
+    },
+    {
+     "kind": "tag",
+     "target": "stone",
+     "text": "not alive",
+     "style": "pin",
+     "side": "up",
+     "at": 2.4,
+     "until": 6.4
+    },
+    {
+     "kind": "sticker",
+     "text": "Try the quiz!",
+     "anchor": "upper",
+     "at": 4.4,
+     "until": 6.6
+    }
+   ]
+  }
+ },
+ "_note": "New visuals for Class 6 'Alive or Not?' (job 1302c154). Script, voice and timing are the reel's own; see scripts/revisualize_job.py. The cat model faces -x at rotation 0."
+}

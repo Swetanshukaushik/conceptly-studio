@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NCERT reel prompt pack (topic.json)",
+  "type": "object",
+  "required": ["id", "status", "ncert", "topic", "audience", "duration_sec", "learning", "style_anchor", "storyboard", "rules", "prompts", "workflow", "existing_reel"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^ncert-c(0[1-9]|10)-(science|maths)-ch\\d\\d-t\\d\\d-[a-z0-9-]+$"},
+    "status": {"enum": ["prompt_ready"]},
+    "ncert": {
+      "type": "object",
+      "required": ["class", "subject", "book", "book_code", "chapter_no", "chapter_title", "chapter_title_source", "topic_source"],
+      "properties": {"class": {"type": "integer", "minimum": 1, "maximum": 10}, "subject": {"enum": ["science", "maths"]}, "chapter_no": {"type": "integer", "minimum": 1}}
+    },
+    "topic": {"type": "object", "required": ["title", "order"]},
+    "audience": {"type": "object", "required": ["band", "age"], "properties": {"band": {"enum": ["A", "B", "C", "D"]}}},
+    "duration_sec": {"type": "number", "minimum": 20, "maximum": 80},
+    "learning": {"type": "object", "required": ["core_fact", "must_say", "narration_word_budget", "narration_style", "pace", "quiz_brief"]},
+    "style_anchor": {"type": "string", "minLength": 20},
+    "storyboard": {
+      "type": "array", "minItems": 1,
+      "items": {"type": "object", "required": ["shot", "seconds", "role", "beat", "framing", "camera"], "properties": {"seconds": {"type": "number", "exclusiveMinimum": 0, "maximum": 8}}}
+    },
+    "rules": {"type": "object", "required": ["subject_rule", "negative_prompt", "overlay_hint"]},
+    "prompts": {
+      "type": "object",
+      "required": ["flux", "omni", "kling", "seedance"],
+      "additionalProperties": {"type": "array", "items": {"type": "object", "required": ["shot", "prompt"]}}
+    },
+    "workflow": {"type": "array", "items": {"type": "string"}},
+    "existing_reel": {"type": ["object", "null"]}
+  }
+}

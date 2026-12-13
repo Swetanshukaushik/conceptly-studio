@@ -1,0 +1,31 @@
+# Class 6 Ganita Prakash (chapter titles recalled, not verified). Topics authored from the titles; check against the printed chapter. Numerals, symbols and labels are added as overlays.
+[1]
+- Patterns With Numbers | Number patterns follow a rule such as adding the same number each time. | Counters form growing rows > each row adds two > the next row is predicted
+- Patterns With Shapes | A shape pattern grows by a fixed rule. | Matchsticks form one square, then two, then three > the count of sticks grows by three each time > the next shape is built
+[2]
+- Points, Lines And Segments | A line extends forever, a ray has one end and a segment has two ends. | A glowing line stretches off both sides > a ray starts from a point > a segment is cut between two points
+- Measuring And Comparing Angles | An angle is the turn between two rays and a protractor measures it in degrees. | A door opens wide > a protractor lies on the angle > its mark reads the turn
+[3]
+- Number Play: Patterns In Numbers | Numbers have patterns, such as even and odd, and sequences that follow rules. | Dots pair up in twos for even and leave one over for odd > a long row of numbers highlights every second > the pattern is shown
+- Factors And Multiples | A factor divides a number exactly and a multiple is a number counted in steps of it. | Twelve blocks are arranged into equal rows > the row lengths are the factors > the blocks are stacked in groups to show multiples
+[4]
+- Collecting And Organising Data | Data collected in a table can be counted using tally marks. | Children vote with beads > tally marks are made > the table fills
+- Pictographs And Bar Graphs | A bar graph shows the size of each group by height. | Stacks of cubes form bars > a scale is added by overlay > the tallest bar is highlighted
+[5]
+- Prime Numbers | A prime has exactly two factors, one and itself. | Seven blocks cannot be arranged into equal rows except one row > twelve blocks form several arrangements > the prime and the non-prime are sorted
+- Sieve Of Eratosthenes | Crossing out multiples finds the primes. | A grid of numbers > multiples of two fade out > then multiples of three > the primes remain
+[6]
+- Perimeter | Perimeter is the length around a shape. | A thread goes around a rectangle's edge > the thread is straightened beside a ruler > its length is the perimeter
+- Area | Area is the number of unit squares covering a shape. | Unit tiles cover a rectangle > rows and columns are counted > the tiles fill it exactly
+[7]
+- What Is A Fraction | A fraction shows equal parts of a whole. | A chocolate bar is divided into equal pieces > some pieces are taken > the taken part is compared with the whole
+- Equivalent Fractions | Different fractions can show the same amount. | A strip is split into halves and then into quarters > the shaded areas match > a longer strip shows more equal pairs
+[8]
+- Drawing With A Compass | A compass draws a circle of fixed radius around a point. | A compass pivots on a point > its pencil draws a circle > the radius is marked
+- Copying A Line And An Angle | A compass and ruler can copy a length or an angle. | A segment is copied with arcs > an angle is copied with matching arcs > the copy sits on top of the original
+[9]
+- Line Symmetry | A figure has line symmetry if folding along a line makes both halves match. | A butterfly folds along its middle > the halves match > a lopsided shape does not match
+- Making Symmetric Figures | A figure is reflected over a line to make a symmetric design. | Half a design on a grid > it flips over the line > the whole design appears
+[10]
+- Integers On A Number Line | Numbers below zero are negative, shown to the left of zero on a number line. | A thermometer falls below zero > a number line extends to the left > a marker slides to a negative number
+- Adding And Subtracting Integers | Moving right adds and moving left subtracts on a number line. | A marker hops right from a start > it hops left > the end position is shown

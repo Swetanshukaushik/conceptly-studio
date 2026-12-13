@@ -1,0 +1,11 @@
+{
+ "class": 10,
+ "subject": "maths",
+ "chapter_no": 6,
+ "title": "Triangles",
+ "title_confirmed": true,
+ "topics": [
+  "Similar Triangles",
+  "Pythagoras Theorem"
+ ]
+}

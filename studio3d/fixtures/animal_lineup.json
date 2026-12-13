@@ -1,0 +1,237 @@
+{
+ "version": 1,
+ "look": "field_real",
+ "layout": "full",
+ "fps": 30,
+ "duration": 1,
+ "units_per_metre": 5,
+ "captions": [],
+ "scenes": [
+  {
+   "beat": 1,
+   "start": 0,
+   "end": 1,
+   "floor": false,
+   "camera": {
+    "position": [
+     0,
+     13,
+     52
+    ],
+    "target": [
+     0,
+     3,
+     -9
+    ],
+    "fov": 42
+   },
+   "objects": [
+    {
+     "id": "animal_cow",
+     "type": "model",
+     "asset": "animal_cow",
+     "position": [
+      -13.5,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      -60,
+      0
+     ],
+     "clip": "idle",
+     "fur": true
+    },
+    {
+     "id": "animal_horse",
+     "type": "model",
+     "asset": "animal_horse",
+     "position": [
+      -4.5,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      -60,
+      0
+     ],
+     "clip": "idle",
+     "fur": true
+    },
+    {
+     "id": "animal_zebra",
+     "type": "model",
+     "asset": "animal_zebra",
+     "position": [
+      4.5,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      -60,
+      0
+     ],
+     "clip": "idle",
+     "fur": true
+    },
+    {
+     "id": "animal_llama",
+     "type": "model",
+     "asset": "animal_llama",
+     "position": [
+      13.5,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      -60,
+      0
+     ],
+     "clip": "idle",
+     "fur": true
+    },
+    {
+     "id": "animal_sheep",
+     "type": "model",
+     "asset": "animal_sheep",
+     "position": [
+      -13.5,
+      0,
+      -9
+     ],
+     "rotation": [
+      0,
+      -60,
+      0
+     ],
+     "clip": "idle",
+     "fur": true
+    },
+    {
+     "id": "animal_pig",
+     "type": "model",
+     "asset": "animal_pig",
+     "position": [
+      -4.5,
+      0,
+      -9
+     ],
+     "rotation": [
+      0,
+      -60,
+      0
+     ],
+     "clip": "idle",
+     "fur": false
+    },
+    {
+     "id": "animal_wolf",
+     "type": "model",
+     "asset": "animal_wolf",
+     "position": [
+      4.5,
+      0,
+      -9
+     ],
+     "rotation": [
+      0,
+      -60,
+      0
+     ],
+     "clip": "idle",
+     "fur": true
+    },
+    {
+     "id": "animal_dog",
+     "type": "model",
+     "asset": "animal_dog",
+     "position": [
+      13.5,
+      0,
+      -9
+     ],
+     "rotation": [
+      0,
+      -60,
+      0
+     ],
+     "clip": "idle",
+     "fur": true
+    },
+    {
+     "id": "animal_pug",
+     "type": "model",
+     "asset": "animal_pug",
+     "position": [
+      -13.5,
+      0,
+      -18
+     ],
+     "rotation": [
+      0,
+      -60,
+      0
+     ],
+     "clip": "idle",
+     "fur": true
+    },
+    {
+     "id": "animal_cat",
+     "type": "model",
+     "asset": "animal_cat",
+     "position": [
+      -4.5,
+      0,
+      -18
+     ],
+     "rotation": [
+      0,
+      -60,
+      0
+     ],
+     "clip": "idle",
+     "fur": true
+    },
+    {
+     "id": "animal_eagle",
+     "type": "model",
+     "asset": "animal_eagle",
+     "position": [
+      4.5,
+      0,
+      -18
+     ],
+     "rotation": [
+      0,
+      -60,
+      0
+     ],
+     "clip": "idle",
+     "fur": false
+    },
+    {
+     "id": "animal_piranha",
+     "type": "model",
+     "asset": "animal_piranha",
+     "position": [
+      13.5,
+      2,
+      -18
+     ],
+     "rotation": [
+      0,
+      -60,
+      0
+     ],
+     "clip": "idle",
+     "fur": false
+    }
+   ],
+   "overlays": []
+  }
+ ]
+}

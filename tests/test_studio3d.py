@@ -611,7 +611,7 @@ def test_output_is_rendered_at_the_configured_scale(tmp_path):
     Studio3DEngine.render_reel(spec, out, assets_dir=str(tmp_path))
     dims = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", out], capture_output=True, text=True).stdout.strip()
     s = cfg["output"]["scale"]
-    assert dims == f"{round(cfg['canvas']['width'] * s)},{round(cfg['canvas']['height'] * s)}"
+    assert [int(x) for x in dims.split(",") if x][:2] == [round(cfg['canvas']['width'] * s), round(cfg['canvas']['height'] * s)]   # ffprobe may add a trailing comma
 
 
 def _publish_job(video_url="https://media.example.com/reels/x.mp4", gate_ok=True):
@@ -665,3 +665,136 @@ def test_publisher_resumes_a_half_published_reel_and_reports_failures(monkeypatc
     monkeypatch.setattr(agent, "client", httpx.Client(transport=httpx.MockTransport(lambda r: (seen.append(r.url.path), httpx.Response(201, json={}))[1])))
     agent.publish_reel(job)
     assert seen == ["/v1/quizzes"]   # the reel is not posted twice
+
+
+_LIB = os.path.join(STUDIO_DIR, "library")
+
+
+def _model_spec(asset, **extra):
+    return {"version": 1, "look": "lab_photoreal", "layout": "full", "duration": 2, "captions": [],
+            "scenes": [{"beat": 1, "start": 0, "end": 2, "floor": False, "units_per_metre": 10, "camera": {"position": [0, 3, 9], "target": [0, 1, 0], "fov": 32},
+                        "objects": [{"id": "m", "type": "model", "asset": asset, **extra}]}]}
+
+
+def test_model_type_is_in_the_vocabulary_and_schema():
+    from src.models.scene3d import Object3D
+    assert "model" in load_json("scene_vocabulary.json")["object_types"]
+    Object3D.model_validate({"type": "model", "asset": "bunsen_burner"})
+
+
+def test_every_library_model_records_licence_source_and_checksums():
+    lib = load_json("assets", "library.json")
+    assert lib["models"] and lib["hdri"]
+    for m in lib["models"]:
+        assert m["source"].startswith("https://") and m["entry"] == m["files"][0]["file"]
+        # free licences only; CC BY needs its attribution stored with the model
+        assert m["licence"].startswith(("CC0", "CC BY 4.0")) and (m["licence"].startswith("CC0") or m.get("attribution"))
+        # every file is either checksum-verified on download or rebuilt by a script from a checksum-verified archive
+        assert all(f.get("md5") or f.get("build") for f in m["files"])
+
+
+def test_unknown_model_asset_is_reported_by_lint():
+    problems = Studio3DEngine.lint(_model_spec("no_such_model"))
+    assert any("Unknown model asset" in p for p in problems)
+
+
+@pytest.mark.skipif(not os.path.exists(os.path.join(_LIB, "models", "bunsen_burner")), reason="asset library not fetched (scripts/fetch_assets.py)")
+def test_a_library_model_loads_and_renders_cleanly(tmp_path):
+    problems = Studio3DEngine.lint(_model_spec("bunsen_burner"))
+    assert not [p for p in problems if "model" in p.lower() or "hdri" in p.lower()], problems
+    files = Studio3DEngine.render_stills(_model_spec("bunsen_burner"), [1.0], str(tmp_path))
+    assert os.path.getsize(files[0]) > 50_000   # a real textured object, not an empty frame
+
+
+def _space_spec(**obj):
+    return {"version": 1, "look": "deep_space", "layout": "full", "duration": 2, "captions": [],
+            "scenes": [{"beat": 1, "start": 0, "end": 2, "floor": False, "sky": "stars", "camera": {"position": [0, 0.4, 9], "target": [0, 0, 0], "fov": 32},
+                        "objects": [{"id": "p", "type": "planet", **obj}]}]}
+
+
+def test_body_data_matches_nasa_fact_sheet_values():
+    b = load_json("assets", "bodies.json")
+    assert b["earth"]["radius_km"] == 6371.0 and b["earth"]["tilt_deg"] == 23.44
+    assert b["jupiter"]["radius_km"] / b["earth"]["radius_km"] == pytest.approx(10.97, abs=0.01)   # Jupiter is about 11 Earths wide
+    assert b["venus"]["rotation_h"] < 0 and b["uranus"]["rotation_h"] < 0                          # the two retrograde spinners
+    r = b["saturn"]["rings"]; assert r["inner"] < r["cassini"][0] < r["cassini"][1] < r["outer"]
+
+
+def test_planet_and_animal_types_are_in_the_vocabulary():
+    v = load_json("scene_vocabulary.json")["object_types"]
+    assert "planet" in v and "longitude" in v["planet"]["fields"] and "model" in v
+
+
+def test_unknown_planet_is_reported_by_lint():
+    assert any("Unknown body" in p for p in Studio3DEngine.lint(_space_spec(body="vulcan")))
+
+
+@pytest.mark.skipif(not os.path.exists(os.path.join(_LIB, "textures", "planets", "earth.jpg")), reason="asset library not fetched")
+def test_planets_render_with_their_nasa_maps(tmp_path):
+    for body in ("earth", "saturn"):
+        spec = _space_spec(body=body, radius=1.2)
+        assert not [p for p in Studio3DEngine.lint(spec) if "texture" in p.lower() or "body" in p.lower()]
+        assert os.path.getsize(Studio3DEngine.render_stills(spec, [1.0], str(tmp_path / body))[0]) > 60_000
+
+
+@pytest.mark.skipif(not os.path.exists(os.path.join(_LIB, "models", "quaternius", "Horse.fbx")), reason="asset library not fetched")
+def test_an_animated_fbx_animal_plays_its_walk_clip_without_warnings():
+    spec = _model_spec("animal_horse", clip="walk")
+    assert not [p for p in Studio3DEngine.lint(spec) if "clip" in p or "model" in p.lower()]
+
+
+def test_animal_entries_come_from_verified_archives():
+    animals = [m for m in load_json("assets", "library.json")["models"] if m["id"].startswith("animal_")]
+    assert len(animals) == 12
+    for m in animals:
+        f = m["files"][0]
+        assert m["licence"].startswith("CC0") and f["archive"]["md5"] and f["member"].endswith(".fbx") and f["md5"] and m["real_height_m"] > 0
+
+
+def test_anatomy_config_records_licence_and_attribution():
+    a = load_json("assets", "anatomy.json")
+    assert a["source"]["licence"] == "CC BY 4.0" and "BodyParts3D" in a["source"]["attribution"] and a["source"]["md5"]
+    lib = {m["id"]: m for m in load_json("assets", "library.json")["models"]}
+    for organ in a["organs"]:
+        m = lib[f"anatomy_{organ}"]
+        assert m["licence"].startswith("CC BY") and "BodyParts3D" in m["attribution"] and m["files"][0]["build"].startswith("scripts/build_anatomy.py")
+
+
+def test_anatomy_colour_rules_follow_textbook_convention():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("ba", os.path.join(os.path.dirname(STUDIO_DIR), "scripts", "build_anatomy.py"))
+    ba = importlib.util.module_from_spec(spec); spec.loader.exec_module(ba)
+    a = load_json("assets", "anatomy.json")
+    heart = a["organs"]["heart"].get("colors", []) + a["colors"]; lungs = a["organs"]["lungs"].get("colors", []) + a["colors"]
+    assert ba.colour_for("trunk of right coronary artery", heart) == "#c4343c"          # systemic arteries red
+    assert ba.colour_for("anterior cardiac venous tree", heart) == "#3d5fb8"            # veins blue
+    assert ba.colour_for("left anterior segmental artery", lungs) == "#3d5fb8"          # pulmonary arteries carry used blood: blue
+    assert ba.colour_for("left posterior segmental vein", lungs) == "#c4343c"           # pulmonary veins carry oxygen: red
+
+
+@pytest.mark.skipif(not os.path.exists(os.path.join(_LIB, "models", "anatomy", "heart.glb")), reason="anatomy not built (scripts/build_anatomy.py)")
+def test_a_named_heart_part_can_be_tagged():
+    spec = _model_spec("anatomy_heart", height=1.8)
+    spec["scenes"][0]["overlays"] = [{"kind": "tag", "target": "m/wall of right atrium", "text": "right atrium", "at": 0.1}]
+    assert not [p for p in Studio3DEngine.lint(spec) if "not found" in p or "model" in p.lower()]
+
+
+def test_molecules_are_cc0_and_checksummed():
+    mols = load_json("assets", "library.json")["molecules"]
+    ids = {m["id"] for m in mols}
+    assert {"dna_1bna", "haemoglobin_4hhb", "chlorophyll_a", "glucose", "atp", "water"} <= ids
+    for m in mols:
+        assert m["licence"].startswith("CC0") and m["md5"] and m["format"] in ("pdb", "sdf")
+    assert "molecule" in load_json("scene_vocabulary.json")["object_types"]
+
+
+def test_unknown_molecule_is_reported_by_lint():
+    spec = _model_spec("bunsen_burner"); spec["scenes"][0]["objects"] = [{"id": "x", "type": "molecule", "molecule": "unobtainium"}]
+    assert any("Unknown molecule" in p for p in Studio3DEngine.lint(spec))
+
+
+@pytest.mark.skipif(not os.path.exists(os.path.join(_LIB, "molecules", "dna_1bna.pdb")), reason="asset library not fetched")
+def test_dna_renders_as_a_ribbon_with_base_pairs(tmp_path):
+    spec = _model_spec("bunsen_burner"); spec["scenes"][0]["objects"] = [{"id": "dna", "type": "molecule", "molecule": "dna_1bna", "style": "ribbon", "size": 2, "position": [0, 1, 0]}]
+    assert not [p for p in Studio3DEngine.lint(spec) if "molecule" in p.lower()]
+    assert os.path.getsize(Studio3DEngine.render_stills(spec, [1.0], str(tmp_path))[0]) > 50_000

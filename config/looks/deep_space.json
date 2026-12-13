@@ -1,0 +1,185 @@
+{
+  "name": "deep_space",
+  "description": "Deep space: black sky (add the scene field sky: \"stars\" for the real NASA star map), one hard sunlight from the side, no floor. Best for planets, moons, orbits, eclipses, seasons, the solar system.",
+  "palette": {
+    "ink": "#f2f5f9",
+    "muted": "#94a3b8",
+    "primary": "#4cc3ff",
+    "secondary": "#a78bfa",
+    "accent": "#ffb547",
+    "warn": "#ff5d6c",
+    "good": "#34d399",
+    "surface": "#0b0f16"
+  },
+  "background": {
+    "top": "#000000",
+    "bottom": "#03050a"
+  },
+  "fog": {
+    "color": "#000000",
+    "near": 500,
+    "far": 2000
+  },
+  "exposure": 1.0,
+  "environment": {
+    "intensity": 0.03
+  },
+  "lights": [
+    {
+      "type": "ambient",
+      "color": "#8aa0c8",
+      "intensity": 0.025
+    },
+    {
+      "type": "directional",
+      "color": "#fff6e8",
+      "intensity": 3.2,
+      "position": [
+        -10,
+        2,
+        6
+      ],
+      "castShadow": true
+    }
+  ],
+  "floor": {
+    "enabled": false,
+    "y": 0,
+    "color": "#000000",
+    "roughness": 1,
+    "metalness": 0,
+    "size": 10
+  },
+  "post": {
+    "bloom": {
+      "strength": 0.35,
+      "radius": 0.5,
+      "threshold": 0.9
+    },
+    "vignette": 0.25,
+    "grain": 0.01,
+    "chromatic": 0.0002,
+    "contrast": 1.04,
+    "saturation": 1.05,
+    "grade": {
+      "lift": [
+        0.0,
+        0.0,
+        0.008
+      ],
+      "shadowTint": [
+        0.0,
+        0.0,
+        0.012
+      ],
+      "highlightTint": [
+        0.01,
+        0.006,
+        0.0
+      ]
+    }
+  },
+  "materials": {
+    "glass": {
+      "color": "#f4fbff",
+      "metalness": 0,
+      "roughness": 0.02,
+      "transmission": 1,
+      "thickness": 0.35,
+      "ior": 1.5,
+      "dispersion": 0.15,
+      "specularIntensity": 1
+    },
+    "water": {
+      "color": "#5fb4ff",
+      "metalness": 0,
+      "roughness": 0.06,
+      "transmission": 0.65,
+      "thickness": 0.8,
+      "ior": 1.333,
+      "attenuationColor": "#5fb4ff",
+      "attenuationDistance": 3,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.05
+    },
+    "liquid": {
+      "color": "#ff7a3d",
+      "metalness": 0,
+      "roughness": 0.08,
+      "transmission": 0.55,
+      "thickness": 0.8,
+      "ior": 1.36,
+      "attenuationColor": "#ff8a4c",
+      "attenuationDistance": 3,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.05
+    },
+    "metal": {
+      "color": "#d4d9df",
+      "metalness": 1,
+      "roughness": 0.18
+    },
+    "brushed_metal": {
+      "color": "#b9c0c8",
+      "metalness": 1,
+      "roughness": 0.38,
+      "anisotropy": 0.6
+    },
+    "copper": {
+      "color": "#e0895a",
+      "metalness": 1,
+      "roughness": 0.24
+    },
+    "gold": {
+      "color": "#f2c766",
+      "metalness": 1,
+      "roughness": 0.2
+    },
+    "ceramic": {
+      "color": "#eef1f4",
+      "metalness": 0,
+      "roughness": 0.32,
+      "clearcoat": 0.6,
+      "clearcoatRoughness": 0.15
+    },
+    "plastic": {
+      "color": "#3b82f6",
+      "metalness": 0,
+      "roughness": 0.35,
+      "clearcoat": 0.8,
+      "clearcoatRoughness": 0.2
+    },
+    "rubber": {
+      "color": "#1f242c",
+      "metalness": 0,
+      "roughness": 0.9
+    },
+    "organic": {
+      "color": "#4f9d55",
+      "metalness": 0,
+      "roughness": 0.6,
+      "sheen": 0.6,
+      "sheenRoughness": 0.5,
+      "sheenColor": "#b6f0a8"
+    },
+    "atom": {
+      "color": "#e8edf3",
+      "metalness": 0.0,
+      "roughness": 0.22,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.08
+    },
+    "matte": {
+      "color": "#8a96a8",
+      "metalness": 0,
+      "roughness": 0.85
+    },
+    "glow": {
+      "color": "#4cc3ff",
+      "metalness": 0,
+      "roughness": 0.4,
+      "emissive": "#4cc3ff",
+      "emissiveIntensity": 2.5
+    }
+  }
+}

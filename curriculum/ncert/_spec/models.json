@@ -1,0 +1,62 @@
+{
+  "_note": "Limits of each generator. Only the Google Omni numbers were measured in this studio (2026-10-30); the rest are recalled from provider documentation as of mid-2026 and MUST be confirmed before a paid batch. Changing a number here changes every pack on the next build; no prompt text needs editing.",
+  "reel_duration_sec": {"min": 20, "max": 80},
+  "negative_default": "text, letters, numbers, digits, words, captions, subtitles, logos, watermarks, signs with writing, blurry, distorted hands, extra fingers, morphing faces, flicker, sudden scene cuts, camera shake, horror, violence",
+  "models": {
+    "omni": {
+      "label": "Google Omni (Gemini video generation, Veo class)",
+      "kind": "video",
+      "clip_sec": 8,
+      "aspect": "9:16",
+      "resolution": "720x1280",
+      "fps": 24,
+      "image_to_video": true,
+      "negative_prompt_field": false,
+      "prompt_max_chars": 1800,
+      "native_audio": "generates audio; the packs ask for none and narration is added by the studio voice step",
+      "cost_per_sec_usd": 0.10,
+      "status": "measured 2026-10-30 (8.0 s clip, 720x1280, 24 fps, $0.804). Strength: one subject on one path. Weakness: drifting particles and crowds.",
+      "style_of_prompt": "one natural-language paragraph, cinematic, subject then action then setting then camera; state what must stay unchanged; put exclusions as positive statements ('clean surfaces with no writing')"
+    },
+    "kling": {
+      "label": "Kling (text-to-video and image-to-video)",
+      "kind": "video",
+      "clip_sec": 10,
+      "clip_sec_options": [5, 10],
+      "aspect": "9:16",
+      "resolution": "720p or 1080p depending on plan",
+      "image_to_video": true,
+      "negative_prompt_field": true,
+      "prompt_max_chars": 2500,
+      "cost_per_sec_usd": null,
+      "status": "recalled, not measured here. Strength: smooth single-subject motion and good image-to-video fidelity. Use the Flux keyframe as the start image.",
+      "style_of_prompt": "subject + action + scene + camera + style, short declarative sentences; put exclusions in the negative prompt field"
+    },
+    "seedance": {
+      "label": "Seedance (ByteDance, text-to-video and image-to-video)",
+      "kind": "video",
+      "clip_sec": 10,
+      "clip_sec_options": [5, 10],
+      "aspect": "9:16",
+      "resolution": "720p or 1080p depending on plan",
+      "image_to_video": true,
+      "negative_prompt_field": false,
+      "prompt_max_chars": 2000,
+      "multi_shot_in_one_prompt": false,
+      "cost_per_sec_usd": null,
+      "status": "recalled, not measured here. Strength: camera-move following and multi-element scenes. Multi-shot prompting is off until you confirm the current version supports it.",
+      "style_of_prompt": "subject, action, environment, camera move, style, then a time cue; exclusions as positive statements"
+    },
+    "flux": {
+      "label": "Flux (image model, used for keyframes)",
+      "kind": "image",
+      "aspect": "9:16",
+      "resolution": "720x1280 (or the nearest multiple of 16 the endpoint accepts)",
+      "negative_prompt_field": false,
+      "prompt_max_chars": 1500,
+      "cost_per_image_usd": null,
+      "status": "recalled, not measured here. Generate one keyframe per shot, then feed it to Omni, Kling or Seedance as the first frame so style and subject stay identical across clips. Flux has no negative prompt: describe the clean result instead.",
+      "style_of_prompt": "plain descriptive sentence of the single frame: subject, setting, light, lens, style; no negatives"
+    }
+  }
+}

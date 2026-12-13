@@ -1,0 +1,126 @@
+{
+ "version": 1,
+ "look": "field_real",
+ "layout": "full",
+ "fps": 30,
+ "duration": 6,
+ "units_per_metre": 5,
+ "captions": [],
+ "scenes": [
+  {
+   "beat": 1,
+   "start": 0,
+   "end": 6,
+   "floor": false,
+   "camera": {
+    "fit": [
+     "pond",
+     "plant",
+     "fern",
+     "cat"
+    ],
+    "azimuth": 0,
+    "elevation": 24,
+    "orbit": 10,
+    "push": 0.08,
+    "margin": 1.05
+   },
+   "objects": [
+    {
+     "id": "pond",
+     "type": "water",
+     "size": [
+      10.2,
+      6.2
+     ],
+     "position": [
+      0.3,
+      0.03,
+      -1.6
+     ],
+     "color": "#1f4f5a",
+     "shape": "ellipse"
+    },
+    {
+     "id": "rim",
+     "type": "torus",
+     "radius": 3.7,
+     "tube": 0.32,
+     "scale": [
+      1.4,
+      0.85,
+      1
+     ],
+     "rotation": [
+      90,
+      0,
+      0
+     ],
+     "position": [
+      0.3,
+      0.06,
+      -1.6
+     ],
+     "material": {
+      "texture": "rock",
+      "tile": 0.8,
+      "color": "#a49c90"
+     }
+    },
+    {
+     "id": "plant",
+     "type": "model",
+     "asset": "potted_plant_01",
+     "position": [
+      -3.2,
+      0,
+      0.6
+     ],
+     "sway": {
+      "amount": 0.03,
+      "speed": 1.4
+     }
+    },
+    {
+     "id": "fern",
+     "type": "model",
+     "asset": "fern_02",
+     "position": [
+      3.4,
+      0,
+      0.4
+     ],
+     "sway": {
+      "amount": 0.05,
+      "speed": 1.9
+     }
+    },
+    {
+     "id": "cat",
+     "type": "model",
+     "asset": "animal_cat",
+     "position": [
+      0.8,
+      0,
+      2.1
+     ],
+     "rotation": [
+      0,
+      -120,
+      0
+     ],
+     "clip": "idle",
+     "fur": true
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "title",
+     "text": "A Pond In The Field",
+     "anchor": "top",
+     "at": 0.3
+    }
+   ]
+  }
+ ]
+}

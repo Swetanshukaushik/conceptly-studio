@@ -5,9 +5,19 @@ import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
+import { Water } from 'three/addons/objects/Water.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { GroundedSkybox } from 'three/addons/objects/GroundedSkybox.js';
+import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { Line2 } from 'three/addons/lines/Line2.js';
 import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
@@ -15,8 +25,9 @@ import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { numeric, compile, setSimProvider, setVoiceProvider } from './expr.js';
 import { Sim, expandSim, simValue } from './physics.js';
 import { Overlays } from './overlay.js';
-import { makeTour, makeVoice } from './kit.js';
+import { makeTour, makeVoice, shutterTimes, smooth01 } from './kit.js';
 import { PhotoNarrator } from './photo_narrator.js';
+import { parsePDB, parseSDF, buildMolecule } from './molecule.js';
 
 const DEG = Math.PI / 180;
 
@@ -27,22 +38,59 @@ const SanitizeShader = {
   fragmentShader: 'uniform sampler2D tDiffuse; varying vec2 vUv; void main(){ vec4 c = texture2D(tDiffuse, vUv); if (any(isnan(c)) || any(isinf(c))) c = vec4(0.0, 0.0, 0.0, 1.0); gl_FragColor = vec4(min(c.rgb, vec3(24.0)), 1.0); }',
 };
 
+const ShaftsShader = {
+  uniforms: { tDiffuse: { value: null }, sun: { value: new THREE.Vector2(0.5, 0.9) }, strength: { value: 0.5 }, decay: { value: 0.965 }, density: { value: 0.85 },
+    threshold: { value: 0.8 }, fade: { value: 1 }, tint: { value: new THREE.Color('#fff1d6') } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+  fragmentShader: `
+    uniform sampler2D tDiffuse; uniform vec2 sun; uniform float strength, decay, density, threshold, fade; uniform vec3 tint; varying vec2 vUv;
+    void main() {
+      vec3 base = texture2D(tDiffuse, vUv).rgb;
+      if (fade <= 0.0) { gl_FragColor = vec4(base, 1.0); return; }
+      const int N = 64; vec2 d = (vUv - sun) * density / float(N), uv = vUv; float w = 1.0; vec3 acc = vec3(0.0);
+      for (int i = 0; i < N; i++) {
+        uv -= d; if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) break;
+        vec3 s = texture2D(tDiffuse, uv).rgb; float l = dot(s, vec3(0.2126, 0.7152, 0.0722));
+        acc += s * (max(l - threshold, 0.0) / max(l, 1e-3)) * w; w *= decay;
+      }
+      gl_FragColor = vec4(base + acc * tint * strength * fade * 4.0 / float(N), 1.0);
+    }`,
+};
+
 const FinishShader = {
   uniforms: {
     tDiffuse: { value: null }, vignette: { value: 0.3 }, grain: { value: 0.02 }, chroma: { value: 0.0005 },
     contrast: { value: 1.05 }, saturation: { value: 1.05 }, time: { value: 0 },
+    lift: { value: new THREE.Vector3(0, 0, 0) }, gammaV: { value: new THREE.Vector3(1, 1, 1) }, gain: { value: new THREE.Vector3(1, 1, 1) },
+    shadowTint: { value: new THREE.Vector3(0, 0, 0) }, highTint: { value: new THREE.Vector3(0, 0, 0) },
+    distortion: { value: 0 }, softness: { value: 0 },
   },
   vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
   fragmentShader: `
-    uniform sampler2D tDiffuse; uniform float vignette, grain, chroma, contrast, saturation, time; varying vec2 vUv;
+    uniform sampler2D tDiffuse; uniform float vignette, grain, chroma, contrast, saturation, time; uniform vec3 lift, gammaV, gain, shadowTint, highTint; varying vec2 vUv;
     float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233))) * 43758.5453); }
+    uniform float distortion, softness;
+    vec3 lensTap(vec2 uv, vec2 off){ return vec3(texture2D(tDiffuse, uv + off).r, texture2D(tDiffuse, uv).g, texture2D(tDiffuse, uv - off).b); }
     void main(){
-      vec2 d = vUv - 0.5; float r = dot(d,d);
+      vec2 d0 = vUv - 0.5; float r0 = dot(d0, d0);
+      // lens character: slight barrel distortion (scaled so the corners stay inside the picture) and softness towards the edges
+      vec2 uv = 0.5 + d0 * (1.0 + distortion * r0) / (1.0 + distortion * 0.5);
+      vec2 d = uv - 0.5; float r = dot(d,d);
       vec2 off = d * chroma * (1.0 + r * 6.0);
-      vec3 c = vec3(texture2D(tDiffuse, vUv + off).r, texture2D(tDiffuse, vUv).g, texture2D(tDiffuse, vUv - off).b);
+      vec3 c = lensTap(uv, off);
+      float soft = softness * 0.0016 * smoothstep(0.08, 0.5, r);
+      if (soft > 0.00005) {
+        vec3 acc = c;
+        for (int k = 0; k < 6; k++) { float a = float(k) * 1.0472; acc += lensTap(uv + vec2(cos(a), sin(a) * 0.5625) * soft, off); }
+        c = acc / 7.0;
+      }
       float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
       c = mix(vec3(l), c, saturation);
       c = (c - 0.5) * contrast + 0.5;
+      // colour grade: lift (shadows), gamma (mid-tones), gain (highlights), then split-toning by luminance
+      c = pow(max(c * gain + lift * (1.0 - c), 0.0), 1.0 / gammaV);
+      float lum = dot(c, vec3(0.2126, 0.7152, 0.0722));
+      c += shadowTint * (1.0 - smoothstep(0.0, 0.5, lum)) + highTint * smoothstep(0.5, 1.0, lum);
       c *= 1.0 - vignette * smoothstep(0.12, 0.62, r * 1.6);
       c += (h(vUv * 1000.0 + time) - 0.5) * grain;
       gl_FragColor = vec4(c, 1.0);
@@ -72,16 +120,32 @@ export class Engine {
     r.toneMapping = THREE.ACESFilmicToneMapping;
     this.pmrem = new THREE.PMREMGenerator(r);
     this.envTex = this.pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    // Photographed light (HDRI) for the looks this reel uses: real reflections and soft shadows instead of a generic room.
+    this.envMaps = {};
+    try { this.assets = await (await fetch('/api/assets')).json(); } catch { this.assets = {}; }   // needed now: HDRI file names come from the manifest
+    const lookNames = [this.spec.look, ...(this.spec.scenes || []).map((s) => s.look)].filter(Boolean);
+    const hdris = new Set(lookNames.map((n) => this.looks[n]).filter(Boolean).map((l) => l.environment && l.environment.hdri).filter(Boolean));
+    for (const id of hdris) {
+      try {
+        const file = ((this.assets.hdri || {})[id] || {}).file || `hdri/${id}_2k.hdr`;
+        const raw = await new HDRLoader().loadAsync(`/library/${file}`); raw.mapping = THREE.EquirectangularReflectionMapping;
+        this.envMaps[id] = { env: this.pmrem.fromEquirectangular(raw).texture, raw };
+      } catch (e) { this.warn(`HDRI "${id}" is not installed (run scripts/fetch_assets.py); using the default studio light`); }
+    }
 
     const fam = this.cfg.typography.family;
     await Promise.all(this.cfg.typography.fonts.map((f) => document.fonts.load(`${f.weight} 40px "${fam}"`)));
 
     this.camera = new THREE.PerspectiveCamera(40, W / H, 0.05, 200);
     const props = await (await fetch('/api/props')).json(); this.prefabs = props.prefabs; this.poses = props.poses;
+    try { this.assets = await (await fetch('/api/assets')).json(); } catch { this.assets = { models: {}, textures: {}, bodies: {} }; }
+    this.texCache = {};   // free model library (config/assets/library.json)
+    this.gltfCache = {};
     this.overlays = new Overlays(this.cfg, this.warn);
     this.overlays.mount(document.getElementById('overlay-root'));
     this.overlays.setLayout(this.layout, this.spec.header);
     this.captions = (this.spec.captions || []).slice().sort((a, b) => a.t0 - b.t0);
+    this.overlays.keywords = this.spec.keywords || [];   // key terms of the lesson: coloured in the captions every time they are said
     this.overlays.setCaptions(this.captions);
     this.narrator = this.spec.narrator && this.layout.narrator ? this.spec.narrator : null;   // character layer: needs a layout with a narrator slot
     this.voiceFn = makeVoice(this.captions, (this.spec.narrator && this.spec.narrator.voice) || {}); setVoiceProvider(this.voiceFn);
@@ -89,7 +153,34 @@ export class Engine {
       const tex = await new THREE.TextureLoader().loadAsync(this.narrator.photo.image); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; this.photoTexture = tex;
     }
     this.scenes = this.spec.scenes.slice().sort((a, b) => a.start - b.start);
+    for (const sc of this.scenes) this.resolveWordTimes(sc);   // {"word": "tadpole"} anywhere a time is expected -> the moment it is spoken
     this.lookCache = {};
+  }
+
+  // Any time field written as {"word": "...", "occurrence": n, "offset": s, "edge": "start"|"end"} becomes the scene-local time at which
+  // the narrator says that word (from the word timings of the recorded voice). Searches this scene first, then the whole reel.
+  resolveWordTimes(sc) {
+    const norm = (w) => String(w || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const words = this.captions || [];
+    const find = (spec) => {
+      const want = norm(spec.word), n = Math.max(1, spec.occurrence || 1);
+      const inScene = words.filter((w) => w.t0 >= sc.start - 0.3 && w.t0 < sc.end);
+      for (const pool of [inScene, words]) {
+        const hits = pool.filter((w) => norm(w.w) === want || (want.length >= 4 && norm(w.w).startsWith(want)));
+        if (hits.length) { const w = hits[Math.min(n, hits.length) - 1]; return (spec.edge === 'end' ? w.t1 : w.t0) - sc.start + (spec.offset ?? -0.05); }
+      }
+      this.warn(`Word "${spec.word}" is not in the narration of beat ${sc.beat ?? '?'}; using the start of the beat`);
+      return 0;
+    };
+    const walk = (o) => {
+      if (Array.isArray(o)) { o.forEach(walk); return; }
+      if (!o || typeof o !== 'object') return;
+      for (const [k, v] of Object.entries(o)) {
+        if (v && typeof v === 'object' && !Array.isArray(v) && typeof v.word === 'string' && ['at', 'until', 'from', 'start', 'end', 'reveal'].includes(k)) o[k] = Math.max(0, +find(v).toFixed(3));
+        else walk(v);
+      }
+    };
+    walk(sc.objects); walk(sc.overlays); walk(sc.camera); walk(sc.dof);   // also camera tours/follow and rack-focus lists
   }
 
   look(name) {
@@ -108,7 +199,7 @@ export class Engine {
   buildScene(spec) {
     const look = this.look(spec.look);
     const scene = new THREE.Scene();
-    const ctxScope = { dyn: [], mats: [], lineMats: [], pending: [], ctxExtra: spec.params || {} };
+    const ctxScope = { dyn: [], mats: [], lineMats: [], pending: [], timeHooks: [], ctxExtra: spec.params || {}, unitsPerMetre: spec.units_per_metre ?? this.spec.units_per_metre, kmPerUnit: spec.km_per_unit ?? this.spec.km_per_unit };
 
     // Background gradient via a big canvas texture
     const g = document.createElement('canvas'); g.width = 4; g.height = 512;
@@ -117,11 +208,52 @@ export class Engine {
     grad.addColorStop(0, bg.top); grad.addColorStop(1, bg.bottom); gc.fillStyle = grad; gc.fillRect(0, 0, 4, 512);
     const bgTex = new THREE.CanvasTexture(g); bgTex.colorSpace = THREE.SRGBColorSpace;
     scene.background = bgTex;
-    scene.environment = this.envTex; scene.environmentIntensity = look.environment.intensity;
+    const E = look.environment.hdri && this.envMaps[look.environment.hdri];
+    scene.environment = E ? E.env : this.envTex; scene.environmentIntensity = look.environment.intensity;
+    if (E && look.environment.rotation) scene.environmentRotation.set(0, look.environment.rotation * DEG, 0);
+    const sun = E && look.environment.sun === 'sky' ? this.skySun(E, look.environment.rotation || 0) : null;   // key light read from the photographed sky
+    const gcfg = E && (spec.photoGround ?? look.environment.ground);
+    if (gcfg) {   // a real photographed place around the scene: the HDRI is projected onto a ground at y = 0, so objects stand in it
+      const upm = ctxScope.unitsPerMetre || 1, h = (gcfg.height_m ?? 1.6) * (gcfg.unitScale ?? upm), rad = (gcfg.radius_m ?? 60) * (gcfg.unitScale ?? upm);
+      const sky = new GroundedSkybox(E.raw, h, rad); sky.position.y = h - 0.002; sky.userData.background = true; sky.userData.helper = true;
+      if (look.environment.rotation) sky.rotation.y = look.environment.rotation * DEG;
+      ctxScope.far = rad * 1.15;   // the dome must sit inside the camera's far plane, or looking up shows black
+      scene.add(sky); scene.background = E.raw; scene.backgroundBlurriness = 0; scene.backgroundIntensity = gcfg.intensity ?? 1;
+      {   // the earth itself: invisible, but it hides whatever lies below the ground (roots, buried parts), as real soil does
+        const occ = new THREE.Mesh(new THREE.CircleGeometry(rad * 0.98, 64), new THREE.MeshBasicMaterial({ colorWrite: false }));
+        occ.rotation.x = -Math.PI / 2; occ.position.y = -0.012; occ.renderOrder = -1; occ.userData.background = true; occ.userData.helper = true; scene.add(occ);
+      }
+      if (gcfg.near) {   // near the camera the projected photo runs out of pixels: lay a real high-resolution surface there that fades into the photo
+        const nr = (gcfg.near.radius_m ?? 6) * (gcfg.unitScale ?? upm);
+        const nm = this.makeMaterial({ texture: gcfg.near.texture || 'grass', tile: gcfg.near.tile ?? 2.2, color: gcfg.near.color, _size: [2 * nr, 0.1, 2 * nr] }, look, ctxScope);
+        nm.transparent = true; nm.depthWrite = false;
+        nm.onBeforeCompile = (sh) => {
+          sh.vertexShader = 'varying vec2 vGroundUv;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vGroundUv = uv;');
+          sh.fragmentShader = 'varying vec2 vGroundUv;\n' + sh.fragmentShader.replace('#include <dithering_fragment>',
+            '#include <dithering_fragment>\n gl_FragColor.a *= 1.0 - smoothstep(0.45, 1.0, length(vGroundUv - 0.5) * 2.0);');
+        };
+        nm.customProgramCacheKey = () => 'nearground';
+        const near = new THREE.Mesh(new THREE.CircleGeometry(nr, 96), nm); near.rotation.x = -Math.PI / 2; near.position.y = 0.002; near.receiveShadow = true;
+        near.renderOrder = 1; near.userData.background = true; near.userData.helper = true; scene.add(near);
+      }
+      if (gcfg.shadows !== false) {   // invisible ground that only receives shadows, so objects sit on the photographed ground
+        const catcher = new THREE.Mesh(new THREE.PlaneGeometry(rad, rad), new THREE.ShadowMaterial({ opacity: (gcfg.shadowOpacity ?? 0.45) * (sun ? 0.55 + 0.45 * sun.sunny : 1) }));
+        catcher.rotation.x = -Math.PI / 2; catcher.position.y = 0.004; catcher.receiveShadow = true; catcher.renderOrder = 2; catcher.material.depthWrite = false;   // just above the projected ground, drawn after it
+        catcher.userData.background = true; catcher.userData.helper = true; scene.add(catcher);
+      }
+    } else if (E && look.environment.background) {   // show the photographed room itself, softly blurred, instead of a flat gradient
+      scene.background = E.raw; scene.backgroundBlurriness = look.environment.background.blur ?? 0.6; scene.backgroundIntensity = look.environment.background.intensity ?? 0.35;
+      if (look.environment.rotation) scene.backgroundRotation.set(0, look.environment.rotation * DEG, 0);
+    }
+    if (spec.sky) {   // a real sky photograph (e.g. the NASA Tycho star map) behind everything
+      const sky = this.libraryTexture(spec.sky, ctxScope);
+      if (sky) { sky.mapping = THREE.EquirectangularReflectionMapping; scene.background = sky; scene.backgroundIntensity = spec.skyIntensity ?? 0.55; scene.backgroundBlurriness = 0; }
+    }
     const fogCfg = { ...look.fog, ...(spec.fog || {}) };
-    if (fogCfg && fogCfg.far) scene.fog = new THREE.Fog(new THREE.Color(fogCfg.color), fogCfg.near, fogCfg.far);
+    if (fogCfg && fogCfg.density) scene.fog = new THREE.FogExp2(new THREE.Color(fogCfg.color), fogCfg.density);   // physical haze: light thins exponentially with distance
+    else if (fogCfg && fogCfg.far) scene.fog = new THREE.Fog(new THREE.Color(fogCfg.color), fogCfg.near, fogCfg.far);
 
-    for (const l of look.lights) scene.add(this.makeLight(l, look));
+    for (const l of look.lights) scene.add(this.makeLight(l, look, sun));
     if (look.floor && look.floor.enabled && spec.floor !== false && !(spec.sim && spec.floor === undefined)) scene.add(this.makeFloor({ ...look.floor, ...(typeof spec.floor === 'object' ? spec.floor : {}) }, look));
 
     const root = new THREE.Group(); scene.add(root);
@@ -175,6 +307,13 @@ export class Engine {
     }
     ctxScope.sim = sim;
     for (const o of objects) this.buildObject(o, root, look, ctxScope, objIndex);
+    {   // bodies drawn at sizes that do not match each other (a typical solar-system diagram): the picture says "Not to scale"
+      const rel = []; root.traverse((n) => { if (n.userData.kind === 'planet' && n.userData.body && !n.userData.notToScale) rel.push(n.userData.radius * (n.scale.x || 1) / n.userData.body.radius_km); });
+      ctxScope.notToScale = spec.notToScaleNote !== false && rel.length > 1 && Math.max(...rel) / Math.min(...rel) > 2;
+    }
+    { const gr = spec.grass === false ? null : (spec.grass && typeof spec.grass === 'object' ? { ...(gcfg && gcfg.grass || {}), ...spec.grass } : gcfg && gcfg.grass);
+      if (gr && gcfg && E) ctxScope.grass = { cfg: gr, E, h: (gcfg.height_m ?? 1.6) * (gcfg.unitScale ?? ctxScope.unitsPerMetre ?? 1), rot: (look.environment.rotation || 0) * DEG, intensity: gcfg.intensity ?? 1 }; }
+    if (gcfg && (gcfg.contactShadow ?? 0.5) > 0) ctxScope.contact = { strength: (gcfg.contactShadow ?? 0.5) * (sun ? 1 - 0.4 * sun.sunny : 1), list: [] };   // soft darkening where subjects touch the photographed ground
 
     // Camera expressions
     const cam = spec.camera || { position: [0, 2.5, 7], target: [0, 1, 0], fov: 40 };
@@ -187,14 +326,15 @@ export class Engine {
         fit = { pos: [() => cx, () => cy, () => d], tgt: [() => cx, () => cy, () => 0] };
       }
     }
+    if (!fit && cam.fit && cam.fit !== false && !sim) fit = this.subjectFit(cam, objIndex, ctxScope, root, spec.end - spec.start);
     const tour = cam.tour ? makeTour(cam.tour, this.warn) : null;   // explainer kit: waypoints flown with eased spline motion
     const cexp = {
       pos: tour ? tour.pos : fit ? fit.pos : (cam.position || [0, 2.5, 7]).map((v) => numeric(v, this.warn)),
       tgt: tour ? tour.tgt : fit ? fit.tgt : (cam.target || [0, 1, 0]).map((v) => numeric(v, this.warn)),
-      fov: tour ? tour.fov : numeric(cam.fov ?? 40, this.warn), roll: numeric(cam.roll ?? 0, this.warn),
+      fov: tour ? tour.fov : (fit && fit.fov) ? () => fit.fov : numeric(cam.fov ?? 40, this.warn), roll: numeric(cam.roll ?? 0, this.warn),
     };
     const dispose = () => { scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach((m) => { Object.values(m).forEach((v) => v && v.isTexture && v.dispose()); m.dispose(); }); }); bgTex.dispose(); };
-    return { spec, look, scene, root, objIndex, ctxScope, cexp, dispose, photo, nods };
+    return { spec, look, scene, root, objIndex, ctxScope, cexp, dispose, photo, nods, sun };
   }
 
   // ---------- prefabs (data-driven props: config/props/*.json) ----------
@@ -245,7 +385,44 @@ export class Engine {
     return [{ type: 'group', id: o.id || o.prefab, background: pf.background || o.background, helper: pf.helper || o.helper, position: o.position, rotation: o.rotation, scale: o.scale, appear: o.appear, vanish: o.vanish, visible: o.visible, parent: o.parent, children: this.expandProps(tree, depth + 1) }];
   }
 
-  makeLight(l, look) {
+  // Reads the sun from a photographed sky (equirectangular HDR): the brightest patch of the upper half gives its direction and
+  // colour; how much it outshines the rest of the sky says how sunny it is (0 = overcast, 1 = clear sun), which sets the
+  // strength and softness of the shadows. Computed once per sky.
+  skySun(E, rotationDeg) {
+    E.sunCache = E.sunCache || {};
+    if (E.sunCache[rotationDeg]) return E.sunCache[rotationDeg];
+    const img = E.raw.image, W = img.width, H = img.height, data = img.data, half = data instanceof Uint16Array;
+    const px = (i) => (half ? THREE.DataUtils.fromHalfFloat(data[i]) : data[i]);
+    const ch = data.length / (W * H), GW = 128, GH = 32, cell = new Float32Array(GW * GH * 3), cnt = new Float32Array(GW * GH);
+    const stepX = Math.max(1, Math.floor(W / 512)), stepY = Math.max(1, Math.floor(H / 256));
+    for (let y = 0; y < H / 2; y += stepY) for (let x = 0; x < W; x += stepX) {   // upper half of the image = the sky
+      const i = (y * W + x) * ch, gx = Math.floor(x / W * GW), gy = Math.floor(y / (H / 2) * GH), k = gy * GW + gx;
+      cell[k * 3] += px(i); cell[k * 3 + 1] += px(i + 1); cell[k * 3 + 2] += px(i + 2); cnt[k]++;
+    }
+    let best = -1, peak = 0, sum = 0, n = 0;
+    for (let k = 0; k < GW * GH; k++) { if (!cnt[k]) continue; for (let c = 0; c < 3; c++) cell[k * 3 + c] /= cnt[k];
+      const lum = 0.2126 * cell[k * 3] + 0.7152 * cell[k * 3 + 1] + 0.0722 * cell[k * 3 + 2]; sum += lum; n++; if (lum > peak) { peak = lum; best = k; } }
+    const mean = sum / Math.max(1, n), sunny = Math.min(1, Math.max(0, (Math.log2(peak / Math.max(1e-6, mean)) - 1.5) / 4));
+    const gx = best % GW, gy = Math.floor(best / GW);
+    const u = (gx + 0.5) / GW, lat = Math.max(12 * DEG, (1 - (gy + 0.5) / GH) * Math.PI / 2), lon = (u - 0.5) * 2 * Math.PI - rotationDeg * DEG;   // the dome turned by +rotation about y moves every direction to longitude - rotation
+    const dir = new THREE.Vector3(Math.cos(lat) * Math.cos(lon), Math.sin(lat), Math.cos(lat) * Math.sin(lon)).normalize();
+    const r = cell[best * 3], g = cell[best * 3 + 1], b = cell[best * 3 + 2], mx = Math.max(r, g, b, 1e-6);
+    const color = new THREE.Color(r / mx, g / mx, b / mx);   // linear, normalised: the hue of the sunlight
+    const lums = []; for (let k = 0; k < GW * GH; k++) if (cnt[k]) lums.push(0.2126 * cell[k * 3] + 0.7152 * cell[k * 3 + 1] + 0.0722 * cell[k * 3 + 2]);
+    lums.sort((x, y) => x - y); const median = lums[Math.floor(lums.length / 2)] || mean;   // typical sky, not pulled up by the sun
+    const meter = (v) => {   // relative brightness of the sky around world direction v (1 = average sky), for auto exposure
+      const d = v.clone().normalize(), lonw = Math.atan2(d.z, d.x) + rotationDeg * DEG, latw = Math.asin(Math.max(-1, Math.min(1, d.y)));
+      if (latw < 0) return 1;
+      let acc = 0, w = 0;
+      for (let k = 0; k < GW * GH; k++) { if (!cnt[k]) continue; const cx = k % GW, cy = Math.floor(k / GW), lo = ((cx + 0.5) / GW - 0.5) * 2 * Math.PI, la = (1 - (cy + 0.5) / GH) * Math.PI / 2;
+        const dot = Math.cos(la) * Math.cos(latw) * Math.cos(lo - lonw) + Math.sin(la) * Math.sin(latw); if (dot < 0.8) continue;
+        const ww = (dot - 0.8) * Math.cos(la); acc += ww * Math.min(0.2126 * cell[k * 3] + 0.7152 * cell[k * 3 + 1] + 0.0722 * cell[k * 3 + 2], 60 * median); w += ww; }
+      return w ? acc / w / Math.max(1e-6, median) : 1;
+    };
+    return (E.sunCache[rotationDeg] = { dir, color, sunny, meter });
+  }
+
+  makeLight(l, look, sun = null) {
     const col = this.color(l.color, look);
     let L;
     if (l.type === 'ambient') L = new THREE.AmbientLight(col, l.intensity);
@@ -257,6 +434,11 @@ export class Engine {
         L.castShadow = true; L.shadow.mapSize.set(this.cfg.renderer.shadowMapSize, this.cfg.renderer.shadowMapSize);
         const s = 10; Object.assign(L.shadow.camera, { left: -s, right: s, top: s, bottom: -s, near: 0.5, far: 50 });
         L.shadow.bias = -0.0004; L.shadow.normalBias = 0.03; L.shadow.radius = 4;
+      }
+      if (sun && l.castShadow) {   // the sun as the photo shows it: its direction (same distance), colour and strength; softer shadows under cloud
+        L.position.copy(sun.dir).multiplyScalar(new THREE.Vector3(...l.position).length());
+        L.color.copy(col).lerp(sun.color, 0.8); L.intensity = l.intensity * (0.5 + 0.7 * sun.sunny);
+        L.shadow.radius = 3 + 12 * (1 - sun.sunny); L.shadow.blurSamples = 16;
       }
     }
     return L;
@@ -294,7 +476,7 @@ export class Engine {
 
   makeMaterial(m, look, scope) {
     let spec = typeof m === 'string' ? { preset: m } : { ...(m || {}) };
-    if (!spec.preset && !spec.color) spec.preset = Object.keys(look.materials).includes('plastic') ? 'plastic' : Object.keys(look.materials)[0];
+    if (!spec.preset && !spec.color && !spec.texture) spec.preset = Object.keys(look.materials).includes('plastic') ? 'plastic' : Object.keys(look.materials)[0];   // a textured surface keeps its own look
     let base = {};
     if (spec.preset) {
       if (look.materials[spec.preset]) base = look.materials[spec.preset];
@@ -308,13 +490,14 @@ export class Engine {
     for (const k of ['opacity', 'emissiveIntensity']) if (typeof p[k] === 'string') { dyn[k] = numeric(p[k], this.warn); p[k] = 1; }
     const params = { color: this.color(p.color ?? '#ffffff', look), metalness: p.metalness ?? 0, roughness: p.roughness ?? 0.5 };
     if (p.emissive) { params.emissive = this.color(p.emissive, look); params.emissiveIntensity = p.emissiveIntensity ?? 1; }
-    for (const k of ['transmission', 'thickness', 'ior', 'clearcoat', 'clearcoatRoughness', 'sheen', 'iridescence']) if (p[k] !== undefined) params[k] = p[k];
-    if ((p.opacity ?? 1) < 1 || dyn.opacity) { params.transparent = true; params.opacity = p.opacity ?? 1; }
+    for (const k of ['transmission', 'thickness', 'ior', 'clearcoat', 'clearcoatRoughness', 'sheen', 'sheenRoughness', 'iridescence', 'iridescenceIOR', 'dispersion', 'specularIntensity', 'anisotropy', 'envMapIntensity']) if (p[k] !== undefined) params[k] = p[k];
+    if (p.sheenColor) params.sheenColor = this.color(p.sheenColor, look);
+    if ((p.opacity ?? 1) < 1 || dyn.opacity) { params.transparent = true; params.opacity = p.opacity ?? 1; if (!dyn.opacity && params.opacity < 0.5) params.depthWrite = false; }   // see-through glass must not hide what is inside it
     if (p.wireframe) params.wireframe = true;
     if (p.pattern) params.map = this.patternTexture(p.pattern, params.color, look);
     params.side = p.doubleSided ? THREE.DoubleSide : THREE.FrontSide;
     const mat = new THREE.MeshPhysicalMaterial(params);
-    if (p.transmission) { mat.attenuationColor = this.color(p.color ?? '#ffffff', look); mat.attenuationDistance = 2; }
+    if (p.texture) this.applySurface(mat, p, scope);    if (p.transmission) { mat.attenuationColor = this.color(p.attenuationColor ?? p.color ?? '#ffffff', look); mat.attenuationDistance = p.attenuationDistance ?? 2; }
     const entry = { mat, dyn, baseOpacity: params.opacity ?? 1, baseEmissive: params.emissiveIntensity ?? 1 };
     scope.mats.push(entry);
     return mat;
@@ -341,10 +524,651 @@ export class Engine {
     return tex;
   }
 
+  // A real 3D model from the asset library: loaded once per asset, cloned per use (skeleton-safe), normalised so its base
+  // sits on y = 0 at the origin and its size matches `height` (y extent) or `size` (largest extent), and its animation
+  // clip, if it has one, is set from the scene time on every frame (deterministic, so blur and re-renders agree).
+  makeModel(o, scope, castShadow, receiveShadow, index = {}) {
+    const node = new THREE.Group(), meta = (this.assets.models || {})[o.asset];
+    if (!meta) {
+      this.warn(`Unknown model asset "${o.asset}". Known: ${Object.keys(this.assets.models || {}).slice(0, 40).join(', ')}`);
+      return node;
+    }
+    node.userData.frontYaw = { '+x': Math.PI / 2, '-x': -Math.PI / 2, '-z': Math.PI }[meta.forward] || 0;   // which way the model faces in its file (default +z)
+    const url = `/library/${meta.entry}`;
+    const isFbx = (meta.format || '').toLowerCase() === 'fbx' || url.toLowerCase().endsWith('.fbx');
+    this.gltfCache[url] = this.gltfCache[url] || (isFbx
+      ? new FBXLoader().loadAsync(url).then((g) => ({ scene: g, animations: g.animations || [], fbx: true }))
+      : new GLTFLoader().loadAsync(url));
+    scope.pending.push(this.gltfCache[url].then((gltf) => {
+      const inner = SkeletonUtils.clone(gltf.scene); const wrap = new THREE.Group(); wrap.add(inner);
+      const box = new THREE.Box3().setFromObject(inner), size = box.getSize(new THREE.Vector3()), ctr = box.getCenter(new THREE.Vector3());
+      const biggest = Math.max(size.x, size.y, size.z) || 1;
+      const upm = o.real_scale ?? scope.unitsPerMetre;   // true scale: model files are in metres, so every model of the scene keeps its real proportions
+      // FBX files carry no reliable real units, so true scale uses the manifest's typical real height instead
+      const trueK = upm ? (meta.real_height_m ? upm * meta.real_height_m / (size.y || 1) : upm) : null;
+      const k = o.height ? o.height / (size.y || 1) : o.size ? o.size / biggest : trueK ?? 1 / biggest;
+      inner.position.set(-ctr.x, -box.min.y, -ctr.z); wrap.scale.setScalar(k); node.add(wrap);
+      node.userData.model = { asset: o.asset, meta, size: size.clone().multiplyScalar(k), own: o.real_height_m, free: !!(o.stylised || o.notToScale) };   // for the accuracy checks
+      if (o.id) {   // named parts become tag targets: "<id>/<part name>" (e.g. "heart/aortic valve"), anchored at the part's centre
+        inner.updateMatrixWorld(true); const inv = new THREE.Matrix4().copy(inner.matrixWorld).invert();
+        inner.traverse((n) => {
+          if (!n.isMesh || !n.name) return;
+          const c = new THREE.Box3().setFromObject(n).getCenter(new THREE.Vector3()).applyMatrix4(inv);
+          const a = new THREE.Object3D(); a.position.copy(c); a.name = `${o.id}/${n.name}`; inner.add(a);
+          index[`${o.id}/${n.name}`] = a; index[`${o.id}/${n.name.replace(/_/g, ' ')}`] = a;
+        });
+      }
+      const coat = gltf.fbx && o.coat !== false ? this.coatConfig(meta.coat, o.coat) : null;   // species coat: back/belly shading, patches, mottling
+      inner.traverse((n) => {
+        if (!n.isMesh) return;
+        if (n.geometry && !n.geometry.attributes.normal) n.geometry.computeVertexNormals();   // a file without normals would light as black
+        n.castShadow = castShadow; n.receiveShadow = receiveShadow;
+        if (gltf.fbx && o.smooth !== false && !n.geometry.userData.smoothed) {   // low-poly scans: weld shared corners and average normals so facets read as curved surfaces
+          n.geometry = smoothNormalsByPosition(n.geometry.clone());
+        }
+        if (gltf.fbx) {   // FBX exports use legacy Phong/Lambert colours: rebuild them as physically based so they sit in the same light as everything else
+          n.material = [].concat(n.material).map((m) => Object.assign(new THREE.MeshStandardMaterial({ color: (meta.material_colors && meta.material_colors[m.name]) ? new THREE.Color(meta.material_colors[m.name]) : m.color ? m.color.clone() : new THREE.Color('#bbbbbb'), map: m.map || null, roughness: o.roughness ?? 0.72, metalness: 0, flatShading: false, vertexColors: !!(m.vertexColors || (n.geometry && n.geometry.attributes.color)) }), { name: m.name }));
+          if (n.material.length === 1) n.material = n.material[0];
+        }
+        if (coat) { n.geometry.computeBoundingBox(); const bb = n.geometry.boundingBox; coat.invH = 1 / Math.max(1e-6, bb.max.y - bb.min.y); [].concat(n.material).forEach((nm) => this.applyCoat(nm, coat)); }
+        for (const m of [].concat(n.material)) { if (m.map) m.map.anisotropy = 8; if (o.envMapIntensity !== undefined) m.envMapIntensity = o.envMapIntensity; }
+      });
+      if (o.tissue !== false && (o.tissue || (meta.tags || []).includes('anatomy'))) this.applyTissue(inner, o.tissue && typeof o.tissue === 'object' ? o.tissue : {});
+      if (o.fur) this.addFur(inner, o.fur === true ? {} : o.fur, size);
+      if (o.sway) this.addSway(inner, o.sway === true ? {} : o.sway, scope);
+      const clips = gltf.animations || [];
+      if (clips.length && o.clip !== false) {
+        const bare = (n) => String(n).split('|').pop().toLowerCase();   // 'Armature|Walk' answers to 'walk'
+        // 'walk' also finds 'Walking'; an unknown name falls back to the first clip with a warning
+        const find = (want) => {
+          if (!want) return clips[0];
+          const w = bare(want), hit = THREE.AnimationClip.findByName(clips, want) || clips.find((c) => bare(c.name) === w) || clips.find((c) => bare(c.name).startsWith(w) || w.startsWith(bare(c.name)));
+          if (!hit) this.warn(`Model "${o.asset}" has no clip "${want}"; playing "${clips[0].name}" (has: ${clips.map((c) => bare(c.name)).join(', ')})`);
+          return hit || clips[0];
+        };
+        // One clip, or a sequence (`actions`: "walk to the pond, then stand"): each starts at `at` (scene seconds), runs on its own
+        // clock from there, and crossfades with its neighbours over `blend` seconds. Weights are set by hand from the scene time,
+        // so every frame is reproducible (no mixer clock). A walking or running clip on an object that follows a `path` is
+        // driven by the distance travelled instead of time: one cycle per stride (measured from the clip's own feet), so the
+        // feet stay planted whatever the path's speed or easing. `stride: false` turns that off; a number sets the stride.
+        const seqSrc = Array.isArray(o.actions) && o.actions.length ? o.actions : [{ clip: typeof o.clip === 'string' ? o.clip : null, at: 0 }];
+        const blend = o.blend ?? 0.35, mixer = new THREE.AnimationMixer(inner);
+        const seq = seqSrc.map((a) => ({ clip: find(typeof a === 'string' ? a : a.clip), at: Number(a.at ?? 0), speed: a.speed ?? o.clipSpeed ?? 1, once: a.loop === false }))
+          .sort((a, b) => a.at - b.at);
+        for (const s of seq) {
+          s.gait = o.stride !== false && /walk|run|trot|gallop/i.test(bare(s.clip.name));
+          if (s.gait) s.strideW = typeof o.stride === 'number' ? o.stride : this.clipStride(inner, s.clip, meta.forward) * wrap.scale.x;
+        }
+        const rt = node.userData.route;
+        if (rt && rt.peakSpeed) for (const s of seq) if (s.gait && s.strideW > 1e-6) {   // legs cycling far faster than the clip was made for look frantic (clips are often slower than life, so up to 4x reads as natural)
+          const rate = rt.peakSpeed / (s.strideW / (s.clip.duration || 1));
+          if (rate > 4) this.warn(`"${o.id || o.asset}" moves ${rate.toFixed(1)}x faster than its "${bare(s.clip.name)}" clip walks: slow the path (later end, or lower speed)${clips.some((c) => /run/i.test(c.name)) && !/run/i.test(s.clip.name) ? ' or use the run clip' : ''}`);
+        }
+        seq.forEach((s) => { s.action = mixer.clipAction(s.clip.clone()); s.action.play(); });
+        node.userData.prepareFrame = (c) => {
+          const route = node.userData.route;
+          const ws = seq.map((s, i) => {
+            const next = seq[i + 1], fin = c.t < s.at ? (i === 0 ? 1 : 0) : 1;   // the first clip also covers the time before it starts
+            const fadeIn = i === 0 ? 1 : smooth01((c.t - s.at) / blend + 0.5), fadeOut = next ? 1 - smooth01((c.t - next.at) / blend + 0.5) : 1;
+            return fin * fadeIn * fadeOut;
+          });
+          const sum = ws.reduce((a, b) => a + b, 0) || 1;
+          seq.forEach((s, i) => {
+            const d = s.clip.duration || 1;
+            const lt = s.gait && route && s.strideW > 1e-6 ? Math.max(0, route.dist(c.t) - route.dist(s.at)) / s.strideW * d : Math.max(0, c.t - s.at) * s.speed;
+            s.action.time = s.once ? Math.min(lt, d - 1e-3) : lt % d;
+            s.action.setEffectiveWeight(ws[i] / sum);
+          });
+          mixer.update(0);
+        };
+      } else if (o.actions && !clips.length) this.warn(`Model "${o.asset}" has no animation clips; "actions" ignored`);
+    }).catch((e) => this.warn(`Model "${o.asset}" failed to load (${e.message}); run scripts/fetch_assets.py`)));
+    return node;
+  }
+
+  // Stride of a walking/running clip, in the model's own units: the clip is sampled over one cycle and, for the lowest bones
+  // (the feet), the distance each travels along the model's forward axis is measured. A foot sweeps back one stride while it
+  // is planted and the body moves one stride per cycle, so travelling `stride` per cycle keeps the feet from sliding.
+  clipStride(inner, clip, forward) {
+    this.strideCache = this.strideCache || new Map();
+    const key = `${clip.uuid}`; if (this.strideCache.has(key)) return this.strideCache.get(key);
+    const bones = []; inner.traverse((n) => { if (n.isBone) bones.push(n); });
+    if (!bones.length) { this.strideCache.set(key, 0); return 0; }
+    const mixer = new THREE.AnimationMixer(inner), act = mixer.clipAction(clip); act.play();
+    const axis = /x/.test(forward || '') ? 'x' : 'z', N = 32, tracks = bones.map(() => ({ y: 0, lo: Infinity, hi: -Infinity }));
+    const v = new THREE.Vector3();
+    for (let i = 0; i < N; i++) {
+      mixer.setTime((i / N) * clip.duration); inner.updateMatrixWorld(true);
+      const inv = new THREE.Matrix4().copy(inner.matrixWorld).invert();
+      bones.forEach((b, j) => { v.setFromMatrixPosition(b.matrixWorld).applyMatrix4(inv); const tr = tracks[j]; tr.y += v.y / N; tr.lo = Math.min(tr.lo, v[axis]); tr.hi = Math.max(tr.hi, v[axis]); });
+    }
+    act.stop(); mixer.uncacheRoot(inner);
+    const ys = tracks.map((t) => t.y), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const feet = tracks.filter((t) => t.y <= y0 + 0.12 * (y1 - y0)).map((t) => t.hi - t.lo).sort((a, b) => a - b);
+    const stride = feet.length ? feet[Math.floor(feet.length / 2)] : 0;
+    this.strideCache.set(key, stride);
+    return stride;
+  }
+
+  // Route along waypoints: `path` = {points: [[x,y,z],...], start, end | speed, ease: 'inout'|'linear'|'in'|'out', face}. Returns
+  // t -> {p, yaw}: the offset added to the object's position and, when facing is on, the heading (radians about y) of travel,
+  // added to its own rotation (so `rotation[1]` corrects a model whose front is not +z). Motion is measured along the curve's
+  // length, so the speed is even however the waypoints are spaced; it holds the first point before `start` and the last after.
+  makeRoute(cfg) {
+    const pts = (cfg.points || []).map((p) => new THREE.Vector3(p[0] ?? 0, p[1] ?? 0, p[2] ?? 0));
+    if (pts.length < 2) { this.warn('path: needs at least two points'); return () => ({ p: pts[0] || new THREE.Vector3(), yaw: null }); }
+    const curve = pts.length === 2 ? new THREE.LineCurve3(pts[0], pts[1]) : new THREE.CatmullRomCurve3(pts, !!cfg.closed, 'centripetal');
+    const len = curve.getLength(), t0 = Number(cfg.start ?? 0);
+    const t1 = cfg.end !== undefined ? Number(cfg.end) : t0 + len / Math.max(1e-3, cfg.speed ?? 1);
+    const easeFn = { linear: (x) => x, in: (x) => x * x, out: (x) => 1 - (1 - x) * (1 - x) }[cfg.ease] || smooth01;
+    const face = cfg.face !== false, tan = new THREE.Vector3();
+    const at = (t) => {
+      const raw = Math.min(1, Math.max(0, (t - t0) / Math.max(1e-3, t1 - t0)));
+      const u = cfg.closed ? ((t - t0) / Math.max(1e-3, t1 - t0)) % 1 : easeFn(raw);
+      const p = curve.getPointAt(Math.max(0, Math.min(1, u)));
+      if (!face) return { p, yaw: null };
+      curve.getTangentAt(Math.max(1e-4, Math.min(1 - 1e-4, u)), tan);
+      return { p, yaw: Math.hypot(tan.x, tan.z) < 1e-6 ? 0 : Math.atan2(tan.x, tan.z) };
+    };
+    // distance travelled along the path by time t (keeps growing on a closed loop): drives walk cycles by stride
+    at.peakSpeed = (len / Math.max(1e-3, t1 - t0)) * (cfg.closed || cfg.ease === 'linear' ? 1 : 1.5);   // eased motion peaks at about 1.5x its average speed
+    at.dist = (t) => { const raw = (t - t0) / Math.max(1e-3, t1 - t0); return len * (cfg.closed ? Math.max(0, raw) : easeFn(Math.min(1, Math.max(0, raw)))); };
+    return at;
+  }
+
+  // Wind sway: vertices move sideways in proportion to the square of their height in the mesh, so the base stays planted and
+  // the top moves most, like a plant or tree in a breeze. Amount is a fraction of the mesh height.
+  addSway(inner, f, scope) {
+    const amount = f.amount ?? 0.035, speed = f.speed ?? 1.6, uT = { value: 0 };
+    scope.timeHooks.push((t) => { uT.value = t; });
+    inner.traverse((m) => {
+      if (!m.isMesh) return;
+      m.geometry.computeBoundingBox(); const bb = m.geometry.boundingBox, y0 = bb.min.y, hgt = Math.max(1e-6, bb.max.y - bb.min.y);
+      const swayMat = (base) => {
+        const mat = base.clone();
+        mat.onBeforeCompile = (sh) => {
+          Object.assign(sh.uniforms, { swayT: uT, swayY0: { value: y0 }, swayH: { value: hgt }, swayA: { value: amount * hgt }, swayS: { value: speed } });
+          sh.vertexShader = 'uniform float swayT, swayY0, swayH, swayA, swayS;\n' + sh.vertexShader.replace('#include <begin_vertex>',
+            '#include <begin_vertex>\n float sh_ = clamp((position.y - swayY0) / swayH, 0.0, 1.0); sh_ *= sh_;\n' +
+            ' float ph_ = swayT * swayS + position.x * 3.0 / swayH;\n' +
+            ' transformed.x += swayA * sh_ * (sin(ph_) + 0.35 * sin(2.7 * ph_ + 1.3));\n transformed.z += swayA * 0.6 * sh_ * sin(1.3 * ph_ + 0.7);');
+        };
+        mat.customProgramCacheKey = () => `sway${amount}${speed}`;
+        return mat;
+      };
+      m.material = Array.isArray(m.material) ? m.material.map(swayMat) : swayMat(m.material);
+    });
+  }
+
+  // A realistic water surface (three.js Water): moving ripples, sky and scene reflections, sun glints. The ripple normal map is
+  // generated here (sums of tileable waves), so no texture file or licence is involved.
+  makeWater(o, look, scope) {
+    const size = (o.size || [10, 10]).map((v) => (typeof v === 'number' ? v : 10));
+    if (!this.waterNormals) {
+      const N = 512, c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d'), img = x.createImageData(N, N);
+      // many waves in random directions, amplitude falling with frequency (a water-like spectrum); integer wave vectors keep it seamlessly tileable
+      const waves = []; let sd = 91; const rnd = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+      for (let i = 0; i < 48; i++) { const f = 2 + Math.pow(rnd(), 1.6) * 22, ang = rnd() * Math.PI * 2, a = Math.round(f * Math.cos(ang)), b = Math.round(f * Math.sin(ang)); if (!a && !b) continue; waves.push([a, b, 1.4 / Math.pow(Math.hypot(a, b), 1.35), rnd() * 6.283]); }
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+        let dx = 0, dy = 0; const u = (i / N) * 2 * Math.PI, v = (j / N) * 2 * Math.PI;
+        for (const [a, b, w, p0] of waves) { const ph = a * u + b * v + p0; dx += w * a * Math.cos(ph); dy += w * b * Math.cos(ph); }
+        const nx = -dx * 0.12, ny = -dy * 0.12, nz = 1, L = Math.hypot(nx, ny, nz), k = 4 * (j * N + i);
+        img.data[k] = (nx / L * 0.5 + 0.5) * 255; img.data[k + 1] = (ny / L * 0.5 + 0.5) * 255; img.data[k + 2] = (nz / L * 0.5 + 0.5) * 255; img.data[k + 3] = 255;
+      }
+      x.putImageData(img, 0, 0); this.waterNormals = new THREE.CanvasTexture(c); this.waterNormals.wrapS = this.waterNormals.wrapT = THREE.RepeatWrapping;
+    }
+    const sun = new THREE.Vector3(...(o.sun || [-0.4, 0.8, -0.5])).normalize();
+    const geo = o.shape === 'ellipse' ? new THREE.CircleGeometry(0.5, 96).scale(size[0], size[1], 1) : new THREE.PlaneGeometry(size[0], size[1]);   // ponds are round
+    const water = new Water(geo, {
+      textureWidth: 512, textureHeight: 512, waterNormals: this.waterNormals, sunDirection: sun,
+      sunColor: this.color(o.sunColor ?? '#fff6e0', look).getHex(), waterColor: this.color(o.color ?? '#1d4e6b', look).getHex(),
+      distortionScale: o.distortion ?? 2.5, alpha: 1, fog: false });
+    water.rotation.x = -Math.PI / 2;
+    water.material.uniforms.size.value = o.rippleScale ?? 40;
+    // reflectivity: how strongly the sky is mirrored (1 = three's default mirror). Real ponds are darker than a mirror of the sky.
+    water.material.uniforms.uRefl = { value: o.reflectivity ?? 0.6 };
+    water.material.fragmentShader = 'uniform float uRefl;\n' + water.material.fragmentShader.replace('reflectionSample + specularLight, reflectance', 'reflectionSample * uRefl + specularLight, reflectance * mix(0.6, 1.0, uRefl)');   // three's Water samples ripples at ocean scale; 40 gives pond-sized ripples at our scale
+    const speed = o.speed ?? 0.6; scope.timeHooks.push((t) => { water.material.uniforms.time.value = t * speed; });
+    const g = new THREE.Group(); g.add(water); water.receiveShadow = false;
+    if (o.edge) this.addPondEdge(g, o.edge === true ? {} : o.edge, size, o.shape === 'ellipse', scope);
+    return g;
+  }
+
+  // A natural bank for a pond: a band of dark wet soil fading out from the waterline, and real scanned rocks (CC0 library)
+  // set around the rim at random sizes and turns, half sunk into the ground. edge: {rocks: true, wet: true, rock: asset id,
+  // rockSize_m: [min, max], spacing (1 = touching), seed}. Sizes are in metres (scene units via units_per_metre).
+  addPondEdge(g, e, size, ellipse, scope) {
+    const upm = scope.unitsPerMetre || 1, ax = size[0] / 2, az = size[1] / 2;
+    let seed = e.seed ?? 7; const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    if (e.wet !== false) {   // wet soil: a darker ring from the waterline outward (alpha ring texture on a slightly larger disc)
+      if (!this.wetTex) { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'), gr = x.createRadialGradient(128, 128, 0, 128, 128, 128);
+        gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.62, 'rgba(0,0,0,0)'); gr.addColorStop(0.7, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 256, 256); this.wetTex = new THREE.CanvasTexture(c); }
+      const k = 1 / 0.7, band = new THREE.Mesh(new THREE.CircleGeometry(0.5, 96).scale(size[0] * k * (ellipse ? 1 : 1.1), size[1] * k * (ellipse ? 1 : 1.1), 1),
+        new THREE.MeshBasicMaterial({ color: e.wetColor || '#1c140c', alphaMap: this.wetTex, transparent: true, opacity: e.wetOpacity ?? 0.55, depthWrite: false }));
+      band.rotation.x = -Math.PI / 2; band.position.y = 0.004; band.renderOrder = 1; band.userData.background = true; g.add(band);
+    }
+    if (e.rocks !== false) {
+      const [r0, r1] = (e.rockSize_m || [0.18, 0.42]).map((v) => v * upm), asset = e.rock || 'rock_07';
+      const per = Math.PI * (3 * (ax + az) - Math.sqrt((3 * ax + az) * (ax + 3 * az)));   // ellipse perimeter (Ramanujan)
+      const n = Math.max(6, Math.min(90, Math.round(per / (((r0 + r1) / 2) * (e.spacing ?? 0.95)))));
+      for (let i = 0; i < n; i++) {
+        const a = (i + rand() * 0.6) / n * Math.PI * 2, sz = r0 + (r1 - r0) * Math.pow(rand(), 1.6), out = 1 + (rand() - 0.3) * 0.08;
+        const rock = this.makeModel({ asset, size: sz }, scope, true, true);
+        rock.position.set(Math.cos(a) * ax * out, -0.18 * sz, Math.sin(a) * az * out); rock.rotation.set((rand() - 0.5) * 0.5, rand() * Math.PI * 2, (rand() - 0.5) * 0.5);
+        g.add(rock);
+      }
+    }
+  }
+
+  // Atmosphere: soft sprite particles with physical motion presets, computed from time each frame (deterministic, so every
+  // render and every motion-blur sub-frame agrees). `area` = [w, h, d] volume centred on `position`; sizes are scene units.
+  makeAtmosphere(o, look, scope) {
+    const P = { rain: { count: 1400, size: 0.035, color: '#cfe3ff', opacity: 0.45, streak: 7 }, snow: { count: 900, size: 0.07, color: '#ffffff', opacity: 0.85, streak: 1 },
+      steam: { count: 360, size: 0.42, color: '#f4f8ff', opacity: 0.075, streak: 1 }, dust: { count: 500, size: 0.025, color: '#fff3d6', opacity: 0.55, streak: 1 },
+      pollen: { count: 260, size: 0.035, color: '#ffe27a', opacity: 0.8, streak: 1 }, bubbles: { count: 90, size: 0.06, color: '#dff4ff', opacity: 0.55, streak: 1, ring: true } };
+    const kind = P[o.preset] ? o.preset : 'dust', d = { ...P[kind], ...o };
+    const n = Math.min(d.count, 5000), A = d.area || [8, 6, 6], src = d.source || [0, 0, 0], H = A[1], speed = d.speed ?? 1;
+    const hash = (k) => { const x = Math.sin(k * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+    const seed = Array.from({ length: n }, (_, i) => [hash(i), hash(i + 101), hash(i + 202), hash(i + 303)]);
+    const geo = new THREE.BufferGeometry(), pos = new Float32Array(n * 3), alpha = new Float32Array(n), scale = new Float32Array(n);
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('aAlpha', new THREE.BufferAttribute(alpha, 1)); geo.setAttribute('aScale', new THREE.BufferAttribute(scale, 1));
+    const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: kind === 'rain' || kind === 'steam' ? THREE.NormalBlending : THREE.AdditiveBlending,
+      uniforms: { uColor: { value: this.color(d.color, look) }, uOpacity: { value: d.opacity }, uSize: { value: d.size }, uScale: { value: 800 }, uStreak: { value: d.streak }, uRing: { value: d.ring ? 1 : 0 } },
+      vertexShader: 'attribute float aAlpha; attribute float aScale; uniform float uSize, uScale; varying float vA; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); vA = aAlpha; gl_PointSize = max(1.0, uSize * aScale * uScale / -mv.z); gl_Position = projectionMatrix * mv; }',
+      fragmentShader: 'uniform vec3 uColor; uniform float uOpacity, uStreak, uRing; varying float vA; void main(){ vec2 q = gl_PointCoord - 0.5; q.x *= uStreak; float r = length(q) * 2.0; if (r > 1.0) discard; float a = exp(-r * r * 3.0); if (uRing > 0.5) a = smoothstep(0.55, 0.85, r) * (1.0 - smoothstep(0.85, 1.0, r)) + 0.12; gl_FragColor = vec4(uColor, a * vA * uOpacity); }' });
+    const pts = new THREE.Points(geo, mat); pts.frustumCulled = false; pts.renderOrder = 5;   // after glass and water, so bubbles in a jar show
+    const self = this;
+    scope.timeHooks.push((t) => {
+      mat.uniforms.uScale.value = self.H * self.renderer.getPixelRatio() * 0.5 / Math.tan(self.camera.fov * DEG / 2);
+      for (let i = 0; i < n; i++) {
+        const [a, b, c, e] = seed[i]; let x = (a - 0.5) * A[0], y = (b - 0.5) * H, z = (c - 0.5) * A[2], al = 1, sc = 1;
+        if (kind === 'rain') { y = H / 2 - (((b + t * speed * 2.4) % 1) + 1) % 1 * H; x += 0.08 * H * ((b + t * speed * 2.4) % 1); }
+        else if (kind === 'snow') { y = H / 2 - (((b + t * speed * 0.09) % 1) + 1) % 1 * H; x += 0.25 * Math.sin(t * 0.7 * speed + 9 * e); z += 0.2 * Math.cos(t * 0.5 * speed + 7 * a); sc = 0.6 + 0.8 * e; }
+        else if (kind === 'steam') { const age = ((b + t * speed * 0.35) % 1 + 1) % 1; const ang = 6.283 * a + age * 2.5;
+          const rr = (d.spread ?? 0.3) * (0.25 + 1.6 * age) * Math.sqrt(c), sw = 0.35 * age * age;   // curls: drift sideways more as it rises
+          x = src[0] + Math.cos(ang) * rr + sw * Math.sin(1.7 * t * speed + 4 * age + 6 * e); z = src[2] + Math.sin(ang) * rr + sw * 0.6 * Math.cos(1.3 * t * speed + 3 * age); y = src[1] + age * H;
+          sc = 0.4 + 2.2 * age; al = Math.min(1, age * 6) * (1 - age) ** 1.4; }
+        else if (kind === 'bubbles') { const age = ((b + t * speed * 0.3) % 1 + 1) % 1; y = src[1] - H / 2 + age * H; x = src[0] + x * 0.4 + 0.06 * Math.sin(t * 5 + 20 * e); z = src[2] + z * 0.4; sc = 0.6 + 0.8 * e + 0.4 * age; al = Math.min(1, age * 8) * (1 - age * 0.3); }
+        else { x += 0.15 * Math.sin(t * 0.3 * speed + 10 * e); y += 0.1 * Math.sin(t * 0.23 * speed + 7 * c); z += 0.12 * Math.cos(t * 0.27 * speed + 5 * a); al = 0.5 + 0.5 * Math.sin(t * 2.0 + 30 * e); sc = 0.6 + 0.8 * e; }
+        pos[3 * i] = x; pos[3 * i + 1] = y; pos[3 * i + 2] = z; alpha[i] = Math.max(0, al); scale[i] = sc;
+      }
+      geo.attributes.position.needsUpdate = true; geo.attributes.aAlpha.needsUpdate = true; geo.attributes.aScale.needsUpdate = true;
+    });
+    return pts;
+  }
+
+  // Shell fur: each mesh is drawn `shells` more times, pushed out along its normals; each shell keeps only scattered strand cells
+  // (3D hash noise in the model's own space, so no UVs are needed), fewer towards the tips, darker at the roots. Skinned meshes
+  // share the skeleton, so the fur moves with the animation. `length` and `density` are relative to the model's height.
+  // Real 3D grass on a photographed ground: instanced blades in a disc around what the camera looks at, each coloured from the
+  // photo at its own root (so a dry patch grows dry blades), swaying in the wind, thinning out towards the rim so it melts
+  // into the photo. Config (look environment.ground.grass, or scene `grass`): radius_m (3), density per m^2 (1800),
+  // height_m [min, max] ([0.04, 0.11]), wind (1). Unlit: the photo already carries the light.
+  buildGrass(S) {
+    const G = S.ctxScope.grass, cfg = G.cfg; G.built = true;
+    const upm = S.ctxScope.unitsPerMetre || 1, pose = this.cameraPoseAt(S, 0), pose1 = this.cameraPoseAt(S, S.spec.end - S.spec.start);
+    const cx = (pose.tgt.x + pose1.tgt.x) / 2, cz = (pose.tgt.z + pose1.tgt.z) / 2;
+    const R = (cfg.radius_m ?? 3) * upm, count = Math.min(60000, Math.round(Math.PI * (cfg.radius_m ?? 3) ** 2 * (cfg.density ?? 1800)));
+    const [h0, h1] = (cfg.height_m || [0.04, 0.11]).map((v) => v * upm), wBlade = (cfg.width_m ?? 0.005) * upm;
+    // one blade: 4 segments, tapering to a point, leaning forward as it rises
+    const segs = 4, pos = [], idx = [];
+    for (let i = 0; i <= segs; i++) { const y = i / segs, w = 0.5 * (1 - y * 0.92); pos.push(-w, y, 0.4 * y * y, w, y, 0.4 * y * y); }
+    for (let i = 0; i < segs; i++) { const a = 2 * i; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+    const geo = new THREE.InstancedBufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx);
+    const root = new Float32Array(count * 3), rnd = new Float32Array(count), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), sc = new THREE.Vector3();
+    const mesh = new THREE.InstancedMesh(geo, null, count);
+    let seed = 1337; const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const holes = [];   // no grass in water (elliptical footprint of each water object) or under objects marked noGrass
+    S.root.traverse((o) => { if (o.userData.kind === 'water' || o.userData.noGrass) { const b = new THREE.Box3().setFromObject(o); if (!b.isEmpty()) holes.push(b); } });
+    const inHole = (x, z) => holes.some((b) => { const hx = (b.max.x - b.min.x) / 2, hz = (b.max.z - b.min.z) / 2, dx = (x - (b.min.x + hx)) / hx, dz = (z - (b.min.z + hz)) / hz; return dx * dx + dz * dz < 1.08; });
+    let n = 0;
+    for (let i = 0; i < count; i++) {
+      const r = R * Math.sqrt(rand()), a = rand() * Math.PI * 2, x = cx + r * Math.cos(a), z = cz + r * Math.sin(a);
+      if (rand() > 1 - Math.pow(r / R, 3)) continue;   // thin out towards the rim
+      if (inHole(x, z)) continue;
+      const hgt = h0 + (h1 - h0) * rand();
+      q.setFromEuler(new THREE.Euler(0.12 + 0.4 * rand(), rand() * Math.PI * 2, (rand() - 0.5) * 0.3, 'YXZ'));   // random heading, each blade leaning a little sc.set(wBlade * (0.7 + 0.6 * rand()), hgt, hgt);
+      m4.compose(v.set(x, 0, z), q, sc); mesh.setMatrixAt(n, m4); root.set([x, 0, z], n * 3); rnd[n] = rand(); n++;
+    }
+    mesh.count = n;
+    geo.setAttribute('aRoot', new THREE.InstancedBufferAttribute(root, 3)); geo.setAttribute('aRand', new THREE.InstancedBufferAttribute(rnd, 1));
+    const uT = { value: 0 }, mat = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, fog: true });
+    mat.onBeforeCompile = (sh) => {
+      Object.assign(sh.uniforms, { uPhoto: { value: G.E.raw }, uProj: { value: new THREE.Vector3(0, G.h, 0) }, uRot: { value: G.rot }, uInt: { value: G.intensity }, uTime: uT, uWind: { value: (cfg.wind ?? 1) * 0.18 } });
+      sh.vertexShader = 'uniform sampler2D uPhoto; uniform vec3 uProj; uniform float uRot; uniform float uInt; uniform float uTime; uniform float uWind; attribute vec3 aRoot; attribute float aRand; varying vec3 vGrass; varying float vH; varying float vRand;\n' +
+        sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+ vH = position.y; vRand = aRand;
+ float sway = uWind * position.y * position.y * (sin(uTime * 1.6 + aRoot.x * 0.35 + aRoot.z * 0.21 + aRand * 6.28) + 0.4 * sin(uTime * 3.1 + aRand * 12.0));
+ transformed.z += sway;
+ vec3 d = normalize(aRoot - uProj); float c = cos(-uRot), s = sin(-uRot); d = vec3(c * d.x + s * d.z, d.y, -s * d.x + c * d.z);
+ vec2 puv = vec2(atan(d.z, d.x) * 0.15915494 + 0.5, asin(clamp(d.y, -1.0, 1.0)) * 0.31830989 + 0.5);
+ vGrass = textureLod(uPhoto, puv, 0.0).rgb * uInt;`);
+      sh.fragmentShader = 'varying vec3 vGrass; varying float vH; varying float vRand;\n' + sh.fragmentShader.replace('vec4 diffuseColor = vec4( diffuse, opacity );',
+        'vec4 diffuseColor = vec4( vGrass * mix(0.55, 1.12, vH) * (0.85 + 0.3 * vRand), opacity );');
+    };
+    mat.customProgramCacheKey = () => 'photograss';
+    S.ctxScope.timeHooks.push((t) => { uT.value = t; });
+    mesh.frustumCulled = false; mesh.userData.background = true; mesh.userData.helper = true; mesh.renderOrder = 2; mesh.material = mat;
+    S.scene.add(mesh);
+  }
+
+  // Contact shadows: a soft dark patch under each grounded subject, following it as it moves and fading as it lifts off. On a
+  // photographed ground this replaces ambient occlusion (which cannot read the far photo dome) as the main cue that things
+  // touch the ground, and it matters most under overcast skies, where sun shadows are faint.
+  updateContactShadows(S) {
+    const C = S.ctxScope.contact, skip = new Set(['water', 'atmosphere', 'particles', 'flow', 'glow', 'label', 'light', 'plane', 'curve', 'vectorfield', 'image', 'surface']);
+    if (!C.built) {
+      C.built = true;
+      if (!this.contactTex) { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+        gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(0.45, 'rgba(0,0,0,0.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); this.contactTex = new THREE.CanvasTexture(c); }
+      for (const n of S.root.children) {
+        if (n.userData.background || n.userData.helper || skip.has(n.userData.kind) || n.isLight) continue;
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x000000, alphaMap: this.contactTex, transparent: true, depthWrite: false, opacity: 0 }));
+        m.renderOrder = 1; m.userData.background = true; m.userData.helper = true; S.scene.add(m); C.list.push({ n, m });
+      }
+    }
+    const box = new THREE.Box3(), sz = new THREE.Vector3(), c = new THREE.Vector3();
+    for (const { n, m } of C.list) {
+      if (!n.visible) { m.visible = false; continue; }
+      box.setFromObject(n); if (box.isEmpty()) { m.visible = false; continue; }
+      box.getSize(sz); box.getCenter(c);
+      const lift = Math.max(0, box.min.y) / Math.max(1e-3, 0.3 * sz.y), k = Math.max(0, 1 - lift);
+      m.visible = k > 0.01 && box.min.y < 0.5 * sz.y + 0.05;
+      m.position.set(c.x, 0.006, c.z); m.scale.set(sz.x * 1.15 + 0.05, 1, sz.z * 1.15 + 0.05);
+      m.material.opacity = C.strength * k * (n.userData.alpha ?? 1);
+    }
+  }
+
+  // Living tissue for anatomy models: soft organs become moist and glossy (clearcoat), with a soft sheen, a faint glow of light
+  // scattered inside the tissue, and natural colour mottling; pale, unsaturated parts (bone, cartilage) stay matte and dry.
+  // Options: {wet (0..1, default 0.5), glow (0..0.2, default 0.05), mottle (default 0.1)}.
+  applyTissue(inner, t) {
+    const wet = t.wet ?? 0.5, glow = t.glow ?? 0.05, hsl = {};
+    inner.traverse((n) => {
+      if (!n.isMesh) return;
+      n.material = [].concat(n.material).map((m) => {
+        const col = (m.color || new THREE.Color('#c84a3c')).clone(); col.getHSL(hsl);
+        const bone = hsl.l > 0.62 && hsl.s < 0.35;
+        if (!bone) col.offsetHSL(0, 0.04, -0.06);   // living muscle reads deeper than a textbook flat colour
+        const mat = new THREE.MeshPhysicalMaterial({ color: col, map: m.map || null, vertexColors: !!m.vertexColors, name: m.name,
+          roughness: bone ? 0.62 : 0.42, metalness: 0, clearcoat: bone ? 0.05 : wet, clearcoatRoughness: 0.28,
+          sheen: bone ? 0 : 0.18, sheenRoughness: 0.55, sheenColor: col.clone().lerp(new THREE.Color('#ffd9cf'), 0.3),
+          emissive: bone ? new THREE.Color(0) : col.clone().multiplyScalar(glow) });
+        this.applyCoat(mat, { on: null, back: new THREE.Color(0), backAmount: 0, belly: new THREE.Color(1, 1, 1), bellyAmount: 0, patch: new THREE.Color(1, 1, 1), patchAmount: 0, patchScale: 1, mottle: t.mottle ?? 0.1, invH: 1 / 0.05, key: 'tissue' });
+        return mat;
+      });
+      if (n.material.length === 1) n.material = n.material[0];
+    });
+  }
+
+  // Coat of an animal model: the library's species preset (`coat` in config/assets/library.json) merged with the object's own
+  // `coat`. Fields: on (material names it applies to; default all), back / backAmount (darker along the spine), belly /
+  // bellyAmount (lighter underneath: countershading), patches {color, scale, amount} (irregular patches, e.g. a pied dog),
+  // mottle (subtle natural unevenness of the coat colour, 0..0.3).
+  coatConfig(preset, own) {
+    if (!preset && !(own && typeof own === 'object')) return null;
+    const c = { ...(preset || {}), ...(own && typeof own === 'object' ? own : {}) }, P = c.patches || null;
+    const col = (h, d) => new THREE.Color(h || d);
+    return { on: c.on || null, back: col(c.back, '#000000'), backAmount: c.back ? (c.backAmount ?? 0.45) : 0, belly: col(c.belly, '#ffffff'), bellyAmount: c.belly ? (c.bellyAmount ?? 0.7) : 0,
+      patch: col(P && P.color, '#ffffff'), patchAmount: P ? (P.amount ?? 0.35) : 0, patchScale: P ? (P.scale ?? 2.2) : 1, mottle: c.mottle ?? 0.1, invH: 1, key: `coat${P ? 'p' : ''}` };
+  }
+
+  applyCoat(mat, coat) {
+    if (coat.on && !coat.on.includes(mat.name)) return;
+    this.coatOf = this.coatOf || new WeakMap();
+    const own = { ...coat }; this.coatOf.set(mat, own);   // fur shells cloned from this material read the same coat
+    mat.onBeforeCompile = (sh) => this.injectCoat(sh, own);
+    mat.customProgramCacheKey = () => own.key;
+  }
+
+  // Shader chunk: patches follow the model's rest-pose position (they stay on the body while it moves); back and belly shading
+  // use the world up direction (files differ in which axis is up).
+  injectCoat(sh, c) {
+    const U = sh.uniforms;
+    U.coatBack = { value: c.back }; U.coatBackAmt = { value: c.backAmount }; U.coatBelly = { value: c.belly }; U.coatBellyAmt = { value: c.bellyAmount };
+    U.coatPatch = { value: c.patch }; U.coatPatchAmt = { value: c.patchAmount }; U.coatPatchScale = { value: c.patchScale }; U.coatMottle = { value: c.mottle }; U.coatInvH = { value: c.invH };
+    sh.vertexShader = 'uniform float coatInvH; varying vec3 vCoatP; varying vec3 vCoatN;\n' + sh.vertexShader
+      .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n vCoatN = mat3(modelMatrix) * objectNormal;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\n vCoatP = position * coatInvH;');
+    sh.fragmentShader = `uniform vec3 coatBack; uniform float coatBackAmt; uniform vec3 coatBelly; uniform float coatBellyAmt; uniform vec3 coatPatch; uniform float coatPatchAmt; uniform float coatPatchScale; uniform float coatMottle;
+varying vec3 vCoatP; varying vec3 vCoatN;
+float cHash(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float cNoise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(cHash(i), cHash(i + vec3(1,0,0)), f.x), mix(cHash(i + vec3(0,1,0)), cHash(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(cHash(i + vec3(0,0,1)), cHash(i + vec3(1,0,1)), f.x), mix(cHash(i + vec3(0,1,1)), cHash(i + vec3(1,1,1)), f.x), f.y), f.z); }
+float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.15 * cNoise(p * 4.1 + 7.7); }
+` + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+ { vec3 cn = normalize(vCoatN); vec3 col = diffuseColor.rgb;
+   col = mix(col, coatBack, coatBackAmt * smoothstep(0.25, 0.95, cn.y));
+   col = mix(col, coatBelly, coatBellyAmt * smoothstep(-0.05, -0.75, cn.y));
+   if (coatPatchAmt > 0.0) { float pn = cFbm(vCoatP * coatPatchScale); col = mix(col, coatPatch, smoothstep(1.0 - coatPatchAmt - 0.03, 1.0 - coatPatchAmt + 0.03, pn)); }
+   col *= 1.0 + coatMottle * (cFbm(vCoatP * 9.0) - 0.5) * 2.0;
+   diffuseColor.rgb = col; }`);
+  }
+
+  addFur(inner, f, size) {
+    const shells = f.shells ?? 16;
+    const targets = []; inner.traverse((n) => { if (n.isMesh && !n.userData.furShell) targets.push(n); });
+    for (const m of targets) {
+      // lengths in this mesh's own geometry units (meshes inside a file can carry their own scale)
+      m.geometry.computeBoundingBox(); const gs = m.geometry.boundingBox.getSize(new THREE.Vector3()); const gh = Math.max(gs.x, gs.y, gs.z) || 1;
+      const len = (f.length ?? 0.009) * gh, dens = (f.density ?? 460) / gh;
+      for (let k = 1; k <= shells; k++) {
+        const h = k / shells;
+        const mats = [].concat(m.material).map((base) => {
+          const mat = base.clone(); mat.transparent = false; mat.alphaTest = 0; mat.side = THREE.FrontSide;
+          const coat = this.coatOf && this.coatOf.get(base), tip = f.tip ?? 0.3;
+          mat.onBeforeCompile = (sh) => {
+            if (coat) this.injectCoat(sh, coat);
+            sh.uniforms.furTip = { value: tip };
+            sh.uniforms.furH = { value: h }; sh.uniforms.furLen = { value: len }; sh.uniforms.furDens = { value: dens };
+            sh.vertexShader = 'uniform float furH; uniform float furLen; varying vec3 vFurP;\n' + sh.vertexShader.replace('#include <begin_vertex>',
+              '#include <begin_vertex>\n vFurP = position; transformed += normalize(objectNormal) * furH * furLen;');
+            sh.fragmentShader = 'uniform float furH; uniform float furDens; uniform float furTip; varying vec3 vFurP;\nfloat furHash(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7))) * 43758.5453); }\n' +
+              sh.fragmentShader.replace('#include <dithering_fragment>',
+              '#include <dithering_fragment>\n vec3 cell = floor(vFurP * furDens); float strand = furHash(cell); if (strand < pow(furH, 0.7)) discard; gl_FragColor.rgb *= mix(0.55, 1.08, furH) * (0.86 + 0.28 * furHash(cell + 7.31)); gl_FragColor.rgb = mix(gl_FragColor.rgb, gl_FragColor.rgb * 1.35 + 0.02, furH * furH * furTip);');
+          };
+          mat.customProgramCacheKey = () => `fur${k}${coat ? coat.key : ''}`;
+          return mat;
+        });
+        const shell = m.isSkinnedMesh ? new THREE.SkinnedMesh(m.geometry, mats.length === 1 ? mats[0] : mats) : new THREE.Mesh(m.geometry, mats.length === 1 ? mats[0] : mats);
+        if (m.isSkinnedMesh) shell.bind(m.skeleton, m.bindMatrix);
+        shell.position.copy(m.position); shell.quaternion.copy(m.quaternion); shell.scale.copy(m.scale);
+        shell.castShadow = false; shell.receiveShadow = true; shell.userData.furShell = true; shell.frustumCulled = false;
+        m.parent.add(shell);
+      }
+    }
+  }
+
+  // Shadows fitted to the subjects: each shadow-casting sun keeps its direction but aims at the scene's casters, and its
+  // shadow box is sized to them, so a seed and a farmyard both get crisp, dense shadows (was a fixed 20 x 20 square).
+  // Light shafts start at the sun's position on screen. The sun is the scene's main shadow-casting light (or `shafts.sun`, a direction).
+  // They fade as the sun moves behind the camera, where real shafts would not be visible.
+  placeShafts(S) {
+    const cfg = S.spec.shafts ?? S.look.post.shafts, su = this.post.shafts.uniforms; let dir = cfg.sun ? new THREE.Vector3(...cfg.sun) : null;
+    if (!dir) S.scene.traverse((L) => { if (!dir && L.isDirectionalLight && L.castShadow) dir = L.position.clone().sub(L.target.position); });
+    if (!dir) { su.fade.value = 0; return; }
+    dir.normalize(); const cam = this.camera; cam.updateMatrixWorld();
+    const fwd = cam.getWorldDirection(new THREE.Vector3()), facing = fwd.dot(dir);
+    const p = cam.position.clone().addScaledVector(dir, 1000).project(cam);
+    su.sun.value.set(p.x * 0.5 + 0.5, p.y * 0.5 + 0.5); su.fade.value = THREE.MathUtils.smoothstep(facing, -0.1, 0.45);
+  }
+
+  fitShadows(S) {
+    S.shadowFitted = true;
+    const box = new THREE.Box3(), b = new THREE.Box3();
+    S.root.traverse((n) => {
+      if (!n.isMesh || !n.castShadow || n.userData.background) return;
+      b.setFromObject(n); if (!b.isEmpty() && b.getSize(new THREE.Vector3()).length() < 150) box.union(b);
+    });
+    if (box.isEmpty()) return;
+    const c = box.getCenter(new THREE.Vector3()), R = Math.max(0.5, box.getSize(new THREE.Vector3()).length() / 2);
+    S.aoBox = box.clone().expandByScalar(R * 0.25);   // ambient occlusion only around the subjects: the photographed sky and far ground stay untouched
+    S.scene.traverse((L) => {
+      if (!L.isDirectionalLight || !L.castShadow) return;
+      const dir = L.position.clone().normalize();
+      L.position.copy(c).addScaledVector(dir, R * 4); L.target.position.copy(c); S.scene.add(L.target);
+      const sc = L.shadow.camera, k = R * 1.2;
+      Object.assign(sc, { left: -k, right: k, top: k, bottom: -k, near: R * 1.5, far: R * 7 }); sc.updateProjectionMatrix();
+      L.shadow.bias = -0.0002 * Math.max(1, R / 4); L.shadow.normalBias = 0.02 * Math.max(0.3, R / 4);
+      L.shadow.needsUpdate = true;
+    });
+  }
+
+  // Auto-framing: `camera.fit` = list of object ids (or "all"). The subjects' real bounds are measured over the beat (start, middle,
+  // end, after models load), then the distance is solved so every corner lands inside the portrait frame with `margin`, between the
+  // card band at the top (`topSafe`) and the caption band at the bottom (`captionSafe`). `azimuth`/`elevation` set the view direction,
+  // `push` dollies in over the beat and `orbit` swings the view, so a fitted shot still moves. Solved lazily on the first frame.
+  subjectFit(cam, objIndex, scope, root, dur) {
+    const st = { solved: null }, self = this;
+    const ids = cam.fit === 'all' || cam.fit === true ? null : [].concat(cam.fit);
+    const skipKinds = new Set(['particles', 'light', 'glow', 'curve', 'flow', 'vectorfield', 'label']);
+    const az0 = (cam.azimuth ?? 0) * DEG, el = (cam.elevation ?? 14) * DEG, orbit = (cam.orbit ?? 0) * DEG, push = cam.push ?? 0.06;
+    const margin = cam.margin ?? 1.12, topSafe = cam.topSafe ?? 0.2, capSafe = cam.captionSafe ?? 0.22, fov = cam.fov ?? 34;
+    const dirAt = (az) => new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
+    const solve = () => {
+      const nodes = ids ? ids.map((id) => objIndex[id]).filter(Boolean) : root.children.filter((n) => n.userData.kind && !skipKinds.has(n.userData.kind) && !n.userData.background);
+      if (ids && nodes.length < ids.length) self.warn(`camera.fit: unknown object id in ${JSON.stringify(ids)}`);
+      const box = new THREE.Box3(), b = new THREE.Box3();
+      for (const p of [0, 0.5, 1]) {   // sample the subjects' motion over the beat
+        const ctx = { ...scope.ctxExtra, t: p * dur, p, T: 0, dur, ts: 0 };
+        for (const r of scope.dyn) { try { r.update(ctx); } catch { /* the frame loop reports expression errors */ } }
+        root.updateMatrixWorld(true);
+        for (const n of nodes) { b.setFromObject(n); if (!b.isEmpty() && b.getSize(new THREE.Vector3()).length() < 200) box.union(b); }
+      }
+      if (box.isEmpty()) box.set(new THREE.Vector3(-1, 0, -1), new THREE.Vector3(1, 2, 1));
+      const c = box.getCenter(new THREE.Vector3()), corners = [];
+      for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) corners.push(new THREE.Vector3(x, y, z).sub(c));
+      const tanV = Math.tan(fov * DEG / 2), tanH = tanV * (self.W / self.H);
+      const top = 1 - 2 * topSafe, bottom = -1 + 2 * capSafe, band = (top - bottom) / margin;
+      const basis = (az) => { const f = dirAt(az).negate(); const r = new THREE.Vector3().crossVectors(f, new THREE.Vector3(0, 1, 0)).normalize(); const u = new THREE.Vector3().crossVectors(r, f); return { f, r, u }; };
+      const fits = (d) => {
+        for (const az of [az0 - orbit / 2, az0, az0 + orbit / 2]) {   // the frame must hold for the whole orbit
+          const { f, r, u } = basis(az); let ymin = 1e9, ymax = -1e9;
+          for (const p of corners) { const z = d + p.dot(f); if (z <= 0.05) return false; const x = p.dot(r) / (z * tanH), y = p.dot(u) / (z * tanV); if (Math.abs(x) > 1 / margin) return false; ymin = Math.min(ymin, y); ymax = Math.max(ymax, y); }
+          if (ymax - ymin > band) return false;
+        }
+        return true;
+      };
+      let lo = 0.05, hi = 1; while (!fits(hi) && hi < 2000) hi *= 2;
+      for (let k = 0; k < 40; k++) { const mid = (lo + hi) / 2; if (fits(mid)) hi = mid; else lo = mid; }
+      const d = hi / (1 - push);   // the push-in ends exactly at the fitted distance
+      // place the subjects' vertical centre in the middle of the free band
+      const { f, u } = basis(az0); let ymin = 1e9, ymax = -1e9;
+      for (const p of corners) { const z = hi + p.dot(f); const y = p.dot(u) / (z * tanV); ymin = Math.min(ymin, y); ymax = Math.max(ymax, y); }
+      const shiftNdc = (top + bottom) / 2 - (ymin + ymax) / 2;
+      st.solved = { c, d, aimDrop: shiftNdc * tanV * hi };
+      return st.solved;
+    };
+    const at = (ctx) => {
+      const s = st.solved || solve(); const p = Math.min(1, Math.max(0, ctx.p ?? 0)); const e = p * p * (3 - 2 * p);
+      const az = az0 + orbit * (e - 0.5), dist = s.d * (1 - push * e);
+      const pos = s.c.clone().add(dirAt(az).multiplyScalar(dist));
+      const tgt = s.c.clone().add(new THREE.Vector3(0, -s.aimDrop * (dist / (s.d * (1 - push))), 0));
+      return { pos, tgt };
+    };
+    return { pos: [0, 1, 2].map((k) => (ctx) => at(ctx).pos.getComponent(k)), tgt: [0, 1, 2].map((k) => (ctx) => at(ctx).tgt.getComponent(k)), fov };
+  }
+
+  // A real molecule from the library (PDB or SDF, CC0 from the Protein Data Bank), in true atomic geometry, sized to `size` units.
+  makeMoleculeNode(o, scope) {
+    const node = new THREE.Group(), meta = (this.assets.molecules || {})[o.molecule];
+    if (!meta) { this.warn(`Unknown molecule "${o.molecule}". Known: ${Object.keys(this.assets.molecules || {}).join(', ')}`); return node; }
+    const url = `/library/${meta.file}`;
+    this.texCache[url] = this.texCache[url] || fetch(url).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.text(); });
+    const defaultStyle = meta.format === 'pdb' && !/dna|rna/.test(o.molecule) ? 'ribbon_and_ligands' : 'ball_and_stick';   // proteins read best as backbone + ligands
+    scope.pending.push(this.texCache[url].then((text) => {
+      const data = meta.format === 'pdb' ? parsePDB(text, { hydrogens: !!o.hydrogens }) : parseSDF(text, { hydrogens: o.hydrogens !== false });
+      const mat = (c) => new THREE.MeshPhysicalMaterial({ color: new THREE.Color(c), roughness: 0.28, metalness: 0, clearcoat: 0.8, clearcoatRoughness: 0.15 });
+      node.add(buildMolecule(THREE, data, { style: o.style || defaultStyle, size: o.size ?? 2, materialFor: mat, upright: o.upright !== false }));
+    }).catch((e) => this.warn(`Molecule "${o.molecule}" failed to load (${e.message}); run scripts/fetch_assets.py`)));
+    return node;
+  }
+
+  // Real PBR surface from the library (Poly Haven CC0): colour, normal and roughness maps, tiled so one tile covers `tile` scene units
+  // (default: the surface's real tile size). The base colour tints the texture; white keeps it natural.
+  applySurface(mat, p, scope) {
+    const surf = (this.assets.surfaces || {})[p.texture];
+    if (!surf) { this.warn(`Unknown surface "${p.texture}". Known: ${Object.keys(this.assets.surfaces || {}).join(', ')}`); return; }
+    const size = (p._size || [1, 1, 1]).map((v) => (typeof v === 'number' ? v : 1)), tile = p.tile ?? surf.tile_m ?? 2;
+    const rep = p.repeat || [Math.max(1, size[0] / tile), Math.max(1, (size[2] ?? size[1]) / tile)];
+    if (!p.color) mat.color.set('#ffffff');
+    for (const [role, file] of Object.entries(surf.maps)) {
+      const url = `/library/${file}`;
+      this.texCache[url] = this.texCache[url] || new THREE.ImageLoader().loadAsync(url);
+      const tex = new THREE.Texture(); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(rep[0], rep[1]); tex.anisotropy = 8;
+      if (role === 'map') tex.colorSpace = THREE.SRGBColorSpace;
+      scope.pending.push(this.texCache[url].then((img) => { tex.image = img; tex.needsUpdate = true; }));
+      mat[role] = tex;
+    }
+    if (mat.normalMap) mat.normalScale = new THREE.Vector2(p.normalScale ?? 1, p.normalScale ?? 1);
+    if (mat.roughnessMap) mat.roughness = 1;
+    mat.metalness = 0; mat.clearcoat = 0; mat.sheen = 0; mat.specularIntensity = p.specularIntensity ?? 0.35;   // natural ground: no lacquer reflecting the sky
+    mat.needsUpdate = true;
+  }
+
+  libraryTexture(id, scope) {
+    const meta = (this.assets.textures || {})[id];
+    if (!meta) { this.warn(`Unknown texture "${id}"`); return null; }
+    const tex = new THREE.Texture(); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+    const url = `/library/${meta.file}`;
+    this.texCache[url] = this.texCache[url] || new THREE.ImageLoader().loadAsync(url);
+    scope.pending.push(this.texCache[url].then((img) => { tex.image = img; tex.needsUpdate = true; }).catch(() => this.warn(`Texture "${id}" failed to load; run scripts/fetch_assets.py`)));
+    return tex;
+  }
+
+  // A real solar-system body: NASA surface map, real axial tilt and spin direction (config/assets/bodies.json), optional atmosphere
+  // glow and Saturn's rings banded by real radius. Size: `radius` in units, or true relative size from the scene's `km_per_unit`.
+  makePlanet(o, scope, look) {
+    const body = (this.assets.bodies || {})[o.body];
+    const node = new THREE.Group();
+    if (!body) { this.warn(`Unknown body "${o.body}". Known: ${Object.keys(this.assets.bodies || {}).filter((k) => !k.startsWith('_')).join(', ')}`); return node; }
+    const kpu = o.km_per_unit ?? scope.kmPerUnit;
+    const R = o.radius ?? (kpu ? body.radius_km / kpu : 1);
+    node.userData.body = body; node.userData.radius = R; node.userData.notToScale = !!(o.notToScale || o.stylised);   // for the accuracy checks
+    const tilt = new THREE.Group(); tilt.rotation.x = (o.tilt ?? body.tilt_deg) * DEG; node.add(tilt);   // tilted towards the viewer, so rings show as an open ellipse
+    const spin = new THREE.Group(); tilt.add(spin);
+    const params = { roughness: 0.92, metalness: 0, color: new THREE.Color('#ffffff') };
+    if (body.texture) params.map = this.libraryTexture(body.texture, scope); else params.color = new THREE.Color(body.color || '#cccccc');
+    let mat;
+    if (body.emissive) mat = new THREE.MeshBasicMaterial({ color: new THREE.Color(body.color).multiplyScalar(2.2), map: params.map || null, toneMapped: true });
+    else mat = new THREE.MeshStandardMaterial(params);
+    const globe = new THREE.Mesh(new THREE.SphereGeometry(R, 128, 96), mat); globe.castShadow = !body.emissive; globe.receiveShadow = true; spin.add(globe);
+    const atm = o.atmosphere ?? body.atmosphere;
+    if (atm) {   // thin limb glow: brightest where the view grazes the sphere
+      const am = new THREE.ShaderMaterial({ uniforms: { c: { value: new THREE.Color(atm) }, k: { value: o.atmosphereStrength ?? 1 } }, transparent: true, depthWrite: false, side: THREE.FrontSide, blending: THREE.AdditiveBlending,
+        vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }',
+        fragmentShader: 'uniform vec3 c; uniform float k; varying vec3 vN; varying vec3 vV; void main(){ float f = pow(1.0 - max(dot(vN, vV), 0.0), 4.0); gl_FragColor = vec4(c * f * 1.4 * k, 1.0); }' });
+      tilt.add(new THREE.Mesh(new THREE.SphereGeometry(R * 1.018, 96, 64), am));
+    }
+    if (body.rings && o.rings !== false) {
+      const r = body.rings, geo = new THREE.RingGeometry(R * r.inner, R * r.outer, 256, 1);
+      const pos = geo.attributes.position, uv = geo.attributes.uv, v = new THREE.Vector3();
+      for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i); uv.setXY(i, (v.length() / R - r.inner) / (r.outer - r.inner), 0.5); }   // u = radial position across the rings
+      const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 4; const cx = cv.getContext('2d'); const base = new THREE.Color(r.color);
+      for (let x = 0; x < 1024; x++) {
+        const rr = r.inner + (r.outer - r.inner) * x / 1023;
+        let a = 0.35 + 0.45 * (0.5 + 0.5 * Math.sin(rr * 61.0) * Math.sin(rr * 13.7)); if (rr < 1.52) a *= 0.35;   // the faint C ring
+        if (r.cassini && rr > r.cassini[0] && rr < r.cassini[1]) a = 0.04;                                             // Cassini division
+        const sh = 0.75 + 0.25 * Math.sin(rr * 37.0);
+        cx.fillStyle = `rgba(${Math.round(base.r * 255 * sh)},${Math.round(base.g * 255 * sh)},${Math.round(base.b * 255 * sh)},${a.toFixed(3)})`; cx.fillRect(x, 0, 1, 4);
+      }
+      const rt = new THREE.CanvasTexture(cv); rt.colorSpace = THREE.SRGBColorSpace;
+      const ring = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: rt, transparent: true, side: THREE.DoubleSide, depthWrite: false, color: new THREE.Color().setScalar(o.ringBrightness ?? 0.85) }));   // ice scatters sunlight, so the rings stay bright even at grazing light
+      ring.rotation.x = -Math.PI / 2; ring.receiveShadow = true; tilt.add(ring);
+    }
+    // visual spin: `spin` degrees per second (default 10), in the body's real direction (retrograde bodies turn the other way)
+    const rate = (o.spin ?? 10) * Math.sign(body.rotation_h || 1) * DEG;
+    // `longitude`: the meridian (degrees east) that faces +z, i.e. the camera in a front view, at t = 0 (an equirectangular map's u = 0.5 is 0 deg)
+    const lon0 = -((o.longitude ?? 0) + 90) * DEG;
+    node.userData.prepareFrame = (c) => { spin.rotation.y = lon0 + rate * c.t; };
+    return node;
+  }
+
   buildObject(o, parent, look, scope, index) {
     const warn = this.warn;
     let node; let geoUpdate = null; let castShadow = o.castShadow !== false; let lineMat = null;
-    const mat = () => this.makeMaterial(o.material, look, scope);
+    const mat = () => this.makeMaterial(o.material && typeof o.material === 'object' && o.material.texture && Array.isArray(o.size) ? { ...o.material, _size: o.size } : o.material, look, scope);
     const N = (v, d) => numeric(v ?? d, warn);
     const st = (v, d, name) => this.staticNum(v, d, name, o, scope);
 
@@ -456,10 +1280,15 @@ export class Engine {
       case 'particles': { const r = this.makeParticles(o, look, scope); node = r.node; geoUpdate = r.update; break; }
       case 'flow': { const r = this.makeFlow(o, look, scope); node = r.node; geoUpdate = r.update; castShadow = false; break; }
       case 'vectorfield': { const r = this.makeVectorField(o, look, scope); node = r.node; geoUpdate = r.update; break; }
+      case 'model': node = this.makeModel(o, scope, castShadow, o.receiveShadow !== false, index); break;
+      case 'planet': node = this.makePlanet(o, scope, look); castShadow = false; break;
+      case 'molecule': node = this.makeMoleculeNode(o, scope); break;
+      case 'water': node = this.makeWater(o, look, scope); castShadow = false; break;
+      case 'atmosphere': node = this.makeAtmosphere(o, look, scope); castShadow = false; break;
       default: warn(`Unknown object type "${o.type}"`); node = new THREE.Group();
     }
 
-    node.name = o.id || o.type; node.userData.kind = o.type; node.userData.background = !!o.background; node.userData.helper = !!o.helper;
+    node.name = o.id || o.type; node.userData.kind = o.type; node.userData.noGrass = !!o.noGrass; node.userData.background = !!o.background; node.userData.helper = !!o.helper;
     if (o.id) index[o.id] = node;
     node.traverse((n) => { if (n.isMesh) { n.castShadow = castShadow; n.receiveShadow = o.receiveShadow !== false; } });
 
@@ -473,6 +1302,8 @@ export class Engine {
     const appear = o.appear ? { t0: numeric(o.appear.at ?? 0, warn), dur: o.appear.duration ?? 0.5, style: o.appear.style || 'pop' } : null;
     const vanish = o.vanish ? { t0: numeric(o.vanish.at, warn), dur: o.vanish.duration ?? 0.3 } : null;
     const visible = o.visible !== undefined ? numeric(o.visible, warn) : null;
+    const route = o.path ? this.makeRoute(o.path) : null;   // walking/flying along waypoints, turning to face the way it goes
+    if (route) node.userData.route = route;   // a walking clip reads the distance travelled from here
 
     // `vars` binds extra expression variables for this object only (e.g. {X: 'ts'}), so one expression can be reused at another X
     const varFns = o.vars ? Object.entries(o.vars).map(([k, v]) => [k, numeric(v, warn)]) : null;
@@ -482,6 +1313,7 @@ export class Engine {
         let c = c0; if (varFns) { c = { ...c0 }; for (const [k, f] of varFns) c[k] = f(c); }   // variables may use the ones defined before them
         node.position.set(pos[0](c), pos[1](c), pos[2](c));
         node.rotation.set(rot[0](c) * DEG, rot[1](c) * DEG, rot[2](c) * DEG);
+        if (route) { const r = route(c.t); node.position.add(r.p); if (r.yaw !== null) node.rotation.y += r.yaw - (node.userData.frontYaw || 0); }
         let k = 1, alpha = 1, show = true;
         if (appear) { const a = appear.t0(c); const x = (c.t - a) / appear.dur; if (x <= 0) show = false; else { const xx = Math.min(1, x); k = appear.style === 'fade' ? 1 : popEase(xx); alpha = Math.min(1, xx * 1.6); } }
         if (vanish) { const v = vanish.t0(c); const x = (c.t - v) / vanish.dur; if (x >= 1) show = false; else if (x > 0) { k *= 1 - x * 0.35; alpha *= 1 - x; } }
@@ -723,11 +1555,31 @@ export class Engine {
     const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: this.cfg.renderer.msaaSamples });
     const comp = new EffectComposer(this.renderer, rt); comp.setSize(W, H);
     const rp = new RenderPass(null, this.camera); comp.addPass(rp);
+    const ao = new GTAOPass(new THREE.Scene(), this.camera, W, H); ao.enabled = false; comp.addPass(ao);
+    // AO is a contact effect: beyond aoMaxDistance (set per frame from the far plane) it is skipped, so the pixel stays
+    // unoccluded. Without this, the far sky dome of a photographed environment (hundreds of units away, where depth
+    // precision runs out) came out fully occluded, i.e. a black sky, whenever the camera stood back from the subject.
+    ao.gtaoMaterial.uniforms.aoMaxDistance = { value: 1e9 };
+    ao.gtaoMaterial.fragmentShader = 'uniform float aoMaxDistance;\n' + ao.gtaoMaterial.fragmentShader.replace('vec3 viewPos = getViewPosition(vUv, depth);',
+      'vec3 viewPos = getViewPosition(vUv, depth);\n\t\t\tif (-viewPos.z > aoMaxDistance) { discard; return; }');
+    if (!ao.gtaoMaterial.fragmentShader.includes('aoMaxDistance) {')) console.warn('GTAO shader changed: far-distance AO cutoff not applied');
+    ao.gtaoMaterial.needsUpdate = true;
+    // The photographed backdrop (sky dome, projected ground, depth-only earth) stays out of AO: screen-space AO cannot read a
+    // dome hundreds of units away (it blackened the sky and the horizon), and the subjects are grounded by real sun shadows.
+    { const base = ao._overrideVisibility.bind(ao);
+      ao._overrideVisibility = function () { base(); this.scene.traverse((o) => { if (o.userData.background && o.visible) { o.visible = false; this._visibilityCache.push(o); } }); }; }
+    // and an invalid AO value (NaN at depth edges far away) must never multiply the picture to black
+    ao.blendMaterial.fragmentShader = ao.blendMaterial.fragmentShader.replace('vec4 texel = texture2D( tDiffuse, vUv );',
+      'vec4 texel = texture2D( tDiffuse, vUv ); if (any(isnan(texel.rgb)) || any(isinf(texel.rgb))) texel.rgb = vec3(1.0); texel.rgb = clamp(texel.rgb, 0.0, 1.0);');
+    ao.blendMaterial.needsUpdate = true;   // ground-truth ambient occlusion: contact darkening where things meet
+    const dof = new BokehPass(new THREE.Scene(), this.camera, { focus: 5, aperture: 0.0004, maxblur: 0.006 }); dof.enabled = false; comp.addPass(dof);   // depth of field: real-lens focus on the subject
     comp.addPass(new ShaderPass(SanitizeShader));
+    const shafts = new ShaderPass(ShaftsShader); shafts.enabled = false; comp.addPass(shafts);   // light shafts (god rays) from the sun's screen position
     const b = look.post.bloom; const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), b.strength, b.radius, b.threshold); comp.addPass(bloom);
     comp.addPass(new OutputPass());
+    const smaa = new SMAAPass(W * this.renderer.getPixelRatio(), H * this.renderer.getPixelRatio()); comp.addPass(smaa);   // clean edges on shader-made detail (fur strands, thin curves) that MSAA cannot reach
     const fin = new ShaderPass(FinishShader); comp.addPass(fin);
-    return { comp, rp, bloom, fin };
+    return { comp, rp, ao, dof, bloom, fin, shafts };
   }
 
   applyPost(look) {
@@ -735,8 +1587,28 @@ export class Engine {
     const p = look.post, b = p.bloom;
     Object.assign(this.post.bloom, { strength: b.strength, radius: b.radius, threshold: b.threshold });
     const u = this.post.fin.uniforms;
+    const g = p.grade || {}; const v3 = (a, d) => new THREE.Vector3(...(a || d));
+    u.lift.value = v3(g.lift, [0, 0, 0]); u.gammaV.value = v3(g.gamma, [1, 1, 1]); u.gain.value = v3(g.gain, [1, 1, 1]);
+    u.shadowTint.value = v3(g.shadowTint, [0, 0, 0]); u.highTint.value = v3(g.highlightTint, [0, 0, 0]);
+    { const ln = p.lens || {}; this.overlays.lensK = ln.distortion ?? 0; u.distortion.value = ln.distortion ?? 0; u.softness.value = ln.softness ?? 0; }   // lens character (photographic looks)
     u.vignette.value = p.vignette; u.grain.value = p.grain; u.chroma.value = p.chromatic; u.contrast.value = p.contrast; u.saturation.value = p.saturation;
     this.renderer.toneMappingExposure = look.exposure ?? 1;
+    const df = this.post.dof, dcfg = (this.current && this.current.spec.dof) || p.dof;   // a scene may override the look's lens
+    df.enabled = !!(dcfg && dcfg.enabled !== false);
+    if (df.enabled) { df.uniforms.aperture.value = dcfg.aperture ?? 0.0004; df.uniforms.maxblur.value = dcfg.maxblur ?? 0.006; }
+    const sh = this.post.shafts, scfg = (this.current && this.current.spec.shafts) ?? p.shafts;
+    sh.enabled = !!(scfg && scfg.enabled !== false);
+    if (sh.enabled) { const su = sh.uniforms; su.strength.value = scfg.strength ?? 0.5; su.decay.value = scfg.decay ?? 0.965; su.density.value = scfg.density ?? 0.85; su.threshold.value = scfg.threshold ?? 0.8; su.tint.value = this.color(scfg.color ?? '#fff1d6', look); }
+    const ao = this.post.ao, a = p.ao;
+    ao.enabled = !!(a && a.enabled !== false);
+    if (ao.enabled) {
+      const key = JSON.stringify(a);
+      if (ao.userData_key !== key) {
+        ao.updateGtaoMaterial({ radius: a.radius ?? 0.5, distanceExponent: a.distanceExponent ?? 1.5, thickness: a.thickness ?? 1, scale: a.scale ?? 1, samples: a.samples ?? 16 });
+        ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 16 });
+        ao.blendIntensity = a.intensity ?? 1; ao.userData_key = key;
+      }
+    }
   }
 
   // ---------- timeline ----------
@@ -746,15 +1618,109 @@ export class Engine {
     return idx;
   }
 
-  async renderAt(T) {
+  // Transition into scene `idx`: {style, duration} from the scene's own `transition`, else the render config default. The first scene has none.
+  transitionFor(idx) {
+    if (idx <= 0) return null;
+    const def = (this.cfg.transitions && this.cfg.transitions.default) || {}, own = this.scenes[idx].transition || def;
+    const style = own.type || own.style || 'none';
+    const duration = Math.min(Number(own.duration ?? 0), 0.5 * (this.scenes[idx].end - this.scenes[idx].start));
+    return style !== 'crossfade' || !(duration > 0) ? null : { style, duration };   // 'dip' is drawn by the overlay layer, 'none' is a cut
+  }
+
+  // Keeps the scene being left alive while a transition into the next one plays, then disposes it.
+  async ensureScene(idx) {
+    if (idx === this.currentIdx) return;
+    const old = this.current, oldIdx = this.currentIdx;
+    const handoff = old && oldIdx === idx - 1 ? this.cameraPoseAt(old, old.spec.end - old.spec.start) : null;   // where the last beat's camera ended
+    if (this.prev && this.prev !== old) { this.prev.dispose(); this.prev = null; }
+    if (old && oldIdx === idx - 1 && this.transitionFor(idx)) { this.prev = old; this.prevIdx = oldIdx; }
+    else if (old) old.dispose();
+    this.current = this.buildScene(this.scenes[idx]); this.currentIdx = idx; this.current.handoff = handoff;
+    this.overlays.notToScale = !!this.current.ctxScope.notToScale; this.overlays.setScene(this.scenes[idx], this.current.look);
+    await Promise.all(this.current.ctxScope.pending);
+  }
+
+  // Accumulation buffer for motion blur and transitions: each pass adds weight * frame; the result is copied to the canvas once.
+  accumulator() {
+    if (this.acc) return this.acc;
+    const pr = this.renderer.getPixelRatio(), w = Math.round(this.W * pr), h = Math.round(this.H * pr);
+    const rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, depthBuffer: false });
+    const vs = 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.0,1.0); }';
+    const add = new THREE.ShaderMaterial({ uniforms: { map: { value: null }, weight: { value: 1 } }, vertexShader: vs,
+      fragmentShader: 'uniform sampler2D map; uniform float weight; varying vec2 vUv; void main(){ gl_FragColor = vec4(texture2D(map, vUv).rgb * weight, 1.0); }',
+      blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation, depthTest: false, depthWrite: false });
+    const copy = new THREE.ShaderMaterial({ uniforms: { map: { value: null } }, vertexShader: vs,
+      fragmentShader: 'uniform sampler2D map; varying vec2 vUv; void main(){ gl_FragColor = vec4(texture2D(map, vUv).rgb, 1.0); }', depthTest: false, depthWrite: false });
+    const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), add), scene = new THREE.Scene(); quad.frustumCulled = false; scene.add(quad);
+    const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    this.acc = { rt, add, copy, quad, scene, cam };
+    return this.acc;
+  }
+
+  // How far (in pixels) anything moves on screen between scene times Ta and Tb: subjects (their centre and three points on
+  // their bounds, so spinning and scaling count), and a far point ahead of the camera (so pans and turns count). Bone
+  // animation inside a model is not measured; the node's own motion is.
+  screenMotion(S, Ta, Tb) {
+    const spec = S.spec, dur = spec.end - spec.start, sm = S.ctxScope.sim, W = this.win.width, H = this.win.height;
+    const mk = (T) => { const t = T - spec.start, ts = sm ? Math.max(0, Math.min((t - (spec.sim.start ?? 0)) * (spec.sim.timeScale ?? 1), sm.duration)) : 0; return { ...S.ctxScope.ctxExtra, t, p: Math.min(1, t / dur), T, dur, ts }; };
+    const cam = this.motionCam || (this.motionCam = new THREE.PerspectiveCamera());
+    const nodes = S.root.children.filter((n) => !n.userData.background && !n.userData.helper);
+    const sample = (T) => {
+      const ctx = mk(T); for (const r of S.ctxScope.dyn) r.update(ctx);
+      const pose = this.cameraPose(S, ctx); cam.fov = pose.fov; cam.aspect = W / H; cam.near = 0.05; cam.far = 1e5; cam.position.copy(pose.pos);
+      cam.up.set(Math.sin(pose.roll * DEG), Math.cos(pose.roll * DEG), 0); cam.lookAt(pose.tgt); cam.updateMatrixWorld(true); cam.updateProjectionMatrix();
+      const pts = [];
+      for (const n of nodes) {
+        n.updateWorldMatrix(true, true);
+        if (n.userData.motionR === undefined) { const b = new THREE.Box3().setFromObject(n); n.userData.motionR = b.isEmpty() ? 0 : b.getSize(new THREE.Vector3()).length() / 2 / Math.max(1e-6, n.getWorldScale(new THREE.Vector3()).x); }
+        const r = n.userData.motionR;
+        for (const o of [[0, 0, 0], [r, 0, 0], [0, r, 0], [0, 0, r]]) pts.push(new THREE.Vector3(...o).applyMatrix4(n.matrixWorld));
+      }
+      return { cam: cam.clone(), pts, ahead: pose.pos.clone().add(pose.tgt.clone().sub(pose.pos).normalize().multiplyScalar(100)) };
+    };
+    const A = sample(Ta), B = sample(Tb);
+    const scr = (p, c) => { const v = p.clone().project(c); return v.z > 1 ? null : [v.x * W / 2, v.y * H / 2]; };
+    let mx = 0;
+    const cmp = (pa, pb) => { const a = scr(pa, A.cam), b = scr(pb, B.cam); if (a && b) mx = Math.max(mx, Math.hypot(a[0] - b[0], a[1] - b[1])); };
+    A.pts.forEach((p, i) => cmp(p, B.pts[i])); cmp(B.ahead, B.ahead);
+    return mx;
+  }
+
+  async renderAt(T, opts = {}) {
     const idx = this.sceneAt(T);
-    if (idx !== this.currentIdx) {
-      if (this.current) this.current.dispose();
-      this.current = this.buildScene(this.scenes[idx]); this.currentIdx = idx;
-      this.overlays.setScene(this.scenes[idx], this.current.look);
-      await Promise.all(this.current.ctxScope.pending);
+    await this.ensureScene(idx);
+    const S = this.current, spec = S.spec;
+    const tr = this.transitionFor(idx), into = T - spec.start;
+    const mix = tr && this.prev && this.prevIdx === idx - 1 && into < tr.duration ? smooth01(into / tr.duration) : 1;
+    if (this.prev && (!tr || into >= tr.duration)) { this.prev.dispose(); this.prev = null; }
+    let samples = opts.samples || 1;
+    if (opts.adaptive && samples > 1) {   // blur only where something moves on screen: 1 sub-frame for still shots, up to maxSamples for fast motion
+      const fps = opts.fps || this.spec.fps || 30, px = this.screenMotion(S, Math.max(spec.start, T - (opts.shutter ?? 0.5) / fps), T);
+      samples = Math.max(1, Math.min(opts.maxSamples ?? 8, Math.ceil(px / (opts.pxPerSample ?? 3))));
+      this.blurStats = this.blurStats || { frames: 0, sub: 0 }; this.blurStats.frames++; this.blurStats.sub += samples;
     }
-    const S = this.current, spec = S.spec; const t = T - spec.start; const dur = spec.end - spec.start;
+    const times = shutterTimes(T, samples, opts.shutter ?? 0.5, opts.fps || this.spec.fps || 30, spec.start, spec.end);
+    let ctx;
+    if (times.length === 1 && mix >= 1) {   // fast path: one sample, no transition, straight to the canvas
+      ctx = await this.drawScene(S, T, T, null);
+    } else {
+      const acc = this.accumulator(), r = this.renderer;
+      r.setRenderTarget(acc.rt); r.setClearColor(0x000000, 0); r.clear(true, false, false); r.setRenderTarget(null);
+      const passes = [];
+      if (mix < 1) { const P = this.prev, pt = shutterTimes(T, opts.samples || 1, opts.shutter ?? 0.5, opts.fps || this.spec.fps || 30, P.spec.start, Infinity); for (const tt of pt) passes.push([P, tt, (1 - mix) / pt.length]); }
+      for (const tt of times) passes.push([S, tt, mix / times.length]);   // the current scene goes last, so the camera ends where the overlays expect it
+      for (const [sc, tt, w] of passes) ctx = await this.drawScene(sc, tt, T, { acc, w, style: tr && tr.style, mix });
+      acc.quad.material = acc.copy; acc.copy.uniforms.map.value = acc.rt.texture;
+      r.setRenderTarget(null); r.render(acc.scene, acc.cam); acc.quad.material = acc.add;
+    }
+    const t = T - spec.start, dur = spec.end - spec.start;
+    this.overlays.update({ T, t, dur, S, camera: this.camera, captions: this.captions, scenes: this.scenes, idx, ctx });
+  }
+
+  // Updates scene `S` to time `T` and renders it: to the canvas (target null) or added into the accumulator with weight `target.w`.
+  // `Tframe` is the output frame's time (film grain stays identical across its sub-frames, so blur does not average it away).
+  async drawScene(S, T, Tframe, target) {
+    const spec = S.spec; const t = T - spec.start; const dur = spec.end - spec.start;
     const sm = S.ctxScope.sim; setSimProvider(sm ? (k, i, tau) => simValue(sm, k, i, tau) : null);
     const ts = sm ? Math.max(0, Math.min((t - (spec.sim.start ?? 0)) * (spec.sim.timeScale ?? 1), sm.duration)) : 0;
     const ctx = { ...S.ctxScope.ctxExtra, t, p: Math.min(1, t / dur), T, dur, ts };
@@ -763,6 +1729,10 @@ export class Engine {
     const frameJobs = S.ctxScope.dyn.map((r) => r.node.userData.prepareFrame && r.node.userData.prepareFrame(ctx)).filter(Boolean);
     if (frameJobs.length) await Promise.all(frameJobs);
     for (const r of S.ctxScope.dyn) r.update(ctx);
+    for (const f of S.ctxScope.timeHooks) f(ctx.t);
+    if (S.ctxScope.contact) this.updateContactShadows(S);
+    if (S.ctxScope.grass && !S.ctxScope.grass.built) this.buildGrass(S);   // shader-driven motion: wind sway, water waves
+    if (this.post.shafts.enabled) this.placeShafts(S);
     // fade child materials for appear/vanish and apply dynamic material expressions
     for (const r of S.ctxScope.dyn) {
       if (r.node.userData.billboard) r.node.quaternion.copy(this.camera.quaternion);
@@ -773,26 +1743,170 @@ export class Engine {
     }
     this.applyFades(S, ctx);
 
-    const c = S.cexp; const cam = this.camera;
-    cam.position.set(c.pos[0](ctx), c.pos[1](ctx), c.pos[2](ctx));
-    cam.fov = c.fov(ctx); cam.updateProjectionMatrix();
-    cam.up.set(Math.sin(c.roll(ctx) * DEG), Math.cos(c.roll(ctx) * DEG), 0);
-    cam.lookAt(c.tgt[0](ctx), c.tgt[1](ctx), c.tgt[2](ctx)); cam.updateMatrixWorld(true);
+    const c = S.cexp; const cam = this.camera, pose = this.cameraPose(S, ctx);
+    {   // exposure: look exposure x 2^(camera.exposure stops); auto: up to +-autoRange stops from the sky brightness the lens faces
+      const ce = (S.spec.camera || {}).exposure; let stops = 0;
+      if (ce !== undefined && ce !== null && typeof ce !== 'object') stops = (S.expFn || (S.expFn = numeric(ce, this.warn)))(ctx);
+      if (ce && typeof ce === 'object' && ce.auto && S.sun && S.sun.meter) { const m = S.sun.meter(pose.tgt.clone().sub(pose.pos)), rng = ce.autoRange ?? 0.7; stops = Math.max(-rng, Math.min(rng, -0.5 * Math.log2(Math.max(1e-3, m)))) + (ce.bias ?? 0); }
+      this.renderer.toneMappingExposure = (S.look.exposure ?? 1) * Math.pow(2, stops);
+    }
+    cam.position.copy(pose.pos);
+    cam.fov = pose.fov; cam.far = Math.max(200, S.ctxScope.far || 0); cam.updateProjectionMatrix();
+    if (this.post) { const ao = this.post.ao; ao.gtaoMaterial.uniforms.cameraFar.value = cam.far; ao.depthRenderMaterial.uniforms.cameraFar.value = cam.far; ao.pdMaterial.uniforms.cameraProjectionMatrixInverse.value.copy(cam.projectionMatrixInverse); }   // GTAO's depth view and its denoiser read the lens only when built: with a far sky dome a stale projection blackened the sky from a distance
+    cam.up.set(Math.sin(pose.roll * DEG), Math.cos(pose.roll * DEG), 0);
+    cam.lookAt(pose.tgt); cam.updateMatrixWorld(true);
     S.root.traverse((n) => { if (n.userData.billboard) n.quaternion.copy(cam.quaternion); });
     if (S.photo) { this.placePhoto(S.photo, cam); S.photo.update(T, t, this.voiceFn, S.nods); }
     const nrNode = this.narrator && S.objIndex.__narrator;
     if (nrNode) this.placeNarrator(nrNode, cam);
 
-    this.post.rp.scene = S.scene; this.post.fin.uniforms.time.value = (T * 60) % 97;
-    this.post.comp.render();
+    if (this.post.dof.enabled) {   // autofocus: the distance from the lens to what the camera looks at (or to a named object)
+      // `dof.focus`: an object id, or a rack-focus list [{at, target}, ...] (at may be a spoken word): the focus pulls from one
+      // target to the next over `dof.rack` seconds (default 0.7), like a focus puller moving the viewer's eye.
+      const dcfg = S.spec.dof || {}, distTo = (id) => {
+        const fn = id && S.objIndex[id];
+        if (id && !fn && !S.focusWarned) { S.focusWarned = true; this.warn(`dof.focus: unknown object "${id}"`); }
+        const fp = fn ? new THREE.Box3().setFromObject(fn).getCenter(new THREE.Vector3()) : pose.tgt;
+        return cam.position.distanceTo(fp);
+      };
+      let focusD;
+      if (Array.isArray(dcfg.focus) && dcfg.focus.length) {
+        const list = dcfg.focus.map((f) => ({ at: Number(f.at ?? 0), target: f.target })).sort((a, b) => a.at - b.at), rack = dcfg.rack ?? 0.7;
+        let i = 0; while (i + 1 < list.length && ctx.t >= list[i + 1].at) i++;
+        focusD = distTo(list[i].target);
+        if (i > 0 && ctx.t < list[i].at + rack) { const k = smooth01((ctx.t - list[i].at) / rack), d0 = distTo(list[i - 1].target); focusD = d0 + (focusD - d0) * k; }
+      } else focusD = distTo(dcfg.focus);
+      this.post.dof.scene = S.scene; this.post.dof.uniforms.focus.value = focusD;
+    }
+    if (!S.shadowFitted) this.fitShadows(S);
+    const aoBox = S.aoBox || null; if (this.post.aoBox !== aoBox) { this.post.ao.setSceneClipBox(aoBox); this.post.aoBox = aoBox; }
+    {   // AO reaches just past the farthest subject (or 60% of the far plane when there is no subject box)
+      let reach = cam.far * 0.6;
+      if (aoBox) { reach = 0; const v = new THREE.Vector3(); for (let i = 0; i < 8; i++) { v.set(i & 1 ? aoBox.max.x : aoBox.min.x, i & 2 ? aoBox.max.y : aoBox.min.y, i & 4 ? aoBox.max.z : aoBox.min.z); reach = Math.max(reach, v.distanceTo(cam.position)); } reach = reach * 1.25 + 2; }
+      this.post.ao.gtaoMaterial.uniforms.aoMaxDistance.value = reach;
+    }   // only on change: three recompiles on every call
+    this.post.rp.scene = S.scene; this.post.ao.scene = S.scene; this.post.fin.uniforms.time.value = (Tframe * 60) % 97;
+    const comp = this.post.comp;
+    if (!target) { comp.renderToScreen = true; comp.render(); return ctx; }
+    comp.renderToScreen = false; comp.render();
+    const acc = target.acc; acc.add.uniforms.map.value = comp.readBuffer.texture; acc.add.uniforms.weight.value = target.w;
+    this.renderer.setRenderTarget(acc.rt); this.renderer.autoClear = false; this.renderer.render(acc.scene, acc.cam); this.renderer.autoClear = true;
+    this.renderer.setRenderTarget(null);
+    return ctx;
+  }
 
-    this.overlays.update({ T, t, dur, S, camera: cam, captions: this.captions, scenes: this.scenes, idx, ctx });
+  // The scene's own camera at scene time t (no hand-off, no shake): used to hand the pose on to the next beat.
+  cameraPoseAt(S, t) {
+    const spec = S.spec, dur = spec.end - spec.start, sm = S.ctxScope.sim;
+    const ts = sm ? Math.max(0, Math.min((t - (spec.sim.start ?? 0)) * (spec.sim.timeScale ?? 1), sm.duration)) : 0;
+    const ctx = { ...S.ctxScope.ctxExtra, t, p: Math.min(1, t / dur), T: spec.start + t, dur, ts }, c = S.cexp;
+    const pose = { pos: new THREE.Vector3(c.pos[0](ctx), c.pos[1](ctx), c.pos[2](ctx)), tgt: new THREE.Vector3(c.tgt[0](ctx), c.tgt[1](ctx), c.tgt[2](ctx)), fov: c.fov(ctx), roll: c.roll(ctx) };
+    return this.applyFollow(S, pose);
+  }
+
+  // `camera.follow`: an object id, or {target, mode: 'pan'|'track', offset: [x,y,z], amount}. 'pan' (default): the camera stays
+  // where it is and turns to keep the subject in view. 'track': `position` is read as an offset from the subject, so the camera
+  // travels alongside it (a dolly shot). `offset` shifts the aim point from the subject's centre; `amount` (0..1) blends between
+  // the scene's own target and the subject. Uses the subject's position in the frame being drawn, so it follows any motion.
+  applyFollow(S, pose) {
+    const f0 = (S.spec.camera || {}).follow; if (!f0) return pose;
+    const f = typeof f0 === 'string' ? { target: f0 } : f0, node = S.objIndex[f.target];
+    if (!node) { if (!S.followWarned) { S.followWarned = true; this.warn(`camera.follow: unknown object "${f.target}"`); } return pose; }
+    const box = new THREE.Box3().setFromObject(node); if (box.isEmpty()) return pose;
+    const ctr = box.getCenter(new THREE.Vector3()); if (f.offset) ctr.add(new THREE.Vector3(...f.offset));
+    const k = Math.max(0, Math.min(1, f.amount ?? 1));
+    if (f.mode === 'track') { const p = ctr.clone().add(pose.pos); pose.pos.lerp(p, k); }
+    pose.tgt.lerp(ctr, k);
+    return pose;
+  }
+
+  // Camera pose for a frame. `camera.continue` (true = 1.2 s, or seconds): the beat opens where the previous beat's camera ended
+  // and glides into its own move, so a cut between beats in the same place reads as one continuous shot. `camera.handheld`
+  // (true = 1, or a strength): a slight, smooth drift like a hand-held camera, scaled to the viewing distance and driven by
+  // the reel time, so it runs on unbroken across cuts. Both are deterministic.
+  cameraPose(S, ctx) {
+    const cam = S.spec.camera || {}, pose = this.cameraPoseAt(S, ctx.t);
+    const blend = cam.continue === true ? 1.2 : Number(cam.continue || 0);
+    if (blend > 0 && S.handoff && ctx.t < blend) {
+      const k = smooth01(ctx.t / blend), h = S.handoff;
+      pose.pos.lerpVectors(h.pos, pose.pos, k); pose.tgt.lerpVectors(h.tgt, pose.tgt, k);
+      pose.fov = h.fov + (pose.fov - h.fov) * k; pose.roll = h.roll + (pose.roll - h.roll) * k;
+    }
+    const hh = cam.handheld === true ? 1 : Number(cam.handheld || 0);
+    if (hh > 0) {
+      const T = ctx.T, d = pose.pos.distanceTo(pose.tgt);
+      const n = (a, b, c2) => 0.55 * Math.sin(T * a + c2) + 0.3 * Math.sin(T * b + 1.7 * c2) + 0.15 * Math.sin(T * (a + b) * 1.3 + 2.3 * c2);
+      pose.pos.add(new THREE.Vector3(n(0.9, 2.3, 0.4), n(1.1, 1.9, 2.1), n(0.7, 2.9, 4.2)).multiplyScalar(0.006 * hh * d));
+      pose.tgt.add(new THREE.Vector3(n(1.3, 2.1, 5.3), n(0.8, 2.7, 1.1), 0).multiplyScalar(0.004 * hh * d));
+      pose.roll += 0.25 * hh * n(0.6, 1.7, 3.3);
+    }
+    return pose;
+  }
+
+  // Accuracy checks (run by lint on every beat). Messages starting "accuracy:" are factual errors and block publishing;
+  // "accuracy (check):" ones are advisory. Objects marked `notToScale` (or `stylised`) are exempt from size checks.
+  accuracyReport() {
+    const S = this.current, out = [], upm = S.ctxScope.unitsPerMetre, ws = new THREE.Vector3();
+    const models = [];
+    S.root.traverse((n) => { const M = n.userData.model; if (!M || M.free) return; const realH = M.own || M.meta.real_height_m, realL = M.meta.real_size_m && Math.max(...M.meta.real_size_m);
+      if (!realH && !realL) return; n.getWorldScale(ws);
+      const shownH = M.size.y * ws.y, shownL = Math.max(M.size.x * ws.x, M.size.y * ws.y, M.size.z * ws.z);
+      models.push({ id: n.name, asset: M.asset, ratio: realH ? shownH / realH : shownL / realL, n, M, fixed: !!realH }); });   // fixed: a species' size; otherwise one specimen (plants, rocks vary)
+    const name = (m) => (m.M.meta.name || m.asset).replace(/^animal_/, '');
+    if (upm) for (const m of models) { const r = m.ratio / upm, lim = m.fixed ? 2 : 3; if (r > lim || r < 1 / lim) out.push(`accuracy${m.fixed ? '' : ' (check)'}: "${m.id}" (${name(m)}) is shown ${r > 1 ? r.toFixed(1) + 'x bigger' : (1 / r).toFixed(1) + 'x smaller'} than its real size at this scene's scale (units_per_metre ${upm}): remove its height/size so it keeps true size, give its own real_height_m (e.g. a kitten), or mark it notToScale and say so on screen`); }
+    else if (models.length > 1) {   // no scale given: real things must still keep their sizes relative to each other
+      const rs = models.map((m) => m.ratio).sort((a, b) => a - b), med = rs[Math.floor(rs.length / 2)];
+      for (const m of models) { const r = m.ratio / med, lim = m.fixed ? 2 : 3; if (r > lim || r < 1 / lim) out.push(`accuracy${m.fixed ? '' : ' (check)'}: "${m.id}" (${name(m)}) is ${r > 1 ? r.toFixed(1) + 'x too big' : (1 / r).toFixed(1) + 'x too small'} compared with the other real objects in the scene: set units_per_metre and drop the sizes, or mark it notToScale`); }
+    }
+    if (upm) S.root.traverse((n) => {   // speed along a path against what the animal can really do
+      const M = n.userData.model, rt = n.userData.route; if (!M || !rt || !M.meta.max_speed_mps) return;
+      const v = rt.peakSpeed / upm; if (v > 1.3 * M.meta.max_speed_mps) out.push(`accuracy: "${n.name}" moves at about ${v.toFixed(1)} m/s, faster than a real ${(M.meta.name || M.asset).replace(/^animal_/, '')} can (about ${M.meta.max_speed_mps} m/s at most): give its path more time`);
+    });
+    const kpu = S.ctxScope.kmPerUnit, planets = [];   // planets: radius against NASA's mean radius
+    S.root.traverse((n) => { if (n.userData.kind === 'planet' && n.userData.body) planets.push(n); });
+    for (const n of planets) { const B = n.userData.body, R = n.userData.radius; if (!B || !R || n.userData.notToScale) continue; n.getWorldScale(ws);
+      if (kpu) { const r = (R * ws.x * kpu) / B.radius_km; if (r > 1.5 || r < 0.67) out.push(`accuracy: "${n.name}" has a radius of ${Math.round(R * ws.x * kpu)} km at this scene's scale, but the real one is ${B.radius_km} km: drop its radius so the real value is used, or mark it notToScale and say so on screen`); } }
+    if (!kpu && planets.length > 1 && !S.ctxScope.notToScale) {
+      const rel = planets.filter((n) => !n.userData.notToScale).map((n) => { n.getWorldScale(ws); return { n, r: (n.userData.radius * ws.x) / n.userData.body.radius_km }; });
+      if (rel.length > 1) { const rs = rel.map((x) => x.r).sort((a, b) => a - b), med = rs[Math.floor(rs.length / 2)];
+        for (const x of rel) { const k = x.r / med; if (k > 2 || k < 0.5) out.push(`accuracy (check): "${x.n.name}" is not to scale against the other bodies (${k > 1 ? k.toFixed(1) + 'x too big' : (1 / k).toFixed(1) + 'x too small'}): fine for a diagram, but mark it notToScale and say "not to scale" on screen`); } }
+    }
+    const sim = S.spec.sim;   // physics: real constants, possible materials, honest playback speed
+    if (sim) {
+      const G = { earth: 9.81, moon: 1.62, mars: 3.71, mercury: 3.7, venus: 8.87, jupiter: 24.79, saturn: 10.44, uranus: 8.69, neptune: 11.15, sun: 274 };
+      const g = sim.gravity ? Math.hypot(...sim.gravity) : 9.8, world = String(sim.world || 'earth').toLowerCase();
+      if (g > 0 && !sim.notToScale) {
+        const want = G[world], near = Object.entries(G).find(([, v]) => Math.abs(g - v) / v < 0.03);
+        if (want && Math.abs(g - want) / want > 0.03) out.push(`accuracy: gravity in this simulation is ${g.toFixed(2)} m/s², but on ${world === 'earth' ? 'Earth' : world} it is ${want} m/s²${near ? ` (${g.toFixed(2)} is ${near[0]}'s: set sim.world "${near[0]}")` : ''}: use the real value, or set sim.notToScale and say so on screen`);
+      }
+      for (const b of sim.bodies || []) if (b.m !== undefined && !(b.m > 0)) out.push(`accuracy: body "${b.id || '?'}" has mass ${b.m}: a mass must be positive`);
+      for (const f of [...(sim.surfaces || []), ...(sim.bodies || [])]) {
+        if (f.e !== undefined && f.e > 1) out.push(`accuracy: "${f.id || 'a surface'}" bounces with restitution ${f.e}: above 1 a bounce would create energy (real values are 0 to 1)`);
+        if (f.mu !== undefined && (f.mu < 0 || f.mu > 1.5)) out.push(`accuracy (check): friction coefficient ${f.mu} on "${f.id || 'a surface'}" is outside real materials (about 0 to 1.5)`);
+      }
+      const ts = sim.timeScale ?? 1;
+      if (ts < 0.7 || ts > 1.5) out.push(`accuracy (check): the simulation plays at ${ts}x real speed: say "${ts < 1 ? 'slow motion' : 'sped up'}" on screen`);
+    }
+    const tok = (s) => String(s || '').toLowerCase().replace(/[_/|-]/g, ' ').split(/[^a-z0-9]+/).filter((w) => w.length >= 3).map((w) => w.replace(/(ies|es|s)$/, ''));
+    for (const o of S.spec.overlays || []) {   // a tag's words should name what it points at (advisory: tags may also name a state, e.g. "alive")
+      if (o.kind !== 'tag' || !o.target) continue;
+      const node = S.objIndex[o.target]; if (!node) continue;
+      let host = node; while (host && !host.userData.model) host = host.parent;
+      const M = host && host.userData.model; if (!M) continue;
+      const words = new Set([...tok(o.target), ...tok(M.asset), ...tok(M.meta.name), ...(M.meta.tags || []).flatMap(tok), ...tok(M.meta.about)]);
+      const hit = (w, set) => set.has(w) || [...set].some((x) => (x.length >= 4 && w.startsWith(x)) || (w.length >= 4 && x.startsWith(w)));
+      if (!this.nameVocab) { this.nameVocab = new Set(); for (const [id, m] of Object.entries(this.assets.models || {})) [...tok(id.replace(/^animal_|^anatomy_/, '')), ...tok(m.name)].forEach((w) => this.nameVocab.add(w)); }
+      const others = new Set([...this.nameVocab, ...Object.keys(S.objIndex).flatMap(tok)].filter((w) => !words.has(w)));
+      const said = tok(o.text);   // flag only a label that names some other thing and not this one (state words like "alive" pass)
+      if (said.length && !said.some((w) => hit(w, words)) && said.some((w) => hit(w, others))) out.push(`accuracy (check): the label "${o.text}" points at "${o.target}" (${M.meta.name || M.asset}): check that it names the right thing`);
+    }
+    return out;
   }
 
   // Screen-space layout checks (free, deterministic): cropped subjects, cards covering subjects, titles on bright areas.
   layoutReport() {
     const S = this.current, cam = this.camera, W = this.win.width, H = this.win.height, out = [];
-    const skip = new Set(['particles', 'flow', 'glow', 'light', 'plane', 'curve', 'vectorfield', 'surface', 'label', 'image']);
+    const skip = new Set(['particles', 'atmosphere', 'water', 'flow', 'glow', 'light', 'plane', 'curve', 'vectorfield', 'surface', 'label', 'image']);
     const v = new THREE.Vector3(), box = new THREE.Box3(), objs = [];
     for (const n of S.root.children) {
       if (!n.visible || !n.userData.kind || n.userData.background || n.userData.helper || skip.has(n.userData.kind)) continue;   // (no kind: the look's floor, not a scene object)
@@ -879,3 +1993,16 @@ export class Engine {
 }
 
 function popEase(x) { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+
+// Smooth shading for meshes exported flat: every corner that sits at the same position gets the average of its faces'
+// normals, whatever other data (UVs, skin weights, colours) the corners carry, so facets read as one curved surface.
+function smoothNormalsByPosition(g) {
+  const pos = g.attributes.position; if (!pos) return g;
+  if (!g.attributes.normal) g.computeVertexNormals();
+  const nrm = g.attributes.normal, key = (i) => `${Math.round(pos.getX(i) * 1e4)},${Math.round(pos.getY(i) * 1e4)},${Math.round(pos.getZ(i) * 1e4)}`;
+  const sum = new Map();
+  for (let i = 0; i < pos.count; i++) { const k = key(i); const a = sum.get(k) || [0, 0, 0]; a[0] += nrm.getX(i); a[1] += nrm.getY(i); a[2] += nrm.getZ(i); sum.set(k, a); }
+  for (let i = 0; i < pos.count; i++) { const a = sum.get(key(i)), L = Math.hypot(a[0], a[1], a[2]) || 1; nrm.setXYZ(i, a[0] / L, a[1] / L, a[2] / L); }
+  nrm.needsUpdate = true; g.userData = { ...g.userData, smoothed: true };   // a cloned geometry shares userData with its source: mark only this copy
+  return g;
+}

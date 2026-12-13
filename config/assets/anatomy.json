@@ -1,0 +1,517 @@
+{
+ "_note": "Organs built from BodyParts3D (CC BY 4.0, (c) The Database Center for Life Science) by scripts/build_anatomy.py. Each organ is one GLB whose child meshes are named after their most specific anatomical part, coloured by the first matching rule (textbook convention: arteries red, veins and pulmonary arteries blue).",
+ "source": {
+  "url": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_BP3D_4.0_obj_99.zip",
+  "md5": "e275388948f7afda5bf0fd73be7b576f",
+  "parts_url": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_element_parts.txt",
+  "licence": "CC BY 4.0",
+  "attribution": "BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution 4.0 International",
+  "page": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html"
+ },
+ "organs": {
+  "heart": {
+   "concepts": [
+    "FMA7088"
+   ],
+   "about": "human heart with chambers, valves and coronary arteries",
+   "real_height_m": 0.12,
+   "simplify": 0.35
+  },
+  "lungs": {
+   "concepts": [
+    "FMA7309",
+    "FMA7310"
+   ],
+   "about": "the lungs' bronchial tree (airways, cream) with pulmonary arteries (blue: deoxygenated blood) and pulmonary veins (red: oxygenated blood); BodyParts3D has no separate lobe surface",
+   "real_height_m": 0.25,
+   "simplify": 0.3,
+   "colors": [
+    [
+     "lobe of|lung$",
+     "#e7a3a0"
+    ],
+    [
+     "artery|arter",
+     "#3d5fb8"
+    ],
+    [
+     "vein",
+     "#c4343c"
+    ]
+   ],
+   "opacity": [
+    [
+     "lobe of|lung$",
+     "0.28"
+    ]
+   ]
+  },
+  "brain": {
+   "concepts": [
+    "FMA50801"
+   ],
+   "about": "human brain: cerebrum, cerebellum and brainstem",
+   "real_height_m": 0.13,
+   "simplify": 0.3,
+   "colors": [
+    [
+     "ventricle|aqueduct",
+     "#7fb7e0"
+    ],
+    [
+     "internal capsule|corpus callosum|white matter",
+     "#efe6dc"
+    ],
+    [
+     "subcortex",
+     "#ead2c8"
+    ]
+   ]
+  },
+  "stomach": {
+   "concepts": [
+    "FMA7148"
+   ],
+   "about": "stomach",
+   "real_height_m": 0.25,
+   "simplify": 0.35
+  },
+  "liver": {
+   "concepts": [
+    "FMA7197"
+   ],
+   "about": "liver with its vessels and bile ducts",
+   "real_height_m": 0.17,
+   "simplify": 0.3,
+   "colors": [
+    [
+     "hepatovenous segment|segment|lobe|liver",
+     "#8b3a2e"
+    ],
+    [
+     "portal vein",
+     "#5a6fc0"
+    ],
+    [
+     "hepatic artery",
+     "#c4343c"
+    ],
+    [
+     "bile|hepatic duct|cystic",
+     "#5d8a3e"
+    ]
+   ]
+  },
+  "small_intestine": {
+   "concepts": [
+    "FMA7200"
+   ],
+   "about": "small intestine (duodenum, jejunum, ileum)",
+   "real_height_m": 0.3,
+   "simplify": 0.3
+  },
+  "large_intestine": {
+   "concepts": [
+    "FMA7201"
+   ],
+   "about": "large intestine (caecum, colon, rectum)",
+   "real_height_m": 0.35,
+   "simplify": 0.3
+  },
+  "kidney": {
+   "concepts": [
+    "FMA7204"
+   ],
+   "about": "right kidney",
+   "real_height_m": 0.12,
+   "simplify": 0.35
+  },
+  "eye": {
+   "concepts": [
+    "FMA12514"
+   ],
+   "about": "right eyeball with cornea, lens and its layers",
+   "real_height_m": 0.025,
+   "simplify": 0.5,
+   "colors": [
+    [
+     "vitreous",
+     "#e3f0f6"
+    ],
+    [
+     "choroid|retina",
+     "#b8564a"
+    ],
+    [
+     "iris",
+     "#4f7b9a"
+    ],
+    [
+     "lens|cornea|suspensory",
+     "#d6ecf6"
+    ],
+    [
+     "sclera",
+     "#f2efe9"
+    ]
+   ],
+   "opacity": [
+    [
+     "sclera",
+     "0.35"
+    ],
+    [
+     "vitreous",
+     "0.12"
+    ],
+    [
+     "cornea",
+     "0.4"
+    ],
+    [
+     "choroid",
+     "0.6"
+    ]
+   ]
+  },
+  "skull": {
+   "concepts": [
+    "FMA46565"
+   ],
+   "about": "human skull",
+   "real_height_m": 0.23,
+   "simplify": 0.3,
+   "exclude": "sclera|choroid|\\blens\\b|cornea|\\biris\\b|vitreous|retina|suspensory ligament of",
+   "colors": [
+    [
+     "tooth|teeth",
+     "#f4f1e8"
+    ],
+    [
+     ".*",
+     "#e9dfc8"
+    ]
+   ]
+  },
+  "spinal_cord": {
+   "concepts": [
+    "FMA7647"
+   ],
+   "about": "spinal cord",
+   "real_height_m": 0.45,
+   "simplify": 0.35
+  },
+  "tongue": {
+   "concepts": [
+    "FMA54640"
+   ],
+   "about": "tongue",
+   "real_height_m": 0.1,
+   "simplify": 0.35
+  },
+  "digestive_system": {
+   "concepts": [
+    "FMA7131",
+    "FMA7148",
+    "FMA7197",
+    "FMA7202",
+    "FMA7198",
+    "FMA7200",
+    "FMA7201"
+   ],
+   "about": "digestive system in body position: oesophagus, stomach, liver, gallbladder, pancreas, small and large intestine",
+   "real_height_m": 0.75,
+   "simplify": 0.3,
+   "outlier_factor": 8,
+   "colors": [
+    [
+     "hepatovenous segment|segment|lobe|liver",
+     "#8b3a2e"
+    ],
+    [
+     "portal vein",
+     "#5a6fc0"
+    ],
+    [
+     "hepatic artery",
+     "#c4343c"
+    ],
+    [
+     "bile|hepatic duct|cystic",
+     "#5d8a3e"
+    ]
+   ]
+  },
+  "urinary_system": {
+   "concepts": [
+    "FMA7204",
+    "FMA7205",
+    "FMA15571",
+    "FMA15572",
+    "FMA15900",
+    "FMA19667"
+   ],
+   "about": "urinary system: kidneys, ureters, bladder, urethra",
+   "real_height_m": 0.5,
+   "simplify": 0.4,
+   "outlier_factor": 8
+  },
+  "respiratory_system": {
+   "concepts": [
+    "FMA7394",
+    "FMA7309",
+    "FMA7310",
+    "FMA13295"
+   ],
+   "about": "respiratory system: trachea, bronchial tree with pulmonary vessels, diaphragm",
+   "real_height_m": 0.4,
+   "simplify": 0.3,
+   "colors": [
+    [
+     "artery|arter",
+     "#3d5fb8"
+    ],
+    [
+     "vein",
+     "#c4343c"
+    ],
+    [
+     "diaphragm",
+     "#a5413a"
+    ]
+   ],
+   "outlier_factor": 8,
+   "opacity": [
+    [
+     "diaphragm",
+     "0.22"
+    ]
+   ]
+  },
+  "skeleton": {
+   "concepts": [
+    "FMA23881",
+    "FMA16586",
+    "FMA16587",
+    "FMA23130",
+    "FMA23131",
+    "FMA23464",
+    "FMA23465",
+    "FMA23467",
+    "FMA23468",
+    "FMA24474",
+    "FMA24475",
+    "FMA24477",
+    "FMA24478",
+    "FMA24480",
+    "FMA24481",
+    "FMA24486",
+    "FMA24487",
+    "FMA79181",
+    "FMA79182",
+    "FMA11343",
+    "FMA11344",
+    "FMA13322",
+    "FMA13323",
+    "FMA13395",
+    "FMA13396"
+   ],
+   "about": "full human skeleton: skull, spine, rib cage, pelvis, arms, hands, legs and feet",
+   "real_height_m": 1.75,
+   "simplify": 0.25,
+   "outlier_factor": 20,
+   "exclude": "sclera|choroid|\\blens\\b|cornea|\\biris\\b|vitreous|retina|suspensory ligament of|artery|arter|vein|venous|muscle|tendon|nerve|skin|fascia|lymph",
+   "colors": [
+    [
+     "tooth|teeth",
+     "#f4f1e8"
+    ],
+    [
+     ".*",
+     "#e9dfc8"
+    ]
+   ]
+  },
+  "circulatory_system": {
+   "concepts": [
+    "FMA7088",
+    "FMA45623",
+    "FMA45626"
+   ],
+   "about": "circulatory system: heart, systemic arteries (red) and veins (blue)",
+   "real_height_m": 1.7,
+   "simplify": 0.2,
+   "outlier_factor": 20
+  },
+  "skin": {
+   "concepts": [
+    "FMA7163"
+   ],
+   "about": "skin of the whole body (use translucent as an x-ray shell around other systems)",
+   "real_height_m": 1.75,
+   "simplify": 0.15,
+   "colors": [
+    [
+     ".*",
+     "#e2b08f"
+    ]
+   ],
+   "opacity": [
+    [
+     ".*",
+     "0.22"
+    ]
+   ]
+  },
+  "central_nervous_system": {
+   "concepts": [
+    "FMA50801",
+    "FMA7647"
+   ],
+   "about": "central nervous system: brain and spinal cord (BodyParts3D has no peripheral nerves)",
+   "real_height_m": 1.7,
+   "simplify": 0.3,
+   "colors": [
+    [
+     "spinal cord",
+     "#f0cf5a"
+    ],
+    [
+     "ventricle|aqueduct",
+     "#7fb7e0"
+    ],
+    [
+     ".*",
+     "#e8b8ae"
+    ]
+   ],
+   "outlier_factor": 20
+  }
+ },
+ "colors": [
+  [
+   "pulmonary trunk|pulmonary artery|pulmonary arter",
+   "#3d5fb8"
+  ],
+  [
+   "pulmonary vein",
+   "#c4343c"
+  ],
+  [
+   "vein|venous|sinus|vena cava",
+   "#3d5fb8"
+  ],
+  [
+   "artery|arterial|aorta",
+   "#c4343c"
+  ],
+  [
+   "valve|cusp|chorda|leaflet|annulus|fibrous",
+   "#ead9bf"
+  ],
+  [
+   "bone|skull|vertebra|rib|sternum|pelvi|femur|tibia|fibula|humerus|radius|ulna|scapula|clavicle|mandible|maxilla|cranium|sacrum|coccyx|patella|phalan|carpal|tarsal|metacarpal|metatarsal|calcane|talus|hyoid|skelet|ilium|ischium|pubis|occipital|parietal|frontal bone|temporal bone|sphenoid|ethmoid|zygomatic|nasal bone|lacrimal|vomer|palatine|tooth|teeth",
+   "#e9dfc8"
+  ],
+  [
+   "cartilage|disc",
+   "#d8e2e6"
+  ],
+  [
+   "liver|hepat",
+   "#8b3a2e"
+  ],
+  [
+   "gallbladder|bile|cystic duct",
+   "#5d8a3e"
+  ],
+  [
+   "pancrea",
+   "#e2b166"
+  ],
+  [
+   "stomach|gastric|pylor|fundus|cardia",
+   "#d98c7a"
+  ],
+  [
+   "oesophag|esophag",
+   "#cf8a7a"
+  ],
+  [
+   "duoden|jejun|ileum|small intestine",
+   "#e3a28e"
+  ],
+  [
+   "colon|caec|cecum|rectum|appendix|large intestine",
+   "#c98b72"
+  ],
+  [
+   "kidney|renal|cortex of kidney|medulla of kidney",
+   "#8e3b33"
+  ],
+  [
+   "ureter|urethra",
+   "#e0b08f"
+  ],
+  [
+   "bladder",
+   "#e6b49a"
+  ],
+  [
+   "cornea|lens",
+   "#cfe6f2"
+  ],
+  [
+   "iris",
+   "#4f7b9a"
+  ],
+  [
+   "retina|choroid",
+   "#b8564a"
+  ],
+  [
+   "sclera|eyeball",
+   "#f2efe9"
+  ],
+  [
+   "nerve|spinal cord|ganglion|plexus|cauda",
+   "#f0cf5a"
+  ],
+  [
+   "tongue",
+   "#d2726c"
+  ],
+  [
+   "diaphragm",
+   "#a5413a"
+  ],
+  [
+   "bronch|trachea|cartilage",
+   "#e8dcc4"
+  ],
+  [
+   "lobe|lung|segment",
+   "#e59a9a"
+  ],
+  [
+   "cerebell",
+   "#d79b92"
+  ],
+  [
+   "brainstem|pons|medulla|midbrain",
+   "#c8877d"
+  ],
+  [
+   "gyrus|lobe of cerebr|cerebr|cortex|brain",
+   "#e8b8ae"
+  ],
+  [
+   "myocard|ventric|atri|septum|wall|muscle|papillary|apex",
+   "#9b2a2c"
+  ],
+  [
+   ".*",
+   "#b5524b"
+  ]
+ ]
+}

@@ -1,0 +1,43 @@
+# Class 10 Mathematics (chapter titles recalled, not verified). Topics authored from the titles; check against the printed chapter. Numerals, symbols and labels are added as overlays.
+[1]
+- Euclid's Division Lemma | Any number a equals a divisor times a quotient plus a remainder smaller than the divisor. | A pile of counters is split into equal groups > a few are left over > the leftover is smaller than a group
+- Fundamental Theorem Of Arithmetic | Every composite number is a product of primes in exactly one way. | A number is split into a factor tree > the tree ends in primes > a different tree gives the same primes
+[2]
+- Zeros Of A Polynomial | The zeros of a polynomial are the points where its graph crosses the horizontal axis. | A parabola is drawn on a grid > it crosses the axis at two points > the points are marked
+- Sum And Product Of Zeros | The sum and product of the zeros of a quadratic are found from its coefficients. | A parabola crosses the axis > the zeros are marked > their midpoint and spacing are linked to the shape
+[3]
+- Solving By Graph | Two linear equations are solved by the point where their lines meet. | Two lines are drawn on a grid > they cross at a single point > the crossing is the solution
+- Consistent And Inconsistent Systems | Two lines may cross once, never, or lie on top of each other. | Two lines crossing > two parallel lines > two overlapping lines
+[4]
+- Solving Quadratic Equations | A quadratic can be solved by factorising, completing the square or the formula. | A rectangle of area is split into side lengths > the sides are found by factorising > the roots are read off
+- Nature Of Roots | The discriminant decides whether a quadratic has two, one or no real roots. | A parabola crosses the axis twice > touches it once > misses it
+[5]
+- Arithmetic Progressions | An arithmetic progression has the same difference between consecutive terms. | Steps on a staircase rise by a fixed amount > the heights are marked > the pattern continues
+- Sum Of An AP | The sum of an AP is found by pairing first and last terms. | A staircase of blocks is flipped and placed against itself > they form a rectangle > half its area is the sum
+[6]
+- Similar Triangles | Triangles with the same angles have sides in the same ratio. | A small triangle is scaled up to a bigger one > the angles stay the same > the sides grow by the same factor
+- Pythagoras Theorem | In a right triangle the square on the hypotenuse equals the sum of the squares on the other sides. | A right triangle has a square on each side > the smaller squares are poured into the larger > they fill it exactly
+[7]
+- The Distance Formula | The distance between two points is found from the coordinate differences using Pythagoras. | Two points on a grid > a right triangle is drawn between them > the hypotenuse is the distance
+- The Section Formula | A point dividing a segment in a ratio has coordinates found by weighted averages. | A segment is split into equal parts > a point is marked at a ratio > its coordinates are read
+[8]
+- Trigonometric Ratios | Sine, cosine and tangent are ratios of the sides of a right triangle. | A right triangle's sides glow in turn > the ratios of the sides are shown by bars > they depend only on the angle
+- Standard Angles | The trigonometric ratios of 0, 30, 45, 60 and 90 degrees have standard values. | An equilateral triangle is halved > the sides give the ratios for 30 and 60 degrees > a square's diagonal gives 45 degrees
+[9]
+- Heights And Distances | Angles of elevation and depression help find heights we cannot measure. | A person looks up at a tower > the line of sight forms a triangle > the height is found from the angle and distance
+- Angle Of Elevation | The angle of elevation is measured upward from the horizontal. | A kite string rises at an angle > the angle is marked from the ground > the string tightens as the kite rises
+[10]
+- Tangent To A Circle | A tangent touches a circle at one point and is perpendicular to the radius there. | A line approaches a circle > it just touches at one point > a radius to that point is perpendicular
+- Tangents From A Point | Two tangents drawn from an outside point to a circle are equal in length. | A point sits outside a circle > two tangents are drawn > their lengths match
+[11]
+- Area Of A Sector | A sector is a part of a circle and its area is a fraction of the whole circle. | A circle is cut like a pizza > one slice is lifted > its fraction of the whole is shown
+- Length Of An Arc | An arc's length is a fraction of the circumference. | A circle's edge is marked by a thread > the thread for one slice is straightened > its length is compared with the full edge
+[12]
+- Combined Solids | A solid made of several shapes has a surface area and a volume found by adding parts. | A toy made from a cone on a hemisphere > the pieces separate > the volumes are added
+- Conversion Of Solids | When a solid is melted and recast, its volume stays the same. | A metal sphere melts > the liquid pours into a cylinder mould > the new solid has the same volume
+[13]
+- Mean Median And Mode | Mean, median and mode describe the centre of data in different ways. | A set of values is stacked as bars > the stacks are levelled to find the mean > the middle bar is the median
+- Ogives | A cumulative frequency curve shows how many values lie below each limit. | Counts accumulate from left to right > a rising curve is drawn > the median is read off the curve
+[14]
+- Classical Probability | Probability is the number of favourable outcomes over the total, assuming all are equally likely. | A die is rolled > the faces that give an even number are highlighted > the fraction is shown
+- Probability Of Cards And Coins | Cards and coins illustrate the ideas of sample space and events. | A coin is tossed twice and the four outcomes are listed > a card is drawn from a deck > the fraction of aces is shown

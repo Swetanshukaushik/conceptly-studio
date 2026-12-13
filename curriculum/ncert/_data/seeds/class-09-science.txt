@@ -1,0 +1,49 @@
+# Class 9 Science, Exploration (new book). Chapter 3's title is unconfirmed, so it has no topics yet. Topics are authored from the chapter titles; check against the printed chapter.
+[1]
+- Asking Questions Scientifically | A scientific question can be tested by observation or experiment. | A student watches a plant growing in a window > writes a question about light and water > sets up two pots to test it
+- Measuring And Recording Carefully | Careful measurement with the right units and repeated trials makes results reliable. | A student measures a pendulum length with a ruler > times several swings with a stopwatch > averages the results
+- Models And Evidence | Scientists build models and revise them when new evidence disagrees. | A simple model of a moving planet is drawn > new data shows it does not match > the model is redrawn
+[2]
+- Cells Are The Building Blocks | All living things are made of cells, and cells come from other cells. | A zoom from an onion peel into a grid of cells > a tiny cell divides into two > a body shown as a mosaic of cells
+- Parts Of A Cell And Their Jobs | The nucleus, cytoplasm, membrane, mitochondria and in plants the wall and chloroplasts each do a job. | A plant cell and an animal cell are cut open > glowing organelles light up one by one > mitochondria release energy sparks
+- Diffusion And Osmosis | Molecules spread from high to low concentration, and water moves across a membrane by osmosis. | A drop of ink spreads in water > raisins swell in water > a potato strip shrinks in strong salt solution
+[4]
+- Distance And Displacement | Distance is the length of the path travelled and displacement is the straight-line change in position. | A child walks around a field and returns to the start > the path length is traced > the displacement line collapses to a point
+- Speed And Velocity | Speed is how fast and velocity is how fast in a given direction. | Two cars pass the same speed on opposite roads > an arrow shows each direction > the velocities are different
+- Acceleration | Acceleration is the rate at which velocity changes. | A car speeds up from rest at a green light > the speed meter rises evenly > the car brakes and the meter falls
+[5]
+- Pure Substances And Mixtures | A pure substance has one kind of particle and a mixture has two or more mixed together. | Beakers of pure water, salt water and muddy water > particle views show one kind in pure water and mixed kinds in the others > each is labelled by colour only
+- Filtration And Distillation | Filtration separates solids from liquids and distillation separates liquids by boiling points. | Muddy water passes through a filter > salt water boils in a flask > pure water drips into a collecting beaker
+- Chromatography | Chromatography separates coloured substances because they travel at different speeds on paper. | A dot of black ink on filter paper > water climbs the paper > the ink splits into bands of colour
+[6]
+- Inertia | An object stays at rest or moves steadily unless a force acts on it. | A card with a coin on a glass is flicked away and the coin drops in the glass > a passenger lurches forward as a bus brakes > a dusty carpet is beaten
+- Force And Acceleration | The same force gives a smaller acceleration to a heavier object. | A trolley is pushed by a constant force and speeds up > a heavier trolley with the same push speeds up less > a graph of both climbs at different slopes
+- Action And Reaction | When one object pushes another, the second pushes back equally and oppositely. | A rocket's gas shoots down and the rocket rises > a boat moves away as a person steps off > two skaters push apart
+[7]
+- Work And Energy | Work is done when a force moves an object, and energy is the ability to do work. | A child pushes a box across a floor > the box moves and the pushing is highlighted > a force arrow glows along the distance
+- Kinetic And Potential Energy | A moving object has kinetic energy and a raised object has potential energy. | A ball held high glows with stored energy > it falls and gains speed > it rebounds as energy changes back
+- Levers And Pulleys | Simple machines like levers and pulleys let a small effort move a larger load. | A long plank lifts a heavy rock with a small push > a pulley lifts a bucket > a wheelbarrow carries a load
+[8]
+- Electrons, Protons And Neutrons | An atom contains protons and neutrons in the nucleus and electrons around it. | A zoom into matter reaches an atom > the nucleus holds red and grey balls > tiny dots whirl around it
+- Rutherford's Experiment | Most alpha particles passed straight through gold foil while a few bounced back, showing a small dense nucleus. | A beam of particles hits a thin foil > most go straight through > a few bounce back
+- Electrons In Shells | Electrons occupy shells around the nucleus, and the outermost shell decides how an atom bonds. | Concentric rings around a nucleus > electrons fill the inner ring first > the outer ring shows one lone electron
+[9]
+- Law Of Conservation Of Mass | In a chemical reaction the total mass of reactants equals the total mass of products. | Two solutions in a sealed flask on a balance are mixed > a precipitate forms > the balance reading stays unchanged
+- Atoms Combine Into Molecules | Atoms join in fixed ratios to make molecules, such as two hydrogen atoms and one oxygen atom making water. | Two hydrogen atoms and one oxygen atom drift together > they join into a water molecule > many molecules form a droplet
+- Counting Particles: The Mole | A mole is a fixed huge number of particles that links tiny atoms to measurable amounts. | A few grams of a substance sit on a balance > a vast swarm of particles hovers above it > the swarm compares with grains of sand
+[10]
+- Sound Travels As A Wave | Sound moves through air as compressions and rarefactions of particles. | A speaker cone pushes air particles into crowded and spread-out bands > the bands travel outward > an ear receives them
+- Frequency, Amplitude And Speed | Frequency sets pitch, amplitude sets loudness and speed depends on the medium. | A short wave and a tall wave pass a point > a high pitch compresses waves > the sound travels faster in water than in air
+- Echo And Ultrasound | Sound bounces off surfaces to make echoes, and ultrasound is used in sonar and medical scans. | A shout bounces off a cliff and returns > a ship sends pulses to the sea floor > a scan reveals an image of a baby
+[11]
+- Asexual Reproduction | Many organisms make young from one parent by fission, budding or fragmentation. | An amoeba splits into two > a yeast cell grows a bud > a plant cutting grows new roots
+- Pollination And Fertilisation | Pollen moves to the stigma, a pollen tube reaches the ovule, and fertilisation forms a seed. | A bee carries pollen between flowers > a pollen tube grows down the style > a seed forms in the ovary
+- Reproduction In Animals | Animals reproduce by laying eggs or giving birth, and young are cared for in different ways. | A bird lays eggs in a nest > a mammal feeds its newborn > the young grow
+[12]
+- Grouping Living Things | Scientists classify living things by shared features. | A table of leaves, shells and feathers > items move into groups by shape and structure > a tree of branches forms
+- Plants From Algae To Flowering Plants | Plants range from simple algae and mosses to ferns, conifers and flowering plants. | A pond alga > a moss on a rock > a fern and a pine cone > a flowering plant blooms
+- Animals From Sponges To Mammals | Animals range from simple sponges and worms to fish, amphibians, reptiles, birds and mammals. | A sponge on a reef > a worm in soil > a fish, frog, lizard, bird and cow in a row
+[13]
+- The Spheres Of Earth | Earth has the atmosphere, hydrosphere, lithosphere and biosphere, which interact. | A globe peels into layers of air, water, rock and life > each glows in turn > arrows link them
+- Water And Carbon Cycles | Water and carbon move between air, land, water and living things in cycles. | Water evaporates, falls as rain and flows to the sea > a plant takes in carbon dioxide and an animal breathes it out > the carbon returns to the air
+- The Sun Powers Earth | Almost all energy on Earth comes from the Sun and drives weather and life. | Sunlight warms the sea and winds blow > plants grow in the light > animals eat the plants

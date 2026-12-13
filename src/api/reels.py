@@ -889,6 +889,8 @@ def publish_gate3_reel(
             if e.result:   # half-published: remember what landed so a retry only sends the rest
                 script_dict = json.loads(job.script_data); script_dict["publish"] = e.result; job.script_data = json.dumps(script_dict); db.commit()
             raise HTTPException(status_code=e.status, detail=e.detail)
+        from src.services import catalog_sync
+        record["catalog"] = catalog_sync.notify_published([catalog_sync.expected_from_job(job)])   # best effort: never fails the publish
         script_dict = json.loads(job.script_data); script_dict["publish"] = record; job.script_data = json.dumps(script_dict)
         PipelineOrchestrator._update_stage(db, job_id, "PUBLISHING", "COMPLETED", 100, "Ingested by Conceptly Core (reel and quiz confirmed).")
 

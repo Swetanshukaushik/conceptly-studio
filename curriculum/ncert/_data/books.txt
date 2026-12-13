@@ -1,0 +1,273 @@
+# NCERT books for Class 1-10, science and maths. Book names, codes and chapter counts were read from ncert.nic.in/textbook.php on 2026-12-10.
+# Header: @ class | subject | book | ncert_code | chapter_count | title_source
+# title_source: public = chapter titles collected from public study sites / CIET (not yet checked against the printed book)
+#               recalled = established (rationalised) edition whose count matches the NCERT site
+#               repo = confirmed earlier in config/syllabus/science_6.json
+# A title of "?" means the title could not be confirmed; no prompts are written for that chapter until it is.
+
+@ 1 | science | (none: NCERT publishes no science or EVS textbook for Class 1) | - | 0 | none
+@ 2 | science | (none: NCERT publishes no science or EVS textbook for Class 2) | - | 0 | none
+
+@ 3 | science | Our Wondrous World (The World Around Us) | ceev1 | 12 | public
+1 Family and Friends
+2 Going to the Mela
+3 Celebrating Festivals
+4 Getting to Know Plants
+5 Plants and Animals Live Together
+6 Living in Harmony
+7 Water: A Precious Gift
+8 Food We Eat
+9 Staying Healthy and Happy
+10 This World of Things
+11 Making Things
+12 Taking Charge of Waste
+
+@ 4 | science | Our Wondrous World (The World Around Us) | deev1 | 10 | public
+1 Living Together
+2 Exploring Our Neighbourhood
+3 Nature Trail
+4 Growing Up with Nature
+5 Food for Health
+6 Happy and Healthy Living
+7 How Things Work
+8 How Things Are Made
+9 Different Lands, Different Lives
+10 Our Sky
+
+@ 5 | science | Our Wondrous World (The World Around Us) | eeev1 | 10 | public
+1 ?
+2 Journey of a River
+3 The Mystery of Food
+4 Our School: A Happy Place
+5 Our Vibrant Country
+6 Some Unique Places
+7 Energy: How Things Work
+8 Clothes: How Things Are Made
+9 Rhythms of Nature
+10 Earth: Our Shared Home
+
+@ 6 | science | Curiosity | fecu1 | 12 | repo
+1 The Wonderful World of Science
+2 Diversity in the Living World
+3 Mindful Eating: A Path to a Healthy Body
+4 Exploring Magnets
+5 Measurement of Length and Motion
+6 Materials Around Us
+7 Temperature and its Measurement
+8 A Journey through States of Water
+9 Methods of Separation in Everyday Life
+10 Living Creatures: Exploring their Characteristics
+11 Nature's Treasures
+12 Beyond Earth
+
+@ 7 | science | Curiosity | gecu1 | 12 | public
+1 The Ever-Evolving World of Science
+2 Exploring Substances: Acidic, Basic, and Neutral
+3 Electricity: Circuits and their Components
+4 The World of Metals and Non-metals
+5 Changes Around Us: Physical and Chemical
+6 Adolescence: A Stage of Growth and Change
+7 Heat Transfer in Nature
+8 Measurement of Time and Motion
+9 Life Processes in Animals
+10 Life Processes in Plants
+11 Light: Shadows and Reflections
+12 Earth, Moon, and the Sun
+
+@ 8 | science | Science | hesc1 | 13 | recalled
+1 Crop Production and Management
+2 Microorganisms: Friend and Foe
+3 Coal and Petroleum
+4 Combustion and Flame
+5 Conservation of Plants and Animals
+6 Reproduction in Animals
+7 Reaching the Age of Adolescence
+8 Force and Pressure
+9 Friction
+10 Sound
+11 Chemical Effects of Electric Current
+12 Some Natural Phenomena
+13 Light
+
+@ 9 | science | Exploration | iesc1 | 13 | public
+1 Exploration: Entering the World of Secondary Science
+2 Cell: The Building Block of Life
+3 ?
+4 Describing Motion Around Us
+5 Exploring Mixtures and their Separation
+6 How Forces Affect Motion
+7 Work, Energy, and Simple Machines
+8 Journey Inside the Atom
+9 Atomic Foundations of Matter
+10 Sound Waves: Characteristics and Applications
+11 Reproduction: How Life Continues
+12 Patterns in Life: Diversity and Classification
+13 Earth as a System: Energy, Matter, and Life
+
+@ 10 | science | Science | jesc1 | 13 | recalled
+1 Chemical Reactions and Equations
+2 Acids, Bases and Salts
+3 Metals and Non-metals
+4 Carbon and its Compounds
+5 Life Processes
+6 Control and Coordination
+7 How do Organisms Reproduce?
+8 Heredity
+9 Light: Reflection and Refraction
+10 The Human Eye and the Colourful World
+11 Electricity
+12 Magnetic Effects of Electric Current
+13 Our Environment
+
+@ 1 | maths | Joyful Mathematics | aejm1 | 13 | public
+1 Finding the Furry Cat!
+2 What is Long? What is Round?
+3 Mango Treat
+4 Making 10
+5 How Many?
+6 Vegetable Farm
+7 Lina's Family
+8 Fun with Numbers
+9 Utsav
+10 How do I Spend my Day?
+11 How Many Times?
+12 How Much Can We Spend?
+13 So Many Toys
+
+@ 2 | maths | Joyful Mathematics | bejm1 | 11 | public
+1 A Day at the Beach
+2 Shapes Around Us
+3 Fun with Numbers
+4 Shadow Story
+5 Playing with Lines
+6 Decoration for Festival
+7 Rani's Gift
+8 Grouping and Sharing
+9 Which Season is it?
+10 Fun at the Fair
+11 Data Handling
+
+@ 3 | maths | Maths Mela | cemm1 | 14 | public
+1 What's in a Name?
+2 Toy Joy
+3 Double Century
+4 Vacation with My Nani Maa
+5 Fun with Shapes
+6 House of Hundreds - I
+7 Raksha Bandhan
+8 Fair Share
+9 House of Hundreds - II
+10 Fun at Class Party!
+11 Filling and Lifting
+12 Give and Take
+13 Time Goes On
+14 The Surajkund Fair
+
+@ 4 | maths | Math-Mela | demm1 | 14 | public
+1 Shapes Around Us
+2 Hide and Seek
+3 Pattern Around Us
+4 Thousands Around Us
+5 Sharing and Measuring
+6 Measuring Length
+7 The Cleanest Village
+8 Weigh it, Pour it
+9 Equal Groups
+10 Elephants, Tigers, and Leopards
+11 Fun with Symmetry
+12 Ticking Clocks and Turning Calendar
+13 The Transport Museum
+14 Data Handling
+
+@ 5 | maths | Math-Mela | eemm1 | 15 | public
+1 We the Travellers - I
+2 Fractions
+3 Angles as Turns
+4 We the Travellers - II
+5 Far and Near
+6 ?
+7 Shapes and Patterns
+8 Weight and Capacity
+9 Coconut Farm
+10 Symmetrical Designs
+11 Grandmother's Quilt
+12 Racing Seconds
+13 Animal Jumps
+14 Maps and Locations
+15 Data Through Pictures
+
+@ 6 | maths | Ganita Prakash | fegp1 | 10 | recalled
+1 Patterns in Mathematics
+2 Lines and Angles
+3 Number Play
+4 Data Handling and Presentation
+5 Prime Time
+6 Perimeter and Area
+7 Fractions
+8 Playing with Constructions
+9 Symmetry
+10 The Other Side of Zero
+
+@ 7 | maths | Ganita Prakash (Part I and Part II) | gegp1+gegp2 | 15 | public
+1 Large Numbers Around Us
+2 Arithmetic Expressions
+3 A Peek Beyond the Point
+4 Expressions using Letter-Numbers
+5 Parallel and Intersecting Lines
+6 Number Play
+7 A Tale of Three Intersecting Lines
+8 Working with Fractions
+9 Geometric Twins
+10 Operations with Integers
+11 Finding Common Ground
+12 Another Peek Beyond the Point
+13 Connecting the Dots
+14 Constructions and Tilings
+15 Finding the Unknown
+
+@ 8 | maths | Mathematics | hemh1 | 13 | recalled
+1 Rational Numbers
+2 Linear Equations in One Variable
+3 Understanding Quadrilaterals
+4 Data Handling
+5 Squares and Square Roots
+6 Cubes and Cube Roots
+7 Comparing Quantities
+8 Algebraic Expressions and Identities
+9 Mensuration
+10 Exponents and Powers
+11 Direct and Inverse Proportions
+12 Factorisation
+13 Introduction to Graphs
+
+@ 9 | maths | Ganita Manjari (Part I and Part II) | iemh1+iemh2 | 14 | public
+1 Orienting Yourself: The Use of Coordinates
+2 Introduction to Linear Polynomials
+3 The World of Numbers
+4 Exploring Algebraic Identities
+5 I'm Up and Down, and Round and Round
+6 Measuring Space: Perimeter and Area
+7 The Mathematics of Maybe: Introduction to Probability
+8 Predicting What Comes Next: Exploring Sequences and Progressions
+9 Propositions and their Converses
+10 How Quantities Combine: Understanding Data
+11 The World of Algorithms
+12 Quadrilaterals
+13 Two Variables, One Line
+14 Math of Space: Surface Area and Volume
+
+@ 10 | maths | Mathematics | jemh1 | 14 | recalled
+1 Real Numbers
+2 Polynomials
+3 Pair of Linear Equations in Two Variables
+4 Quadratic Equations
+5 Arithmetic Progressions
+6 Triangles
+7 Coordinate Geometry
+8 Introduction to Trigonometry
+9 Some Applications of Trigonometry
+10 Circles
+11 Areas Related to Circles
+12 Surface Areas and Volumes
+13 Statistics
+14 Probability

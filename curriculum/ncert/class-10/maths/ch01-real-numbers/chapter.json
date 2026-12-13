@@ -1,0 +1,11 @@
+{
+ "class": 10,
+ "subject": "maths",
+ "chapter_no": 1,
+ "title": "Real Numbers",
+ "title_confirmed": true,
+ "topics": [
+  "Euclid's Division Lemma",
+  "Fundamental Theorem Of Arithmetic"
+ ]
+}

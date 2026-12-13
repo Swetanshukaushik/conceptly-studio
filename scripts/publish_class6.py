@@ -83,6 +83,7 @@ def main():
     from src.engines.storage.storage_service import R2StorageService
     storage = R2StorageService()   # real R2 only; no silent fallback to local files
     done = failed = 0
+    published = []
     for j in jobs[: a.limit or None]:
         try:
             if not (j.video_url or "").startswith("http"):
@@ -100,11 +101,16 @@ def main():
             sd = json.loads(j.script_data); sd["publish"] = record; j.script_data = json.dumps(sd)
             j.status = JobStatus.PUBLISHED.value
             db.commit(); done += 1
+            published.append(j)
             print("published", j.topic_title)
         except Exception as e:  # report and continue; a re-run resumes where this stopped
             db.rollback(); failed += 1
             print("FAILED   ", j.topic_title, "->", str(e)[:300])
     print(f"\npublished {done}, failed {failed}")
+    if published:   # the app only shows what its catalog index lists: confirm it is visible there
+        from src.services import catalog_sync
+        res = catalog_sync.notify_published([catalog_sync.expected_from_job(j) for j in published], wait_sec=60)
+        print("live catalog:", "all published topics are visible" if res["ok"] else f"NOT confirmed: {res.get('error') or res['problems']}")
 
 
 if __name__ == "__main__":

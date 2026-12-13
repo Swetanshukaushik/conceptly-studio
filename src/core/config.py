@@ -34,6 +34,9 @@ class Settings(BaseSettings):
     # Conceptly Core Integration
     CONCEPTLY_API_BASE_URL: str = Field(default="https://conceptly-api.onrender.com/v1", env="CONCEPTLY_API_BASE_URL")
     CONCEPTLY_API_KEY: Optional[str] = Field(default=None, env="CONCEPTLY_API_KEY")
+    # Lets a publish ask the app backend to rebuild its catalog index at once (POST /catalog/refresh). Optional: without it the
+    # backend notices new content by itself within ~15 s. Must equal CATALOG_ADMIN_TOKEN on the backend.
+    CATALOG_ADMIN_TOKEN: Optional[str] = Field(default=None, env="CATALOG_ADMIN_TOKEN")
     
     # LLM Providers (Dual-Tier: Default & Premium)
     GEMINI_API_KEY: Optional[str] = Field(default=None, env="GEMINI_API_KEY")

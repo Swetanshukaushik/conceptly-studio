@@ -1,0 +1,11 @@
+{
+ "class": 7,
+ "subject": "maths",
+ "chapter_no": 2,
+ "title": "Arithmetic Expressions",
+ "title_confirmed": true,
+ "topics": [
+  "Order Of Operations",
+  "Writing Expressions"
+ ]
+}

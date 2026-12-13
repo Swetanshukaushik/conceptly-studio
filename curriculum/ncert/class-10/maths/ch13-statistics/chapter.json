@@ -1,0 +1,11 @@
+{
+ "class": 10,
+ "subject": "maths",
+ "chapter_no": 13,
+ "title": "Statistics",
+ "title_confirmed": true,
+ "topics": [
+  "Mean Median And Mode",
+  "Ogives"
+ ]
+}

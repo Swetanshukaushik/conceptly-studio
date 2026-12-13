@@ -1,0 +1,211 @@
+{
+  "name": "lab_photoreal",
+  "description": "Photoreal science look: real photographed studio light (HDRI), dark slate backdrop, physically accurate glass, liquids and metals, soft contact shadows. Best for physics, chemistry, biology and maths shown as real objects; older students (Class 8 and up).",
+  "palette": {
+    "ink": "#f2f5f9",
+    "muted": "#94a3b8",
+    "primary": "#4cc3ff",
+    "secondary": "#a78bfa",
+    "accent": "#ffb547",
+    "warn": "#ff5d6c",
+    "good": "#34d399",
+    "surface": "#141a24"
+  },
+  "background": {
+    "top": "#05070a",
+    "bottom": "#121821"
+  },
+  "fog": {
+    "color": "#121821",
+    "near": 9,
+    "far": 24
+  },
+  "exposure": 1.0,
+  "environment": {
+    "hdri": "studio_small_09",
+    "intensity": 0.9,
+    "rotation": 40
+  },
+  "lights": [
+    {
+      "type": "ambient",
+      "color": "#ffffff",
+      "intensity": 0.04
+    },
+    {
+      "type": "directional",
+      "color": "#fff1de",
+      "intensity": 2.2,
+      "position": [
+        4,
+        9,
+        6
+      ],
+      "castShadow": true
+    },
+    {
+      "type": "directional",
+      "color": "#9cc9ff",
+      "intensity": 1.4,
+      "position": [
+        -7,
+        5,
+        -6
+      ]
+    }
+  ],
+  "floor": {
+    "enabled": true,
+    "y": 0,
+    "color": "#0d1117",
+    "roughness": 0.5,
+    "metalness": 0.0,
+    "reflectMix": 0.25,
+    "size": 60
+  },
+  "post": {
+    "bloom": {
+      "strength": 0.16,
+      "radius": 0.4,
+      "threshold": 0.96
+    },
+    "vignette": 0.32,
+    "grain": 0.012,
+    "chromatic": 0.0003,
+    "contrast": 1.03,
+    "saturation": 1.02,
+    "ao": {
+      "enabled": true,
+      "radius": 0.6,
+      "distanceExponent": 1.6,
+      "thickness": 1.2,
+      "scale": 1.0,
+      "samples": 16,
+      "intensity": 1.0
+    },
+    "dof": {
+      "enabled": true,
+      "aperture": 0.00035,
+      "maxblur": 0.005
+    },
+    "grade": {
+      "lift": [
+        0.0,
+        0.002,
+        0.006
+      ],
+      "gain": [
+        1.0,
+        1.0,
+        1.01
+      ]
+    },
+    "lens": {
+      "distortion": 0.035,
+      "softness": 1.2
+    }
+  },
+  "materials": {
+    "glass": {
+      "color": "#f4fbff",
+      "metalness": 0,
+      "roughness": 0.02,
+      "transmission": 1,
+      "thickness": 0.35,
+      "ior": 1.5,
+      "dispersion": 0.15,
+      "specularIntensity": 1
+    },
+    "water": {
+      "color": "#5fb4ff",
+      "metalness": 0,
+      "roughness": 0.06,
+      "transmission": 0.65,
+      "thickness": 0.8,
+      "ior": 1.333,
+      "attenuationColor": "#5fb4ff",
+      "attenuationDistance": 3,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.05
+    },
+    "liquid": {
+      "color": "#ff7a3d",
+      "metalness": 0,
+      "roughness": 0.08,
+      "transmission": 0.55,
+      "thickness": 0.8,
+      "ior": 1.36,
+      "attenuationColor": "#ff8a4c",
+      "attenuationDistance": 3,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.05
+    },
+    "metal": {
+      "color": "#d4d9df",
+      "metalness": 1,
+      "roughness": 0.18
+    },
+    "brushed_metal": {
+      "color": "#b9c0c8",
+      "metalness": 1,
+      "roughness": 0.38,
+      "anisotropy": 0.6
+    },
+    "copper": {
+      "color": "#e0895a",
+      "metalness": 1,
+      "roughness": 0.24
+    },
+    "gold": {
+      "color": "#f2c766",
+      "metalness": 1,
+      "roughness": 0.2
+    },
+    "ceramic": {
+      "color": "#eef1f4",
+      "metalness": 0,
+      "roughness": 0.32,
+      "clearcoat": 0.6,
+      "clearcoatRoughness": 0.15
+    },
+    "plastic": {
+      "color": "#3b82f6",
+      "metalness": 0,
+      "roughness": 0.35,
+      "clearcoat": 0.8,
+      "clearcoatRoughness": 0.2
+    },
+    "rubber": {
+      "color": "#1f242c",
+      "metalness": 0,
+      "roughness": 0.9
+    },
+    "organic": {
+      "color": "#4f9d55",
+      "metalness": 0,
+      "roughness": 0.6,
+      "sheen": 0.6,
+      "sheenRoughness": 0.5,
+      "sheenColor": "#b6f0a8"
+    },
+    "atom": {
+      "color": "#e8edf3",
+      "metalness": 0.0,
+      "roughness": 0.22,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.08
+    },
+    "matte": {
+      "color": "#8a96a8",
+      "metalness": 0,
+      "roughness": 0.85
+    },
+    "glow": {
+      "color": "#4cc3ff",
+      "metalness": 0,
+      "roughness": 0.4,
+      "emissive": "#4cc3ff",
+      "emissiveIntensity": 2.5
+    }
+  }
+}

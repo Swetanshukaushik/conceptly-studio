@@ -1,0 +1,298 @@
+{
+ "version": 1,
+ "look": "field_real",
+ "layout": "full",
+ "fps": 30,
+ "duration": 14,
+ "units_per_metre": 5,
+ "captions": [],
+ "scenes": [
+  {
+   "beat": 1,
+   "start": 0,
+   "end": 5,
+   "floor": false,
+   "camera": {
+    "position": [
+     10,
+     4.2,
+     17
+    ],
+    "target": [
+     1.8,
+     1.0,
+     1.8
+    ],
+    "fov": 36,
+    "handheld": 1
+   },
+   "objects": [
+    {
+     "id": "pond",
+     "type": "water",
+     "size": [
+      10.2,
+      6.2
+     ],
+     "position": [
+      0.3,
+      0.03,
+      -1.6
+     ],
+     "color": "#1f4f5a",
+     "shape": "ellipse",
+     "edge": true
+    },
+    {
+     "id": "fern",
+     "type": "model",
+     "asset": "fern_02",
+     "position": [
+      -3.4,
+      0,
+      0.8
+     ],
+     "sway": {
+      "amount": 0.05,
+      "speed": 1.9
+     }
+    },
+    {
+     "id": "dog",
+     "type": "model",
+     "asset": "animal_dog",
+     "fur": true,
+     "path": {
+      "points": [
+       [
+        5.0,
+        0,
+        6.0
+       ],
+       [
+        3.4,
+        0,
+        4.4
+       ],
+       [
+        1.6,
+        0,
+        3.0
+       ]
+      ],
+      "start": 0.2,
+      "end": 3.6
+     },
+     "actions": [
+      {
+       "clip": "walk",
+       "at": 0
+      },
+      {
+       "clip": "idle",
+       "at": 3.5
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "title",
+     "text": "Thirsty?",
+     "anchor": "top",
+     "at": 0.3,
+     "until": 2.6
+    },
+    {
+     "kind": "tag",
+     "text": "dog",
+     "target": "dog",
+     "style": "pin",
+     "side": "left",
+     "at": 1.0,
+     "until": 4.6,
+     "offset": [
+      0,
+      2.4,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "beat": 2,
+   "start": 5,
+   "end": 9,
+   "floor": false,
+   "transition": {
+    "type": "none"
+   },
+   "camera": {
+    "position": [
+     8.5,
+     7.5,
+     22
+    ],
+    "target": [
+     0.6,
+     0.4,
+     0.2
+    ],
+    "fov": 36,
+    "continue": 1.4,
+    "handheld": 1
+   },
+   "objects": [
+    {
+     "id": "pond",
+     "type": "water",
+     "size": [
+      10.2,
+      6.2
+     ],
+     "position": [
+      0.3,
+      0.03,
+      -1.6
+     ],
+     "color": "#1f4f5a",
+     "shape": "ellipse",
+     "edge": true
+    },
+    {
+     "id": "fern",
+     "type": "model",
+     "asset": "fern_02",
+     "position": [
+      -3.4,
+      0,
+      0.8
+     ],
+     "sway": {
+      "amount": 0.05,
+      "speed": 1.9
+     }
+    },
+    {
+     "id": "dog",
+     "type": "model",
+     "asset": "animal_dog",
+     "fur": true,
+     "position": [
+      1.6,
+      0,
+      3.0
+     ],
+     "rotation": [
+      0,
+      139,
+      0
+     ],
+     "clip": "idle"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "spotlight",
+     "target": "dog",
+     "at": 0.6,
+     "until": 3.6
+    },
+    {
+     "kind": "callout",
+     "text": "Every animal needs water to live",
+     "anchor": "upper",
+     "at": 1.0
+    }
+   ]
+  },
+  {
+   "beat": 3,
+   "start": 9,
+   "end": 14,
+   "floor": false,
+   "transition": {
+    "type": "none"
+   },
+   "camera": {
+    "position": [
+     3.5,
+     4.6,
+     14
+    ],
+    "target": [
+     0.8,
+     0.9,
+     0.8
+    ],
+    "fov": 40,
+    "continue": 1.2,
+    "handheld": 0.6
+   },
+   "objects": [
+    {
+     "id": "pond",
+     "type": "water",
+     "size": [
+      10.2,
+      6.2
+     ],
+     "position": [
+      0.3,
+      0.03,
+      -1.6
+     ],
+     "color": "#1f4f5a",
+     "shape": "ellipse",
+     "edge": true
+    },
+    {
+     "id": "fern",
+     "type": "model",
+     "asset": "fern_02",
+     "position": [
+      -3.4,
+      0,
+      0.8
+     ],
+     "sway": {
+      "amount": 0.05,
+      "speed": 1.9
+     }
+    },
+    {
+     "id": "dog",
+     "type": "model",
+     "asset": "animal_dog",
+     "fur": true,
+     "position": [
+      1.6,
+      0,
+      3.0
+     ],
+     "rotation": [
+      0,
+      139,
+      0
+     ],
+     "clip": "idle"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "quiz",
+     "question": "Why did the dog walk to the pond?",
+     "options": [
+      "To drink water",
+      "To find food",
+      "To go to sleep"
+     ],
+     "answer": 0,
+     "anchor": "top",
+     "at": 0.3,
+     "reveal": 3.6
+    }
+   ]
+  }
+ ]
+}

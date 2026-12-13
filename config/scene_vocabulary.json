@@ -53,7 +53,8 @@
    "tau",
    "e"
   ],
-  "angles": "sin/cos use radians. `rotation` fields are in DEGREES."
+  "angles": "sin/cos use radians. `rotation` fields are in DEGREES.",
+  "word_cues": "Any `at`, `until`, `from`, `start`, `end` or `reveal` (objects, overlays, camera, dof) may be {\"word\": \"tadpole\", \"occurrence\": 1, \"offset\": 0, \"edge\": \"start\"|\"end\"}: the moment the narrator says that word."
  },
  "object_common": {
   "id": "unique string; needed for tags and parent links",
@@ -69,7 +70,11 @@
   "children": "array of objects positioned relative to this one",
   "castShadow": "false to disable",
   "repeat": "integer N: create N copies; inside the copy use ${i} (0..N-1) and ${n} (N) in any string, e.g. position [\"-3+${i}*0.8\",0,0]",
-  "vars": "{name: expression}: extra variables available to this object's expressions only, e.g. {\"X\": \"ts\"}"
+  "vars": "{name: expression}: extra variables available to this object's expressions only, e.g. {\"X\": \"ts\"}",
+  "path": "walk/fly along waypoints: {points: [[x,y,z],...] (2+), start, end (scene seconds) or speed (units/s), ease: inout|linear|in|out, face (default true: turns to face the way it moves; use rotation[1] if the model's front is not +z), closed}. Added to `position`. Pair with a walking clip on animals.",
+  "noGrass": "true: no 3D grass grows under this object (water never has grass)",
+  "notToScale": "true: this object is deliberately not at real size (a diagram); exempt from the size checks. Say \"not to scale\" on screen.",
+  "real_height_m": "for a library model: this individual's real height when it differs from the species default (e.g. a kitten 0.14), so the size check stays accurate"
  },
  "object_types": {
   "group": {
@@ -273,6 +278,71 @@
     "pose": "pose name (humanoid only)",
     "params": "object of prefab parameters, e.g. {\"top\":\"#2b4c7e\",\"turban\":1}; values may be numbers, colours or expressions of t"
    }
+  },
+  "model": {
+   "about": "A real, photo-scanned 3D model from the model library (lab apparatus, instruments, plants, fruit, rocks, household objects). Prefer it over building the same thing from primitives. Its base sits on y = 0 at `position`. For science, set the scene's `units_per_metre` (e.g. 10: 1 unit = 10 cm) and give no height or size, so every model keeps its true real-world proportions.",
+   "fields": {
+    "asset": "model id from the Model library list (exact spelling)",
+    "height": "height in scene units (or use size)",
+    "size": "largest dimension in scene units (default 1)",
+    "clip": "animation clip name, for models that have one (animal_* have idle and walk; cow/horse/zebra also run, walkslow, jump, death; eagle flying; piranha swimming, bite); false to hold still",
+    "clipSpeed": "clip playback speed (default 1)",
+    "real_scale": "scene units per real metre for this model (true size); default: the scene's `units_per_metre`",
+    "sway": "true or {amount, speed}: wind sway for plants and trees; the base stays planted and the top moves most",
+    "fur": "true or {length, density, shells}: real-time fur for animals",
+    "actions": "sequence of clips over the beat instead of one clip: [{\"clip\": \"walk\", \"at\": 0}, {\"clip\": \"idle\", \"at\": 3.2, \"speed\": 1, \"loop\": true}]; neighbours crossfade. Time the switch to when a `path` ends.",
+    "blend": "crossfade seconds between actions (default 0.35)",
+    "tissue": "anatomy models look like living tissue by default (moist, glossy, mottled; bone stays matte). false for a plain textbook look, or {wet, glow, mottle} to tune"
+   }
+  },
+  "planet": {
+   "about": "A real solar-system body with its NASA surface map, real axial tilt and spin direction, atmosphere glow (Earth, Mars) and Saturn's rings. Bodies: sun, mercury, venus, earth, moon, mars, jupiter, saturn, uranus, neptune, pluto. Use the deep_space look and the scene field sky: \"stars\" for a real star background. For true relative sizes set the scene's `km_per_unit` and give no radius.",
+   "fields": {
+    "body": "one of the bodies listed",
+    "radius": "radius in scene units (or omit and use the scene's km_per_unit)",
+    "spin": "visible spin in degrees per second (default 10), always in the body's real direction",
+    "tilt": "override the real axial tilt (degrees)",
+    "atmosphere": "colour, or false to hide",
+    "rings": "false to hide Saturn's rings",
+    "longitude": "the meridian, in degrees east, that faces the camera at the start (e.g. 78 shows India, 0 shows Africa and Europe)"
+   }
+  },
+  "molecule": {
+   "about": "A real molecule in its true atomic geometry (Protein Data Bank, CC0), with CPK element colours and correct bond orders. Available: dna_1bna (B-DNA double helix, 12 base pairs (Drew-Dickerson dodecamer), PDB 1BNA), haemoglobin_4hhb (human deoxyhaemoglobin: four chains with four heme groups, PDB 4HHB), gfp_1ema (green fluorescent protein (a beta barrel), PDB 1EMA), insulin_4ins (insulin hormone, PDB 4INS), chlorophyll_a (chlorophyll a (ligand CLA, ideal coordinates)), glucose (alpha-D-glucose (ligand GLC)), atp (adenosine triphosphate, ATP), heme (heme (iron porphyrin, ligand HEM)), caffeine (caffeine (ligand CFF)), water (water), carbon_dioxide (carbon dioxide), oxygen (oxygen molecule O2), adenine (adenine (DNA base)), thymine (thymine (DNA base)), guanine (guanine (DNA base)), cytosine (cytosine (DNA base)). Spin it with a rotation expression.",
+   "fields": {
+    "molecule": "id from the list",
+    "style": "ball_and_stick (default for small molecules and DNA), spacefill, sticks, ribbon (protein/DNA backbone) or ribbon_and_ligands (default for large proteins: backbone plus hemes and other ligands as atoms)",
+    "size": "largest dimension in scene units (default 2)",
+    "hydrogens": "true to show hydrogen atoms (PDB files usually have none)"
+   }
+  },
+  "water": {
+   "about": "A realistic water surface: moving ripples, reflections of the sky and the scene, sun glints. For ponds, lakes, rivers, the sea and the water cycle. Lies flat at its position.",
+   "fields": {
+    "size": "[width, depth] in scene units",
+    "color": "water colour (default deep blue-green)",
+    "sun": "[x, y, z] direction of the sun for glints",
+    "distortion": "ripple strength (default 4)",
+    "rippleScale": "ripple frequency (default 40; larger = finer ripples)",
+    "speed": "ripple speed (default 0.6)",
+    "shape": "rect (default) or ellipse (a pond fitting size)",
+    "edge": "true or {rocks, wet, rock (asset id, default rock_07), rockSize_m [min,max], spacing, seed}: a natural bank of real rocks and dark wet soil around the water. Use instead of a ring/torus rim.",
+    "reflectivity": "0..1 how strongly the sky is mirrored (default 0.6; ponds are darker than a mirror)"
+   }
+  },
+  "atmosphere": {
+   "about": "Soft atmospheric particles with real motion: rain (streaks), snow (slow fall with sway), steam (rises from `source`, spreads and fades), dust and pollen (float and glint in the light), bubbles (rise in liquid). Use for weather, the water cycle, boiling, breathing out, light in a room.",
+   "fields": {
+    "preset": "rain | snow | steam | dust | pollen | bubbles",
+    "area": "[width, height, depth] of the volume, centred on position (steam and bubbles rise through height)",
+    "source": "[x, y, z] where steam or bubbles start",
+    "count": "number of particles",
+    "size": "particle size in scene units",
+    "color": "colour",
+    "opacity": "0..1",
+    "speed": "motion speed multiplier",
+    "spread": "steam: how wide it spreads"
+   }
   }
  },
  "overlay_kinds": {
@@ -299,7 +369,8 @@
    "about": "Big number with a label.",
    "fields": {
     "value": "string e.g. '9.8 m/s²'",
-    "label": "string"
+    "label": "string",
+    "count": "true: the number counts up from `from` (default 0) to `value` over countSeconds (1.2), keeping its prefix, suffix and decimals. Only for quantities, not years."
    }
   },
   "tag": {
@@ -338,6 +409,24 @@
     "at": "scene seconds",
     "until": "scene seconds"
    }
+  },
+  "quiz": {
+   "about": "A 'pause and think' moment: the question with 2-4 options and a countdown ring; then the right option lights up green (with a tick-tock and a chime). Use once per reel, near the end, on the key idea. Give it at least reveal+2 s on screen.",
+   "fields": {
+    "question": "short question (<= 60 chars)",
+    "options": "2-4 short answers (<= 28 chars each)",
+    "answer": "index (0-based) of the right option",
+    "reveal": "scene second the answer shows (default at + 3)",
+    "size": "font size px (default 46)"
+   }
+  },
+  "spotlight": {
+   "about": "Dims the 3D picture around one object while the narrator talks about it, so the eye goes there. Not a card: it covers nothing.",
+   "fields": {
+    "target": "object id",
+    "dim": "darkness of the rest, 0..1 (default 0.6)",
+    "pad": "size of the clear area relative to the object (default 0.85)"
+   }
   }
  },
  "overlay_common": {
@@ -361,6 +450,22 @@
   "params": "named numbers usable in expressions",
   "floor": "false to hide the look's grid floor; in scenes with a sim block the floor is hidden unless you set it to true, because sim surfaces are drawn instead",
   "transition": "{type:'dip'|'none', duration} for entering this scene",
-  "sim": "Motion simulator (side view in the x-y plane, y up, SI units). Real physics, not animation: results obey Newton's laws, so use it for any motion topic. Fields: gravity [gx,gy] default [0,-9.8]; timeScale (slow motion < 1); start (scene second when it begins); fields {E:[Ex,Ey], B: out-of-screen positive}; nbody {G} (bodies attract each other by inverse-square gravity); bodies [{id, kind:'ball'|'block'|'point'|'ring', m, r (ball radius or block half height), size:[w,h] (block), pos:[x,y], vel:[vx,vy], omega, theta, q (charge), restitution 0..1, drag:{lin, quad}, forces:[{F:[fx,fy], from, to}], torque, I (moment of inertia), pinned, bind (id of a scene object or prefab that becomes the body's picture; otherwise a default ball or box is drawn), color, material, trail:{color,width}, vectors:['v','a','F'] (arrows that follow the body)}]; surfaces [{p1:[x,y], p2:[x,y], mu (friction), e (bounciness), draw (default true), thickness, flip (swap the free side; the free side is to the LEFT of the direction p1 to p2)}]; springs [{a, b, k, L0, c}] (a and b are body ids or [x,y]); joints [{type:'rod'|'rope', a, b, length}] or {type:'pulley', a, b, pulley:[x,y], r (pulley radius), length (rope length without the wrap)}. Balls roll when friction allows; blocks slide flush on surfaces. Everything is computed once per scene, so graphs can plot it with sim(). Start from the recipes below. IMPORTANT: only sim surfaces stop bodies; boxes and other scene objects are just pictures. With gravity and no surfaces a ground at y = 0 is added automatically (set ground:false for free fall in space). Springs (coils), rods, ropes and pulley ropes are DRAWN AUTOMATICALLY between their ends (draw:false to hide, color/width/turns/radius to style); do not draw them again as objects. Anchors given as [x,y] are fixed points: draw a wall, ceiling or pivot there yourself."
+  "sim": "Motion simulator (side view in the x-y plane, y up, SI units). Real physics, not animation: results obey Newton's laws, so use it for any motion topic. Fields: gravity [gx,gy] default [0,-9.8]; timeScale (slow motion < 1); start (scene second when it begins); fields {E:[Ex,Ey], B: out-of-screen positive}; nbody {G} (bodies attract each other by inverse-square gravity); bodies [{id, kind:'ball'|'block'|'point'|'ring', m, r (ball radius or block half height), size:[w,h] (block), pos:[x,y], vel:[vx,vy], omega, theta, q (charge), restitution 0..1, drag:{lin, quad}, forces:[{F:[fx,fy], from, to}], torque, I (moment of inertia), pinned, bind (id of a scene object or prefab that becomes the body's picture; otherwise a default ball or box is drawn), color, material, trail:{color,width}, vectors:['v','a','F'] (arrows that follow the body)}]; surfaces [{p1:[x,y], p2:[x,y], mu (friction), e (bounciness), draw (default true), thickness, flip (swap the free side; the free side is to the LEFT of the direction p1 to p2)}]; springs [{a, b, k, L0, c}] (a and b are body ids or [x,y]); joints [{type:'rod'|'rope', a, b, length}] or {type:'pulley', a, b, pulley:[x,y], r (pulley radius), length (rope length without the wrap)}. Balls roll when friction allows; blocks slide flush on surfaces. Everything is computed once per scene, so graphs can plot it with sim(). Start from the recipes below. IMPORTANT: only sim surfaces stop bodies; boxes and other scene objects are just pictures. With gravity and no surfaces a ground at y = 0 is added automatically (set ground:false for free fall in space). Springs (coils), rods, ropes and pulley ropes are DRAWN AUTOMATICALLY between their ends (draw:false to hide, color/width/turns/radius to style); do not draw them again as objects. Anchors given as [x,y] are fixed points: draw a wall, ceiling or pivot there yourself.",
+  "shafts": "{enabled, strength (0.5), threshold (0.8; lower = more of the sky makes beams), color, sun [x,y,z] (default: the main light)}: sunbeams through gaps in trees, windows and clouds",
+  "fog": "{color, near, far} for linear haze, or {color, density} for physical exponential haze; overrides the look's fog",
+  "dof": "lens blur: {enabled, aperture, maxblur, focus, rack}. focus: an object id, or a rack-focus list [{\"at\": 0, \"target\": \"seed\"}, {\"at\": {\"word\": \"root\"}, \"target\": \"root\"}] that pulls focus from one subject to the next over `rack` seconds (default 0.7).",
+  "grass": "false to turn off the 3D grass of a photographed field, or {radius_m, density, height_m: [min,max], wind} to tune it. On by default in field looks; blades take their colour from the photo.",
+  "notToScaleNote": "false to hide the automatic \"Not to scale\" note that appears when planets/stars in the scene are drawn at sizes that do not match each other",
+  "sim_accuracy": "sim.gravity must be Earth's (9.8) unless sim.world names another body (moon, mars, jupiter, ...); restitution e must be 0..1; a sim.timeScale far from 1 should be called slow motion / sped up on screen"
+ },
+ "camera_fields": {
+  "fit": "list of object ids (or \"all\") to frame automatically: the engine measures them over the beat and places the camera so they fill the frame between the card band and the captions. With fit, position/target are not needed. Options: azimuth, elevation (degrees), orbit (degrees swung over the beat), push (0..0.3 dolly-in), margin (1.1 default), fov.",
+  "continue": "true or seconds (true = 1.2): the beat opens on the previous beat's last camera view and glides into its own, so a cut between two beats in the same set feels like one continuous shot. Only for beats sharing the same set and coordinates.",
+  "handheld": "true or a strength (1 = subtle): a slow, smooth hand-held drift that makes real-world scenes feel filmed. Leave off for diagrams, graphs and space.",
+  "follow": "object id, or {target, mode: 'pan'|'track', offset: [x,y,z], amount: 0..1}: keep a moving subject in shot. pan (default): the camera stays put and turns with it. track: `position` becomes an offset from the subject, so the camera travels alongside (dolly shot). Pair with a `path`.",
+  "exposure": "stops of exposure (number or expression, e.g. \"-0.5 + 0.5*p\" to brighten over the beat), or {auto: true, autoRange: 0.7, bias: 0}: like a real camera, darker when facing a bright sky or the sun, brighter facing darker sky (photographed outdoor looks)."
+ },
+ "reel_fields": {
+  "keywords": "list of the lesson's key terms (e.g. [\"photosynthesis\", \"chlorophyll\"]): coloured in the captions every time they are said. 3-8 terms."
  }
 }

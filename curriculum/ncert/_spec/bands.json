@@ -1,0 +1,61 @@
+{
+  "_note": "One visual and pacing identity per age band, so every reel of a band looks like one series. Reel length stays inside 20-80 s.",
+  "bands": {
+    "A": {
+      "classes": [
+        1,
+        2
+      ],
+      "age": "6 to 8",
+      "duration_sec": 24,
+      "words_per_second": 1.8,
+      "style_anchor": "soft rounded 3D cartoon in the style of a premium children's picture-book animation: warm pastel colours, chunky simple shapes, friendly smooth surfaces, gentle studio lighting, shallow depth of field",
+      "camera_default": "slow steady push-in at child eye level, no cuts",
+      "pace": "one idea, one slow action, lots of calm space; every action repeats once so a child can follow",
+      "narration": "very short sentences of 4 to 7 words, Indian English, warm and playful, one question to the child"
+    },
+    "B": {
+      "classes": [
+        3,
+        4,
+        5
+      ],
+      "age": "8 to 11",
+      "duration_sec": 40,
+      "words_per_second": 2.0,
+      "style_anchor": "bright friendly 3D animated explainer: clean saturated colours, rounded stylised characters and objects, soft cinematic lighting, tidy uncluttered sets, Indian everyday settings",
+      "camera_default": "smooth slow dolly or gentle orbit around one subject, no whip pans",
+      "pace": "hook in the first 3 seconds, one demonstration, one clear result, a closing recap frame",
+      "narration": "short sentences, simple words, one new term at a time, Indian English, curious tone"
+    },
+    "C": {
+      "classes": [
+        6,
+        7,
+        8
+      ],
+      "age": "11 to 14",
+      "duration_sec": 48,
+      "words_per_second": 2.3,
+      "style_anchor": "clean semi-realistic 3D science-explainer look: accurate proportions, soft global illumination, neutral studio backdrop or a realistic everyday Indian setting, crisp edges, subtle colour coding for the key parts",
+      "camera_default": "controlled cinematic move: slow push-in, lateral track or macro close-up, never handheld",
+      "pace": "hook, demonstration, cause and effect, a real-life example, one-line takeaway",
+      "narration": "clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident"
+    },
+    "D": {
+      "classes": [
+        9,
+        10
+      ],
+      "age": "14 to 16",
+      "duration_sec": 64,
+      "words_per_second": 2.5,
+      "style_anchor": "precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside",
+      "camera_default": "deliberate cinematic move that reveals structure: slow orbit, macro push-in, cutaway reveal",
+      "pace": "hook with a real phenomenon, build the model step by step, apply it once, state the rule in one line",
+      "narration": "precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware"
+    }
+  },
+  "maths_rule": "Video and image models draw numerals and symbols badly. Maths visuals therefore use countable real objects, shapes, motion and colour only; any numeral, equation or label is added afterwards as an overlay by the studio compositor (see overlay_hint in each pack).",
+  "science_rule": "No text, labels or captions inside generated frames. Labels, arrows and names are added afterwards as overlays."
+}

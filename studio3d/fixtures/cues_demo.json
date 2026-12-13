@@ -1,0 +1,418 @@
+{
+ "version": 1,
+ "look": "field_real",
+ "layout": "full",
+ "fps": 30,
+ "duration": 12.5,
+ "units_per_metre": 5,
+ "keywords": [
+  "water",
+  "drink"
+ ],
+ "captions": [
+  {
+   "w": "Look",
+   "t0": 0.4,
+   "t1": 0.76
+  },
+  {
+   "w": "closely.",
+   "t0": 0.82,
+   "t1": 1.32
+  },
+  {
+   "w": "A",
+   "t0": 1.63,
+   "t1": 1.89
+  },
+  {
+   "w": "thirsty",
+   "t0": 1.95,
+   "t1": 2.41
+  },
+  {
+   "w": "dog",
+   "t0": 2.47,
+   "t1": 2.8
+  },
+  {
+   "w": "walks",
+   "t0": 2.86,
+   "t1": 3.25
+  },
+  {
+   "w": "to",
+   "t0": 3.31,
+   "t1": 3.6
+  },
+  {
+   "w": "the",
+   "t0": 3.66,
+   "t1": 3.99
+  },
+  {
+   "w": "pond",
+   "t0": 4.05,
+   "t1": 4.41
+  },
+  {
+   "w": "for",
+   "t0": 4.47,
+   "t1": 4.79
+  },
+  {
+   "w": "water.",
+   "t0": 4.85,
+   "t1": 5.28
+  },
+  {
+   "w": "About",
+   "t0": 5.59,
+   "t1": 5.99
+  },
+  {
+   "w": "sixty",
+   "t0": 6.05,
+   "t1": 6.44
+  },
+  {
+   "w": "percent",
+   "t0": 6.5,
+   "t1": 6.97
+  },
+  {
+   "w": "of",
+   "t0": 7.03,
+   "t1": 7.32
+  },
+  {
+   "w": "its",
+   "t0": 7.38,
+   "t1": 7.7
+  },
+  {
+   "w": "body",
+   "t0": 7.76,
+   "t1": 8.12
+  },
+  {
+   "w": "is",
+   "t0": 8.18,
+   "t1": 8.47
+  },
+  {
+   "w": "water,",
+   "t0": 8.53,
+   "t1": 8.96
+  },
+  {
+   "w": "so",
+   "t0": 9.02,
+   "t1": 9.31
+  },
+  {
+   "w": "it",
+   "t0": 9.37,
+   "t1": 9.66
+  },
+  {
+   "w": "must",
+   "t0": 9.72,
+   "t1": 10.08
+  },
+  {
+   "w": "drink",
+   "t0": 10.14,
+   "t1": 10.54
+  },
+  {
+   "w": "every",
+   "t0": 10.6,
+   "t1": 10.99
+  },
+  {
+   "w": "day.",
+   "t0": 11.05,
+   "t1": 11.41
+  }
+ ],
+ "scenes": [
+  {
+   "beat": 1,
+   "start": 0,
+   "end": 6.0,
+   "floor": false,
+   "camera": {
+    "position": [
+     9,
+     3.2,
+     15
+    ],
+    "target": [
+     1.5,
+     1.0,
+     2.0
+    ],
+    "fov": 34,
+    "handheld": 0.8,
+    "follow": {
+     "target": "dog",
+     "amount": 0.75
+    }
+   },
+   "dof": {
+    "enabled": true,
+    "aperture": 0.0012,
+    "maxblur": 0.01,
+    "focus": [
+     {
+      "at": 0,
+      "target": "fern"
+     },
+     {
+      "at": {
+       "word": "dog"
+      },
+      "target": "dog"
+     }
+    ]
+   },
+   "objects": [
+    {
+     "id": "pond",
+     "type": "water",
+     "size": [
+      10.2,
+      6.2
+     ],
+     "position": [
+      0.3,
+      0.03,
+      -1.6
+     ],
+     "color": "#1f4f5a",
+     "shape": "ellipse"
+    },
+    {
+     "id": "rim",
+     "type": "torus",
+     "radius": 3.7,
+     "tube": 0.32,
+     "scale": [
+      1.4,
+      0.85,
+      1
+     ],
+     "rotation": [
+      90,
+      0,
+      0
+     ],
+     "position": [
+      0.3,
+      0.06,
+      -1.6
+     ],
+     "material": {
+      "texture": "rock",
+      "tile": 0.8,
+      "color": "#a49c90"
+     }
+    },
+    {
+     "id": "fern",
+     "type": "model",
+     "asset": "fern_02",
+     "position": [
+      4.2,
+      0,
+      8.6
+     ],
+     "sway": {
+      "amount": 0.05,
+      "speed": 1.9
+     }
+    },
+    {
+     "id": "dog",
+     "type": "model",
+     "asset": "animal_dog",
+     "fur": true,
+     "path": {
+      "points": [
+       [
+        5.6,
+        0,
+        4.4
+       ],
+       [
+        3.9,
+        0,
+        4.0
+       ],
+       [
+        2.2,
+        0,
+        3.2
+       ]
+      ],
+      "start": {
+       "word": "walks"
+      },
+      "end": {
+       "word": "water"
+      }
+     },
+     "actions": [
+      {
+       "clip": "idle",
+       "at": 0
+      },
+      {
+       "clip": "walk",
+       "at": {
+        "word": "walks"
+       }
+      },
+      {
+       "clip": "idle",
+       "at": {
+        "word": "water",
+        "edge": "end"
+       }
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "title",
+     "text": "Thirsty?",
+     "anchor": "top",
+     "at": 0.3,
+     "until": 2.2
+    }
+   ]
+  },
+  {
+   "beat": 2,
+   "start": 6.0,
+   "end": 12.5,
+   "floor": false,
+   "transition": {
+    "type": "none"
+   },
+   "camera": {
+    "position": [
+     5.5,
+     3.4,
+     12
+    ],
+    "target": [
+     1.4,
+     0.8,
+     2.2
+    ],
+    "fov": 36,
+    "continue": 1.2,
+    "handheld": 0.8
+   },
+   "objects": [
+    {
+     "id": "pond",
+     "type": "water",
+     "size": [
+      10.2,
+      6.2
+     ],
+     "position": [
+      0.3,
+      0.03,
+      -1.6
+     ],
+     "color": "#1f4f5a",
+     "shape": "ellipse"
+    },
+    {
+     "id": "rim",
+     "type": "torus",
+     "radius": 3.7,
+     "tube": 0.32,
+     "scale": [
+      1.4,
+      0.85,
+      1
+     ],
+     "rotation": [
+      90,
+      0,
+      0
+     ],
+     "position": [
+      0.3,
+      0.06,
+      -1.6
+     ],
+     "material": {
+      "texture": "rock",
+      "tile": 0.8,
+      "color": "#a49c90"
+     }
+    },
+    {
+     "id": "fern",
+     "type": "model",
+     "asset": "fern_02",
+     "position": [
+      4.2,
+      0,
+      8.6
+     ],
+     "sway": {
+      "amount": 0.05,
+      "speed": 1.9
+     }
+    },
+    {
+     "id": "dog",
+     "type": "model",
+     "asset": "animal_dog",
+     "fur": true,
+     "position": [
+      2.2,
+      0,
+      3.2
+     ],
+     "rotation": [
+      0,
+      153,
+      0
+     ],
+     "clip": "idle"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "stat",
+     "value": "60%",
+     "label": "of a dog's body is water",
+     "count": true,
+     "anchor": "upper",
+     "at": {
+      "word": "sixty"
+     }
+    },
+    {
+     "kind": "spotlight",
+     "target": "dog",
+     "at": {
+      "word": "sixty"
+     },
+     "until": {
+      "word": "drink"
+     }
+    }
+   ]
+  }
+ ]
+}

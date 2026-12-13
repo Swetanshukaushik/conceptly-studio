@@ -1,0 +1,2255 @@
+{
+ "title": "Finding North By Night",
+ "look": "deep_space",
+ "layout": "full",
+ "narrator": false,
+ "scenes": {
+  "1": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0.0,0.0,smooth(0,1,p))",
+     "mix(2.1999999999999997,2.1999999999999997,smooth(0,1,p))",
+     "mix(23.62,22.2028,smooth(0,1,p))"
+    ],
+    "target": [
+     0.0,
+     2.1999999999999997,
+     -6
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "hills",
+     "type": "box",
+     "size": [
+      40,
+      3,
+      2
+     ],
+     "bevel": 0,
+     "material": {
+      "color": "#05070c",
+      "roughness": 1
+     },
+     "position": [
+      0,
+      -2.9,
+      -3
+     ]
+    },
+    {
+     "id": "person",
+     "type": "prop",
+     "prefab": "humanoid",
+     "pose": "point",
+     "position": [
+      -0.6,
+      -1.4,
+      -1.2
+     ],
+     "params": {
+      "top": "#1d2533"
+     }
+    },
+    {
+     "id": "alkaid",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      -2.6,
+      0.2,
+      -6
+     ]
+    },
+    {
+     "id": "alkaid_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      -2.6,
+      0.2,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "mizar",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      -1.75,
+      0.55,
+      -6
+     ]
+    },
+    {
+     "id": "mizar_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      -1.75,
+      0.55,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "alioth",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      -0.95,
+      0.5,
+      -6
+     ]
+    },
+    {
+     "id": "alioth_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      -0.95,
+      0.5,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "megrez",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      -0.05,
+      0.32,
+      -6
+     ]
+    },
+    {
+     "id": "megrez_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      -0.05,
+      0.32,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "phecda",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      0.12,
+      -0.45,
+      -6
+     ]
+    },
+    {
+     "id": "phecda_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      0.12,
+      -0.45,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "merak",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      1.2,
+      -0.55,
+      -6
+     ]
+    },
+    {
+     "id": "merak_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      1.2,
+      -0.55,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "dubhe",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      1.15,
+      0.35,
+      -6
+     ]
+    },
+    {
+     "id": "dubhe_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      1.15,
+      0.35,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "title",
+     "text": "Finding North By Night",
+     "anchor": "top",
+     "at": 0.2,
+     "until": 5.0
+    }
+   ],
+   "sky": "stars",
+   "skyIntensity": 0.7
+  },
+  "2": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0.0,0.0,smooth(0,1,p))",
+     "mix(2.1999999999999997,2.1999999999999997,smooth(0,1,p))",
+     "mix(23.62,22.2028,smooth(0,1,p))"
+    ],
+    "target": [
+     0.0,
+     2.1999999999999997,
+     -6
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "alkaid",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      -2.6,
+      0.2,
+      -6
+     ]
+    },
+    {
+     "id": "alkaid_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      -2.6,
+      0.2,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "mizar",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      -1.75,
+      0.55,
+      -6
+     ]
+    },
+    {
+     "id": "mizar_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      -1.75,
+      0.55,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "alioth",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      -0.95,
+      0.5,
+      -6
+     ]
+    },
+    {
+     "id": "alioth_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      -0.95,
+      0.5,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "megrez",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      -0.05,
+      0.32,
+      -6
+     ]
+    },
+    {
+     "id": "megrez_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      -0.05,
+      0.32,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "phecda",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      0.12,
+      -0.45,
+      -6
+     ]
+    },
+    {
+     "id": "phecda_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      0.12,
+      -0.45,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "merak",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      1.2,
+      -0.55,
+      -6
+     ]
+    },
+    {
+     "id": "merak_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      1.2,
+      -0.55,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "dubhe",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      1.15,
+      0.35,
+      -6
+     ]
+    },
+    {
+     "id": "dubhe_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      1.15,
+      0.35,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "lines",
+     "type": "curve",
+     "points": [
+      [
+       -2.6,
+       0.2,
+       -6
+      ],
+      [
+       -1.75,
+       0.55,
+       -6
+      ],
+      [
+       -0.95,
+       0.5,
+       -6
+      ],
+      [
+       -0.05,
+       0.32,
+       -6
+      ],
+      [
+       0.12,
+       -0.45,
+       -6
+      ],
+      [
+       1.2,
+       -0.55,
+       -6
+      ],
+      [
+       1.15,
+       0.35,
+       -6
+      ],
+      [
+       -0.05,
+       0.32,
+       -6
+      ]
+     ],
+     "color": "#7fb0ff",
+     "width": 3,
+     "draw": "clamp(t/2.5,0,1)"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "The Big Dipper: seven stars",
+     "anchor": "upper",
+     "at": 0.4,
+     "until": 4.0
+    }
+   ],
+   "sky": "stars",
+   "skyIntensity": 0.6
+  },
+  "3": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0.0,0.0,smooth(0,1,p))",
+     "mix(2.1999999999999997,2.1999999999999997,smooth(0,1,p))",
+     "mix(23.62,22.2028,smooth(0,1,p))"
+    ],
+    "target": [
+     0.0,
+     2.1999999999999997,
+     -6
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "alkaid",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      -2.6,
+      0.2,
+      -6
+     ]
+    },
+    {
+     "id": "alkaid_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      -2.6,
+      0.2,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "mizar",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      -1.75,
+      0.55,
+      -6
+     ]
+    },
+    {
+     "id": "mizar_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      -1.75,
+      0.55,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "alioth",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      -0.95,
+      0.5,
+      -6
+     ]
+    },
+    {
+     "id": "alioth_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      -0.95,
+      0.5,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "megrez",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      -0.05,
+      0.32,
+      -6
+     ]
+    },
+    {
+     "id": "megrez_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      -0.05,
+      0.32,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "phecda",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      0.12,
+      -0.45,
+      -6
+     ]
+    },
+    {
+     "id": "phecda_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      0.12,
+      -0.45,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "merak",
+     "type": "glow",
+     "color": "#ffe6a8",
+     "size": 0.85,
+     "position": [
+      1.2,
+      -0.55,
+      -6
+     ]
+    },
+    {
+     "id": "merak_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      1.2,
+      -0.55,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "dubhe",
+     "type": "glow",
+     "color": "#ffe6a8",
+     "size": 0.85,
+     "position": [
+      1.15,
+      0.35,
+      -6
+     ]
+    },
+    {
+     "id": "dubhe_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      1.15,
+      0.35,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "lines",
+     "type": "curve",
+     "points": [
+      [
+       -2.6,
+       0.2,
+       -6
+      ],
+      [
+       -1.75,
+       0.55,
+       -6
+      ],
+      [
+       -0.95,
+       0.5,
+       -6
+      ],
+      [
+       -0.05,
+       0.32,
+       -6
+      ],
+      [
+       0.12,
+       -0.45,
+       -6
+      ],
+      [
+       1.2,
+       -0.55,
+       -6
+      ],
+      [
+       1.15,
+       0.35,
+       -6
+      ],
+      [
+       -0.05,
+       0.32,
+       -6
+      ]
+     ],
+     "color": "#7fb0ff",
+     "width": 3,
+     "draw": "1"
+    },
+    {
+     "id": "pointer",
+     "type": "curve",
+     "points": [
+      [
+       1.2,
+       -0.55,
+       -6
+      ],
+      [
+       0.8999999999999997,
+       4.85,
+       -6
+      ]
+     ],
+     "color": "#ffd166",
+     "width": 3,
+     "draw": "clamp((t-1.0)/3.0,0,0.2)"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "tag",
+     "target": "dubhe",
+     "text": "pointer stars",
+     "style": "pin",
+     "side": "right",
+     "at": 0.5,
+     "until": 4.4
+    }
+   ],
+   "sky": "stars",
+   "skyIntensity": 0.6
+  },
+  "4": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0.0,0.0,smooth(0,1,p))",
+     "mix(2.1999999999999997,2.1999999999999997,smooth(0,1,p))",
+     "mix(23.62,22.2028,smooth(0,1,p))"
+    ],
+    "target": [
+     0.0,
+     2.1999999999999997,
+     -6
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "alkaid",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      -2.6,
+      0.2,
+      -6
+     ]
+    },
+    {
+     "id": "alkaid_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      -2.6,
+      0.2,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "mizar",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      -1.75,
+      0.55,
+      -6
+     ]
+    },
+    {
+     "id": "mizar_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      -1.75,
+      0.55,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "alioth",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      -0.95,
+      0.5,
+      -6
+     ]
+    },
+    {
+     "id": "alioth_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      -0.95,
+      0.5,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "megrez",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      -0.05,
+      0.32,
+      -6
+     ]
+    },
+    {
+     "id": "megrez_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      -0.05,
+      0.32,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "phecda",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      0.12,
+      -0.45,
+      -6
+     ]
+    },
+    {
+     "id": "phecda_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      0.12,
+      -0.45,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "merak",
+     "type": "glow",
+     "color": "#ffe6a8",
+     "size": 0.85,
+     "position": [
+      1.2,
+      -0.55,
+      -6
+     ]
+    },
+    {
+     "id": "merak_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      1.2,
+      -0.55,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "dubhe",
+     "type": "glow",
+     "color": "#ffe6a8",
+     "size": 0.85,
+     "position": [
+      1.15,
+      0.35,
+      -6
+     ]
+    },
+    {
+     "id": "dubhe_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      1.15,
+      0.35,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "lines",
+     "type": "curve",
+     "points": [
+      [
+       -2.6,
+       0.2,
+       -6
+      ],
+      [
+       -1.75,
+       0.55,
+       -6
+      ],
+      [
+       -0.95,
+       0.5,
+       -6
+      ],
+      [
+       -0.05,
+       0.32,
+       -6
+      ],
+      [
+       0.12,
+       -0.45,
+       -6
+      ],
+      [
+       1.2,
+       -0.55,
+       -6
+      ],
+      [
+       1.15,
+       0.35,
+       -6
+      ],
+      [
+       -0.05,
+       0.32,
+       -6
+      ]
+     ],
+     "color": "#7fb0ff",
+     "width": 3,
+     "draw": "1"
+    },
+    {
+     "id": "pointer",
+     "type": "curve",
+     "points": [
+      [
+       1.2,
+       -0.55,
+       -6
+      ],
+      [
+       0.8999999999999997,
+       4.85,
+       -6
+      ]
+     ],
+     "color": "#ffd166",
+     "width": 3,
+     "draw": "clamp(t/2.6,0,1)"
+    },
+    {
+     "id": "polaris",
+     "type": "glow",
+     "color": "#fff7d6",
+     "size": 1.0,
+     "position": [
+      0.8999999999999997,
+      4.85,
+      -6
+     ]
+    },
+    {
+     "id": "polaris_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      0.8999999999999997,
+      4.85,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "About five gaps up",
+     "anchor": "upper",
+     "at": 0.4,
+     "until": 3.6
+    }
+   ],
+   "sky": "stars",
+   "skyIntensity": 0.6
+  },
+  "5": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0.0,0.0,smooth(0,1,p))",
+     "mix(2.1999999999999997,2.1999999999999997,smooth(0,1,p))",
+     "mix(23.62,22.2028,smooth(0,1,p))"
+    ],
+    "target": [
+     0.0,
+     2.1999999999999997,
+     -6
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "alkaid",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      -2.6,
+      0.2,
+      -6
+     ]
+    },
+    {
+     "id": "alkaid_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      -2.6,
+      0.2,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "mizar",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      -1.75,
+      0.55,
+      -6
+     ]
+    },
+    {
+     "id": "mizar_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      -1.75,
+      0.55,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "alioth",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      -0.95,
+      0.5,
+      -6
+     ]
+    },
+    {
+     "id": "alioth_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      -0.95,
+      0.5,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "megrez",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      -0.05,
+      0.32,
+      -6
+     ]
+    },
+    {
+     "id": "megrez_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      -0.05,
+      0.32,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "phecda",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      0.12,
+      -0.45,
+      -6
+     ]
+    },
+    {
+     "id": "phecda_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      0.12,
+      -0.45,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "merak",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      1.2,
+      -0.55,
+      -6
+     ]
+    },
+    {
+     "id": "merak_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      1.2,
+      -0.55,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "dubhe",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      1.15,
+      0.35,
+      -6
+     ]
+    },
+    {
+     "id": "dubhe_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      1.15,
+      0.35,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "lines",
+     "type": "curve",
+     "points": [
+      [
+       -2.6,
+       0.2,
+       -6
+      ],
+      [
+       -1.75,
+       0.55,
+       -6
+      ],
+      [
+       -0.95,
+       0.5,
+       -6
+      ],
+      [
+       -0.05,
+       0.32,
+       -6
+      ],
+      [
+       0.12,
+       -0.45,
+       -6
+      ],
+      [
+       1.2,
+       -0.55,
+       -6
+      ],
+      [
+       1.15,
+       0.35,
+       -6
+      ],
+      [
+       -0.05,
+       0.32,
+       -6
+      ]
+     ],
+     "color": "#7fb0ff",
+     "width": 3,
+     "draw": "1"
+    },
+    {
+     "id": "pointer",
+     "type": "curve",
+     "points": [
+      [
+       1.2,
+       -0.55,
+       -6
+      ],
+      [
+       0.8999999999999997,
+       4.85,
+       -6
+      ]
+     ],
+     "color": "#ffd166",
+     "width": 3,
+     "draw": "1"
+    },
+    {
+     "id": "polaris",
+     "type": "glow",
+     "color": "#fff7d6",
+     "size": 1.0,
+     "position": [
+      0.8999999999999997,
+      4.85,
+      -6
+     ]
+    },
+    {
+     "id": "polaris_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      0.8999999999999997,
+      4.85,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "tag",
+     "target": "polaris",
+     "text": "Pole Star: north",
+     "style": "pin",
+     "side": "left",
+     "at": 0.4,
+     "until": 4.2
+    }
+   ],
+   "sky": "stars",
+   "skyIntensity": 0.6
+  },
+  "6": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0.0,0.0,smooth(0,1,p))",
+     "mix(2.1999999999999997,2.1999999999999997,smooth(0,1,p))",
+     "mix(23.62,22.2028,smooth(0,1,p))"
+    ],
+    "target": [
+     0.0,
+     2.1999999999999997,
+     -6
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "sky",
+     "type": "group",
+     "position": [
+      0.8999999999999997,
+      4.85,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "t*14"
+     ],
+     "children": [
+      {
+       "id": "alkaid",
+       "type": "glow",
+       "color": "#eaf2ff",
+       "size": 0.5,
+       "position": [
+        -3.5,
+        -4.6499999999999995,
+        -6
+       ]
+      },
+      {
+       "id": "alkaid_c",
+       "type": "sphere",
+       "radius": 0.05,
+       "position": [
+        -3.5,
+        -4.6499999999999995,
+        -6
+       ],
+       "material": {
+        "color": "#ffffff",
+        "emissive": "#ffffff",
+        "emissiveIntensity": 3
+       }
+      },
+      {
+       "id": "mizar",
+       "type": "glow",
+       "color": "#eaf2ff",
+       "size": 0.5,
+       "position": [
+        -2.6499999999999995,
+        -4.3,
+        -6
+       ]
+      },
+      {
+       "id": "mizar_c",
+       "type": "sphere",
+       "radius": 0.05,
+       "position": [
+        -2.6499999999999995,
+        -4.3,
+        -6
+       ],
+       "material": {
+        "color": "#ffffff",
+        "emissive": "#ffffff",
+        "emissiveIntensity": 3
+       }
+      },
+      {
+       "id": "alioth",
+       "type": "glow",
+       "color": "#eaf2ff",
+       "size": 0.5,
+       "position": [
+        -1.8499999999999996,
+        -4.35,
+        -6
+       ]
+      },
+      {
+       "id": "alioth_c",
+       "type": "sphere",
+       "radius": 0.05,
+       "position": [
+        -1.8499999999999996,
+        -4.35,
+        -6
+       ],
+       "material": {
+        "color": "#ffffff",
+        "emissive": "#ffffff",
+        "emissiveIntensity": 3
+       }
+      },
+      {
+       "id": "megrez",
+       "type": "glow",
+       "color": "#eaf2ff",
+       "size": 0.5,
+       "position": [
+        -0.9499999999999997,
+        -4.529999999999999,
+        -6
+       ]
+      },
+      {
+       "id": "megrez_c",
+       "type": "sphere",
+       "radius": 0.05,
+       "position": [
+        -0.9499999999999997,
+        -4.529999999999999,
+        -6
+       ],
+       "material": {
+        "color": "#ffffff",
+        "emissive": "#ffffff",
+        "emissiveIntensity": 3
+       }
+      },
+      {
+       "id": "phecda",
+       "type": "glow",
+       "color": "#eaf2ff",
+       "size": 0.5,
+       "position": [
+        -0.7799999999999997,
+        -5.3,
+        -6
+       ]
+      },
+      {
+       "id": "phecda_c",
+       "type": "sphere",
+       "radius": 0.05,
+       "position": [
+        -0.7799999999999997,
+        -5.3,
+        -6
+       ],
+       "material": {
+        "color": "#ffffff",
+        "emissive": "#ffffff",
+        "emissiveIntensity": 3
+       }
+      },
+      {
+       "id": "merak",
+       "type": "glow",
+       "color": "#eaf2ff",
+       "size": 0.5,
+       "position": [
+        0.30000000000000027,
+        -5.3999999999999995,
+        -6
+       ]
+      },
+      {
+       "id": "merak_c",
+       "type": "sphere",
+       "radius": 0.05,
+       "position": [
+        0.30000000000000027,
+        -5.3999999999999995,
+        -6
+       ],
+       "material": {
+        "color": "#ffffff",
+        "emissive": "#ffffff",
+        "emissiveIntensity": 3
+       }
+      },
+      {
+       "id": "dubhe",
+       "type": "glow",
+       "color": "#eaf2ff",
+       "size": 0.5,
+       "position": [
+        0.2500000000000002,
+        -4.5,
+        -6
+       ]
+      },
+      {
+       "id": "dubhe_c",
+       "type": "sphere",
+       "radius": 0.05,
+       "position": [
+        0.2500000000000002,
+        -4.5,
+        -6
+       ],
+       "material": {
+        "color": "#ffffff",
+        "emissive": "#ffffff",
+        "emissiveIntensity": 3
+       }
+      }
+     ]
+    },
+    {
+     "id": "polaris",
+     "type": "glow",
+     "color": "#fff7d6",
+     "size": 1.0,
+     "position": [
+      0.8999999999999997,
+      4.85,
+      -6
+     ]
+    },
+    {
+     "id": "polaris_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      0.8999999999999997,
+      4.85,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "The other stars circle it",
+     "anchor": "upper",
+     "at": 0.4,
+     "until": 3.6
+    }
+   ],
+   "sky": "stars",
+   "skyIntensity": 0.6
+  },
+  "7": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0.0,0.0,smooth(0,1,p))",
+     "mix(2.1999999999999997,2.1999999999999997,smooth(0,1,p))",
+     "mix(23.62,22.2028,smooth(0,1,p))"
+    ],
+    "target": [
+     0.0,
+     2.1999999999999997,
+     -6
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "alkaid",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      -2.6,
+      0.2,
+      -6
+     ]
+    },
+    {
+     "id": "alkaid_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      -2.6,
+      0.2,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "mizar",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      -1.75,
+      0.55,
+      -6
+     ]
+    },
+    {
+     "id": "mizar_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      -1.75,
+      0.55,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "alioth",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      -0.95,
+      0.5,
+      -6
+     ]
+    },
+    {
+     "id": "alioth_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      -0.95,
+      0.5,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "megrez",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      -0.05,
+      0.32,
+      -6
+     ]
+    },
+    {
+     "id": "megrez_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      -0.05,
+      0.32,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "phecda",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      0.12,
+      -0.45,
+      -6
+     ]
+    },
+    {
+     "id": "phecda_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      0.12,
+      -0.45,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "merak",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      1.2,
+      -0.55,
+      -6
+     ]
+    },
+    {
+     "id": "merak_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      1.2,
+      -0.55,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "dubhe",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      1.15,
+      0.35,
+      -6
+     ]
+    },
+    {
+     "id": "dubhe_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      1.15,
+      0.35,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "lines",
+     "type": "curve",
+     "points": [
+      [
+       -2.6,
+       0.2,
+       -6
+      ],
+      [
+       -1.75,
+       0.55,
+       -6
+      ],
+      [
+       -0.95,
+       0.5,
+       -6
+      ],
+      [
+       -0.05,
+       0.32,
+       -6
+      ],
+      [
+       0.12,
+       -0.45,
+       -6
+      ],
+      [
+       1.2,
+       -0.55,
+       -6
+      ],
+      [
+       1.15,
+       0.35,
+       -6
+      ],
+      [
+       -0.05,
+       0.32,
+       -6
+      ]
+     ],
+     "color": "#7fb0ff",
+     "width": 3,
+     "draw": "1"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "A star pattern is a constellation",
+     "anchor": "upper",
+     "at": 0.4,
+     "until": 3.8
+    }
+   ],
+   "sky": "stars",
+   "skyIntensity": 0.6
+  },
+  "8": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0.0,0.0,smooth(0,1,p))",
+     "mix(2.1999999999999997,2.1999999999999997,smooth(0,1,p))",
+     "mix(23.62,22.2028,smooth(0,1,p))"
+    ],
+    "target": [
+     0.0,
+     2.1999999999999997,
+     -6
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "hills",
+     "type": "box",
+     "size": [
+      40,
+      3,
+      2
+     ],
+     "bevel": 0,
+     "material": {
+      "color": "#05070c",
+      "roughness": 1
+     },
+     "position": [
+      0,
+      -2.9,
+      -3
+     ]
+    },
+    {
+     "id": "person",
+     "type": "prop",
+     "prefab": "humanoid",
+     "pose": "point",
+     "position": [
+      -0.6,
+      -1.4,
+      -1.2
+     ],
+     "params": {
+      "top": "#1d2533"
+     }
+    },
+    {
+     "id": "alkaid",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      -2.6,
+      0.2,
+      -6
+     ]
+    },
+    {
+     "id": "alkaid_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      -2.6,
+      0.2,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "mizar",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      -1.75,
+      0.55,
+      -6
+     ]
+    },
+    {
+     "id": "mizar_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      -1.75,
+      0.55,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "alioth",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      -0.95,
+      0.5,
+      -6
+     ]
+    },
+    {
+     "id": "alioth_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      -0.95,
+      0.5,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "megrez",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      -0.05,
+      0.32,
+      -6
+     ]
+    },
+    {
+     "id": "megrez_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      -0.05,
+      0.32,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "phecda",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      0.12,
+      -0.45,
+      -6
+     ]
+    },
+    {
+     "id": "phecda_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      0.12,
+      -0.45,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "merak",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      1.2,
+      -0.55,
+      -6
+     ]
+    },
+    {
+     "id": "merak_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      1.2,
+      -0.55,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "dubhe",
+     "type": "glow",
+     "color": "#eaf2ff",
+     "size": 0.5,
+     "position": [
+      1.15,
+      0.35,
+      -6
+     ]
+    },
+    {
+     "id": "dubhe_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      1.15,
+      0.35,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    },
+    {
+     "id": "lines",
+     "type": "curve",
+     "points": [
+      [
+       -2.6,
+       0.2,
+       -6
+      ],
+      [
+       -1.75,
+       0.55,
+       -6
+      ],
+      [
+       -0.95,
+       0.5,
+       -6
+      ],
+      [
+       -0.05,
+       0.32,
+       -6
+      ],
+      [
+       0.12,
+       -0.45,
+       -6
+      ],
+      [
+       1.2,
+       -0.55,
+       -6
+      ],
+      [
+       1.15,
+       0.35,
+       -6
+      ],
+      [
+       -0.05,
+       0.32,
+       -6
+      ]
+     ],
+     "color": "#7fb0ff",
+     "width": 3,
+     "draw": "1"
+    },
+    {
+     "id": "pointer",
+     "type": "curve",
+     "points": [
+      [
+       1.2,
+       -0.55,
+       -6
+      ],
+      [
+       0.8999999999999997,
+       4.85,
+       -6
+      ]
+     ],
+     "color": "#ffd166",
+     "width": 3,
+     "draw": "1"
+    },
+    {
+     "id": "polaris",
+     "type": "glow",
+     "color": "#fff7d6",
+     "size": 1.0,
+     "position": [
+      0.8999999999999997,
+      4.85,
+      -6
+     ]
+    },
+    {
+     "id": "polaris_c",
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      0.8999999999999997,
+      4.85,
+      -6
+     ],
+     "material": {
+      "color": "#ffffff",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 3
+     }
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "sticker",
+     "text": "Try the quiz!",
+     "anchor": "upper",
+     "at": 2.8
+    }
+   ],
+   "sky": "stars",
+   "skyIntensity": 0.7
+  }
+ }
+}

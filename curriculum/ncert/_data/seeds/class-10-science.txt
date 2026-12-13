@@ -1,0 +1,53 @@
+# Class 10 Science (rationalised edition, 13 chapters). Topics are authored from the chapter titles and standard content; check against the printed chapter.
+[1]
+- Signs Of A Chemical Reaction | A chemical reaction can show a colour change, gas, precipitate or temperature change. | Magnesium ribbon burns with a dazzling white flame > a precipitate clouds a clear solution > a flask feels warm
+- Combination, Decomposition And Displacement | Reactions can join substances, break one down, or let a more reactive element take the place of a less reactive one. | Two elements combine into one compound > a compound is heated and splits into parts > an iron nail in copper sulphate turns reddish brown
+- Oxidation, Reduction And Corrosion | Oxidation adds oxygen or removes hydrogen, and corrosion and rancidity are everyday oxidations. | An iron gate slowly rusts > a cut apple turns brown > old oily food goes bad
+[2]
+- The pH Scale | The pH scale measures how acidic or basic a solution is, with 7 neutral. | A strip dips into lemon juice, water and soap solution > each strip changes colour > a colour bar from red through green to purple appears
+- Neutralisation And Salts | An acid and a base react to form a salt and water. | Hydrochloric acid and sodium hydroxide are mixed > the indicator colour shifts to neutral > white crystals of salt form on drying
+- Salts In Daily Life | Baking soda, washing soda, bleaching powder and plaster of Paris are useful salts. | A cake rises with baking soda > a cloth is cleaned with washing soda > a broken arm is set in a plaster cast
+[3]
+- Properties Of Metals And Non-Metals | Metals are lustrous, malleable, ductile and conduct electricity, while non-metals are dull and brittle. | A shiny metal sheet is hammered > a wire is drawn > a brittle yellow non-metal crumbles
+- Reactivity Series | Metals differ in reactivity, and a more reactive metal displaces a less reactive one from solution. | Sodium fizzes in water > iron reacts slowly > a bar of gold stays untouched
+- Corrosion And Alloys | Rusting damages iron, and alloys such as steel and brass improve properties. | A rusting iron bridge > a shiny steel spoon > a brass tap
+[4]
+- Why Carbon Forms So Many Compounds | Carbon forms four covalent bonds and can link in long chains. | A carbon atom with four hooks > hooks join hydrogen atoms into methane > chains grow into long molecules
+- Saturated And Unsaturated Hydrocarbons | Alkanes have single bonds and alkenes and alkynes have double and triple bonds. | A chain of single links > a chain with a double link > a chain with a triple link
+- Soaps And How They Clean | Soap molecules surround oily dirt and lift it off in water. | An oily patch on cloth > soap molecules gather around it > rinse water carries the dirt away
+[5]
+- Photosynthesis | Plants use sunlight, carbon dioxide and water to make glucose and oxygen in chloroplasts. | Sunlight hits a leaf > carbon dioxide and water enter chloroplasts > glucose forms and oxygen leaves
+- The Human Digestive System | Food is digested by enzymes along the alimentary canal and absorbed in the small intestine. | A meal passes mouth, food pipe, stomach, small intestine > enzymes break it into small molecules > villi absorb nutrients
+- The Heart And Double Circulation | Blood passes through the heart twice in each circuit, sending oxygen-rich and oxygen-poor blood separately. | A heart with four chambers pumps > red blood goes to the body > blue blood goes to the lungs
+[6]
+- The Reflex Arc | A reflex is a quick automatic response, passing from the receptor through the spinal cord to a muscle. | A hand touches a hot object > a signal races up a nerve to the spinal cord > the hand pulls back before the brain reacts
+- Plant Hormones And Tropisms | Plant hormones such as auxin make stems bend towards light and roots grow down. | A seedling bends toward a lamp > the shaded side elongates > a root grows downward
+- Hormones In Animals | Hormones such as insulin and adrenaline are released into the blood and control body processes. | A glowing gland releases dots into the blood > blood sugar rises and falls > a scared person's heart races
+[7]
+- Binary Fission And Budding | Simple organisms reproduce asexually by splitting in two or by budding. | An amoeba stretches and splits > a yeast cell grows a bud > a hydra grows a bud
+- Reproduction In Flowers | Pollination carries pollen to the stigma and fertilisation leads to seeds and fruit. | A butterfly carries pollen to a flower > a pollen tube grows > a fruit swells with seeds
+- The Human Reproductive Systems | The male and female systems make gametes and support the development of an embryo. | Stylised outlines of the two systems > gametes meet > a zygote begins to divide
+[8]
+- Mendel's Pea Experiments | Mendel crossed pea plants and found traits pass on in fixed patterns. | Tall and short pea plants are crossed > all offspring are tall > the next generation shows a three-to-one ratio
+- Dominant And Recessive Traits | A dominant allele shows in a hybrid and a recessive one shows only when both copies are recessive. | Two coloured genes pair up > one hides the other > a recessive trait appears in the next generation
+- Sex Determination | In humans the father's X or Y chromosome decides the baby's sex. | A cell shows XX and XY chromosomes > a sperm with X or Y reaches the egg > the baby's sex is decided
+[9]
+- Mirrors And Image Formation | Concave and convex mirrors form different images depending on the object's position. | A beam of parallel rays hits a concave mirror and meets at a point > a candle moves closer and the image changes > a convex mirror shrinks the image
+- Refraction Of Light | Light bends when it passes from one medium to another, and the glass slab shifts the ray sideways. | A ray enters a glass slab and bends > leaves parallel but shifted > a pencil in water looks bent
+- Images By Convex Lenses | A convex lens forms real or virtual images depending on how far the object is. | A candle at different distances from a lens > a clear image forms on a screen > a very close object makes a magnified virtual image
+[10]
+- How The Eye Forms An Image | The lens focuses light onto the retina, and the ciliary muscles change its curvature. | Light enters through the pupil > the lens thickens for near and thins for far > an image forms on the retina
+- Myopia And Hypermetropia | Short sight and long sight are corrected with concave and convex lenses. | A far object blurs for a short-sighted eye > a concave lens fixes it > a convex lens fixes a long-sighted eye
+- Why The Sky Is Blue | Scattering makes the sky blue and sunsets red. | Sunlight enters the atmosphere > blue light scatters most > the sun near the horizon looks red
+[11]
+- Ohm's Law | The current through a conductor is proportional to the voltage across it when the temperature is constant. | A battery, a wire and a meter in a loop > the voltage rises and the current rises > a straight-line graph draws itself
+- Resistors In Series And Parallel | In series resistances add, and in parallel more paths reduce the total resistance. | Resistors in a row dim a bulb > resistors in branches brighten it > current splits and rejoins
+- Heating Effect And Power | Electric power is voltage times current, and the heating effect powers heaters and fuses. | A heater coil glows red > a power meter spins > a bulb with higher power shines brighter
+[12]
+- Magnetic Field Lines | Field lines show the direction and strength of a magnetic field and never cross. | Iron filings around a bar magnet > curved lines form > a compass needle follows them
+- Current And Magnetism | A current-carrying wire creates a magnetic field around it. | A compass near a wire swings when current flows > a coil forms a solenoid > it acts like a bar magnet
+- Motor And Generator | A motor turns electrical energy into motion, and a generator does the reverse by electromagnetic induction. | A coil in a magnetic field spins when current flows > a magnet moving through a coil lights a bulb > the two are shown as opposites
+[13]
+- Food Chains And Webs | Energy passes from producers to consumers, with only about ten per cent passing to the next level. | A grass plant, a grasshopper, a frog and a snake linked by arrows > energy bars shrink at each step > a web connects many chains
+- The Ozone Layer | The ozone layer shields us from ultraviolet rays, and chemicals called CFCs damage it. | A thin glowing shield in the sky > a chemical breaks the shield > UV rays pass through
+- Waste And Its Management | Biodegradable waste rots and non-biodegradable waste lasts, so we sort, reduce and recycle. | A banana peel rots and plastic stays > waste goes into separate bins > a recycling truck collects them

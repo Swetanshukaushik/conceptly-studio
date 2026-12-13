@@ -1,0 +1,11 @@
+{
+ "class": 10,
+ "subject": "maths",
+ "chapter_no": 8,
+ "title": "Introduction to Trigonometry",
+ "title_confirmed": true,
+ "topics": [
+  "Trigonometric Ratios",
+  "Standard Angles"
+ ]
+}

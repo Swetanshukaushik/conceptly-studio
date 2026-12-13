@@ -127,3 +127,19 @@ test('plainText turns LaTeX commands in plain cards into symbols', async () => {
   if (!plainText) return;   // overlay.js needs the browser (three/katex imports); covered by the lint test in pytest
   assert.equal(plainText('ACTION \\neq CANCELED'), 'ACTION ≠ CANCELED');
 });
+
+import { shutterTimes, smooth01 } from '../web/kit.js';
+
+test('shutter: one sample is just T; blur samples end exactly at T and stay inside the scene', () => {
+  assert.deepEqual(shutterTimes(2, 1, 0.5, 30, 0, 5), [2]);
+  const s = shutterTimes(2, 4, 0.5, 30, 0, 5);
+  assert.equal(s.length, 4); assert.ok(Math.abs(s[3] - 2) < 1e-9); assert.ok(Math.abs(s[0] - (2 - 0.5 / 30 * 0.75)) < 1e-9);
+  for (let i = 1; i < 4; i++) assert.ok(s[i] > s[i - 1]);
+  const atStart = shutterTimes(0, 4, 0.5, 30, 0, 5);   // the first frame of a scene never samples the scene before it
+  assert.ok(atStart.every((x) => x >= 0));
+  assert.ok(shutterTimes(5, 4, 0.5, 30, 0, 5).every((x) => x < 5));
+});
+
+test('smooth01 eases from 0 to 1 and clamps', () => {
+  assert.equal(smooth01(-1), 0); assert.equal(smooth01(2), 1); assert.equal(smooth01(0.5), 0.5);
+});

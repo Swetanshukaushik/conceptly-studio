@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 from typing import Any, Dict, List, Optional
 
+from src.services import render_guard
 from src.services.config_loader import load_json
 
 STUDIO_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))), "studio3d")
@@ -136,11 +137,15 @@ class Studio3DEngine:
             if assets_dir:
                 args += ["--assets", assets_dir]
             return cls._run(args, timeout=300)
-        return cls._with_spec(spec, run)["files"]
+        return render_guard.run_guarded(lambda: cls._with_spec(spec, run), "stills")["files"]
 
     @classmethod
     def render_reel(cls, spec: Dict[str, Any], output_mp4: str, audio_path: Optional[str] = None, assets_dir: Optional[str] = None) -> Dict[str, Any]:
         os.makedirs(os.path.dirname(os.path.abspath(output_mp4)), exist_ok=True)
+
+        if audio_path:   # sound design: whooshes on beat changes, pops on cards, a chime on the closing sticker (config/audio.json "sfx")
+            from src.services import sfx
+            audio_path = sfx.mix_into(audio_path, spec, os.path.splitext(output_mp4)[0] + "_sfx.wav")
 
         def run(path):
             args = ["--spec", path, "--out", output_mp4]
@@ -149,7 +154,7 @@ class Studio3DEngine:
             if assets_dir:
                 args += ["--assets", assets_dir]
             return cls._run(args, timeout=int(max(600, spec["duration"] * 20)))
-        result = cls._with_spec(spec, run)
+        result = render_guard.run_guarded(lambda: cls._with_spec(spec, run), "reel")
         if not os.path.exists(output_mp4) or os.path.getsize(output_mp4) < 10_000:
             raise Studio3DError("studio3d reported success but produced no video")
         return result

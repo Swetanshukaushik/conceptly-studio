@@ -1,4 +1,12 @@
 {
   "scene_change_sfx": false,
-  "background_music": true
+  "background_music": true,
+  "sfx": {
+    "enabled": true,
+    "whoosh_db": -27,
+    "pop_db": -25,
+    "chime_db": -23,
+    "min_gap": 0.35,
+    "note": "Synthesised locally (src/services/sfx.py), so no licences: whoosh on beat changes, pop on cards and tags, chime on the closing sticker. Levels are relative to full scale; the render then normalises the whole track to -14 LUFS."
+  }
 }

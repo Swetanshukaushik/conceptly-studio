@@ -1,0 +1,81 @@
+{
+ "_note": "Mean radius (km), axial tilt (degrees) and sidereal rotation period (hours, negative = retrograde) from NASA's planetary fact sheets. `texture` is a textures entry in library.json; bodies without one are drawn in their real average colour.",
+ "sun": {
+  "radius_km": 695700,
+  "tilt_deg": 7.25,
+  "rotation_h": 609.12,
+  "color": "#ffcf5c",
+  "emissive": true
+ },
+ "mercury": {
+  "radius_km": 2439.7,
+  "tilt_deg": 0.03,
+  "rotation_h": 1407.6,
+  "color": "#9c9a96"
+ },
+ "venus": {
+  "radius_km": 6051.8,
+  "tilt_deg": 177.4,
+  "rotation_h": -5832.5,
+  "color": "#e8cf9b"
+ },
+ "earth": {
+  "radius_km": 6371.0,
+  "tilt_deg": 23.44,
+  "rotation_h": 23.93,
+  "texture": "earth",
+  "atmosphere": "#7fb8ff"
+ },
+ "moon": {
+  "radius_km": 1737.4,
+  "tilt_deg": 6.68,
+  "rotation_h": 655.7,
+  "texture": "moon"
+ },
+ "mars": {
+  "radius_km": 3389.5,
+  "tilt_deg": 25.19,
+  "rotation_h": 24.62,
+  "texture": "mars",
+  "atmosphere": "#e8a07a"
+ },
+ "jupiter": {
+  "radius_km": 69911,
+  "tilt_deg": 3.13,
+  "rotation_h": 9.93,
+  "texture": "jupiter"
+ },
+ "saturn": {
+  "radius_km": 58232,
+  "tilt_deg": 26.73,
+  "rotation_h": 10.66,
+  "texture": "saturn",
+  "rings": {
+   "inner": 1.28,
+   "outer": 2.35,
+   "cassini": [
+    1.99,
+    2.03
+   ],
+   "color": "#d8c49a"
+  }
+ },
+ "uranus": {
+  "radius_km": 25362,
+  "tilt_deg": 97.77,
+  "rotation_h": -17.24,
+  "color": "#a6dbe6"
+ },
+ "neptune": {
+  "radius_km": 24622,
+  "tilt_deg": 28.32,
+  "rotation_h": 16.11,
+  "texture": "neptune"
+ },
+ "pluto": {
+  "radius_km": 1188.3,
+  "tilt_deg": 122.53,
+  "rotation_h": -153.29,
+  "texture": "pluto"
+ }
+}

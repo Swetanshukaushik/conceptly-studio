@@ -5,8 +5,8 @@
     "fps": 30
   },
   "output": {
-    "scale": 0.6667,
-    "note": "Design space stays 1080x1920; the video is rendered at this fraction (0.6667 = 720x1280, 1 = 1080x1920)."
+    "scale": 1,
+    "note": "Design space and output are both 1080x1920 (scale 1). 0.6667 renders 720x1280 for quick drafts."
   },
   "safeZone": {
     "top": 150,
@@ -34,7 +34,8 @@
     "activeScale": 1.08,
     "popSeconds": 0.14,
     "activeColor": "accent",
-    "idleColor": "ink"
+    "idleColor": "ink",
+    "keywordColor": "primary"
   },
   "overlays": {
     "inSeconds": 0.35,
@@ -54,28 +55,44 @@
     "popSize": 170,
     "popHold": 0.9,
     "stickerSize": 54,
-    "pinDistance": 150
+    "pinDistance": 150,
+    "quizSize": 46,
+    "quizThinkSeconds": 3,
+    "spotlightDim": 0.6,
+    "countSeconds": 1.2
   },
   "transitions": {
     "default": {
-      "type": "dip",
-      "duration": 0.2
-    }
+      "type": "crossfade",
+      "duration": 0.45
+    },
+    "note": "How one beat hands over to the next. crossfade: both scenes are rendered and blended (smooth, costs extra frames during the overlap). dip: a short fade through the background colour. none: a hard cut. A scene's own `transition` {type, duration} overrides the default."
   },
   "renderer": {
     "pixelRatio": 1,
     "msaaSamples": 4,
-    "shadowMapSize": 2048,
-    "labelResolution": 2
+    "shadowMapSize": 4096,
+    "labelResolution": 2,
+    "motionBlur": {
+      "samples": 4,
+      "adaptive": true,
+      "maxSamples": 8,
+      "pxPerSample": 3,
+      "shutter": 0.5,
+      "note": "Video renders average `samples` sub-frames over `shutter` of a frame (0.5 = a film camera's 180 degree shutter). 1 turns blur off. Stills and lint never blur. adaptive: each frame measures how far things move on screen and uses 1 sub-frame when still, up to maxSamples (one per pxPerSample pixels of motion) when fast."
+    }
   },
   "encode": {
     "codec": "libx264",
-    "crf": 22,
-    "preset": "medium",
+    "crf": 17,
+    "preset": "slow",
     "pixFmt": "yuv420p",
-    "screenshotQuality": 94,
-    "maxrate": "9M",
-    "bufsize": "18M"
+    "screenshotQuality": 100,
+    "maxrate": "16M",
+    "bufsize": "32M",
+    "tune": "animation",
+    "note": "crf 17 + tune animation keeps flat colour areas and thin lines clean; screenshotQuality 100 avoids double JPEG loss. loudnorm brings the voice and music to -14 LUFS (the level phones and social apps play at); the recorded voice files themselves are untouched.",
+    "loudnorm": "loudnorm=I=-14:TP=-1.5:LRA=11"
   },
   "materialAliases": {
     "steel": "metal",
@@ -111,5 +128,15 @@
   "layoutChecks": {
     "minSubjectShare": 0.06,
     "narratorOverlap": 0.3
+  },
+  "limits": {
+    "max_parallel_renders": 1,
+    "min_free_mb": 1500,
+    "slot_wait_seconds": 3600,
+    "memory_wait_seconds": 900,
+    "poll_seconds": 3,
+    "crash_retries": 1,
+    "crash_retry_pause_seconds": 5,
+    "note": "Each render launches its own Chrome. max_parallel_renders is how many may run at once on this machine (across processes); two at once crashed the renderer on a 16 GB Mac. min_free_mb is the memory a render waits for before it starts. A renderer crash is retried crash_retries times."
   }
 }

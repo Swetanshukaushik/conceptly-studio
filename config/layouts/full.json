@@ -14,5 +14,11 @@
     "heightFrac": 0.28,
     "bottomFrac": 0.2,
     "marginFrac": 0.05
+  },
+  "captions": {
+    "idleColor": "#ffffff",
+    "activeColor": "accent",
+    "strokeColor": "rgba(5,8,14,0.92)",
+    "note": "The picture fills the screen, so captions are always white with a dark outline: readable on sky, soil, space or skin."
   }
 }

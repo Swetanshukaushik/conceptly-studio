@@ -1,0 +1,12 @@
+{
+ "class": 10,
+ "subject": "science",
+ "chapter_no": 11,
+ "title": "Electricity",
+ "title_confirmed": true,
+ "topics": [
+  "Ohm's Law",
+  "Resistors In Series And Parallel",
+  "Heating Effect And Power"
+ ]
+}

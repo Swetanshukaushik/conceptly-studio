@@ -1,0 +1,1687 @@
+{
+ "title": "Three Faces Of Water",
+ "look": "lab_photoreal",
+ "layout": "full",
+ "narrator": false,
+ "scenes": {
+  "1": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0,0,smooth(0,1,p))",
+     "mix(1.4,1.3,smooth(0,1,p))",
+     "mix(12.36,11.3712,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     0.6,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "table",
+     "type": "box",
+     "size": [
+      20,
+      0.1,
+      20
+     ],
+     "bevel": 0,
+     "position": [
+      0,
+      -0.05,
+      0
+     ],
+     "material": {
+      "texture": "concrete",
+      "tile": 2.0,
+      "color": "#7d8590"
+     }
+    },
+    {
+     "id": "ice",
+     "type": "box",
+     "size": [
+      0.8,
+      "0.8*(1)",
+      0.8
+     ],
+     "position": [
+      -1.05,
+      "0.4*(1)",
+      0
+     ],
+     "material": {
+      "preset": "glass",
+      "color": "#d6efff",
+      "roughness": 0.15
+     }
+    },
+    {
+     "id": "beaker",
+     "type": "cylinder",
+     "radius": 0.38,
+     "height": 0.9,
+     "openEnded": true,
+     "position": [
+      0,
+      0.45,
+      0
+     ],
+     "material": {
+      "preset": "glass",
+      "doubleSided": true
+     }
+    },
+    {
+     "id": "wl",
+     "type": "cylinder",
+     "radius": 0.36,
+     "height": 0.55,
+     "position": [
+      0,
+      0.28,
+      0
+     ],
+     "material": "water"
+    },
+    {
+     "id": "vapour",
+     "type": "particles",
+     "count": 120,
+     "x": "1.05+0.35*(hash(i)-0.5)+0.12*sin(2*t+i)",
+     "y": "0.4+mod(t*0.6+hash(i*3.1)*2.0,2.0)",
+     "z": "0.35*(hash(i*5.3)-0.5)",
+     "radius": 0.05,
+     "color": "#e8f2ff",
+     "opacity": "0.7-0.3*mod(t*0.6+hash(i*3.1)*2.0,2.0)"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "title",
+     "text": "Three Faces Of Water",
+     "anchor": "top",
+     "at": 0.2,
+     "until": 5.5
+    },
+    {
+     "kind": "tag",
+     "target": "ice",
+     "text": "ice",
+     "style": "pin",
+     "side": "up",
+     "at": 1.0,
+     "until": 5.5
+    },
+    {
+     "kind": "tag",
+     "target": "beaker",
+     "text": "water",
+     "style": "pin",
+     "side": "up",
+     "at": 1.6,
+     "until": 5.5
+    },
+    {
+     "kind": "tag",
+     "target": "vapour",
+     "text": "steam",
+     "style": "pin",
+     "side": "up",
+     "at": 2.2,
+     "until": 5.5
+    }
+   ],
+   "look": "lab_photoreal"
+  },
+  "2": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0.4,0.2,smooth(0,1,p))",
+     "mix(1.6,1.5,smooth(0,1,p))",
+     "mix(8.0,7.36,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     1.2,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "w0",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      4,
+      7,
+      0
+     ],
+     "position": [
+      "-0.55+0.025*sin(11*t+0)",
+      "0.45+0.025*sin(9*t+0)",
+      "-0.55+0.025*sin(10*t+0)"
+     ]
+    },
+    {
+     "id": "w1",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      38,
+      42,
+      0
+     ],
+     "position": [
+      "-0.55+0.025*sin(12*t+1)",
+      "0.45+0.025*sin(10*t+2)",
+      "0.0+0.025*sin(11*t+3)"
+     ]
+    },
+    {
+     "id": "w2",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      72,
+      76,
+      0
+     ],
+     "position": [
+      "-0.55+0.025*sin(13*t+2)",
+      "0.45+0.025*sin(11*t+4)",
+      "0.55+0.025*sin(12*t+6)"
+     ]
+    },
+    {
+     "id": "w3",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      17,
+      20,
+      0
+     ],
+     "position": [
+      "-0.55+0.025*sin(14*t+3)",
+      "1.0+0.025*sin(12*t+6)",
+      "-0.55+0.025*sin(10*t+9)"
+     ]
+    },
+    {
+     "id": "w4",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      51,
+      55,
+      0
+     ],
+     "position": [
+      "-0.55+0.025*sin(15*t+4)",
+      "1.0+0.025*sin(9*t+8)",
+      "0.0+0.025*sin(11*t+12)"
+     ]
+    },
+    {
+     "id": "w5",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      85,
+      89,
+      0
+     ],
+     "position": [
+      "-0.55+0.025*sin(11*t+5)",
+      "1.0+0.025*sin(10*t+10)",
+      "0.55+0.025*sin(12*t+15)"
+     ]
+    },
+    {
+     "id": "w6",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      30,
+      33,
+      0
+     ],
+     "position": [
+      "-0.55+0.025*sin(12*t+6)",
+      "1.55+0.025*sin(11*t+12)",
+      "-0.55+0.025*sin(10*t+18)"
+     ]
+    },
+    {
+     "id": "w7",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      64,
+      68,
+      0
+     ],
+     "position": [
+      "-0.55+0.025*sin(13*t+7)",
+      "1.55+0.025*sin(12*t+14)",
+      "0.0+0.025*sin(11*t+21)"
+     ]
+    },
+    {
+     "id": "w8",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      8,
+      12,
+      0
+     ],
+     "position": [
+      "-0.55+0.025*sin(14*t+8)",
+      "1.55+0.025*sin(9*t+16)",
+      "0.55+0.025*sin(12*t+24)"
+     ]
+    },
+    {
+     "id": "w9",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      43,
+      46,
+      0
+     ],
+     "position": [
+      "-0.55+0.025*sin(15*t+9)",
+      "2.1+0.025*sin(10*t+18)",
+      "-0.55+0.025*sin(10*t+27)"
+     ]
+    },
+    {
+     "id": "w10",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      77,
+      81,
+      0
+     ],
+     "position": [
+      "-0.55+0.025*sin(11*t+10)",
+      "2.1+0.025*sin(11*t+20)",
+      "0.0+0.025*sin(11*t+30)"
+     ]
+    },
+    {
+     "id": "w11",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      21,
+      25,
+      0
+     ],
+     "position": [
+      "-0.55+0.025*sin(12*t+11)",
+      "2.1+0.025*sin(12*t+22)",
+      "0.55+0.025*sin(12*t+33)"
+     ]
+    },
+    {
+     "id": "w12",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      56,
+      59,
+      0
+     ],
+     "position": [
+      "0.0+0.025*sin(13*t+12)",
+      "0.45+0.025*sin(9*t+24)",
+      "-0.55+0.025*sin(10*t+36)"
+     ]
+    },
+    {
+     "id": "w13",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      4,
+      0
+     ],
+     "position": [
+      "0.0+0.025*sin(14*t+13)",
+      "0.45+0.025*sin(10*t+26)",
+      "0.0+0.025*sin(11*t+39)"
+     ]
+    },
+    {
+     "id": "w14",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      34,
+      38,
+      0
+     ],
+     "position": [
+      "0.0+0.025*sin(15*t+14)",
+      "0.45+0.025*sin(11*t+28)",
+      "0.55+0.025*sin(12*t+42)"
+     ]
+    },
+    {
+     "id": "w15",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      69,
+      72,
+      0
+     ],
+     "position": [
+      "0.0+0.025*sin(11*t+15)",
+      "1.0+0.025*sin(12*t+30)",
+      "-0.55+0.025*sin(10*t+45)"
+     ]
+    },
+    {
+     "id": "w16",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      13,
+      17,
+      0
+     ],
+     "position": [
+      "0.0+0.025*sin(12*t+16)",
+      "1.0+0.025*sin(9*t+32)",
+      "0.0+0.025*sin(11*t+48)"
+     ]
+    },
+    {
+     "id": "w17",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      47,
+      51,
+      0
+     ],
+     "position": [
+      "0.0+0.025*sin(13*t+17)",
+      "1.0+0.025*sin(10*t+34)",
+      "0.55+0.025*sin(12*t+51)"
+     ]
+    },
+    {
+     "id": "w18",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      82,
+      85,
+      0
+     ],
+     "position": [
+      "0.0+0.025*sin(14*t+18)",
+      "1.55+0.025*sin(11*t+36)",
+      "-0.55+0.025*sin(10*t+54)"
+     ]
+    },
+    {
+     "id": "w19",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      26,
+      30,
+      0
+     ],
+     "position": [
+      "0.0+0.025*sin(15*t+19)",
+      "1.55+0.025*sin(12*t+38)",
+      "0.0+0.025*sin(11*t+57)"
+     ]
+    },
+    {
+     "id": "w20",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      60,
+      64,
+      0
+     ],
+     "position": [
+      "0.0+0.025*sin(11*t+20)",
+      "1.55+0.025*sin(9*t+40)",
+      "0.55+0.025*sin(12*t+60)"
+     ]
+    },
+    {
+     "id": "w21",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      5,
+      8,
+      0
+     ],
+     "position": [
+      "0.0+0.025*sin(12*t+21)",
+      "2.1+0.025*sin(10*t+42)",
+      "-0.55+0.025*sin(10*t+63)"
+     ]
+    },
+    {
+     "id": "w22",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      39,
+      43,
+      0
+     ],
+     "position": [
+      "0.0+0.025*sin(13*t+22)",
+      "2.1+0.025*sin(11*t+44)",
+      "0.0+0.025*sin(11*t+66)"
+     ]
+    },
+    {
+     "id": "w23",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      73,
+      77,
+      0
+     ],
+     "position": [
+      "0.0+0.025*sin(14*t+23)",
+      "2.1+0.025*sin(12*t+46)",
+      "0.55+0.025*sin(12*t+69)"
+     ]
+    },
+    {
+     "id": "w24",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      18,
+      21,
+      0
+     ],
+     "position": [
+      "0.55+0.025*sin(15*t+24)",
+      "0.45+0.025*sin(9*t+48)",
+      "-0.55+0.025*sin(10*t+72)"
+     ]
+    },
+    {
+     "id": "w25",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      52,
+      56,
+      0
+     ],
+     "position": [
+      "0.55+0.025*sin(11*t+25)",
+      "0.45+0.025*sin(10*t+50)",
+      "0.0+0.025*sin(11*t+75)"
+     ]
+    },
+    {
+     "id": "w26",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      86,
+      0,
+      0
+     ],
+     "position": [
+      "0.55+0.025*sin(12*t+26)",
+      "0.45+0.025*sin(11*t+52)",
+      "0.55+0.025*sin(12*t+78)"
+     ]
+    },
+    {
+     "id": "w27",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      31,
+      34,
+      0
+     ],
+     "position": [
+      "0.55+0.025*sin(13*t+27)",
+      "1.0+0.025*sin(12*t+54)",
+      "-0.55+0.025*sin(10*t+81)"
+     ]
+    },
+    {
+     "id": "w28",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      65,
+      69,
+      0
+     ],
+     "position": [
+      "0.55+0.025*sin(14*t+28)",
+      "1.0+0.025*sin(9*t+56)",
+      "0.0+0.025*sin(11*t+84)"
+     ]
+    },
+    {
+     "id": "w29",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      9,
+      13,
+      0
+     ],
+     "position": [
+      "0.55+0.025*sin(15*t+29)",
+      "1.0+0.025*sin(10*t+58)",
+      "0.55+0.025*sin(12*t+87)"
+     ]
+    },
+    {
+     "id": "w30",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      44,
+      47,
+      0
+     ],
+     "position": [
+      "0.55+0.025*sin(11*t+30)",
+      "1.55+0.025*sin(11*t+60)",
+      "-0.55+0.025*sin(10*t+90)"
+     ]
+    },
+    {
+     "id": "w31",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      78,
+      82,
+      0
+     ],
+     "position": [
+      "0.55+0.025*sin(12*t+31)",
+      "1.55+0.025*sin(12*t+62)",
+      "0.0+0.025*sin(11*t+93)"
+     ]
+    },
+    {
+     "id": "w32",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      22,
+      26,
+      0
+     ],
+     "position": [
+      "0.55+0.025*sin(13*t+32)",
+      "1.55+0.025*sin(9*t+64)",
+      "0.55+0.025*sin(12*t+96)"
+     ]
+    },
+    {
+     "id": "w33",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      57,
+      60,
+      0
+     ],
+     "position": [
+      "0.55+0.025*sin(14*t+33)",
+      "2.1+0.025*sin(10*t+66)",
+      "-0.55+0.025*sin(10*t+99)"
+     ]
+    },
+    {
+     "id": "w34",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      1,
+      5,
+      0
+     ],
+     "position": [
+      "0.55+0.025*sin(15*t+34)",
+      "2.1+0.025*sin(11*t+68)",
+      "0.0+0.025*sin(11*t+102)"
+     ]
+    },
+    {
+     "id": "w35",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      35,
+      39,
+      0
+     ],
+     "position": [
+      "0.55+0.025*sin(11*t+35)",
+      "2.1+0.025*sin(12*t+70)",
+      "0.55+0.025*sin(12*t+105)"
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "Ice: packed tight, wiggling in place",
+     "anchor": "upper",
+     "at": 0.4,
+     "until": 5.9
+    }
+   ],
+   "look": "lab_photoreal"
+  },
+  "3": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0.4,0.2,smooth(0,1,p))",
+     "mix(1.6,1.5,smooth(0,1,p))",
+     "mix(8.0,7.36,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     1.2,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "w0",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*47",
+      "t*31"
+     ],
+     "position": [
+      "-0.49+0.18*sin(1.23*t+0)",
+      "0.58+0.12*sin(1.07*t+0)",
+      "-0.29+0.15*cos(0.84*t+0)"
+     ]
+    },
+    {
+     "id": "w1",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*59",
+      "t*38"
+     ],
+     "position": [
+      "0.01+0.18*sin(1.61*t+1)",
+      "1.11+0.12*sin(1.45*t+2)",
+      "0.09+0.15*cos(1.22*t+1)"
+     ]
+    },
+    {
+     "id": "w2",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*40",
+      "t*26"
+     ],
+     "position": [
+      "0.50+0.18*sin(0.99*t+2)",
+      "1.65+0.12*sin(0.83*t+4)",
+      "0.47+0.15*cos(1.60*t+2)"
+     ]
+    },
+    {
+     "id": "w3",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*52",
+      "t*34"
+     ],
+     "position": [
+      "-0.30+0.18*sin(1.37*t+3)",
+      "0.78+0.12*sin(1.22*t+6)",
+      "-0.15+0.15*cos(0.99*t+3)"
+     ]
+    },
+    {
+     "id": "w4",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*63",
+      "t*41"
+     ],
+     "position": [
+      "0.19+0.18*sin(1.76*t+4)",
+      "1.32+0.12*sin(1.60*t+8)",
+      "0.23+0.15*cos(1.37*t+4)"
+     ]
+    },
+    {
+     "id": "w5",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*45",
+      "t*29"
+     ],
+     "position": [
+      "-0.61+0.18*sin(1.14*t+5)",
+      "0.45+0.12*sin(0.98*t+10)",
+      "-0.39+0.15*cos(1.75*t+5)"
+     ]
+    },
+    {
+     "id": "w6",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*56",
+      "t*37"
+     ],
+     "position": [
+      "-0.11+0.18*sin(1.52*t+6)",
+      "0.99+0.12*sin(1.36*t+12)",
+      "-0.01+0.15*cos(1.13*t+6)"
+     ]
+    },
+    {
+     "id": "w7",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*68",
+      "t*44"
+     ],
+     "position": [
+      "0.38+0.18*sin(0.90*t+7)",
+      "1.52+0.12*sin(0.74*t+14)",
+      "0.38+0.15*cos(1.51*t+7)"
+     ]
+    },
+    {
+     "id": "w8",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*49",
+      "t*32"
+     ],
+     "position": [
+      "-0.42+0.18*sin(1.28*t+8)",
+      "0.65+0.12*sin(1.12*t+16)",
+      "-0.24+0.15*cos(0.89*t+8)"
+     ]
+    },
+    {
+     "id": "w9",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*60",
+      "t*39"
+     ],
+     "position": [
+      "0.07+0.18*sin(1.66*t+9)",
+      "1.19+0.12*sin(1.50*t+18)",
+      "0.14+0.15*cos(1.27*t+9)"
+     ]
+    },
+    {
+     "id": "w10",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*42",
+      "t*27"
+     ],
+     "position": [
+      "0.57+0.18*sin(1.04*t+10)",
+      "1.72+0.12*sin(0.89*t+20)",
+      "-0.48+0.15*cos(1.66*t+10)"
+     ]
+    },
+    {
+     "id": "w11",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*53",
+      "t*35"
+     ],
+     "position": [
+      "-0.23+0.18*sin(1.43*t+11)",
+      "0.86+0.12*sin(1.27*t+22)",
+      "-0.10+0.15*cos(1.04*t+11)"
+     ]
+    },
+    {
+     "id": "w12",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*65",
+      "t*42"
+     ],
+     "position": [
+      "0.26+0.18*sin(1.81*t+12)",
+      "1.39+0.12*sin(1.65*t+24)",
+      "0.28+0.15*cos(1.42*t+12)"
+     ]
+    },
+    {
+     "id": "w13",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*46",
+      "t*30"
+     ],
+     "position": [
+      "-0.54+0.18*sin(1.19*t+13)",
+      "0.52+0.12*sin(1.03*t+26)",
+      "-0.34+0.15*cos(0.80*t+13)"
+     ]
+    },
+    {
+     "id": "w14",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*58",
+      "t*38"
+     ],
+     "position": [
+      "-0.05+0.18*sin(1.57*t+14)",
+      "1.06+0.12*sin(1.41*t+28)",
+      "0.05+0.15*cos(1.18*t+14)"
+     ]
+    },
+    {
+     "id": "w15",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*69",
+      "t*25"
+     ],
+     "position": [
+      "0.45+0.18*sin(0.95*t+15)",
+      "1.59+0.12*sin(0.79*t+30)",
+      "0.43+0.15*cos(1.56*t+15)"
+     ]
+    },
+    {
+     "id": "w16",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*51",
+      "t*33"
+     ],
+     "position": [
+      "-0.36+0.18*sin(1.33*t+16)",
+      "0.73+0.12*sin(1.17*t+32)",
+      "-0.19+0.15*cos(0.94*t+16)"
+     ]
+    },
+    {
+     "id": "w17",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*62",
+      "t*40"
+     ],
+     "position": [
+      "0.14+0.18*sin(1.71*t+17)",
+      "1.26+0.12*sin(1.56*t+34)",
+      "0.19+0.15*cos(1.33*t+17)"
+     ]
+    },
+    {
+     "id": "w18",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*43",
+      "t*28"
+     ],
+     "position": [
+      "0.64+0.18*sin(1.10*t+18)",
+      "0.39+0.12*sin(0.94*t+36)",
+      "-0.43+0.15*cos(1.71*t+18)"
+     ]
+    },
+    {
+     "id": "w19",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*55",
+      "t*36"
+     ],
+     "position": [
+      "-0.17+0.18*sin(1.48*t+19)",
+      "0.93+0.12*sin(1.32*t+38)",
+      "-0.05+0.15*cos(1.09*t+19)"
+     ]
+    },
+    {
+     "id": "w20",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*66",
+      "t*43"
+     ],
+     "position": [
+      "0.33+0.18*sin(1.86*t+20)",
+      "1.46+0.12*sin(0.70*t+40)",
+      "0.34+0.15*cos(1.47*t+20)"
+     ]
+    },
+    {
+     "id": "w21",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*48",
+      "t*31"
+     ],
+     "position": [
+      "-0.48+0.18*sin(1.24*t+21)",
+      "0.60+0.12*sin(1.08*t+42)",
+      "-0.28+0.15*cos(0.85*t+21)"
+     ]
+    },
+    {
+     "id": "w22",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*59",
+      "t*39"
+     ],
+     "position": [
+      "0.02+0.18*sin(1.62*t+22)",
+      "1.13+0.12*sin(1.46*t+44)",
+      "0.10+0.15*cos(1.23*t+22)"
+     ]
+    },
+    {
+     "id": "w23",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*41",
+      "t*26"
+     ],
+     "position": [
+      "0.52+0.18*sin(1.00*t+23)",
+      "1.66+0.12*sin(0.84*t+46)",
+      "0.48+0.15*cos(1.61*t+23)"
+     ]
+    },
+    {
+     "id": "w24",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*52",
+      "t*34"
+     ],
+     "position": [
+      "-0.29+0.18*sin(1.38*t+24)",
+      "0.80+0.12*sin(1.23*t+48)",
+      "-0.14+0.15*cos(1.00*t+24)"
+     ]
+    },
+    {
+     "id": "w25",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*64",
+      "t*41"
+     ],
+     "position": [
+      "0.21+0.18*sin(1.77*t+25)",
+      "1.33+0.12*sin(1.61*t+50)",
+      "0.24+0.15*cos(1.38*t+25)"
+     ]
+    },
+    {
+     "id": "w26",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*45",
+      "t*29"
+     ],
+     "position": [
+      "-0.60+0.18*sin(1.15*t+26)",
+      "0.47+0.12*sin(0.99*t+52)",
+      "-0.38+0.15*cos(1.76*t+26)"
+     ]
+    },
+    {
+     "id": "w27",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*56",
+      "t*37"
+     ],
+     "position": [
+      "-0.10+0.18*sin(1.53*t+27)",
+      "1.00+0.12*sin(1.37*t+54)",
+      "0.01+0.15*cos(1.14*t+27)"
+     ]
+    },
+    {
+     "id": "w28",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*68",
+      "t*44"
+     ],
+     "position": [
+      "0.40+0.18*sin(0.91*t+28)",
+      "1.53+0.12*sin(0.75*t+56)",
+      "0.39+0.15*cos(1.52*t+28)"
+     ]
+    },
+    {
+     "id": "w29",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*49",
+      "t*32"
+     ],
+     "position": [
+      "-0.41+0.18*sin(1.29*t+29)",
+      "0.67+0.12*sin(1.13*t+58)",
+      "-0.23+0.15*cos(0.90*t+29)"
+     ]
+    },
+    {
+     "id": "glass",
+     "type": "cylinder",
+     "radius": 1.0,
+     "height": 2.1,
+     "openEnded": true,
+     "position": [
+      0,
+      1.05,
+      0
+     ],
+     "material": {
+      "preset": "glass",
+      "doubleSided": true
+     }
+    },
+    {
+     "id": "glassbase",
+     "type": "cylinder",
+     "radius": 1.0,
+     "height": 0.05,
+     "position": [
+      0,
+      0.025,
+      0
+     ],
+     "material": {
+      "preset": "glass"
+     }
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "Water: particles slide past each other",
+     "anchor": "upper",
+     "at": 0.4,
+     "until": 6.3
+    }
+   ],
+   "look": "lab_photoreal"
+  },
+  "4": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0.4,0.2,smooth(0,1,p))",
+     "mix(1.6,1.5,smooth(0,1,p))",
+     "mix(11.63,10.699600000000002,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     1.2,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "w0",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*135",
+      "t*90"
+     ],
+     "position": [
+      "-0.98+1.0*sin(2.13*t+0)",
+      "0.83+0.8*sin(1.87*t+0)",
+      "-0.47+0.6*cos(1.64*t+0)"
+     ]
+    },
+    {
+     "id": "w1",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*158",
+      "t*90"
+     ],
+     "position": [
+      "0.01+1.0*sin(2.51*t+1)",
+      "1.82+0.8*sin(2.25*t+2)",
+      "0.14+0.6*cos(2.02*t+1)"
+     ]
+    },
+    {
+     "id": "w2",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*121",
+      "t*90"
+     ],
+     "position": [
+      "1.01+1.0*sin(1.89*t+2)",
+      "2.81+0.8*sin(1.63*t+4)",
+      "0.75+0.6*cos(2.40*t+2)"
+     ]
+    },
+    {
+     "id": "w3",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*144",
+      "t*90"
+     ],
+     "position": [
+      "-0.60+1.0*sin(2.27*t+3)",
+      "1.20+0.8*sin(2.02*t+6)",
+      "-0.24+0.6*cos(1.79*t+3)"
+     ]
+    },
+    {
+     "id": "w4",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*166",
+      "t*90"
+     ],
+     "position": [
+      "0.39+1.0*sin(2.66*t+4)",
+      "2.20+0.8*sin(2.40*t+8)",
+      "0.37+0.6*cos(2.17*t+4)"
+     ]
+    },
+    {
+     "id": "w5",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*129",
+      "t*90"
+     ],
+     "position": [
+      "-1.22+1.0*sin(2.04*t+5)",
+      "0.59+0.8*sin(1.78*t+10)",
+      "-0.62+0.6*cos(2.55*t+5)"
+     ]
+    },
+    {
+     "id": "w6",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*152",
+      "t*90"
+     ],
+     "position": [
+      "-0.23+1.0*sin(2.42*t+6)",
+      "1.58+0.8*sin(2.16*t+12)",
+      "-0.01+0.6*cos(1.93*t+6)"
+     ]
+    },
+    {
+     "id": "w7",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*175",
+      "t*90"
+     ],
+     "position": [
+      "0.76+1.0*sin(1.80*t+7)",
+      "2.57+0.8*sin(1.54*t+14)",
+      "0.60+0.6*cos(2.31*t+7)"
+     ]
+    },
+    {
+     "id": "w8",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*138",
+      "t*90"
+     ],
+     "position": [
+      "-0.84+1.0*sin(2.18*t+8)",
+      "0.96+0.8*sin(1.92*t+16)",
+      "-0.39+0.6*cos(1.69*t+8)"
+     ]
+    },
+    {
+     "id": "w9",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.42,
+     "rotation": [
+      0,
+      "t*161",
+      "t*90"
+     ],
+     "position": [
+      "0.15+1.0*sin(2.56*t+9)",
+      "1.95+0.8*sin(2.30*t+18)",
+      "0.22+0.6*cos(2.07*t+9)"
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "Steam: far apart and very fast",
+     "anchor": "upper",
+     "at": 0.4,
+     "until": 5.5
+    }
+   ],
+   "look": "lab_photoreal"
+  },
+  "5": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0,0,smooth(0,1,p))",
+     "mix(1.4,1.3,smooth(0,1,p))",
+     "mix(12.36,11.3712,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     0.6,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "table",
+     "type": "box",
+     "size": [
+      20,
+      0.1,
+      20
+     ],
+     "bevel": 0,
+     "position": [
+      0,
+      -0.05,
+      0
+     ],
+     "material": {
+      "texture": "concrete",
+      "tile": 2.0,
+      "color": "#7d8590"
+     }
+    },
+    {
+     "id": "ice",
+     "type": "box",
+     "size": [
+      0.8,
+      "0.8*(1)",
+      0.8
+     ],
+     "position": [
+      -1.05,
+      "0.4*(1)",
+      0
+     ],
+     "material": {
+      "preset": "glass",
+      "color": "#d6efff",
+      "roughness": 0.15
+     }
+    },
+    {
+     "id": "beaker",
+     "type": "cylinder",
+     "radius": 0.38,
+     "height": 0.9,
+     "openEnded": true,
+     "position": [
+      0,
+      0.45,
+      0
+     ],
+     "material": {
+      "preset": "glass",
+      "doubleSided": true
+     }
+    },
+    {
+     "id": "wl",
+     "type": "cylinder",
+     "radius": 0.36,
+     "height": 0.55,
+     "position": [
+      0,
+      0.28,
+      0
+     ],
+     "material": "water"
+    },
+    {
+     "id": "vapour",
+     "type": "particles",
+     "count": 120,
+     "x": "1.05+0.35*(hash(i)-0.5)+0.12*sin(2*t+i)",
+     "y": "0.4+mod(t*0.6+hash(i*3.1)*2.0,2.0)",
+     "z": "0.35*(hash(i*5.3)-0.5)",
+     "radius": 0.05,
+     "color": "#e8f2ff",
+     "opacity": "0.7-0.3*mod(t*0.6+hash(i*3.1)*2.0,2.0)"
+    },
+    {
+     "id": "a1",
+     "type": "arrow",
+     "from": [
+      -0.55,
+      1.2,
+      0
+     ],
+     "to": [
+      -0.4,
+      1.2,
+      0
+     ],
+     "color": "#ff9f40",
+     "thickness": 0.04
+    },
+    {
+     "id": "a2",
+     "type": "arrow",
+     "from": [
+      0.45,
+      1.2,
+      0
+     ],
+     "to": [
+      0.6,
+      1.2,
+      0
+     ],
+     "color": "#ff9f40",
+     "thickness": 0.04
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "Heating melts and boils; cooling reverses it",
+     "anchor": "upper",
+     "at": 0.4,
+     "until": 4.8
+    }
+   ],
+   "look": "lab_photoreal"
+  },
+  "6": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0,0,smooth(0,1,p))",
+     "mix(1.4,1.3,smooth(0,1,p))",
+     "mix(5.81,5.461399999999999,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     0.35,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "table",
+     "type": "box",
+     "size": [
+      20,
+      0.1,
+      20
+     ],
+     "bevel": 0,
+     "position": [
+      0,
+      -0.05,
+      0
+     ],
+     "material": {
+      "texture": "concrete",
+      "tile": 2.0,
+      "color": "#7d8590"
+     }
+    },
+    {
+     "id": "ice",
+     "type": "box",
+     "size": [
+      0.8,
+      "0.8*(1-0.55*smooth(0.3,5.6,t))",
+      0.8
+     ],
+     "position": [
+      0,
+      "0.4*(1-0.55*smooth(0.3,5.6,t))",
+      0
+     ],
+     "material": {
+      "preset": "glass",
+      "color": "#d6efff",
+      "roughness": 0.15
+     }
+    },
+    {
+     "id": "puddle",
+     "type": "cylinder",
+     "radius": "0.15+0.5*smooth(0.3,5.6,t)",
+     "height": 0.02,
+     "position": [
+      0,
+      0.01,
+      0
+     ],
+     "material": "water"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "sticker",
+     "text": "Try the quiz!",
+     "anchor": "upper",
+     "at": 3.6
+    }
+   ],
+   "look": "lab_photoreal"
+  }
+ }
+}

@@ -9,6 +9,7 @@
  */
 const path = require("path");
 const fs = require("fs");
+const { spawnSync } = require("child_process");
 
 const appDir = process.env.APP_BACKEND_DIR || path.resolve(__dirname, "..", "..", "Conceptly", "apps", "backend");
 process.chdir(appDir); // Prisma reads DATABASE_URL from apps/backend/.env
@@ -69,6 +70,16 @@ async function write(tx, topicsToWrite, videoUrlFor) {
       if (!apply) throw new Error(ROLLBACK);
     }, { timeout: 120000, maxWait: 30000 });
     console.log("committed", chosen.size, "topics");
+    if (apply) {   // the app lists only what its catalog index shows: ask it to rebuild and confirm every topic written is visible
+      const studio = path.resolve(__dirname, "..");
+      const written = all.filter((t) => chosen.has(t.id)).map((t) => ({ id: t.id, reelId: t.reel.id, quizCount: t.quiz.length }));
+      const expectFile = path.join(studio, "output", "last_publish.json");
+      fs.mkdirSync(path.dirname(expectFile), { recursive: true });
+      fs.writeFileSync(expectFile, JSON.stringify({ topics: written }));
+      const py = process.env.STUDIO_PYTHON || path.join(studio, "venv", "bin", "python");
+      const r = spawnSync(py, [path.join(__dirname, "sync_catalog.py"), "--expect", expectFile, "--refresh", "--wait", "120"], { cwd: studio, stdio: "inherit" });
+      if (r.status !== 0) { console.error("WARNING: the rows are saved but are not (yet) visible in the app's live catalog; see above."); process.exitCode = 3; }
+    }
   } catch (e) {
     if (e.message !== ROLLBACK) { console.error("FAILED, nothing was saved:", String(e.message).split("\n").slice(-4).join(" ").slice(0, 400)); await prisma.$disconnect(); process.exit(1); }
     const after = { subjects: await prisma.subject.count(), chapters: await prisma.chapter.count(), topics: await prisma.topic.count(), reels: await prisma.reel.count(), quizQuestions: await prisma.quizQuestion.count() };

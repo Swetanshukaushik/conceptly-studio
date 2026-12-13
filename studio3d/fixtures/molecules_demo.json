@@ -1,0 +1,287 @@
+{
+ "version": 1,
+ "look": "lab_photoreal",
+ "layout": "full",
+ "fps": 30,
+ "duration": 24,
+ "captions": [],
+ "scenes": [
+  {
+   "beat": 1,
+   "start": 0,
+   "end": 4,
+   "floor": false,
+   "camera": {
+    "position": [
+     0,
+     1.4,
+     "mix(4.6,4.14,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     1.2,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "type": "molecule",
+     "molecule": "dna_1bna",
+     "size": 2.6,
+     "id": "mol",
+     "position": [
+      0,
+      1.2,
+      0
+     ],
+     "rotation": [
+      0,
+      "t*30",
+      0
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "title",
+     "text": "DNA, atom by atom",
+     "anchor": "top",
+     "at": 0.2,
+     "until": 3.8
+    }
+   ]
+  },
+  {
+   "beat": 2,
+   "start": 4,
+   "end": 8,
+   "floor": false,
+   "camera": {
+    "position": [
+     0,
+     1.4,
+     "mix(4.6,4.14,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     1.2,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "type": "molecule",
+     "molecule": "dna_1bna",
+     "style": "ribbon",
+     "size": 2.6,
+     "id": "mol",
+     "position": [
+      0,
+      1.2,
+      0
+     ],
+     "rotation": [
+      0,
+      "t*30",
+      0
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "title",
+     "text": "The double helix",
+     "anchor": "top",
+     "at": 0.2,
+     "until": 3.8
+    }
+   ]
+  },
+  {
+   "beat": 3,
+   "start": 8,
+   "end": 12,
+   "floor": false,
+   "camera": {
+    "position": [
+     0,
+     1.4,
+     "mix(4.6,4.14,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     1.2,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "type": "molecule",
+     "molecule": "haemoglobin_4hhb",
+     "size": 2.4,
+     "id": "mol",
+     "position": [
+      0,
+      1.2,
+      0
+     ],
+     "rotation": [
+      0,
+      "t*30",
+      0
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "title",
+     "text": "Haemoglobin",
+     "anchor": "top",
+     "at": 0.2,
+     "until": 3.8
+    }
+   ]
+  },
+  {
+   "beat": 4,
+   "start": 12,
+   "end": 16,
+   "floor": false,
+   "camera": {
+    "position": [
+     0,
+     1.4,
+     "mix(4.6,4.14,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     1.2,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "type": "molecule",
+     "molecule": "chlorophyll_a",
+     "size": 2.4,
+     "id": "mol",
+     "position": [
+      0,
+      1.2,
+      0
+     ],
+     "rotation": [
+      0,
+      "t*30",
+      0
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "title",
+     "text": "Chlorophyll a",
+     "anchor": "top",
+     "at": 0.2,
+     "until": 3.8
+    }
+   ]
+  },
+  {
+   "beat": 5,
+   "start": 16,
+   "end": 20,
+   "floor": false,
+   "camera": {
+    "position": [
+     0,
+     1.4,
+     "mix(4.6,4.14,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     1.2,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "type": "molecule",
+     "molecule": "glucose",
+     "size": 1.6,
+     "id": "mol",
+     "position": [
+      0,
+      1.2,
+      0
+     ],
+     "rotation": [
+      0,
+      "t*30",
+      0
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "title",
+     "text": "Glucose",
+     "anchor": "top",
+     "at": 0.2,
+     "until": 3.8
+    }
+   ]
+  },
+  {
+   "beat": 6,
+   "start": 20,
+   "end": 24,
+   "floor": false,
+   "camera": {
+    "position": [
+     0,
+     1.4,
+     "mix(4.6,4.14,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     1.2,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "type": "molecule",
+     "molecule": "atp",
+     "size": 2.0,
+     "id": "mol",
+     "position": [
+      0,
+      1.2,
+      0
+     ],
+     "rotation": [
+      0,
+      "t*30",
+      0
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "title",
+     "text": "ATP",
+     "anchor": "top",
+     "at": 0.2,
+     "until": 3.8
+    }
+   ]
+  }
+ ]
+}

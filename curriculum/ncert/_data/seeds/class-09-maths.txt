@@ -1,0 +1,43 @@
+# Class 9 Ganita Manjari. Topics authored from chapter titles; check against the printed chapter. Numerals, symbols and labels are added as overlays.
+[1]
+- Locating Points | Two numbers fix the position of a point on a plane. | A ship on a grid ocean > its position is read as across and up > it moves and the numbers change
+- The Coordinate Plane | Two number lines meeting at zero divide the plane into four quadrants. | Two lines cross at the origin > the four quadrants glow in turn > points appear in each
+[2]
+- Linear Polynomials | A linear polynomial has a letter to the power one and makes a straight line when graphed. | Points computed from a rule are plotted > they line up > the straight line is drawn
+- Zero Of A Polynomial | The zero is the input that makes the output zero, and it is where the graph crosses the axis. | A line crosses the horizontal axis > the crossing point glows > the input at that point is the zero
+[3]
+- Rational And Irrational Numbers | Some numbers like the square root of two cannot be written as a fraction and are irrational. | A unit square's diagonal is measured against a number line > no fraction matches it > it sits between the points
+- Real Numbers On The Number Line | Every real number has a place on the number line, found by construction. | A right triangle makes a root length > a compass swings it onto the number line > a point is marked
+[4]
+- Square Of A Sum | The square of a sum is the first squared, plus twice the product, plus the second squared. | A big square of side a plus b is divided into four pieces > the areas of the pieces are shown by colour > they add to the whole
+- Difference Of Squares | The difference of two squares is a product of the sum and difference. | A large square has a smaller square cut out > the remaining L-shape is rearranged into a rectangle > its sides are the sum and difference
+[5]
+- Circles And Radians | A circle's angle at the centre can be measured by the arc length it cuts. | A wheel rolls and the arc on the ground is marked > the arc equals the radius for one radian > a full turn takes a little over six radians
+- Sine Of An Angle | In a right triangle the sine is the ratio of the opposite side to the hypotenuse. | A ladder leans on a wall > the angle with the ground changes > the height on the wall rises and falls
+[6]
+- Surface Area Of Solids | The surface area of a solid is the total area of its faces. | A cylinder unrolls into a rectangle and two circles > the areas are tiled > the total area is shown
+- Volume Of Solids | Volume is the space a solid takes up, measured in unit cubes. | A cuboid fills layer by layer with unit cubes > the layers are counted > the count matches the volume
+[7]
+- Probability: The Mathematics Of Maybe | Probability measures how likely an event is, between zero and one. | A coin spins and lands > it is tossed many times and the proportion of heads is tracked > the proportion settles near one half
+- Experiments And Outcomes | The probability of an event is favourable outcomes over all outcomes when all are equally likely. | A bag of red and blue balls > a ball is drawn many times > the fraction of red balls is compared with the proportion in the bag
+[8]
+- Predicting With Patterns | Patterns in data let us predict what comes next. | Dots grow in a pattern > a graph of the counts rises in a line > the next dot count is predicted
+- Sequences And Rules | A sequence follows a rule that we can write down. | Blocks form a staircase that grows by a fixed amount > the rule is shown > the tenth step is predicted
+[9]
+- Statements And Their Converses | A statement and its converse are different, and one can be true while the other is false. | A shape appears: if a figure is a square it has four sides > the converse is shown with a rectangle that has four sides but is not a square > the two are compared
+- Proving By Counterexample | A single counterexample shows a statement is false. | A claim about all rectangles being squares is shown > one rectangle that is not a square appears > the claim fails
+[10]
+- Adding Quantities | Quantities that combine, like distance and speed, need to be added carefully with their units. | A walker covers two legs of a journey > the lengths are joined end to end > the total is shown
+- Percentages And Change | A percentage change compares the new with the old quantity. | A bar grows from one height to another > the extra part is shaded > its share of the original is shown
+[11]
+- What Is An Algorithm | An algorithm is a precise sequence of steps that solves a problem. | A child follows a recipe of steps to make tea > each step is highlighted > the final cup is made
+- Algorithms For Numbers | A number algorithm such as finding the greatest common factor repeats a simple step. | Two lengths of rope are compared and the longer is reduced by the shorter > this repeats > the last remaining length is the greatest common factor
+[12]
+- Properties Of Quadrilaterals | Parallelograms, rectangles and rhombuses have special sides, angles and diagonals. | A parallelogram's diagonals meet at a point > the point splits each diagonal equally > a rectangle's diagonals are equal
+- Mid-Point Theorem | The line joining the mid-points of two sides of a triangle is parallel to the third side and half as long. | A triangle's two side mid-points are joined > the new line runs parallel to the base > it is half the base length
+[13]
+- Two Variables, One Line | An equation with two variables has many solutions, which together make a straight line. | A table of values from a rule is built > the points are plotted > the line passes through them all
+- Reading A Line Graph | The slope of a line tells how fast one quantity changes with another. | A bus moves and its distance is plotted > the steeper section is faster > a flat section is a stop
+[14]
+- Maps And Models Of Space | Plans and maps represent real space at a smaller scale. | A real room is shown from above > a scaled floor plan is drawn > the length on the plan matches the length in the room
+- Views Of Solids | A solid can be seen from top, front and side. | A shape sits on a table > three cameras show its top, front and side > the three views are placed side by side

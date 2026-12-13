@@ -29,14 +29,14 @@ function findFfmpeg() {
   try { return execFileSync('which', ['ffmpeg']).toString().trim(); } catch { return null; }
 }
 
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' };
+const MIME = { '.pdb': 'text/plain', '.sdf': 'text/plain', '.gltf': 'model/gltf+json', '.bin': 'application/octet-stream', '.jpg': 'image/jpeg', '.png': 'image/png', '.hdr': 'application/octet-stream', '.glb': 'model/gltf-binary', '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' };
 function loadLooks() {
   const dir = path.join(repo, 'config/looks'); const out = {};
   for (const f of fs.readdirSync(dir)) if (f.endsWith('.json')) { const l = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); out[l.name || f.replace('.json', '')] = l; }
   return out;
 }
 function serve() {
-  const roots = { '/web/': path.join(here, 'web'), '/nm/': path.join(here, 'node_modules'), '/config/': path.join(repo, 'config') };
+  const roots = { '/web/': path.join(here, 'web'), '/nm/': path.join(here, 'node_modules'), '/config/': path.join(repo, 'config'), '/library/': path.join(here, 'library') };
   if (assetsDir) roots['/assets/'] = assetsDir;
   return new Promise((resolve) => {
     const s = http.createServer((req, res) => {
@@ -52,6 +52,16 @@ function serve() {
         const dir = path.join(repo, 'config/layouts'); const out = {};
         for (const f of fs.readdirSync(dir)) if (f.endsWith('.json')) { const l = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); out[l.name || f.replace('.json', '')] = l; }
         res.writeHead(200, { 'content-type': 'application/json' }); return res.end(JSON.stringify(out));
+      }
+      if (url === '/api/assets') {   // the model catalogue, keyed by id (files themselves are served from /library/)
+        const file = path.join(repo, 'config/assets/library.json'); const lib = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
+        const models = Object.fromEntries((lib.models || []).map((m) => [m.id, { entry: m.entry, format: m.format, about: m.about, tags: m.tags, real_size_m: m.real_size_m, real_height_m: m.real_height_m, forward: m.forward, coat: m.coat, max_speed_mps: m.max_speed_mps, name: m.name, material_colors: m.material_colors, attribution: m.attribution }]));
+        const textures = Object.fromEntries((lib.textures || []).map((t) => [t.id, { file: t.file }]));
+        const bf = path.join(repo, 'config/assets/bodies.json'); const bodies = fs.existsSync(bf) ? JSON.parse(fs.readFileSync(bf, 'utf8')) : {};
+        const hdri = Object.fromEntries((lib.hdri || []).map((h) => [h.id, { file: h.file }]));
+        const surfaces = Object.fromEntries((lib.surfaces || []).map((t) => [t.id, { maps: Object.fromEntries(Object.entries(t.maps).map(([r, f]) => [r, f.file])), tile_m: t.tile_m }]));
+        const molecules = Object.fromEntries((lib.molecules || []).map((m) => [m.id, { file: m.file, format: m.format, about: m.about }]));
+        res.writeHead(200, { 'content-type': 'application/json' }); return res.end(JSON.stringify({ models, textures, bodies, molecules, surfaces, hdri }));
       }
       if (url === '/api/looks') { res.writeHead(200, { 'content-type': 'application/json' }); return res.end(JSON.stringify(loadLooks())); }
       for (const [prefix, dir] of Object.entries(roots)) if (url.startsWith(prefix)) {
@@ -106,16 +116,18 @@ try {
     const total = Math.ceil(spec.duration * fps);
     const ff = ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-'];
     if (args.audio) ff.push('-i', args.audio);
-    ff.push('-c:v', cfg.encode.codec, '-preset', cfg.encode.preset, '-crf', String(cfg.encode.crf), ...(cfg.encode.maxrate ? ['-maxrate', cfg.encode.maxrate, '-bufsize', cfg.encode.bufsize] : []), '-pix_fmt', cfg.encode.pixFmt, '-r', String(fps));
-    if (args.audio) ff.push('-c:a', 'aac', '-b:a', '192k');
+    ff.push('-c:v', cfg.encode.codec, '-preset', cfg.encode.preset, ...(cfg.encode.tune ? ['-tune', cfg.encode.tune] : []), '-crf', String(cfg.encode.crf), ...(cfg.encode.maxrate ? ['-maxrate', cfg.encode.maxrate, '-bufsize', cfg.encode.bufsize] : []), '-pix_fmt', cfg.encode.pixFmt, '-r', String(fps));
+    if (args.audio) ff.push(...(cfg.encode.loudnorm ? ['-af', cfg.encode.loudnorm] : []), '-c:a', 'aac', '-b:a', '192k', '-ar', '48000');   // phones and social apps normalise to about -14 LUFS
     ff.push('-t', (total / fps).toFixed(3));
     ff.push('-movflags', '+faststart', args.out);
     const enc = spawn(ffmpeg, ff, { stdio: ['pipe', 'inherit', 'inherit'] });
     const encDone = new Promise((r) => enc.on('close', r));
     enc.stdin.on('error', () => {}); // ffmpeg exiting early surfaces below via its exit code
+    const mb = (cfg.renderer && cfg.renderer.motionBlur) || {};
+    const blur = { samples: Number(args.blur ?? (spec._render && spec._render.blur) ?? mb.samples ?? 1), shutter: Number(mb.shutter ?? 0.5), fps, adaptive: !!mb.adaptive && !args.blur, maxSamples: Number(mb.maxSamples ?? 8), pxPerSample: Number(mb.pxPerSample ?? 3) };
     const t0 = Date.now();
     for (let f = 0; f < total; f++) {
-      await page.evaluate((t) => window.__studio.renderAt(t), f / fps);
+      await page.evaluate((t, o) => window.__studio.renderAt(t, o), f / fps, blur);
       const buf = await shot();
       if (enc.exitCode !== null) break;
       if (!enc.stdin.write(buf)) await new Promise((r) => enc.stdin.once('drain', r));
@@ -123,7 +135,7 @@ try {
     }
     enc.stdin.end(); const code = await encDone;
     if (code !== 0) throw new Error(`ffmpeg exited with ${code}`);
-    result = { ok: true, frames: total, seconds: (Date.now() - t0) / 1000, warnings: await page.evaluate(() => window.__studio.warnings()) };
+    result = { ok: true, frames: total, seconds: (Date.now() - t0) / 1000, blur: await page.evaluate(() => window.__studio.engine.blurStats || null), warnings: await page.evaluate(() => window.__studio.warnings()) };
   }
 } catch (e) {
   result = { ok: false, error: String(e && e.stack || e) }; exitCode = 1;

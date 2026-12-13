@@ -1,0 +1,441 @@
+{
+ "title": "Who Makes Light, Who Borrows It?",
+ "look": "deep_space",
+ "layout": "full",
+ "narrator": false,
+ "scenes": {
+  "1": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0,0,smooth(0,1,p))",
+     "mix(0.2,0.2,smooth(0,1,p))",
+     "mix(5.81,5.3452,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     0,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "moon",
+     "type": "planet",
+     "body": "moon",
+     "position": [
+      0,
+      0.2,
+      0
+     ],
+     "radius": 0.75,
+     "spin": 4
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "title",
+     "text": "Who Makes Light?",
+     "anchor": "top",
+     "at": 0.2,
+     "until": 4.4
+    }
+   ],
+   "sky": "stars",
+   "skyIntensity": 0.5
+  },
+  "2": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0,0,smooth(0,1,p))",
+     "mix(0.2,0.2,smooth(0,1,p))",
+     "mix(6.95,6.394,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     0,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "sun",
+     "type": "planet",
+     "body": "sun",
+     "position": [
+      0,
+      1.15,
+      0
+     ],
+     "radius": 0.5,
+     "spin": 3
+    },
+    {
+     "id": "sunglow",
+     "type": "glow",
+     "color": "#ffd27a",
+     "size": 1.5,
+     "position": [
+      0,
+      1.15,
+      0
+     ]
+    },
+    {
+     "id": "moon",
+     "type": "planet",
+     "body": "moon",
+     "position": [
+      0,
+      -1.15,
+      0
+     ],
+     "radius": 0.4,
+     "spin": 4
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "tag",
+     "target": "sun",
+     "text": "makes light",
+     "style": "pin",
+     "side": "right",
+     "at": 0.4,
+     "until": 3.1
+    },
+    {
+     "kind": "tag",
+     "target": "moon",
+     "text": "borrows light",
+     "style": "pin",
+     "side": "right",
+     "at": 1.2,
+     "until": 3.1
+    }
+   ],
+   "sky": "stars",
+   "skyIntensity": 0.4
+  },
+  "3": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0,0,smooth(0,1,p))",
+     "mix(0.2,0.2,smooth(0,1,p))",
+     "mix(8.0,7.36,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     0,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "sun",
+     "type": "planet",
+     "body": "sun",
+     "position": [
+      0,
+      0.1,
+      0
+     ],
+     "radius": 0.95,
+     "spin": 3
+    },
+    {
+     "id": "sunglow",
+     "type": "glow",
+     "color": "#ffd27a",
+     "size": 2.0,
+     "position": [
+      0,
+      0.1,
+      0
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "Stars are hot glowing gas",
+     "anchor": "upper",
+     "at": 0.4,
+     "until": 5.1
+    }
+   ],
+   "sky": "stars",
+   "skyIntensity": 0.4
+  },
+  "4": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0,0,smooth(0,1,p))",
+     "mix(0.2,0.2,smooth(0,1,p))",
+     "mix(5.45,5.014,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     0,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "earth",
+     "type": "planet",
+     "body": "earth",
+     "position": [
+      0,
+      0.5,
+      0
+     ],
+     "radius": 0.6,
+     "longitude": 78,
+     "spin": 6
+    },
+    {
+     "id": "moon",
+     "type": "planet",
+     "body": "moon",
+     "position": [
+      -0.35,
+      -0.95,
+      0.3
+     ],
+     "radius": 0.2,
+     "spin": 4
+    },
+    {
+     "id": "sunglow",
+     "type": "glow",
+     "color": "#ffd27a",
+     "size": 6,
+     "position": [
+      -9,
+      0.5,
+      4
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "Planets and moons reflect sunlight",
+     "anchor": "upper",
+     "at": 0.4,
+     "until": 8.2
+    }
+   ],
+   "sky": "stars",
+   "skyIntensity": 0.4
+  },
+  "5": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0,0,smooth(0,1,p))",
+     "mix(0.2,0.2,smooth(0,1,p))",
+     "mix(6.54,6.0168,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     0,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "moon",
+     "type": "planet",
+     "body": "moon",
+     "position": [
+      0,
+      0.15,
+      0
+     ],
+     "radius": 0.85,
+     "spin": 0
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "The sunlit half shines, the rest is dark",
+     "anchor": "upper",
+     "at": 0.4,
+     "until": 6.4
+    }
+   ],
+   "sky": "stars",
+   "skyIntensity": 0.4
+  },
+  "6": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0,0,smooth(0,1,p))",
+     "mix(0.2,0.2,smooth(0,1,p))",
+     "mix(6.95,6.394,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     0,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "sun",
+     "type": "planet",
+     "body": "sun",
+     "position": [
+      0,
+      1.15,
+      0
+     ],
+     "radius": 0.5,
+     "spin": 3
+    },
+    {
+     "id": "sunglow",
+     "type": "glow",
+     "color": "#ffd27a",
+     "size": 1.5,
+     "position": [
+      0,
+      1.15,
+      0
+     ]
+    },
+    {
+     "id": "moon",
+     "type": "planet",
+     "body": "moon",
+     "position": [
+      0,
+      -1.15,
+      0
+     ],
+     "radius": 0.45,
+     "spin": 4
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "Stars make light; planets and moons reflect it",
+     "anchor": "upper",
+     "at": 0.4,
+     "until": 2.9
+    }
+   ],
+   "sky": "stars",
+   "skyIntensity": 0.4
+  },
+  "7": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0,0,smooth(0,1,p))",
+     "mix(1.3,1.2,smooth(0,1,p))",
+     "mix(8.72,8.022400000000001,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     0.35,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "ground",
+     "type": "box",
+     "size": [
+      80,
+      0.1,
+      80
+     ],
+     "bevel": 0,
+     "material": {
+      "texture": "concrete",
+      "tile": 2.2,
+      "color": "#8b93a0"
+     },
+     "position": [
+      0,
+      -0.05,
+      0
+     ]
+    },
+    {
+     "id": "torch",
+     "type": "model",
+     "asset": "pastic_torch_6v",
+     "position": [
+      -0.7,
+      0,
+      0.1
+     ],
+     "rotation": [
+      0,
+      -80,
+      0
+     ],
+     "real_scale": 3.2
+    },
+    {
+     "id": "ball",
+     "type": "sphere",
+     "radius": 0.24,
+     "position": [
+      0.7,
+      0.26,
+      0
+     ],
+     "material": {
+      "color": "#e8e4dc",
+      "roughness": 0.6
+     }
+    },
+    {
+     "id": "beam",
+     "type": "light",
+     "kind": "spot",
+     "intensity": 30,
+     "position": [
+      -0.5,
+      0.35,
+      0.1
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "Shine a torch on a ball",
+     "anchor": "upper",
+     "at": 0.4,
+     "until": 4.0
+    },
+    {
+     "kind": "sticker",
+     "text": "Try the quiz!",
+     "anchor": "upper",
+     "at": 4.2
+    }
+   ],
+   "look": "lab_photoreal"
+  }
+ }
+}

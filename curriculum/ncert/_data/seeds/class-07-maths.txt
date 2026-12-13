@@ -1,0 +1,46 @@
+# Class 7 Ganita Prakash. Topics authored from chapter titles; check against the printed chapter. Numerals, symbols and labels are added as overlays.
+[1]
+- Reading Large Numbers | Large numbers are read in groups by place value, and the Indian and international systems group them differently. | A crowd of dots is bundled into thousands and lakhs > bundles are arranged on a place-value chart > the number is read group by group
+- Estimating Large Quantities | We estimate large counts by counting a small part and scaling up. | A stadium with a few rows counted > the count is multiplied across all rows > the estimate is compared with the real count
+[2]
+- Order Of Operations | Brackets first, then multiplication and division, then addition and subtraction. | A stack of blocks is grouped by brackets > multiplication groups combine > addition adds the groups
+- Writing Expressions | A story can be written as an arithmetic expression. | A shopkeeper sells bundles and singles > each part is a group > the groups combine into an expression
+[3]
+- Decimals As Parts Of A Whole | Tenths and hundredths are parts of a whole written after the decimal point. | A strip is cut into ten equal parts > a part is shaded > the part is cut again into ten
+- Adding Decimals | Decimals are added by place value, lining up the point. | Two ribbons measured in metres and centimetres > they join end to end > the total length is read
+[4]
+- Letters Stand For Numbers | A letter can stand for a number we do not know yet. | A box with an unknown number of sweets plus three loose sweets > the total is known > the box is found
+- Writing Rules With Letters | A rule for a pattern can be written using a letter. | Squares of matchsticks grow in a row > each added square needs the same number of sticks > the rule appears as an expression
+[5]
+- Parallel Lines | Parallel lines never meet however far they extend. | Railway tracks run side by side > they stay the same distance apart > the tracks run to the horizon
+- Lines Cut By A Transversal | A line crossing two parallel lines makes pairs of equal angles. | A road crosses two parallel tracks > the angles at the crossings glow in matching colours > the matching angles are equal
+[6]
+- Number Play: Divisibility | Digit patterns tell if a number is divisible by 2, 3, 5 or 9. | A row of counters is split into equal groups > a number passes or fails the test > a rule is shown
+- Square And Triangular Numbers | Dots can be arranged into squares or triangles to make special numbers. | Dots form a square and then a larger square > dots form a triangle that grows > the counts are compared
+[7]
+- Angle Sum Of A Triangle | The three angles of a triangle always add up to a straight angle. | A paper triangle has its corners torn off > the corners are placed side by side > they make a straight line
+- Properties Of Triangles | Triangles are named by their sides and angles. | Equilateral, isosceles and scalene triangles appear > equal sides glow > a right triangle shows its right angle
+[8]
+- Multiplying Fractions | Multiplying a fraction by a fraction finds a part of a part. | A strip is shaded for one half > half of that shaded part is taken > the new part is compared with the whole
+- Dividing Fractions | Dividing by a fraction asks how many of that part fit. | A strip of three wholes > it is cut into halves > the halves are counted
+[9]
+- Congruent Figures | Two figures are congruent if one can be moved to cover the other exactly. | A triangle is slid, turned and flipped onto another > the edges match > a different shape fails to match
+- Matching Triangles | Triangles with equal sides or angles can be congruent. | Two triangles with three equal sides > one overlaps the other > they match
+[10]
+- Adding And Subtracting Integers | Positive and negative integers are added using a number line or coloured counters. | Red and blue counters cancel in pairs > the remaining counters give the answer > a number line shows the same result
+- Multiplying Integers | The product of two negatives is positive. | A pattern of products shrinks by one each time > it passes zero into negatives > the pattern continues
+[11]
+- Common Factors And Multiples | The greatest common factor and the least common multiple help solve sharing and meeting problems. | Two sets of bricks are arranged in equal rows > the largest equal row length is found > two bells ring and ring together again
+- Finding LCM By Listing | The first number that appears in both lists of multiples is the LCM. | Two hopping frogs land on their own stones > the first stone both land on is highlighted > it is the LCM
+[12]
+- Decimals Of Quantities | Decimals describe money, length and weight with precision. | A ribbon is measured in metres and centimetres > a price is shown in rupees and paise > both are shown with the decimal point
+- Multiplying And Dividing Decimals | Multiplying by ten moves the decimal point one place. | A bar is split into tenths > the same bar is scaled up by ten > the point moves
+[13]
+- Plotting Points | A point is named by two numbers, across and then up. | A treasure map with a grid > a child moves across and up > the marker is placed
+- Reading A Graph | A line graph shows how a quantity changes over time. | A plant grows each week > a point is marked for each > the points join in a line
+[14]
+- Constructing Triangles | A triangle can be drawn exactly from three sides or two sides and the angle between them. | A compass draws arcs from two points > the arcs meet at a corner > the triangle is closed
+- Tiling A Plane | Shapes that fit around a point with no gaps can tile a floor. | Hexagons fit together without gaps > circles leave gaps > a tessellation covers the floor
+[15]
+- Balancing Equations | An equation is a balance, and doing the same to both sides keeps it balanced. | A balance holds an unknown box and some weights > the same weights are removed from both pans > the unknown is found
+- Solving For The Unknown | We solve a simple equation by undoing the operations. | A mystery number is doubled and increased > the steps are undone in reverse order > the number is revealed

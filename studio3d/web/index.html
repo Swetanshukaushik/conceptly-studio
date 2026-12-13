@@ -35,6 +35,18 @@
     -webkit-text-stroke:0;paint-order:stroke fill;text-shadow:0 3px 0 var(--cap-stroke),0 0 26px var(--cap-stroke),0 0 6px var(--cap-stroke)}
   .capbox .w{display:inline-block;margin:0 .3em;will-change:transform}
   .card .dline{margin:8px 0;white-space:nowrap}
+  .card.quiz{text-align:left;font-weight:700;color:var(--ink)}
+  .quiz .qhead{display:flex;align-items:center;gap:22px;margin-bottom:22px}
+  .quiz .qtext{flex:1;line-height:1.2}
+  .quiz .qring{flex:none;position:relative}
+  .quiz .qring svg{display:block;transform:rotate(-90deg)}
+  .quiz .qring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--c)}
+  .quiz .qopt{display:flex;align-items:center;gap:18px;margin-top:14px;padding:14px 20px;border-radius:18px;background:rgba(127,127,127,.14);border:3px solid transparent;font-weight:600}
+  .quiz .qopt i{flex:none;font-style:normal;font-weight:800;width:1.6em;height:1.6em;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--c);color:#fff;font-size:.8em}
+  .quiz .qopt.right{border-color:#2fbf71;background:rgba(47,191,113,.22)}
+  .quiz .qopt.right i{background:#2fbf71}
+  .spot{position:absolute;pointer-events:none}
+  .scalenote{position:absolute;font-size:28px;font-weight:600;color:var(--muted);background:rgba(0,0,0,.35);padding:6px 14px;border-radius:12px;letter-spacing:.02em}
   .fade{opacity:0;inset:auto}
   .header{position:absolute;left:0;right:0;text-align:center;font-weight:800;letter-spacing:-0.01em;line-height:1;text-shadow:0 6px 26px rgba(0,0,0,.55)}
   .header .hl{display:block}
@@ -52,7 +64,7 @@ for (const f of cfg.typography.fonts) {
 window.__studio = {
   engine: null,
   async init(spec) { const e = new Engine(spec, cfg, looks, layouts); await e.init(document.getElementById('gl')); this.engine = e; return true; },
-  async renderAt(T) { await this.engine.renderAt(T); return true; },
+  async renderAt(T, opts) { await this.engine.renderAt(T, opts || {}); return true; },
   warnings() { return [...this.engine.warnings]; },
   async lint() {
     // Build every scene and evaluate it at several moments; report anything that throws or warns.
@@ -65,6 +77,7 @@ window.__studio = {
         const st = e.frameStats();   // (the first moments of a scene may still be empty: the black check skips them)
         if (k > 0.1 && st.mean < 0.04 && st.bright < 0.0015) { problems.push(`scene ${i + 1} (beat ${sc.beat ?? '?'}) at ${T.toFixed(2)}s renders almost black: objects are missing, off screen or NaN`); break; }
         if (st.contrast < 0.05 && st.mean > 0.2) { const msg = `scene ${i + 1} (beat ${sc.beat ?? '?'}): the picture is washed out (very low contrast, subjects hard to see): use stronger colours or a darker look, move the camera closer to the subject, or add contrast`; if (!problems.includes(msg)) problems.push(msg); }
+        if (k === 0.35) for (const m of e.accuracyReport()) { const msg = `scene ${i + 1} (beat ${sc.beat ?? '?'}): ${m}`; if (!problems.includes(msg)) problems.push(msg); }
         for (const m of e.layoutReport()) { const msg = `scene ${i + 1} (beat ${sc.beat ?? '?'}): ${m}`; if (!problems.includes(msg)) problems.push(msg); }
         const lumHex = (x) => { const n = parseInt(x.slice(1), 16); return (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255; };
         const bgl = e.current.look.background; const brightBackdrop = lumHex(bgl.top) > 0.6 && lumHex(bgl.bottom) > 0.6; // a white studio backdrop is not an exposure fault

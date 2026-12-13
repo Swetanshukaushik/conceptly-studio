@@ -1,0 +1,43 @@
+# Class 4 Math-Mela. Topics authored from chapter titles; check against the printed chapter. Visuals use real countable objects and shapes; numerals are added as overlays.
+[1]
+- Shapes In Buildings | Buildings are built from shapes such as rectangles, triangles and circles. | A building rotates slowly > rectangles, triangles and arches glow in turn > a child builds a model from the same shapes
+- Faces, Edges And Corners Of Solids | Solid shapes have flat faces, edges and corners we can count. | A cube and a pyramid turn slowly > faces light up one by one > edges and corners light up
+[2]
+- Hide And Seek: Positions | We describe positions using left, right, front, behind and grid squares. | Children hide on a grid playground > one is found behind a tree and another to the left of a slide > a grid shows each position
+- Reading A Simple Grid | A grid uses rows and columns to name a square. | A treasure hides on a grid > a child moves along a row and up a column > the treasure is found
+[3]
+- Patterns With Numbers | Number patterns follow a rule, such as adding the same amount each time. | Stacks of blocks grow by three each time > the pattern is shown on a growing staircase > the next stack is predicted
+- Patterns In Shapes | Shape patterns repeat in a fixed order. | A tile floor repeats triangle, square, circle > the order is highlighted > a missing tile is filled
+[4]
+- Thousands: Place Value | Ten hundreds make a thousand and a number's value depends on the place of its digits. | Ten blocks of hundred are stacked > they join into a big thousand cube > blocks of thousands, hundreds, tens and ones build a number
+- Comparing And Ordering Big Numbers | We compare large numbers starting from the left-most place. | Two towers of blocks of different sizes > the thousands blocks are compared first > the greater tower is picked
+[5]
+- Sharing And Measuring | Dividing a quantity into equal parts is sharing. | A jug of juice is poured into equal glasses > each glass has the same > the leftover is shown
+- Remainders | Sometimes a share leaves some leftover pieces. | Seventeen sweets are shared among five plates > each plate gets three > two sweets are left over
+[6]
+- Measuring Length | Length is measured in centimetres and metres, starting from zero on a ruler. | A pencil lined up with a ruler at zero > the end meets a mark > a longer rope is measured with a metre stick
+- Estimating Length | We guess lengths using known objects like a handspan and check by measuring. | A child estimates a book's width with a handspan > measures it with a ruler > compares the two
+[7]
+- The Cleanest Village | A village's cleanliness is shown by counting and comparing waste collected. | Bins fill with waste in different parts of a village > the weights are compared on a scale > the cleanest street is chosen
+- Weighing Waste | Weights in grams and kilograms are added and compared. | Bags of waste are placed on a scale > the readings add up > a tidy lane is shown
+[8]
+- Weigh It | A balance and weights compare how heavy things are in grams and kilograms. | A balance holds fruits against weights > the pans level out > the weights are counted
+- Pour It | Capacity is measured in millilitres and litres. | A litre jug fills small cups > the cups are counted > the cups equal the jug
+[9]
+- Equal Groups | Equal groups can be counted by multiplying. | Four baskets with five mangoes each > the baskets are counted > all mangoes are counted by skipping
+- Multiplication Tables | Tables are repeated equal groups built up in order. | Rows of four counters build up > each row adds four > the number grows by four each time
+[10]
+- Counting Wild Animals | Data about animals such as elephants, tigers and leopards can be put into a table and compared. | A forest with elephants, tigers and leopards > each animal is counted into a tally > the groups are compared in a table
+- Reading Wildlife Data | A table of numbers lets us compare groups and find sums and differences. | A table of animals in different forests > a child finds the largest and smallest numbers > the difference is shown by two stacks
+[11]
+- Lines Of Symmetry | A shape is symmetrical if a line divides it into two matching halves. | A butterfly with a glowing vertical line > the halves fold over and match > a lopsided shape does not match
+- Making Symmetric Patterns | We can complete a symmetric pattern by reflecting it across a line. | Half a design is drawn on one side of a line > the other half appears as a mirror > the full pattern is shown
+[12]
+- Ticking Clocks | A clock shows hours and minutes with its two hands, and the time can be read in am and pm. | A clock face with moving hands > the hands land on a time > a child reads it aloud
+- Turning Calendar | A calendar shows days, weeks and months, and a year has twelve months. | A calendar page turns > days are counted in weeks > months turn into a year
+[13]
+- Transport Museum Ride | Distances and times of travel can be added and compared. | A train, a bus and a boat in a museum > each is shown travelling a distance > the distances are compared
+- Comparing Speeds By Time | The same distance takes less time on a faster vehicle. | Two toy vehicles race the same track > the faster one arrives first > the finish times are shown
+[14]
+- Collecting And Sorting Data | Data can be collected, sorted and counted. | A child counts bags of different fruits > sorts them into groups > counts each group
+- Bar Graphs | A bar graph shows how many in each group by the height of the bar. | Fruits are stacked into bars > the heights are compared > the tallest bar is highlighted

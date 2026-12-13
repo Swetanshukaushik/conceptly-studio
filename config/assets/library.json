@@ -1,0 +1,3500 @@
+{
+ "_note": "Free assets the renderer may use. scripts/fetch_assets.py downloads them into studio3d/library/ and checks each md5. Only CC0 / public-domain entries, each with its source.",
+ "hdri": [
+  {
+   "id": "studio_small_09",
+   "use": "neutral softbox studio: clean product-style light for objects, glass and liquids",
+   "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/studio_small_09_2k.hdr",
+   "md5": "b056fea247bc84b81d2e0987d44c87d8",
+   "bytes": 6312947,
+   "file": "hdri/studio_small_09_2k.hdr",
+   "source": "https://polyhaven.com/a/studio_small_09",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "monochrome_studio_02",
+   "use": "dark high-contrast studio: dramatic rim light for physics and maths on dark backgrounds",
+   "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/monochrome_studio_02_2k.hdr",
+   "md5": "3306623dcc8408d50fca4106e4a57bc6",
+   "bytes": 6228677,
+   "file": "hdri/monochrome_studio_02_2k.hdr",
+   "source": "https://polyhaven.com/a/monochrome_studio_02",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "moon_lab",
+   "use": "laboratory interior: believable reflections for lab glassware and apparatus",
+   "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/moon_lab_2k.hdr",
+   "md5": "acf4ffd492f16558f054d224011ecf05",
+   "bytes": 6967447,
+   "file": "hdri/moon_lab_2k.hdr",
+   "source": "https://polyhaven.com/a/moon_lab",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "kloofendal_48d_partly_cloudy_puresky",
+   "use": "clear daytime sky with soft clouds and real sunlight: outdoor scenes (fields, animals, plants, weather)",
+   "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+   "md5": "2eba3a4d7eeb23cbfbeca364c97e7980",
+   "bytes": 5451493,
+   "file": "hdri/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+   "source": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "belfast_open_field",
+   "use": "open green field: real outdoor world for plants, animals and outdoor experiments",
+   "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/belfast_open_field_4k.hdr",
+   "md5": "0308cfb1f6fc55b12d49486e027c9d12",
+   "bytes": 25775490,
+   "file": "hdri/belfast_open_field_4k.hdr",
+   "resolution": "4k",
+   "source": "https://polyhaven.com/a/belfast_open_field",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "chinese_garden",
+   "use": "garden with plants and paths: real setting for plant and garden scenes",
+   "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/chinese_garden_4k.hdr",
+   "md5": "607159db4533eee463b5b2204b02473c",
+   "bytes": 27523894,
+   "file": "hdri/chinese_garden_4k.hdr",
+   "resolution": "4k",
+   "source": "https://polyhaven.com/a/chinese_garden",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "school_hall",
+   "use": "school hall interior: real indoor setting for classroom-style scenes",
+   "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/school_hall_4k.hdr",
+   "md5": "aa26139e09ebc81137abb429bc31a39c",
+   "bytes": 26026945,
+   "file": "hdri/school_hall_4k.hdr",
+   "resolution": "4k",
+   "source": "https://polyhaven.com/a/school_hall",
+   "licence": "CC0 1.0 (Poly Haven)"
+  }
+ ],
+ "models": [
+  {
+   "id": "bunsen_burner",
+   "name": "Bunsen Burner",
+   "entry": "models/bunsen_burner/bunsen_burner_1k.gltf",
+   "files": [
+    {
+     "file": "models/bunsen_burner/bunsen_burner_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/bunsen_burner/bunsen_burner_1k.gltf",
+     "md5": "f3445637eac771cdd1f41765b1f018ea",
+     "bytes": 4182
+    },
+    {
+     "file": "models/bunsen_burner/textures/bunsen_burner_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/bunsen_burner/bunsen_burner_nor_gl_1k.jpg",
+     "md5": "2c6e727f64d64a5b87cf34638252f450",
+     "bytes": 524169
+    },
+    {
+     "file": "models/bunsen_burner/textures/bunsen_burner_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/bunsen_burner/bunsen_burner_diff_1k.jpg",
+     "md5": "9c99a5d0a8824dbb67a4d6cb5eb36531",
+     "bytes": 532526
+    },
+    {
+     "file": "models/bunsen_burner/textures/bunsen_burner_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/bunsen_burner/bunsen_burner_arm_1k.jpg",
+     "md5": "0698b549645a5683d18bac35b449fe82",
+     "bytes": 803757
+    },
+    {
+     "file": "models/bunsen_burner/bunsen_burner.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/bunsen_burner/bunsen_burner.bin",
+     "md5": "b0c62ffca9e4c995429d8b76111c0c46",
+     "bytes": 268876
+    }
+   ],
+   "about": "Bunsen Burner",
+   "tags": [
+    "chemistry",
+    "equipment",
+    "gas",
+    "lab",
+    "physics",
+    "science",
+    "testing"
+   ],
+   "real_size_m": [
+    0.139,
+    0.139,
+    0.173
+   ],
+   "source": "https://polyhaven.com/a/bunsen_burner",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "chemistry_set",
+   "name": "Chemistry Set",
+   "entry": "models/chemistry_set/chemistry_set_1k.gltf",
+   "files": [
+    {
+     "file": "models/chemistry_set/chemistry_set_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/chemistry_set/chemistry_set_1k.gltf",
+     "md5": "05a89ca960a430766ec4c3e1fdf10e79",
+     "bytes": 79977
+    },
+    {
+     "file": "models/chemistry_set/textures/chemistry_set_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chemistry_set/chemistry_set_nor_gl_1k.jpg",
+     "md5": "bd280566cdfd32c4c106f9f734987df7",
+     "bytes": 440776
+    },
+    {
+     "file": "models/chemistry_set/textures/chemistry_set_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chemistry_set/chemistry_set_diff_1k.jpg",
+     "md5": "a93571004c8974d96093010561128bbe",
+     "bytes": 553332
+    },
+    {
+     "file": "models/chemistry_set/textures/chemistry_set_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chemistry_set/chemistry_set_arm_1k.jpg",
+     "md5": "95cbb6982e288a69375ef99083908e40",
+     "bytes": 950518
+    },
+    {
+     "file": "models/chemistry_set/chemistry_set.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/chemistry_set/chemistry_set.bin",
+     "md5": "dd34add16eb9457ffc127104f14883d9",
+     "bytes": 1181556
+    }
+   ],
+   "about": "Chemistry Set",
+   "tags": [
+    "chemistry",
+    "equipment",
+    "glassware",
+    "lab",
+    "laboratory",
+    "physics",
+    "science",
+    "testing"
+   ],
+   "real_size_m": [
+    1.078,
+    0.354,
+    0.429
+   ],
+   "source": "https://polyhaven.com/a/chemistry_set",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "vintage_microscope",
+   "name": "Vintage Microscope",
+   "entry": "models/vintage_microscope/vintage_microscope_1k.gltf",
+   "files": [
+    {
+     "file": "models/vintage_microscope/vintage_microscope_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/vintage_microscope/vintage_microscope_1k.gltf",
+     "md5": "8caf57500671c4d5fb1df878df5c3498",
+     "bytes": 15000
+    },
+    {
+     "file": "models/vintage_microscope/textures/vintage_microscope_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_microscope/vintage_microscope_nor_gl_1k.jpg",
+     "md5": "d584938da3350e1c46a11efe1fb4c844",
+     "bytes": 320605
+    },
+    {
+     "file": "models/vintage_microscope/textures/vintage_microscope_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_microscope/vintage_microscope_diff_1k.jpg",
+     "md5": "a3a431383641b3e3b295f4cfc521f9a6",
+     "bytes": 561049
+    },
+    {
+     "file": "models/vintage_microscope/textures/vintage_microscope_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_microscope/vintage_microscope_arm_1k.jpg",
+     "md5": "cf75e4595fcdac9a263777956afd57fd",
+     "bytes": 714056
+    },
+    {
+     "file": "models/vintage_microscope/vintage_microscope.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/vintage_microscope/vintage_microscope.bin",
+     "md5": "f391522a073472a4ff4f3ba5f8d9b8dc",
+     "bytes": 702092
+    }
+   ],
+   "about": "Vintage Microscope",
+   "tags": [
+    "antique",
+    "brass",
+    "chemistry",
+    "gold",
+    "lab",
+    "lab equipment",
+    "optical",
+    "physics",
+    "scientific"
+   ],
+   "real_size_m": [
+    0.107,
+    0.182,
+    0.4
+   ],
+   "source": "https://polyhaven.com/a/vintage_microscope",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "industrial_microscope",
+   "name": "Industrial Microscope",
+   "entry": "models/industrial_microscope/industrial_microscope_1k.gltf",
+   "files": [
+    {
+     "file": "models/industrial_microscope/industrial_microscope_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/industrial_microscope/industrial_microscope_1k.gltf",
+     "md5": "472c893cc84e3f7e9f76454aba612e42",
+     "bytes": 4270
+    },
+    {
+     "file": "models/industrial_microscope/textures/industrial_microscope_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/industrial_microscope/industrial_microscope_nor_gl_1k.jpg",
+     "md5": "2e3d69f1bf720fa98bd3c76708a0b471",
+     "bytes": 566472
+    },
+    {
+     "file": "models/industrial_microscope/textures/industrial_microscope_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/industrial_microscope/industrial_microscope_diff_1k.jpg",
+     "md5": "d98e729ea074d94a3a3e34050bc68a94",
+     "bytes": 508322
+    },
+    {
+     "file": "models/industrial_microscope/textures/industrial_microscope_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/industrial_microscope/industrial_microscope_arm_1k.jpg",
+     "md5": "16d17224f4750da5f0c99c6ac8e1771b",
+     "bytes": 775071
+    },
+    {
+     "file": "models/industrial_microscope/industrial_microscope.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/industrial_microscope/industrial_microscope.bin",
+     "md5": "be2a9782f02eabcc9a02f67dd7c6fd33",
+     "bytes": 602404
+    }
+   ],
+   "about": "Industrial Microscope",
+   "tags": [
+    "chemistry",
+    "equipment",
+    "lab",
+    "laboratory",
+    "optical",
+    "physics",
+    "science",
+    "testing"
+   ],
+   "real_size_m": [
+    0.215,
+    0.498,
+    0.462
+   ],
+   "source": "https://polyhaven.com/a/industrial_microscope",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "magnifying_glass_01",
+   "name": "Magnifying Glass 01",
+   "entry": "models/magnifying_glass_01/magnifying_glass_01_1k.gltf",
+   "files": [
+    {
+     "file": "models/magnifying_glass_01/magnifying_glass_01_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/magnifying_glass_01/magnifying_glass_01_1k.gltf",
+     "md5": "2ff0fc8378d69d10f6221c12fbb78237",
+     "bytes": 4929
+    },
+    {
+     "file": "models/magnifying_glass_01/textures/magnifying_glass_01_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/magnifying_glass_01/magnifying_glass_01_arm_1k.jpg",
+     "md5": "9470e410a7c6f15fe8af987a945fa66f",
+     "bytes": 114589
+    },
+    {
+     "file": "models/magnifying_glass_01/textures/magnifying_glass_01_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/magnifying_glass_01/magnifying_glass_01_nor_gl_1k.jpg",
+     "md5": "1f24457927a169fc6c196e2d0dcca73c",
+     "bytes": 21380
+    },
+    {
+     "file": "models/magnifying_glass_01/textures/magnifying_glass_01_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/magnifying_glass_01/magnifying_glass_01_diff_1k.jpg",
+     "md5": "7d1288b4ddb69d748011798c77115dd8",
+     "bytes": 55904
+    },
+    {
+     "file": "models/magnifying_glass_01/textures/magnifying_glass_01_rough_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/magnifying_glass_01/magnifying_glass_01_rough_1k.jpg",
+     "md5": "5d830df4581a1773072dc9add32a524b",
+     "bytes": 88074
+    },
+    {
+     "file": "models/magnifying_glass_01/magnifying_glass_01.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/magnifying_glass_01/magnifying_glass_01.bin",
+     "md5": "26b09b8afbfef0965f85b08483afabef",
+     "bytes": 182032
+    }
+   ],
+   "about": "Magnifying Glass 01",
+   "tags": [
+    "chemistry",
+    "eye",
+    "focal",
+    "inspection",
+    "lab",
+    "lense",
+    "magnifier",
+    "magnifying lens",
+    "physics"
+   ],
+   "real_size_m": [
+    0.132,
+    0.027,
+    0.272
+   ],
+   "source": "https://polyhaven.com/a/magnifying_glass_01",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "retro_multimeter",
+   "name": "Retro Multimeter",
+   "entry": "models/retro_multimeter/retro_multimeter_1k.gltf",
+   "files": [
+    {
+     "file": "models/retro_multimeter/retro_multimeter_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/retro_multimeter/retro_multimeter_1k.gltf",
+     "md5": "7709ce6ba14271e2b2991193c897502b",
+     "bytes": 13821
+    },
+    {
+     "file": "models/retro_multimeter/textures/retro_multimeter_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/retro_multimeter/retro_multimeter_nor_gl_1k.jpg",
+     "md5": "6ad1b7963ba777dbaa7bfce231ed38f6",
+     "bytes": 252642
+    },
+    {
+     "file": "models/retro_multimeter/textures/retro_multimeter_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/retro_multimeter/retro_multimeter_diff_1k.jpg",
+     "md5": "47901b8cbb376b1a3a94425c83647cf4",
+     "bytes": 399388
+    },
+    {
+     "file": "models/retro_multimeter/textures/retro_multimeter_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/retro_multimeter/retro_multimeter_arm_1k.jpg",
+     "md5": "79e1c577441d03097ab2230e55df5a89",
+     "bytes": 454111
+    },
+    {
+     "file": "models/retro_multimeter/retro_multimeter.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/retro_multimeter/retro_multimeter.bin",
+     "md5": "b36d88e298ffd927fb2276e55d7a3640",
+     "bytes": 273368
+    }
+   ],
+   "about": "Retro Multimeter",
+   "tags": [
+    "analog",
+    "antique",
+    "chemistry",
+    "engineering",
+    "lab",
+    "old",
+    "physics",
+    "vintage",
+    "voltmeter"
+   ],
+   "real_size_m": [
+    0.216,
+    0.203,
+    0.279
+   ],
+   "source": "https://polyhaven.com/a/retro_multimeter",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "circuit_board",
+   "name": "Circuit Board",
+   "entry": "models/circuit_board/circuit_board_1k.gltf",
+   "files": [
+    {
+     "file": "models/circuit_board/circuit_board_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/circuit_board/circuit_board_1k.gltf",
+     "md5": "843c41f2c60018c22c8226dbb2f576f7",
+     "bytes": 4682
+    },
+    {
+     "file": "models/circuit_board/textures/circuit_board_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/circuit_board/circuit_board_nor_gl_1k.jpg",
+     "md5": "4bd51f1630a546dc54e212325c08c6f6",
+     "bytes": 853499
+    },
+    {
+     "file": "models/circuit_board/textures/circuit_board_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/circuit_board/circuit_board_diff_1k.jpg",
+     "md5": "0fe13f1bc5ff853f4b7dd98a23db02d4",
+     "bytes": 855935
+    },
+    {
+     "file": "models/circuit_board/textures/circuit_board_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/circuit_board/circuit_board_arm_1k.jpg",
+     "md5": "62c30cacf27cffa18e54dd85d4d8ccfc",
+     "bytes": 903261
+    },
+    {
+     "file": "models/circuit_board/circuit_board.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/circuit_board/circuit_board.bin",
+     "md5": "3c80df445a368bf4a93207473a49c181",
+     "bytes": 671316
+    }
+   ],
+   "about": "Circuit Board",
+   "tags": [
+    "chemistry",
+    "chip",
+    "components",
+    "computer",
+    "connectors",
+    "lab",
+    "motherboard",
+    "pc hardware",
+    "physics"
+   ],
+   "real_size_m": [
+    0.404,
+    0.397,
+    0.078
+   ],
+   "source": "https://polyhaven.com/a/circuit_board",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "lightbulb_01",
+   "name": "Lightbulb 01",
+   "entry": "models/lightbulb_01/lightbulb_01_1k.gltf",
+   "files": [
+    {
+     "file": "models/lightbulb_01/lightbulb_01_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/lightbulb_01/lightbulb_01_1k.gltf",
+     "md5": "986746bdf4c993214512761ae5efb301",
+     "bytes": 5721
+    },
+    {
+     "file": "models/lightbulb_01/textures/lightbulb_01_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/lightbulb_01/lightbulb_01_diff_1k.jpg",
+     "md5": "754718705441e6924a6a8c72d0de88a6",
+     "bytes": 310075
+    },
+    {
+     "file": "models/lightbulb_01/lightbulb_01.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/lightbulb_01/lightbulb_01.bin",
+     "md5": "e4db6889652c52d164e649b1101ebffd",
+     "bytes": 114776
+    },
+    {
+     "file": "models/lightbulb_01/textures/lightbulb_01_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/lightbulb_01/lightbulb_01_nor_gl_1k.jpg",
+     "md5": "42fa73f5c93d4d89fe6094a4127475c6",
+     "bytes": 262367
+    },
+    {
+     "file": "models/lightbulb_01/textures/lightbulb_01_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/lightbulb_01/lightbulb_01_arm_1k.jpg",
+     "md5": "21b7d5796114fe012c9866da9e2cb041",
+     "bytes": 326758
+    },
+    {
+     "file": "models/lightbulb_01/textures/lightbulb_01_emissive_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/lightbulb_01/lightbulb_01_emissive_1k.jpg",
+     "md5": "2ede5ca5a42ed8d1e510d35bcc535565",
+     "bytes": 22999
+    }
+   ],
+   "about": "Lightbulb 01",
+   "tags": [
+    "bulb",
+    "chemistry",
+    "filament",
+    "globe",
+    "lab",
+    "lamp",
+    "light",
+    "physics",
+    "shed"
+   ],
+   "real_size_m": [
+    0.06,
+    0.06,
+    0.1
+   ],
+   "source": "https://polyhaven.com/a/lightbulb_01",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "measuring_tape_01",
+   "name": "Measuring Tape 01",
+   "entry": "models/measuring_tape_01/measuring_tape_01_1k.gltf",
+   "files": [
+    {
+     "file": "models/measuring_tape_01/measuring_tape_01_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/measuring_tape_01/measuring_tape_01_1k.gltf",
+     "md5": "5b7914e5a48cdd9bbf7f16a4d0e8477a",
+     "bytes": 2720
+    },
+    {
+     "file": "models/measuring_tape_01/textures/measuring_tape_01_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/measuring_tape_01/measuring_tape_01_arm_1k.jpg",
+     "md5": "6bf2fc9cd5ebe5dad19c654e79c5988d",
+     "bytes": 143061
+    },
+    {
+     "file": "models/measuring_tape_01/textures/measuring_tape_01_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/measuring_tape_01/measuring_tape_01_diff_1k.jpg",
+     "md5": "51485fa43d7c92abd6c7e2d1ee8361f5",
+     "bytes": 83801
+    },
+    {
+     "file": "models/measuring_tape_01/measuring_tape_01.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/measuring_tape_01/measuring_tape_01.bin",
+     "md5": "b1e09002fb178a078489b2964c853c4e",
+     "bytes": 94680
+    },
+    {
+     "file": "models/measuring_tape_01/textures/measuring_tape_01_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/measuring_tape_01/measuring_tape_01_nor_gl_1k.jpg",
+     "md5": "38492745403a54c41475ed128e791da3",
+     "bytes": 121717
+    }
+   ],
+   "about": "Measuring Tape 01",
+   "tags": [
+    "chemistry",
+    "lab",
+    "measure",
+    "physics",
+    "ruler",
+    "tape",
+    "tool",
+    "toolbox",
+    "woodwork"
+   ],
+   "real_size_m": [
+    0.041,
+    0.169,
+    0.073
+   ],
+   "source": "https://polyhaven.com/a/measuring_tape_01",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "seadogs_compass",
+   "name": "Seadogs Compass",
+   "entry": "models/seadogs_compass/seadogs_compass_1k.gltf",
+   "files": [
+    {
+     "file": "models/seadogs_compass/seadogs_compass_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/seadogs_compass/seadogs_compass_1k.gltf",
+     "md5": "0318994a5051b7db8510ba096f9b5f89",
+     "bytes": 6060
+    },
+    {
+     "file": "models/seadogs_compass/textures/seadogs_compass_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/seadogs_compass/seadogs_compass_nor_gl_1k.jpg",
+     "md5": "2cd1f97104e1d1b0f31585d356ccf0b7",
+     "bytes": 674750
+    },
+    {
+     "file": "models/seadogs_compass/textures/seadogs_compass_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/seadogs_compass/seadogs_compass_diff_1k.jpg",
+     "md5": "187da0dfe1009489de22f0386296e617",
+     "bytes": 727504
+    },
+    {
+     "file": "models/seadogs_compass/textures/seadogs_compass_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/seadogs_compass/seadogs_compass_arm_1k.jpg",
+     "md5": "3a5bf5169a5360e13840818d5ae09f95",
+     "bytes": 901867
+    },
+    {
+     "file": "models/seadogs_compass/seadogs_compass.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/seadogs_compass/seadogs_compass.bin",
+     "md5": "b982d0f8af97355aa77d920439b48823",
+     "bytes": 385520
+    }
+   ],
+   "about": "Seadogs Compass",
+   "tags": [
+    "antique",
+    "brass",
+    "chemistry",
+    "compass",
+    "lab",
+    "nautical",
+    "old",
+    "physics",
+    "vintage"
+   ],
+   "real_size_m": [
+    0.081,
+    0.15,
+    0.087
+   ],
+   "source": "https://polyhaven.com/a/seadogs_compass",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "pocket_watch",
+   "name": "Pocket Watch",
+   "entry": "models/pocket_watch/pocket_watch_1k.gltf",
+   "files": [
+    {
+     "file": "models/pocket_watch/pocket_watch_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/pocket_watch/pocket_watch_1k.gltf",
+     "md5": "52714a67d8581541c488e5bed550584d",
+     "bytes": 12349
+    },
+    {
+     "file": "models/pocket_watch/textures/pocket_watch_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pocket_watch/pocket_watch_nor_gl_1k.jpg",
+     "md5": "ad5836d8a1327f1450e45a0dc9b01e71",
+     "bytes": 301185
+    },
+    {
+     "file": "models/pocket_watch/textures/pocket_watch_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pocket_watch/pocket_watch_diff_1k.jpg",
+     "md5": "6430fafda38ebfcd71f634bc2597cdd8",
+     "bytes": 623303
+    },
+    {
+     "file": "models/pocket_watch/textures/pocket_watch_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pocket_watch/pocket_watch_arm_1k.jpg",
+     "md5": "94464642aeea7e1f12bdf4b7d430a986",
+     "bytes": 439443
+    },
+    {
+     "file": "models/pocket_watch/textures/pocket_watch_glass_rough_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pocket_watch/pocket_watch_glass_rough_1k.jpg",
+     "md5": "35391e54efbf703630e65ee1e018b6b7",
+     "bytes": 281914
+    },
+    {
+     "file": "models/pocket_watch/pocket_watch.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/pocket_watch/pocket_watch.bin",
+     "md5": "251eceb2b83339a68ce2c7203e03a775",
+     "bytes": 419168
+    }
+   ],
+   "about": "Pocket Watch",
+   "tags": [
+    "antique",
+    "brass",
+    "chemistry",
+    "gold",
+    "lab",
+    "ornate",
+    "physics",
+    "vintage",
+    "watch"
+   ],
+   "real_size_m": [
+    0.058,
+    0.016,
+    0.076
+   ],
+   "source": "https://polyhaven.com/a/pocket_watch",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "wall_clock",
+   "name": "Wall Clock",
+   "entry": "models/wall_clock/wall_clock_1k.gltf",
+   "files": [
+    {
+     "file": "models/wall_clock/wall_clock_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wall_clock/wall_clock_1k.gltf",
+     "md5": "86c50202813c717074d1bc72ddad9109",
+     "bytes": 9008
+    },
+    {
+     "file": "models/wall_clock/textures/wall_clock_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wall_clock/wall_clock_nor_gl_1k.jpg",
+     "md5": "d6404c2ffb48b17fbeed2cb9bf187a29",
+     "bytes": 236489
+    },
+    {
+     "file": "models/wall_clock/textures/wall_clock_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wall_clock/wall_clock_diff_1k.jpg",
+     "md5": "32e8346296eebf4776e7e917f0080c7f",
+     "bytes": 366683
+    },
+    {
+     "file": "models/wall_clock/textures/wall_clock_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wall_clock/wall_clock_arm_1k.jpg",
+     "md5": "6d962d1263bd5b34e16a69fa5473e8ac",
+     "bytes": 444044
+    },
+    {
+     "file": "models/wall_clock/textures/wall_clock_glass_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wall_clock/wall_clock_glass_arm_1k.jpg",
+     "md5": "5e84b53fb7e087f4114de28d70787f5c",
+     "bytes": 376244
+    },
+    {
+     "file": "models/wall_clock/wall_clock.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/wall_clock/wall_clock.bin",
+     "md5": "f1399287d9ad2fa2cfb303e95bbdbc45",
+     "bytes": 132412
+    }
+   ],
+   "about": "Wall Clock",
+   "tags": [
+    "analog",
+    "chemistry",
+    "lab",
+    "physics",
+    "time",
+    "timepiece",
+    "wall clock",
+    "watch",
+    "watchface"
+   ],
+   "real_size_m": [
+    0.32,
+    0.047,
+    0.32
+   ],
+   "source": "https://polyhaven.com/a/wall_clock",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "standing_chalkboard_01",
+   "name": "Standing Chalkboard 01",
+   "entry": "models/standing_chalkboard_01/standing_chalkboard_01_1k.gltf",
+   "files": [
+    {
+     "file": "models/standing_chalkboard_01/standing_chalkboard_01_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/standing_chalkboard_01/standing_chalkboard_01_1k.gltf",
+     "md5": "7cdb491ebdea655db8402f7d6fc817c6",
+     "bytes": 5145
+    },
+    {
+     "file": "models/standing_chalkboard_01/standing_chalkboard_01.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/standing_chalkboard_01/standing_chalkboard_01.bin",
+     "md5": "cd6fb01779de556d67b5a1040713e10c",
+     "bytes": 100120
+    },
+    {
+     "file": "models/standing_chalkboard_01/textures/standing_chalkboard_01_frame_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/standing_chalkboard_01/standing_chalkboard_01_frame_nor_gl_1k.jpg",
+     "md5": "7b570f34247aa1941034dd4ee4adf818",
+     "bytes": 503632
+    },
+    {
+     "file": "models/standing_chalkboard_01/textures/standing_chalkboard_01_board_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/standing_chalkboard_01/standing_chalkboard_01_board_arm_1k.jpg",
+     "md5": "fbfa85956df0e211831097ef2bbbb4b2",
+     "bytes": 491057
+    },
+    {
+     "file": "models/standing_chalkboard_01/textures/standing_chalkboard_01_board_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/standing_chalkboard_01/standing_chalkboard_01_board_diff_1k.jpg",
+     "md5": "315f374eeaf271ebbe16b075f963715f",
+     "bytes": 142727
+    },
+    {
+     "file": "models/standing_chalkboard_01/textures/standing_chalkboard_01_frame_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/standing_chalkboard_01/standing_chalkboard_01_frame_arm_1k.jpg",
+     "md5": "1a0b1fc41babcefaf5636951091bce8d",
+     "bytes": 671800
+    },
+    {
+     "file": "models/standing_chalkboard_01/textures/standing_chalkboard_01_board_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/standing_chalkboard_01/standing_chalkboard_01_board_nor_gl_1k.jpg",
+     "md5": "34058a613e1d9766b9ca99513930dbdb",
+     "bytes": 164130
+    },
+    {
+     "file": "models/standing_chalkboard_01/textures/standing_chalkboard_01_frame_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/standing_chalkboard_01/standing_chalkboard_01_frame_diff_1k.jpg",
+     "md5": "f0cfde6754ea0c32d9c3ba9dcc7126b9",
+     "bytes": 538645
+    }
+   ],
+   "about": "Standing Chalkboard 01",
+   "tags": [
+    "board",
+    "chalk",
+    "chemistry",
+    "coffee",
+    "lab",
+    "physics",
+    "resturant",
+    "sign",
+    "signage"
+   ],
+   "real_size_m": [
+    0.92,
+    0.759,
+    1.509
+   ],
+   "source": "https://polyhaven.com/a/standing_chalkboard_01",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "desk_lamp_arm_01",
+   "name": "Desk Lamp Arm 01",
+   "entry": "models/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf",
+   "files": [
+    {
+     "file": "models/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf",
+     "md5": "29b204485d30e66ee3f183ef45bf4bb3",
+     "bytes": 4453
+    },
+    {
+     "file": "models/desk_lamp_arm_01/textures/desk_lamp_arm_01_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/desk_lamp_arm_01/desk_lamp_arm_01_nor_gl_1k.jpg",
+     "md5": "5aabbfe920ea6726d5299be7d6224551",
+     "bytes": 651826
+    },
+    {
+     "file": "models/desk_lamp_arm_01/textures/desk_lamp_arm_01_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/desk_lamp_arm_01/desk_lamp_arm_01_arm_1k.jpg",
+     "md5": "0b887af80f561216baa3da94d001d51a",
+     "bytes": 780379
+    },
+    {
+     "file": "models/desk_lamp_arm_01/textures/desk_lamp_arm_01_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/desk_lamp_arm_01/desk_lamp_arm_01_diff_1k.jpg",
+     "md5": "a5c1bf5465da39ca6ca9039dd4e3fd66",
+     "bytes": 702522
+    },
+    {
+     "file": "models/desk_lamp_arm_01/desk_lamp_arm_01.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/desk_lamp_arm_01/desk_lamp_arm_01.bin",
+     "md5": "29ffa5bb6bee35b066e46073124fee1a",
+     "bytes": 736804
+    }
+   ],
+   "about": "Desk Lamp Arm 01",
+   "tags": [
+    "chemistry",
+    "desk",
+    "fixed",
+    "industrial",
+    "lab",
+    "lamp",
+    "mounted",
+    "physics",
+    "table"
+   ],
+   "real_size_m": [
+    0.617,
+    0.408,
+    0.879
+   ],
+   "source": "https://polyhaven.com/a/desk_lamp_arm_01",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "pastic_torch_6v",
+   "name": "Plastic Torch 6V",
+   "entry": "models/pastic_torch_6v/pastic_torch_6v_1k.gltf",
+   "files": [
+    {
+     "file": "models/pastic_torch_6v/pastic_torch_6v_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/pastic_torch_6v/pastic_torch_6v_1k.gltf",
+     "md5": "11a85f6c22d0a5918cb286432b76fe1f",
+     "bytes": 4703
+    },
+    {
+     "file": "models/pastic_torch_6v/textures/pastic_torch_6v_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pastic_torch_6v/pastic_torch_6v_nor_gl_1k.jpg",
+     "md5": "6ec79d9b4718635bc3e260a8000122ca",
+     "bytes": 437677
+    },
+    {
+     "file": "models/pastic_torch_6v/textures/pastic_torch_6v_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pastic_torch_6v/pastic_torch_6v_diff_1k.jpg",
+     "md5": "f1cdbc52b626b8fe3c34c29c26899415",
+     "bytes": 380642
+    },
+    {
+     "file": "models/pastic_torch_6v/textures/pastic_torch_6v_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pastic_torch_6v/pastic_torch_6v_arm_1k.jpg",
+     "md5": "6b6a6e2640faa6878fbc932ee1479b0b",
+     "bytes": 643906
+    },
+    {
+     "file": "models/pastic_torch_6v/pastic_torch_6v.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/pastic_torch_6v/pastic_torch_6v.bin",
+     "md5": "0c9ef388e0f8922d837d9b27e0aafc3f",
+     "bytes": 132068
+    }
+   ],
+   "about": "Plastic Torch 6V",
+   "tags": [
+    "chemistry",
+    "flashlight",
+    "lab",
+    "lighting",
+    "physics",
+    "plastic",
+    "spotlight"
+   ],
+   "real_size_m": [
+    0.137,
+    0.224,
+    0.142
+   ],
+   "source": "https://polyhaven.com/a/pastic_torch_6v",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "potted_plant_01",
+   "name": "Potted Plant 01",
+   "entry": "models/potted_plant_01/potted_plant_01_1k.gltf",
+   "files": [
+    {
+     "file": "models/potted_plant_01/potted_plant_01_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/potted_plant_01/potted_plant_01_1k.gltf",
+     "md5": "199e9e3d68f5447142db4066d60ae3f0",
+     "bytes": 7969
+    },
+    {
+     "file": "models/potted_plant_01/textures/potted_plant_01_pot_rough_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_pot_rough_1k.jpg",
+     "md5": "8f2e400f94843a9239229bfe99d16688",
+     "bytes": 173192
+    },
+    {
+     "file": "models/potted_plant_01/textures/potted_plant_01_leaves_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_leaves_nor_gl_1k.jpg",
+     "md5": "0a7ea996bb2a4e9e19a5299a5b654406",
+     "bytes": 177105
+    },
+    {
+     "file": "models/potted_plant_01/textures/potted_plant_01_pot_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_pot_diff_1k.jpg",
+     "md5": "67114dcd68232a6da88c627e144e65c4",
+     "bytes": 204900
+    },
+    {
+     "file": "models/potted_plant_01/potted_plant_01.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/potted_plant_01/potted_plant_01.bin",
+     "md5": "18377bd8d99b20a8d5fc5cf03cbf94b2",
+     "bytes": 5345188
+    },
+    {
+     "file": "models/potted_plant_01/textures/potted_plant_01_leaves_rough_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_leaves_rough_1k.jpg",
+     "md5": "6251bfd59ced0360c16d9c286adbb131",
+     "bytes": 91706
+    },
+    {
+     "file": "models/potted_plant_01/textures/potted_plant_01_pot_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_pot_nor_gl_1k.jpg",
+     "md5": "7388c8cba421175fd70969df077988a1",
+     "bytes": 200349
+    },
+    {
+     "file": "models/potted_plant_01/textures/potted_plant_01_leaves_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_leaves_diff_1k.jpg",
+     "md5": "8cbaaa24c18c61be4201c473773dbffc",
+     "bytes": 124730
+    }
+   ],
+   "about": "Potted Plant 01",
+   "tags": [
+    "biology",
+    "medium",
+    "nature",
+    "plant",
+    "plants",
+    "pot",
+    "potplant",
+    "terracotta",
+    "vase"
+   ],
+   "real_size_m": [
+    0.589,
+    0.637,
+    1.351
+   ],
+   "source": "https://polyhaven.com/a/potted_plant_01",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "fern_02",
+   "name": "Fern 02",
+   "entry": "models/fern_02/fern_02_1k.gltf",
+   "files": [
+    {
+     "file": "models/fern_02/fern_02_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/fern_02/fern_02_1k.gltf",
+     "md5": "cf276874d37bfb73c299504a6b355b77",
+     "bytes": 6899
+    },
+    {
+     "file": "models/fern_02/textures/fern_02_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fern_02/fern_02_arm_1k.jpg",
+     "md5": "1bbb2b22951f450720d28e17d93a2987",
+     "bytes": 280359
+    },
+    {
+     "file": "models/fern_02/textures/fern_02_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fern_02/fern_02_diff_1k.jpg",
+     "md5": "82c18a6cfd5ae91c37c0e078f591181c",
+     "bytes": 315705
+    },
+    {
+     "file": "models/fern_02/textures/fern_02_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fern_02/fern_02_nor_gl_1k.jpg",
+     "md5": "43aed63dff79554f6064627515afd9d7",
+     "bytes": 367222
+    },
+    {
+     "file": "models/fern_02/fern_02.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/fern_02/fern_02.bin",
+     "md5": "c061e9255f7d36ae9ce0e92ef3e100b2",
+     "bytes": 176176
+    }
+   ],
+   "about": "Fern 02",
+   "tags": [
+    "biology",
+    "bush",
+    "fern",
+    "foliage",
+    "jungle",
+    "nature",
+    "plant",
+    "plants",
+    "shrub"
+   ],
+   "real_size_m": [
+    1.973,
+    1.724,
+    0.428
+   ],
+   "source": "https://polyhaven.com/a/fern_02",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "dandelion_01",
+   "name": "Dandelion 01",
+   "entry": "models/dandelion_01/dandelion_01_1k.gltf",
+   "files": [
+    {
+     "file": "models/dandelion_01/dandelion_01_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/dandelion_01/dandelion_01_1k.gltf",
+     "md5": "9e470fe32469a68b70f6a7ecc01e2af4",
+     "bytes": 8915
+    },
+    {
+     "file": "models/dandelion_01/dandelion_01.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/dandelion_01/dandelion_01.bin",
+     "md5": "a44fda5ce48c4f194791dc0d2e2b1312",
+     "bytes": 1676648
+    },
+    {
+     "file": "models/dandelion_01/textures/dandelion_01_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/dandelion_01/dandelion_01_nor_gl_1k.jpg",
+     "md5": "4957d07cc135503ed860a7cf7ce330f1",
+     "bytes": 495857
+    },
+    {
+     "file": "models/dandelion_01/textures/dandelion_01_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/dandelion_01/dandelion_01_diff_1k.jpg",
+     "md5": "3516eea45aea05ed60188266abf68323",
+     "bytes": 470035
+    },
+    {
+     "file": "models/dandelion_01/textures/dandelion_01_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/dandelion_01/dandelion_01_arm_1k.jpg",
+     "md5": "60cf149fef7e3a787561312ccd863db1",
+     "bytes": 448489
+    }
+   ],
+   "about": "Dandelion 01",
+   "tags": [
+    "biology",
+    "green",
+    "leaf",
+    "nature",
+    "outdoor",
+    "plant",
+    "plants",
+    "shrub"
+   ],
+   "real_size_m": [
+    4.214,
+    0.258,
+    0.17
+   ],
+   "source": "https://polyhaven.com/a/dandelion_01",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "seeding_tray_01",
+   "name": "Seedling Tray 01",
+   "entry": "models/seeding_tray_01/seeding_tray_01_1k.gltf",
+   "files": [
+    {
+     "file": "models/seeding_tray_01/seeding_tray_01_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/seeding_tray_01/seeding_tray_01_1k.gltf",
+     "md5": "a0cd6c55bd0f3bb07a7cbffc5402ab82",
+     "bytes": 2796
+    },
+    {
+     "file": "models/seeding_tray_01/textures/seeding_tray_01_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/seeding_tray_01/seeding_tray_01_nor_gl_1k.jpg",
+     "md5": "914e3e884d23448fe960322eb371a15e",
+     "bytes": 529459
+    },
+    {
+     "file": "models/seeding_tray_01/textures/seeding_tray_01_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/seeding_tray_01/seeding_tray_01_diff_1k.jpg",
+     "md5": "e680fda46bd29f12922ce75834533afc",
+     "bytes": 461454
+    },
+    {
+     "file": "models/seeding_tray_01/seeding_tray_01.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/seeding_tray_01/seeding_tray_01.bin",
+     "md5": "178027e1360ddc7f186c615a7a65ac55",
+     "bytes": 236180
+    },
+    {
+     "file": "models/seeding_tray_01/textures/seeding_tray_01_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/seeding_tray_01/seeding_tray_01_arm_1k.jpg",
+     "md5": "b6d996f3efb5f497dc623b5cead63c14",
+     "bytes": 801168
+    }
+   ],
+   "about": "Seedling Tray 01",
+   "tags": [
+    "biology",
+    "gardening",
+    "greenhouse",
+    "nature",
+    "outdoor",
+    "plant",
+    "plants",
+    "shed"
+   ],
+   "real_size_m": [
+    0.22,
+    0.22,
+    0.061
+   ],
+   "source": "https://polyhaven.com/a/seeding_tray_01",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "food_apple_01",
+   "name": "Food Apple 01",
+   "entry": "models/food_apple_01/food_apple_01_1k.gltf",
+   "files": [
+    {
+     "file": "models/food_apple_01/food_apple_01_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/food_apple_01/food_apple_01_1k.gltf",
+     "md5": "222a8e136b40f36c1acb87a6036c1106",
+     "bytes": 2705
+    },
+    {
+     "file": "models/food_apple_01/textures/food_apple_01_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/food_apple_01/food_apple_01_diff_1k.jpg",
+     "md5": "3ddf2b8313f20c95f3e04fb057b32d7b",
+     "bytes": 183791
+    },
+    {
+     "file": "models/food_apple_01/food_apple_01.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/food_apple_01/food_apple_01.bin",
+     "md5": "26b23e40de43097b0185a0d93cd72d3b",
+     "bytes": 170680
+    },
+    {
+     "file": "models/food_apple_01/textures/food_apple_01_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/food_apple_01/food_apple_01_nor_gl_1k.jpg",
+     "md5": "e456cb63d6a4c298c826b63be0adfaf7",
+     "bytes": 63513
+    },
+    {
+     "file": "models/food_apple_01/textures/food_apple_01_rough_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/food_apple_01/food_apple_01_rough_1k.jpg",
+     "md5": "e46e242f52a3c2138a1e8c6ce0d82438",
+     "bytes": 53123
+    }
+   ],
+   "about": "Food Apple 01",
+   "tags": [
+    "apple",
+    "biology",
+    "food",
+    "fruit",
+    "fruitbowl",
+    "nature",
+    "plants",
+    "red",
+    "ripe"
+   ],
+   "real_size_m": [
+    0.098,
+    0.096,
+    0.085
+   ],
+   "source": "https://polyhaven.com/a/food_apple_01",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "lemon",
+   "name": "Lemon",
+   "entry": "models/lemon/lemon_1k.gltf",
+   "files": [
+    {
+     "file": "models/lemon/lemon_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/lemon/lemon_1k.gltf",
+     "md5": "79ad40158b71f7d08d7dcc4efc060468",
+     "bytes": 3036
+    },
+    {
+     "file": "models/lemon/textures/lemon_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/lemon/lemon_nor_gl_1k.jpg",
+     "md5": "967ac253c8a1bc3623f1ebac3c7e543a",
+     "bytes": 900796
+    },
+    {
+     "file": "models/lemon/textures/lemon_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/lemon/lemon_arm_1k.jpg",
+     "md5": "53c105e1a00b864cd0d41fa488f48a1a",
+     "bytes": 441578
+    },
+    {
+     "file": "models/lemon/textures/lemon_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/lemon/lemon_diff_1k.jpg",
+     "md5": "86c47e7daf0f9ba4aa0563be6cb7297c",
+     "bytes": 410970
+    },
+    {
+     "file": "models/lemon/lemon.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/lemon/lemon.bin",
+     "md5": "357973be23fd9b4bcf2a212ef30ecc31",
+     "bytes": 95464
+    }
+   ],
+   "about": "Lemon",
+   "tags": [
+    "biology",
+    "cooking",
+    "culinary",
+    "ingredients",
+    "nature",
+    "organic",
+    "plants",
+    "vegetable",
+    "vegetables"
+   ],
+   "real_size_m": [
+    0.069,
+    0.068,
+    0.095
+   ],
+   "source": "https://polyhaven.com/a/lemon",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "bananas",
+   "name": "Bananas",
+   "entry": "models/bananas/bananas_1k.gltf",
+   "files": [
+    {
+     "file": "models/bananas/bananas_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/bananas/bananas_1k.gltf",
+     "md5": "b710301bd65174db1d3a6dccccb299e0",
+     "bytes": 8796
+    },
+    {
+     "file": "models/bananas/textures/bananas_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/bananas/bananas_nor_gl_1k.jpg",
+     "md5": "34cd2865e2b78ef0995997c71f357ff4",
+     "bytes": 319878
+    },
+    {
+     "file": "models/bananas/textures/bananas_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/bananas/bananas_diff_1k.jpg",
+     "md5": "e874066e400c0c04220723288505506c",
+     "bytes": 497595
+    },
+    {
+     "file": "models/bananas/textures/bananas_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/bananas/bananas_arm_1k.jpg",
+     "md5": "71d93781b8e7774b6e303f5418e4753f",
+     "bytes": 564855
+    },
+    {
+     "file": "models/bananas/bananas.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/bananas/bananas.bin",
+     "md5": "1e1c9dfb934eb50a8edbd6ab848dc11a",
+     "bytes": 1088376
+    }
+   ],
+   "about": "Bananas",
+   "tags": [
+    "banana bunch",
+    "biology",
+    "fruit",
+    "nature",
+    "plants",
+    "ripe",
+    "single banana",
+    "yellow"
+   ],
+   "real_size_m": [
+    0.6,
+    0.244,
+    0.179
+   ],
+   "source": "https://polyhaven.com/a/bananas",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "sweet_potato",
+   "name": "Sweet Potato",
+   "entry": "models/sweet_potato/sweet_potato_1k.gltf",
+   "files": [
+    {
+     "file": "models/sweet_potato/sweet_potato_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/sweet_potato/sweet_potato_1k.gltf",
+     "md5": "b98aed418751d30349734b63b9c2803e",
+     "bytes": 2778
+    },
+    {
+     "file": "models/sweet_potato/sweet_potato.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/sweet_potato/sweet_potato.bin",
+     "md5": "99cf4fdf834236f7bac73f432b42fb6e",
+     "bytes": 50044
+    },
+    {
+     "file": "models/sweet_potato/textures/sweet_potato_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/sweet_potato/sweet_potato_diff_1k.jpg",
+     "md5": "eaa396dc2a730e603024b55bc18dee02",
+     "bytes": 633542
+    },
+    {
+     "file": "models/sweet_potato/textures/sweet_potato_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/sweet_potato/sweet_potato_nor_gl_1k.jpg",
+     "md5": "9432aeb9bf8cc3b1677419e4839657ea",
+     "bytes": 617315
+    },
+    {
+     "file": "models/sweet_potato/textures/sweet_potato_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/sweet_potato/sweet_potato_arm_1k.jpg",
+     "md5": "bd400b4593c4c58a213a03ae1f20d94b",
+     "bytes": 465796
+    }
+   ],
+   "about": "Sweet Potato",
+   "tags": [
+    "biology",
+    "dirty",
+    "nature",
+    "organic",
+    "plants",
+    "potato",
+    "raw",
+    "root",
+    "vegetable"
+   ],
+   "real_size_m": [
+    0.058,
+    0.061,
+    0.1
+   ],
+   "source": "https://polyhaven.com/a/sweet_potato",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "yellow_onion",
+   "name": "Yellow Onion",
+   "entry": "models/yellow_onion/yellow_onion_1k.gltf",
+   "files": [
+    {
+     "file": "models/yellow_onion/yellow_onion_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/yellow_onion/yellow_onion_1k.gltf",
+     "md5": "dae6fea89c74167e9140866b0b16201d",
+     "bytes": 2785
+    },
+    {
+     "file": "models/yellow_onion/textures/yellow_onion_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/yellow_onion/yellow_onion_nor_gl_1k.jpg",
+     "md5": "649caf0e1fa5a79a9aa1319012def387",
+     "bytes": 715114
+    },
+    {
+     "file": "models/yellow_onion/textures/yellow_onion_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/yellow_onion/yellow_onion_diff_1k.jpg",
+     "md5": "65504103b6b8af63ba39e2b7d8f6805a",
+     "bytes": 455175
+    },
+    {
+     "file": "models/yellow_onion/textures/yellow_onion_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/yellow_onion/yellow_onion_arm_1k.jpg",
+     "md5": "b3cf49965fa2ee909b819a19ba321c6f",
+     "bytes": 492495
+    },
+    {
+     "file": "models/yellow_onion/yellow_onion.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/yellow_onion/yellow_onion.bin",
+     "md5": "d85feec8c46d2aa13479cabbaf6a27cc",
+     "bytes": 139832
+    }
+   ],
+   "about": "Yellow Onion",
+   "tags": [
+    "biology",
+    "cooking",
+    "culinary",
+    "kitchen",
+    "nature",
+    "organic",
+    "plants",
+    "produce",
+    "vegetables"
+   ],
+   "real_size_m": [
+    0.072,
+    0.069,
+    0.086
+   ],
+   "source": "https://polyhaven.com/a/yellow_onion",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "lambis_shell",
+   "name": "Lambis Shell",
+   "entry": "models/lambis_shell/lambis_shell_1k.gltf",
+   "files": [
+    {
+     "file": "models/lambis_shell/lambis_shell_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/lambis_shell/lambis_shell_1k.gltf",
+     "md5": "ba61498d80a33845f25f1a16604e1f65",
+     "bytes": 2772
+    },
+    {
+     "file": "models/lambis_shell/lambis_shell.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/lambis_shell/lambis_shell.bin",
+     "md5": "b895fc766f2ef8adfeaa356833ec90c1",
+     "bytes": 310540
+    },
+    {
+     "file": "models/lambis_shell/textures/lambis_shell_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/lambis_shell/lambis_shell_diff_1k.jpg",
+     "md5": "9d73630d4436fc8afd1d314e1555a88f",
+     "bytes": 785669
+    },
+    {
+     "file": "models/lambis_shell/textures/lambis_shell_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/lambis_shell/lambis_shell_arm_1k.jpg",
+     "md5": "8b8ba38ce52a5eefcfa6c313d5ffdf54",
+     "bytes": 567463
+    },
+    {
+     "file": "models/lambis_shell/textures/lambis_shell_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/lambis_shell/lambis_shell_nor_gl_1k.jpg",
+     "md5": "2499c0c824ecb4b58349ff88ec2a64c1",
+     "bytes": 582208
+    }
+   ],
+   "about": "Lambis Shell",
+   "tags": [
+    "beach",
+    "biology",
+    "coral",
+    "nature",
+    "plants",
+    "shell",
+    "shore",
+    "shoreline",
+    "underwater"
+   ],
+   "real_size_m": [
+    0.139,
+    0.075,
+    0.047
+   ],
+   "source": "https://polyhaven.com/a/lambis_shell",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "boulder_01",
+   "name": "Boulder 01",
+   "entry": "models/boulder_01/boulder_01_1k.gltf",
+   "files": [
+    {
+     "file": "models/boulder_01/boulder_01_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/boulder_01/boulder_01_1k.gltf",
+     "md5": "26e2eef4a1f68c9557c65cd375b21d6c",
+     "bytes": 2773
+    },
+    {
+     "file": "models/boulder_01/textures/boulder_01_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/boulder_01/boulder_01_arm_1k.jpg",
+     "md5": "d632159982cc3121ed3d69b89a122146",
+     "bytes": 659386
+    },
+    {
+     "file": "models/boulder_01/textures/boulder_01_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/boulder_01/boulder_01_diff_1k.jpg",
+     "md5": "25f8a843f13369d56d37f49db05ea8c3",
+     "bytes": 987467
+    },
+    {
+     "file": "models/boulder_01/boulder_01.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/boulder_01/boulder_01.bin",
+     "md5": "27a19fa031d8b4c3a09261f19c444dc5",
+     "bytes": 2938808
+    },
+    {
+     "file": "models/boulder_01/textures/boulder_01_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/boulder_01/boulder_01_nor_gl_1k.jpg",
+     "md5": "0c4da644d901144b53e4fe2446f3c389",
+     "bytes": 1183552
+    }
+   ],
+   "about": "Boulder 01",
+   "tags": [
+    "boulder",
+    "earth",
+    "geology",
+    "landscape",
+    "lichen",
+    "rock",
+    "rocks",
+    "space"
+   ],
+   "real_size_m": [
+    1.273,
+    1.831,
+    1.004
+   ],
+   "source": "https://polyhaven.com/a/boulder_01",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "rock_07",
+   "name": "Rock 07",
+   "entry": "models/rock_07/rock_07_1k.gltf",
+   "files": [
+    {
+     "file": "models/rock_07/rock_07_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/rock_07/rock_07_1k.gltf",
+     "md5": "2bdb563c126a9d284e60e94951759e2f",
+     "bytes": 2979
+    },
+    {
+     "file": "models/rock_07/rock_07.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/rock_07/rock_07.bin",
+     "md5": "817b2cfd1626cb06f18a825f87f58ec3",
+     "bytes": 468936
+    },
+    {
+     "file": "models/rock_07/textures/rock_07_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_07/rock_07_arm_1k.jpg",
+     "md5": "530bfd2a510fe6f778bb1198a2395574",
+     "bytes": 309735
+    },
+    {
+     "file": "models/rock_07/textures/rock_07_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_07/rock_07_diff_1k.jpg",
+     "md5": "b68ac1824bb3bd3867641b830ad02099",
+     "bytes": 635452
+    },
+    {
+     "file": "models/rock_07/textures/rock_07_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_07/rock_07_nor_gl_1k.jpg",
+     "md5": "d3a2a0df0db0177c4df8ef644b003652",
+     "bytes": 766986
+    }
+   ],
+   "about": "Rock 07",
+   "tags": [
+    "earth",
+    "formation",
+    "geology",
+    "landscape",
+    "rock",
+    "rocks",
+    "space",
+    "stones",
+    "weathered"
+   ],
+   "real_size_m": [
+    0.169,
+    0.321,
+    0.144
+   ],
+   "source": "https://polyhaven.com/a/rock_07",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "moon_rock_01",
+   "name": "Moon Rock 01",
+   "entry": "models/moon_rock_01/moon_rock_01_1k.gltf",
+   "files": [
+    {
+     "file": "models/moon_rock_01/moon_rock_01_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/moon_rock_01/moon_rock_01_1k.gltf",
+     "md5": "86c6b4f7792f9600ae33cb3b4d42bb20",
+     "bytes": 7088
+    },
+    {
+     "file": "models/moon_rock_01/textures/moon_rock_01_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/moon_rock_01/moon_rock_01_nor_gl_1k.jpg",
+     "md5": "5d222c1e40b180e8f376d72aec26703a",
+     "bytes": 645714
+    },
+    {
+     "file": "models/moon_rock_01/textures/moon_rock_01_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/moon_rock_01/moon_rock_01_diff_1k.jpg",
+     "md5": "4cd48b9b451eef5f35c7be91deca6ead",
+     "bytes": 276354
+    },
+    {
+     "file": "models/moon_rock_01/textures/moon_rock_01_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/moon_rock_01/moon_rock_01_arm_1k.jpg",
+     "md5": "f04ce87fb751ced28add48ad9eb50d0f",
+     "bytes": 330395
+    },
+    {
+     "file": "models/moon_rock_01/moon_rock_01.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/moon_rock_01/moon_rock_01.bin",
+     "md5": "5dc30dc1be5e8dd5fff64dd824cad828",
+     "bytes": 448168
+    }
+   ],
+   "about": "Moon Rock 01",
+   "tags": [
+    "dirty",
+    "dusted",
+    "earth",
+    "lunar",
+    "regolith",
+    "rocks",
+    "rough texture",
+    "space"
+   ],
+   "real_size_m": [
+    0.212,
+    0.112,
+    0.075
+   ],
+   "source": "https://polyhaven.com/a/moon_rock_01",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "moon_rock_03",
+   "name": "Moon Rock 03",
+   "entry": "models/moon_rock_03/moon_rock_03_1k.gltf",
+   "files": [
+    {
+     "file": "models/moon_rock_03/moon_rock_03_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/moon_rock_03/moon_rock_03_1k.gltf",
+     "md5": "147dd843eeb4dd7fb661e26befca7f62",
+     "bytes": 2789
+    },
+    {
+     "file": "models/moon_rock_03/textures/moon_rock_03_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/moon_rock_03/moon_rock_03_nor_gl_1k.jpg",
+     "md5": "4d5d635dfcaab32267d845e3c6140fa2",
+     "bytes": 686128
+    },
+    {
+     "file": "models/moon_rock_03/textures/moon_rock_03_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/moon_rock_03/moon_rock_03_diff_1k.jpg",
+     "md5": "c8c1e94c7004977fe2b8cde7ebf472d5",
+     "bytes": 299288
+    },
+    {
+     "file": "models/moon_rock_03/textures/moon_rock_03_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/moon_rock_03/moon_rock_03_arm_1k.jpg",
+     "md5": "96d560db01b47fa5b3572b5f5a2515fd",
+     "bytes": 349061
+    },
+    {
+     "file": "models/moon_rock_03/moon_rock_03.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/moon_rock_03/moon_rock_03.bin",
+     "md5": "6d0b79c8e72e2340c0e8be38e78267e2",
+     "bytes": 131060
+    }
+   ],
+   "about": "Moon Rock 03",
+   "tags": [
+    "dirty",
+    "dusted",
+    "earth",
+    "lunar",
+    "regolith",
+    "rocks",
+    "rough texture",
+    "space"
+   ],
+   "real_size_m": [
+    0.112,
+    0.086,
+    0.058
+   ],
+   "source": "https://polyhaven.com/a/moon_rock_03",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "pot_enamel_01",
+   "name": "Pot Enamel 01",
+   "entry": "models/pot_enamel_01/pot_enamel_01_1k.gltf",
+   "files": [
+    {
+     "file": "models/pot_enamel_01/pot_enamel_01_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/pot_enamel_01/pot_enamel_01_1k.gltf",
+     "md5": "84ddd8d2e210d11788dbcb1670b0e530",
+     "bytes": 4018
+    },
+    {
+     "file": "models/pot_enamel_01/textures/pot_enamel_01_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pot_enamel_01/pot_enamel_01_arm_1k.jpg",
+     "md5": "be7b3e6c51ac6cbead2496bd0db41d00",
+     "bytes": 497109
+    },
+    {
+     "file": "models/pot_enamel_01/textures/pot_enamel_01_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pot_enamel_01/pot_enamel_01_diff_1k.jpg",
+     "md5": "e530e70fc13aef9c595162b293b049a0",
+     "bytes": 538938
+    },
+    {
+     "file": "models/pot_enamel_01/textures/pot_enamel_01_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pot_enamel_01/pot_enamel_01_nor_gl_1k.jpg",
+     "md5": "8fc58dc6caa2036f83fed505acd66534",
+     "bytes": 434214
+    },
+    {
+     "file": "models/pot_enamel_01/pot_enamel_01.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/pot_enamel_01/pot_enamel_01.bin",
+     "md5": "d8845287663697c274192b8ba35cb7a1",
+     "bytes": 270448
+    }
+   ],
+   "about": "Pot Enamel 01",
+   "tags": [
+    "container",
+    "cooking",
+    "cookware",
+    "enamel",
+    "everyday",
+    "home",
+    "kitchen",
+    "pot"
+   ],
+   "real_size_m": [
+    0.263,
+    0.18,
+    0.178
+   ],
+   "source": "https://polyhaven.com/a/pot_enamel_01",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "vintage_electric_kettle",
+   "name": "Vintage Electric Kettle",
+   "entry": "models/vintage_electric_kettle/vintage_electric_kettle_1k.gltf",
+   "files": [
+    {
+     "file": "models/vintage_electric_kettle/vintage_electric_kettle_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/vintage_electric_kettle/vintage_electric_kettle_1k.gltf",
+     "md5": "2b916b831d913ba1785a8b08ab2f0f61",
+     "bytes": 4801
+    },
+    {
+     "file": "models/vintage_electric_kettle/textures/vintage_electric_kettle_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_electric_kettle/vintage_electric_kettle_nor_gl_1k.jpg",
+     "md5": "a8d86ddd33e47a4781105f66582e4b7c",
+     "bytes": 624432
+    },
+    {
+     "file": "models/vintage_electric_kettle/textures/vintage_electric_kettle_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_electric_kettle/vintage_electric_kettle_diff_1k.jpg",
+     "md5": "758b520b36cd419442d06fa5ea2b4924",
+     "bytes": 584337
+    },
+    {
+     "file": "models/vintage_electric_kettle/textures/vintage_electric_kettle_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_electric_kettle/vintage_electric_kettle_arm_1k.jpg",
+     "md5": "3b2f4b53442fa5d3fac05da5c529aeb8",
+     "bytes": 756927
+    },
+    {
+     "file": "models/vintage_electric_kettle/vintage_electric_kettle.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/vintage_electric_kettle/vintage_electric_kettle.bin",
+     "md5": "3e817b9bd20bad65c016e5464ee03bc3",
+     "bytes": 416612
+    }
+   ],
+   "about": "Vintage Electric Kettle",
+   "tags": [
+    "antique",
+    "electric",
+    "everyday",
+    "gooseneck spout",
+    "home",
+    "kitchen",
+    "metal",
+    "old",
+    "vintage"
+   ],
+   "real_size_m": [
+    0.321,
+    0.249,
+    0.305
+   ],
+   "source": "https://polyhaven.com/a/vintage_electric_kettle",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "jug_01",
+   "name": "Jug 01",
+   "entry": "models/jug_01/jug_01_1k.gltf",
+   "files": [
+    {
+     "file": "models/jug_01/jug_01_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/jug_01/jug_01_1k.gltf",
+     "md5": "b8b3c0c9faf48e2370485a04288da9c4",
+     "bytes": 2612
+    },
+    {
+     "file": "models/jug_01/jug_01.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/jug_01/jug_01.bin",
+     "md5": "f4818dd15e25681e1fcf718c9c488998",
+     "bytes": 137084
+    },
+    {
+     "file": "models/jug_01/textures/jug_01_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/jug_01/jug_01_diff_1k.jpg",
+     "md5": "ffe6e4999d473e6969c1432fa1ea5e21",
+     "bytes": 423757
+    },
+    {
+     "file": "models/jug_01/textures/jug_01_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/jug_01/jug_01_nor_gl_1k.jpg",
+     "md5": "51321fce3679b61a41c9267f18d5ef12",
+     "bytes": 86094
+    },
+    {
+     "file": "models/jug_01/textures/jug_01_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/jug_01/jug_01_arm_1k.jpg",
+     "md5": "ca8d04eb674fb6c77582383cde180319",
+     "bytes": 578188
+    }
+   ],
+   "about": "Jug 01",
+   "tags": [
+    "antique",
+    "ceramic",
+    "everyday",
+    "home",
+    "kitchen",
+    "milk",
+    "old",
+    "vintage",
+    "white"
+   ],
+   "real_size_m": [
+    0.275,
+    0.168,
+    0.211
+   ],
+   "source": "https://polyhaven.com/a/jug_01",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "wooden_bowl_01",
+   "name": "Wooden Bowl 01",
+   "entry": "models/wooden_bowl_01/wooden_bowl_01_1k.gltf",
+   "files": [
+    {
+     "file": "models/wooden_bowl_01/wooden_bowl_01_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_bowl_01/wooden_bowl_01_1k.gltf",
+     "md5": "d4fa6acadbae81c8f66f346381b11582",
+     "bytes": 2811
+    },
+    {
+     "file": "models/wooden_bowl_01/textures/wooden_bowl_01_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_bowl_01/wooden_bowl_01_diff_1k.jpg",
+     "md5": "64626044995a55e0525dbf8ad1388914",
+     "bytes": 450565
+    },
+    {
+     "file": "models/wooden_bowl_01/wooden_bowl_01.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wooden_bowl_01/wooden_bowl_01.bin",
+     "md5": "ab8f522a5b859d901de1eed742f275bd",
+     "bytes": 321052
+    },
+    {
+     "file": "models/wooden_bowl_01/textures/wooden_bowl_01_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_bowl_01/wooden_bowl_01_nor_gl_1k.jpg",
+     "md5": "ba2691b4cc8cfdbbd8ff5c5ae9bfadbc",
+     "bytes": 597196
+    },
+    {
+     "file": "models/wooden_bowl_01/textures/wooden_bowl_01_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_bowl_01/wooden_bowl_01_arm_1k.jpg",
+     "md5": "3bdbd9a9f73108f6a6b6c9a248aa1eb9",
+     "bytes": 451613
+    }
+   ],
+   "about": "Wooden Bowl 01",
+   "tags": [
+    "bowl",
+    "carved",
+    "decoration",
+    "everyday",
+    "fruit",
+    "fruitbowl",
+    "home",
+    "kitchen",
+    "wooden"
+   ],
+   "real_size_m": [
+    0.313,
+    0.309,
+    0.094
+   ],
+   "source": "https://polyhaven.com/a/wooden_bowl_01",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "watering_can_metal_01",
+   "name": "Watering Can Metal 01",
+   "entry": "models/watering_can_metal_01/watering_can_metal_01_1k.gltf",
+   "files": [
+    {
+     "file": "models/watering_can_metal_01/watering_can_metal_01_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/watering_can_metal_01/watering_can_metal_01_1k.gltf",
+     "md5": "38a69c7bdf66a2a9e3348b4c766c8d64",
+     "bytes": 3183
+    },
+    {
+     "file": "models/watering_can_metal_01/textures/watering_can_metal_01_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/watering_can_metal_01/watering_can_metal_01_nor_gl_1k.jpg",
+     "md5": "a94eebe05e42b53dd3b8f75a9a341598",
+     "bytes": 725001
+    },
+    {
+     "file": "models/watering_can_metal_01/watering_can_metal_01.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/watering_can_metal_01/watering_can_metal_01.bin",
+     "md5": "26a41806730e420dc894a685d9a80fe3",
+     "bytes": 318736
+    },
+    {
+     "file": "models/watering_can_metal_01/textures/watering_can_metal_01_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/watering_can_metal_01/watering_can_metal_01_arm_1k.jpg",
+     "md5": "ccc868c2394c1d085f1f76997626ccac",
+     "bytes": 944654
+    },
+    {
+     "file": "models/watering_can_metal_01/textures/watering_can_metal_01_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/watering_can_metal_01/watering_can_metal_01_diff_1k.jpg",
+     "md5": "ea49aa546a86f15b6401b1a1bdc8cac2",
+     "bytes": 619613
+    }
+   ],
+   "about": "Watering Can Metal 01",
+   "tags": [
+    "everyday",
+    "garage",
+    "garden",
+    "gardening",
+    "home",
+    "kitchen",
+    "landscaping",
+    "metal",
+    "outdoor"
+   ],
+   "real_size_m": [
+    0.191,
+    0.452,
+    0.197
+   ],
+   "source": "https://polyhaven.com/a/watering_can_metal_01",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "animal_cow",
+   "name": "Cow",
+   "entry": "models/quaternius/Cow.fbx",
+   "format": "fbx",
+   "files": [
+    {
+     "file": "models/quaternius/Cow.fbx",
+     "archive": {
+      "url": "https://opengameart.org/sites/default/files/Farm%20Animals%20by%20%40Quaternius.zip",
+      "md5": "ac64d8a74a105c0492d1f75fb261107a"
+     },
+     "member": "Farm Animals by @Quaternius/FBX/Cow.fbx",
+     "md5": "10e8946b8afc74df9a071fd58e3c5567",
+     "bytes": 1044076
+    }
+   ],
+   "about": "cow (cattle); rigged, with built-in animation clips; low-poly style",
+   "tags": [
+    "animal",
+    "biology",
+    "animated",
+    "low-poly"
+   ],
+   "real_height_m": 1.5,
+   "real_size_m": null,
+   "style": "low-poly (stylised)",
+   "source": "https://opengameart.org/content/lowpoly-animated-farm-animal-pack",
+   "licence": "CC0 1.0 (Quaternius)",
+   "clips": [
+    "idle",
+    "walk",
+    "walkslow",
+    "run",
+    "jump",
+    "death"
+   ],
+   "forward": "+x",
+   "material_colors": {
+    "Black": "#1d1b1a",
+    "White": "#ece8df",
+    "Pink": "#d9a39b"
+   },
+   "coat": {
+    "on": [
+     "Black",
+     "White"
+    ],
+    "mottle": 0.08
+   },
+   "material_colors_note": "realistic coat base colours per material; coat = back/belly shading, patches and mottling applied by the engine",
+   "max_speed_mps": 11
+  },
+  {
+   "id": "animal_horse",
+   "name": "Horse",
+   "entry": "models/quaternius/Horse.fbx",
+   "format": "fbx",
+   "files": [
+    {
+     "file": "models/quaternius/Horse.fbx",
+     "archive": {
+      "url": "https://opengameart.org/sites/default/files/Farm%20Animals%20by%20%40Quaternius.zip",
+      "md5": "ac64d8a74a105c0492d1f75fb261107a"
+     },
+     "member": "Farm Animals by @Quaternius/FBX/Horse.fbx",
+     "md5": "950c1f20755d46929765019707ea216c",
+     "bytes": 1023564
+    }
+   ],
+   "about": "horse; rigged, with built-in animation clips; low-poly style",
+   "tags": [
+    "animal",
+    "biology",
+    "animated",
+    "low-poly"
+   ],
+   "real_height_m": 1.7,
+   "real_size_m": null,
+   "style": "low-poly (stylised)",
+   "source": "https://opengameart.org/content/lowpoly-animated-farm-animal-pack",
+   "licence": "CC0 1.0 (Quaternius)",
+   "clips": [
+    "idle",
+    "walk",
+    "walkslow",
+    "run",
+    "jump",
+    "death"
+   ],
+   "forward": "+x",
+   "material_colors": {
+    "Material.003": "#7a4a2a",
+    "Material.006": "#1c1613"
+   },
+   "coat": {
+    "on": [
+     "Material.003"
+    ],
+    "back": "#4e2e1a",
+    "backAmount": 0.35,
+    "mottle": 0.1
+   },
+   "material_colors_note": "realistic coat base colours per material; coat = back/belly shading, patches and mottling applied by the engine",
+   "max_speed_mps": 19
+  },
+  {
+   "id": "animal_llama",
+   "name": "Llama",
+   "entry": "models/quaternius/Llama.fbx",
+   "format": "fbx",
+   "files": [
+    {
+     "file": "models/quaternius/Llama.fbx",
+     "archive": {
+      "url": "https://opengameart.org/sites/default/files/Farm%20Animals%20by%20%40Quaternius.zip",
+      "md5": "ac64d8a74a105c0492d1f75fb261107a"
+     },
+     "member": "Farm Animals by @Quaternius/FBX/Llama.fbx",
+     "md5": "77d797ebc4be915040d9a7e1718ec31c",
+     "bytes": 361020
+    }
+   ],
+   "about": "llama; rigged, with built-in animation clips; low-poly style",
+   "tags": [
+    "animal",
+    "biology",
+    "animated",
+    "low-poly"
+   ],
+   "real_height_m": 1.8,
+   "real_size_m": null,
+   "style": "low-poly (stylised)",
+   "source": "https://opengameart.org/content/lowpoly-animated-farm-animal-pack",
+   "licence": "CC0 1.0 (Quaternius)",
+   "clips": [
+    "idle",
+    "jump"
+   ],
+   "forward": "+x",
+   "material_colors": {
+    "Brown": "#8b5e3c",
+    "White": "#eee7da",
+    "Grey": "#9a948a"
+   },
+   "coat": {
+    "mottle": 0.14
+   },
+   "material_colors_note": "realistic coat base colours per material; coat = back/belly shading, patches and mottling applied by the engine",
+   "max_speed_mps": 15
+  },
+  {
+   "id": "animal_pig",
+   "name": "Pig",
+   "entry": "models/quaternius/Pig.fbx",
+   "format": "fbx",
+   "files": [
+    {
+     "file": "models/quaternius/Pig.fbx",
+     "archive": {
+      "url": "https://opengameart.org/sites/default/files/Farm%20Animals%20by%20%40Quaternius.zip",
+      "md5": "ac64d8a74a105c0492d1f75fb261107a"
+     },
+     "member": "Farm Animals by @Quaternius/FBX/Pig.fbx",
+     "md5": "647b4c8bafb61cc2a2296dc8e2002eb2",
+     "bytes": 360156
+    }
+   ],
+   "about": "pig; rigged, with built-in animation clips; low-poly style",
+   "tags": [
+    "animal",
+    "biology",
+    "animated",
+    "low-poly"
+   ],
+   "real_height_m": 0.9,
+   "real_size_m": null,
+   "style": "low-poly (stylised)",
+   "source": "https://opengameart.org/content/lowpoly-animated-farm-animal-pack",
+   "licence": "CC0 1.0 (Quaternius)",
+   "clips": [
+    "idle",
+    "jump"
+   ],
+   "forward": "+x",
+   "material_colors": {
+    "Material": "#e8b6a6",
+    "Material.003": "#cf968a"
+   },
+   "coat": {
+    "mottle": 0.12,
+    "belly": "#f2cbbd",
+    "bellyAmount": 0.5
+   },
+   "material_colors_note": "realistic coat base colours per material; coat = back/belly shading, patches and mottling applied by the engine",
+   "max_speed_mps": 5
+  },
+  {
+   "id": "animal_pug",
+   "name": "Pug",
+   "entry": "models/quaternius/Pug.fbx",
+   "format": "fbx",
+   "files": [
+    {
+     "file": "models/quaternius/Pug.fbx",
+     "archive": {
+      "url": "https://opengameart.org/sites/default/files/Farm%20Animals%20by%20%40Quaternius.zip",
+      "md5": "ac64d8a74a105c0492d1f75fb261107a"
+     },
+     "member": "Farm Animals by @Quaternius/FBX/Pug.fbx",
+     "md5": "98b3fd948dabd4e1437b901555470f53",
+     "bytes": 361020
+    }
+   ],
+   "about": "pug (small dog); rigged, with built-in animation clips; low-poly style",
+   "tags": [
+    "animal",
+    "biology",
+    "animated",
+    "low-poly"
+   ],
+   "real_height_m": 0.35,
+   "real_size_m": null,
+   "style": "low-poly (stylised)",
+   "source": "https://opengameart.org/content/lowpoly-animated-farm-animal-pack",
+   "licence": "CC0 1.0 (Quaternius)",
+   "clips": [
+    "idle",
+    "jump"
+   ],
+   "forward": "+x",
+   "material_colors": {
+    "Beige": "#d8b88e",
+    "Brown": "#33261f"
+   },
+   "coat": {
+    "on": [
+     "Beige"
+    ],
+    "mottle": 0.1,
+    "belly": "#ead6b5",
+    "bellyAmount": 0.5
+   },
+   "material_colors_note": "realistic coat base colours per material; coat = back/belly shading, patches and mottling applied by the engine",
+   "max_speed_mps": 4
+  },
+  {
+   "id": "animal_sheep",
+   "name": "Sheep",
+   "entry": "models/quaternius/Sheep.fbx",
+   "format": "fbx",
+   "files": [
+    {
+     "file": "models/quaternius/Sheep.fbx",
+     "archive": {
+      "url": "https://opengameart.org/sites/default/files/Farm%20Animals%20by%20%40Quaternius.zip",
+      "md5": "ac64d8a74a105c0492d1f75fb261107a"
+     },
+     "member": "Farm Animals by @Quaternius/FBX/Sheep.fbx",
+     "md5": "d0fcb2bcfc922b4ee512239847fbfa95",
+     "bytes": 356796
+    }
+   ],
+   "about": "sheep; rigged, with built-in animation clips; low-poly style",
+   "tags": [
+    "animal",
+    "biology",
+    "animated",
+    "low-poly"
+   ],
+   "real_height_m": 1.0,
+   "real_size_m": null,
+   "style": "low-poly (stylised)",
+   "source": "https://opengameart.org/content/lowpoly-animated-farm-animal-pack",
+   "licence": "CC0 1.0 (Quaternius)",
+   "clips": [
+    "idle",
+    "jump"
+   ],
+   "forward": "+x",
+   "material_colors": {
+    "White": "#e6dfcf",
+    "Black": "#2a2522"
+   },
+   "coat": {
+    "on": [
+     "White"
+    ],
+    "mottle": 0.22,
+    "belly": "#cfc6b3",
+    "bellyAmount": 0.4
+   },
+   "material_colors_note": "realistic coat base colours per material; coat = back/belly shading, patches and mottling applied by the engine",
+   "max_speed_mps": 11
+  },
+  {
+   "id": "animal_zebra",
+   "name": "Zebra",
+   "entry": "models/quaternius/Zebra.fbx",
+   "format": "fbx",
+   "files": [
+    {
+     "file": "models/quaternius/Zebra.fbx",
+     "archive": {
+      "url": "https://opengameart.org/sites/default/files/Farm%20Animals%20by%20%40Quaternius.zip",
+      "md5": "ac64d8a74a105c0492d1f75fb261107a"
+     },
+     "member": "Farm Animals by @Quaternius/FBX/Zebra.fbx",
+     "md5": "5860edf21d54405ea960382ad6e4d9b4",
+     "bytes": 1042300
+    }
+   ],
+   "about": "zebra; rigged, with built-in animation clips; low-poly style",
+   "tags": [
+    "animal",
+    "biology",
+    "animated",
+    "low-poly"
+   ],
+   "real_height_m": 1.4,
+   "real_size_m": null,
+   "style": "low-poly (stylised)",
+   "source": "https://opengameart.org/content/lowpoly-animated-farm-animal-pack",
+   "licence": "CC0 1.0 (Quaternius)",
+   "clips": [
+    "idle",
+    "walk",
+    "walkslow",
+    "run",
+    "jump",
+    "death"
+   ],
+   "forward": "+x",
+   "material_colors": {
+    "Black": "#151515",
+    "White": "#f1eee6"
+   },
+   "coat": {
+    "mottle": 0.06
+   },
+   "material_colors_note": "realistic coat base colours per material; coat = back/belly shading, patches and mottling applied by the engine",
+   "max_speed_mps": 18
+  },
+  {
+   "id": "animal_cat",
+   "name": "Cat",
+   "entry": "models/quaternius/Cat.fbx",
+   "format": "fbx",
+   "files": [
+    {
+     "file": "models/quaternius/Cat.fbx",
+     "archive": {
+      "url": "https://opengameart.org/sites/default/files/Animal%20Pack%20Vol.2%20by%20%40Quaternius.zip",
+      "md5": "09c050f90101e8f72be453464a9ef31f"
+     },
+     "member": "Animal Pack Vol.2 by @Quaternius/FBX/Cat.fbx",
+     "md5": "b1eb2e2e01c1ea5f86baa084450328cd",
+     "bytes": 365628
+    }
+   ],
+   "about": "cat; rigged, with built-in animation clips; low-poly style",
+   "tags": [
+    "animal",
+    "biology",
+    "animated",
+    "low-poly"
+   ],
+   "real_height_m": 0.3,
+   "real_size_m": null,
+   "style": "low-poly (stylised)",
+   "source": "https://opengameart.org/content/animated-animales-low-poly",
+   "licence": "CC0 1.0 (Quaternius)",
+   "material_colors": {
+    "Grey": "#5a5550",
+    "Pink": "#d9a0a0",
+    "White": "#f0ede6"
+   },
+   "material_colors_note": "realistic coat base colours per material; coat = back/belly shading, patches and mottling applied by the engine",
+   "clips": [
+    "idle",
+    "walking"
+   ],
+   "forward": "+x",
+   "coat": {
+    "on": [
+     "Grey"
+    ],
+    "back": "#2a2725",
+    "backAmount": 0.45,
+    "mottle": 0.2
+   },
+   "max_speed_mps": 13
+  },
+  {
+   "id": "animal_dog",
+   "name": "Dog",
+   "entry": "models/quaternius/Dog.fbx",
+   "format": "fbx",
+   "files": [
+    {
+     "file": "models/quaternius/Dog.fbx",
+     "archive": {
+      "url": "https://opengameart.org/sites/default/files/Animal%20Pack%20Vol.2%20by%20%40Quaternius.zip",
+      "md5": "09c050f90101e8f72be453464a9ef31f"
+     },
+     "member": "Animal Pack Vol.2 by @Quaternius/FBX/Dog.fbx",
+     "md5": "8584cd28fabf9e30ec89b0d7c6c87126",
+     "bytes": 360876
+    }
+   ],
+   "about": "dog; rigged, with built-in animation clips; low-poly style",
+   "tags": [
+    "animal",
+    "biology",
+    "animated",
+    "low-poly"
+   ],
+   "real_height_m": 0.6,
+   "real_size_m": null,
+   "style": "low-poly (stylised)",
+   "source": "https://opengameart.org/content/animated-animales-low-poly",
+   "licence": "CC0 1.0 (Quaternius)",
+   "material_colors": {
+    "Dog": "#9b7049"
+   },
+   "material_colors_note": "realistic coat base colours per material; coat = back/belly shading, patches and mottling applied by the engine",
+   "clips": [
+    "idle",
+    "walking"
+   ],
+   "forward": "+x",
+   "coat": {
+    "back": "#6a4524",
+    "backAmount": 0.4,
+    "belly": "#efe0c4",
+    "bellyAmount": 0.85,
+    "mottle": 0.12
+   },
+   "max_speed_mps": 9
+  },
+  {
+   "id": "animal_eagle",
+   "name": "Eagle",
+   "entry": "models/quaternius/Eagle.fbx",
+   "format": "fbx",
+   "files": [
+    {
+     "file": "models/quaternius/Eagle.fbx",
+     "archive": {
+      "url": "https://opengameart.org/sites/default/files/Animal%20Pack%20Vol.2%20by%20%40Quaternius.zip",
+      "md5": "09c050f90101e8f72be453464a9ef31f"
+     },
+     "member": "Animal Pack Vol.2 by @Quaternius/FBX/Eagle.fbx",
+     "md5": "5be58b411c247ff12ba883b5da6057db",
+     "bytes": 989676
+    }
+   ],
+   "about": "eagle (perched); rigged, with built-in animation clips; low-poly style",
+   "tags": [
+    "animal",
+    "biology",
+    "animated",
+    "low-poly"
+   ],
+   "real_height_m": 0.8,
+   "real_size_m": null,
+   "style": "low-poly (stylised)",
+   "source": "https://opengameart.org/content/animated-animales-low-poly",
+   "licence": "CC0 1.0 (Quaternius)",
+   "material_colors": {
+    "Beak": "#f0b232",
+    "Claws": "#e3b148",
+    "Head": "#f5f5f0",
+    "Wings": "#4a2817"
+   },
+   "material_colors_note": "the pack's exports lost their colours; these are read from the author's Preview.png",
+   "clips": [
+    "idle",
+    "flying"
+   ],
+   "forward": "+x",
+   "max_speed_mps": 45
+  },
+  {
+   "id": "animal_piranha",
+   "name": "Piranha",
+   "entry": "models/quaternius/Piranha.fbx",
+   "format": "fbx",
+   "files": [
+    {
+     "file": "models/quaternius/Piranha.fbx",
+     "archive": {
+      "url": "https://opengameart.org/sites/default/files/Animal%20Pack%20Vol.2%20by%20%40Quaternius.zip",
+      "md5": "09c050f90101e8f72be453464a9ef31f"
+     },
+     "member": "Animal Pack Vol.2 by @Quaternius/FBX/Piranha.fbx",
+     "md5": "633dab0fe37fc9f32a78d048489237d6",
+     "bytes": 180620
+    }
+   ],
+   "about": "piranha (fish, body length); rigged, with built-in animation clips; low-poly style",
+   "tags": [
+    "animal",
+    "biology",
+    "animated",
+    "low-poly"
+   ],
+   "real_height_m": 0.15,
+   "real_size_m": null,
+   "style": "low-poly (stylised)",
+   "source": "https://opengameart.org/content/animated-animales-low-poly",
+   "licence": "CC0 1.0 (Quaternius)",
+   "material_colors": {
+    "Black": "#121212",
+    "Brown": "#c67c6c",
+    "LightYellow": "#f2e0b5",
+    "White": "#fafafa"
+   },
+   "material_colors_note": "the pack's exports lost their colours; these are read from the author's Preview.png",
+   "clips": [
+    "swimming",
+    "bite"
+   ],
+   "forward": "+x",
+   "max_speed_mps": 3
+  },
+  {
+   "id": "animal_wolf",
+   "name": "Wolf",
+   "entry": "models/quaternius/Wolf.fbx",
+   "format": "fbx",
+   "files": [
+    {
+     "file": "models/quaternius/Wolf.fbx",
+     "archive": {
+      "url": "https://opengameart.org/sites/default/files/Animal%20Pack%20Vol.2%20by%20%40Quaternius.zip",
+      "md5": "09c050f90101e8f72be453464a9ef31f"
+     },
+     "member": "Animal Pack Vol.2 by @Quaternius/FBX/Wolf.fbx",
+     "md5": "2d06a26637f6545a91443b0a234a1948",
+     "bytes": 361228
+    }
+   ],
+   "about": "wolf; rigged, with built-in animation clips; low-poly style",
+   "tags": [
+    "animal",
+    "biology",
+    "animated",
+    "low-poly"
+   ],
+   "real_height_m": 0.85,
+   "real_size_m": null,
+   "style": "low-poly (stylised)",
+   "source": "https://opengameart.org/content/animated-animales-low-poly",
+   "licence": "CC0 1.0 (Quaternius)",
+   "material_colors": {
+    "Wolf": "#9c968c"
+   },
+   "material_colors_note": "realistic coat base colours per material; coat = back/belly shading, patches and mottling applied by the engine",
+   "clips": [
+    "idle",
+    "walking"
+   ],
+   "forward": "+x",
+   "coat": {
+    "back": "#4a453f",
+    "backAmount": 0.6,
+    "belly": "#ece7dc",
+    "bellyAmount": 0.8,
+    "mottle": 0.16
+   },
+   "max_speed_mps": 15
+  },
+  {
+   "id": "anatomy_heart",
+   "name": "Heart",
+   "entry": "models/anatomy/heart.glb",
+   "files": [
+    {
+     "file": "models/anatomy/heart.glb",
+     "build": "scripts/build_anatomy.py heart"
+    }
+   ],
+   "about": "human heart with chambers, valves and coronary arteries; parts are named (tag as <id>/<part name>; list in models/anatomy/heart.parts.json)",
+   "tags": [
+    "anatomy",
+    "biology",
+    "human body",
+    "organ"
+   ],
+   "real_height_m": 0.12,
+   "real_size_m": null,
+   "source": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+   "licence": "CC BY 4.0 (BodyParts3D)",
+   "attribution": "BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution 4.0 International"
+  },
+  {
+   "id": "anatomy_lungs",
+   "name": "Lungs",
+   "entry": "models/anatomy/lungs.glb",
+   "files": [
+    {
+     "file": "models/anatomy/lungs.glb",
+     "build": "scripts/build_anatomy.py lungs"
+    }
+   ],
+   "about": "the lungs' bronchial tree (airways, cream) with pulmonary arteries (blue: deoxygenated blood) and pulmonary veins (red: oxygenated blood); BodyParts3D has no separate lobe surface; parts are named (tag as <id>/<part name>; list in models/anatomy/lungs.parts.json)",
+   "tags": [
+    "anatomy",
+    "biology",
+    "human body",
+    "organ"
+   ],
+   "real_height_m": 0.25,
+   "real_size_m": null,
+   "source": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+   "licence": "CC BY 4.0 (BodyParts3D)",
+   "attribution": "BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution 4.0 International"
+  },
+  {
+   "id": "anatomy_brain",
+   "name": "Brain",
+   "entry": "models/anatomy/brain.glb",
+   "files": [
+    {
+     "file": "models/anatomy/brain.glb",
+     "build": "scripts/build_anatomy.py brain"
+    }
+   ],
+   "about": "human brain: cerebrum, cerebellum and brainstem; parts are named (tag as <id>/<part name>; list in models/anatomy/brain.parts.json)",
+   "tags": [
+    "anatomy",
+    "biology",
+    "human body",
+    "organ"
+   ],
+   "real_height_m": 0.13,
+   "real_size_m": null,
+   "source": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+   "licence": "CC BY 4.0 (BodyParts3D)",
+   "attribution": "BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution 4.0 International"
+  },
+  {
+   "id": "anatomy_stomach",
+   "name": "Stomach",
+   "entry": "models/anatomy/stomach.glb",
+   "files": [
+    {
+     "file": "models/anatomy/stomach.glb",
+     "build": "scripts/build_anatomy.py stomach"
+    }
+   ],
+   "about": "stomach; parts are named (tag as <id>/<part name>; list in models/anatomy/stomach.parts.json)",
+   "tags": [
+    "anatomy",
+    "biology",
+    "human body",
+    "organ"
+   ],
+   "real_height_m": 0.25,
+   "real_size_m": null,
+   "source": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+   "licence": "CC BY 4.0 (BodyParts3D)",
+   "attribution": "BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution 4.0 International"
+  },
+  {
+   "id": "anatomy_liver",
+   "name": "Liver",
+   "entry": "models/anatomy/liver.glb",
+   "files": [
+    {
+     "file": "models/anatomy/liver.glb",
+     "build": "scripts/build_anatomy.py liver"
+    }
+   ],
+   "about": "liver with its vessels and bile ducts; parts are named (tag as <id>/<part name>; list in models/anatomy/liver.parts.json)",
+   "tags": [
+    "anatomy",
+    "biology",
+    "human body",
+    "organ"
+   ],
+   "real_height_m": 0.17,
+   "real_size_m": null,
+   "source": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+   "licence": "CC BY 4.0 (BodyParts3D)",
+   "attribution": "BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution 4.0 International"
+  },
+  {
+   "id": "anatomy_small_intestine",
+   "name": "Small Intestine",
+   "entry": "models/anatomy/small_intestine.glb",
+   "files": [
+    {
+     "file": "models/anatomy/small_intestine.glb",
+     "build": "scripts/build_anatomy.py small_intestine"
+    }
+   ],
+   "about": "small intestine (duodenum, jejunum, ileum); parts are named (tag as <id>/<part name>; list in models/anatomy/small_intestine.parts.json)",
+   "tags": [
+    "anatomy",
+    "biology",
+    "human body",
+    "organ"
+   ],
+   "real_height_m": 0.3,
+   "real_size_m": null,
+   "source": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+   "licence": "CC BY 4.0 (BodyParts3D)",
+   "attribution": "BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution 4.0 International"
+  },
+  {
+   "id": "anatomy_large_intestine",
+   "name": "Large Intestine",
+   "entry": "models/anatomy/large_intestine.glb",
+   "files": [
+    {
+     "file": "models/anatomy/large_intestine.glb",
+     "build": "scripts/build_anatomy.py large_intestine"
+    }
+   ],
+   "about": "large intestine (caecum, colon, rectum); parts are named (tag as <id>/<part name>; list in models/anatomy/large_intestine.parts.json)",
+   "tags": [
+    "anatomy",
+    "biology",
+    "human body",
+    "organ"
+   ],
+   "real_height_m": 0.35,
+   "real_size_m": null,
+   "source": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+   "licence": "CC BY 4.0 (BodyParts3D)",
+   "attribution": "BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution 4.0 International"
+  },
+  {
+   "id": "anatomy_kidney",
+   "name": "Kidney",
+   "entry": "models/anatomy/kidney.glb",
+   "files": [
+    {
+     "file": "models/anatomy/kidney.glb",
+     "build": "scripts/build_anatomy.py kidney"
+    }
+   ],
+   "about": "right kidney; parts are named (tag as <id>/<part name>; list in models/anatomy/kidney.parts.json)",
+   "tags": [
+    "anatomy",
+    "biology",
+    "human body",
+    "organ"
+   ],
+   "real_height_m": 0.12,
+   "real_size_m": null,
+   "source": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+   "licence": "CC BY 4.0 (BodyParts3D)",
+   "attribution": "BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution 4.0 International"
+  },
+  {
+   "id": "anatomy_eye",
+   "name": "Eye",
+   "entry": "models/anatomy/eye.glb",
+   "files": [
+    {
+     "file": "models/anatomy/eye.glb",
+     "build": "scripts/build_anatomy.py eye"
+    }
+   ],
+   "about": "right eyeball with cornea, lens and its layers; parts are named (tag as <id>/<part name>; list in models/anatomy/eye.parts.json)",
+   "tags": [
+    "anatomy",
+    "biology",
+    "human body",
+    "organ"
+   ],
+   "real_height_m": 0.025,
+   "real_size_m": null,
+   "source": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+   "licence": "CC BY 4.0 (BodyParts3D)",
+   "attribution": "BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution 4.0 International"
+  },
+  {
+   "id": "anatomy_skull",
+   "name": "Skull",
+   "entry": "models/anatomy/skull.glb",
+   "files": [
+    {
+     "file": "models/anatomy/skull.glb",
+     "build": "scripts/build_anatomy.py skull"
+    }
+   ],
+   "about": "human skull; parts are named (tag as <id>/<part name>; list in models/anatomy/skull.parts.json)",
+   "tags": [
+    "anatomy",
+    "biology",
+    "human body",
+    "organ"
+   ],
+   "real_height_m": 0.23,
+   "real_size_m": null,
+   "source": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+   "licence": "CC BY 4.0 (BodyParts3D)",
+   "attribution": "BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution 4.0 International"
+  },
+  {
+   "id": "anatomy_spinal_cord",
+   "name": "Spinal Cord",
+   "entry": "models/anatomy/spinal_cord.glb",
+   "files": [
+    {
+     "file": "models/anatomy/spinal_cord.glb",
+     "build": "scripts/build_anatomy.py spinal_cord"
+    }
+   ],
+   "about": "spinal cord; parts are named (tag as <id>/<part name>; list in models/anatomy/spinal_cord.parts.json)",
+   "tags": [
+    "anatomy",
+    "biology",
+    "human body",
+    "organ"
+   ],
+   "real_height_m": 0.45,
+   "real_size_m": null,
+   "source": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+   "licence": "CC BY 4.0 (BodyParts3D)",
+   "attribution": "BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution 4.0 International"
+  },
+  {
+   "id": "anatomy_tongue",
+   "name": "Tongue",
+   "entry": "models/anatomy/tongue.glb",
+   "files": [
+    {
+     "file": "models/anatomy/tongue.glb",
+     "build": "scripts/build_anatomy.py tongue"
+    }
+   ],
+   "about": "tongue; parts are named (tag as <id>/<part name>; list in models/anatomy/tongue.parts.json)",
+   "tags": [
+    "anatomy",
+    "biology",
+    "human body",
+    "organ"
+   ],
+   "real_height_m": 0.1,
+   "real_size_m": null,
+   "source": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+   "licence": "CC BY 4.0 (BodyParts3D)",
+   "attribution": "BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution 4.0 International"
+  },
+  {
+   "id": "anatomy_digestive_system",
+   "name": "Digestive System",
+   "entry": "models/anatomy/digestive_system.glb",
+   "files": [
+    {
+     "file": "models/anatomy/digestive_system.glb",
+     "build": "scripts/build_anatomy.py digestive_system"
+    }
+   ],
+   "about": "digestive system in body position: oesophagus, stomach, liver, gallbladder, pancreas, small and large intestine; parts are named (tag as <id>/<part name>; list in models/anatomy/digestive_system.parts.json)",
+   "tags": [
+    "anatomy",
+    "biology",
+    "human body",
+    "system"
+   ],
+   "real_height_m": 0.75,
+   "real_size_m": null,
+   "source": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+   "licence": "CC BY 4.0 (BodyParts3D)",
+   "attribution": "BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution 4.0 International"
+  },
+  {
+   "id": "anatomy_urinary_system",
+   "name": "Urinary System",
+   "entry": "models/anatomy/urinary_system.glb",
+   "files": [
+    {
+     "file": "models/anatomy/urinary_system.glb",
+     "build": "scripts/build_anatomy.py urinary_system"
+    }
+   ],
+   "about": "urinary system: kidneys, ureters, bladder, urethra; parts are named (tag as <id>/<part name>; list in models/anatomy/urinary_system.parts.json)",
+   "tags": [
+    "anatomy",
+    "biology",
+    "human body",
+    "system"
+   ],
+   "real_height_m": 0.5,
+   "real_size_m": null,
+   "source": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+   "licence": "CC BY 4.0 (BodyParts3D)",
+   "attribution": "BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution 4.0 International"
+  },
+  {
+   "id": "anatomy_respiratory_system",
+   "name": "Respiratory System",
+   "entry": "models/anatomy/respiratory_system.glb",
+   "files": [
+    {
+     "file": "models/anatomy/respiratory_system.glb",
+     "build": "scripts/build_anatomy.py respiratory_system"
+    }
+   ],
+   "about": "respiratory system: trachea, bronchial tree with pulmonary vessels, diaphragm; parts are named (tag as <id>/<part name>; list in models/anatomy/respiratory_system.parts.json)",
+   "tags": [
+    "anatomy",
+    "biology",
+    "human body",
+    "system"
+   ],
+   "real_height_m": 0.4,
+   "real_size_m": null,
+   "source": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+   "licence": "CC BY 4.0 (BodyParts3D)",
+   "attribution": "BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution 4.0 International"
+  },
+  {
+   "id": "anatomy_skeleton",
+   "name": "Skeleton",
+   "entry": "models/anatomy/skeleton.glb",
+   "files": [
+    {
+     "file": "models/anatomy/skeleton.glb",
+     "build": "scripts/build_anatomy.py skeleton"
+    }
+   ],
+   "about": "full human skeleton: skull, spine, rib cage, pelvis, arms, hands, legs and feet; parts are named (tag as <id>/<part name>)",
+   "tags": [
+    "anatomy",
+    "biology",
+    "human body",
+    "system"
+   ],
+   "real_height_m": 1.75,
+   "real_size_m": null,
+   "source": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+   "licence": "CC BY 4.0 (BodyParts3D)",
+   "attribution": "BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution 4.0 International"
+  },
+  {
+   "id": "anatomy_circulatory_system",
+   "name": "Circulatory System",
+   "entry": "models/anatomy/circulatory_system.glb",
+   "files": [
+    {
+     "file": "models/anatomy/circulatory_system.glb",
+     "build": "scripts/build_anatomy.py circulatory_system"
+    }
+   ],
+   "about": "circulatory system: heart, systemic arteries (red) and veins (blue); parts are named (tag as <id>/<part name>; list in models/anatomy/circulatory_system.parts.json)",
+   "tags": [
+    "anatomy",
+    "biology",
+    "human body",
+    "system"
+   ],
+   "real_height_m": 1.7,
+   "real_size_m": null,
+   "source": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+   "licence": "CC BY 4.0 (BodyParts3D)",
+   "attribution": "BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution 4.0 International"
+  },
+  {
+   "id": "anatomy_skin",
+   "name": "Skin",
+   "entry": "models/anatomy/skin.glb",
+   "files": [
+    {
+     "file": "models/anatomy/skin.glb",
+     "build": "scripts/build_anatomy.py skin"
+    }
+   ],
+   "about": "skin of the whole body (use translucent as an x-ray shell around other systems); parts are named (tag as <id>/<part name>; list in models/anatomy/skin.parts.json)",
+   "tags": [
+    "anatomy",
+    "biology",
+    "human body",
+    "system"
+   ],
+   "real_height_m": 1.75,
+   "real_size_m": null,
+   "source": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+   "licence": "CC BY 4.0 (BodyParts3D)",
+   "attribution": "BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution 4.0 International"
+  },
+  {
+   "id": "anatomy_central_nervous_system",
+   "name": "Central Nervous System",
+   "entry": "models/anatomy/central_nervous_system.glb",
+   "files": [
+    {
+     "file": "models/anatomy/central_nervous_system.glb",
+     "build": "scripts/build_anatomy.py central_nervous_system"
+    }
+   ],
+   "about": "central nervous system: brain and spinal cord (BodyParts3D has no peripheral nerves); parts are named (tag as <id>/<part name>)",
+   "tags": [
+    "anatomy",
+    "biology",
+    "human body",
+    "system"
+   ],
+   "real_height_m": 1.7,
+   "real_size_m": null,
+   "source": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+   "licence": "CC BY 4.0 (BodyParts3D)",
+   "attribution": "BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution 4.0 International"
+  }
+ ],
+ "textures": [
+  {
+   "id": "earth",
+   "file": "textures/planets/earth.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Whole_world_-_land_and_oceans_12000.jpg/3840px-Whole_world_-_land_and_oceans_12000.jpg",
+   "md5": "b4c2dfd9495d24f7bc2a5d9cac09ecfa",
+   "bytes": 1114599,
+   "source": "https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans_12000.jpg (NASA Blue Marble, 3840 px rendition)",
+   "licence": "Public domain (NASA Goddard Space Flight Center)"
+  },
+  {
+   "id": "moon",
+   "file": "textures/planets/moon.jpg",
+   "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_poles_1k.jpg",
+   "source": "https://svs.gsfc.nasa.gov/4720 (CGI Moon Kit, LRO LROC colour map)",
+   "licence": "Public domain (NASA Goddard Scientific Visualization Studio)",
+   "md5": "da8274acadd5f7ac8d86063f9e00457d",
+   "bytes": 139068
+  },
+  {
+   "id": "mars",
+   "file": "textures/planets/mars.jpg",
+   "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/Images%20and%20Textures/Mars/Mars.jpg",
+   "md5": "ec95797d4dcc1170620d71142d55f852",
+   "bytes": 972896,
+   "source": "https://github.com/nasa/NASA-3D-Resources (Images and Textures/Mars/Mars.jpg)",
+   "licence": "Public domain (NASA, free of copyright)"
+  },
+  {
+   "id": "jupiter",
+   "file": "textures/planets/jupiter.jpg",
+   "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/Images%20and%20Textures/Jupiter/Jupiter.jpg",
+   "md5": "773127cb4010194a9364d758fd944eca",
+   "bytes": 225878,
+   "source": "https://github.com/nasa/NASA-3D-Resources (Images and Textures/Jupiter/Jupiter.jpg)",
+   "licence": "Public domain (NASA, free of copyright)"
+  },
+  {
+   "id": "saturn",
+   "file": "textures/planets/saturn.jpg",
+   "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/Images%20and%20Textures/Saturn/Saturn.jpg",
+   "md5": "b89c5b3f9bdc54736f53bef223c728f6",
+   "bytes": 275735,
+   "source": "https://github.com/nasa/NASA-3D-Resources (Images and Textures/Saturn/Saturn.jpg)",
+   "licence": "Public domain (NASA, free of copyright)"
+  },
+  {
+   "id": "neptune",
+   "file": "textures/planets/neptune.jpg",
+   "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/Images%20and%20Textures/Neptune/Neptune.jpg",
+   "md5": "9a97ac50a0b542ad05fe18ba510336a0",
+   "bytes": 210528,
+   "source": "https://github.com/nasa/NASA-3D-Resources (Images and Textures/Neptune/Neptune.jpg)",
+   "licence": "Public domain (NASA, free of copyright)"
+  },
+  {
+   "id": "pluto",
+   "file": "textures/planets/pluto.jpg",
+   "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/Images%20and%20Textures/Pluto/Pluto.jpg",
+   "md5": "bbe020e84ba82518e440b4eecd367bce",
+   "bytes": 351885,
+   "source": "https://github.com/nasa/NASA-3D-Resources (Images and Textures/Pluto/Pluto.jpg)",
+   "licence": "Public domain (NASA, free of copyright)"
+  },
+  {
+   "id": "stars",
+   "file": "textures/planets/stars.jpg",
+   "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/Images%20and%20Textures/Tycho%20Star%20Map/Tycho%20Star%20Map.jpg",
+   "md5": "0d66ac40a3c884612e28d9db30d4ff96",
+   "bytes": 4148918,
+   "source": "https://github.com/nasa/NASA-3D-Resources (Images and Textures/Tycho Star Map/Tycho Star Map.jpg)",
+   "licence": "Public domain (NASA, free of copyright)"
+  }
+ ],
+ "molecules": [
+  {
+   "id": "dna_1bna",
+   "format": "pdb",
+   "file": "molecules/dna_1bna.pdb",
+   "url": "https://files.rcsb.org/download/1BNA.pdb",
+   "md5": "e89a93d057092d754dc2e582f8c940af",
+   "bytes": 76464,
+   "about": "B-DNA double helix, 12 base pairs (Drew-Dickerson dodecamer), PDB 1BNA",
+   "source": "https://www.rcsb.org/",
+   "licence": "CC0 1.0 (wwPDB / RCSB PDB)"
+  },
+  {
+   "id": "haemoglobin_4hhb",
+   "format": "pdb",
+   "file": "molecules/haemoglobin_4hhb.pdb",
+   "url": "https://files.rcsb.org/download/4HHB.pdb",
+   "md5": "5141de8e908f6bfae2d9567e86b38674",
+   "bytes": 473850,
+   "about": "human deoxyhaemoglobin: four chains with four heme groups, PDB 4HHB",
+   "source": "https://www.rcsb.org/",
+   "licence": "CC0 1.0 (wwPDB / RCSB PDB)"
+  },
+  {
+   "id": "gfp_1ema",
+   "format": "pdb",
+   "file": "molecules/gfp_1ema.pdb",
+   "url": "https://files.rcsb.org/download/1EMA.pdb",
+   "md5": "046dd91b5389ae83550efeec86650b39",
+   "bytes": 190188,
+   "about": "green fluorescent protein (a beta barrel), PDB 1EMA",
+   "source": "https://www.rcsb.org/",
+   "licence": "CC0 1.0 (wwPDB / RCSB PDB)"
+  },
+  {
+   "id": "insulin_4ins",
+   "format": "pdb",
+   "file": "molecules/insulin_4ins.pdb",
+   "url": "https://files.rcsb.org/download/4INS.pdb",
+   "md5": "bffbac72d7bccb4c278be6f78e472861",
+   "bytes": 144585,
+   "about": "insulin hormone, PDB 4INS",
+   "source": "https://www.rcsb.org/",
+   "licence": "CC0 1.0 (wwPDB / RCSB PDB)"
+  },
+  {
+   "id": "chlorophyll_a",
+   "format": "sdf",
+   "file": "molecules/chlorophyll_a.sdf",
+   "url": "https://files.rcsb.org/ligands/download/CLA_ideal.sdf",
+   "md5": "7f14bef34ee8cce318dd0b10ca7b03b6",
+   "bytes": 9600,
+   "about": "chlorophyll a (ligand CLA, ideal coordinates)",
+   "source": "https://www.rcsb.org/",
+   "licence": "CC0 1.0 (wwPDB / RCSB PDB)"
+  },
+  {
+   "id": "glucose",
+   "format": "sdf",
+   "file": "molecules/glucose.sdf",
+   "url": "https://files.rcsb.org/ligands/download/GLC_ideal.sdf",
+   "md5": "d9d46509f2d5dbe2e33fa60fbecd3e2b",
+   "bytes": 1710,
+   "about": "alpha-D-glucose (ligand GLC)",
+   "source": "https://www.rcsb.org/",
+   "licence": "CC0 1.0 (wwPDB / RCSB PDB)"
+  },
+  {
+   "id": "atp",
+   "format": "sdf",
+   "file": "molecules/atp.sdf",
+   "url": "https://files.rcsb.org/ligands/download/ATP_ideal.sdf",
+   "md5": "a51f9e9d7e7bb6e2a674d4a4ac830187",
+   "bytes": 3312,
+   "about": "adenosine triphosphate, ATP",
+   "source": "https://www.rcsb.org/",
+   "licence": "CC0 1.0 (wwPDB / RCSB PDB)"
+  },
+  {
+   "id": "heme",
+   "format": "sdf",
+   "file": "molecules/heme.sdf",
+   "url": "https://files.rcsb.org/ligands/download/HEM_ideal.sdf",
+   "md5": "9cd61b39ed21d532d1cee9fb89dc29fe",
+   "bytes": 5347,
+   "about": "heme (iron porphyrin, ligand HEM)",
+   "source": "https://www.rcsb.org/",
+   "licence": "CC0 1.0 (wwPDB / RCSB PDB)"
+  },
+  {
+   "id": "caffeine",
+   "format": "sdf",
+   "file": "molecules/caffeine.sdf",
+   "url": "https://files.rcsb.org/ligands/download/CFF_ideal.sdf",
+   "md5": "bc84b6c815b5e802fbb42f24205c069b",
+   "bytes": 1729,
+   "about": "caffeine (ligand CFF)",
+   "source": "https://www.rcsb.org/",
+   "licence": "CC0 1.0 (wwPDB / RCSB PDB)"
+  },
+  {
+   "id": "water",
+   "format": "sdf",
+   "file": "molecules/water.sdf",
+   "url": "https://files.rcsb.org/ligands/download/HOH_ideal.sdf",
+   "md5": "b4b9f2dccb6b5594aeac7fbdae8e02a0",
+   "bytes": 263,
+   "about": "water",
+   "source": "https://www.rcsb.org/",
+   "licence": "CC0 1.0 (wwPDB / RCSB PDB)"
+  },
+  {
+   "id": "carbon_dioxide",
+   "format": "sdf",
+   "file": "molecules/carbon_dioxide.sdf",
+   "url": "https://files.rcsb.org/ligands/download/CO2_ideal.sdf",
+   "md5": "4535b65aa118917be0956a7dded52afc",
+   "bytes": 263,
+   "about": "carbon dioxide",
+   "source": "https://www.rcsb.org/",
+   "licence": "CC0 1.0 (wwPDB / RCSB PDB)"
+  },
+  {
+   "id": "oxygen",
+   "format": "sdf",
+   "file": "molecules/oxygen.sdf",
+   "url": "https://files.rcsb.org/ligands/download/OXY_ideal.sdf",
+   "md5": "4483d8845b385f4188eb4b5032e59364",
+   "bytes": 195,
+   "about": "oxygen molecule O2",
+   "source": "https://www.rcsb.org/",
+   "licence": "CC0 1.0 (wwPDB / RCSB PDB)"
+  },
+  {
+   "id": "adenine",
+   "format": "sdf",
+   "file": "molecules/adenine.sdf",
+   "url": "https://files.rcsb.org/ligands/download/ADE_ideal.sdf",
+   "md5": "396e2a4127bbaca561033d82ef2e280a",
+   "bytes": 1117,
+   "about": "adenine (DNA base)",
+   "source": "https://www.rcsb.org/",
+   "licence": "CC0 1.0 (wwPDB / RCSB PDB)"
+  },
+  {
+   "id": "thymine",
+   "format": "sdf",
+   "file": "molecules/thymine.sdf",
+   "url": "https://files.rcsb.org/ligands/download/TDR_ideal.sdf",
+   "md5": "6538013680f7a7a98d086d0ec63c1225",
+   "bytes": 1098,
+   "about": "thymine (DNA base)",
+   "source": "https://www.rcsb.org/",
+   "licence": "CC0 1.0 (wwPDB / RCSB PDB)"
+  },
+  {
+   "id": "guanine",
+   "format": "sdf",
+   "file": "molecules/guanine.sdf",
+   "url": "https://files.rcsb.org/ligands/download/GUN_ideal.sdf",
+   "md5": "7833e7672fd264bf7590848487fbae0b",
+   "bytes": 1185,
+   "about": "guanine (DNA base)",
+   "source": "https://www.rcsb.org/",
+   "licence": "CC0 1.0 (wwPDB / RCSB PDB)"
+  },
+  {
+   "id": "cytosine",
+   "format": "sdf",
+   "file": "molecules/cytosine.sdf",
+   "url": "https://files.rcsb.org/ligands/download/CYT_ideal.sdf",
+   "md5": "6bd9a6e4bc532b22d4f12541f9433d51",
+   "bytes": 962,
+   "about": "cytosine (DNA base)",
+   "source": "https://www.rcsb.org/",
+   "licence": "CC0 1.0 (wwPDB / RCSB PDB)"
+  },
+  {
+   "id": "retinol",
+   "format": "sdf",
+   "file": "molecules/retinol.sdf",
+   "url": "https://files.rcsb.org/ligands/download/RTL_ideal.sdf",
+   "md5": "7387cecdd8af7e94855b6ad3d6e2394d",
+   "bytes": 3546,
+   "about": "retinol (vitamin A)",
+   "source": "https://www.rcsb.org/",
+   "licence": "CC0 1.0 (wwPDB / RCSB PDB)"
+  },
+  {
+   "id": "beta_carotene",
+   "format": "sdf",
+   "file": "molecules/beta_carotene.sdf",
+   "url": "https://files.rcsb.org/ligands/download/BCR_ideal.sdf",
+   "md5": "ecdc0306b4fe76ba61d7366bfb20fb16",
+   "bytes": 6625,
+   "about": "beta-carotene (the orange pigment the body turns into vitamin A)",
+   "source": "https://www.rcsb.org/",
+   "licence": "CC0 1.0 (wwPDB / RCSB PDB)"
+  },
+  {
+   "id": "cellobiose",
+   "format": "sdf",
+   "file": "molecules/cellobiose.sdf",
+   "url": "https://files.rcsb.org/ligands/download/CBI_ideal.sdf",
+   "md5": "7050ab94e133f54472e17b5555fb6487",
+   "bytes": 3157,
+   "about": "cellobiose: the repeating unit of cellulose, the fibre in plant foods",
+   "source": "https://www.rcsb.org/",
+   "licence": "CC0 1.0 (wwPDB / RCSB PDB)"
+  }
+ ],
+ "surfaces": [
+  {
+   "id": "wood",
+   "polyhaven": "wood_table_001",
+   "maps": {
+    "map": {
+     "file": "surfaces/wood/map.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_table_001/wood_table_001_diff_1k.jpg",
+     "md5": "56652a7339b16a76afad20d3585f66ea",
+     "bytes": 215573
+    },
+    "normalMap": {
+     "file": "surfaces/wood/normalMap.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_table_001/wood_table_001_nor_gl_1k.jpg",
+     "md5": "6360e09967add8baecaa5ecc55fb5e03",
+     "bytes": 51927
+    },
+    "roughnessMap": {
+     "file": "surfaces/wood/roughnessMap.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_table_001/wood_table_001_rough_1k.jpg",
+     "md5": "05b60bd20a1cc4355c5d73a99b245d44",
+     "bytes": 237261
+    }
+   },
+   "tile_m": 1.5,
+   "source": "https://polyhaven.com/a/wood_table_001",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "concrete",
+   "polyhaven": "concrete_floor_02",
+   "maps": {
+    "map": {
+     "file": "surfaces/concrete/map.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_02/concrete_floor_02_diff_1k.jpg",
+     "md5": "1cfee53d2f82fa59726ab7ae6a2e8c09",
+     "bytes": 776097
+    },
+    "normalMap": {
+     "file": "surfaces/concrete/normalMap.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_02/concrete_floor_02_nor_gl_1k.jpg",
+     "md5": "c2065fd81f571f4e39163ea5661128fb",
+     "bytes": 192757
+    },
+    "roughnessMap": {
+     "file": "surfaces/concrete/roughnessMap.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_02/concrete_floor_02_rough_1k.jpg",
+     "md5": "653d60d0db1872a49138455cf31c8326",
+     "bytes": 318550
+    }
+   },
+   "tile_m": 2.0,
+   "source": "https://polyhaven.com/a/concrete_floor_02",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "rock",
+   "polyhaven": "rock_face",
+   "maps": {
+    "map": {
+     "file": "surfaces/rock/map.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face/rock_face_diff_1k.jpg",
+     "md5": "220c637db6056b45e7c0a17e6ed8514e",
+     "bytes": 732721
+    },
+    "normalMap": {
+     "file": "surfaces/rock/normalMap.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face/rock_face_nor_gl_1k.jpg",
+     "md5": "0d244b69a346db78f06c7b76510bb640",
+     "bytes": 1139857
+    },
+    "roughnessMap": {
+     "file": "surfaces/rock/roughnessMap.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face/rock_face_rough_1k.jpg",
+     "md5": "9c0ebb95db6ce5ec16abca0899e506a2",
+     "bytes": 224371
+    }
+   },
+   "tile_m": 2.38,
+   "source": "https://polyhaven.com/a/rock_face",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "grass",
+   "polyhaven": "leafy_grass",
+   "maps": {
+    "map": {
+     "file": "surfaces/grass/map.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_diff_1k.jpg",
+     "md5": "0dbc071e91d6905edfcfbe8eb785a1ab",
+     "bytes": 1195394
+    },
+    "normalMap": {
+     "file": "surfaces/grass/normalMap.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_nor_gl_1k.jpg",
+     "md5": "8279e096e204ea326d57a318869f99df",
+     "bytes": 1466049
+    },
+    "roughnessMap": {
+     "file": "surfaces/grass/roughnessMap.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_rough_1k.jpg",
+     "md5": "05f6bb1383e12b327727d313c5899cf2",
+     "bytes": 511385
+    }
+   },
+   "tile_m": 2.0,
+   "source": "https://polyhaven.com/a/leafy_grass",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "soil",
+   "polyhaven": "farm_soil",
+   "maps": {
+    "map": {
+     "file": "surfaces/soil/map.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/farm_soil/farm_soil_diff_1k.jpg",
+     "md5": "29fad1e29469e644759032c3ade249fa",
+     "bytes": 735837
+    },
+    "normalMap": {
+     "file": "surfaces/soil/normalMap.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/farm_soil/farm_soil_nor_gl_1k.jpg",
+     "md5": "e0afe5e537ed2869ddd4d0cfe1b529b5",
+     "bytes": 1541114
+    },
+    "roughnessMap": {
+     "file": "surfaces/soil/roughnessMap.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/farm_soil/farm_soil_rough_1k.jpg",
+     "md5": "e671f4453ea99fb209d53ded77e7f82b",
+     "bytes": 279247
+    }
+   },
+   "tile_m": 2.0,
+   "source": "https://polyhaven.com/a/farm_soil",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "soil_cut",
+   "polyhaven": "excavated_soil_wall",
+   "maps": {
+    "map": {
+     "file": "surfaces/soil_cut/map.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/excavated_soil_wall/excavated_soil_wall_diff_1k.jpg",
+     "md5": "d54b94d47cbe687a0a41853b2f9b29db",
+     "bytes": 639659
+    },
+    "normalMap": {
+     "file": "surfaces/soil_cut/normalMap.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/excavated_soil_wall/excavated_soil_wall_nor_gl_1k.jpg",
+     "md5": "102de7c8d31a1c845082b8163e85938a",
+     "bytes": 1320275
+    },
+    "roughnessMap": {
+     "file": "surfaces/soil_cut/roughnessMap.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/excavated_soil_wall/excavated_soil_wall_rough_1k.jpg",
+     "md5": "5022b33a4a8840e67f8050d600052886",
+     "bytes": 313709
+    }
+   },
+   "tile_m": 2.0,
+   "source": "https://polyhaven.com/a/excavated_soil_wall",
+   "licence": "CC0 1.0 (Poly Haven)"
+  }
+ ],
+ "_policy": {
+  "allowed_licences": [
+   "CC0",
+   "Public domain"
+  ],
+  "rule": "Only assets with no conditions at all (CC0 or public domain). scripts/fetch_assets.py refuses anything else, and the renderer will not offer it, unless it is listed in exceptions with a reason.",
+  "exceptions": {
+   "anatomy_*": "BodyParts3D, CC BY 4.0: credited (with licence link and change note) on the Conceptly app's Credits page, generated by scripts/export_credits.py. Decided by the owner 2026-12-12; no on-video credit."
+  }
+ }
+}

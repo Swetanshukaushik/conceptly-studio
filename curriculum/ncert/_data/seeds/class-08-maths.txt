@@ -1,0 +1,40 @@
+# Class 8 Mathematics (chapter titles recalled, not verified). Topics authored from the titles; check against the printed chapter. Numerals, symbols and labels are added as overlays.
+[1]
+- Rational Numbers On A Number Line | A rational number is a ratio of integers and sits on the number line, with many between any two. | A number line zooms into the gap between two points > a new point appears halfway > the zoom continues and more points appear
+- Operations On Rational Numbers | Rational numbers are added after making the denominators equal. | Two pieces of different-sized parts are cut into equal smaller parts > the equal parts are counted together > the sum is shown
+[2]
+- Solving Linear Equations | A linear equation is solved by doing the same on both sides. | A balance holds a box of unknown weight and a few weights > the same weights are taken from each pan > the box's weight is found
+- Word Problems Into Equations | A story can be written as an equation and solved. | A shop story is shown with bundles and loose items > the unknown is a box > the equation balances
+[3]
+- Kinds Of Quadrilaterals | Squares, rectangles, parallelograms, rhombuses and trapeziums have special properties. | Five quadrilaterals appear > their equal sides and parallel sides glow > they are sorted by property
+- Angle Sum Of A Quadrilateral | The angles of a quadrilateral add up to a full turn of three sixty degrees. | A paper quadrilateral has its corners torn off > the corners are placed around a point > they fill the whole turn
+[4]
+- Grouping Data | Data is grouped into classes to see its spread. | Many pebbles are sorted into size bins > the bins are counted > the tallest bin is highlighted
+- Histograms | A histogram shows grouped data with bars that touch. | Stacked cubes form touching bars > the heights are compared > the tallest class is picked
+[5]
+- Squares And Square Roots | A square number is a number multiplied by itself, and a square root undoes it. | Dots form a square of side three > another square of side four > the root is the side of the square
+- Finding Square Roots | A square root can be found by prime factorisation or by repeated subtraction. | A square number is split into pairs of factors > pairs are taken out > the root is found
+[6]
+- Cubes And Cube Roots | A cube number is a number multiplied by itself three times, and a cube root undoes it. | Unit blocks form a cube of side two > then side three > the number of blocks is counted
+- Finding Cube Roots | A cube root is found by grouping prime factors in threes. | A number is broken into prime factors > they are grouped in triples > one from each triple gives the root
+[7]
+- Percentages | A percentage is a part out of one hundred. | A grid of one hundred squares > some are shaded > the shaded squares are counted
+- Discount And Profit | Discount reduces a price and profit is selling above cost. | A price tag is reduced by a part > the new price is shown > a shopkeeper adds profit to the cost
+[8]
+- Algebraic Expressions | Terms are added and multiplied by combining like terms. | Blocks of different kinds are grouped > like blocks are combined > the remaining expression is shown
+- Algebraic Identities | Identities like the square of a sum come from areas of squares and rectangles. | A square of side a plus b is cut into four parts > the areas of the parts are counted > they add to the full square
+[9]
+- Area Of Trapeziums And Polygons | The area of a trapezium is found by splitting it into triangles and a rectangle. | A trapezium is cut into triangles > the pieces are rearranged into a rectangle > the area is found
+- Surface Area And Volume | Surface area is the total area of faces and volume is the space inside. | A box unfolds into its faces > the faces are tiled with unit squares > the box fills with unit cubes
+[10]
+- Powers Of Ten | A power shows repeated multiplication, and large and small numbers use powers of ten. | A number grows by ten each time > the repeated multiplication is written as a power > a very small number shrinks by ten each time
+- Laws Of Exponents | When bases are the same, multiplying adds the powers and dividing subtracts them. | A stack of blocks combines with another stack > the stacks join > the combined height matches the sum of the powers
+[11]
+- Direct Proportion | In direct proportion, when one quantity doubles the other doubles too. | One pen costs a price and two pens cost double > a graph of cost against number is a straight line > doubling the pens doubles the cost
+- Inverse Proportion | In inverse proportion, when one quantity doubles the other halves. | A job done by one worker takes a long time > two workers take half as long > the bars show the trade
+[12]
+- Factorising Expressions | Factorising writes an expression as a product of its factors. | A rectangle of area is cut into smaller rectangles > the common side is pulled out > the area is written as length times breadth
+- Factorising With Identities | Known identities help factorise quickly. | A large square is cut into smaller squares and rectangles > the pieces regroup into a bigger square > the factors are read
+[13]
+- Reading Graphs | A graph shows how one quantity changes with another. | A bus journey is plotted as distance against time > a steep part means fast and a flat part means a stop > the story is told by the line
+- Plotting Points And Lines | Points are plotted by their coordinates and joined to form a line. | Points appear on a grid one by one > they join into a straight line > the line is extended

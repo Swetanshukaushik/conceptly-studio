@@ -1,0 +1,524 @@
+{
+ "title": "What Your Food Gives You",
+ "look": "lab_photoreal",
+ "layout": "full",
+ "narrator": false,
+ "scenes": {
+  "1": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0,0,smooth(0,1,p))",
+     "mix(2.6,2.4,smooth(0,1,p))",
+     "mix(10.18,9.569199999999999,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     0.3,
+     0.1
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "table",
+     "type": "box",
+     "size": [
+      20,
+      0.1,
+      20
+     ],
+     "bevel": 0,
+     "position": [
+      0,
+      -0.05,
+      0
+     ],
+     "material": {
+      "texture": "wood",
+      "tile": 1.6,
+      "color": "#9a8a7a"
+     }
+    },
+    {
+     "id": "bowl",
+     "type": "model",
+     "asset": "wooden_bowl_01",
+     "position": [
+      -0.55,
+      0,
+      0.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "real_scale": 4
+    },
+    {
+     "id": "apple",
+     "type": "model",
+     "asset": "food_apple_01",
+     "position": [
+      -0.55,
+      0.17,
+      0.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "real_scale": 4
+    },
+    {
+     "id": "lemon",
+     "type": "model",
+     "asset": "lemon",
+     "position": [
+      0.25,
+      0,
+      0.7
+     ],
+     "rotation": [
+      0,
+      30,
+      0
+     ],
+     "real_scale": 4
+    },
+    {
+     "id": "jug",
+     "type": "model",
+     "asset": "jug_01",
+     "position": [
+      0.55,
+      0,
+      -0.45
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "real_scale": 4
+    },
+    {
+     "id": "onion",
+     "type": "model",
+     "asset": "yellow_onion",
+     "position": [
+      -0.1,
+      0,
+      -0.15
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "real_scale": 4
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "title",
+     "text": "What Your Food Gives You",
+     "anchor": "top",
+     "at": 0.2,
+     "until": 6.0
+    }
+   ],
+   "look": "lab_photoreal"
+  },
+  "2": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0,0,smooth(0,1,p))",
+     "mix(1.35,1.3,smooth(0,1,p))",
+     "mix(7.27,6.833799999999999,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     1.2,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "glucose",
+     "type": "molecule",
+     "molecule": "glucose",
+     "size": 1.8,
+     "position": [
+      0,
+      1.2,
+      0
+     ],
+     "rotation": [
+      0,
+      "t*25",
+      0
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "Carbohydrates and fats give energy",
+     "anchor": "upper",
+     "at": 0.4,
+     "until": 4.1
+    },
+    {
+     "kind": "tag",
+     "target": "glucose",
+     "text": "glucose: a carbohydrate",
+     "style": "pin",
+     "side": "right",
+     "at": 0.8,
+     "until": 4.1
+    }
+   ],
+   "look": "lab_photoreal"
+  },
+  "3": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0,0,smooth(0,1,p))",
+     "mix(1.35,1.3,smooth(0,1,p))",
+     "mix(7.63,7.172199999999999,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     1.2,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "insulin",
+     "type": "molecule",
+     "molecule": "insulin_4ins",
+     "size": 1.9,
+     "position": [
+      0,
+      1.2,
+      0
+     ],
+     "rotation": [
+      0,
+      "t*25",
+      0
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "Proteins help you grow and repair",
+     "anchor": "upper",
+     "at": 0.4,
+     "until": 4.1
+    }
+   ],
+   "look": "lab_photoreal"
+  },
+  "4": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0,0,smooth(0,1,p))",
+     "mix(1.1,1.05,smooth(0,1,p))",
+     "mix(4.4,4.0,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     0.9,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "gut",
+     "type": "model",
+     "asset": "anatomy_digestive_system",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "height": 1.8
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "Vitamins and minerals protect; fibre helps the gut",
+     "anchor": "upper",
+     "at": 0.4,
+     "until": 7.6
+    }
+   ],
+   "look": "lab_photoreal"
+  },
+  "5": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0,0,smooth(0,1,p))",
+     "mix(1.35,1.3,smooth(0,1,p))",
+     "mix(5.45,5.123,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     1.2,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "water",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 1.3,
+     "position": [
+      0,
+      1.2,
+      0
+     ],
+     "rotation": [
+      0,
+      "t*25",
+      0
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "Water carries nutrients and removes waste",
+     "anchor": "upper",
+     "at": 0.4,
+     "until": 5.4
+    }
+   ],
+   "look": "lab_photoreal"
+  },
+  "6": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0,0,smooth(0,1,p))",
+     "mix(1.35,1.3,smooth(0,1,p))",
+     "mix(8.72,8.1968,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     1.2,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "glucose",
+     "type": "molecule",
+     "molecule": "glucose",
+     "size": 1.0,
+     "position": [
+      -0.45,
+      1.6,
+      0
+     ],
+     "rotation": [
+      0,
+      "t*25",
+      0
+     ]
+    },
+    {
+     "id": "water",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.8,
+     "position": [
+      0.65,
+      0.9,
+      0
+     ],
+     "rotation": [
+      0,
+      "t*25",
+      0
+     ]
+    },
+    {
+     "id": "insulin",
+     "type": "molecule",
+     "molecule": "insulin_4ins",
+     "size": 0.9,
+     "position": [
+      -0.3,
+      0.6,
+      0
+     ],
+     "rotation": [
+      0,
+      "t*15",
+      0
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "Seven parts in all",
+     "anchor": "upper",
+     "at": 0.4,
+     "until": 3.6
+    }
+   ],
+   "look": "lab_photoreal"
+  },
+  "7": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0,0,smooth(0,1,p))",
+     "mix(2.6,2.4,smooth(0,1,p))",
+     "mix(10.18,9.569199999999999,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     0.3,
+     0.1
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "table",
+     "type": "box",
+     "size": [
+      20,
+      0.1,
+      20
+     ],
+     "bevel": 0,
+     "position": [
+      0,
+      -0.05,
+      0
+     ],
+     "material": {
+      "texture": "wood",
+      "tile": 1.6,
+      "color": "#9a8a7a"
+     }
+    },
+    {
+     "id": "bowl",
+     "type": "model",
+     "asset": "wooden_bowl_01",
+     "position": [
+      -0.55,
+      0,
+      0.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "real_scale": 4
+    },
+    {
+     "id": "apple",
+     "type": "model",
+     "asset": "food_apple_01",
+     "position": [
+      -0.55,
+      0.17,
+      0.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "real_scale": 4
+    },
+    {
+     "id": "lemon",
+     "type": "model",
+     "asset": "lemon",
+     "position": [
+      0.25,
+      0,
+      0.7
+     ],
+     "rotation": [
+      0,
+      30,
+      0
+     ],
+     "real_scale": 4
+    },
+    {
+     "id": "jug",
+     "type": "model",
+     "asset": "jug_01",
+     "position": [
+      0.55,
+      0,
+      -0.45
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "real_scale": 4
+    },
+    {
+     "id": "onion",
+     "type": "model",
+     "asset": "yellow_onion",
+     "position": [
+      -0.1,
+      0,
+      -0.15
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "real_scale": 4
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "sticker",
+     "text": "Try the quiz!",
+     "anchor": "upper",
+     "at": 3.0
+    }
+   ],
+   "look": "lab_photoreal"
+  }
+ }
+}

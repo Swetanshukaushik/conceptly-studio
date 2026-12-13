@@ -1,0 +1,1628 @@
+{
+ "title": "A Tour Of The Solar System",
+ "look": "deep_space",
+ "layout": "full",
+ "narrator": false,
+ "scenes": {
+  "1": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "12.0*sin(1.05+0.03*t)",
+     0.4,
+     "12.0*cos(1.05+0.03*t)"
+    ],
+    "target": [
+     0,
+     0,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "sun",
+     "type": "planet",
+     "body": "sun",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.3,
+     "spin": 4
+    },
+    {
+     "id": "sunglow",
+     "type": "glow",
+     "color": "#ffd27a",
+     "size": 2.2,
+     "position": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "sunlight",
+     "type": "light",
+     "kind": "point",
+     "intensity": 9,
+     "position": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "orb_mercury",
+     "type": "ring",
+     "inner": 0.544,
+     "outer": 0.556,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "mercury",
+     "type": "planet",
+     "body": "mercury",
+     "position": [
+      "0.55*cos(0.0+0.4*t)",
+      "0.55*sin(0.0+0.4*t)",
+      0
+     ],
+     "radius": 0.06,
+     "spin": 20
+    },
+    {
+     "id": "orb_venus",
+     "type": "ring",
+     "inner": 0.774,
+     "outer": 0.786,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "venus",
+     "type": "planet",
+     "body": "venus",
+     "position": [
+      "0.78*cos(0.9+0.3*t)",
+      "0.78*sin(0.9+0.3*t)",
+      0
+     ],
+     "radius": 0.095,
+     "spin": 20
+    },
+    {
+     "id": "orb_earth",
+     "type": "ring",
+     "inner": 1.014,
+     "outer": 1.026,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "earth",
+     "type": "planet",
+     "body": "earth",
+     "position": [
+      "1.02*cos(1.8+0.25*t)",
+      "1.02*sin(1.8+0.25*t)",
+      0
+     ],
+     "radius": 0.1,
+     "spin": 20
+    },
+    {
+     "id": "orb_mars",
+     "type": "ring",
+     "inner": 1.244,
+     "outer": 1.256,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "mars",
+     "type": "planet",
+     "body": "mars",
+     "position": [
+      "1.25*cos(2.7+0.2*t)",
+      "1.25*sin(2.7+0.2*t)",
+      0
+     ],
+     "radius": 0.075,
+     "spin": 20
+    },
+    {
+     "id": "orb_jupiter",
+     "type": "ring",
+     "inner": 1.614,
+     "outer": 1.6260000000000001,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "jupiter",
+     "type": "planet",
+     "body": "jupiter",
+     "position": [
+      "1.62*cos(3.6+0.1125*t)",
+      "1.62*sin(3.6+0.1125*t)",
+      0
+     ],
+     "radius": 0.21,
+     "spin": 20
+    },
+    {
+     "id": "orb_saturn",
+     "type": "ring",
+     "inner": 1.974,
+     "outer": 1.986,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "saturn",
+     "type": "planet",
+     "body": "saturn",
+     "position": [
+      "1.98*cos(4.5+0.0875*t)",
+      "1.98*sin(4.5+0.0875*t)",
+      0
+     ],
+     "radius": 0.18,
+     "spin": 20
+    },
+    {
+     "id": "orb_uranus",
+     "type": "ring",
+     "inner": 2.274,
+     "outer": 2.2859999999999996,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "uranus",
+     "type": "planet",
+     "body": "uranus",
+     "position": [
+      "2.28*cos(5.4+0.0625*t)",
+      "2.28*sin(5.4+0.0625*t)",
+      0
+     ],
+     "radius": 0.13,
+     "spin": 20
+    },
+    {
+     "id": "orb_neptune",
+     "type": "ring",
+     "inner": 2.544,
+     "outer": 2.5559999999999996,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "neptune",
+     "type": "planet",
+     "body": "neptune",
+     "position": [
+      "2.55*cos(6.3+0.05*t)",
+      "2.55*sin(6.3+0.05*t)",
+      0
+     ],
+     "radius": 0.13,
+     "spin": 20
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "title",
+     "text": "A Tour Of The Solar System",
+     "anchor": "top",
+     "at": 0.2,
+     "until": 6.4
+    }
+   ],
+   "sky": "stars",
+   "skyIntensity": 0.35
+  },
+  "2": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "12.0*sin(1.05+0.03*t)",
+     0.4,
+     "12.0*cos(1.05+0.03*t)"
+    ],
+    "target": [
+     0,
+     0,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "sun",
+     "type": "planet",
+     "body": "sun",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.3,
+     "spin": 4
+    },
+    {
+     "id": "sunglow",
+     "type": "glow",
+     "color": "#ffd27a",
+     "size": 2.2,
+     "position": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "sunlight",
+     "type": "light",
+     "kind": "point",
+     "intensity": 9,
+     "position": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "orb_mercury",
+     "type": "ring",
+     "inner": 0.544,
+     "outer": 0.556,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "mercury",
+     "type": "planet",
+     "body": "mercury",
+     "position": [
+      "0.55*cos(0.0+0.4*t)",
+      "0.55*sin(0.0+0.4*t)",
+      0
+     ],
+     "radius": 0.06,
+     "spin": 20
+    },
+    {
+     "id": "orb_venus",
+     "type": "ring",
+     "inner": 0.774,
+     "outer": 0.786,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "venus",
+     "type": "planet",
+     "body": "venus",
+     "position": [
+      "0.78*cos(0.9+0.3*t)",
+      "0.78*sin(0.9+0.3*t)",
+      0
+     ],
+     "radius": 0.095,
+     "spin": 20
+    },
+    {
+     "id": "orb_earth",
+     "type": "ring",
+     "inner": 1.014,
+     "outer": 1.026,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "earth",
+     "type": "planet",
+     "body": "earth",
+     "position": [
+      "1.02*cos(1.8+0.25*t)",
+      "1.02*sin(1.8+0.25*t)",
+      0
+     ],
+     "radius": 0.1,
+     "spin": 20
+    },
+    {
+     "id": "orb_mars",
+     "type": "ring",
+     "inner": 1.244,
+     "outer": 1.256,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "mars",
+     "type": "planet",
+     "body": "mars",
+     "position": [
+      "1.25*cos(2.7+0.2*t)",
+      "1.25*sin(2.7+0.2*t)",
+      0
+     ],
+     "radius": 0.075,
+     "spin": 20
+    },
+    {
+     "id": "orb_jupiter",
+     "type": "ring",
+     "inner": 1.614,
+     "outer": 1.6260000000000001,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "jupiter",
+     "type": "planet",
+     "body": "jupiter",
+     "position": [
+      "1.62*cos(3.6+0.1125*t)",
+      "1.62*sin(3.6+0.1125*t)",
+      0
+     ],
+     "radius": 0.21,
+     "spin": 20
+    },
+    {
+     "id": "orb_saturn",
+     "type": "ring",
+     "inner": 1.974,
+     "outer": 1.986,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "saturn",
+     "type": "planet",
+     "body": "saturn",
+     "position": [
+      "1.98*cos(4.5+0.0875*t)",
+      "1.98*sin(4.5+0.0875*t)",
+      0
+     ],
+     "radius": 0.18,
+     "spin": 20
+    },
+    {
+     "id": "orb_uranus",
+     "type": "ring",
+     "inner": 2.274,
+     "outer": 2.2859999999999996,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "uranus",
+     "type": "planet",
+     "body": "uranus",
+     "position": [
+      "2.28*cos(5.4+0.0625*t)",
+      "2.28*sin(5.4+0.0625*t)",
+      0
+     ],
+     "radius": 0.13,
+     "spin": 20
+    },
+    {
+     "id": "orb_neptune",
+     "type": "ring",
+     "inner": 2.544,
+     "outer": 2.5559999999999996,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "neptune",
+     "type": "planet",
+     "body": "neptune",
+     "position": [
+      "2.55*cos(6.3+0.05*t)",
+      "2.55*sin(6.3+0.05*t)",
+      0
+     ],
+     "radius": 0.13,
+     "spin": 20
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "Each planet moves in its own orbit",
+     "anchor": "upper",
+     "at": 0.4,
+     "until": 4.2
+    }
+   ],
+   "sky": "stars",
+   "skyIntensity": 0.35
+  },
+  "3": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "12.0*sin(1.05+0.03*t)",
+     0.4,
+     "12.0*cos(1.05+0.03*t)"
+    ],
+    "target": [
+     0,
+     0,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "sun",
+     "type": "planet",
+     "body": "sun",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.3,
+     "spin": 4
+    },
+    {
+     "id": "sunglow",
+     "type": "glow",
+     "color": "#ffd27a",
+     "size": 2.2,
+     "position": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "sunlight",
+     "type": "light",
+     "kind": "point",
+     "intensity": 9,
+     "position": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "orb_mercury",
+     "type": "ring",
+     "inner": 0.544,
+     "outer": 0.556,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "mercury",
+     "type": "planet",
+     "body": "mercury",
+     "position": [
+      "0.55*cos(0.0+0.4*t)",
+      "0.55*sin(0.0+0.4*t)",
+      0
+     ],
+     "radius": 0.06,
+     "spin": 20
+    },
+    {
+     "id": "orb_venus",
+     "type": "ring",
+     "inner": 0.774,
+     "outer": 0.786,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "venus",
+     "type": "planet",
+     "body": "venus",
+     "position": [
+      "0.78*cos(0.9+0.3*t)",
+      "0.78*sin(0.9+0.3*t)",
+      0
+     ],
+     "radius": 0.095,
+     "spin": 20
+    },
+    {
+     "id": "orb_earth",
+     "type": "ring",
+     "inner": 1.014,
+     "outer": 1.026,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "earth",
+     "type": "planet",
+     "body": "earth",
+     "position": [
+      "1.02*cos(1.8+0.25*t)",
+      "1.02*sin(1.8+0.25*t)",
+      0
+     ],
+     "radius": 0.1,
+     "spin": 20
+    },
+    {
+     "id": "orb_mars",
+     "type": "ring",
+     "inner": 1.244,
+     "outer": 1.256,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "mars",
+     "type": "planet",
+     "body": "mars",
+     "position": [
+      "1.25*cos(2.7+0.2*t)",
+      "1.25*sin(2.7+0.2*t)",
+      0
+     ],
+     "radius": 0.075,
+     "spin": 20
+    },
+    {
+     "id": "orb_jupiter",
+     "type": "ring",
+     "inner": 1.614,
+     "outer": 1.6260000000000001,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "jupiter",
+     "type": "planet",
+     "body": "jupiter",
+     "position": [
+      "1.62*cos(3.6+0.1125*t)",
+      "1.62*sin(3.6+0.1125*t)",
+      0
+     ],
+     "radius": 0.21,
+     "spin": 20
+    },
+    {
+     "id": "orb_saturn",
+     "type": "ring",
+     "inner": 1.974,
+     "outer": 1.986,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "saturn",
+     "type": "planet",
+     "body": "saturn",
+     "position": [
+      "1.98*cos(4.5+0.0875*t)",
+      "1.98*sin(4.5+0.0875*t)",
+      0
+     ],
+     "radius": 0.18,
+     "spin": 20
+    },
+    {
+     "id": "orb_uranus",
+     "type": "ring",
+     "inner": 2.274,
+     "outer": 2.2859999999999996,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "uranus",
+     "type": "planet",
+     "body": "uranus",
+     "position": [
+      "2.28*cos(5.4+0.0625*t)",
+      "2.28*sin(5.4+0.0625*t)",
+      0
+     ],
+     "radius": 0.13,
+     "spin": 20
+    },
+    {
+     "id": "orb_neptune",
+     "type": "ring",
+     "inner": 2.544,
+     "outer": 2.5559999999999996,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "neptune",
+     "type": "planet",
+     "body": "neptune",
+     "position": [
+      "2.55*cos(6.3+0.05*t)",
+      "2.55*sin(6.3+0.05*t)",
+      0
+     ],
+     "radius": 0.13,
+     "spin": 20
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "tag",
+     "target": "mercury",
+     "text": "Mercury: closest",
+     "style": "pin",
+     "side": "left",
+     "at": 0.4,
+     "until": 3.8
+    },
+    {
+     "kind": "tag",
+     "target": "neptune",
+     "text": "Neptune: farthest",
+     "style": "pin",
+     "side": "left",
+     "at": 1.6,
+     "until": 3.8
+    }
+   ],
+   "sky": "stars",
+   "skyIntensity": 0.35
+  },
+  "4": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0,0,smooth(0,1,p))",
+     "mix(0.1,0.1,smooth(0,1,p))",
+     "mix(6.34,6.023,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     -0.25,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "mercury",
+     "type": "planet",
+     "body": "mercury",
+     "position": [
+      0,
+      0.7,
+      0
+     ],
+     "spin": 12
+    },
+    {
+     "id": "venus",
+     "type": "planet",
+     "body": "venus",
+     "position": [
+      0,
+      0.1,
+      0
+     ],
+     "spin": 12
+    },
+    {
+     "id": "earth",
+     "type": "planet",
+     "body": "earth",
+     "position": [
+      0,
+      -0.55,
+      0
+     ],
+     "spin": 12
+    },
+    {
+     "id": "mars",
+     "type": "planet",
+     "body": "mars",
+     "position": [
+      0,
+      -1.12,
+      0
+     ],
+     "spin": 12
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "tag",
+     "target": "mercury",
+     "text": "Mercury",
+     "style": "pin",
+     "side": "right",
+     "at": 0.3
+    },
+    {
+     "kind": "tag",
+     "target": "venus",
+     "text": "Venus",
+     "style": "pin",
+     "side": "right",
+     "at": 0.8
+    },
+    {
+     "kind": "tag",
+     "target": "earth",
+     "text": "Earth",
+     "style": "pin",
+     "side": "right",
+     "at": 1.3
+    },
+    {
+     "kind": "tag",
+     "target": "mars",
+     "text": "Mars",
+     "style": "pin",
+     "side": "right",
+     "at": 1.8
+    },
+    {
+     "kind": "title",
+     "text": "Small and rocky",
+     "anchor": "top",
+     "at": 0.2,
+     "until": 4.4
+    }
+   ],
+   "km_per_unit": 20000,
+   "sky": "stars",
+   "skyIntensity": 0.35
+  },
+  "5": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0,0,smooth(0,1,p))",
+     "mix(-0.2,-0.2,smooth(0,1,p))",
+     "mix(34.89,33.4944,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     0.4,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "jupiter",
+     "type": "planet",
+     "body": "jupiter",
+     "position": [
+      0,
+      4.25,
+      0
+     ],
+     "spin": 12
+    },
+    {
+     "id": "saturn",
+     "type": "planet",
+     "body": "saturn",
+     "position": [
+      0,
+      0.35,
+      0
+     ],
+     "spin": 12
+    },
+    {
+     "id": "uranus",
+     "type": "planet",
+     "body": "uranus",
+     "position": [
+      0,
+      -2.75,
+      0
+     ],
+     "spin": 12
+    },
+    {
+     "id": "neptune",
+     "type": "planet",
+     "body": "neptune",
+     "position": [
+      0,
+      -4.55,
+      0
+     ],
+     "spin": 12
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "tag",
+     "target": "jupiter",
+     "text": "Jupiter",
+     "style": "pin",
+     "side": "right",
+     "at": 0.3
+    },
+    {
+     "kind": "tag",
+     "target": "saturn",
+     "text": "Saturn",
+     "style": "pin",
+     "side": "right",
+     "at": 0.8
+    },
+    {
+     "kind": "tag",
+     "target": "uranus",
+     "text": "Uranus",
+     "style": "pin",
+     "side": "right",
+     "at": 1.3
+    },
+    {
+     "kind": "tag",
+     "target": "neptune",
+     "text": "Neptune",
+     "style": "pin",
+     "side": "right",
+     "at": 1.8
+    },
+    {
+     "kind": "title",
+     "text": "The giants",
+     "anchor": "top",
+     "at": 0.2,
+     "until": 4.1
+    }
+   ],
+   "km_per_unit": 30000,
+   "sky": "stars",
+   "skyIntensity": 0.35
+  },
+  "6": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "12.0*sin(1.05+0.03*t)",
+     0.4,
+     "12.0*cos(1.05+0.03*t)"
+    ],
+    "target": [
+     0,
+     0,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "sun",
+     "type": "planet",
+     "body": "sun",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.3,
+     "spin": 4
+    },
+    {
+     "id": "sunglow",
+     "type": "glow",
+     "color": "#ffd27a",
+     "size": 2.2,
+     "position": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "sunlight",
+     "type": "light",
+     "kind": "point",
+     "intensity": 9,
+     "position": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "orb_mercury",
+     "type": "ring",
+     "inner": 0.544,
+     "outer": 0.556,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "mercury",
+     "type": "planet",
+     "body": "mercury",
+     "position": [
+      "0.55*cos(0.0+0.4*t)",
+      "0.55*sin(0.0+0.4*t)",
+      0
+     ],
+     "radius": 0.06,
+     "spin": 20
+    },
+    {
+     "id": "orb_venus",
+     "type": "ring",
+     "inner": 0.774,
+     "outer": 0.786,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "venus",
+     "type": "planet",
+     "body": "venus",
+     "position": [
+      "0.78*cos(0.9+0.3*t)",
+      "0.78*sin(0.9+0.3*t)",
+      0
+     ],
+     "radius": 0.095,
+     "spin": 20
+    },
+    {
+     "id": "orb_earth",
+     "type": "ring",
+     "inner": 1.014,
+     "outer": 1.026,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "earth",
+     "type": "planet",
+     "body": "earth",
+     "position": [
+      "1.02*cos(1.8+0.25*t)",
+      "1.02*sin(1.8+0.25*t)",
+      0
+     ],
+     "radius": 0.1,
+     "spin": 20
+    },
+    {
+     "id": "orb_mars",
+     "type": "ring",
+     "inner": 1.244,
+     "outer": 1.256,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "mars",
+     "type": "planet",
+     "body": "mars",
+     "position": [
+      "1.25*cos(2.7+0.2*t)",
+      "1.25*sin(2.7+0.2*t)",
+      0
+     ],
+     "radius": 0.075,
+     "spin": 20
+    },
+    {
+     "id": "belt",
+     "type": "particles",
+     "count": 260,
+     "x": "(1.4+0.08*hash(i*3.1))*cos(6.2832*hash(i)+0.06*t)",
+     "z": "0.03*(hash(i*7.7)-0.5)",
+     "y": "(1.4+0.08*hash(i*3.1))*sin(6.2832*hash(i)+0.06*t)",
+     "size": 0.011,
+     "color": "#7d6e5c",
+     "opacity": 0.55
+    },
+    {
+     "id": "pluto",
+     "type": "planet",
+     "body": "pluto",
+     "position": [
+      -1.618378072452201,
+      2.223365110503873,
+      0.25
+     ],
+     "radius": 0.05,
+     "spin": 10
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "tag",
+     "target": "pluto",
+     "text": "Pluto: dwarf planet",
+     "style": "pin",
+     "side": "right",
+     "at": 0.6,
+     "until": 4.4
+    },
+    {
+     "kind": "callout",
+     "text": "Asteroids and comets too",
+     "anchor": "upper",
+     "at": 4.6,
+     "until": 7.4
+    }
+   ],
+   "sky": "stars",
+   "skyIntensity": 0.35
+  },
+  "7": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "12.0*sin(1.05+0.03*t)",
+     0.4,
+     "12.0*cos(1.05+0.03*t)"
+    ],
+    "target": [
+     0,
+     0,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "sun",
+     "type": "planet",
+     "body": "sun",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.3,
+     "spin": 4
+    },
+    {
+     "id": "sunglow",
+     "type": "glow",
+     "color": "#ffd27a",
+     "size": 2.2,
+     "position": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "sunlight",
+     "type": "light",
+     "kind": "point",
+     "intensity": 9,
+     "position": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "orb_mercury",
+     "type": "ring",
+     "inner": 0.544,
+     "outer": 0.556,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "mercury",
+     "type": "planet",
+     "body": "mercury",
+     "position": [
+      "0.55*cos(0.0+0.4*t)",
+      "0.55*sin(0.0+0.4*t)",
+      0
+     ],
+     "radius": 0.06,
+     "spin": 20
+    },
+    {
+     "id": "orb_venus",
+     "type": "ring",
+     "inner": 0.774,
+     "outer": 0.786,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "venus",
+     "type": "planet",
+     "body": "venus",
+     "position": [
+      "0.78*cos(0.9+0.3*t)",
+      "0.78*sin(0.9+0.3*t)",
+      0
+     ],
+     "radius": 0.095,
+     "spin": 20
+    },
+    {
+     "id": "orb_earth",
+     "type": "ring",
+     "inner": 1.014,
+     "outer": 1.026,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "earth",
+     "type": "planet",
+     "body": "earth",
+     "position": [
+      "1.02*cos(1.8+0.25*t)",
+      "1.02*sin(1.8+0.25*t)",
+      0
+     ],
+     "radius": 0.1,
+     "spin": 20
+    },
+    {
+     "id": "orb_mars",
+     "type": "ring",
+     "inner": 1.244,
+     "outer": 1.256,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "mars",
+     "type": "planet",
+     "body": "mars",
+     "position": [
+      "1.25*cos(2.7+0.2*t)",
+      "1.25*sin(2.7+0.2*t)",
+      0
+     ],
+     "radius": 0.075,
+     "spin": 20
+    },
+    {
+     "id": "orb_jupiter",
+     "type": "ring",
+     "inner": 1.614,
+     "outer": 1.6260000000000001,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "jupiter",
+     "type": "planet",
+     "body": "jupiter",
+     "position": [
+      "1.62*cos(3.6+0.1125*t)",
+      "1.62*sin(3.6+0.1125*t)",
+      0
+     ],
+     "radius": 0.21,
+     "spin": 20
+    },
+    {
+     "id": "orb_saturn",
+     "type": "ring",
+     "inner": 1.974,
+     "outer": 1.986,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "saturn",
+     "type": "planet",
+     "body": "saturn",
+     "position": [
+      "1.98*cos(4.5+0.0875*t)",
+      "1.98*sin(4.5+0.0875*t)",
+      0
+     ],
+     "radius": 0.18,
+     "spin": 20
+    },
+    {
+     "id": "orb_uranus",
+     "type": "ring",
+     "inner": 2.274,
+     "outer": 2.2859999999999996,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "uranus",
+     "type": "planet",
+     "body": "uranus",
+     "position": [
+      "2.28*cos(5.4+0.0625*t)",
+      "2.28*sin(5.4+0.0625*t)",
+      0
+     ],
+     "radius": 0.13,
+     "spin": 20
+    },
+    {
+     "id": "orb_neptune",
+     "type": "ring",
+     "inner": 2.544,
+     "outer": 2.5559999999999996,
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "material": {
+      "color": "#8fb8ff",
+      "emissive": "#5b7fc4",
+      "emissiveIntensity": 0.6,
+      "opacity": 0.55
+     }
+    },
+    {
+     "id": "neptune",
+     "type": "planet",
+     "body": "neptune",
+     "position": [
+      "2.55*cos(6.3+0.05*t)",
+      "2.55*sin(6.3+0.05*t)",
+      0
+     ],
+     "radius": 0.13,
+     "spin": 20
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "Eight planets, one Sun",
+     "anchor": "upper",
+     "at": 0.4,
+     "until": 4.4
+    },
+    {
+     "kind": "sticker",
+     "text": "Try the quiz!",
+     "anchor": "upper",
+     "at": 4.6
+    }
+   ],
+   "sky": "stars",
+   "skyIntensity": 0.35
+  }
+ }
+}

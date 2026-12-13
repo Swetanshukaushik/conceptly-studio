@@ -1,0 +1,11 @@
+{
+ "class": 10,
+ "subject": "maths",
+ "chapter_no": 7,
+ "title": "Coordinate Geometry",
+ "title_confirmed": true,
+ "topics": [
+  "The Distance Formula",
+  "The Section Formula"
+ ]
+}

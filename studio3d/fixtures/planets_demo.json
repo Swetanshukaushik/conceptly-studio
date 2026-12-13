@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "look": "deep_space",
+ "layout": "full",
+ "fps": 30,
+ "duration": 15,
+ "scenes": [
+  {
+   "beat": 1,
+   "start": 0,
+   "end": 5,
+   "floor": false,
+   "sky": "stars",
+   "camera": {
+    "position": [
+     "mix(-0.6,0.4,smooth(0,1,p))",
+     "0.6",
+     "mix(10.5,9.4,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     0,
+     0
+    ],
+    "fov": 32
+   },
+   "objects": [
+    {
+     "id": "earth",
+     "type": "planet",
+     "body": "earth",
+     "radius": 1.35,
+     "spin": 6,
+     "longitude": 78
+    }
+   ]
+  },
+  {
+   "beat": 2,
+   "start": 5,
+   "end": 10,
+   "floor": false,
+   "sky": "stars",
+   "camera": {
+    "position": [
+     "mix(-1.2,1.2,smooth(0,1,p))",
+     "2.6",
+     "mix(13,12,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     0,
+     0
+    ],
+    "fov": 32
+   },
+   "objects": [
+    {
+     "id": "saturn",
+     "type": "planet",
+     "body": "saturn",
+     "radius": 0.9,
+     "spin": 15
+    }
+   ]
+  },
+  {
+   "beat": 3,
+   "start": 10,
+   "end": 15,
+   "floor": false,
+   "sky": "stars",
+   "km_per_unit": 40000,
+   "camera": {
+    "position": [
+     "mix(0.4,0,smooth(0,1,p))",
+     "0.6",
+     "mix(12.5,11.5,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     0.3,
+     0
+    ],
+    "fov": 32
+   },
+   "objects": [
+    {
+     "id": "jupiter",
+     "type": "planet",
+     "body": "jupiter",
+     "position": [
+      0,
+      1.6,
+      0
+     ]
+    },
+    {
+     "id": "earth",
+     "type": "planet",
+     "body": "earth",
+     "position": [
+      0,
+      -1.4,
+      0
+     ],
+     "longitude": 78
+    }
+   ]
+  }
+ ],
+ "captions": []
+}

@@ -57,3 +57,14 @@ export function makeVoice(words, cfg = {}) {
     return floor + (1 - floor) * Math.pow(Math.abs(Math.sin(Math.PI * u * syl)), sharp) * vary * env;
   };
 }
+
+// Sub-frame times for one output frame (motion blur): a trailing shutter of `shutter` frames that ends exactly at T,
+// clamped inside [start, end) so no sample crosses into another scene.
+export function shutterTimes(T, samples, shutter, fps, start, end) {
+  if (!(samples > 1) || !(shutter > 0) || !(fps > 0)) return [T];
+  const span = shutter / fps, lo = Math.max(start, T - span), out = [];
+  for (let k = 0; k < samples; k++) out.push(Math.min(end - 1e-4, lo + (T - lo) * ((k + 1) / samples)));
+  return out;
+}
+
+export function smooth01(x) { const u = Math.max(0, Math.min(1, x)); return u * u * (3 - 2 * u); }

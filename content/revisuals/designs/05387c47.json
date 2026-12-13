@@ -1,0 +1,3673 @@
+{
+ "title": "Why A Cold Glass Gets Wet",
+ "look": "lab_photoreal",
+ "layout": "full",
+ "narrator": false,
+ "scenes": {
+  "1": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0.3,0.2,smooth(0,1,p))",
+     "mix(1.5,1.4,smooth(0,1,p))",
+     "mix(10.9,9.81,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     1.0,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "table",
+     "type": "box",
+     "size": [
+      20,
+      0.1,
+      20
+     ],
+     "bevel": 0,
+     "position": [
+      0,
+      -0.05,
+      0
+     ],
+     "material": {
+      "texture": "concrete",
+      "tile": 2.0,
+      "color": "#7d8590"
+     }
+    },
+    {
+     "id": "glass",
+     "type": "cylinder",
+     "radius": 0.9,
+     "height": 2.0,
+     "openEnded": true,
+     "position": [
+      0,
+      1.0,
+      0
+     ],
+     "material": {
+      "preset": "glass",
+      "doubleSided": true
+     }
+    },
+    {
+     "id": "glassbase",
+     "type": "cylinder",
+     "radius": 0.9,
+     "height": 0.05,
+     "position": [
+      0,
+      0.025,
+      0
+     ],
+     "material": {
+      "preset": "glass"
+     }
+    },
+    {
+     "id": "water",
+     "type": "cylinder",
+     "radius": 0.86,
+     "height": 1.5,
+     "position": [
+      0,
+      0.8,
+      0
+     ],
+     "material": "water"
+    },
+    {
+     "id": "cube1",
+     "type": "box",
+     "size": [
+      0.35,
+      0.35,
+      0.35
+     ],
+     "position": [
+      0.2,
+      1.45,
+      0.1
+     ],
+     "rotation": [
+      20,
+      30,
+      0
+     ],
+     "material": {
+      "preset": "glass",
+      "color": "#e3f4ff"
+     }
+    },
+    {
+     "id": "cube2",
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.3
+     ],
+     "position": [
+      -0.25,
+      1.4,
+      -0.15
+     ],
+     "rotation": [
+      10,
+      60,
+      20
+     ],
+     "material": {
+      "preset": "glass",
+      "color": "#e3f4ff"
+     }
+    },
+    {
+     "id": "d0",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.00)*(1)*smooth(0.00,0.08,smooth(0.5,5.5,t))",
+     "position": [
+      "0.920",
+      "0.71-(0)*0.00",
+      "0.000"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d1",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.41)*(1)*smooth(0.51,0.59,smooth(0.5,5.5,t))",
+     "position": [
+      "-0.678",
+      "0.35-(0)*0.19",
+      "-0.621"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d2",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.83)*(1)*smooth(0.13,0.21,smooth(0.5,5.5,t))",
+     "position": [
+      "0.080",
+      "1.48-(0)*0.39",
+      "0.916"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d3",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.24)*(1)*smooth(0.64,0.72,smooth(0.5,5.5,t))",
+     "position": [
+      "0.560",
+      "1.11-(0)*0.58",
+      "-0.730"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d4",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.66)*(1)*smooth(0.25,0.33,smooth(0.5,5.5,t))",
+     "position": [
+      "-0.906",
+      "0.74-(0)*0.18",
+      "0.160"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d5",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.07)*(1)*smooth(0.76,0.84,smooth(0.5,5.5,t))",
+     "position": [
+      "0.776",
+      "0.38-(0)*0.37",
+      "0.494"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d6",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.49)*(1)*smooth(0.38,0.46,smooth(0.5,5.5,t))",
+     "position": [
+      "-0.239",
+      "1.51-(0)*0.57",
+      "-0.888"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d7",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.90)*(1)*smooth(0.89,0.97,smooth(0.5,5.5,t))",
+     "position": [
+      "-0.424",
+      "1.14-(0)*0.16",
+      "0.816"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d8",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.31)*(1)*smooth(0.50,0.58,smooth(0.5,5.5,t))",
+     "position": [
+      "0.864",
+      "0.77-(0)*0.36",
+      "-0.316"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d9",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.73)*(1)*smooth(0.12,0.20,smooth(0.5,5.5,t))",
+     "position": [
+      "-0.850",
+      "0.41-(0)*0.55",
+      "-0.351"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d10",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.14)*(1)*smooth(0.63,0.71,smooth(0.5,5.5,t))",
+     "position": [
+      "0.390",
+      "1.54-(0)*0.15",
+      "0.833"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d11",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.56)*(1)*smooth(0.24,0.32,smooth(0.5,5.5,t))",
+     "position": [
+      "0.275",
+      "1.17-(0)*0.34",
+      "-0.878"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d12",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.97)*(1)*smooth(0.75,0.83,smooth(0.5,5.5,t))",
+     "position": [
+      "-0.796",
+      "0.80-(0)*0.54",
+      "0.461"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d13",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.38)*(1)*smooth(0.37,0.45,smooth(0.5,5.5,t))",
+     "position": [
+      "0.899",
+      "0.44-(0)*0.13",
+      "0.198"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d14",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.80)*(1)*smooth(0.88,0.96,smooth(0.5,5.5,t))",
+     "position": [
+      "-0.529",
+      "1.57-(0)*0.33",
+      "-0.753"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d15",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.21)*(1)*smooth(0.49,0.57,smooth(0.5,5.5,t))",
+     "position": [
+      "-0.118",
+      "1.20-(0)*0.52",
+      "0.912"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d16",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.63)*(1)*smooth(0.11,0.19,smooth(0.5,5.5,t))",
+     "position": [
+      "0.703",
+      "0.83-(0)*0.12",
+      "-0.593"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d17",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.04)*(1)*smooth(0.62,0.70,smooth(0.5,5.5,t))",
+     "position": [
+      "-0.919",
+      "0.46-(0)*0.31",
+      "-0.038"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d18",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.46)*(1)*smooth(0.23,0.31,smooth(0.5,5.5,t))",
+     "position": [
+      "0.652",
+      "1.60-(0)*0.51",
+      "0.649"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d19",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.87)*(1)*smooth(0.74,0.82,smooth(0.5,5.5,t))",
+     "position": [
+      "-0.042",
+      "1.23-(0)*0.10",
+      "-0.919"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d20",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.28)*(1)*smooth(0.36,0.44,smooth(0.5,5.5,t))",
+     "position": [
+      "-0.589",
+      "0.86-(0)*0.30",
+      "0.706"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d21",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.70)*(1)*smooth(0.87,0.95,smooth(0.5,5.5,t))",
+     "position": [
+      "0.912",
+      "0.49-(0)*0.49",
+      "-0.123"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d22",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.11)*(1)*smooth(0.48,0.56,smooth(0.5,5.5,t))",
+     "position": [
+      "-0.755",
+      "1.63-(0)*0.09",
+      "-0.525"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d23",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.53)*(1)*smooth(0.09,0.17,smooth(0.5,5.5,t))",
+     "position": [
+      "0.202",
+      "1.26-(0)*0.28",
+      "0.898"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d24",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.94)*(1)*smooth(0.61,0.69,smooth(0.5,5.5,t))",
+     "position": [
+      "0.457",
+      "0.89-(0)*0.48",
+      "-0.798"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d25",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.36)*(1)*smooth(0.22,0.30,smooth(0.5,5.5,t))",
+     "position": [
+      "-0.876",
+      "0.52-(0)*0.07",
+      "0.280"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d26",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.77)*(1)*smooth(0.73,0.81,smooth(0.5,5.5,t))",
+     "position": [
+      "0.835",
+      "1.66-(0)*0.27",
+      "0.386"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d27",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.18)*(1)*smooth(0.35,0.43,smooth(0.5,5.5,t))",
+     "position": [
+      "-0.355",
+      "1.29-(0)*0.46",
+      "-0.849"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d28",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.60)*(1)*smooth(0.86,0.94,smooth(0.5,5.5,t))",
+     "position": [
+      "-0.311",
+      "0.92-(0)*0.05",
+      "0.866"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d29",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.01)*(1)*smooth(0.47,0.55,smooth(0.5,5.5,t))",
+     "position": [
+      "0.814",
+      "0.55-(0)*0.25",
+      "-0.428"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d30",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.43)*(1)*smooth(0.08,0.16,smooth(0.5,5.5,t))",
+     "position": [
+      "-0.890",
+      "1.68-(0)*0.44",
+      "-0.235"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d31",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.84)*(1)*smooth(0.60,0.68,smooth(0.5,5.5,t))",
+     "position": [
+      "0.498",
+      "1.32-(0)*0.04",
+      "0.774"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d32",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.25)*(1)*smooth(0.21,0.29,smooth(0.5,5.5,t))",
+     "position": [
+      "0.156",
+      "0.95-(0)*0.23",
+      "-0.907"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d33",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.67)*(1)*smooth(0.72,0.80,smooth(0.5,5.5,t))",
+     "position": [
+      "-0.727",
+      "0.58-(0)*0.43",
+      "0.563"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d34",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.08)*(1)*smooth(0.34,0.42,smooth(0.5,5.5,t))",
+     "position": [
+      "0.917",
+      "1.71-(0)*0.02",
+      "0.076"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d35",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.50)*(1)*smooth(0.85,0.93,smooth(0.5,5.5,t))",
+     "position": [
+      "-0.625",
+      "1.35-(0)*0.22",
+      "-0.675"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d36",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.91)*(1)*smooth(0.46,0.54,smooth(0.5,5.5,t))",
+     "position": [
+      "0.004",
+      "0.98-(0)*0.41",
+      "0.920"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d37",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.33)*(1)*smooth(0.07,0.15,smooth(0.5,5.5,t))",
+     "position": [
+      "0.618",
+      "0.61-(0)*0.01",
+      "-0.681"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d38",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.74)*(1)*smooth(0.59,0.67,smooth(0.5,5.5,t))",
+     "position": [
+      "-0.916",
+      "1.74-(0)*0.20",
+      "0.085"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d39",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.15)*(1)*smooth(0.20,0.28,smooth(0.5,5.5,t))",
+     "position": [
+      "0.733",
+      "1.38-(0)*0.40",
+      "0.556"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d40",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.57)*(1)*smooth(0.71,0.79,smooth(0.5,5.5,t))",
+     "position": [
+      "-0.165",
+      "1.01-(0)*0.59",
+      "-0.905"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d41",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.98)*(1)*smooth(0.33,0.41,smooth(0.5,5.5,t))",
+     "position": [
+      "-0.490",
+      "0.64-(0)*0.19",
+      "0.779"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d42",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.40)*(1)*smooth(0.84,0.92,smooth(0.5,5.5,t))",
+     "position": [
+      "0.887",
+      "0.27-(0)*0.38",
+      "-0.243"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d43",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.81)*(1)*smooth(0.45,0.53,smooth(0.5,5.5,t))",
+     "position": [
+      "-0.819",
+      "1.40-(0)*0.58",
+      "-0.420"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d44",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.22)*(1)*smooth(0.06,0.14,smooth(0.5,5.5,t))",
+     "position": [
+      "0.320",
+      "1.04-(0)*0.17",
+      "0.863"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d45",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.64)*(1)*smooth(0.58,0.66,smooth(0.5,5.5,t))",
+     "position": [
+      "0.347",
+      "0.67-(0)*0.37",
+      "-0.852"
+     ],
+     "material": "water"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "title",
+     "text": "Why A Cold Glass Gets Wet",
+     "anchor": "top",
+     "at": 0.2,
+     "until": 5.8
+    }
+   ],
+   "look": "lab_photoreal"
+  },
+  "2": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0.3,0.2,smooth(0,1,p))",
+     "mix(1.5,1.4,smooth(0,1,p))",
+     "mix(10.9,9.81,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     1.0,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "table",
+     "type": "box",
+     "size": [
+      20,
+      0.1,
+      20
+     ],
+     "bevel": 0,
+     "position": [
+      0,
+      -0.05,
+      0
+     ],
+     "material": {
+      "texture": "concrete",
+      "tile": 2.0,
+      "color": "#7d8590"
+     }
+    },
+    {
+     "id": "glass",
+     "type": "cylinder",
+     "radius": 0.9,
+     "height": 2.0,
+     "openEnded": true,
+     "position": [
+      0,
+      1.0,
+      0
+     ],
+     "material": {
+      "preset": "glass",
+      "doubleSided": true
+     }
+    },
+    {
+     "id": "glassbase",
+     "type": "cylinder",
+     "radius": 0.9,
+     "height": 0.05,
+     "position": [
+      0,
+      0.025,
+      0
+     ],
+     "material": {
+      "preset": "glass"
+     }
+    },
+    {
+     "id": "water",
+     "type": "cylinder",
+     "radius": 0.86,
+     "height": 1.5,
+     "position": [
+      0,
+      0.8,
+      0
+     ],
+     "material": "water"
+    },
+    {
+     "id": "cube1",
+     "type": "box",
+     "size": [
+      0.35,
+      0.35,
+      0.35
+     ],
+     "position": [
+      0.2,
+      1.45,
+      0.1
+     ],
+     "rotation": [
+      20,
+      30,
+      0
+     ],
+     "material": {
+      "preset": "glass",
+      "color": "#e3f4ff"
+     }
+    },
+    {
+     "id": "cube2",
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.3
+     ],
+     "position": [
+      -0.25,
+      1.4,
+      -0.15
+     ],
+     "rotation": [
+      10,
+      60,
+      20
+     ],
+     "material": {
+      "preset": "glass",
+      "color": "#e3f4ff"
+     }
+    },
+    {
+     "id": "v0",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.3,
+     "rotation": [
+      0,
+      "t*60",
+      0
+     ],
+     "position": [
+      "(-1.42)*(1-0.58*(0))",
+      "0.62+0.08*sin(2*t+0)",
+      "-0.30"
+     ]
+    },
+    {
+     "id": "v1",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.3,
+     "rotation": [
+      0,
+      "t*80",
+      0
+     ],
+     "position": [
+      "(1.65)*(1-0.58*(0))",
+      "1.15+0.08*sin(2*t+1)",
+      "0.00"
+     ]
+    },
+    {
+     "id": "v2",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.3,
+     "rotation": [
+      0,
+      "t*100",
+      0
+     ],
+     "position": [
+      "(-1.88)*(1-0.58*(0))",
+      "1.68+0.08*sin(2*t+2)",
+      "0.31"
+     ]
+    },
+    {
+     "id": "v3",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.3,
+     "rotation": [
+      0,
+      "t*60",
+      0
+     ],
+     "position": [
+      "(1.51)*(1-0.58*(0))",
+      "0.82+0.08*sin(2*t+3)",
+      "-0.19"
+     ]
+    },
+    {
+     "id": "v4",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.3,
+     "rotation": [
+      0,
+      "t*80",
+      0
+     ],
+     "position": [
+      "(-1.74)*(1-0.58*(0))",
+      "1.35+0.08*sin(2*t+4)",
+      "0.12"
+     ]
+    },
+    {
+     "id": "v5",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.3,
+     "rotation": [
+      0,
+      "t*100",
+      0
+     ],
+     "position": [
+      "(1.97)*(1-0.58*(0))",
+      "1.89+0.08*sin(2*t+5)",
+      "-0.38"
+     ]
+    },
+    {
+     "id": "v6",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.3,
+     "rotation": [
+      0,
+      "t*60",
+      0
+     ],
+     "position": [
+      "(-1.60)*(1-0.58*(0))",
+      "1.02+0.08*sin(2*t+6)",
+      "-0.07"
+     ]
+    },
+    {
+     "id": "v7",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.3,
+     "rotation": [
+      0,
+      "t*80",
+      0
+     ],
+     "position": [
+      "(1.83)*(1-0.58*(0))",
+      "1.55+0.08*sin(2*t+7)",
+      "0.24"
+     ]
+    },
+    {
+     "id": "v8",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.3,
+     "rotation": [
+      0,
+      "t*100",
+      0
+     ],
+     "position": [
+      "(-1.46)*(1-0.58*(0))",
+      "0.69+0.08*sin(2*t+8)",
+      "-0.26"
+     ]
+    },
+    {
+     "id": "v9",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.3,
+     "rotation": [
+      0,
+      "t*60",
+      0
+     ],
+     "position": [
+      "(1.68)*(1-0.58*(0))",
+      "1.22+0.08*sin(2*t+9)",
+      "0.05"
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "Air holds invisible water vapour",
+     "anchor": "upper",
+     "at": 0.4,
+     "until": 4.4
+    }
+   ],
+   "look": "lab_photoreal"
+  },
+  "3": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0.3,0.2,smooth(0,1,p))",
+     "mix(1.5,1.4,smooth(0,1,p))",
+     "mix(10.9,9.81,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     1.0,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "table",
+     "type": "box",
+     "size": [
+      20,
+      0.1,
+      20
+     ],
+     "bevel": 0,
+     "position": [
+      0,
+      -0.05,
+      0
+     ],
+     "material": {
+      "texture": "concrete",
+      "tile": 2.0,
+      "color": "#7d8590"
+     }
+    },
+    {
+     "id": "glass",
+     "type": "cylinder",
+     "radius": 0.9,
+     "height": 2.0,
+     "openEnded": true,
+     "position": [
+      0,
+      1.0,
+      0
+     ],
+     "material": {
+      "preset": "glass",
+      "doubleSided": true
+     }
+    },
+    {
+     "id": "glassbase",
+     "type": "cylinder",
+     "radius": 0.9,
+     "height": 0.05,
+     "position": [
+      0,
+      0.025,
+      0
+     ],
+     "material": {
+      "preset": "glass"
+     }
+    },
+    {
+     "id": "water",
+     "type": "cylinder",
+     "radius": 0.86,
+     "height": 1.5,
+     "position": [
+      0,
+      0.8,
+      0
+     ],
+     "material": "water"
+    },
+    {
+     "id": "cube1",
+     "type": "box",
+     "size": [
+      0.35,
+      0.35,
+      0.35
+     ],
+     "position": [
+      0.2,
+      1.45,
+      0.1
+     ],
+     "rotation": [
+      20,
+      30,
+      0
+     ],
+     "material": {
+      "preset": "glass",
+      "color": "#e3f4ff"
+     }
+    },
+    {
+     "id": "cube2",
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.3
+     ],
+     "position": [
+      -0.25,
+      1.4,
+      -0.15
+     ],
+     "rotation": [
+      10,
+      60,
+      20
+     ],
+     "material": {
+      "preset": "glass",
+      "color": "#e3f4ff"
+     }
+    },
+    {
+     "id": "v0",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.3,
+     "rotation": [
+      0,
+      "t*60",
+      0
+     ],
+     "position": [
+      "(-1.42)*(1-0.58*(smooth(0.3,4.5,t)))",
+      "0.62+0.08*sin(2*t+0)",
+      "-0.30"
+     ]
+    },
+    {
+     "id": "v1",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.3,
+     "rotation": [
+      0,
+      "t*80",
+      0
+     ],
+     "position": [
+      "(1.65)*(1-0.58*(smooth(0.3,4.5,t)))",
+      "1.15+0.08*sin(2*t+1)",
+      "0.00"
+     ]
+    },
+    {
+     "id": "v2",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.3,
+     "rotation": [
+      0,
+      "t*100",
+      0
+     ],
+     "position": [
+      "(-1.88)*(1-0.58*(smooth(0.3,4.5,t)))",
+      "1.68+0.08*sin(2*t+2)",
+      "0.31"
+     ]
+    },
+    {
+     "id": "v3",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.3,
+     "rotation": [
+      0,
+      "t*60",
+      0
+     ],
+     "position": [
+      "(1.51)*(1-0.58*(smooth(0.3,4.5,t)))",
+      "0.82+0.08*sin(2*t+3)",
+      "-0.19"
+     ]
+    },
+    {
+     "id": "v4",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.3,
+     "rotation": [
+      0,
+      "t*80",
+      0
+     ],
+     "position": [
+      "(-1.74)*(1-0.58*(smooth(0.3,4.5,t)))",
+      "1.35+0.08*sin(2*t+4)",
+      "0.12"
+     ]
+    },
+    {
+     "id": "v5",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.3,
+     "rotation": [
+      0,
+      "t*100",
+      0
+     ],
+     "position": [
+      "(1.97)*(1-0.58*(smooth(0.3,4.5,t)))",
+      "1.89+0.08*sin(2*t+5)",
+      "-0.38"
+     ]
+    },
+    {
+     "id": "v6",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.3,
+     "rotation": [
+      0,
+      "t*60",
+      0
+     ],
+     "position": [
+      "(-1.60)*(1-0.58*(smooth(0.3,4.5,t)))",
+      "1.02+0.08*sin(2*t+6)",
+      "-0.07"
+     ]
+    },
+    {
+     "id": "v7",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.3,
+     "rotation": [
+      0,
+      "t*80",
+      0
+     ],
+     "position": [
+      "(1.83)*(1-0.58*(smooth(0.3,4.5,t)))",
+      "1.55+0.08*sin(2*t+7)",
+      "0.24"
+     ]
+    },
+    {
+     "id": "v8",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.3,
+     "rotation": [
+      0,
+      "t*100",
+      0
+     ],
+     "position": [
+      "(-1.46)*(1-0.58*(smooth(0.3,4.5,t)))",
+      "0.69+0.08*sin(2*t+8)",
+      "-0.26"
+     ]
+    },
+    {
+     "id": "v9",
+     "type": "molecule",
+     "molecule": "water",
+     "size": 0.3,
+     "rotation": [
+      0,
+      "t*60",
+      0
+     ],
+     "position": [
+      "(1.68)*(1-0.58*(smooth(0.3,4.5,t)))",
+      "1.22+0.08*sin(2*t+9)",
+      "0.05"
+     ]
+    },
+    {
+     "id": "d0",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.00)*(1)*smooth(0.00,0.08,smooth(3.5,6.6,t))",
+     "position": [
+      "0.920",
+      "0.71-(0)*0.00",
+      "0.000"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d1",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.41)*(1)*smooth(0.51,0.59,smooth(3.5,6.6,t))",
+     "position": [
+      "-0.678",
+      "0.35-(0)*0.19",
+      "-0.621"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d2",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.83)*(1)*smooth(0.13,0.21,smooth(3.5,6.6,t))",
+     "position": [
+      "0.080",
+      "1.48-(0)*0.39",
+      "0.916"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d3",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.24)*(1)*smooth(0.64,0.72,smooth(3.5,6.6,t))",
+     "position": [
+      "0.560",
+      "1.11-(0)*0.58",
+      "-0.730"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d4",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.66)*(1)*smooth(0.25,0.33,smooth(3.5,6.6,t))",
+     "position": [
+      "-0.906",
+      "0.74-(0)*0.18",
+      "0.160"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d5",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.07)*(1)*smooth(0.76,0.84,smooth(3.5,6.6,t))",
+     "position": [
+      "0.776",
+      "0.38-(0)*0.37",
+      "0.494"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d6",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.49)*(1)*smooth(0.38,0.46,smooth(3.5,6.6,t))",
+     "position": [
+      "-0.239",
+      "1.51-(0)*0.57",
+      "-0.888"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d7",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.90)*(1)*smooth(0.89,0.97,smooth(3.5,6.6,t))",
+     "position": [
+      "-0.424",
+      "1.14-(0)*0.16",
+      "0.816"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d8",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.31)*(1)*smooth(0.50,0.58,smooth(3.5,6.6,t))",
+     "position": [
+      "0.864",
+      "0.77-(0)*0.36",
+      "-0.316"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d9",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.73)*(1)*smooth(0.12,0.20,smooth(3.5,6.6,t))",
+     "position": [
+      "-0.850",
+      "0.41-(0)*0.55",
+      "-0.351"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d10",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.14)*(1)*smooth(0.63,0.71,smooth(3.5,6.6,t))",
+     "position": [
+      "0.390",
+      "1.54-(0)*0.15",
+      "0.833"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d11",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.56)*(1)*smooth(0.24,0.32,smooth(3.5,6.6,t))",
+     "position": [
+      "0.275",
+      "1.17-(0)*0.34",
+      "-0.878"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d12",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.97)*(1)*smooth(0.75,0.83,smooth(3.5,6.6,t))",
+     "position": [
+      "-0.796",
+      "0.80-(0)*0.54",
+      "0.461"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d13",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.38)*(1)*smooth(0.37,0.45,smooth(3.5,6.6,t))",
+     "position": [
+      "0.899",
+      "0.44-(0)*0.13",
+      "0.198"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d14",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.80)*(1)*smooth(0.88,0.96,smooth(3.5,6.6,t))",
+     "position": [
+      "-0.529",
+      "1.57-(0)*0.33",
+      "-0.753"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d15",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.21)*(1)*smooth(0.49,0.57,smooth(3.5,6.6,t))",
+     "position": [
+      "-0.118",
+      "1.20-(0)*0.52",
+      "0.912"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d16",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.63)*(1)*smooth(0.11,0.19,smooth(3.5,6.6,t))",
+     "position": [
+      "0.703",
+      "0.83-(0)*0.12",
+      "-0.593"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d17",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.04)*(1)*smooth(0.62,0.70,smooth(3.5,6.6,t))",
+     "position": [
+      "-0.919",
+      "0.46-(0)*0.31",
+      "-0.038"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d18",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.46)*(1)*smooth(0.23,0.31,smooth(3.5,6.6,t))",
+     "position": [
+      "0.652",
+      "1.60-(0)*0.51",
+      "0.649"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d19",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.87)*(1)*smooth(0.74,0.82,smooth(3.5,6.6,t))",
+     "position": [
+      "-0.042",
+      "1.23-(0)*0.10",
+      "-0.919"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d20",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.28)*(1)*smooth(0.36,0.44,smooth(3.5,6.6,t))",
+     "position": [
+      "-0.589",
+      "0.86-(0)*0.30",
+      "0.706"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d21",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.70)*(1)*smooth(0.87,0.95,smooth(3.5,6.6,t))",
+     "position": [
+      "0.912",
+      "0.49-(0)*0.49",
+      "-0.123"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d22",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.11)*(1)*smooth(0.48,0.56,smooth(3.5,6.6,t))",
+     "position": [
+      "-0.755",
+      "1.63-(0)*0.09",
+      "-0.525"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d23",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.53)*(1)*smooth(0.09,0.17,smooth(3.5,6.6,t))",
+     "position": [
+      "0.202",
+      "1.26-(0)*0.28",
+      "0.898"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d24",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.94)*(1)*smooth(0.61,0.69,smooth(3.5,6.6,t))",
+     "position": [
+      "0.457",
+      "0.89-(0)*0.48",
+      "-0.798"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d25",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.36)*(1)*smooth(0.22,0.30,smooth(3.5,6.6,t))",
+     "position": [
+      "-0.876",
+      "0.52-(0)*0.07",
+      "0.280"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d26",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.77)*(1)*smooth(0.73,0.81,smooth(3.5,6.6,t))",
+     "position": [
+      "0.835",
+      "1.66-(0)*0.27",
+      "0.386"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d27",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.18)*(1)*smooth(0.35,0.43,smooth(3.5,6.6,t))",
+     "position": [
+      "-0.355",
+      "1.29-(0)*0.46",
+      "-0.849"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d28",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.60)*(1)*smooth(0.86,0.94,smooth(3.5,6.6,t))",
+     "position": [
+      "-0.311",
+      "0.92-(0)*0.05",
+      "0.866"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d29",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.01)*(1)*smooth(0.47,0.55,smooth(3.5,6.6,t))",
+     "position": [
+      "0.814",
+      "0.55-(0)*0.25",
+      "-0.428"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d30",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.43)*(1)*smooth(0.08,0.16,smooth(3.5,6.6,t))",
+     "position": [
+      "-0.890",
+      "1.68-(0)*0.44",
+      "-0.235"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d31",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.84)*(1)*smooth(0.60,0.68,smooth(3.5,6.6,t))",
+     "position": [
+      "0.498",
+      "1.32-(0)*0.04",
+      "0.774"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d32",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.25)*(1)*smooth(0.21,0.29,smooth(3.5,6.6,t))",
+     "position": [
+      "0.156",
+      "0.95-(0)*0.23",
+      "-0.907"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d33",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.67)*(1)*smooth(0.72,0.80,smooth(3.5,6.6,t))",
+     "position": [
+      "-0.727",
+      "0.58-(0)*0.43",
+      "0.563"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d34",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.08)*(1)*smooth(0.34,0.42,smooth(3.5,6.6,t))",
+     "position": [
+      "0.917",
+      "1.71-(0)*0.02",
+      "0.076"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d35",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.50)*(1)*smooth(0.85,0.93,smooth(3.5,6.6,t))",
+     "position": [
+      "-0.625",
+      "1.35-(0)*0.22",
+      "-0.675"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d36",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.91)*(1)*smooth(0.46,0.54,smooth(3.5,6.6,t))",
+     "position": [
+      "0.004",
+      "0.98-(0)*0.41",
+      "0.920"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d37",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.33)*(1)*smooth(0.07,0.15,smooth(3.5,6.6,t))",
+     "position": [
+      "0.618",
+      "0.61-(0)*0.01",
+      "-0.681"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d38",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.74)*(1)*smooth(0.59,0.67,smooth(3.5,6.6,t))",
+     "position": [
+      "-0.916",
+      "1.74-(0)*0.20",
+      "0.085"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d39",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.15)*(1)*smooth(0.20,0.28,smooth(3.5,6.6,t))",
+     "position": [
+      "0.733",
+      "1.38-(0)*0.40",
+      "0.556"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d40",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.57)*(1)*smooth(0.71,0.79,smooth(3.5,6.6,t))",
+     "position": [
+      "-0.165",
+      "1.01-(0)*0.59",
+      "-0.905"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d41",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.98)*(1)*smooth(0.33,0.41,smooth(3.5,6.6,t))",
+     "position": [
+      "-0.490",
+      "0.64-(0)*0.19",
+      "0.779"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d42",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.40)*(1)*smooth(0.84,0.92,smooth(3.5,6.6,t))",
+     "position": [
+      "0.887",
+      "0.27-(0)*0.38",
+      "-0.243"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d43",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.81)*(1)*smooth(0.45,0.53,smooth(3.5,6.6,t))",
+     "position": [
+      "-0.819",
+      "1.40-(0)*0.58",
+      "-0.420"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d44",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.22)*(1)*smooth(0.06,0.14,smooth(3.5,6.6,t))",
+     "position": [
+      "0.320",
+      "1.04-(0)*0.17",
+      "0.863"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d45",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.64)*(1)*smooth(0.58,0.66,smooth(3.5,6.6,t))",
+     "position": [
+      "0.347",
+      "0.67-(0)*0.37",
+      "-0.852"
+     ],
+     "material": "water"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "On the cold glass it cools into drops",
+     "anchor": "upper",
+     "at": 0.4,
+     "until": 6.6
+    }
+   ],
+   "look": "lab_photoreal"
+  },
+  "4": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0.3,0.2,smooth(0,1,p))",
+     "mix(1.5,1.4,smooth(0,1,p))",
+     "mix(10.9,9.81,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     1.0,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "table",
+     "type": "box",
+     "size": [
+      20,
+      0.1,
+      20
+     ],
+     "bevel": 0,
+     "position": [
+      0,
+      -0.05,
+      0
+     ],
+     "material": {
+      "texture": "concrete",
+      "tile": 2.0,
+      "color": "#7d8590"
+     }
+    },
+    {
+     "id": "glass",
+     "type": "cylinder",
+     "radius": 0.9,
+     "height": 2.0,
+     "openEnded": true,
+     "position": [
+      0,
+      1.0,
+      0
+     ],
+     "material": {
+      "preset": "glass",
+      "doubleSided": true
+     }
+    },
+    {
+     "id": "glassbase",
+     "type": "cylinder",
+     "radius": 0.9,
+     "height": 0.05,
+     "position": [
+      0,
+      0.025,
+      0
+     ],
+     "material": {
+      "preset": "glass"
+     }
+    },
+    {
+     "id": "water",
+     "type": "cylinder",
+     "radius": 0.86,
+     "height": 1.5,
+     "position": [
+      0,
+      0.8,
+      0
+     ],
+     "material": "water"
+    },
+    {
+     "id": "cube1",
+     "type": "box",
+     "size": [
+      0.35,
+      0.35,
+      0.35
+     ],
+     "position": [
+      0.2,
+      1.45,
+      0.1
+     ],
+     "rotation": [
+      20,
+      30,
+      0
+     ],
+     "material": {
+      "preset": "glass",
+      "color": "#e3f4ff"
+     }
+    },
+    {
+     "id": "cube2",
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.3
+     ],
+     "position": [
+      -0.25,
+      1.4,
+      -0.15
+     ],
+     "rotation": [
+      10,
+      60,
+      20
+     ],
+     "material": {
+      "preset": "glass",
+      "color": "#e3f4ff"
+     }
+    },
+    {
+     "id": "d0",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.00)*(1+0.8*smooth(0.5,4,t))*smooth(0.00,0.08,1)",
+     "position": [
+      "0.920",
+      "0.71-(smooth(3.5,7.4,t))*0.00",
+      "0.000"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d1",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.41)*(1+0.8*smooth(0.5,4,t))*smooth(0.51,0.59,1)",
+     "position": [
+      "-0.678",
+      "0.35-(smooth(3.5,7.4,t))*0.19",
+      "-0.621"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d2",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.83)*(1+0.8*smooth(0.5,4,t))*smooth(0.13,0.21,1)",
+     "position": [
+      "0.080",
+      "1.48-(smooth(3.5,7.4,t))*0.39",
+      "0.916"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d3",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.24)*(1+0.8*smooth(0.5,4,t))*smooth(0.64,0.72,1)",
+     "position": [
+      "0.560",
+      "1.11-(smooth(3.5,7.4,t))*0.58",
+      "-0.730"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d4",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.66)*(1+0.8*smooth(0.5,4,t))*smooth(0.25,0.33,1)",
+     "position": [
+      "-0.906",
+      "0.74-(smooth(3.5,7.4,t))*0.18",
+      "0.160"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d5",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.07)*(1+0.8*smooth(0.5,4,t))*smooth(0.76,0.84,1)",
+     "position": [
+      "0.776",
+      "0.38-(smooth(3.5,7.4,t))*0.37",
+      "0.494"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d6",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.49)*(1+0.8*smooth(0.5,4,t))*smooth(0.38,0.46,1)",
+     "position": [
+      "-0.239",
+      "1.51-(smooth(3.5,7.4,t))*0.57",
+      "-0.888"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d7",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.90)*(1+0.8*smooth(0.5,4,t))*smooth(0.89,0.97,1)",
+     "position": [
+      "-0.424",
+      "1.14-(smooth(3.5,7.4,t))*0.16",
+      "0.816"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d8",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.31)*(1+0.8*smooth(0.5,4,t))*smooth(0.50,0.58,1)",
+     "position": [
+      "0.864",
+      "0.77-(smooth(3.5,7.4,t))*0.36",
+      "-0.316"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d9",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.73)*(1+0.8*smooth(0.5,4,t))*smooth(0.12,0.20,1)",
+     "position": [
+      "-0.850",
+      "0.41-(smooth(3.5,7.4,t))*0.55",
+      "-0.351"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d10",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.14)*(1+0.8*smooth(0.5,4,t))*smooth(0.63,0.71,1)",
+     "position": [
+      "0.390",
+      "1.54-(smooth(3.5,7.4,t))*0.15",
+      "0.833"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d11",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.56)*(1+0.8*smooth(0.5,4,t))*smooth(0.24,0.32,1)",
+     "position": [
+      "0.275",
+      "1.17-(smooth(3.5,7.4,t))*0.34",
+      "-0.878"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d12",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.97)*(1+0.8*smooth(0.5,4,t))*smooth(0.75,0.83,1)",
+     "position": [
+      "-0.796",
+      "0.80-(smooth(3.5,7.4,t))*0.54",
+      "0.461"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d13",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.38)*(1+0.8*smooth(0.5,4,t))*smooth(0.37,0.45,1)",
+     "position": [
+      "0.899",
+      "0.44-(smooth(3.5,7.4,t))*0.13",
+      "0.198"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d14",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.80)*(1+0.8*smooth(0.5,4,t))*smooth(0.88,0.96,1)",
+     "position": [
+      "-0.529",
+      "1.57-(smooth(3.5,7.4,t))*0.33",
+      "-0.753"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d15",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.21)*(1+0.8*smooth(0.5,4,t))*smooth(0.49,0.57,1)",
+     "position": [
+      "-0.118",
+      "1.20-(smooth(3.5,7.4,t))*0.52",
+      "0.912"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d16",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.63)*(1+0.8*smooth(0.5,4,t))*smooth(0.11,0.19,1)",
+     "position": [
+      "0.703",
+      "0.83-(smooth(3.5,7.4,t))*0.12",
+      "-0.593"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d17",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.04)*(1+0.8*smooth(0.5,4,t))*smooth(0.62,0.70,1)",
+     "position": [
+      "-0.919",
+      "0.46-(smooth(3.5,7.4,t))*0.31",
+      "-0.038"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d18",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.46)*(1+0.8*smooth(0.5,4,t))*smooth(0.23,0.31,1)",
+     "position": [
+      "0.652",
+      "1.60-(smooth(3.5,7.4,t))*0.51",
+      "0.649"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d19",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.87)*(1+0.8*smooth(0.5,4,t))*smooth(0.74,0.82,1)",
+     "position": [
+      "-0.042",
+      "1.23-(smooth(3.5,7.4,t))*0.10",
+      "-0.919"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d20",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.28)*(1+0.8*smooth(0.5,4,t))*smooth(0.36,0.44,1)",
+     "position": [
+      "-0.589",
+      "0.86-(smooth(3.5,7.4,t))*0.30",
+      "0.706"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d21",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.70)*(1+0.8*smooth(0.5,4,t))*smooth(0.87,0.95,1)",
+     "position": [
+      "0.912",
+      "0.49-(smooth(3.5,7.4,t))*0.49",
+      "-0.123"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d22",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.11)*(1+0.8*smooth(0.5,4,t))*smooth(0.48,0.56,1)",
+     "position": [
+      "-0.755",
+      "1.63-(smooth(3.5,7.4,t))*0.09",
+      "-0.525"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d23",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.53)*(1+0.8*smooth(0.5,4,t))*smooth(0.09,0.17,1)",
+     "position": [
+      "0.202",
+      "1.26-(smooth(3.5,7.4,t))*0.28",
+      "0.898"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d24",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.94)*(1+0.8*smooth(0.5,4,t))*smooth(0.61,0.69,1)",
+     "position": [
+      "0.457",
+      "0.89-(smooth(3.5,7.4,t))*0.48",
+      "-0.798"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d25",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.36)*(1+0.8*smooth(0.5,4,t))*smooth(0.22,0.30,1)",
+     "position": [
+      "-0.876",
+      "0.52-(smooth(3.5,7.4,t))*0.07",
+      "0.280"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d26",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.77)*(1+0.8*smooth(0.5,4,t))*smooth(0.73,0.81,1)",
+     "position": [
+      "0.835",
+      "1.66-(smooth(3.5,7.4,t))*0.27",
+      "0.386"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d27",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.18)*(1+0.8*smooth(0.5,4,t))*smooth(0.35,0.43,1)",
+     "position": [
+      "-0.355",
+      "1.29-(smooth(3.5,7.4,t))*0.46",
+      "-0.849"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d28",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.60)*(1+0.8*smooth(0.5,4,t))*smooth(0.86,0.94,1)",
+     "position": [
+      "-0.311",
+      "0.92-(smooth(3.5,7.4,t))*0.05",
+      "0.866"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d29",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.01)*(1+0.8*smooth(0.5,4,t))*smooth(0.47,0.55,1)",
+     "position": [
+      "0.814",
+      "0.55-(smooth(3.5,7.4,t))*0.25",
+      "-0.428"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d30",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.43)*(1+0.8*smooth(0.5,4,t))*smooth(0.08,0.16,1)",
+     "position": [
+      "-0.890",
+      "1.68-(smooth(3.5,7.4,t))*0.44",
+      "-0.235"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d31",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.84)*(1+0.8*smooth(0.5,4,t))*smooth(0.60,0.68,1)",
+     "position": [
+      "0.498",
+      "1.32-(smooth(3.5,7.4,t))*0.04",
+      "0.774"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d32",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.25)*(1+0.8*smooth(0.5,4,t))*smooth(0.21,0.29,1)",
+     "position": [
+      "0.156",
+      "0.95-(smooth(3.5,7.4,t))*0.23",
+      "-0.907"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d33",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.67)*(1+0.8*smooth(0.5,4,t))*smooth(0.72,0.80,1)",
+     "position": [
+      "-0.727",
+      "0.58-(smooth(3.5,7.4,t))*0.43",
+      "0.563"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d34",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.08)*(1+0.8*smooth(0.5,4,t))*smooth(0.34,0.42,1)",
+     "position": [
+      "0.917",
+      "1.71-(smooth(3.5,7.4,t))*0.02",
+      "0.076"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d35",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.50)*(1+0.8*smooth(0.5,4,t))*smooth(0.85,0.93,1)",
+     "position": [
+      "-0.625",
+      "1.35-(smooth(3.5,7.4,t))*0.22",
+      "-0.675"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d36",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.91)*(1+0.8*smooth(0.5,4,t))*smooth(0.46,0.54,1)",
+     "position": [
+      "0.004",
+      "0.98-(smooth(3.5,7.4,t))*0.41",
+      "0.920"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d37",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.33)*(1+0.8*smooth(0.5,4,t))*smooth(0.07,0.15,1)",
+     "position": [
+      "0.618",
+      "0.61-(smooth(3.5,7.4,t))*0.01",
+      "-0.681"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d38",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.74)*(1+0.8*smooth(0.5,4,t))*smooth(0.59,0.67,1)",
+     "position": [
+      "-0.916",
+      "1.74-(smooth(3.5,7.4,t))*0.20",
+      "0.085"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d39",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.15)*(1+0.8*smooth(0.5,4,t))*smooth(0.20,0.28,1)",
+     "position": [
+      "0.733",
+      "1.38-(smooth(3.5,7.4,t))*0.40",
+      "0.556"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d40",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.57)*(1+0.8*smooth(0.5,4,t))*smooth(0.71,0.79,1)",
+     "position": [
+      "-0.165",
+      "1.01-(smooth(3.5,7.4,t))*0.59",
+      "-0.905"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d41",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.98)*(1+0.8*smooth(0.5,4,t))*smooth(0.33,0.41,1)",
+     "position": [
+      "-0.490",
+      "0.64-(smooth(3.5,7.4,t))*0.19",
+      "0.779"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d42",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.40)*(1+0.8*smooth(0.5,4,t))*smooth(0.84,0.92,1)",
+     "position": [
+      "0.887",
+      "0.27-(smooth(3.5,7.4,t))*0.38",
+      "-0.243"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d43",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.81)*(1+0.8*smooth(0.5,4,t))*smooth(0.45,0.53,1)",
+     "position": [
+      "-0.819",
+      "1.40-(smooth(3.5,7.4,t))*0.58",
+      "-0.420"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d44",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.22)*(1+0.8*smooth(0.5,4,t))*smooth(0.06,0.14,1)",
+     "position": [
+      "0.320",
+      "1.04-(smooth(3.5,7.4,t))*0.17",
+      "0.863"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d45",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.64)*(1+0.8*smooth(0.5,4,t))*smooth(0.58,0.66,1)",
+     "position": [
+      "0.347",
+      "0.67-(smooth(3.5,7.4,t))*0.37",
+      "-0.852"
+     ],
+     "material": "water"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "This is condensation",
+     "anchor": "upper",
+     "at": 0.4,
+     "until": 7.4
+    }
+   ],
+   "look": "lab_photoreal"
+  },
+  "5": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0.3,0.2,smooth(0,1,p))",
+     "mix(1.5,1.4,smooth(0,1,p))",
+     "mix(10.9,9.81,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     1.0,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "table",
+     "type": "box",
+     "size": [
+      20,
+      0.1,
+      20
+     ],
+     "bevel": 0,
+     "position": [
+      0,
+      -0.05,
+      0
+     ],
+     "material": {
+      "texture": "concrete",
+      "tile": 2.0,
+      "color": "#7d8590"
+     }
+    },
+    {
+     "id": "glass",
+     "type": "cylinder",
+     "radius": 0.9,
+     "height": 2.0,
+     "openEnded": true,
+     "position": [
+      0,
+      1.0,
+      0
+     ],
+     "material": {
+      "preset": "glass",
+      "doubleSided": true
+     }
+    },
+    {
+     "id": "glassbase",
+     "type": "cylinder",
+     "radius": 0.9,
+     "height": 0.05,
+     "position": [
+      0,
+      0.025,
+      0
+     ],
+     "material": {
+      "preset": "glass"
+     }
+    },
+    {
+     "id": "water",
+     "type": "cylinder",
+     "radius": 0.86,
+     "height": 1.5,
+     "position": [
+      0,
+      0.8,
+      0
+     ],
+     "material": "water"
+    },
+    {
+     "id": "cube1",
+     "type": "box",
+     "size": [
+      0.35,
+      0.35,
+      0.35
+     ],
+     "position": [
+      0.2,
+      1.45,
+      0.1
+     ],
+     "rotation": [
+      20,
+      30,
+      0
+     ],
+     "material": {
+      "preset": "glass",
+      "color": "#e3f4ff"
+     }
+    },
+    {
+     "id": "cube2",
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.3
+     ],
+     "position": [
+      -0.25,
+      1.4,
+      -0.15
+     ],
+     "rotation": [
+      10,
+      60,
+      20
+     ],
+     "material": {
+      "preset": "glass",
+      "color": "#e3f4ff"
+     }
+    },
+    {
+     "id": "d0",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.00)*(1.6)*smooth(0.00,0.08,1)",
+     "position": [
+      "0.920",
+      "0.71-(0)*0.00",
+      "0.000"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d1",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.41)*(1.6)*smooth(0.51,0.59,1)",
+     "position": [
+      "-0.678",
+      "0.35-(0)*0.19",
+      "-0.621"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d2",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.83)*(1.6)*smooth(0.13,0.21,1)",
+     "position": [
+      "0.080",
+      "1.48-(0)*0.39",
+      "0.916"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d3",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.24)*(1.6)*smooth(0.64,0.72,1)",
+     "position": [
+      "0.560",
+      "1.11-(0)*0.58",
+      "-0.730"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d4",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.66)*(1.6)*smooth(0.25,0.33,1)",
+     "position": [
+      "-0.906",
+      "0.74-(0)*0.18",
+      "0.160"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d5",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.07)*(1.6)*smooth(0.76,0.84,1)",
+     "position": [
+      "0.776",
+      "0.38-(0)*0.37",
+      "0.494"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d6",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.49)*(1.6)*smooth(0.38,0.46,1)",
+     "position": [
+      "-0.239",
+      "1.51-(0)*0.57",
+      "-0.888"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d7",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.90)*(1.6)*smooth(0.89,0.97,1)",
+     "position": [
+      "-0.424",
+      "1.14-(0)*0.16",
+      "0.816"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d8",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.31)*(1.6)*smooth(0.50,0.58,1)",
+     "position": [
+      "0.864",
+      "0.77-(0)*0.36",
+      "-0.316"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d9",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.73)*(1.6)*smooth(0.12,0.20,1)",
+     "position": [
+      "-0.850",
+      "0.41-(0)*0.55",
+      "-0.351"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d10",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.14)*(1.6)*smooth(0.63,0.71,1)",
+     "position": [
+      "0.390",
+      "1.54-(0)*0.15",
+      "0.833"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d11",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.56)*(1.6)*smooth(0.24,0.32,1)",
+     "position": [
+      "0.275",
+      "1.17-(0)*0.34",
+      "-0.878"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d12",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.97)*(1.6)*smooth(0.75,0.83,1)",
+     "position": [
+      "-0.796",
+      "0.80-(0)*0.54",
+      "0.461"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d13",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.38)*(1.6)*smooth(0.37,0.45,1)",
+     "position": [
+      "0.899",
+      "0.44-(0)*0.13",
+      "0.198"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d14",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.80)*(1.6)*smooth(0.88,0.96,1)",
+     "position": [
+      "-0.529",
+      "1.57-(0)*0.33",
+      "-0.753"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d15",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.21)*(1.6)*smooth(0.49,0.57,1)",
+     "position": [
+      "-0.118",
+      "1.20-(0)*0.52",
+      "0.912"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d16",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.63)*(1.6)*smooth(0.11,0.19,1)",
+     "position": [
+      "0.703",
+      "0.83-(0)*0.12",
+      "-0.593"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d17",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.04)*(1.6)*smooth(0.62,0.70,1)",
+     "position": [
+      "-0.919",
+      "0.46-(0)*0.31",
+      "-0.038"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d18",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.46)*(1.6)*smooth(0.23,0.31,1)",
+     "position": [
+      "0.652",
+      "1.60-(0)*0.51",
+      "0.649"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d19",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.87)*(1.6)*smooth(0.74,0.82,1)",
+     "position": [
+      "-0.042",
+      "1.23-(0)*0.10",
+      "-0.919"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d20",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.28)*(1.6)*smooth(0.36,0.44,1)",
+     "position": [
+      "-0.589",
+      "0.86-(0)*0.30",
+      "0.706"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d21",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.70)*(1.6)*smooth(0.87,0.95,1)",
+     "position": [
+      "0.912",
+      "0.49-(0)*0.49",
+      "-0.123"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d22",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.11)*(1.6)*smooth(0.48,0.56,1)",
+     "position": [
+      "-0.755",
+      "1.63-(0)*0.09",
+      "-0.525"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d23",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.53)*(1.6)*smooth(0.09,0.17,1)",
+     "position": [
+      "0.202",
+      "1.26-(0)*0.28",
+      "0.898"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d24",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.94)*(1.6)*smooth(0.61,0.69,1)",
+     "position": [
+      "0.457",
+      "0.89-(0)*0.48",
+      "-0.798"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d25",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.36)*(1.6)*smooth(0.22,0.30,1)",
+     "position": [
+      "-0.876",
+      "0.52-(0)*0.07",
+      "0.280"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d26",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.77)*(1.6)*smooth(0.73,0.81,1)",
+     "position": [
+      "0.835",
+      "1.66-(0)*0.27",
+      "0.386"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d27",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.18)*(1.6)*smooth(0.35,0.43,1)",
+     "position": [
+      "-0.355",
+      "1.29-(0)*0.46",
+      "-0.849"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d28",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.60)*(1.6)*smooth(0.86,0.94,1)",
+     "position": [
+      "-0.311",
+      "0.92-(0)*0.05",
+      "0.866"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d29",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.01)*(1.6)*smooth(0.47,0.55,1)",
+     "position": [
+      "0.814",
+      "0.55-(0)*0.25",
+      "-0.428"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d30",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.43)*(1.6)*smooth(0.08,0.16,1)",
+     "position": [
+      "-0.890",
+      "1.68-(0)*0.44",
+      "-0.235"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d31",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.84)*(1.6)*smooth(0.60,0.68,1)",
+     "position": [
+      "0.498",
+      "1.32-(0)*0.04",
+      "0.774"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d32",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.25)*(1.6)*smooth(0.21,0.29,1)",
+     "position": [
+      "0.156",
+      "0.95-(0)*0.23",
+      "-0.907"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d33",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.67)*(1.6)*smooth(0.72,0.80,1)",
+     "position": [
+      "-0.727",
+      "0.58-(0)*0.43",
+      "0.563"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d34",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.08)*(1.6)*smooth(0.34,0.42,1)",
+     "position": [
+      "0.917",
+      "1.71-(0)*0.02",
+      "0.076"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d35",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.50)*(1.6)*smooth(0.85,0.93,1)",
+     "position": [
+      "-0.625",
+      "1.35-(0)*0.22",
+      "-0.675"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d36",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.91)*(1.6)*smooth(0.46,0.54,1)",
+     "position": [
+      "0.004",
+      "0.98-(0)*0.41",
+      "0.920"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d37",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.33)*(1.6)*smooth(0.07,0.15,1)",
+     "position": [
+      "0.618",
+      "0.61-(0)*0.01",
+      "-0.681"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d38",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.74)*(1.6)*smooth(0.59,0.67,1)",
+     "position": [
+      "-0.916",
+      "1.74-(0)*0.20",
+      "0.085"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d39",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.15)*(1.6)*smooth(0.20,0.28,1)",
+     "position": [
+      "0.733",
+      "1.38-(0)*0.40",
+      "0.556"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d40",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.57)*(1.6)*smooth(0.71,0.79,1)",
+     "position": [
+      "-0.165",
+      "1.01-(0)*0.59",
+      "-0.905"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d41",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.98)*(1.6)*smooth(0.33,0.41,1)",
+     "position": [
+      "-0.490",
+      "0.64-(0)*0.19",
+      "0.779"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d42",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.40)*(1.6)*smooth(0.84,0.92,1)",
+     "position": [
+      "0.887",
+      "0.27-(0)*0.38",
+      "-0.243"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d43",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.81)*(1.6)*smooth(0.45,0.53,1)",
+     "position": [
+      "-0.819",
+      "1.40-(0)*0.58",
+      "-0.420"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d44",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.22)*(1.6)*smooth(0.06,0.14,1)",
+     "position": [
+      "0.320",
+      "1.04-(0)*0.17",
+      "0.863"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d45",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.64)*(1.6)*smooth(0.58,0.66,1)",
+     "position": [
+      "0.347",
+      "0.67-(0)*0.37",
+      "-0.852"
+     ],
+     "material": "water"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "callout",
+     "text": "Vapour cools and condenses into drops",
+     "anchor": "upper",
+     "at": 0.4,
+     "until": 3.5
+    }
+   ],
+   "look": "lab_photoreal"
+  },
+  "6": {
+   "floor": false,
+   "camera": {
+    "position": [
+     "mix(0.3,0.2,smooth(0,1,p))",
+     "mix(1.5,1.4,smooth(0,1,p))",
+     "mix(10.9,9.81,smooth(0,1,p))"
+    ],
+    "target": [
+     0,
+     1.0,
+     0
+    ],
+    "fov": 34
+   },
+   "objects": [
+    {
+     "id": "table",
+     "type": "box",
+     "size": [
+      20,
+      0.1,
+      20
+     ],
+     "bevel": 0,
+     "position": [
+      0,
+      -0.05,
+      0
+     ],
+     "material": {
+      "texture": "concrete",
+      "tile": 2.0,
+      "color": "#7d8590"
+     }
+    },
+    {
+     "id": "glass",
+     "type": "cylinder",
+     "radius": 0.9,
+     "height": 2.0,
+     "openEnded": true,
+     "position": [
+      0,
+      1.0,
+      0
+     ],
+     "material": {
+      "preset": "glass",
+      "doubleSided": true
+     }
+    },
+    {
+     "id": "glassbase",
+     "type": "cylinder",
+     "radius": 0.9,
+     "height": 0.05,
+     "position": [
+      0,
+      0.025,
+      0
+     ],
+     "material": {
+      "preset": "glass"
+     }
+    },
+    {
+     "id": "water",
+     "type": "cylinder",
+     "radius": 0.86,
+     "height": 1.5,
+     "position": [
+      0,
+      0.8,
+      0
+     ],
+     "material": "water"
+    },
+    {
+     "id": "cube1",
+     "type": "box",
+     "size": [
+      0.35,
+      0.35,
+      0.35
+     ],
+     "position": [
+      0.2,
+      1.45,
+      0.1
+     ],
+     "rotation": [
+      20,
+      30,
+      0
+     ],
+     "material": {
+      "preset": "glass",
+      "color": "#e3f4ff"
+     }
+    },
+    {
+     "id": "cube2",
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.3
+     ],
+     "position": [
+      -0.25,
+      1.4,
+      -0.15
+     ],
+     "rotation": [
+      10,
+      60,
+      20
+     ],
+     "material": {
+      "preset": "glass",
+      "color": "#e3f4ff"
+     }
+    },
+    {
+     "id": "d0",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.00)*(1.6)*smooth(0.00,0.08,1)",
+     "position": [
+      "0.920",
+      "0.71-(0)*0.00",
+      "0.000"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d1",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.41)*(1.6)*smooth(0.51,0.59,1)",
+     "position": [
+      "-0.678",
+      "0.35-(0)*0.19",
+      "-0.621"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d2",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.83)*(1.6)*smooth(0.13,0.21,1)",
+     "position": [
+      "0.080",
+      "1.48-(0)*0.39",
+      "0.916"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d3",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.24)*(1.6)*smooth(0.64,0.72,1)",
+     "position": [
+      "0.560",
+      "1.11-(0)*0.58",
+      "-0.730"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d4",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.66)*(1.6)*smooth(0.25,0.33,1)",
+     "position": [
+      "-0.906",
+      "0.74-(0)*0.18",
+      "0.160"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d5",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.07)*(1.6)*smooth(0.76,0.84,1)",
+     "position": [
+      "0.776",
+      "0.38-(0)*0.37",
+      "0.494"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d6",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.49)*(1.6)*smooth(0.38,0.46,1)",
+     "position": [
+      "-0.239",
+      "1.51-(0)*0.57",
+      "-0.888"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d7",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.90)*(1.6)*smooth(0.89,0.97,1)",
+     "position": [
+      "-0.424",
+      "1.14-(0)*0.16",
+      "0.816"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d8",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.31)*(1.6)*smooth(0.50,0.58,1)",
+     "position": [
+      "0.864",
+      "0.77-(0)*0.36",
+      "-0.316"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d9",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.73)*(1.6)*smooth(0.12,0.20,1)",
+     "position": [
+      "-0.850",
+      "0.41-(0)*0.55",
+      "-0.351"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d10",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.14)*(1.6)*smooth(0.63,0.71,1)",
+     "position": [
+      "0.390",
+      "1.54-(0)*0.15",
+      "0.833"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d11",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.56)*(1.6)*smooth(0.24,0.32,1)",
+     "position": [
+      "0.275",
+      "1.17-(0)*0.34",
+      "-0.878"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d12",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.97)*(1.6)*smooth(0.75,0.83,1)",
+     "position": [
+      "-0.796",
+      "0.80-(0)*0.54",
+      "0.461"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d13",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.38)*(1.6)*smooth(0.37,0.45,1)",
+     "position": [
+      "0.899",
+      "0.44-(0)*0.13",
+      "0.198"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d14",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.80)*(1.6)*smooth(0.88,0.96,1)",
+     "position": [
+      "-0.529",
+      "1.57-(0)*0.33",
+      "-0.753"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d15",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.21)*(1.6)*smooth(0.49,0.57,1)",
+     "position": [
+      "-0.118",
+      "1.20-(0)*0.52",
+      "0.912"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d16",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.63)*(1.6)*smooth(0.11,0.19,1)",
+     "position": [
+      "0.703",
+      "0.83-(0)*0.12",
+      "-0.593"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d17",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.04)*(1.6)*smooth(0.62,0.70,1)",
+     "position": [
+      "-0.919",
+      "0.46-(0)*0.31",
+      "-0.038"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d18",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.46)*(1.6)*smooth(0.23,0.31,1)",
+     "position": [
+      "0.652",
+      "1.60-(0)*0.51",
+      "0.649"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d19",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.87)*(1.6)*smooth(0.74,0.82,1)",
+     "position": [
+      "-0.042",
+      "1.23-(0)*0.10",
+      "-0.919"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d20",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.28)*(1.6)*smooth(0.36,0.44,1)",
+     "position": [
+      "-0.589",
+      "0.86-(0)*0.30",
+      "0.706"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d21",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.70)*(1.6)*smooth(0.87,0.95,1)",
+     "position": [
+      "0.912",
+      "0.49-(0)*0.49",
+      "-0.123"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d22",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.11)*(1.6)*smooth(0.48,0.56,1)",
+     "position": [
+      "-0.755",
+      "1.63-(0)*0.09",
+      "-0.525"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d23",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.53)*(1.6)*smooth(0.09,0.17,1)",
+     "position": [
+      "0.202",
+      "1.26-(0)*0.28",
+      "0.898"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d24",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.94)*(1.6)*smooth(0.61,0.69,1)",
+     "position": [
+      "0.457",
+      "0.89-(0)*0.48",
+      "-0.798"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d25",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.36)*(1.6)*smooth(0.22,0.30,1)",
+     "position": [
+      "-0.876",
+      "0.52-(0)*0.07",
+      "0.280"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d26",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.77)*(1.6)*smooth(0.73,0.81,1)",
+     "position": [
+      "0.835",
+      "1.66-(0)*0.27",
+      "0.386"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d27",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.18)*(1.6)*smooth(0.35,0.43,1)",
+     "position": [
+      "-0.355",
+      "1.29-(0)*0.46",
+      "-0.849"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d28",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.60)*(1.6)*smooth(0.86,0.94,1)",
+     "position": [
+      "-0.311",
+      "0.92-(0)*0.05",
+      "0.866"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d29",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.01)*(1.6)*smooth(0.47,0.55,1)",
+     "position": [
+      "0.814",
+      "0.55-(0)*0.25",
+      "-0.428"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d30",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.43)*(1.6)*smooth(0.08,0.16,1)",
+     "position": [
+      "-0.890",
+      "1.68-(0)*0.44",
+      "-0.235"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d31",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.84)*(1.6)*smooth(0.60,0.68,1)",
+     "position": [
+      "0.498",
+      "1.32-(0)*0.04",
+      "0.774"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d32",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.25)*(1.6)*smooth(0.21,0.29,1)",
+     "position": [
+      "0.156",
+      "0.95-(0)*0.23",
+      "-0.907"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d33",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.67)*(1.6)*smooth(0.72,0.80,1)",
+     "position": [
+      "-0.727",
+      "0.58-(0)*0.43",
+      "0.563"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d34",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.08)*(1.6)*smooth(0.34,0.42,1)",
+     "position": [
+      "0.917",
+      "1.71-(0)*0.02",
+      "0.076"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d35",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.50)*(1.6)*smooth(0.85,0.93,1)",
+     "position": [
+      "-0.625",
+      "1.35-(0)*0.22",
+      "-0.675"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d36",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.91)*(1.6)*smooth(0.46,0.54,1)",
+     "position": [
+      "0.004",
+      "0.98-(0)*0.41",
+      "0.920"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d37",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.33)*(1.6)*smooth(0.07,0.15,1)",
+     "position": [
+      "0.618",
+      "0.61-(0)*0.01",
+      "-0.681"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d38",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.74)*(1.6)*smooth(0.59,0.67,1)",
+     "position": [
+      "-0.916",
+      "1.74-(0)*0.20",
+      "0.085"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d39",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.15)*(1.6)*smooth(0.20,0.28,1)",
+     "position": [
+      "0.733",
+      "1.38-(0)*0.40",
+      "0.556"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d40",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.57)*(1.6)*smooth(0.71,0.79,1)",
+     "position": [
+      "-0.165",
+      "1.01-(0)*0.59",
+      "-0.905"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d41",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.98)*(1.6)*smooth(0.33,0.41,1)",
+     "position": [
+      "-0.490",
+      "0.64-(0)*0.19",
+      "0.779"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d42",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.40)*(1.6)*smooth(0.84,0.92,1)",
+     "position": [
+      "0.887",
+      "0.27-(0)*0.38",
+      "-0.243"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d43",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.81)*(1.6)*smooth(0.45,0.53,1)",
+     "position": [
+      "-0.819",
+      "1.40-(0)*0.58",
+      "-0.420"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d44",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.22)*(1.6)*smooth(0.06,0.14,1)",
+     "position": [
+      "0.320",
+      "1.04-(0)*0.17",
+      "0.863"
+     ],
+     "material": "water"
+    },
+    {
+     "id": "d45",
+     "type": "sphere",
+     "radius": "(0.02+0.03*0.64)*(1.6)*smooth(0.58,0.66,1)",
+     "position": [
+      "0.347",
+      "0.67-(0)*0.37",
+      "-0.852"
+     ],
+     "material": "water"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "sticker",
+     "text": "Try the quiz!",
+     "anchor": "upper",
+     "at": 3.8
+    }
+   ],
+   "look": "lab_photoreal"
+  }
+ }
+}

@@ -154,7 +154,27 @@ class Scene3DDirector:
                 framing = f" Extent about {bw} x {bh} units centred at ({cx}, {cy}) relative to its origin; to show it whole at fov 40 keep the camera at {rec} (camera target near its centre)."
             lines.append(f"- {name}: {pf['about']} Params: {docs}{framing}")
         poses = ", ".join(load_json("poses.json").keys())
-        return "\n".join(lines) + f"\nHumanoid poses: {poses}. A pose is animated automatically; combine it with `position` expressions to make the person walk across the scene."
+        return ("\n".join(lines) + f"\nHumanoid poses: {poses}. A pose is animated automatically; combine it with `position` expressions to make the person walk across the scene."
+                + Scene3DDirector._model_library())
+
+    @staticmethod
+    def _model_library() -> str:
+        """Installed real 3D models (config/assets/library.json, files fetched into studio3d/library). Only installed ones are offered."""
+        import os
+        from src.services.config_loader import CONFIG_DIR
+        try:
+            lib = load_json("assets", "library.json")
+        except FileNotFoundError:
+            return ""
+        root = os.path.join(os.path.dirname(CONFIG_DIR), "studio3d", "library")
+        rows = [m for m in lib.get("models", []) if os.path.exists(os.path.join(root, m["entry"]))]
+        if not rows:
+            return ""
+        out = ["", "", "Model library (object type `model`, field `asset`; real photo-scanned objects, prefer them to primitives for these things):"]
+        for m in rows:
+            size = f" real size about {' x '.join(f'{v:g}' for v in m['real_size_m'])} m;" if m.get("real_size_m") else ""
+            out.append(f"- {m['id']}: {m['name']};{size} tags: {', '.join(m.get('tags', [])[:6])}")
+        return "\n".join(out)
 
     @staticmethod
     def _user_prompt(script: ReelScript, subject: str, class_level: Optional[int], exam_type: str, beats: List[Dict[str, Any]]) -> str:
@@ -167,7 +187,7 @@ class Scene3DDirector:
         )
 
     # ---------- validation helpers ----------
-    SOFT_MARKERS = ("the subject fills only", "behind the narrator's portrait", "should be a plain number or expression, not a list", "Unknown material preset", "Unknown pose", "pop word", "cropped by the edge", "card", "sits on a bright area", "washed out", "overlap each other", "tiny on screen")
+    SOFT_MARKERS = ("the subject fills only", "behind the narrator's portrait", "should be a plain number or expression, not a list", "Unknown material preset", "Unknown pose", "pop word", "cropped by the edge", "card", "sits on a bright area", "washed out", "overlap each other", "tiny on screen", "faster than its", "accuracy (check)")
 
     @staticmethod
     def _norm(msg: str) -> str:
