@@ -1,4 +1,4 @@
-"""Tests never spend money: live model calls are blocked unless the run is started with --live.
+"""Tests never spend money (live model calls are blocked unless the run is started with --live) and never touch the\nstudio's own database (each run works on a throwaway copy).
 Tests that genuinely need a real model are marked @pytest.mark.live and are skipped by default."""
 import os
 import tempfile
@@ -15,6 +15,16 @@ def pytest_configure(config):
     if not config.getoption("--live"):
         os.environ["CONCEPTLY_BLOCK_LIVE"] = "1"   # checked by every paid-call site (src/services/media/usage.py)
     os.environ.setdefault("CONCEPTLY_USAGE_LOG", os.path.join(tempfile.gettempdir(), "conceptly_test_usage_log.jsonl"))
+    # Tests never write into the studio's own database (their jobs used to appear in the queue as real reels): each run
+    # gets a fresh copy, so tests can still read real jobs, and everything they create is thrown away.
+    if not os.environ.get("CONCEPTLY_TEST_DB_READY"):
+        import shutil
+        real = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "conceptly_studio.db")
+        copy = os.path.join(tempfile.mkdtemp(prefix="conceptly_test_db_"), "conceptly_test.db")
+        if os.path.exists(real):
+            shutil.copyfile(real, copy)
+        os.environ["DATABASE_URL"] = f"sqlite:///{copy}"
+        os.environ["CONCEPTLY_TEST_DB_READY"] = "1"
 
 
 def pytest_collection_modifyitems(config, items):
