@@ -321,3 +321,19 @@ An audit of one still per scene type (anatomy, biology, chemistry, molecules, ph
   - Thumbnails come from Poly Haven or are rendered locally into `output/thumbs` ("Render missing thumbnails").
 - Heavy work runs as background tasks, one at a time, listed under "Background tasks".
 - Tests: `tests/test_tools_api.py`.
+
+## New reel form, rebuilt around the current capabilities (2026-12-13)
+- **Topic:**
+  - "From the syllabus": Class 1–12, subject, chapter and topic cards with the fact each teaches; the reel is created from the NCERT pack (`pack_id`).
+  - "Any topic": free text; school topics still get NCERT grounding by retrieval.
+- **Visual world:** Auto or any of the 11 looks, with rendered previews (`/api/tools/create-options`, `output/thumbs/look_*.png`). A chosen look is passed to the scene designer and enforced on the plan.
+- **Engagement & accuracy:**
+  - quiz moment at the end, built from the reel's own quiz;
+  - key terms coloured in the captions (the syllabus terms actually spoken);
+  - stay within NCERT (the writer gets the NCERT section text; notes limit raised to 3,600 characters);
+  - camera: auto, cinematic or steady.
+- **Where it is honoured:**
+  - choices are stored in `ReelJob.options`;
+  - `src/services/reel_options.py` covers grounding for the writer, the look for the designer, and `apply()` on the final render spec (quiz, keywords, camera).
+  - Tests: `tests/test_reel_options.py`.
+- **Verified on the live "Alive Or Not?" spec:** 4 key terms and a 4-option quiz card on the last beat, rendered correctly.

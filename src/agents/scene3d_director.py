@@ -224,13 +224,13 @@ class Scene3DDirector:
 
     @classmethod
     def _recipe_plan(cls, script: ReelScript, subject: str, class_level: Optional[int], exam_type: str, beats: List[Dict[str, Any]], route: Dict[str, Any],
-                     tier: ReelGenerationTier, provider: str) -> Optional[ReelVisualPlan]:
+                     tier: ReelGenerationTier, provider: str, extra: str = "") -> Optional[ReelVisualPlan]:
         """Recipe-first design: one small call picks a recipe and parameters per beat, code builds the scenes, and only beats no recipe fits go to the full designer.
         Returns None (so the full designer runs for the whole reel) when the compact answer is unusable. Never raises."""
         from src.models.scene3d import SceneDirection
         from src.services import recipes
         try:
-            compact = LLMFactory.generate_json(system_prompt=cls._recipe_system_prompt(), user_prompt=cls._user_prompt(script, subject, class_level, exam_type, beats),
+            compact = LLMFactory.generate_json(system_prompt=cls._recipe_system_prompt(), user_prompt=cls._user_prompt(script, subject, class_level, exam_type, beats) + extra,
                                                response_model=recipes.CompactPlan, tier=tier, provider=provider, profile="director_compact")
             by_beat = {c.beat: c for c in compact.scenes}
             built: Dict[int, Dict[str, Any]] = {}
@@ -344,6 +344,7 @@ class Scene3DDirector:
         tier: ReelGenerationTier = ReelGenerationTier.FREE,
         provider: str = "AUTO",
         route: Optional[Dict[str, Any]] = None,
+        look: Optional[str] = None,
     ) -> Storyboard:
         if route is None:
             from src.services.concept_router import route as route_topic
@@ -352,12 +353,17 @@ class Scene3DDirector:
         if not beats:
             raise Scene3DPlanError("Script has no narration to visualise.")
         system = cls._system_prompt(route["pack"])
-        user = cls._user_prompt(script, subject, class_level, exam_type, beats)
+        looks_all = load_looks(); look = look if look in looks_all else None   # the creator's chosen visual world, if any
+        extra = (f"\n\nThe creator chose the look \"{look}\" for every scene: {looks_all[look].get('description') or looks_all[look].get('about', '')} Design each scene to suit it."
+                 if look else "")
+        user = cls._user_prompt(script, subject, class_level, exam_type, beats) + extra
         plan = None
         if load_json("pipeline.json").get("director_mode", "full") in ("hybrid", "recipe"):
-            plan = cls._recipe_plan(script, subject, class_level, exam_type, beats, route, tier, provider)   # a tenth of the output tokens; None falls back to the full designer
+            plan = cls._recipe_plan(script, subject, class_level, exam_type, beats, route, tier, provider, extra=extra)   # a tenth of the output tokens; None falls back to the full designer
         if plan is None:
             plan = LLMFactory.generate_json(system_prompt=system, user_prompt=user, response_model=ReelVisualPlan, tier=tier, provider=provider, profile="director")
+        if look:
+            plan.look = look
 
         # Whole-plan structure check (look exists, every beat covered once); one whole-plan repair if it fails
         looks = load_looks(); want = [b["beat"] for b in beats]

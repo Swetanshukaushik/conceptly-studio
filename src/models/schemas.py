@@ -211,6 +211,8 @@ class CreateReelRequest(BaseModel):
     custom_prompt: Optional[str] = None
     avatar_id: Optional[str] = "AUTO"  # Persona selection or AUTO-match by curriculum
     direct_synthesis: Optional[bool] = True  # When True, directly synthesizes final video without intermediate HITL pauses
+    pack_id: Optional[str] = None  # an NCERT topic pack (curriculum/ncert): fills topic, class, subject and the grounded brief
+    options: Optional[Dict[str, Any]] = None  # visual world, quiz moment, keyword captions, camera, grounding (see src/services/reel_options.py)
 
 class SceneRegenerateRequest(BaseModel):
     visual_prompt: Optional[str] = None

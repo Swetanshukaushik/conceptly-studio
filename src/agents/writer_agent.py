@@ -98,7 +98,7 @@ class WriterAgent:
         )
         if notes and notes.strip():   # the creator's own key points: cover them, but never state anything that is not true
             user += ("\n\nKey points the creator wants covered (use them as guidance for what to include and emphasise; if one is wrong or unclear, leave it out rather than "
-                     "repeat it):\n" + notes.strip()[:1500])
+                     "repeat it):\n" + notes.strip()[:3600])
         profile = load_json("pipeline.json").get("writer_profile", "default")
         out = LLMFactory.generate_json(system_prompt=cls.system_prompt(), user_prompt=user, response_model=WriterOutput,
                                        tier=tier, provider=provider or "AUTO", profile=profile)

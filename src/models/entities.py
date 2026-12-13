@@ -30,6 +30,7 @@ class ReelJob(Base):
     topic_title = Column(String(255), nullable=False)
     topic_id = Column(String(100), nullable=True)  # Conceptly Core UUID
     custom_prompt = Column(Text, nullable=True)  # creator's key points for the script (optional)
+    options = Column(Text, nullable=True)  # JSON: the creator's choices from the New reel form (visual world, quiz moment, keywords, camera, grounding)
     
     # Pipeline Status & Gating
     # Statuses: PENDING -> GATE_1_READY -> GATE_1_APPROVED -> GATE_2_READY -> GATE_2_APPROVED -> PROCESSING -> GATE_3_READY -> PUBLISHED | FAILED

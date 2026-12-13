@@ -357,3 +357,46 @@ def make_thumbs(current_user: User = Depends(get_current_user)):
     ids = assets(current_user)["missing_thumbs"]
     if not ids: return {"message": "every model has a thumbnail"}
     return TASKS.add("thumbs", f"Render {len(ids)} model thumbnails", "thumbs", _thumb_work(ids))
+
+
+# ---------------------------------------------------------------- New reel form: visual worlds and defaults
+
+@router.get("/create-options")
+def create_options(current_user: User = Depends(get_current_user)):
+    """What the New reel form offers: every look (visual world) with its description and preview, and the option defaults."""
+    from src.services import reel_options
+    from src.services.config_loader import load_looks
+    nice = {"field_real": "Real field", "garden_real": "Real garden", "hall_real": "School hall", "outdoor_daylight": "Open sky", "lab_photoreal": "Photoreal lab",
+            "daylight_studio": "Bright studio", "obsidian_lab": "Dark studio", "workshop_blue": "Workshop", "maths_navy": "Maths board", "deep_space": "Space",
+            "warm_archive": "History archive"}
+    looks = [{"name": n, "label": l.get("label") or nice.get(n) or n.replace("_", " ").title(), "description": l.get("description", ""),
+              "photographed": bool((l.get("environment") or {}).get("ground")),
+              "thumb": f"/thumbs/look_{n}.png" if os.path.exists(os.path.join(THUMBS, f"look_{n}.png")) else None} for n, l in load_looks().items()]
+    return {"looks": looks, "defaults": reel_options.DEFAULTS, "classes": list(range(1, 13))}
+
+
+def _look_thumb_work(names: List[str]):
+    def work(t):
+        import tempfile
+        os.makedirs(THUMBS, exist_ok=True)
+        for n in names:   # the same small subject in every world, so the cards compare the worlds themselves
+            spec = {"version": 1, "look": n, "layout": "full", "fps": 30, "duration": 1, "captions": [],
+                    "scenes": [{"beat": 1, "start": 0, "end": 1, "camera": {"fit": ["p"], "elevation": 12, "azimuth": 20, "margin": 1.6},
+                                "objects": [{"id": "p", "type": "model", "asset": "potted_plant_01", "height": 2}], "overlays": []}]}
+            with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f: json.dump(spec, f)
+            png = os.path.join(THUMBS, f"look_{n}_full.png")
+            subprocess.run(["node", "render.mjs", "--spec", f.name, "--still", "0.5", "--png", png], cwd=os.path.join(ROOT, "studio3d"), capture_output=True, text=True, timeout=300)
+            os.unlink(f.name)
+            if os.path.exists(png):
+                subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", png, "-vf", "crop=1080:1080:0:300,scale=240:240", os.path.join(THUMBS, f"look_{n}.png")]); os.unlink(png)
+            t["log"] += f"{n}: {'ok' if os.path.exists(os.path.join(THUMBS, f'look_{n}.png')) else 'failed'}\n"
+        return {"looks": len(names)}
+    return work
+
+
+@router.post("/create-options/thumbs")
+def make_look_thumbs(current_user: User = Depends(get_current_user)):
+    from src.services.config_loader import load_looks
+    names = [n for n in load_looks() if not os.path.exists(os.path.join(THUMBS, f"look_{n}.png"))]
+    if not names: return {"message": "every look has a preview"}
+    return TASKS.add("thumbs", f"Render {len(names)} look previews", "look-thumbs", _look_thumb_work(names))

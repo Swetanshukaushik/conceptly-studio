@@ -117,6 +117,12 @@
     .safe-overlay-top { position: absolute; top: 0; left: 0; right: 0; height: 38px; background: rgba(239, 68, 68, 0.25); border-bottom: 2px dashed #EF4444; z-index: 20; pointer-events: none; }
     .safe-overlay-bottom { position: absolute; bottom: 0; left: 0; right: 0; height: 100px; background: rgba(239, 68, 68, 0.25); border-top: 2px dashed #EF4444; z-index: 20; pointer-events: none; }
   </style>
+  <style>
+    [data-src].src-on { background: rgba(59,130,246,.25); color: #fff; }
+    .pack-on { border-color: #3b82f6 !important; box-shadow: 0 0 0 1px #3b82f6 inset; background: rgba(59,130,246,.10) !important; }
+    .look-card.look-on { border-color: #3b82f6; box-shadow: 0 0 0 2px #3b82f6; }
+  </style>
+  <script src="/tools-static/create_reel.js"></script>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -343,38 +349,55 @@
       <form onsubmit="handleCreateJob(event)" class="flex flex-col flex-1 min-h-0">
         <div class="p-5 space-y-5 overflow-y-auto flex-1 min-h-0">
 
-          <!-- 1. What is it about -->
+          <!-- 1. Topic: from the NCERT syllabus (grounded) or any topic -->
           <section class="space-y-3">
-            <div class="flex items-center space-x-2"><span class="w-5 h-5 rounded-full bg-blue-600/30 text-blue-300 text-[10px] font-bold flex items-center justify-center">1</span><h4 class="text-xs font-semibold text-slate-200 uppercase tracking-wider">Topic</h4></div>
-            <input type="text" id="topic_title" placeholder="e.g. The Sinking of the Titanic, Projectile Motion, How DNA is copied" value="" required autocomplete="off"
-                   class="w-full bg-brand-card border border-brand-border rounded-xl px-4 py-3 text-base focus:border-brand-cobalt focus:outline-none">
-            <textarea id="custom_prompt" rows="3" maxlength="1500" placeholder="Optional: key points to cover (one per line). The writer uses them as guidance and leaves out anything that is wrong."
-                      class="w-full bg-brand-card border border-brand-border rounded-xl px-4 py-2 text-sm focus:border-brand-cobalt focus:outline-none"></textarea>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label for="subject" class="block text-[11px] font-medium text-slate-400 mb-1">Subject</label>
-                <input type="text" id="subject" value="Physics" required list="subjectSuggestions" class="w-full bg-brand-card border border-brand-border rounded-lg px-3 py-2 text-sm focus:border-brand-cobalt focus:outline-none">
-                <datalist id="subjectSuggestions"><option value="Physics"><option value="Chemistry"><option value="Mathematics"><option value="Biology"><option value="History"><option value="Polity & History"><option value="Science"></datalist>
-              </div>
-              <div>
-                <label for="exam_type" class="block text-[11px] font-medium text-slate-400 mb-1">Exam track</label>
-                <select id="exam_type" onchange="onExamTypeChanged()" class="w-full bg-brand-card border border-brand-border rounded-lg px-3 py-2 text-sm focus:border-brand-cobalt focus:outline-none">
-                  <option value="SCHOOL">NCERT (School)</option>
-                  <option value="IIT_JEE">IIT-JEE (Advanced)</option>
-                  <option value="NEET">NEET (Medical)</option>
-                  <option value="UPSC">UPSC Civil Services</option>
-                </select>
-              </div>
-              <div>
-                <label for="class_level" class="block text-[11px] font-medium text-slate-400 mb-1">Class level</label>
-                <select id="class_level" class="w-full bg-brand-card border border-brand-border rounded-lg px-3 py-2 text-sm focus:border-brand-cobalt focus:outline-none">
-                  <option value="9">Class 9</option>
-                  <option value="10">Class 10</option>
-                  <option value="11">Class 11</option>
-                  <option value="12">Class 12</option>
-                </select>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-2"><span class="w-5 h-5 rounded-full bg-blue-600/30 text-blue-300 text-[10px] font-bold flex items-center justify-center">1</span><h4 class="text-xs font-semibold text-slate-200 uppercase tracking-wider">Topic</h4></div>
+              <div class="flex p-0.5 rounded-lg bg-brand-dark border border-brand-border text-[11px]">
+                <button type="button" data-src="syllabus" class="px-3 py-1 rounded-md text-slate-300">📚 From the syllabus</button>
+                <button type="button" data-src="free" class="px-3 py-1 rounded-md text-slate-300">✏️ Any topic</button>
               </div>
             </div>
+            <div id="cr_syllabus" class="space-y-2.5">
+              <div class="grid grid-cols-3 gap-2">
+                <select id="cr_class" class="bg-brand-card border border-brand-border rounded-lg px-2.5 py-2 text-sm focus:border-brand-cobalt focus:outline-none"></select>
+                <select id="cr_subject" class="bg-brand-card border border-brand-border rounded-lg px-2.5 py-2 text-sm focus:border-brand-cobalt focus:outline-none"></select>
+                <select id="cr_chapter" class="bg-brand-card border border-brand-border rounded-lg px-2.5 py-2 text-sm focus:border-brand-cobalt focus:outline-none"></select>
+              </div>
+              <div id="cr_topics" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1"></div>
+              <p id="cr_picked" class="text-[11px]"></p>
+            </div>
+            <div id="cr_free" class="space-y-3 hidden">
+              <input type="text" id="topic_title" placeholder="e.g. Projectile Motion, How DNA is copied, The Sinking of the Titanic" value="" autocomplete="off"
+                     class="w-full bg-brand-card border border-brand-border rounded-xl px-4 py-3 text-base focus:border-brand-cobalt focus:outline-none">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label for="subject" class="block text-[11px] font-medium text-slate-400 mb-1">Subject</label>
+                  <input type="text" id="subject" value="Physics" required list="subjectSuggestions" class="w-full bg-brand-card border border-brand-border rounded-lg px-3 py-2 text-sm focus:border-brand-cobalt focus:outline-none">
+                  <datalist id="subjectSuggestions"><option value="Physics"><option value="Chemistry"><option value="Mathematics"><option value="Biology"><option value="History"><option value="Polity & History"><option value="Science"></datalist>
+                </div>
+                <div>
+                  <label for="exam_type" class="block text-[11px] font-medium text-slate-400 mb-1">Exam track</label>
+                  <select id="exam_type" onchange="onExamTypeChanged()" class="w-full bg-brand-card border border-brand-border rounded-lg px-3 py-2 text-sm focus:border-brand-cobalt focus:outline-none">
+                    <option value="SCHOOL">NCERT (School)</option>
+                    <option value="IIT_JEE">IIT-JEE (Advanced)</option>
+                    <option value="NEET">NEET (Medical)</option>
+                    <option value="UPSC">UPSC Civil Services</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="class_level" class="block text-[11px] font-medium text-slate-400 mb-1">Class level</label>
+                  <select id="class_level" class="w-full bg-brand-card border border-brand-border rounded-lg px-3 py-2 text-sm focus:border-brand-cobalt focus:outline-none">
+                    <option value="1">Class 1</option><option value="2">Class 2</option><option value="3">Class 3</option><option value="4">Class 4</option>
+                    <option value="5">Class 5</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option>
+                    <option value="9" selected>Class 9</option><option value="10">Class 10</option><option value="11">Class 11</option><option value="12">Class 12</option>
+                  </select>
+                </div>
+              </div>
+              <p class="text-[11px] text-slate-500">School topics are matched to the NCERT book for that class automatically, so the script stays within the syllabus.</p>
+            </div>
+            <textarea id="custom_prompt" rows="2" maxlength="1500" placeholder="Optional: anything the reel must cover (one point per line). The writer follows it and leaves out anything that is wrong."
+                      class="w-full bg-brand-card border border-brand-border rounded-xl px-4 py-2 text-sm focus:border-brand-cobalt focus:outline-none"></textarea>
           </section>
 
           <!-- 2. Quality tier (rendered from config/tiers.json via /api/reels/system/config-status) -->
@@ -399,10 +422,37 @@
           </div>
           </section>
 
-          <!-- 3. Optional settings, collapsed: the defaults are right for most reels -->
+          <!-- 3. Visual world -->
+          <section class="space-y-2.5">
+            <div class="flex items-center space-x-2"><span class="w-5 h-5 rounded-full bg-blue-600/30 text-blue-300 text-[10px] font-bold flex items-center justify-center">3</span><h4 class="text-xs font-semibold text-slate-200 uppercase tracking-wider">Visual world</h4></div>
+            <div id="cr_looks" class="grid grid-cols-4 sm:grid-cols-6 gap-2"></div>
+            <p id="cr_look_desc" class="text-[11px] text-slate-400 leading-snug"></p>
+          </section>
+
+          <!-- 4. Engagement and accuracy -->
+          <section class="space-y-2.5">
+            <div class="flex items-center space-x-2"><span class="w-5 h-5 rounded-full bg-blue-600/30 text-blue-300 text-[10px] font-bold flex items-center justify-center">4</span><h4 class="text-xs font-semibold text-slate-200 uppercase tracking-wider">Engagement & accuracy</h4></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <label class="flex items-start gap-2.5 p-2.5 rounded-xl border border-brand-border bg-brand-card cursor-pointer"><input type="checkbox" id="cr_quiz" checked class="mt-0.5">
+                <span><span class="font-semibold text-white">Quiz moment</span><br><span class="text-slate-400">The reel ends with "pause and think": a question from its quiz, a countdown, then the answer.</span></span></label>
+              <label class="flex items-start gap-2.5 p-2.5 rounded-xl border border-brand-border bg-brand-card cursor-pointer"><input type="checkbox" id="cr_keywords" checked class="mt-0.5">
+                <span><span class="font-semibold text-white">Key terms in captions</span><br><span class="text-slate-400">The syllabus's key terms are coloured each time they are said.</span></span></label>
+              <label class="flex items-start gap-2.5 p-2.5 rounded-xl border border-brand-border bg-brand-card cursor-pointer"><input type="checkbox" id="cr_grounding" checked class="mt-0.5">
+                <span><span class="font-semibold text-white">Stay within NCERT</span><br><span class="text-slate-400">The writer gets the NCERT section for the topic and keeps to its level and terms.</span></span></label>
+              <div class="flex items-start gap-2.5 p-2.5 rounded-xl border border-brand-border bg-brand-card">
+                <span class="flex-1"><span class="font-semibold text-white">Camera</span><br><span class="text-slate-400">How the camera feels.</span></span>
+                <select id="cr_camera" class="bg-brand-dark border border-brand-border rounded-lg px-2 py-1 text-xs">
+                  <option value="auto">Auto</option><option value="cinematic">Cinematic (hand-held)</option><option value="steady">Steady</option>
+                </select>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-500">Always on: real-size models and speeds, physics and planet checks, and a "Not to scale" note on diagrams. A reel with a factual error is not published.</p>
+          </section>
+
+          <!-- 5. Optional settings, collapsed: the defaults are right for most reels -->
           <details class="group rounded-xl border border-brand-border bg-brand-dark/40">
             <summary class="flex items-center justify-between cursor-pointer select-none px-4 py-3 list-none">
-              <div class="flex items-center space-x-2"><span class="w-5 h-5 rounded-full bg-slate-700/60 text-slate-300 text-[10px] font-bold flex items-center justify-center">3</span><h4 class="text-xs font-semibold text-slate-200 uppercase tracking-wider">Advanced</h4><span id="advanced_summary" class="text-[11px] text-slate-400 normal-case font-normal">Script engine: Auto · Teacher: Auto</span></div>
+              <div class="flex items-center space-x-2"><span class="w-5 h-5 rounded-full bg-slate-700/60 text-slate-300 text-[10px] font-bold flex items-center justify-center">5</span><h4 class="text-xs font-semibold text-slate-200 uppercase tracking-wider">Advanced</h4><span id="advanced_summary" class="text-[11px] text-slate-400 normal-case font-normal">Script engine: Auto · Teacher: Auto</span></div>
               <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition group-open:rotate-180"></i>
             </summary>
             <div class="px-4 pb-4 space-y-4">
@@ -499,7 +549,7 @@
         </div>
 
         <div class="shrink-0 px-5 py-3 flex items-center justify-between gap-3 bg-slate-900/95 border-t border-brand-border">
-          <div class="min-w-0 text-[11px] text-slate-400 truncate"><span id="create_cost_hint">Estimated cost: $0.00</span><span class="hidden sm:inline"> · 30–70 s vertical reel</span></div>
+          <div class="min-w-0 text-[11px] text-slate-400 truncate"><span id="create_cost_hint">Estimated cost: $0.00</span><span class="hidden sm:inline"> · <span id="cr_summary"></span></span></div>
           <div class="flex items-center space-x-3 shrink-0">
             <button type="button" onclick="closeModal('createModal')" class="px-4 py-2 text-sm text-slate-400 hover:text-white">Cancel</button>
             <button type="submit" class="px-5 py-2 text-sm font-medium bg-brand-cobalt hover:bg-blue-600 rounded-lg text-white shadow-lg shadow-brand-cobalt/30 transition flex items-center space-x-2">
@@ -2451,6 +2501,9 @@
         return;
       }
 
+      const notReady = window.createReel && window.createReel.validate();
+      if (notReady) { showToast("Pick a topic", notReady, "error", 5000); return; }
+      if (!document.getElementById("topic_title").value.trim()) { showToast("Topic needed", "Type a topic, or pick one from the syllabus.", "error", 5000); return; }
       const scriptGenRadio = document.querySelector('input[name="script_generator"]:checked');
       const scriptGenerator = scriptGenRadio ? scriptGenRadio.value : "AUTO";
 
@@ -2462,7 +2515,9 @@
         generation_tier: tier,
         custom_prompt: (document.getElementById("custom_prompt") || {}).value || null,
         script_generator: scriptGenerator,
-        avatar_id: document.getElementById("avatar_id") ? document.getElementById("avatar_id").value : "AUTO"
+        avatar_id: document.getElementById("avatar_id") ? document.getElementById("avatar_id").value : "AUTO",
+        pack_id: window.createReel ? window.createReel.packId() : null,
+        options: window.createReel ? window.createReel.options() : null
       };
 
       try {

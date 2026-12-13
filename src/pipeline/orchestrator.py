@@ -1,6 +1,7 @@
 import hashlib
 import os
 import json
+from src.services import reel_options
 from datetime import datetime
 from typing import Optional, List, Dict, Any
 from sqlalchemy.orm import Session
@@ -218,7 +219,7 @@ class PipelineOrchestrator:
                     dossier, script, pending_quiz = WriterAgent.write(
                         topic_title=job.topic_title, exam_type=job.exam_type, class_level=job.class_level, subject=job.subject,
                         tier=tier, avatar_name=f"{avatar.name} ({avatar.title})", provider=script_gen, topic_id=job.topic_id,
-                        notes=getattr(job, "custom_prompt", None)
+                        notes="\n\n".join(x for x in (getattr(job, "custom_prompt", None), reel_options.grounding_notes(job)) if x) or None
                     )
                     os.makedirs(os.path.dirname(writer_ckpt), exist_ok=True)
                     with open(writer_ckpt, "w", encoding="utf-8") as f:
@@ -289,7 +290,7 @@ class PipelineOrchestrator:
                 else:
                     storyboard = Scene3DDirector.direct_storyboard(
                         route=route, script=script, subject=job.subject, class_level=job.class_level, exam_type=job.exam_type,
-                        assets_dir=assets_dir, tier=tier, provider=script_gen
+                        assets_dir=assets_dir, tier=tier, provider=script_gen, look=reel_options.look_for(job)
                     )
                     if tier_cfg.get("scene_mode") in ("generated_stills", "generated_clips"):
                         storyboard.qa = (storyboard.qa or []) + [f"{route['label']} renders on the in-house 3D engine inside Premium; the premium voice still applies."]
@@ -613,6 +614,11 @@ class PipelineOrchestrator:
                 from src.engines.render.tier_free.studio3d_engine import Studio3DEngine
                 cls._update_stage(db, job_id, "VIDEO_COMPOSITING", "IN_PROGRESS", 80, f"Rendering {len(script.storyboard.scenes)} real-time 3D scenes ({tier_cfg['label']} tier)...")
                 render_spec = Studio3DEngine.build_spec(script.storyboard, look=script.storyboard.style_bible, word_timestamps=word_timestamps)
+                try:   # the creator's choices: quiz moment, keyword captions, camera feel
+                    for note in reel_options.apply(render_spec, job, json.loads(job.quiz_data) if job.quiz_data else None):
+                        print(f"[{job_id}] options: {note}")
+                except Exception as e:
+                    print(f"[{job_id}] options not applied: {e}")
                 render_info = Studio3DEngine.render_reel(
                     render_spec, final_mp4_path, audio_path=mixed_audio_path,
                     assets_dir=os.path.join(job_output_dir, "assets")

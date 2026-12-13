@@ -538,17 +538,21 @@ def create_reel_job(
             detail="Missing Gemini API Key: GEMINI_API_KEY is not configured in .env. Please configure GEMINI_API_KEY or select OpenAI."
         )
 
+    from src.services import reel_options
+    fields = {"exam_type": payload.exam_type, "class_level": payload.class_level, "subject": payload.subject, "topic_title": payload.topic_title,
+              "topic_id": payload.topic_id, "custom_prompt": (payload.custom_prompt or "").strip()[:1500] or None}
+    if payload.pack_id:   # a syllabus topic: its pack fills the topic and the grounded brief; the creator's own notes are kept after it
+        try:
+            fields = reel_options.fields_from_pack(payload.pack_id, fields["custom_prompt"])
+        except KeyError:
+            raise HTTPException(status_code=400, detail=f"Unknown syllabus topic '{payload.pack_id}'")
     job = ReelJob(
         user_id=current_user.id,
         generation_tier=payload.generation_tier.value,
         script_generator=selected_generator,
-        exam_type=payload.exam_type,
-        class_level=payload.class_level,
-        subject=payload.subject,
-        topic_title=payload.topic_title,
-        topic_id=payload.topic_id,
-        custom_prompt=(payload.custom_prompt or "").strip()[:1500] or None,
-        status=JobStatus.PENDING.value
+        options=reel_options.clean_json(payload.options),
+        status=JobStatus.PENDING.value,
+        **fields,
     )
     db.add(job)
     db.commit()
