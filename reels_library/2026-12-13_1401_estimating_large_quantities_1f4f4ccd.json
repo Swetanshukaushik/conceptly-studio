@@ -1,0 +1,25 @@
+{
+ "topic": "Estimating Large Quantities",
+ "subject": "Mathematics",
+ "class_level": 7,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "1f4f4ccd-0684-49ed-ad5c-a20106f56bee",
+ "created_utc": "2026-12-13T14:01:36.274189",
+ "status": "test render, not published, not reviewed",
+ "layout": "maths",
+ "look": "maths_navy",
+ "qa_notes": [
+  "scene 5 (beat 5): the subject fills only 5% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 9 (beat 9): the subject fills only 1% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 9 (beat 9): the quiz card \"\" runs past the edge of the 3D window: shorten it, shrink it or use another anchor",
+  "vision QA unavailable (gemini-3.6-flash returned 402: Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. )"
+ ],
+ "narration": [
+  "Can you know how many seats a city stadium has... without counting every single seat? Yes! The trick is estimating — which means finding a number that is close, not exact.",
+  "First, count only a small part. Take three rows: one hundred eighteen, one hundred twenty, and one hundred twenty-two seats. Because the rows are nearly alike, one typical row is about one hundred twenty seats — the average of those three.",
+  "Now scale up. The stadium has fifty rows, so multiply fifty times one hundred twenty... and the estimate is six thousand seats! Multiplying works because every row adds about the same amount.",
+  "Finally, compare. The ticket office says the real count is six thousand forty. The difference is only forty seats — so estimating is not wild guessing; a small sample, scaled up, gives a close answer.",
+  "Count a small part, then scale it up — that is how we estimate large numbers, so try the quiz!"
+ ]
+}

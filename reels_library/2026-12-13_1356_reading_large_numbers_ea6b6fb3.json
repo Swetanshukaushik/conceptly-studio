@@ -1,0 +1,24 @@
+{
+ "topic": "Reading Large Numbers",
+ "subject": "Mathematics",
+ "class_level": 7,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "ea6b6fb3-a1c5-4a44-a225-8821e8093b6b",
+ "created_utc": "2026-12-13T13:56:04.976201",
+ "status": "test render, not published, not reviewed",
+ "layout": "maths",
+ "look": "maths_navy",
+ "qa_notes": [
+  "scene 9 (beat 9): the subject fills only 0% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 9 (beat 9): the quiz card \"\" runs past the edge of the 3D window: shorten it, shrink it or use another anchor",
+  "vision QA unavailable (gemini-3.6-flash returned 402: Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. )"
+ ],
+ "narration": [
+  "Same number, two different comma patterns... so which one is wrong? Neither! Picture a crowd of one lakh dots, bundled into crates.",
+  "In the Indian system, the last three digits form one bundle, because hundreds, tens and ones stay together. Every bundle after that has just two digits — thousands, then lakhs, then crores. So ten thousand multiplied by ten makes one hundred thousand, which is one lakh.",
+  "That is why one lakh is written 1,00,000, with a comma after the first digit and again after two more. The American system keeps every bundle at three digits, which makes the same number 100,000, read as one hundred thousand. Both have five zeros.",
+  "Now try 9,87,65,01,234. Read it bundle by bundle: nine arab, eighty-seven crore, sixty-five lakh, one thousand, two hundred thirty-four. So place commas first, read second.",
+  "Commas mark the bundles, so read group by group; the Indian and American systems group the same digits differently — try the quiz."
+ ]
+}

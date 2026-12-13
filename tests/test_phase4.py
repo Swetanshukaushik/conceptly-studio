@@ -93,6 +93,9 @@ def test_phase4_publishing():
     from src.agents import publisher_agent as pa
     settings.CONCEPTLY_API_KEY = "test-key"
     pa.publisher_agent.client = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(201, json={"id": "srv"})))
+    from src.services import app_publish   # the publish route uploads and writes the app database: fake it here
+    app_publish.publish = lambda job: {"videoUrl": "https://media.example.com/test.mp4", "topicId": "topic-test", "reelId": "reel-test", "quizCount": 2,
+                                       "where": "Test subject", "catalog_visible": True, "log_tail": ""}
     with TestClient(app) as client:
         login_res = client.post("/api/auth/login", json={
             "email": settings.ADMIN_EMAIL,

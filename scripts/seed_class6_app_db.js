@@ -1,4 +1,5 @@
-/* Writes the Class 6 Science bundle (output/class6_app_bundle.json) into the Conceptly app's Postgres through its Prisma client.
+/* Writes an app bundle (default output/class6_app_bundle.json; BUNDLE_FILE for any other, e.g. from the studio's Publish button)
+ * into the Conceptly app's Postgres through its Prisma client. Topics may carry their own public videoUrl.
  *
  *   node scripts/seed_class6_app_db.js                          DRY RUN: writes everything inside a transaction, reads it back, then rolls it back
  *   VIDEO_BASE_URL=https://.../class6 node scripts/seed_class6_app_db.js --apply [--limit N]
@@ -19,7 +20,8 @@ const apply = process.argv.includes("--apply");
 const limitArg = process.argv.indexOf("--limit");
 const limit = limitArg > -1 ? parseInt(process.argv[limitArg + 1], 10) : 0;
 const base = (process.env.VIDEO_BASE_URL || "").replace(/\/$/, "");
-const bundle = JSON.parse(fs.readFileSync(path.resolve(__dirname, "..", "output", "class6_app_bundle.json"), "utf8"));
+const bundleFile = process.env.BUNDLE_FILE ? path.resolve(process.env.BUNDLE_FILE) : path.resolve(__dirname, "..", "output", "class6_app_bundle.json");   // any class or book: the studio's Publish button passes its own bundle
+const bundle = JSON.parse(fs.readFileSync(bundleFile, "utf8"));
 const ROLLBACK = "dry-run rollback";
 
 async function write(tx, topicsToWrite, videoUrlFor) {
@@ -49,14 +51,15 @@ async function write(tx, topicsToWrite, videoUrlFor) {
 (async () => {
   const all = bundle.chapters.flatMap((c) => c.topics);
   const chosen = new Set((limit ? all.slice(0, limit) : all).map((t) => t.id));
-  if (apply && !base) { console.error("refusing: set VIDEO_BASE_URL to the public folder that holds the mp4 files"); process.exit(2); }
+  if (apply && !base && all.some((t) => !t.videoUrl)) { console.error("refusing: set VIDEO_BASE_URL to the public folder that holds the mp4 files (or give each topic a videoUrl)"); process.exit(2); }
   if (apply) {
     for (const t of all.filter((x) => chosen.has(x.id))) {   // every video must really be reachable before a row points at it
-      const res = await fetch(`${base}/${t.videoFile}`, { method: "HEAD" });
-      if (!res.ok) { console.error(`refusing: ${base}/${t.videoFile} answered ${res.status}`); process.exit(2); }
+      const u = t.videoUrl || `${base}/${t.videoFile}`;
+      const res = await fetch(u, { method: "HEAD" });
+      if (!res.ok) { console.error(`refusing: ${u} answered ${res.status}`); process.exit(2); }
     }
   }
-  const videoUrlFor = (t) => (apply ? `${base}/${t.videoFile}` : `https://dry-run.invalid/${t.videoFile}`);
+  const videoUrlFor = (t) => (apply ? (t.videoUrl || `${base}/${t.videoFile}`) : `https://dry-run.invalid/${t.videoFile}`);
   const prisma = new PrismaClient({ datasourceUrl: process.env.DIRECT_URL || undefined });
   const before = { subjects: await prisma.subject.count(), chapters: await prisma.chapter.count(), topics: await prisma.topic.count(), reels: await prisma.reel.count(), quizQuestions: await prisma.quizQuestion.count() };
   console.log("before:", before);

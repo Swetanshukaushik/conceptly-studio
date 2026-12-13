@@ -890,8 +890,8 @@ def publish_preview(job_id: str, force: bool = False, db: Session = Depends(get_
     job = db.query(ReelJob).filter(ReelJob.id == job_id).first()
     if not job:
         raise HTTPException(status_code=404, detail="Job not found")
-    from src.agents.publisher_agent import preflight
-    return preflight(job, force=force)
+    from src.services import app_publish   # the app has no ingest API: publish as the live Class 6 reels went out
+    return app_publish.preflight(job)
 
 
 @router.post("/{job_id}/gate3/publish", response_model=ReelJobRead)
@@ -907,17 +907,15 @@ def publish_gate3_reel(
         raise HTTPException(status_code=404, detail="Job not found")
     
     if payload.publish_to_conceptly:
-        from src.agents.publisher_agent import PublishError, publisher_agent
+        from src.services import app_publish   # upload to Supabase, write the app's rows, confirm the catalog
         try:
-            record = publisher_agent.publish_reel(job, force=payload.force)
-        except PublishError as e:
-            if e.result:   # half-published: remember what landed so a retry only sends the rest
-                script_dict = json.loads(job.script_data); script_dict["publish"] = e.result; job.script_data = json.dumps(script_dict); db.commit()
-            raise HTTPException(status_code=e.status, detail=e.detail)
-        from src.services import catalog_sync
-        record["catalog"] = catalog_sync.notify_published([catalog_sync.expected_from_job(job)])   # best effort: never fails the publish
+            record = app_publish.publish(job)
+        except Exception as e:
+            raise HTTPException(status_code=502, detail=f"Publishing failed: {e}")
         script_dict = json.loads(job.script_data); script_dict["publish"] = record; job.script_data = json.dumps(script_dict)
-        PipelineOrchestrator._update_stage(db, job_id, "PUBLISHING", "COMPLETED", 100, "Ingested by Conceptly Core (reel and quiz confirmed).")
+        job.video_url = record["videoUrl"]
+        PipelineOrchestrator._update_stage(db, job_id, "PUBLISHING", "COMPLETED", 100,
+            f"Live in the app: {record['where']} ({record['quizCount']} quiz questions)" + ("" if record["catalog_visible"] else "; the app's catalog has not shown it yet"))
 
     PipelineOrchestrator._update_stage(db, job_id, "GATE_3_REVIEW", "COMPLETED", 100, "Approved and published by creator.")
     job.status = JobStatus.PUBLISHED.value
