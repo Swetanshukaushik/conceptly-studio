@@ -96,6 +96,16 @@
         "input_per_m": 3.0,
         "output_per_m": 15.0,
         "estimated": true
+      },
+      "claude-opus-5-5": {
+        "input_per_m": 4.0,
+        "output_per_m": 20.0,
+        "estimated": false
+      },
+      "claude-sonnet-5-5": {
+        "input_per_m": 2.0,
+        "output_per_m": 10.0,
+        "estimated": false
       }
     }
   },

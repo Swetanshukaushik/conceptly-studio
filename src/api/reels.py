@@ -425,10 +425,21 @@ def get_live_system_architecture(db: Session = Depends(get_db)):
         },
         "script_generators": [
             {
+                "id": "CLAUDE",
+                "name": "✳️ Claude Sonnet 5.5",
+                "default": True,
+                "provider": "Anthropic",
+                "status": "OPERATIONAL" if LLMFactory.claude_available() else "MISSING_KEY",
+                "status_code": "PASSING" if LLMFactory.claude_available() else "FAILING",
+                "description": "Claude writes the script, the quiz and the 3D scene designs, with adaptive thinking and a server-side fallback if a request is declined.",
+                "pros": ["Strongest reasoning and teaching quality", "Follows long syllabus context closely"],
+                "cons": ["Needs ANTHROPIC_API_KEY in .env (or `ant auth login`)"]
+            },
+            {
                 "id": "AUTO",
                 "name": "⚡ Auto-Cascade (Smart AI Router)",
-                "default": True,
-                "provider": "Google Gemini -> OpenAI",
+                "default": False,
+                "provider": "Claude -> Google Gemini -> OpenAI",
                 "status": "OPERATIONAL",
                 "status_code": "PASSING",
                 "description": "Intelligently routes to the fastest active LLM with verified credits. Ensures high uptime with seamless cascade.",
@@ -527,6 +538,11 @@ def create_reel_job(
 
     # Script Generator Key Validation: strictly NO silent fallbacks
     selected_generator = (payload.script_generator or "AUTO").upper().strip()
+    if selected_generator in ("CLAUDE", "ANTHROPIC") and not LLMFactory.claude_available():
+        raise HTTPException(
+            status_code=400,
+            detail="Missing Claude credentials: set ANTHROPIC_API_KEY in .env (or sign in with `ant auth login`), or select another Script Generator."
+        )
     if selected_generator == "OPENAI" and not settings.OPENAI_API_KEY:
         raise HTTPException(
             status_code=400,

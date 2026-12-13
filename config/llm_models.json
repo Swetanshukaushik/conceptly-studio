@@ -82,5 +82,20 @@
   "request_timeout_seconds": 180,
   "attempts_per_model": 2,
   "transport": "rest",
-  "transport_note": "rest = direct REST calls (src/services/media/gemini_rest.py, no deprecated SDK; verified live on text and image). sdk = the old google.generativeai package."
+  "transport_note": "rest = direct REST calls (src/services/media/gemini_rest.py, no deprecated SDK; verified live on text and image). sdk = the old google.generativeai package.",
+  "claude": {
+    "model": "claude-sonnet-5-5",
+    "max_tokens": 32000,
+    "effort": {
+      "default": "medium",
+      "writer": "high",
+      "director": "high",
+      "director_repair": "medium",
+      "director_compact": "medium",
+      "lite": "low",
+      "vision": "medium",
+      "vision_qa": "medium"
+    },
+    "note": "Claude via the Anthropic SDK (credentials: ANTHROPIC_API_KEY in .env, or an `ant auth login` profile). Claude Sonnet 5.5 writes the scripts (adaptive thinking on; effort sets its depth per profile). Refusals fall back server-side (fallbacks: default)."
+  }
 }

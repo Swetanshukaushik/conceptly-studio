@@ -6,6 +6,8 @@ options (stored as JSON on ReelJob.options; every key optional):
   quiz       "end" (default) | "off": the last beat ends on a "pause and think" quiz card made from the reel's own quiz.
   keywords   "auto" (default) | "off": the syllabus key terms are coloured in the captions whenever they are spoken.
   camera     "auto" (default: a slight hand-held drift in photographed worlds only) | "cinematic" (everywhere) | "steady" (never).
+  batch      set by the server for a whole chapter or book: {id, index, size, label, sequential}; the queue runs a sequential
+             batch one reel at a time, in order (src/services/queue.py).
 """
 import json
 import re
@@ -21,7 +23,12 @@ def clean(raw: Optional[Dict[str, Any]]) -> Dict[str, Any]:
     """Known keys with allowed values only; anything else falls back to the default."""
     from src.services.config_loader import load_looks
     out = dict(DEFAULTS)
+    b = (raw or {}).get("batch")
+    if isinstance(b, dict) and b.get("id"):   # set by the server for whole-chapter / whole-book requests
+        out["batch"] = {"id": str(b["id"])[:40], "index": int(b.get("index", 0)), "size": int(b.get("size", 1)), "label": str(b.get("label", ""))[:120], "sequential": bool(b.get("sequential", True))}
     for k, v in (raw or {}).items():
+        if k == "batch":
+            continue
         v = str(v)
         if k == "look" and (v == "auto" or v in load_looks()):
             out[k] = v

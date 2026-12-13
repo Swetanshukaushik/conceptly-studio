@@ -51,8 +51,8 @@ function drawTree() {
     if (!topics.length) return '';
     return `<details ${q ? 'open' : ''} class="rounded-lg"><summary class="px-2 py-1.5 hover:bg-gray-800 rounded-lg font-medium">Ch ${ch.no}. ${esc(ch.title)} <span class="text-gray-500 text-xs">(${ch.topics.length})</span></summary>
       ${topics.map((t) => `<div class="flex items-center gap-2 pl-5 pr-2 py-1 hover:bg-gray-800/60 rounded">
-        <input type="checkbox" data-id="${t.id}" ${selected.has(t.id) ? 'checked' : ''} ${SYL.jobs[t.id] && SYL.jobs[t.id].status !== 'FAILED' ? 'disabled title="already has a reel job"' : ''}>
-        <button class="text-left flex-1 hover:text-white" data-open="${t.id}">${esc(t.title)}</button>${statusPill(SYL.jobs[t.id])}</div>`).join('')}</details>`;
+        <input type="checkbox" data-id="${t.id}" ${selected.has(t.id) ? 'checked' : ''} ${t.live || (SYL.jobs[t.id] && SYL.jobs[t.id].status !== 'FAILED') ? 'disabled title="already has a reel"' : ''}>
+        <button class="text-left flex-1 hover:text-white" data-open="${t.id}">${esc(t.title)}</button>${t.live ? '<span class="pill bg-emerald-800 text-emerald-200">live</span>' : statusPill(SYL.jobs[t.id])}</div>`).join('')}</details>`;
   }).join('') || '<p class="text-gray-500">No topics.</p>';
   $('sTree').querySelectorAll('input[data-id]').forEach((i) => i.onchange = () => { i.checked ? selected.add(i.dataset.id) : selected.delete(i.dataset.id); $('sSelCount').textContent = selected.size; });
   $('sTree').querySelectorAll('[data-open]').forEach((b) => b.onclick = () => openTopic(b.dataset.open));

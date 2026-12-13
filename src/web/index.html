@@ -118,7 +118,7 @@
     .safe-overlay-bottom { position: absolute; bottom: 0; left: 0; right: 0; height: 100px; background: rgba(239, 68, 68, 0.25); border-top: 2px dashed #EF4444; z-index: 20; pointer-events: none; }
   </style>
   <style>
-    [data-src].src-on { background: rgba(59,130,246,.25); color: #fff; }
+    [data-src].src-on, [data-scope].src-on { background: rgba(59,130,246,.25); color: #fff; }
     .pack-on { border-color: #3b82f6 !important; box-shadow: 0 0 0 1px #3b82f6 inset; background: rgba(59,130,246,.10) !important; }
     .look-card.look-on { border-color: #3b82f6; box-shadow: 0 0 0 2px #3b82f6; }
   </style>
@@ -364,6 +364,14 @@
                 <select id="cr_subject" class="bg-brand-card border border-brand-border rounded-lg px-2.5 py-2 text-sm focus:border-brand-cobalt focus:outline-none"></select>
                 <select id="cr_chapter" class="bg-brand-card border border-brand-border rounded-lg px-2.5 py-2 text-sm focus:border-brand-cobalt focus:outline-none"></select>
               </div>
+              <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                <span class="text-slate-400">Make reels for:</span>
+                <div class="flex p-0.5 rounded-lg bg-brand-dark border border-brand-border">
+                  <button type="button" data-scope="topic" class="px-2.5 py-1 rounded-md text-slate-300">One topic</button>
+                  <button type="button" data-scope="chapter" class="px-2.5 py-1 rounded-md text-slate-300">Whole chapter <span id="cr_n_chapter" class="text-slate-500"></span></button>
+                  <button type="button" data-scope="book" class="px-2.5 py-1 rounded-md text-slate-300">Whole book <span id="cr_n_book" class="text-slate-500"></span></button>
+                </div>
+              </div>
               <div id="cr_topics" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1"></div>
               <p id="cr_picked" class="text-[11px]"></p>
             </div>
@@ -452,7 +460,7 @@
           <!-- 5. Optional settings, collapsed: the defaults are right for most reels -->
           <details class="group rounded-xl border border-brand-border bg-brand-dark/40">
             <summary class="flex items-center justify-between cursor-pointer select-none px-4 py-3 list-none">
-              <div class="flex items-center space-x-2"><span class="w-5 h-5 rounded-full bg-slate-700/60 text-slate-300 text-[10px] font-bold flex items-center justify-center">5</span><h4 class="text-xs font-semibold text-slate-200 uppercase tracking-wider">Advanced</h4><span id="advanced_summary" class="text-[11px] text-slate-400 normal-case font-normal">Script engine: Auto · Teacher: Auto</span></div>
+              <div class="flex items-center space-x-2"><span class="w-5 h-5 rounded-full bg-slate-700/60 text-slate-300 text-[10px] font-bold flex items-center justify-center">5</span><h4 class="text-xs font-semibold text-slate-200 uppercase tracking-wider">Advanced</h4><span id="advanced_summary" class="text-[11px] text-slate-400 normal-case font-normal">Script engine: Claude · Teacher: Auto</span></div>
               <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition group-open:rotate-180"></i>
             </summary>
             <div class="px-4 pb-4 space-y-4">
@@ -466,15 +474,26 @@
             <span class="text-[10px] text-slate-400">30–70 s reel</span>
           </div>
           
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <label class="relative flex flex-col p-2.5 rounded-lg border border-brand-border cursor-pointer bg-brand-card hover:border-cyan-500/60 transition group">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-bold text-white flex items-center space-x-1">
+                  <span>✳️ Claude Sonnet 5.5</span>
+                </span>
+                <input type="radio" name="script_generator" value="CLAUDE" checked class="text-cyan-500 focus:ring-0">
+              </div>
+              <p class="text-[10px] text-slate-400">Anthropic's Claude writes the script, quiz and scene designs. Best teaching quality.</p>
+              <span class="mt-1.5 text-[9px] font-mono text-orange-300 bg-orange-500/10 px-1.5 py-0.5 rounded w-fit">Default</span>
+            </label>
+
             <label class="relative flex flex-col p-2.5 rounded-lg border border-brand-border cursor-pointer bg-brand-card hover:border-cyan-500/60 transition group">
               <div class="flex items-center justify-between mb-1">
                 <span class="text-xs font-bold text-white flex items-center space-x-1">
                   <span>⚡ Auto Router</span>
                 </span>
-                <input type="radio" name="script_generator" value="AUTO" checked class="text-cyan-500 focus:ring-0">
+                <input type="radio" name="script_generator" value="AUTO" class="text-cyan-500 focus:ring-0">
               </div>
-              <p class="text-[10px] text-slate-400">Smart cascade (Gemini ➔ OpenAI). High availability.</p>
+              <p class="text-[10px] text-slate-400">Smart cascade (Claude ➔ Gemini ➔ OpenAI). High availability.</p>
               <span class="mt-1.5 text-[9px] font-mono text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded w-fit">Fastest & Resilient</span>
             </label>
 
@@ -553,7 +572,7 @@
           <div class="flex items-center space-x-3 shrink-0">
             <button type="button" onclick="closeModal('createModal')" class="px-4 py-2 text-sm text-slate-400 hover:text-white">Cancel</button>
             <button type="submit" class="px-5 py-2 text-sm font-medium bg-brand-cobalt hover:bg-blue-600 rounded-lg text-white shadow-lg shadow-brand-cobalt/30 transition flex items-center space-x-2">
-              <span>Create reel</span>
+              <span id="cr_submit_label">Create reel</span>
               <i data-lucide="sparkles" class="w-4 h-4"></i>
             </button>
           </div>
@@ -1698,7 +1717,7 @@
       if (!el) return;
       const eng = document.querySelector('input[name="script_generator"]:checked');
       const av = document.getElementById("avatar_id");
-      const engLabel = {AUTO: "Auto", GEMINI: "Gemini", OPENAI: "OpenAI"}[eng ? eng.value : "AUTO"] || "Auto";
+      const engLabel = {CLAUDE: "Claude", AUTO: "Auto", GEMINI: "Gemini", OPENAI: "OpenAI"}[eng ? eng.value : "CLAUDE"] || "Claude";
       const avLabel = av && av.value !== "AUTO" ? av.options[av.selectedIndex].text.replace(/^\S+\s/, "").split(" (")[0] : "Auto";
       el.textContent = `Script engine: ${engLabel} · Teacher: ${avLabel}`;
     }
@@ -2503,6 +2522,14 @@
 
       const notReady = window.createReel && window.createReel.validate();
       if (notReady) { showToast("Pick a topic", notReady, "error", 5000); return; }
+      if (window.createReel && window.createReel.scope() !== "topic") {   // a whole chapter or book: queued as one ordered batch
+        const eng = document.querySelector('input[name="script_generator"]:checked');
+        try {
+          const r = await window.createReel.submitBulk({ tier: tierInput.value, script_generator: eng ? eng.value : "CLAUDE", avatar_id: document.getElementById("avatar_id") ? document.getElementById("avatar_id").value : "AUTO" });
+          if (r) { showToast("Batch queued", `${r.queued.length} reels queued for ${r.label}${r.skipped.length ? ` (${r.skipped.length} already had one)` : ""}. They are made one at a time, in order.`, "success", 7000); closeModal("createModal"); fetchJobs(); }
+        } catch (err) { showToast("Could not queue the batch", err.message || String(err), "error", 8000); }
+        return;
+      }
       if (!document.getElementById("topic_title").value.trim()) { showToast("Topic needed", "Type a topic, or pick one from the syllabus.", "error", 5000); return; }
       const scriptGenRadio = document.querySelector('input[name="script_generator"]:checked');
       const scriptGenerator = scriptGenRadio ? scriptGenRadio.value : "AUTO";

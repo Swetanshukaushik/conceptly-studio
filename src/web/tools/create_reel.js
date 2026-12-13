@@ -4,13 +4,13 @@
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const auth = () => ({ Authorization: `Bearer ${localStorage.getItem('token') || ''}` });
-  let SYL = null, OPTS = null, mode = 'syllabus', pack = null, look = 'auto';
+  let SYL = null, OPTS = null, mode = 'syllabus', pack = null, look = 'auto', scope = 'topic';
   const SUBJ = { science: 'Science', maths: 'Mathematics', physics: 'Physics', chemistry: 'Chemistry' };
 
   async function load() {
     try {
       const [s, o] = await Promise.all([fetch('/api/tools/syllabus', { headers: auth() }).then((r) => r.json()), fetch('/api/tools/create-options', { headers: auth() }).then((r) => r.json())]);
-      SYL = s; OPTS = o; fillClasses(); drawLooks();
+      SYL = s; OPTS = o; fillClasses(); drawLooks(); setScope(scope);
     } catch (e) { setMode('free'); }
   }
 
@@ -46,13 +46,40 @@
   function fillTopics() {
     const ch = chapter();
     $('cr_topics').innerHTML = (ch ? ch.topics : []).map((t) => {
-      const j = SYL.jobs[t.id], has = j && j.status !== 'FAILED';
+      const j = SYL.jobs[t.id], has = t.live || (j && j.status !== 'FAILED');
       return `<button type="button" data-pack="${t.id}" class="text-left p-2.5 rounded-xl border border-brand-border bg-brand-card hover:border-brand-cobalt transition">
-        <div class="flex items-start justify-between gap-2"><span class="text-sm font-semibold text-white">${esc(t.title)}</span>${has ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 shrink-0">has a reel</span>` : ''}</div>
+        <div class="flex items-start justify-between gap-2"><span class="text-sm font-semibold text-white">${esc(t.title)}</span>${has ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 shrink-0">${t.live ? 'live' : 'has a reel'}</span>` : ''}</div>
         <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-2">${esc(t.fact || '')}</p></button>`;
     }).join('') || '<p class="text-xs text-slate-500">No topics in this chapter.</p>';
     $('cr_topics').querySelectorAll('[data-pack]').forEach((b) => b.onclick = () => pick(b.dataset.pack));
-    pick(null);
+    pick(null); counts();
+  }
+  function book() { const c = SYL.tree.find((x) => String(x.class) === $('cr_class').value); return c && c.subjects.find((x) => x.subject === $('cr_subject').value); }
+  function counts() {
+    const ch = chapter(), b = book();
+    $('cr_n_chapter').textContent = ch ? `(${ch.topics.length})` : '';
+    $('cr_n_book').textContent = b ? `(${b.chapters.reduce((n, c) => n + c.topics.length, 0)})` : '';
+  }
+  function setScope(sc) {
+    scope = sc;
+    document.querySelectorAll('[data-scope]').forEach((b) => b.classList.toggle('src-on', b.dataset.scope === sc));
+    $('cr_topics').classList.toggle('opacity-40', sc !== 'topic'); $('cr_topics').classList.toggle('pointer-events-none', sc !== 'topic');
+    if (!SYL || !SYL.tree) { summary(); return; }
+    const ch = chapter(), b = book();
+    if (sc === 'chapter') $('cr_picked').innerHTML = `<span class="text-emerald-300">✓ All ${ch ? ch.topics.length : 0} topics of Ch ${esc(ch ? ch.no : '')} ${esc(ch ? ch.title : '')}, one after another</span>`;
+    else if (sc === 'book') $('cr_picked').innerHTML = `<span class="text-emerald-300">✓ The whole book: ${b ? b.chapters.length : 0} chapters, ${b ? b.chapters.reduce((n, c) => n + c.topics.length, 0) : 0} topics, chapter by chapter</span>`;
+    else pick(pack);
+    summary();
+  }
+  async function submitBulk(base) {
+    const body = { ...base, options: options(), scope: { class: +$('cr_class').value, subject: $('cr_subject').value, chapter: scope === 'chapter' ? +$('cr_chapter').value : null }, sequential: true };
+    const call = async (extra) => { const r = await fetch('/api/tools/syllabus/generate', { method: 'POST', headers: { ...auth(), 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, ...extra }) });
+      const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.detail || `HTTP ${r.status}`); return j; };
+    const dry = await call({ dry_run: true });
+    if (!dry.would_queue) { alert(`Every topic in ${dry.label} already has a reel (${dry.already_have}).`); return null; }
+    const cost = (document.getElementById('create_cost_hint') || {}).textContent || '';
+    if (!confirm(`Queue ${dry.would_queue} reels for ${dry.label}?\n\n${dry.already_have ? dry.already_have + ' topics already have a reel and are skipped.\n' : ''}They are made one at a time, in syllabus order${dry.chapters > 1 ? ', chapter by chapter' : ''}.\n${cost ? cost.replace('Estimated cost:', 'Each reel:') + ' (times ' + dry.would_queue + ')' : ''}`)) return null;
+    return call({});
   }
   function pick(id) {
     const ch = chapter(), t = id && ch && ch.topics.find((x) => x.id === id);
@@ -93,21 +120,27 @@
   }
   function summary() {
     const o = options(), bits = [];
-    bits.push(mode === 'syllabus' ? (pack ? 'NCERT topic' : 'pick a topic') : 'any topic');
+    bits.push(mode !== 'syllabus' ? 'any topic' : scope === 'chapter' ? 'whole chapter' : scope === 'book' ? 'whole book' : (pack ? 'NCERT topic' : 'pick a topic'));
     bits.push(o.look === 'auto' ? 'auto world' : (OPTS && (OPTS.looks.find((x) => x.name === o.look) || {}).label) || o.look);
     if (o.quiz === 'end') bits.push('quiz'); if (o.keywords === 'auto') bits.push('key terms'); if (o.grounding === 'on') bits.push('grounded');
     const el = $('cr_summary'); if (el) el.textContent = bits.join(' · ');
+    const btn = $('cr_submit_label');
+    if (btn && SYL && SYL.tree) {
+      const ch = chapter(), b = book(), n = mode !== 'syllabus' || scope === 'topic' ? 1 : scope === 'chapter' ? (ch ? ch.topics.length : 0) : (b ? b.chapters.reduce((k, c) => k + c.topics.length, 0) : 0);
+      btn.textContent = n > 1 ? `Queue up to ${n} reels` : 'Create reel';
+    }
   }
   function validate() {
-    if (mode === 'syllabus' && !pack) { return 'Pick a topic from the syllabus, or switch to "Any topic".'; }
+    if (mode === 'syllabus' && scope === 'topic' && !pack) { return 'Pick a topic from the syllabus, or switch to "Any topic".'; }
     return null;
   }
 
-  window.createReel = { packId: () => (mode === 'syllabus' ? pack : null), options, validate };
+  window.createReel = { packId: () => (mode === 'syllabus' && scope === 'topic' ? pack : null), options, validate, scope: () => (mode === 'syllabus' ? scope : 'topic'), submitBulk };
   window.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-src]').forEach((b) => b.onclick = () => setMode(b.dataset.src));
-    $('cr_class').onchange = fillSubjects; $('cr_subject').onchange = fillChapters; $('cr_chapter').onchange = fillTopics;
+    document.querySelectorAll('[data-scope]').forEach((b) => b.onclick = () => setScope(b.dataset.scope));
+    $('cr_class').onchange = () => { fillSubjects(); setScope(scope); }; $('cr_subject').onchange = () => { fillChapters(); setScope(scope); }; $('cr_chapter').onchange = () => { fillTopics(); setScope(scope); };
     ['cr_grounding', 'cr_quiz', 'cr_keywords', 'cr_camera'].forEach((id) => $(id).addEventListener('change', summary));
-    setMode('syllabus'); load();
+    setMode('syllabus'); setScope('topic'); load();
   });
 })();

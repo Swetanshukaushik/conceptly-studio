@@ -206,7 +206,7 @@ class CreateReelRequest(BaseModel):
     subject: str = "Physics"
     topic_id: Optional[str] = None
     generation_tier: ReelGenerationTier = ReelGenerationTier.DEFAULT
-    script_generator: Optional[str] = "AUTO"  # "AUTO", "GEMINI", "OPENAI"
+    script_generator: Optional[str] = "CLAUDE"  # "CLAUDE" (default), "AUTO" (Claude, then Gemini, then OpenAI), "GEMINI", "OPENAI"
     voice_id: Optional[str] = None
     custom_prompt: Optional[str] = None
     avatar_id: Optional[str] = "AUTO"  # Persona selection or AUTO-match by curriculum

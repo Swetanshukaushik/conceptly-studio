@@ -77,7 +77,48 @@ class LLMFactory:
     @classmethod
     def is_llm_configured(cls) -> bool:
         """Returns True if any valid LLM provider API key is configured."""
-        return bool(settings.GEMINI_API_KEY or settings.OPENAI_API_KEY or settings.ANTHROPIC_API_KEY)
+        return bool(settings.GEMINI_API_KEY or settings.OPENAI_API_KEY or cls.claude_available())
+
+    @staticmethod
+    def claude_available() -> bool:
+        """Claude credentials: ANTHROPIC_API_KEY (.env or environment), ANTHROPIC_AUTH_TOKEN, or an `ant auth login` profile on disk."""
+        import os
+        return bool(settings.ANTHROPIC_API_KEY or os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN")
+                    or os.path.isdir(os.path.expanduser("~/.config/anthropic")))
+
+    @classmethod
+    def _claude_generate(cls, system: str, user: str, response_model, profile: str):
+        """One Claude call returning `response_model`. The JSON schema is in the system prompt (scene plans carry extra fields,
+        so strict structured outputs would reject them); the reply is parsed and validated like Gemini's. Streams (long outputs),
+        adaptive thinking with effort per profile, and server-side refusal fallbacks."""
+        import anthropic
+        from src.services.config_loader import load_json
+        from src.services.media import usage as _usage
+        cfg = load_json("llm_models.json").get("claude", {})
+        model = cfg.get("model", "claude-sonnet-5-5")
+        effort = (cfg.get("effort") or {}).get(profile) or (cfg.get("effort") or {}).get("default", "medium")
+        client = anthropic.Anthropic(api_key=settings.ANTHROPIC_API_KEY) if settings.ANTHROPIC_API_KEY else anthropic.Anthropic()
+        _usage.check_live("Anthropic")
+        with client.beta.messages.stream(
+            model=model, max_tokens=int(cfg.get("max_tokens", 32000)), system=system,
+            messages=[{"role": "user", "content": user}],
+            thinking={"type": "adaptive"}, output_config={"effort": effort},
+            betas=["server-side-fallback-2026-07-01"], fallbacks="default",
+        ) as stream:
+            message = stream.get_final_message()
+        _usage.record_anthropic(message, getattr(message, "model", model) or model)
+        if message.stop_reason == "refusal":
+            raise RuntimeError(f"Claude declined this request ({getattr(message.stop_details, 'category', None)})")
+        if message.stop_reason == "max_tokens":
+            raise RuntimeError("Claude's reply hit max_tokens before the JSON was complete")
+        text = "".join(b.text for b in message.content if b.type == "text").strip()
+        if text.startswith("```"):
+            text = text.split("\n", 1)[1] if "\n" in text else text
+            text = text.rsplit("```", 1)[0]
+        start, end = text.find("{"), text.rfind("}")
+        data = json.loads(text[start:end + 1] if start >= 0 and end > start else text)
+        print(f"🤖 LLM model used: {model} (profile {profile}, effort {effort})")
+        return response_model.model_validate(cls._coerce_payload(data, response_model))
 
     @classmethod
     def generate_json(
@@ -106,8 +147,24 @@ class LLMFactory:
 
         target_provider = (provider or "AUTO").upper().strip()
 
+        # Specific route: CLAUDE explicitly chosen (the default script engine)
+        if target_provider in ("CLAUDE", "ANTHROPIC"):
+            if not cls.claude_available():
+                raise RuntimeError("Missing Claude credentials: set ANTHROPIC_API_KEY in .env (or sign in with `ant auth login`), or pick another Script Generator.")
+            try:
+                return cls._claude_generate(enriched_system_prompt, user_prompt, response_model, profile)
+            except Exception as e:
+                import anthropic
+                if isinstance(e, anthropic.RateLimitError) or "credit balance" in str(e).lower():
+                    raise RuntimeError(f"Credits Finished: Claude API credits or rate limit exhausted: {e}")
+                if isinstance(e, anthropic.AuthenticationError):
+                    raise RuntimeError("Claude credentials were rejected: check ANTHROPIC_API_KEY (or run `ant auth login`).")
+                if not settings.ALLOW_OFFLINE_DEV_FALLBACK:
+                    raise RuntimeError(f"Claude generation failed: {e}")
+                print(f"⚠️ Claude generation failed: {e}. Falling back for dev/test...")
+
         # Specific route: OPENAI explicitly chosen by user
-        if target_provider == "OPENAI":
+        elif target_provider == "OPENAI":
             if not settings.OPENAI_API_KEY:
                 raise RuntimeError(
                     "Missing OpenAI API Key: OPENAI_API_KEY is not configured in .env. "
@@ -172,27 +229,14 @@ class LLMFactory:
                 if not settings.ALLOW_OFFLINE_DEV_FALLBACK:
                     raise RuntimeError(f"Google Gemini generation error: {e}")
 
-        # Smart AUTO Route (or Ultra Tier with Anthropic)
+        # Smart AUTO Route: Claude, then Gemini, then OpenAI
         else:
-            # 1. Ultra Tier: Attempt Claude 3.5 Sonnet
-            if tier == ReelGenerationTier.ULTRA and settings.ANTHROPIC_API_KEY:
+            # 1. Claude first (every tier), when credentials exist
+            if cls.claude_available():
                 try:
-                    import anthropic
-                    client = anthropic.Anthropic(api_key=settings.ANTHROPIC_API_KEY)
-                    from src.services.media import usage as _usage
-                    _usage.check_live("Anthropic")
-                    message = client.messages.create(
-                        model="claude-3-5-sonnet-20241022",
-                        max_tokens=2048,
-                        system=enriched_system_prompt,
-                        messages=[{"role": "user", "content": user_prompt}]
-                    )
-                    _usage.record_anthropic(message, "claude-3-5-sonnet-20241022")
-                    content = message.content[0].text
-                    parsed = json.loads(content)
-                    return response_model.model_validate(cls._coerce_payload(parsed, response_model))
+                    return cls._claude_generate(enriched_system_prompt, user_prompt, response_model, profile)
                 except Exception as e:
-                    print(f"⚠️ Anthropic generation failed: {e}. Falling back...")
+                    print(f"⚠️ Claude generation failed: {e}. Falling back...")
 
             # 2. Prioritize Gemini (Fastest, active quota)
             if settings.GEMINI_API_KEY:

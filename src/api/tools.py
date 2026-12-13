@@ -119,7 +119,7 @@ def _packs():
         for p in packs:
             n = p["ncert"]
             ch = tree.setdefault(n["class"], {}).setdefault(n["subject"], {}).setdefault(n["chapter_no"], {"no": n["chapter_no"], "title": n.get("chapter_title", ""), "topics": []})
-            ch["topics"].append({"id": p["id"], "title": p["topic"]["title"], "fact": (p.get("learning") or {}).get("core_fact", ""), "seconds": p.get("duration_sec")})
+            ch["topics"].append({"id": p["id"], "title": p["topic"]["title"], "fact": (p.get("learning") or {}).get("core_fact", ""), "seconds": p.get("duration_sec"), "live": bool(p.get("existing_reel"))})
         _SYL.update(stamp=stamp, packs={p["id"]: p for p in packs},
                     tree=[{"class": c, "subjects": [{"subject": s, "chapters": [tree[c][s][k] for k in sorted(tree[c][s])]} for s in sorted(tree[c])]} for c in sorted(tree)])
     return _SYL
@@ -150,35 +150,67 @@ def syllabus_topic(topic_id: str, current_user: User = Depends(get_current_user)
 
 
 class GenerateRequest(BaseModel):
-    topic_ids: List[str]
+    topic_ids: List[str] = []
     tier: str = "free"
+    scope: Optional[Dict[str, Any]] = None        # {"class": 6, "subject": "science", "chapter": 8}; no chapter = the whole book
+    options: Optional[Dict[str, Any]] = None       # the New reel form's options (look, quiz, keywords, camera, grounding)
+    script_generator: str = "CLAUDE"
+    avatar_id: str = "AUTO"
+    sequential: bool = True                        # one reel at a time, chapter by chapter, topic by topic
+    dry_run: bool = False                          # only count what would be queued
+
+
+def _scope_packs(scope: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Packs of one chapter, or of a whole book (every chapter), in syllabus order."""
+    from src.services import ncert_packs
+    ch = scope.get("chapter")
+    return list(ncert_packs.iter_packs(cls=int(scope["class"]), subject=str(scope["subject"]), chapter=int(ch) if ch not in (None, "", "all") else None))
 
 
 @router.post("/syllabus/generate")
 def syllabus_generate(req: GenerateRequest, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
-    """Creates and queues one reel job per topic (skipping topics that already have a live or running job)."""
+    """Creates and queues reel jobs for chosen topics, a whole chapter or a whole book, skipping topics that already have a
+    live or running job. A chapter or book is one batch: with `sequential` the queue makes its reels one at a time, in order."""
     from src.models.entities import JobStage, ReelJob
     from src.models.schemas import JobStatus
-    from src.services import ncert_packs, queue
+    from src.services import ncert_packs, queue, reel_options
+    from src.services.llm_factory import LLMFactory
     from src.services.tiers import require_available
     try:
         require_available(req.tier)
     except RuntimeError as e:
         raise HTTPException(400, str(e))
-    packs = _packs()["packs"]; made, skipped = [], []
-    for tid in req.topic_ids[:50]:
-        p = packs.get(tid)
-        if not p: skipped.append({"id": tid, "why": "unknown topic"}); continue
-        if ncert_packs.existing_job(db, p): skipped.append({"id": tid, "why": "already has a job"}); continue
-        job = ReelJob(user_id=current_user.id, status=JobStatus.PENDING.value, **ncert_packs.job_fields(p, req.tier.upper()))
+    engine = (req.script_generator or "CLAUDE").upper()
+    if engine in ("CLAUDE", "ANTHROPIC") and not LLMFactory.claude_available() and not req.dry_run:
+        raise HTTPException(400, "Missing Claude credentials: set ANTHROPIC_API_KEY in .env (or sign in with `ant auth login`), or pick another Script Generator.")
+    packs_by_id = _packs()["packs"]
+    packs = _scope_packs(req.scope) if req.scope else [packs_by_id[t] for t in req.topic_ids if t in packs_by_id]
+    if len(packs) > 400: raise HTTPException(400, "Too many topics in one request (400 at most)")
+    todo, skipped = [], []
+    for p in packs:   # a topic with a live reel in the app, or a job made or running here, is not made again
+        (skipped if (p.get("existing_reel") or ncert_packs.existing_job(db, p)) else todo).append(p)
+    label = ""
+    if req.scope:
+        n = todo[0]["ncert"] if todo else (packs[0]["ncert"] if packs else {})
+        label = f"Class {req.scope['class']} {ncert_packs.SUBJECT_LABEL.get(req.scope['subject'], req.scope['subject'])}" + (f" · Ch {req.scope['chapter']} {n.get('chapter_title', '')}" if req.scope.get("chapter") not in (None, "", "all") else f" · {n.get('book', 'whole book')}")
+    if req.dry_run:
+        return {"would_queue": len(todo), "already_have": len(skipped), "chapters": len({p["ncert"]["chapter_no"] for p in todo}), "label": label}
+    batch_id = uuid.uuid4().hex[:12] if len(todo) > 1 else None
+    made = []
+    for i, p in enumerate(todo):
+        opts = dict(req.options or {})
+        if batch_id:
+            opts["batch"] = {"id": batch_id, "index": i, "size": len(todo), "label": label, "sequential": req.sequential}
+        fields = ncert_packs.job_fields(p, req.tier.upper()); fields["script_generator"] = engine
+        job = ReelJob(user_id=current_user.id, status=JobStatus.PENDING.value, options=reel_options.clean_json(opts), **fields)
         db.add(job); db.commit(); db.refresh(job)
         for name in ("CURRICULUM_DISCOVERY", "CONCEPT_EXTRACTION", "SCRIPTWRITING", "GATE_1_REVIEW", "QUIZ_GENERATION", "GATE_2_REVIEW", "VOICE_SYNTHESIS",
                      "KINETIC_SUBTITLES", "VIDEO_COMPOSITING", "GATE_3_REVIEW", "PUBLISHING"):
             db.add(JobStage(job_id=job.id, stage_name=name, status="PENDING"))
         db.commit()
-        queue.enqueue(db, job.id, "end_to_end", {"avatar_id": "AUTO"})
-        made.append({"id": tid, "job_id": job.id})
-    return {"queued": made, "skipped": skipped}
+        queue.enqueue(db, job.id, "end_to_end", {"avatar_id": req.avatar_id or "AUTO"})
+        made.append({"id": p["id"], "job_id": job.id})
+    return {"queued": made, "skipped": [{"id": p["id"], "why": "already live in the app" if p.get("existing_reel") else "already has a job"} for p in skipped], "batch": batch_id, "label": label}
 
 
 # ---------------------------------------------------------------- 2. live reels (shared by quality and regeneration)

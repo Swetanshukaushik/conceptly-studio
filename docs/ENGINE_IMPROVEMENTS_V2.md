@@ -337,3 +337,15 @@ An audit of one still per scene type (anatomy, biology, chemistry, molecules, ph
   - `src/services/reel_options.py` covers grounding for the writer, the look for the designer, and `apply()` on the final render spec (quiz, keywords, camera).
   - Tests: `tests/test_reel_options.py`.
 - **Verified on the live "Alive Or Not?" spec:** 4 key terms and a 4-option quiz card on the last beat, rendered correctly.
+
+## Whole chapter / whole book, and Claude as the script engine (2026-12-13)
+- **New reel form → From the syllabus → "Make reels for":** One topic, Whole chapter (N) or Whole book (N).
+  - A chapter or book is one batch (`/api/tools/syllabus/generate` with `scope`).
+  - A dry run counts it first and the creator confirms.
+  - Topics already live in the app (`existing_reel` in the pack) or with a job here are skipped.
+- **Sequential:** each job carries `options.batch {id, index, size, label, sequential}`. The queue's `claim_next` skips a batch job while an earlier reel of the same batch still has work queued or running, so a book is made chapter by chapter, topic by topic, without blocking other reels.
+- **Claude is the default script engine:**
+  - `CLAUDE` uses Claude Sonnet 5.5 (`config/llm_models.json` → `claude`) through the Anthropic SDK: streamed, adaptive thinking, effort per profile, server-side refusal fallbacks.
+  - AUTO now tries Claude first, then Gemini, then OpenAI.
+  - Credentials: `ANTHROPIC_API_KEY` in `.env`, or `ant auth login`.
+- Tests: `tests/test_batches_and_claude.py` (in-memory database).

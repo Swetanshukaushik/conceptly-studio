@@ -77,10 +77,32 @@ def recover_expired(db) -> int:
     return n
 
 
+def _waiting_for_batch(db, job_id: str) -> bool:
+    """True when the job belongs to a sequential batch (options.batch, from a whole-chapter or whole-book request) and an
+    earlier reel of that batch still has work queued or running."""
+    import json as _json
+    from src.models.entities import QueuedTask, ReelJob
+    job = db.query(ReelJob).filter(ReelJob.id == job_id).first()
+    try:
+        batch = (_json.loads(job.options or "{}") or {}).get("batch") if job else None
+    except ValueError:
+        batch = None
+    if not batch or not batch.get("sequential", True):
+        return False
+    bid, idx = batch.get("id"), int(batch.get("index", 0))
+    earlier = [j for j in db.query(ReelJob.id, ReelJob.options).filter(ReelJob.options.like(f'%"{bid}"%')).all()
+               if (_json.loads(j[1] or "{}").get("batch") or {}).get("id") == bid and int((_json.loads(j[1] or "{}").get("batch") or {}).get("index", 0)) < idx]
+    if not earlier:
+        return False
+    return db.query(QueuedTask).filter(QueuedTask.job_id.in_([j[0] for j in earlier]), QueuedTask.state.in_(["queued", "running"])).count() > 0
+
+
 def claim_next(db, worker_id: str):
     from src.models.entities import QueuedTask
     cfg = load_json("queue.json")
-    for t in db.query(QueuedTask).filter(QueuedTask.state == "queued", QueuedTask.run_after <= now()).order_by(QueuedTask.created_at).limit(5).all():
+    for t in db.query(QueuedTask).filter(QueuedTask.state == "queued", QueuedTask.run_after <= now()).order_by(QueuedTask.created_at).limit(50).all():
+        if _waiting_for_batch(db, t.job_id):   # a chapter/book batch runs one reel at a time, in order
+            continue
         updated = db.query(QueuedTask).filter(QueuedTask.id == t.id, QueuedTask.state == "queued").update(
             {"state": "running", "worker": worker_id, "lease_until": now() + datetime.timedelta(seconds=float(cfg["lease_seconds"]))})
         db.commit()
