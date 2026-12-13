@@ -191,8 +191,14 @@ def syllabus_generate(req: GenerateRequest, db: Session = Depends(get_db), curre
     packs = _scope_packs(req.scope) if req.scope else [packs_by_id[t] for t in req.topic_ids if t in packs_by_id]
     if len(packs) > 400: raise HTTPException(400, "Too many topics in one request (400 at most)")
     todo, skipped = [], []
+    from src.models.entities import ReelJob as _RJ
+    made = {(j.class_level, (j.subject or "").lower(), (j.topic_title or "").strip().lower())   # jobs whose topic id was replaced by the pipeline
+            for j in db.query(_RJ.class_level, _RJ.subject, _RJ.topic_title).filter(_RJ.status != "FAILED").all()}
+    def has_job(p):
+        n = p["ncert"]
+        return bool(ncert_packs.existing_job(db, p)) or (n["class"], ncert_packs.SUBJECT_LABEL.get(n["subject"], n["subject"]).lower(), p["topic"]["title"].strip().lower()) in made
     for p in packs:   # a topic with a live reel in the app, or a job made or running here, is not made again
-        (skipped if (p.get("existing_reel") or ncert_packs.existing_job(db, p)) else todo).append(p)
+        (skipped if (p.get("existing_reel") or has_job(p)) else todo).append(p)
     label = ""
     if req.scope:
         n = todo[0]["ncert"] if todo else (packs[0]["ncert"] if packs else {})

@@ -137,3 +137,18 @@ def publish(job) -> Dict[str, Any]:
     t = b["chapters"][0]["topics"][0]
     return {"videoUrl": public, "topicId": t["id"], "reelId": t["reel"]["id"], "quizCount": len(t["quiz"]), "where": pf["where"],
             "catalog_visible": r.returncode == 0, "log_tail": log[-800:]}
+
+
+def publish_and_mark(db, job) -> Dict[str, Any]:
+    """Publish one job and record it exactly as the Studio's Publish button does (stage, status, video link)."""
+    from src.models.schemas import JobStatus
+    from src.pipeline.orchestrator import PipelineOrchestrator
+    record = publish(job)
+    script = json.loads(job.script_data or "{}"); script["publish"] = record; job.script_data = json.dumps(script)
+    job.video_url = record["videoUrl"]
+    PipelineOrchestrator._update_stage(db, job.id, "PUBLISHING", "COMPLETED", 100,
+                                       f"Live in the app: {record['where']} ({record['quizCount']} quiz questions)" + ("" if record["catalog_visible"] else "; the app's catalog has not shown it yet"))
+    PipelineOrchestrator._update_stage(db, job.id, "GATE_3_REVIEW", "COMPLETED", 100, "Approved and published by creator.")
+    job.status = JobStatus.PUBLISHED.value
+    db.commit()
+    return record
