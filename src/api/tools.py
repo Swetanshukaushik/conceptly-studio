@@ -181,6 +181,10 @@ def syllabus_generate(req: GenerateRequest, db: Session = Depends(get_db), curre
     except RuntimeError as e:
         raise HTTPException(400, str(e))
     engine = (req.script_generator or "CLAUDE").upper()
+    if engine == "CLAUDE_CODE" and not req.dry_run:
+        cc = LLMFactory.claude_code_status()
+        if not cc["installed"] or not cc["logged_in"]:
+            raise HTTPException(400, "Claude Code (developer mode) is not ready: " + ("install Claude Code" if not cc["installed"] else "run `claude` in a terminal and sign in with /login") + ", then try again.")
     if engine in ("CLAUDE", "ANTHROPIC") and not LLMFactory.claude_available() and not req.dry_run:
         raise HTTPException(400, "Missing Claude credentials: set ANTHROPIC_API_KEY in .env (or sign in with `ant auth login`), or pick another Script Generator.")
     packs_by_id = _packs()["packs"]

@@ -497,6 +497,17 @@
               <span class="mt-1.5 text-[9px] font-mono text-orange-300 bg-orange-500/10 px-1.5 py-0.5 rounded w-fit">Default</span>
             </label>
 
+            <label id="cr_engine_cc" class="hidden relative flex flex-col p-2.5 rounded-lg border border-dashed border-fuchsia-500/50 cursor-pointer bg-fuchsia-500/5 hover:border-fuchsia-400 transition group">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-bold text-white flex items-center space-x-1">
+                  <span>🧪 Claude Code (developer)</span>
+                </span>
+                <input type="radio" name="script_generator" value="CLAUDE_CODE" class="text-fuchsia-500 focus:ring-0">
+              </div>
+              <p class="text-[10px] text-slate-400">Writes through this Mac's Claude Code (Sonnet) on your claude.ai plan. For testing the pipeline; uses your plan's usage limits.</p>
+              <span class="mt-1.5 text-[9px] font-mono text-fuchsia-300 bg-fuchsia-500/10 px-1.5 py-0.5 rounded w-fit">Developer mode</span>
+            </label>
+
             <label class="relative flex flex-col p-2.5 rounded-lg border border-brand-border cursor-pointer bg-brand-card hover:border-cyan-500/60 transition group">
               <div class="flex items-center justify-between mb-1">
                 <span class="text-xs font-bold text-white flex items-center space-x-1">
@@ -530,6 +541,9 @@
               <span class="mt-1.5 text-[9px] font-mono text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded w-fit">Direct OpenAI API</span>
             </label>
           </div>
+          <label class="flex items-center gap-2 text-[11px] text-slate-300 pt-1 cursor-pointer select-none">
+            <input type="checkbox" id="cr_devmode" class="accent-fuchsia-500"> <span>Developer mode: show the Claude Code engine (for testing without an API key)</span>
+          </label>
           <div class="text-[10px] text-slate-400 flex items-center space-x-1 pt-0.5">
             <i data-lucide="info" class="w-3 h-3 text-cyan-400 shrink-0"></i>
             <span>Audio-first narration (no visual cues, equations in words). Voice and persona come from the selected teacher.</span>
@@ -1746,7 +1760,7 @@
       if (!el) return;
       const eng = document.querySelector('input[name="script_generator"]:checked');
       const av = document.getElementById("avatar_id");
-      const engLabel = {CLAUDE: "Claude", AUTO: "Auto", GEMINI: "Gemini", OPENAI: "OpenAI"}[eng ? eng.value : "CLAUDE"] || "Claude";
+      const engLabel = {CLAUDE_CODE: "Claude Code (dev)", CLAUDE: "Claude", AUTO: "Auto", GEMINI: "Gemini", OPENAI: "OpenAI"}[eng ? eng.value : "CLAUDE"] || "Claude";
       const avLabel = av && av.value !== "AUTO" ? av.options[av.selectedIndex].text.replace(/^\S+\s/, "").split(" (")[0] : "Auto";
       el.textContent = `Script engine: ${engLabel} · Teacher: ${avLabel}`;
     }

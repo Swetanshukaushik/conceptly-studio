@@ -97,5 +97,10 @@
       "vision_qa": "medium"
     },
     "note": "Claude via the Anthropic SDK (credentials: ANTHROPIC_API_KEY in .env, or an `ant auth login` profile). Claude Sonnet 5.5 writes the scripts (adaptive thinking on; effort sets its depth per profile). Refusals fall back server-side (fallbacks: default)."
+  },
+  "claude_code": {
+    "model": "sonnet",
+    "timeout_seconds": 900,
+    "note": "Developer mode only: writes through the local Claude Code CLI (`claude -p`) on the signed-in claude.ai plan. For testing the pipeline end to end; real batches should use the Anthropic API (`claude`). Not part of AUTO."
   }
 }

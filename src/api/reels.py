@@ -173,6 +173,7 @@ def get_system_config_status(current_user: User = Depends(get_current_user)):
         "gemini_active": bool(settings.GEMINI_API_KEY),
         "openai_active": bool(settings.OPENAI_API_KEY),
         "anthropic_active": LLMFactory.claude_available(),
+        "claude_code": {k: v for k, v in LLMFactory.claude_code_status().items() if k in ("installed", "logged_in")},
         "fal_active": bool(settings.FAL_KEY),
         "kling_active": bool(settings.KLING_API_KEY),
         "runway_active": bool(settings.RUNWAY_API_KEY),
@@ -538,6 +539,10 @@ def create_reel_job(
 
     # Script Generator Key Validation: strictly NO silent fallbacks
     selected_generator = (payload.script_generator or "AUTO").upper().strip()
+    if selected_generator == "CLAUDE_CODE":
+        cc = LLMFactory.claude_code_status()
+        if not cc["installed"] or not cc["logged_in"]:
+            raise HTTPException(status_code=400, detail="Claude Code (developer mode) is not ready: " + ("install Claude Code" if not cc["installed"] else "run `claude` in a terminal and sign in with /login") + ", then try again.")
     if selected_generator in ("CLAUDE", "ANTHROPIC") and not LLMFactory.claude_available():
         raise HTTPException(
             status_code=400,

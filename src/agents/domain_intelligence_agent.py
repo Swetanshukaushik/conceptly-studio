@@ -120,9 +120,9 @@ Analyze this domain deeply. Extract the misconception, paradox hook, 45s scope b
                 user_prompt=user_prompt,
                 response_model=DomainPedagogyDossier,
                 tier=tier,
-                provider="GEMINI" if target_provider == "GEMINI" else "AUTO"
+                provider=target_provider if target_provider in ("GEMINI", "CLAUDE", "CLAUDE_CODE") else "AUTO"
             )
-            dossier.provider_used = "Google Gemini 2.5/3.5 Flash" if target_provider == "GEMINI" else "Auto-Selected LLM"
+            dossier.provider_used = {"GEMINI": "Google Gemini 2.5/3.5 Flash", "CLAUDE": "Claude Sonnet 5.5", "CLAUDE_CODE": "Claude Code (developer mode)"}.get(target_provider, "Auto-Selected LLM")
             return dossier
         except Exception as e:
             if "Credits Finished" in str(e):

@@ -19,10 +19,24 @@
   async function engineCheck() {
     try {
       const c = await fetch('/api/reels/system/config-status', { headers: auth() }).then((r) => r.json());
-      const claudeReady = !!c.anthropic_active;
+      const claudeReady = !!c.anthropic_active, cc = c.claude_code || {};
+      const dev = $('cr_devmode'), ccCard = $('cr_engine_cc');
+      const applyDev = () => {
+        const on = dev.checked; ccCard.classList.toggle('hidden', !on);
+        try { localStorage.setItem('studioDevMode', on ? '1' : '0'); } catch (e) {}
+        const pick = document.querySelector(`input[name="script_generator"][value="${on ? 'CLAUDE_CODE' : 'CLAUDE'}"]`);
+        if (pick) { pick.checked = true; pick.dispatchEvent(new Event('change')); }
+      };
+      dev.checked = (localStorage.getItem('studioDevMode') === '1'); dev.onchange = applyDev; applyDev();
       const warn = $('cr_engine_warn');
       const chosen = () => (document.querySelector('input[name="script_generator"]:checked') || {}).value || 'CLAUDE';
       const show = () => {
+        const ccOff = chosen() === 'CLAUDE_CODE' && !(cc.installed && cc.logged_in);
+        if (ccOff) {
+          warn.classList.remove('hidden');
+          warn.innerHTML = cc.installed ? '<b>Claude Code is not signed in on this Mac.</b> Open Terminal, run <code>claude</code>, type <code>/login</code> and sign in with your claude.ai account, then reopen this form.' : '<b>Claude Code is not installed</b>, so developer mode cannot write reels.';
+          return;
+        }
         const off = !claudeReady && chosen() === 'CLAUDE';
         warn.classList.toggle('hidden', !off);
         warn.innerHTML = off ? '<b>Claude is not set up yet</b>, so reels cannot be written. Add <code>ANTHROPIC_API_KEY=…</code> to the Studio\'s <code>.env</code> file (or run <code>ant auth login</code>) and restart the Studio, or choose another script engine under Advanced.' : '';

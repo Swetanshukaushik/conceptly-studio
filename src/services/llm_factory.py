@@ -77,7 +77,7 @@ class LLMFactory:
     @classmethod
     def is_llm_configured(cls) -> bool:
         """Returns True if any valid LLM provider API key is configured."""
-        return bool(settings.GEMINI_API_KEY or settings.OPENAI_API_KEY or cls.claude_available())
+        return bool(settings.GEMINI_API_KEY or settings.OPENAI_API_KEY or cls.claude_available() or cls.claude_code_status().get("installed"))
 
     @staticmethod
     def claude_available() -> bool:
@@ -85,6 +85,66 @@ class LLMFactory:
         import os
         return bool(settings.ANTHROPIC_API_KEY or os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN")
                     or os.path.isdir(os.path.expanduser("~/.config/anthropic")))
+
+    _cc_status: Dict[str, Any] = {}
+
+    @classmethod
+    def claude_code_status(cls) -> Dict[str, Any]:
+        """Developer mode engine: is the Claude Code CLI installed and signed in? Cached for a minute."""
+        import shutil, subprocess, time
+        if cls._cc_status and time.time() - cls._cc_status.get("at", 0) < 60:
+            return cls._cc_status
+        path = shutil.which("claude") or next((p for p in ("/opt/homebrew/bin/claude", "/usr/local/bin/claude") if os.path.exists(p)), None)
+        out = {"installed": bool(path), "logged_in": False, "path": path, "at": time.time()}
+        if path:
+            try:
+                r = subprocess.run([path, "auth", "status"], capture_output=True, text=True, timeout=20)
+                out["logged_in"] = bool(json.loads(r.stdout or "{}").get("loggedIn"))
+            except Exception:
+                pass
+        cls._cc_status = out
+        return out
+
+    @classmethod
+    def _claude_code_generate(cls, system: str, user: str, response_model, profile: str):
+        """Developer mode: one call through the local Claude Code CLI (`claude -p`, no tools, no saved session), on the
+        signed-in claude.ai plan. Same contract as the other providers: the schema is in the system prompt, the reply is
+        parsed and validated."""
+        import subprocess, tempfile
+        from src.services.config_loader import load_json
+        st = cls.claude_code_status()
+        if not st["installed"]:
+            raise RuntimeError("Claude Code (developer mode) is not installed: the `claude` command was not found.")
+        if not st["logged_in"]:
+            raise RuntimeError("Claude Code (developer mode) is not signed in: run `claude` once in a terminal and sign in with /login.")
+        cfg = load_json("llm_models.json").get("claude_code", {})
+        with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as f:
+            f.write(system); sys_file = f.name
+        try:
+            env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")}   # always the claude.ai sign-in
+            r = subprocess.run([st["path"], "-p", "--model", cfg.get("model", "sonnet"), "--output-format", "json", "--tools", "",
+                                "--system-prompt-file", sys_file, "--no-session-persistence"],
+                               input=user, capture_output=True, text=True, timeout=float(cfg.get("timeout_seconds", 900)), env=env, cwd=tempfile.gettempdir())
+        finally:
+            os.unlink(sys_file)
+        try:
+            res = json.loads(r.stdout)
+        except ValueError:
+            raise RuntimeError(f"Claude Code returned no JSON (exit {r.returncode}): {(r.stderr or r.stdout)[-300:]}")
+        text = str(res.get("result") or "")
+        if res.get("is_error"):
+            low = text.lower()
+            if "limit" in low or "usage" in low:
+                raise RuntimeError(f"Credits Finished: Claude Code usage limit reached ({text[:200]})")
+            raise RuntimeError(f"Claude Code failed: {text[:300]}")
+        text = text.strip()
+        if text.startswith("```"):
+            text = text.split("\n", 1)[1] if "\n" in text else text
+            text = text.rsplit("```", 1)[0]
+        start, end = text.find("{"), text.rfind("}")
+        data = json.loads(text[start:end + 1] if start >= 0 and end > start else text)
+        print(f"🤖 LLM model used: Claude Code {cfg.get('model', 'sonnet')} (developer mode, profile {profile})")
+        return response_model.model_validate(cls._coerce_payload(data, response_model))
 
     @classmethod
     def _claude_generate(cls, system: str, user: str, response_model, profile: str):
@@ -146,6 +206,10 @@ class LLMFactory:
             pass
 
         target_provider = (provider or "AUTO").upper().strip()
+
+        # Developer mode: the local Claude Code CLI on the claude.ai plan (never part of AUTO)
+        if target_provider == "CLAUDE_CODE":
+            return cls._claude_code_generate(enriched_system_prompt, user_prompt, response_model, profile)
 
         # Specific route: CLAUDE explicitly chosen (the default script engine)
         if target_provider in ("CLAUDE", "ANTHROPIC"):
