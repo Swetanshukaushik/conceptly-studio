@@ -38,6 +38,11 @@ CAMERAS = {
     "C": ["slow push-in", "slow lateral track", "macro close-up", "gentle orbit", "slow pull-back to show the whole scene"],
     "D": ["slow orbit that reveals structure", "macro push-in", "cutaway reveal of the inside", "slow lateral track", "slow pull-back to show the whole scene"],
 }
+CAMERAS["E"] = CAMERAS["D"]
+GROUNDING = os.path.join(DATA, "grounding.json")
+SECTION_INDEX = os.path.join(DATA, "sections")
+MANIFEST = os.path.join(DATA, "sources.json")
+SUBJECTS = ("science", "maths", "physics", "chemistry")
 
 
 def slug(text, limit=48):
@@ -94,6 +99,15 @@ def parse_seeds(cls, subject):
             continue
         raise SystemExit(f"{path}:{n}: cannot read line: {line[:60]}")
     return out
+
+
+def ground_key(cls, subject, chapter_no, title):
+    """Stable key of a topic in _data/grounding.json (independent of the topic's order in its chapter)."""
+    return f"c{cls:02d}-{subject}-ch{chapter_no:02d}-{slug(title, 40)}"
+
+
+def load_grounding():
+    return load_json(GROUNDING)["topics"] if os.path.exists(GROUNDING) else {}
 
 
 def band_of(cls, bands):
@@ -166,7 +180,7 @@ def prompt_for(model_name, shot, ctx, models):
     return body
 
 
-def build_pack(book, chap, seed, order, band, bands, models, existing):
+def build_pack(book, chap, seed, order, band, bands, models, existing, grounding=None):
     total = float(seed["d"] or bands["bands"][band]["duration_sec"])
     b = bands["bands"][band]
     sb = storyboard(seed, band, bands, total)
@@ -180,7 +194,8 @@ def build_pack(book, chap, seed, order, band, bands, models, existing):
     for p, s in zip(prompts["seedance"], sb):
         p["clip_request_sec"] = clip_request(models, "seedance", s["seconds"])
     words = int(round(total * b["words_per_second"]))
-    return {
+    g = (grounding or {}).get(ground_key(book["class"], book["subject"], chap[0], seed["title"]))
+    pack = {
         "id": f"ncert-c{book['class']:02d}-{book['subject']}-ch{chap[0]:02d}-t{order:02d}-{slug(seed['title'], 30)}",
         "status": "prompt_ready",
         "ncert": {"class": book["class"], "subject": book["subject"], "book": book["book"], "book_code": book["code"], "chapter_no": chap[0],
@@ -204,6 +219,11 @@ def build_pack(book, chap, seed, order, band, bands, models, existing):
         ],
         "existing_reel": existing,
     }
+    if g:
+        pack["ncert"]["topic_source"] = ("authored in our own words, then matched to the NCERT book section(s) in syllabus_context; "
+                                         "the section text is served locally at generation time (src/services/ncert_packs.py syllabus_text)")
+        pack["syllabus_context"] = dict(g, key_fact=seed["core"])
+    return pack
 
 
 def render_md(pack, models):
@@ -214,7 +234,15 @@ def render_md(pack, models):
     if pack["existing_reel"]:
         e = pack["existing_reel"]
         lines += [f"Already published as an animated reel: `{e['topicId']}` (see docs/LIVE_CATALOG.md).", ""]
-    lines += ["## What the reel must teach", pack["learning"]["core_fact"], "",
+    lines += ["## What the reel must teach", pack["learning"]["core_fact"], ""]
+    sc = pack.get("syllabus_context")
+    if sc:
+        secs = "; ".join(f"{s['ref']} {s['heading']} (pages {s['pages'][0]}-{s['pages'][1]})" for s in sc["sections"])
+        lines += ["## Where the book teaches it", f"{sc['book']['chapter_title']} ({sc['book']['code']}, edition printed {sc['book']['edition']}): {secs}. Match: {sc['match']['confidence']}.", ""]
+        if sc["key_terms"]:
+            lines += [f"Book terms to use: {', '.join(sc['key_terms'])}.", ""]
+        lines += [f"Depth: {sc['depth']['stay_within']}" + (f" Leave for later classes: {', '.join(t['term'] + ' (class ' + str(t['class']) + ')' for t in sc['depth']['leave_for_later'])}." if sc['depth']['leave_for_later'] else ""), ""]
+    lines += [
               f"Narration: about {pack['learning']['narration_word_budget']} words. {pack['learning']['narration_style']}.", "",
               "## Storyboard", "", "| Shot | Seconds | Role | What happens | Camera |", "| --- | --- | --- | --- | --- |"]
     for s in pack["storyboard"]:
@@ -257,7 +285,7 @@ def write(path, text):
 
 def build():
     models, bands = load_json(os.path.join(SPEC, "models.json")), load_json(os.path.join(SPEC, "bands.json"))
-    books, pub = parse_books(), existing_reels()
+    books, pub, grounding = parse_books(), existing_reels(), load_grounding()
     for entry in sorted(os.listdir(BASE)):   # regenerate from scratch so removed topics do not linger
         if re.match(r"^class-\d\d$", entry):
             shutil.rmtree(os.path.join(BASE, entry))
@@ -287,7 +315,7 @@ def build():
                  "topics": [s["title"] for s in chap_seeds]}, indent=1, ensure_ascii=False))
             for order, seed in enumerate(chap_seeds, 1):
                 existing = pub.get((no, seed["title"].lower())) if (cls, subj) == (6, "science") else None
-                pack = build_pack(book, (no, title), seed, order, band, bands, models, existing)
+                pack = build_pack(book, (no, title), seed, order, band, bands, models, existing, grounding)
                 tdir = os.path.join(cdir, cdirname, f"t{order:02d}-{slug(seed['title'], 36)}")
                 write(os.path.join(tdir, "topic.json"), json.dumps(pack, indent=1, ensure_ascii=False))
                 write(os.path.join(tdir, "prompt.md"), render_md(pack, models))
@@ -363,12 +391,94 @@ def check():
                     problems.append(f"{rel}: {name} shot {p['shot']} may ask for text in frame")
         if len(pack["storyboard"]) < 3 and pack["duration_sec"] > 20:
             problems.append(f"{rel}: too few shots")
+        sc = pack.get("syllabus_context")
+        if os.path.exists(GROUNDING) and not sc:
+            problems.append(f"{rel}: not grounded in a book section (run scripts/ncert_source.py ground, then build)")
+        if sc:
+            idx = section_ids()
+            for sec in sc["sections"]:
+                f, _, sid = sec["ref"].partition("#")
+                if idx and sid != "all" and sid not in idx.get(f, set()):
+                    problems.append(f"{rel}: section {sec['ref']} is not in _data/sections")
+            if any(len(json.dumps(v, ensure_ascii=False)) > 600 for k, v in sc.items() if k != "depth"):
+                problems.append(f"{rel}: syllabus_context holds long text (book text must stay in the local corpus)")
+        verbatim = verbatim_overlap(pack)
+        if verbatim:
+            problems.append(f"{rel}: copies book text word for word: '{verbatim}'")
+    problems += check_sources(ids_seen=ids)
     print(f"checked {n} packs")
     for p in problems[:40]:
         print("  -", p)
     if len(problems) > 40:
         print(f"  ... and {len(problems) - 40} more")
     return 0 if not problems else 1
+
+
+_SECTION_IDS = None
+
+
+def section_ids():
+    """{chapter file: {section ids}} from the committed section index."""
+    global _SECTION_IDS
+    if _SECTION_IDS is None:
+        _SECTION_IDS = {}
+        if os.path.isdir(SECTION_INDEX):
+            for name in os.listdir(SECTION_INDEX):
+                for ch in load_json(os.path.join(SECTION_INDEX, name))["chapters"]:
+                    _SECTION_IDS[ch["file"]] = {s["id"] for s in ch["sections"]}
+    return _SECTION_IDS
+
+
+_SHINGLES = None
+SHINGLE = 15   # this many words in a row shared with the book counts as copying (shorter runs are standard definitions)
+
+
+def verbatim_overlap(pack):
+    """The first run of SHINGLE words that a pack's own text shares with the NCERT book, if the local corpus is present."""
+    global _SHINGLES
+    corpus = os.path.join(BASE, "_corpus")
+    if not os.path.isdir(corpus):
+        return None
+    if _SHINGLES is None:
+        _SHINGLES = set()
+        for name in os.listdir(corpus):
+            if name.endswith(".json"):
+                for sec in load_json(os.path.join(corpus, name))["sections"]:
+                    w = re.findall(r"[a-z0-9]+", sec["text"].lower())
+                    _SHINGLES.update(hash(" ".join(w[i:i + SHINGLE])) for i in range(len(w) - SHINGLE + 1))
+    text = " ".join([pack["learning"]["core_fact"]] + [s["beat"] for s in pack["storyboard"]])
+    w = re.findall(r"[a-z0-9]+", text.lower())
+    for i in range(len(w) - SHINGLE + 1):
+        if hash(" ".join(w[i:i + SHINGLE])) in _SHINGLES:
+            return " ".join(w[i:i + SHINGLE])
+    return None
+
+
+def check_sources(ids_seen=()):
+    """The manifest covers every book in books.txt; the grounding has no topics that no longer exist."""
+    problems = []
+    if not os.path.exists(MANIFEST):
+        return ["_data/sources.json missing: run scripts/ncert_source.py fetch"]
+    files = load_json(MANIFEST)["files"]
+    codes = {r["code"] for r in files.values()}
+    for b in parse_books():
+        for code in b["code"].split("+"):
+            if b["count"] and code not in codes:
+                problems.append(f"class {b['class']} {b['subject']}: book {code} is not in _data/sources.json")
+        if b["count"] and b["code"] != "-":
+            parts = [code for code in b["code"].split("+")]
+            n = sum(1 for r in files.values() if r["code"] in parts and r["part"] != "prelims")
+            if n != b["count"]:
+                problems.append(f"class {b['class']} {b['subject']}: books.txt lists {b['count']} chapters, the manifest has {n} chapter files")
+    for name, r in files.items():
+        if not re.match(r"^[0-9a-f]{64}$", r.get("sha256", "")) or not r.get("url", "").startswith("https://ncert.nic.in/textbook/pdf/"):
+            problems.append(f"sources.json {name}: missing checksum or not an official NCERT URL")
+    if os.path.exists(GROUNDING):
+        keys = {ground_key(b["class"], b["subject"], no, t["title"]) for b in parse_books() for no, ts in parse_seeds(b["class"], b["subject"]).items() for t in ts}
+        stale = set(load_grounding()) - keys
+        if stale:
+            problems.append(f"_data/grounding.json has {len(stale)} topics that are no longer in the seeds (re-run ground): {sorted(stale)[:3]}")
+    return problems
 
 
 def main():

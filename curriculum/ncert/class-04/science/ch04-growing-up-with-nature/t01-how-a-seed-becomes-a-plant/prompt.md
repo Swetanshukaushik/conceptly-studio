@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-science-ch04-t
 ## What the reel must teach
 A seed sprouts, grows roots and leaves, and becomes a plant.
 
+## Where the book teaches it
+Growing Up with Nature (deev1, edition printed 2026): deev104#s1 A Journey Through a Forest (pages 1-8). Match: high.
+
+Book terms to use: flower, local name, plant.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: design (class 6), know (class 6), experiment (class 6), climbers (class 6), creepers (class 6), veins (class 6).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

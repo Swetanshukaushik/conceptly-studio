@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c05-science-ch03-t
 ## What the reel must teach
 Food travels from farms to shops to our homes.
 
+## Where the book teaches it
+The Mystery of Food (eeev1, edition printed 2026): eeev103#s3 My Food, My Pride (pages 11-14). Match: high.
+
+Book terms to use: mouth.
+
+Depth: Teach at the level of the Class 5 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: food miles (class 6), green revolution (class 8), prepare (class 8), interact (class 8), monoculture (class 8).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

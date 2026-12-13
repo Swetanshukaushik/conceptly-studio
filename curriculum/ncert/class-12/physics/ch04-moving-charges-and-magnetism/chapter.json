@@ -1,0 +1,13 @@
+{
+ "class": 12,
+ "subject": "physics",
+ "chapter_no": 4,
+ "title": "Moving Charges and Magnetism",
+ "title_confirmed": true,
+ "topics": [
+  "Force On A Moving Charge In A Magnetic Field",
+  "Biot-Savart Law And Ampere's Law",
+  "The Solenoid",
+  "The Moving Coil Galvanometer"
+ ]
+}

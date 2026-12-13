@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-maths-ch05-t02
 ## What the reel must teach
 Sometimes a share leaves some leftover pieces.
 
+## Where the book teaches it
+Sharing and Measuring (demm1, edition printed 2025): demm105#s6 Let Us Do (pages 7-8); demm105#s5 Let Us Discuss (pages 7-7). Match: high.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

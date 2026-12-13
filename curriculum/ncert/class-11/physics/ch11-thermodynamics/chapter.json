@@ -1,0 +1,11 @@
+{
+ "class": 11,
+ "subject": "physics",
+ "chapter_no": 11,
+ "title": "Thermodynamics",
+ "title_confirmed": true,
+ "topics": [
+  "Zeroth And First Laws Of Thermodynamics",
+  "Second Law And Heat Engines"
+ ]
+}

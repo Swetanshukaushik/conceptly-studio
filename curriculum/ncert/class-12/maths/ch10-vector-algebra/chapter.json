@@ -1,0 +1,11 @@
+{
+ "class": 12,
+ "subject": "maths",
+ "chapter_no": 10,
+ "title": "Vector Algebra",
+ "title_confirmed": true,
+ "topics": [
+  "Vectors And Their Types",
+  "Dot And Cross Products"
+ ]
+}

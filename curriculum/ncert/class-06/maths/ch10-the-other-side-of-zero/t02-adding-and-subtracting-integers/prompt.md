@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c06-maths-ch10-t0
 ## What the reel must teach
 Moving right adds and moving left subtracts on a number line.
 
+## Where the book teaches it
+The Other Side of Zero (fegp1, edition printed 2026): fegp110#10.5 A Pinch of History (pages 25-56); fegp110#10.1 Bela’s Building of Fun (pages 2-15). Match: high.
+
+Book terms to use: negative numbers, integers, positive integers, negative integers, additive, position.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: magnitude (class 7), absolute value (class 9), positive (class 7), decrease (class 7), increases (class 7), negative (class 7).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

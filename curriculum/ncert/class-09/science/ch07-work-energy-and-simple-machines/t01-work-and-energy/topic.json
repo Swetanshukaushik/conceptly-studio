@@ -8,8 +8,8 @@
   "book_code": "iesc1",
   "chapter_no": 7,
   "chapter_title": "Work, Energy, and Simple Machines",
-  "chapter_title_source": "public",
-  "topic_source": "authored from the chapter title and the book's themes; check against the printed chapter before sign-off"
+  "chapter_title_source": "book",
+  "topic_source": "authored in our own words, then matched to the NCERT book section(s) in syllabus_context; the section text is served locally at generation time (src/services/ncert_packs.py syllabus_text)"
  },
  "topic": {
   "title": "Work And Energy",
@@ -276,5 +276,49 @@
   "3. Request the clip length in clip_request_sec and trim to the shot's seconds. Re-roll a shot that drifts from its keyframe rather than editing the prompt.",
   "4. Write the narration with _spec/master_prompt.md (word budget above), render the voice with the studio voice step, then place the shots on the timeline, add overlays and captions, and export 9:16."
  ],
- "existing_reel": null
+ "existing_reel": null,
+ "syllabus_context": {
+  "book": {
+   "code": "iesc1",
+   "file": "iesc107",
+   "chapter_title": "Work, Energy, and Simple Machines",
+   "edition": 2026
+  },
+  "sections": [
+   {
+    "ref": "iesc107#7.6.2",
+    "heading": "Inclined plane",
+    "pages": [
+     16,
+     18
+    ]
+   },
+   {
+    "ref": "iesc107#7.6.3",
+    "heading": "Lever",
+    "pages": [
+     18,
+     24
+    ]
+   }
+  ],
+  "key_terms": [
+   "inclined plane",
+   "lever",
+   "fulcrum",
+   "load",
+   "effort"
+  ],
+  "depth": {
+   "class": 9,
+   "age": "14 to 16",
+   "stay_within": "Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.",
+   "leave_for_later": []
+  },
+  "match": {
+   "score": 73.96,
+   "confidence": "high"
+  },
+  "key_fact": "Work is done when a force moves an object, and energy is the ability to do work."
+ }
 }

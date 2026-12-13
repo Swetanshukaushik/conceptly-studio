@@ -11,7 +11,7 @@
    "maths": {
     "book": "Joyful Mathematics",
     "book_code": "aejm1",
-    "title_source": "public",
+    "title_source": "book",
     "chapters": [
      {
       "no": 1,
@@ -325,7 +325,7 @@
    "maths": {
     "book": "Joyful Mathematics",
     "book_code": "bejm1",
-    "title_source": "public",
+    "title_source": "book",
     "chapters": [
      {
       "no": 1,
@@ -587,7 +587,7 @@
    "science": {
     "book": "Our Wondrous World (The World Around Us)",
     "book_code": "ceev1",
-    "title_source": "public",
+    "title_source": "book",
     "chapters": [
      {
       "no": 1,
@@ -966,7 +966,7 @@
    "maths": {
     "book": "Maths Mela",
     "book_code": "cemm1",
-    "title_source": "public",
+    "title_source": "book",
     "chapters": [
      {
       "no": 1,
@@ -1297,7 +1297,7 @@
    "science": {
     "book": "Our Wondrous World (The World Around Us)",
     "book_code": "deev1",
-    "title_source": "public",
+    "title_source": "book",
     "chapters": [
      {
       "no": 1,
@@ -1614,7 +1614,7 @@
    "maths": {
     "book": "Math-Mela",
     "book_code": "demm1",
-    "title_source": "public",
+    "title_source": "book",
     "chapters": [
      {
       "no": 1,
@@ -1945,13 +1945,38 @@
    "science": {
     "book": "Our Wondrous World (The World Around Us)",
     "book_code": "eeev1",
-    "title_source": "public",
+    "title_source": "book",
     "chapters": [
      {
       "no": 1,
-      "title": "?",
-      "folder": "class-05/science/ch01-title-to-confirm",
-      "topics": []
+      "title": "Water — The Essence of Life",
+      "folder": "class-05/science/ch01-water-the-essence-of-life",
+      "topics": [
+       {
+        "id": "ncert-c05-science-ch01-t01-water-changes-its-form",
+        "title": "Water Changes Its Form",
+        "duration_sec": 40.0,
+        "shots": 5,
+        "path": "class-05/science/ch01-water-the-essence-of-life/t01-water-changes-its-form",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c05-science-ch01-t02-the-water-cycle",
+        "title": "The Water Cycle",
+        "duration_sec": 40.0,
+        "shots": 5,
+        "path": "class-05/science/ch01-water-the-essence-of-life/t02-the-water-cycle",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c05-science-ch01-t03-groundwater-and-rivers",
+        "title": "Groundwater And Rivers",
+        "duration_sec": 40.0,
+        "shots": 5,
+        "path": "class-05/science/ch01-water-the-essence-of-life/t03-groundwater-and-rivers",
+        "published_as": null
+       }
+      ]
      },
      {
       "no": 2,
@@ -2237,7 +2262,7 @@
    "maths": {
     "book": "Math-Mela",
     "book_code": "eemm1",
-    "title_source": "public",
+    "title_source": "book",
     "chapters": [
      {
       "no": 1,
@@ -2356,9 +2381,34 @@
      },
      {
       "no": 6,
-      "title": "?",
-      "folder": "class-05/maths/ch06-title-to-confirm",
-      "topics": []
+      "title": "The Dairy Farm",
+      "folder": "class-05/maths/ch06-the-dairy-farm",
+      "topics": [
+       {
+        "id": "ncert-c05-maths-ch06-t01-multiplying-by-tens-and-hundre",
+        "title": "Multiplying By Tens And Hundreds",
+        "duration_sec": 40.0,
+        "shots": 5,
+        "path": "class-05/maths/ch06-the-dairy-farm/t01-multiplying-by-tens-and-hundreds",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c05-maths-ch06-t02-doubling-and-halving",
+        "title": "Doubling And Halving",
+        "duration_sec": 40.0,
+        "shots": 5,
+        "path": "class-05/maths/ch06-the-dairy-farm/t02-doubling-and-halving",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c05-maths-ch06-t03-many-ways-to-multiply",
+        "title": "Many Ways To Multiply",
+        "duration_sec": 40.0,
+        "shots": 5,
+        "path": "class-05/maths/ch06-the-dairy-farm/t03-many-ways-to-multiply",
+        "published_as": null
+       }
+      ]
      },
      {
       "no": 7,
@@ -2574,7 +2624,7 @@
    "science": {
     "book": "Curiosity",
     "book_code": "fecu1",
-    "title_source": "repo",
+    "title_source": "book",
     "chapters": [
      {
       "no": 1,
@@ -3049,7 +3099,7 @@
    "maths": {
     "book": "Ganita Prakash",
     "book_code": "fegp1",
-    "title_source": "recalled",
+    "title_source": "book",
     "chapters": [
      {
       "no": 1,
@@ -3288,7 +3338,7 @@
    "science": {
     "book": "Curiosity",
     "book_code": "gecu1",
-    "title_source": "public",
+    "title_source": "book",
     "chapters": [
      {
       "no": 1,
@@ -3667,7 +3717,7 @@
    "maths": {
     "book": "Ganita Prakash (Part I and Part II)",
     "book_code": "gegp1+gegp2",
-    "title_source": "public",
+    "title_source": "book",
     "chapters": [
      {
       "no": 1,
@@ -4019,409 +4069,449 @@
   },
   "08": {
    "science": {
-    "book": "Science",
-    "book_code": "hesc1",
-    "title_source": "recalled",
+    "book": "Curiosity",
+    "book_code": "hecu1",
+    "title_source": "book",
     "chapters": [
      {
       "no": 1,
-      "title": "Crop Production and Management",
-      "folder": "class-08/science/ch01-crop-production-and-management",
+      "title": "Exploring the Investigative World of Science",
+      "folder": "class-08/science/ch01-exploring-the-investigative-world-of-science",
       "topics": [
        {
-        "id": "ncert-c08-science-ch01-t01-preparing-the-soil-and-sowing",
-        "title": "Preparing The Soil And Sowing",
+        "id": "ncert-c08-science-ch01-t01-asking-questions-like-a-scient",
+        "title": "Asking Questions Like A Scientist",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch01-crop-production-and-management/t01-preparing-the-soil-and-sowing",
+        "path": "class-08/science/ch01-exploring-the-investigative-world-of-science/t01-asking-questions-like-a-scientist",
         "published_as": null
        },
        {
-        "id": "ncert-c08-science-ch01-t02-irrigation-and-weeding",
-        "title": "Irrigation And Weeding",
+        "id": "ncert-c08-science-ch01-t02-observing-and-recording-carefu",
+        "title": "Observing And Recording Carefully",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch01-crop-production-and-management/t02-irrigation-and-weeding",
+        "path": "class-08/science/ch01-exploring-the-investigative-world-of-science/t02-observing-and-recording-carefully",
         "published_as": null
        },
        {
-        "id": "ncert-c08-science-ch01-t03-harvesting-and-storage",
-        "title": "Harvesting And Storage",
+        "id": "ncert-c08-science-ch01-t03-science-in-everyday-life",
+        "title": "Science In Everyday Life",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch01-crop-production-and-management/t03-harvesting-and-storage",
+        "path": "class-08/science/ch01-exploring-the-investigative-world-of-science/t03-science-in-everyday-life",
         "published_as": null
        }
       ]
      },
      {
       "no": 2,
-      "title": "Microorganisms: Friend and Foe",
-      "folder": "class-08/science/ch02-microorganisms-friend-and-foe",
+      "title": "The Invisible Living World: Beyond Our Naked Eye",
+      "folder": "class-08/science/ch02-the-invisible-living-world-beyond-our-naked-eye",
       "topics": [
        {
-        "id": "ncert-c08-science-ch02-t01-tiny-living-things-everywhere",
-        "title": "Tiny Living Things Everywhere",
+        "id": "ncert-c08-science-ch02-t01-cells-the-units-of-life",
+        "title": "Cells: The Units Of Life",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch02-microorganisms-friend-and-foe/t01-tiny-living-things-everywhere",
+        "path": "class-08/science/ch02-the-invisible-living-world-beyond-our-naked-eye/t01-cells-the-units-of-life",
         "published_as": null
        },
        {
-        "id": "ncert-c08-science-ch02-t02-useful-microbes",
+        "id": "ncert-c08-science-ch02-t02-levels-of-organisation",
+        "title": "Levels Of Organisation",
+        "duration_sec": 48.0,
+        "shots": 6,
+        "path": "class-08/science/ch02-the-invisible-living-world-beyond-our-naked-eye/t02-levels-of-organisation",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c08-science-ch02-t03-microorganisms-around-us",
+        "title": "Microorganisms Around Us",
+        "duration_sec": 48.0,
+        "shots": 6,
+        "path": "class-08/science/ch02-the-invisible-living-world-beyond-our-naked-eye/t03-microorganisms-around-us",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c08-science-ch02-t04-useful-microbes",
         "title": "Useful Microbes",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch02-microorganisms-friend-and-foe/t02-useful-microbes",
-        "published_as": null
-       },
-       {
-        "id": "ncert-c08-science-ch02-t03-harmful-microbes-and-preservat",
-        "title": "Harmful Microbes And Preservation",
-        "duration_sec": 48.0,
-        "shots": 6,
-        "path": "class-08/science/ch02-microorganisms-friend-and-foe/t03-harmful-microbes-and-preservation",
+        "path": "class-08/science/ch02-the-invisible-living-world-beyond-our-naked-eye/t04-useful-microbes",
         "published_as": null
        }
       ]
      },
      {
       "no": 3,
-      "title": "Coal and Petroleum",
-      "folder": "class-08/science/ch03-coal-and-petroleum",
+      "title": "Health: The Ultimate Treasure",
+      "folder": "class-08/science/ch03-health-the-ultimate-treasure",
       "topics": [
        {
-        "id": "ncert-c08-science-ch03-t01-coal-formation-and-uses",
-        "title": "Coal: Formation And Uses",
+        "id": "ncert-c08-science-ch03-t01-what-health-really-means",
+        "title": "What Health Really Means",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch03-coal-and-petroleum/t01-coal-formation-and-uses",
+        "path": "class-08/science/ch03-health-the-ultimate-treasure/t01-what-health-really-means",
         "published_as": null
        },
        {
-        "id": "ncert-c08-science-ch03-t02-petroleum-and-refining",
-        "title": "Petroleum And Refining",
+        "id": "ncert-c08-science-ch03-t02-communicable-and-non-communica",
+        "title": "Communicable And Non-Communicable Diseases",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch03-coal-and-petroleum/t02-petroleum-and-refining",
+        "path": "class-08/science/ch03-health-the-ultimate-treasure/t02-communicable-and-non-communicable-di",
         "published_as": null
        },
        {
-        "id": "ncert-c08-science-ch03-t03-fossil-fuels-are-limited",
-        "title": "Fossil Fuels Are Limited",
+        "id": "ncert-c08-science-ch03-t03-vaccines-and-immunity",
+        "title": "Vaccines And Immunity",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch03-coal-and-petroleum/t03-fossil-fuels-are-limited",
+        "path": "class-08/science/ch03-health-the-ultimate-treasure/t03-vaccines-and-immunity",
         "published_as": null
        }
       ]
      },
      {
       "no": 4,
-      "title": "Combustion and Flame",
-      "folder": "class-08/science/ch04-combustion-and-flame",
+      "title": "Electricity: Magnetic and Heating Effects",
+      "folder": "class-08/science/ch04-electricity-magnetic-and-heating-effects",
       "topics": [
        {
-        "id": "ncert-c08-science-ch04-t01-what-makes-things-burn",
-        "title": "What Makes Things Burn",
+        "id": "ncert-c08-science-ch04-t01-a-current-makes-a-magnet",
+        "title": "A Current Makes A Magnet",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch04-combustion-and-flame/t01-what-makes-things-burn",
+        "path": "class-08/science/ch04-electricity-magnetic-and-heating-effects/t01-a-current-makes-a-magnet",
         "published_as": null
        },
        {
-        "id": "ncert-c08-science-ch04-t02-parts-of-a-flame",
-        "title": "Parts Of A Flame",
+        "id": "ncert-c08-science-ch04-t02-the-electromagnet",
+        "title": "The Electromagnet",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch04-combustion-and-flame/t02-parts-of-a-flame",
+        "path": "class-08/science/ch04-electricity-magnetic-and-heating-effects/t02-the-electromagnet",
         "published_as": null
        },
        {
-        "id": "ncert-c08-science-ch04-t03-fire-safety",
-        "title": "Fire Safety",
+        "id": "ncert-c08-science-ch04-t03-heating-effect-of-current",
+        "title": "Heating Effect Of Current",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch04-combustion-and-flame/t03-fire-safety",
+        "path": "class-08/science/ch04-electricity-magnetic-and-heating-effects/t03-heating-effect-of-current",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c08-science-ch04-t04-how-a-cell-makes-electricity",
+        "title": "How A Cell Makes Electricity",
+        "duration_sec": 48.0,
+        "shots": 6,
+        "path": "class-08/science/ch04-electricity-magnetic-and-heating-effects/t04-how-a-cell-makes-electricity",
         "published_as": null
        }
       ]
      },
      {
       "no": 5,
-      "title": "Conservation of Plants and Animals",
-      "folder": "class-08/science/ch05-conservation-of-plants-and-animals",
+      "title": "Exploring Forces",
+      "folder": "class-08/science/ch05-exploring-forces",
       "topics": [
        {
-        "id": "ncert-c08-science-ch05-t01-biodiversity-and-endangered-sp",
-        "title": "Biodiversity And Endangered Species",
+        "id": "ncert-c08-science-ch05-t01-force-is-a-push-or-a-pull",
+        "title": "Force Is A Push Or A Pull",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch05-conservation-of-plants-and-animals/t01-biodiversity-and-endangered-species",
+        "path": "class-08/science/ch05-exploring-forces/t01-force-is-a-push-or-a-pull",
         "published_as": null
        },
        {
-        "id": "ncert-c08-science-ch05-t02-sanctuaries-and-national-parks",
-        "title": "Sanctuaries And National Parks",
+        "id": "ncert-c08-science-ch05-t02-contact-and-non-contact-forces",
+        "title": "Contact And Non-Contact Forces",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch05-conservation-of-plants-and-animals/t02-sanctuaries-and-national-parks",
+        "path": "class-08/science/ch05-exploring-forces/t02-contact-and-non-contact-forces",
         "published_as": null
        },
        {
-        "id": "ncert-c08-science-ch05-t03-deforestation-and-reforestatio",
-        "title": "Deforestation And Reforestation",
+        "id": "ncert-c08-science-ch05-t03-weight-and-mass",
+        "title": "Weight And Mass",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch05-conservation-of-plants-and-animals/t03-deforestation-and-reforestation",
+        "path": "class-08/science/ch05-exploring-forces/t03-weight-and-mass",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c08-science-ch05-t04-why-things-float-or-sink",
+        "title": "Why Things Float Or Sink",
+        "duration_sec": 48.0,
+        "shots": 6,
+        "path": "class-08/science/ch05-exploring-forces/t04-why-things-float-or-sink",
         "published_as": null
        }
       ]
      },
      {
       "no": 6,
-      "title": "Reproduction in Animals",
-      "folder": "class-08/science/ch06-reproduction-in-animals",
+      "title": "Pressure, Winds, Storms, and Cyclones",
+      "folder": "class-08/science/ch06-pressure-winds-storms-and-cyclones",
       "topics": [
        {
-        "id": "ncert-c08-science-ch06-t01-budding-in-hydra",
-        "title": "Budding In Hydra",
+        "id": "ncert-c08-science-ch06-t01-pressure-is-force-on-an-area",
+        "title": "Pressure Is Force On An Area",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch06-reproduction-in-animals/t01-budding-in-hydra",
+        "path": "class-08/science/ch06-pressure-winds-storms-and-cyclones/t01-pressure-is-force-on-an-area",
         "published_as": null
        },
        {
-        "id": "ncert-c08-science-ch06-t02-fertilisation-in-animals",
-        "title": "Fertilisation In Animals",
+        "id": "ncert-c08-science-ch06-t02-air-exerts-pressure",
+        "title": "Air Exerts Pressure",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch06-reproduction-in-animals/t02-fertilisation-in-animals",
+        "path": "class-08/science/ch06-pressure-winds-storms-and-cyclones/t02-air-exerts-pressure",
         "published_as": null
        },
        {
-        "id": "ncert-c08-science-ch06-t03-from-one-cell-to-a-young-one",
-        "title": "From One Cell To A Young One",
+        "id": "ncert-c08-science-ch06-t03-how-winds-form",
+        "title": "How Winds Form",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch06-reproduction-in-animals/t03-from-one-cell-to-a-young-one",
+        "path": "class-08/science/ch06-pressure-winds-storms-and-cyclones/t03-how-winds-form",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c08-science-ch06-t04-thunderstorms-and-cyclones",
+        "title": "Thunderstorms And Cyclones",
+        "duration_sec": 48.0,
+        "shots": 6,
+        "path": "class-08/science/ch06-pressure-winds-storms-and-cyclones/t04-thunderstorms-and-cyclones",
         "published_as": null
        }
       ]
      },
      {
       "no": 7,
-      "title": "Reaching the Age of Adolescence",
-      "folder": "class-08/science/ch07-reaching-the-age-of-adolescence",
+      "title": "Particulate Nature of Matter",
+      "folder": "class-08/science/ch07-particulate-nature-of-matter",
       "topics": [
        {
-        "id": "ncert-c08-science-ch07-t01-changes-at-puberty",
-        "title": "Changes At Puberty",
+        "id": "ncert-c08-science-ch07-t01-matter-is-made-of-particles",
+        "title": "Matter Is Made Of Particles",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch07-reaching-the-age-of-adolescence/t01-changes-at-puberty",
+        "path": "class-08/science/ch07-particulate-nature-of-matter/t01-matter-is-made-of-particles",
         "published_as": null
        },
        {
-        "id": "ncert-c08-science-ch07-t02-hormones-and-glands",
-        "title": "Hormones And Glands",
+        "id": "ncert-c08-science-ch07-t02-solids-liquids-and-gases",
+        "title": "Solids, Liquids And Gases",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch07-reaching-the-age-of-adolescence/t02-hormones-and-glands",
+        "path": "class-08/science/ch07-particulate-nature-of-matter/t02-solids-liquids-and-gases",
         "published_as": null
        },
        {
-        "id": "ncert-c08-science-ch07-t03-staying-healthy-as-a-teen",
-        "title": "Staying Healthy As A Teen",
+        "id": "ncert-c08-science-ch07-t03-particles-are-always-moving",
+        "title": "Particles Are Always Moving",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch07-reaching-the-age-of-adolescence/t03-staying-healthy-as-a-teen",
+        "path": "class-08/science/ch07-particulate-nature-of-matter/t03-particles-are-always-moving",
         "published_as": null
        }
       ]
      },
      {
       "no": 8,
-      "title": "Force and Pressure",
-      "folder": "class-08/science/ch08-force-and-pressure",
+      "title": "Nature of Matter: Elements, Compounds, and Mixtures",
+      "folder": "class-08/science/ch08-nature-of-matter-elements-compounds-and-mixtures",
       "topics": [
        {
-        "id": "ncert-c08-science-ch08-t01-push-pull-and-force",
-        "title": "Push, Pull And Force",
+        "id": "ncert-c08-science-ch08-t01-mixtures-can-be-separated",
+        "title": "Mixtures Can Be Separated",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch08-force-and-pressure/t01-push-pull-and-force",
+        "path": "class-08/science/ch08-nature-of-matter-elements-compounds-and-mixtures/t01-mixtures-can-be-separated",
         "published_as": null
        },
        {
-        "id": "ncert-c08-science-ch08-t02-contact-and-non-contact-forces",
-        "title": "Contact And Non-Contact Forces",
+        "id": "ncert-c08-science-ch08-t02-elements-and-compounds",
+        "title": "Elements And Compounds",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch08-force-and-pressure/t02-contact-and-non-contact-forces",
+        "path": "class-08/science/ch08-nature-of-matter-elements-compounds-and-mixtures/t02-elements-and-compounds",
         "published_as": null
        },
        {
-        "id": "ncert-c08-science-ch08-t03-pressure-in-liquids-and-air",
-        "title": "Pressure In Liquids And Air",
+        "id": "ncert-c08-science-ch08-t03-minerals-in-rocks",
+        "title": "Minerals In Rocks",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch08-force-and-pressure/t03-pressure-in-liquids-and-air",
+        "path": "class-08/science/ch08-nature-of-matter-elements-compounds-and-mixtures/t03-minerals-in-rocks",
         "published_as": null
        }
       ]
      },
      {
       "no": 9,
-      "title": "Friction",
-      "folder": "class-08/science/ch09-friction",
+      "title": "The Amazing World of Solutes, Solvents, and Solutions",
+      "folder": "class-08/science/ch09-the-amazing-world-of-solutes-solvents-and-soluti",
       "topics": [
        {
-        "id": "ncert-c08-science-ch09-t01-why-friction-exists",
-        "title": "Why Friction Exists",
+        "id": "ncert-c08-science-ch09-t01-solute-solvent-and-solution",
+        "title": "Solute, Solvent And Solution",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch09-friction/t01-why-friction-exists",
+        "path": "class-08/science/ch09-the-amazing-world-of-solutes-solvents-and-soluti/t01-solute-solvent-and-solution",
         "published_as": null
        },
        {
-        "id": "ncert-c08-science-ch09-t02-friction-can-help-or-hurt",
-        "title": "Friction Can Help Or Hurt",
+        "id": "ncert-c08-science-ch09-t02-saturated-solutions",
+        "title": "Saturated Solutions",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch09-friction/t02-friction-can-help-or-hurt",
+        "path": "class-08/science/ch09-the-amazing-world-of-solutes-solvents-and-soluti/t02-saturated-solutions",
         "published_as": null
        },
        {
-        "id": "ncert-c08-science-ch09-t03-reducing-friction",
-        "title": "Reducing Friction",
+        "id": "ncert-c08-science-ch09-t03-density-floating-and-sinking",
+        "title": "Density: Floating And Sinking",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch09-friction/t03-reducing-friction",
+        "path": "class-08/science/ch09-the-amazing-world-of-solutes-solvents-and-soluti/t03-density-floating-and-sinking",
         "published_as": null
        }
       ]
      },
      {
       "no": 10,
-      "title": "Sound",
-      "folder": "class-08/science/ch10-sound",
+      "title": "Light: Mirrors and Lenses",
+      "folder": "class-08/science/ch10-light-mirrors-and-lenses",
       "topics": [
        {
-        "id": "ncert-c08-science-ch10-t01-sound-is-vibration",
-        "title": "Sound Is Vibration",
+        "id": "ncert-c08-science-ch10-t01-concave-and-convex-mirrors",
+        "title": "Concave And Convex Mirrors",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch10-sound/t01-sound-is-vibration",
+        "path": "class-08/science/ch10-light-mirrors-and-lenses/t01-concave-and-convex-mirrors",
         "published_as": null
        },
        {
-        "id": "ncert-c08-science-ch10-t02-pitch-and-loudness",
-        "title": "Pitch And Loudness",
+        "id": "ncert-c08-science-ch10-t02-laws-of-reflection",
+        "title": "Laws Of Reflection",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch10-sound/t02-pitch-and-loudness",
+        "path": "class-08/science/ch10-light-mirrors-and-lenses/t02-laws-of-reflection",
         "published_as": null
        },
        {
-        "id": "ncert-c08-science-ch10-t03-noise-and-its-control",
-        "title": "Noise And Its Control",
+        "id": "ncert-c08-science-ch10-t03-convex-and-concave-lenses",
+        "title": "Convex And Concave Lenses",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch10-sound/t03-noise-and-its-control",
+        "path": "class-08/science/ch10-light-mirrors-and-lenses/t03-convex-and-concave-lenses",
         "published_as": null
        }
       ]
      },
      {
       "no": 11,
-      "title": "Chemical Effects of Electric Current",
-      "folder": "class-08/science/ch11-chemical-effects-of-electric-current",
+      "title": "Keeping Time with the Skies",
+      "folder": "class-08/science/ch11-keeping-time-with-the-skies",
       "topics": [
        {
-        "id": "ncert-c08-science-ch11-t01-liquids-that-conduct",
-        "title": "Liquids That Conduct",
+        "id": "ncert-c08-science-ch11-t01-phases-of-the-moon",
+        "title": "Phases Of The Moon",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch11-chemical-effects-of-electric-current/t01-liquids-that-conduct",
+        "path": "class-08/science/ch11-keeping-time-with-the-skies/t01-phases-of-the-moon",
         "published_as": null
        },
        {
-        "id": "ncert-c08-science-ch11-t02-electroplating",
-        "title": "Electroplating",
+        "id": "ncert-c08-science-ch11-t02-calendars-from-the-sky",
+        "title": "Calendars From The Sky",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch11-chemical-effects-of-electric-current/t02-electroplating",
+        "path": "class-08/science/ch11-keeping-time-with-the-skies/t02-calendars-from-the-sky",
         "published_as": null
        },
        {
-        "id": "ncert-c08-science-ch11-t03-electrolysis-of-water",
-        "title": "Electrolysis Of Water",
+        "id": "ncert-c08-science-ch11-t03-artificial-satellites",
+        "title": "Artificial Satellites",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch11-chemical-effects-of-electric-current/t03-electrolysis-of-water",
+        "path": "class-08/science/ch11-keeping-time-with-the-skies/t03-artificial-satellites",
         "published_as": null
        }
       ]
      },
      {
       "no": 12,
-      "title": "Some Natural Phenomena",
-      "folder": "class-08/science/ch12-some-natural-phenomena",
+      "title": "How Nature Works in Harmony",
+      "folder": "class-08/science/ch12-how-nature-works-in-harmony",
       "topics": [
        {
-        "id": "ncert-c08-science-ch12-t01-lightning-and-static-charge",
-        "title": "Lightning And Static Charge",
+        "id": "ncert-c08-science-ch12-t01-living-together-in-nature",
+        "title": "Living Together In Nature",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch12-some-natural-phenomena/t01-lightning-and-static-charge",
+        "path": "class-08/science/ch12-how-nature-works-in-harmony/t01-living-together-in-nature",
         "published_as": null
        },
        {
-        "id": "ncert-c08-science-ch12-t02-safety-in-a-thunderstorm",
-        "title": "Safety In A Thunderstorm",
+        "id": "ncert-c08-science-ch12-t02-food-chains-and-food-webs",
+        "title": "Food Chains And Food Webs",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch12-some-natural-phenomena/t02-safety-in-a-thunderstorm",
+        "path": "class-08/science/ch12-how-nature-works-in-harmony/t02-food-chains-and-food-webs",
         "published_as": null
        },
        {
-        "id": "ncert-c08-science-ch12-t03-earthquakes-and-safety",
-        "title": "Earthquakes And Safety",
+        "id": "ncert-c08-science-ch12-t03-decomposers-recycle-waste",
+        "title": "Decomposers Recycle Waste",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch12-some-natural-phenomena/t03-earthquakes-and-safety",
+        "path": "class-08/science/ch12-how-nature-works-in-harmony/t03-decomposers-recycle-waste",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c08-science-ch12-t04-balance-in-nature",
+        "title": "Balance In Nature",
+        "duration_sec": 48.0,
+        "shots": 6,
+        "path": "class-08/science/ch12-how-nature-works-in-harmony/t04-balance-in-nature",
         "published_as": null
        }
       ]
      },
      {
       "no": 13,
-      "title": "Light",
-      "folder": "class-08/science/ch13-light",
+      "title": "Our Home: Earth, a Unique Life Sustaining Planet",
+      "folder": "class-08/science/ch13-our-home-earth-a-unique-life-sustaining-planet",
       "topics": [
        {
-        "id": "ncert-c08-science-ch13-t01-laws-of-reflection",
-        "title": "Laws Of Reflection",
+        "id": "ncert-c08-science-ch13-t01-earth-a-unique-planet",
+        "title": "Earth, A Unique Planet",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch13-light/t01-laws-of-reflection",
+        "path": "class-08/science/ch13-our-home-earth-a-unique-life-sustaining-planet/t01-earth-a-unique-planet",
         "published_as": null
        },
        {
-        "id": "ncert-c08-science-ch13-t02-white-light-splits-into-colour",
-        "title": "White Light Splits Into Colours",
+        "id": "ncert-c08-science-ch13-t02-the-atmosphere-protects-life",
+        "title": "The Atmosphere Protects Life",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch13-light/t02-white-light-splits-into-colours",
+        "path": "class-08/science/ch13-our-home-earth-a-unique-life-sustaining-planet/t02-the-atmosphere-protects-life",
         "published_as": null
        },
        {
-        "id": "ncert-c08-science-ch13-t03-how-the-human-eye-sees",
-        "title": "How The Human Eye Sees",
+        "id": "ncert-c08-science-ch13-t03-threats-to-life-on-earth",
+        "title": "Threats To Life On Earth",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/science/ch13-light/t03-how-the-human-eye-sees",
+        "path": "class-08/science/ch13-our-home-earth-a-unique-life-sustaining-planet/t03-threats-to-life-on-earth",
         "published_as": null
        }
       ]
@@ -4429,305 +4519,384 @@
     ]
    },
    "maths": {
-    "book": "Mathematics",
-    "book_code": "hemh1",
-    "title_source": "recalled",
+    "book": "Ganita Prakash (Part I and Part II)",
+    "book_code": "hegp1+hegp2",
+    "title_source": "book",
     "chapters": [
      {
       "no": 1,
-      "title": "Rational Numbers",
-      "folder": "class-08/maths/ch01-rational-numbers",
+      "title": "A Square and a Cube",
+      "folder": "class-08/maths/ch01-a-square-and-a-cube",
       "topics": [
        {
-        "id": "ncert-c08-maths-ch01-t01-rational-numbers-on-a-number-l",
-        "title": "Rational Numbers On A Number Line",
+        "id": "ncert-c08-maths-ch01-t01-square-numbers",
+        "title": "Square Numbers",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/maths/ch01-rational-numbers/t01-rational-numbers-on-a-number-line",
+        "path": "class-08/maths/ch01-a-square-and-a-cube/t01-square-numbers",
         "published_as": null
        },
        {
-        "id": "ncert-c08-maths-ch01-t02-operations-on-rational-numbers",
-        "title": "Operations On Rational Numbers",
+        "id": "ncert-c08-maths-ch01-t02-square-roots",
+        "title": "Square Roots",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/maths/ch01-rational-numbers/t02-operations-on-rational-numbers",
+        "path": "class-08/maths/ch01-a-square-and-a-cube/t02-square-roots",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c08-maths-ch01-t03-cube-numbers",
+        "title": "Cube Numbers",
+        "duration_sec": 48.0,
+        "shots": 6,
+        "path": "class-08/maths/ch01-a-square-and-a-cube/t03-cube-numbers",
         "published_as": null
        }
       ]
      },
      {
       "no": 2,
-      "title": "Linear Equations in One Variable",
-      "folder": "class-08/maths/ch02-linear-equations-in-one-variable",
+      "title": "Power Play",
+      "folder": "class-08/maths/ch02-power-play",
       "topics": [
        {
-        "id": "ncert-c08-maths-ch02-t01-solving-linear-equations",
-        "title": "Solving Linear Equations",
+        "id": "ncert-c08-maths-ch02-t01-exponents-as-repeated-multipli",
+        "title": "Exponents As Repeated Multiplication",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/maths/ch02-linear-equations-in-one-variable/t01-solving-linear-equations",
+        "path": "class-08/maths/ch02-power-play/t01-exponents-as-repeated-multiplication",
         "published_as": null
        },
        {
-        "id": "ncert-c08-maths-ch02-t02-word-problems-into-equations",
-        "title": "Word Problems Into Equations",
+        "id": "ncert-c08-maths-ch02-t02-laws-of-exponents",
+        "title": "Laws Of Exponents",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/maths/ch02-linear-equations-in-one-variable/t02-word-problems-into-equations",
+        "path": "class-08/maths/ch02-power-play/t02-laws-of-exponents",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c08-maths-ch02-t03-powers-of-ten",
+        "title": "Powers Of Ten",
+        "duration_sec": 48.0,
+        "shots": 6,
+        "path": "class-08/maths/ch02-power-play/t03-powers-of-ten",
         "published_as": null
        }
       ]
      },
      {
       "no": 3,
-      "title": "Understanding Quadrilaterals",
-      "folder": "class-08/maths/ch03-understanding-quadrilaterals",
+      "title": "A Story of Numbers",
+      "folder": "class-08/maths/ch03-a-story-of-numbers",
       "topics": [
        {
-        "id": "ncert-c08-maths-ch03-t01-kinds-of-quadrilaterals",
-        "title": "Kinds Of Quadrilaterals",
+        "id": "ncert-c08-maths-ch03-t01-early-number-systems",
+        "title": "Early Number Systems",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/maths/ch03-understanding-quadrilaterals/t01-kinds-of-quadrilaterals",
+        "path": "class-08/maths/ch03-a-story-of-numbers/t01-early-number-systems",
         "published_as": null
        },
        {
-        "id": "ncert-c08-maths-ch03-t02-angle-sum-of-a-quadrilateral",
-        "title": "Angle Sum Of A Quadrilateral",
+        "id": "ncert-c08-maths-ch03-t02-the-idea-of-a-base",
+        "title": "The Idea Of A Base",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/maths/ch03-understanding-quadrilaterals/t02-angle-sum-of-a-quadrilateral",
+        "path": "class-08/maths/ch03-a-story-of-numbers/t02-the-idea-of-a-base",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c08-maths-ch03-t03-place-value",
+        "title": "Place Value",
+        "duration_sec": 48.0,
+        "shots": 6,
+        "path": "class-08/maths/ch03-a-story-of-numbers/t03-place-value",
         "published_as": null
        }
       ]
      },
      {
       "no": 4,
-      "title": "Data Handling",
-      "folder": "class-08/maths/ch04-data-handling",
+      "title": "Quadrilaterals",
+      "folder": "class-08/maths/ch04-quadrilaterals",
       "topics": [
        {
-        "id": "ncert-c08-maths-ch04-t01-grouping-data",
-        "title": "Grouping Data",
+        "id": "ncert-c08-maths-ch04-t01-rectangles-and-squares",
+        "title": "Rectangles And Squares",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/maths/ch04-data-handling/t01-grouping-data",
+        "path": "class-08/maths/ch04-quadrilaterals/t01-rectangles-and-squares",
         "published_as": null
        },
        {
-        "id": "ncert-c08-maths-ch04-t02-histograms",
-        "title": "Histograms",
+        "id": "ncert-c08-maths-ch04-t02-angle-sum-of-a-quadrilateral",
+        "title": "Angle Sum Of A Quadrilateral",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/maths/ch04-data-handling/t02-histograms",
+        "path": "class-08/maths/ch04-quadrilaterals/t02-angle-sum-of-a-quadrilateral",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c08-maths-ch04-t03-parallelograms-rhombuses-and-k",
+        "title": "Parallelograms, Rhombuses And Kites",
+        "duration_sec": 48.0,
+        "shots": 6,
+        "path": "class-08/maths/ch04-quadrilaterals/t03-parallelograms-rhombuses-and-kites",
         "published_as": null
        }
       ]
      },
      {
       "no": 5,
-      "title": "Squares and Square Roots",
-      "folder": "class-08/maths/ch05-squares-and-square-roots",
+      "title": "Number Play",
+      "folder": "class-08/maths/ch05-number-play",
       "topics": [
        {
-        "id": "ncert-c08-maths-ch05-t01-squares-and-square-roots",
-        "title": "Squares And Square Roots",
+        "id": "ncert-c08-maths-ch05-t01-divisibility-rules",
+        "title": "Divisibility Rules",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/maths/ch05-squares-and-square-roots/t01-squares-and-square-roots",
+        "path": "class-08/maths/ch05-number-play/t01-divisibility-rules",
         "published_as": null
        },
        {
-        "id": "ncert-c08-maths-ch05-t02-finding-square-roots",
-        "title": "Finding Square Roots",
+        "id": "ncert-c08-maths-ch05-t02-digits-in-disguise",
+        "title": "Digits In Disguise",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/maths/ch05-squares-and-square-roots/t02-finding-square-roots",
+        "path": "class-08/maths/ch05-number-play/t02-digits-in-disguise",
         "published_as": null
        }
       ]
      },
      {
       "no": 6,
-      "title": "Cubes and Cube Roots",
-      "folder": "class-08/maths/ch06-cubes-and-cube-roots",
+      "title": "We Distribute, Yet Things Multiply",
+      "folder": "class-08/maths/ch06-we-distribute-yet-things-multiply",
       "topics": [
        {
-        "id": "ncert-c08-maths-ch06-t01-cubes-and-cube-roots",
-        "title": "Cubes And Cube Roots",
+        "id": "ncert-c08-maths-ch06-t01-the-distributive-property",
+        "title": "The Distributive Property",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/maths/ch06-cubes-and-cube-roots/t01-cubes-and-cube-roots",
+        "path": "class-08/maths/ch06-we-distribute-yet-things-multiply/t01-the-distributive-property",
         "published_as": null
        },
        {
-        "id": "ncert-c08-maths-ch06-t02-finding-cube-roots",
-        "title": "Finding Cube Roots",
+        "id": "ncert-c08-maths-ch06-t02-special-products",
+        "title": "Special Products",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/maths/ch06-cubes-and-cube-roots/t02-finding-cube-roots",
+        "path": "class-08/maths/ch06-we-distribute-yet-things-multiply/t02-special-products",
         "published_as": null
        }
       ]
      },
      {
       "no": 7,
-      "title": "Comparing Quantities",
-      "folder": "class-08/maths/ch07-comparing-quantities",
+      "title": "Proportional Reasoning-1",
+      "folder": "class-08/maths/ch07-proportional-reasoning-1",
       "topics": [
        {
-        "id": "ncert-c08-maths-ch07-t01-percentages",
-        "title": "Percentages",
+        "id": "ncert-c08-maths-ch07-t01-ratios-compare-quantities",
+        "title": "Ratios Compare Quantities",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/maths/ch07-comparing-quantities/t01-percentages",
+        "path": "class-08/maths/ch07-proportional-reasoning-1/t01-ratios-compare-quantities",
         "published_as": null
        },
        {
-        "id": "ncert-c08-maths-ch07-t02-discount-and-profit",
-        "title": "Discount And Profit",
+        "id": "ncert-c08-maths-ch07-t02-proportional-reasoning-in-reci",
+        "title": "Proportional Reasoning In Recipes And Maps",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/maths/ch07-comparing-quantities/t02-discount-and-profit",
+        "path": "class-08/maths/ch07-proportional-reasoning-1/t02-proportional-reasoning-in-recipes-an",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c08-maths-ch07-t03-unit-conversions",
+        "title": "Unit Conversions",
+        "duration_sec": 48.0,
+        "shots": 6,
+        "path": "class-08/maths/ch07-proportional-reasoning-1/t03-unit-conversions",
         "published_as": null
        }
       ]
      },
      {
       "no": 8,
-      "title": "Algebraic Expressions and Identities",
-      "folder": "class-08/maths/ch08-algebraic-expressions-and-identities",
+      "title": "Fractions in Disguise",
+      "folder": "class-08/maths/ch08-fractions-in-disguise",
       "topics": [
        {
-        "id": "ncert-c08-maths-ch08-t01-algebraic-expressions",
-        "title": "Algebraic Expressions",
+        "id": "ncert-c08-maths-ch08-t01-fractions-as-percentages",
+        "title": "Fractions As Percentages",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/maths/ch08-algebraic-expressions-and-identities/t01-algebraic-expressions",
+        "path": "class-08/maths/ch08-fractions-in-disguise/t01-fractions-as-percentages",
         "published_as": null
        },
        {
-        "id": "ncert-c08-maths-ch08-t02-algebraic-identities",
-        "title": "Algebraic Identities",
+        "id": "ncert-c08-maths-ch08-t02-percentage-of-a-quantity",
+        "title": "Percentage Of A Quantity",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/maths/ch08-algebraic-expressions-and-identities/t02-algebraic-identities",
+        "path": "class-08/maths/ch08-fractions-in-disguise/t02-percentage-of-a-quantity",
         "published_as": null
        }
       ]
      },
      {
       "no": 9,
-      "title": "Mensuration",
-      "folder": "class-08/maths/ch09-mensuration",
+      "title": "The Baudhayana-Pythagoras Theorem",
+      "folder": "class-08/maths/ch09-the-baudhayana-pythagoras-theorem",
       "topics": [
        {
-        "id": "ncert-c08-maths-ch09-t01-area-of-trapeziums-and-polygon",
-        "title": "Area Of Trapeziums And Polygons",
+        "id": "ncert-c08-maths-ch09-t01-doubling-and-halving-a-square",
+        "title": "Doubling And Halving A Square",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/maths/ch09-mensuration/t01-area-of-trapeziums-and-polygons",
+        "path": "class-08/maths/ch09-the-baudhayana-pythagoras-theorem/t01-doubling-and-halving-a-square",
         "published_as": null
        },
        {
-        "id": "ncert-c08-maths-ch09-t02-surface-area-and-volume",
-        "title": "Surface Area And Volume",
+        "id": "ncert-c08-maths-ch09-t02-the-baudhayana-pythagoras-theo",
+        "title": "The Baudhayana-Pythagoras Theorem",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/maths/ch09-mensuration/t02-surface-area-and-volume",
+        "path": "class-08/maths/ch09-the-baudhayana-pythagoras-theorem/t02-the-baudhayana-pythagoras-theorem",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c08-maths-ch09-t03-pythagorean-triples",
+        "title": "Pythagorean Triples",
+        "duration_sec": 48.0,
+        "shots": 6,
+        "path": "class-08/maths/ch09-the-baudhayana-pythagoras-theorem/t03-pythagorean-triples",
         "published_as": null
        }
       ]
      },
      {
       "no": 10,
-      "title": "Exponents and Powers",
-      "folder": "class-08/maths/ch10-exponents-and-powers",
+      "title": "Proportional Reasoning-2",
+      "folder": "class-08/maths/ch10-proportional-reasoning-2",
       "topics": [
        {
-        "id": "ncert-c08-maths-ch10-t01-powers-of-ten",
-        "title": "Powers Of Ten",
+        "id": "ncert-c08-maths-ch10-t01-ratios-in-maps",
+        "title": "Ratios In Maps",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/maths/ch10-exponents-and-powers/t01-powers-of-ten",
+        "path": "class-08/maths/ch10-proportional-reasoning-2/t01-ratios-in-maps",
         "published_as": null
        },
        {
-        "id": "ncert-c08-maths-ch10-t02-laws-of-exponents",
-        "title": "Laws Of Exponents",
+        "id": "ncert-c08-maths-ch10-t02-dividing-in-a-given-ratio",
+        "title": "Dividing In A Given Ratio",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/maths/ch10-exponents-and-powers/t02-laws-of-exponents",
+        "path": "class-08/maths/ch10-proportional-reasoning-2/t02-dividing-in-a-given-ratio",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c08-maths-ch10-t03-inverse-proportion",
+        "title": "Inverse Proportion",
+        "duration_sec": 48.0,
+        "shots": 6,
+        "path": "class-08/maths/ch10-proportional-reasoning-2/t03-inverse-proportion",
         "published_as": null
        }
       ]
      },
      {
       "no": 11,
-      "title": "Direct and Inverse Proportions",
-      "folder": "class-08/maths/ch11-direct-and-inverse-proportions",
+      "title": "Exploring Some Geometric Themes",
+      "folder": "class-08/maths/ch11-exploring-some-geometric-themes",
       "topics": [
        {
-        "id": "ncert-c08-maths-ch11-t01-direct-proportion",
-        "title": "Direct Proportion",
+        "id": "ncert-c08-maths-ch11-t01-fractals",
+        "title": "Fractals",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/maths/ch11-direct-and-inverse-proportions/t01-direct-proportion",
+        "path": "class-08/maths/ch11-exploring-some-geometric-themes/t01-fractals",
         "published_as": null
        },
        {
-        "id": "ncert-c08-maths-ch11-t02-inverse-proportion",
-        "title": "Inverse Proportion",
+        "id": "ncert-c08-maths-ch11-t02-visualising-solids",
+        "title": "Visualising Solids",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/maths/ch11-direct-and-inverse-proportions/t02-inverse-proportion",
+        "path": "class-08/maths/ch11-exploring-some-geometric-themes/t02-visualising-solids",
         "published_as": null
        }
       ]
      },
      {
       "no": 12,
-      "title": "Factorisation",
-      "folder": "class-08/maths/ch12-factorisation",
+      "title": "Tales by Dots and Lines",
+      "folder": "class-08/maths/ch12-tales-by-dots-and-lines",
       "topics": [
        {
-        "id": "ncert-c08-maths-ch12-t01-factorising-expressions",
-        "title": "Factorising Expressions",
+        "id": "ncert-c08-maths-ch12-t01-mean-and-balance",
+        "title": "Mean And Balance",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/maths/ch12-factorisation/t01-factorising-expressions",
+        "path": "class-08/maths/ch12-tales-by-dots-and-lines/t01-mean-and-balance",
         "published_as": null
        },
        {
-        "id": "ncert-c08-maths-ch12-t02-factorising-with-identities",
-        "title": "Factorising With Identities",
+        "id": "ncert-c08-maths-ch12-t02-reading-graphs",
+        "title": "Reading Graphs",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/maths/ch12-factorisation/t02-factorising-with-identities",
+        "path": "class-08/maths/ch12-tales-by-dots-and-lines/t02-reading-graphs",
         "published_as": null
        }
       ]
      },
      {
       "no": 13,
-      "title": "Introduction to Graphs",
-      "folder": "class-08/maths/ch13-introduction-to-graphs",
+      "title": "Algebra Play",
+      "folder": "class-08/maths/ch13-algebra-play",
       "topics": [
        {
-        "id": "ncert-c08-maths-ch13-t01-reading-graphs",
-        "title": "Reading Graphs",
+        "id": "ncert-c08-maths-ch13-t01-think-of-a-number-tricks",
+        "title": "Think Of A Number Tricks",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/maths/ch13-introduction-to-graphs/t01-reading-graphs",
+        "path": "class-08/maths/ch13-algebra-play/t01-think-of-a-number-tricks",
         "published_as": null
        },
        {
-        "id": "ncert-c08-maths-ch13-t02-plotting-points-and-lines",
-        "title": "Plotting Points And Lines",
+        "id": "ncert-c08-maths-ch13-t02-number-pyramids",
+        "title": "Number Pyramids",
         "duration_sec": 48.0,
         "shots": 6,
-        "path": "class-08/maths/ch13-introduction-to-graphs/t02-plotting-points-and-lines",
+        "path": "class-08/maths/ch13-algebra-play/t02-number-pyramids",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 14,
+      "title": "Area",
+      "folder": "class-08/maths/ch14-area",
+      "topics": [
+       {
+        "id": "ncert-c08-maths-ch14-t01-area-of-a-parallelogram",
+        "title": "Area Of A Parallelogram",
+        "duration_sec": 48.0,
+        "shots": 6,
+        "path": "class-08/maths/ch14-area/t01-area-of-a-parallelogram",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c08-maths-ch14-t02-area-of-a-trapezium",
+        "title": "Area Of A Trapezium",
+        "duration_sec": 48.0,
+        "shots": 6,
+        "path": "class-08/maths/ch14-area/t02-area-of-a-trapezium",
         "published_as": null
        }
       ]
@@ -4739,7 +4908,7 @@
    "science": {
     "book": "Exploration",
     "book_code": "iesc1",
-    "title_source": "public",
+    "title_source": "book",
     "chapters": [
      {
       "no": 1,
@@ -4805,9 +4974,34 @@
      },
      {
       "no": 3,
-      "title": "?",
-      "folder": "class-09/science/ch03-title-to-confirm",
-      "topics": []
+      "title": "Tissues in Action",
+      "folder": "class-09/science/ch03-tissues-in-action",
+      "topics": [
+       {
+        "id": "ncert-c09-science-ch03-t01-meristems-how-plants-grow",
+        "title": "Meristems: How Plants Grow",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-09/science/ch03-tissues-in-action/t01-meristems-how-plants-grow",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c09-science-ch03-t02-permanent-tissues-in-plants",
+        "title": "Permanent Tissues In Plants",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-09/science/ch03-tissues-in-action/t02-permanent-tissues-in-plants",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c09-science-ch03-t03-animal-tissues-working-togethe",
+        "title": "Animal Tissues Working Together",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-09/science/ch03-tissues-in-action/t03-animal-tissues-working-together",
+        "published_as": null
+       }
+      ]
      },
      {
       "no": 4,
@@ -5124,7 +5318,7 @@
    "maths": {
     "book": "Ganita Manjari (Part I and Part II)",
     "book_code": "iemh1+iemh2",
-    "title_source": "public",
+    "title_source": "book",
     "chapters": [
      {
       "no": 1,
@@ -5455,7 +5649,7 @@
    "science": {
     "book": "Science",
     "book_code": "jesc1",
-    "title_source": "recalled",
+    "title_source": "book",
     "chapters": [
      {
       "no": 1,
@@ -5865,7 +6059,7 @@
    "maths": {
     "book": "Mathematics",
     "book_code": "jemh1",
-    "title_source": "recalled",
+    "title_source": "book",
     "chapters": [
      {
       "no": 1,
@@ -6185,6 +6379,2138 @@
         "duration_sec": 64.0,
         "shots": 8,
         "path": "class-10/maths/ch14-probability/t02-probability-of-cards-and-coins",
+        "published_as": null
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "11": {
+   "maths": {
+    "book": "Mathematics",
+    "book_code": "kemh1",
+    "title_source": "book",
+    "chapters": [
+     {
+      "no": 1,
+      "title": "Sets",
+      "folder": "class-11/maths/ch01-sets",
+      "topics": [
+       {
+        "id": "ncert-c11-maths-ch01-t01-sets-and-their-representation",
+        "title": "Sets And Their Representation",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch01-sets/t01-sets-and-their-representation",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-maths-ch01-t02-subsets-and-venn-diagrams",
+        "title": "Subsets And Venn Diagrams",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch01-sets/t02-subsets-and-venn-diagrams",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-maths-ch01-t03-union-intersection-and-complem",
+        "title": "Union, Intersection And Complement",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch01-sets/t03-union-intersection-and-complement",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 2,
+      "title": "Relations and Functions",
+      "folder": "class-11/maths/ch02-relations-and-functions",
+      "topics": [
+       {
+        "id": "ncert-c11-maths-ch02-t01-cartesian-product-and-relation",
+        "title": "Cartesian Product And Relations",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch02-relations-and-functions/t01-cartesian-product-and-relations",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-maths-ch02-t02-functions",
+        "title": "Functions",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch02-relations-and-functions/t02-functions",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 3,
+      "title": "Trigonometric Functions",
+      "folder": "class-11/maths/ch03-trigonometric-functions",
+      "topics": [
+       {
+        "id": "ncert-c11-maths-ch03-t01-radian-measure",
+        "title": "Radian Measure",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch03-trigonometric-functions/t01-radian-measure",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-maths-ch03-t02-trigonometric-functions-of-any",
+        "title": "Trigonometric Functions Of Any Angle",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch03-trigonometric-functions/t02-trigonometric-functions-of-any-angle",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-maths-ch03-t03-sum-and-difference-formulas",
+        "title": "Sum And Difference Formulas",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch03-trigonometric-functions/t03-sum-and-difference-formulas",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 4,
+      "title": "Complex Numbers and Quadratic Equations",
+      "folder": "class-11/maths/ch04-complex-numbers-and-quadratic-equations",
+      "topics": [
+       {
+        "id": "ncert-c11-maths-ch04-t01-complex-numbers",
+        "title": "Complex Numbers",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch04-complex-numbers-and-quadratic-equations/t01-complex-numbers",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-maths-ch04-t02-the-argand-plane-and-modulus",
+        "title": "The Argand Plane And Modulus",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch04-complex-numbers-and-quadratic-equations/t02-the-argand-plane-and-modulus",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-maths-ch04-t03-quadratic-equations-with-compl",
+        "title": "Quadratic Equations With Complex Roots",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch04-complex-numbers-and-quadratic-equations/t03-quadratic-equations-with-complex-roo",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 5,
+      "title": "Linear Inequalities",
+      "folder": "class-11/maths/ch05-linear-inequalities",
+      "topics": [
+       {
+        "id": "ncert-c11-maths-ch05-t01-linear-inequalities-in-one-var",
+        "title": "Linear Inequalities In One Variable",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch05-linear-inequalities/t01-linear-inequalities-in-one-variable",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-maths-ch05-t02-graphing-inequalities-in-two-v",
+        "title": "Graphing Inequalities In Two Variables",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch05-linear-inequalities/t02-graphing-inequalities-in-two-variabl",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 6,
+      "title": "Permutations and Combinations",
+      "folder": "class-11/maths/ch06-permutations-and-combinations",
+      "topics": [
+       {
+        "id": "ncert-c11-maths-ch06-t01-the-fundamental-principle-of-c",
+        "title": "The Fundamental Principle Of Counting",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch06-permutations-and-combinations/t01-the-fundamental-principle-of-countin",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-maths-ch06-t02-permutations",
+        "title": "Permutations",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch06-permutations-and-combinations/t02-permutations",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-maths-ch06-t03-combinations",
+        "title": "Combinations",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch06-permutations-and-combinations/t03-combinations",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 7,
+      "title": "Binomial Theorem",
+      "folder": "class-11/maths/ch07-binomial-theorem",
+      "topics": [
+       {
+        "id": "ncert-c11-maths-ch07-t01-the-binomial-theorem",
+        "title": "The Binomial Theorem",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch07-binomial-theorem/t01-the-binomial-theorem",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 8,
+      "title": "Sequences and Series",
+      "folder": "class-11/maths/ch08-sequences-and-series",
+      "topics": [
+       {
+        "id": "ncert-c11-maths-ch08-t01-arithmetic-progressions",
+        "title": "Arithmetic Progressions",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch08-sequences-and-series/t01-arithmetic-progressions",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-maths-ch08-t02-geometric-progressions",
+        "title": "Geometric Progressions",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch08-sequences-and-series/t02-geometric-progressions",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-maths-ch08-t03-sum-of-an-infinite-geometric-s",
+        "title": "Sum Of An Infinite Geometric Series",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch08-sequences-and-series/t03-sum-of-an-infinite-geometric-series",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 9,
+      "title": "Straight Lines",
+      "folder": "class-11/maths/ch09-straight-lines",
+      "topics": [
+       {
+        "id": "ncert-c11-maths-ch09-t01-slope-of-a-line",
+        "title": "Slope Of A Line",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch09-straight-lines/t01-slope-of-a-line",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-maths-ch09-t02-forms-of-the-equation-of-a-lin",
+        "title": "Forms Of The Equation Of A Line",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch09-straight-lines/t02-forms-of-the-equation-of-a-line",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-maths-ch09-t03-distance-of-a-point-from-a-lin",
+        "title": "Distance Of A Point From A Line",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch09-straight-lines/t03-distance-of-a-point-from-a-line",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 10,
+      "title": "Conic Sections",
+      "folder": "class-11/maths/ch10-conic-sections",
+      "topics": [
+       {
+        "id": "ncert-c11-maths-ch10-t01-sections-of-a-cone",
+        "title": "Sections Of A Cone",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch10-conic-sections/t01-sections-of-a-cone",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-maths-ch10-t02-the-parabola",
+        "title": "The Parabola",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch10-conic-sections/t02-the-parabola",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-maths-ch10-t03-the-ellipse",
+        "title": "The Ellipse",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch10-conic-sections/t03-the-ellipse",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 11,
+      "title": "Introduction to Three Dimensional Geometry",
+      "folder": "class-11/maths/ch11-introduction-to-three-dimensional-geometry",
+      "topics": [
+       {
+        "id": "ncert-c11-maths-ch11-t01-coordinates-in-three-dimension",
+        "title": "Coordinates In Three Dimensions",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch11-introduction-to-three-dimensional-geometry/t01-coordinates-in-three-dimensions",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-maths-ch11-t02-distance-between-two-points-in",
+        "title": "Distance Between Two Points In Space",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch11-introduction-to-three-dimensional-geometry/t02-distance-between-two-points-in-space",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 12,
+      "title": "Limits and Derivatives",
+      "folder": "class-11/maths/ch12-limits-and-derivatives",
+      "topics": [
+       {
+        "id": "ncert-c11-maths-ch12-t01-limits",
+        "title": "Limits",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch12-limits-and-derivatives/t01-limits",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-maths-ch12-t02-the-derivative",
+        "title": "The Derivative",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch12-limits-and-derivatives/t02-the-derivative",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 13,
+      "title": "Statistics",
+      "folder": "class-11/maths/ch13-statistics",
+      "topics": [
+       {
+        "id": "ncert-c11-maths-ch13-t01-measures-of-dispersion",
+        "title": "Measures Of Dispersion",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch13-statistics/t01-measures-of-dispersion",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-maths-ch13-t02-variance-and-standard-deviatio",
+        "title": "Variance And Standard Deviation",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch13-statistics/t02-variance-and-standard-deviation",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 14,
+      "title": "Probability",
+      "folder": "class-11/maths/ch14-probability",
+      "topics": [
+       {
+        "id": "ncert-c11-maths-ch14-t01-sample-space-and-events",
+        "title": "Sample Space And Events",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch14-probability/t01-sample-space-and-events",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-maths-ch14-t02-axiomatic-probability",
+        "title": "Axiomatic Probability",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/maths/ch14-probability/t02-axiomatic-probability",
+        "published_as": null
+       }
+      ]
+     }
+    ]
+   },
+   "physics": {
+    "book": "Physics (Part I and Part II)",
+    "book_code": "keph1+keph2",
+    "title_source": "book",
+    "chapters": [
+     {
+      "no": 1,
+      "title": "Units and Measurement",
+      "folder": "class-11/physics/ch01-units-and-measurement",
+      "topics": [
+       {
+        "id": "ncert-c11-physics-ch01-t01-si-units-and-base-quantities",
+        "title": "SI Units And Base Quantities",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch01-units-and-measurement/t01-si-units-and-base-quantities",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-physics-ch01-t02-significant-figures",
+        "title": "Significant Figures",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch01-units-and-measurement/t02-significant-figures",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-physics-ch01-t03-dimensional-analysis",
+        "title": "Dimensional Analysis",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch01-units-and-measurement/t03-dimensional-analysis",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 2,
+      "title": "Motion in a Straight Line",
+      "folder": "class-11/physics/ch02-motion-in-a-straight-line",
+      "topics": [
+       {
+        "id": "ncert-c11-physics-ch02-t01-instantaneous-velocity",
+        "title": "Instantaneous Velocity",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch02-motion-in-a-straight-line/t01-instantaneous-velocity",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-physics-ch02-t02-acceleration",
+        "title": "Acceleration",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch02-motion-in-a-straight-line/t02-acceleration",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-physics-ch02-t03-equations-of-uniformly-acceler",
+        "title": "Equations Of Uniformly Accelerated Motion",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch02-motion-in-a-straight-line/t03-equations-of-uniformly-accelerated-m",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 3,
+      "title": "Motion in a Plane",
+      "folder": "class-11/physics/ch03-motion-in-a-plane",
+      "topics": [
+       {
+        "id": "ncert-c11-physics-ch03-t01-scalars-and-vectors",
+        "title": "Scalars And Vectors",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch03-motion-in-a-plane/t01-scalars-and-vectors",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-physics-ch03-t02-projectile-motion",
+        "title": "Projectile Motion",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch03-motion-in-a-plane/t02-projectile-motion",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-physics-ch03-t03-uniform-circular-motion",
+        "title": "Uniform Circular Motion",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch03-motion-in-a-plane/t03-uniform-circular-motion",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 4,
+      "title": "Laws of Motion",
+      "folder": "class-11/physics/ch04-laws-of-motion",
+      "topics": [
+       {
+        "id": "ncert-c11-physics-ch04-t01-newtons-first-law-and-inertia",
+        "title": "Newton's First Law And Inertia",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch04-laws-of-motion/t01-newtons-first-law-and-inertia",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-physics-ch04-t02-newtons-second-law",
+        "title": "Newton's Second Law",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch04-laws-of-motion/t02-newtons-second-law",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-physics-ch04-t03-newtons-third-law-and-momentum",
+        "title": "Newton's Third Law And Momentum Conservation",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch04-laws-of-motion/t03-newtons-third-law-and-momentum-conse",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-physics-ch04-t04-friction",
+        "title": "Friction",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch04-laws-of-motion/t04-friction",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 5,
+      "title": "Work, Energy and Power",
+      "folder": "class-11/physics/ch05-work-energy-and-power",
+      "topics": [
+       {
+        "id": "ncert-c11-physics-ch05-t01-work-done-by-a-force",
+        "title": "Work Done By A Force",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch05-work-energy-and-power/t01-work-done-by-a-force",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-physics-ch05-t02-work-energy-theorem",
+        "title": "Work-Energy Theorem",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch05-work-energy-and-power/t02-work-energy-theorem",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-physics-ch05-t03-conservation-of-mechanical-ene",
+        "title": "Conservation Of Mechanical Energy",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch05-work-energy-and-power/t03-conservation-of-mechanical-energy",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-physics-ch05-t04-collisions",
+        "title": "Collisions",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch05-work-energy-and-power/t04-collisions",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 6,
+      "title": "System of Particles and Rotational Motion",
+      "folder": "class-11/physics/ch06-system-of-particles-and-rotational-motion",
+      "topics": [
+       {
+        "id": "ncert-c11-physics-ch06-t01-centre-of-mass",
+        "title": "Centre Of Mass",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch06-system-of-particles-and-rotational-motion/t01-centre-of-mass",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-physics-ch06-t02-torque-and-angular-momentum",
+        "title": "Torque And Angular Momentum",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch06-system-of-particles-and-rotational-motion/t02-torque-and-angular-momentum",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-physics-ch06-t03-moment-of-inertia",
+        "title": "Moment Of Inertia",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch06-system-of-particles-and-rotational-motion/t03-moment-of-inertia",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 7,
+      "title": "Gravitation",
+      "folder": "class-11/physics/ch07-gravitation",
+      "topics": [
+       {
+        "id": "ncert-c11-physics-ch07-t01-keplers-laws",
+        "title": "Kepler's Laws",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch07-gravitation/t01-keplers-laws",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-physics-ch07-t02-universal-law-of-gravitation",
+        "title": "Universal Law Of Gravitation",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch07-gravitation/t02-universal-law-of-gravitation",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-physics-ch07-t03-escape-speed-and-satellites",
+        "title": "Escape Speed And Satellites",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch07-gravitation/t03-escape-speed-and-satellites",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 8,
+      "title": "Mechanical Properties of Solids",
+      "folder": "class-11/physics/ch08-mechanical-properties-of-solids",
+      "topics": [
+       {
+        "id": "ncert-c11-physics-ch08-t01-stress-and-strain",
+        "title": "Stress And Strain",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch08-mechanical-properties-of-solids/t01-stress-and-strain",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-physics-ch08-t02-hookes-law-and-elastic-moduli",
+        "title": "Hooke's Law And Elastic Moduli",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch08-mechanical-properties-of-solids/t02-hookes-law-and-elastic-moduli",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 9,
+      "title": "Mechanical Properties of Fluids",
+      "folder": "class-11/physics/ch09-mechanical-properties-of-fluids",
+      "topics": [
+       {
+        "id": "ncert-c11-physics-ch09-t01-pressure-in-fluids-and-pascals",
+        "title": "Pressure In Fluids And Pascal's Law",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch09-mechanical-properties-of-fluids/t01-pressure-in-fluids-and-pascals-law",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-physics-ch09-t02-bernoullis-principle",
+        "title": "Bernoulli's Principle",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch09-mechanical-properties-of-fluids/t02-bernoullis-principle",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-physics-ch09-t03-viscosity-and-surface-tension",
+        "title": "Viscosity And Surface Tension",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch09-mechanical-properties-of-fluids/t03-viscosity-and-surface-tension",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 10,
+      "title": "Thermal Properties of Matter",
+      "folder": "class-11/physics/ch10-thermal-properties-of-matter",
+      "topics": [
+       {
+        "id": "ncert-c11-physics-ch10-t01-thermal-expansion",
+        "title": "Thermal Expansion",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch10-thermal-properties-of-matter/t01-thermal-expansion",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-physics-ch10-t02-specific-heat-capacity",
+        "title": "Specific Heat Capacity",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch10-thermal-properties-of-matter/t02-specific-heat-capacity",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-physics-ch10-t03-heat-transfer",
+        "title": "Heat Transfer",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch10-thermal-properties-of-matter/t03-heat-transfer",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 11,
+      "title": "Thermodynamics",
+      "folder": "class-11/physics/ch11-thermodynamics",
+      "topics": [
+       {
+        "id": "ncert-c11-physics-ch11-t01-zeroth-and-first-laws-of-therm",
+        "title": "Zeroth And First Laws Of Thermodynamics",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch11-thermodynamics/t01-zeroth-and-first-laws-of-thermodynam",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-physics-ch11-t02-second-law-and-heat-engines",
+        "title": "Second Law And Heat Engines",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch11-thermodynamics/t02-second-law-and-heat-engines",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 12,
+      "title": "Kinetic Theory",
+      "folder": "class-11/physics/ch12-kinetic-theory",
+      "topics": [
+       {
+        "id": "ncert-c11-physics-ch12-t01-kinetic-theory-of-gases",
+        "title": "Kinetic Theory Of Gases",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch12-kinetic-theory/t01-kinetic-theory-of-gases",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-physics-ch12-t02-temperature-and-molecular-spee",
+        "title": "Temperature And Molecular Speed",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch12-kinetic-theory/t02-temperature-and-molecular-speed",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 13,
+      "title": "Oscillations",
+      "folder": "class-11/physics/ch13-oscillations",
+      "topics": [
+       {
+        "id": "ncert-c11-physics-ch13-t01-simple-harmonic-motion",
+        "title": "Simple Harmonic Motion",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch13-oscillations/t01-simple-harmonic-motion",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-physics-ch13-t02-the-simple-pendulum",
+        "title": "The Simple Pendulum",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch13-oscillations/t02-the-simple-pendulum",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 14,
+      "title": "Waves",
+      "folder": "class-11/physics/ch14-waves",
+      "topics": [
+       {
+        "id": "ncert-c11-physics-ch14-t01-transverse-and-longitudinal-wa",
+        "title": "Transverse And Longitudinal Waves",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch14-waves/t01-transverse-and-longitudinal-waves",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-physics-ch14-t02-wave-speed-and-frequency",
+        "title": "Wave Speed And Frequency",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch14-waves/t02-wave-speed-and-frequency",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-physics-ch14-t03-standing-waves-and-beats",
+        "title": "Standing Waves And Beats",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/physics/ch14-waves/t03-standing-waves-and-beats",
+        "published_as": null
+       }
+      ]
+     }
+    ]
+   },
+   "chemistry": {
+    "book": "Chemistry (Part I and Part II)",
+    "book_code": "kech1+kech2",
+    "title_source": "book",
+    "chapters": [
+     {
+      "no": 1,
+      "title": "Some Basic Concepts of Chemistry",
+      "folder": "class-11/chemistry/ch01-some-basic-concepts-of-chemistry",
+      "topics": [
+       {
+        "id": "ncert-c11-chemistry-ch01-t01-the-mole-concept",
+        "title": "The Mole Concept",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/chemistry/ch01-some-basic-concepts-of-chemistry/t01-the-mole-concept",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-chemistry-ch01-t02-laws-of-chemical-combination",
+        "title": "Laws Of Chemical Combination",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/chemistry/ch01-some-basic-concepts-of-chemistry/t02-laws-of-chemical-combination",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-chemistry-ch01-t03-stoichiometry-and-limiting-rea",
+        "title": "Stoichiometry And Limiting Reagent",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/chemistry/ch01-some-basic-concepts-of-chemistry/t03-stoichiometry-and-limiting-reagent",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 2,
+      "title": "Structure of Atom",
+      "folder": "class-11/chemistry/ch02-structure-of-atom",
+      "topics": [
+       {
+        "id": "ncert-c11-chemistry-ch02-t01-discovery-of-subatomic-particl",
+        "title": "Discovery Of Subatomic Particles",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/chemistry/ch02-structure-of-atom/t01-discovery-of-subatomic-particles",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-chemistry-ch02-t02-bohrs-model-of-the-hydrogen-at",
+        "title": "Bohr's Model Of The Hydrogen Atom",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/chemistry/ch02-structure-of-atom/t02-bohrs-model-of-the-hydrogen-atom",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-chemistry-ch02-t03-quantum-numbers-and-orbitals",
+        "title": "Quantum Numbers And Orbitals",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/chemistry/ch02-structure-of-atom/t03-quantum-numbers-and-orbitals",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 3,
+      "title": "Classification of Elements and Periodicity in Properties",
+      "folder": "class-11/chemistry/ch03-classification-of-elements-and-periodicity-in-pr",
+      "topics": [
+       {
+        "id": "ncert-c11-chemistry-ch03-t01-the-modern-periodic-table",
+        "title": "The Modern Periodic Table",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/chemistry/ch03-classification-of-elements-and-periodicity-in-pr/t01-the-modern-periodic-table",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-chemistry-ch03-t02-periodic-trends",
+        "title": "Periodic Trends",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/chemistry/ch03-classification-of-elements-and-periodicity-in-pr/t02-periodic-trends",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 4,
+      "title": "Chemical Bonding and Molecular Structure",
+      "folder": "class-11/chemistry/ch04-chemical-bonding-and-molecular-structure",
+      "topics": [
+       {
+        "id": "ncert-c11-chemistry-ch04-t01-ionic-and-covalent-bonds",
+        "title": "Ionic And Covalent Bonds",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/chemistry/ch04-chemical-bonding-and-molecular-structure/t01-ionic-and-covalent-bonds",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-chemistry-ch04-t02-vsepr-theory-and-molecular-sha",
+        "title": "VSEPR Theory And Molecular Shapes",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/chemistry/ch04-chemical-bonding-and-molecular-structure/t02-vsepr-theory-and-molecular-shapes",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-chemistry-ch04-t03-hybridisation",
+        "title": "Hybridisation",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/chemistry/ch04-chemical-bonding-and-molecular-structure/t03-hybridisation",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-chemistry-ch04-t04-hydrogen-bonding",
+        "title": "Hydrogen Bonding",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/chemistry/ch04-chemical-bonding-and-molecular-structure/t04-hydrogen-bonding",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 5,
+      "title": "Thermodynamics",
+      "folder": "class-11/chemistry/ch05-thermodynamics",
+      "topics": [
+       {
+        "id": "ncert-c11-chemistry-ch05-t01-system-surroundings-and-intern",
+        "title": "System, Surroundings And Internal Energy",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/chemistry/ch05-thermodynamics/t01-system-surroundings-and-internal-ene",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-chemistry-ch05-t02-enthalpy-of-reaction",
+        "title": "Enthalpy Of Reaction",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/chemistry/ch05-thermodynamics/t02-enthalpy-of-reaction",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-chemistry-ch05-t03-spontaneity-and-gibbs-energy",
+        "title": "Spontaneity And Gibbs Energy",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/chemistry/ch05-thermodynamics/t03-spontaneity-and-gibbs-energy",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 6,
+      "title": "Equilibrium",
+      "folder": "class-11/chemistry/ch06-equilibrium",
+      "topics": [
+       {
+        "id": "ncert-c11-chemistry-ch06-t01-dynamic-equilibrium",
+        "title": "Dynamic Equilibrium",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/chemistry/ch06-equilibrium/t01-dynamic-equilibrium",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-chemistry-ch06-t02-le-chateliers-principle",
+        "title": "Le Chatelier's Principle",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/chemistry/ch06-equilibrium/t02-le-chateliers-principle",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-chemistry-ch06-t03-the-ph-scale-and-buffers",
+        "title": "The pH Scale And Buffers",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/chemistry/ch06-equilibrium/t03-the-ph-scale-and-buffers",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 7,
+      "title": "Redox Reactions",
+      "folder": "class-11/chemistry/ch07-redox-reactions",
+      "topics": [
+       {
+        "id": "ncert-c11-chemistry-ch07-t01-oxidation-and-reduction",
+        "title": "Oxidation And Reduction",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/chemistry/ch07-redox-reactions/t01-oxidation-and-reduction",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-chemistry-ch07-t02-oxidation-number",
+        "title": "Oxidation Number",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/chemistry/ch07-redox-reactions/t02-oxidation-number",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 8,
+      "title": "Organic Chemistry: Some Basic Principles and Techniques",
+      "folder": "class-11/chemistry/ch08-organic-chemistry-some-basic-principles-and-tech",
+      "topics": [
+       {
+        "id": "ncert-c11-chemistry-ch08-t01-organic-compounds-and-function",
+        "title": "Organic Compounds And Functional Groups",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/chemistry/ch08-organic-chemistry-some-basic-principles-and-tech/t01-organic-compounds-and-functional-gro",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-chemistry-ch08-t02-isomerism",
+        "title": "Isomerism",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/chemistry/ch08-organic-chemistry-some-basic-principles-and-tech/t02-isomerism",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-chemistry-ch08-t03-purification-of-organic-compou",
+        "title": "Purification Of Organic Compounds",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/chemistry/ch08-organic-chemistry-some-basic-principles-and-tech/t03-purification-of-organic-compounds",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 9,
+      "title": "Hydrocarbons",
+      "folder": "class-11/chemistry/ch09-hydrocarbons",
+      "topics": [
+       {
+        "id": "ncert-c11-chemistry-ch09-t01-alkanes-alkenes-and-alkynes",
+        "title": "Alkanes, Alkenes And Alkynes",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/chemistry/ch09-hydrocarbons/t01-alkanes-alkenes-and-alkynes",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c11-chemistry-ch09-t02-aromatic-hydrocarbons",
+        "title": "Aromatic Hydrocarbons",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-11/chemistry/ch09-hydrocarbons/t02-aromatic-hydrocarbons",
+        "published_as": null
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "12": {
+   "maths": {
+    "book": "Mathematics (Part I and Part II)",
+    "book_code": "lemh1+lemh2",
+    "title_source": "book",
+    "chapters": [
+     {
+      "no": 1,
+      "title": "Relations and Functions",
+      "folder": "class-12/maths/ch01-relations-and-functions",
+      "topics": [
+       {
+        "id": "ncert-c12-maths-ch01-t01-types-of-relations",
+        "title": "Types Of Relations",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/maths/ch01-relations-and-functions/t01-types-of-relations",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-maths-ch01-t02-one-one-and-onto-functions",
+        "title": "One-One And Onto Functions",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/maths/ch01-relations-and-functions/t02-one-one-and-onto-functions",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-maths-ch01-t03-composition-and-inverse-functi",
+        "title": "Composition And Inverse Functions",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/maths/ch01-relations-and-functions/t03-composition-and-inverse-functions",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 2,
+      "title": "Inverse Trigonometric Functions",
+      "folder": "class-12/maths/ch02-inverse-trigonometric-functions",
+      "topics": [
+       {
+        "id": "ncert-c12-maths-ch02-t01-inverse-trigonometric-function",
+        "title": "Inverse Trigonometric Functions",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/maths/ch02-inverse-trigonometric-functions/t01-inverse-trigonometric-functions",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 3,
+      "title": "Matrices",
+      "folder": "class-12/maths/ch03-matrices",
+      "topics": [
+       {
+        "id": "ncert-c12-maths-ch03-t01-matrices-and-their-types",
+        "title": "Matrices And Their Types",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/maths/ch03-matrices/t01-matrices-and-their-types",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-maths-ch03-t02-matrix-multiplication",
+        "title": "Matrix Multiplication",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/maths/ch03-matrices/t02-matrix-multiplication",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-maths-ch03-t03-transpose-and-symmetric-matric",
+        "title": "Transpose And Symmetric Matrices",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/maths/ch03-matrices/t03-transpose-and-symmetric-matrices",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 4,
+      "title": "Determinants",
+      "folder": "class-12/maths/ch04-determinants",
+      "topics": [
+       {
+        "id": "ncert-c12-maths-ch04-t01-determinants",
+        "title": "Determinants",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/maths/ch04-determinants/t01-determinants",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-maths-ch04-t02-area-of-a-triangle-using-deter",
+        "title": "Area Of A Triangle Using Determinants",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/maths/ch04-determinants/t02-area-of-a-triangle-using-determinant",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-maths-ch04-t03-solving-linear-equations-with",
+        "title": "Solving Linear Equations With Matrices",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/maths/ch04-determinants/t03-solving-linear-equations-with-matric",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 5,
+      "title": "Continuity and Differentiability",
+      "folder": "class-12/maths/ch05-continuity-and-differentiability",
+      "topics": [
+       {
+        "id": "ncert-c12-maths-ch05-t01-continuity",
+        "title": "Continuity",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/maths/ch05-continuity-and-differentiability/t01-continuity",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-maths-ch05-t02-differentiability-and-the-chai",
+        "title": "Differentiability And The Chain Rule",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/maths/ch05-continuity-and-differentiability/t02-differentiability-and-the-chain-rule",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-maths-ch05-t03-exponential-and-logarithmic-fu",
+        "title": "Exponential And Logarithmic Functions",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/maths/ch05-continuity-and-differentiability/t03-exponential-and-logarithmic-function",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 6,
+      "title": "Application of Derivatives",
+      "folder": "class-12/maths/ch06-application-of-derivatives",
+      "topics": [
+       {
+        "id": "ncert-c12-maths-ch06-t01-rate-of-change",
+        "title": "Rate Of Change",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/maths/ch06-application-of-derivatives/t01-rate-of-change",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-maths-ch06-t02-increasing-and-decreasing-func",
+        "title": "Increasing And Decreasing Functions",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/maths/ch06-application-of-derivatives/t02-increasing-and-decreasing-functions",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-maths-ch06-t03-maxima-and-minima",
+        "title": "Maxima And Minima",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/maths/ch06-application-of-derivatives/t03-maxima-and-minima",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 7,
+      "title": "Integrals",
+      "folder": "class-12/maths/ch07-integrals",
+      "topics": [
+       {
+        "id": "ncert-c12-maths-ch07-t01-integration-as-antiderivative",
+        "title": "Integration As Antiderivative",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/maths/ch07-integrals/t01-integration-as-antiderivative",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-maths-ch07-t02-methods-of-integration",
+        "title": "Methods Of Integration",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/maths/ch07-integrals/t02-methods-of-integration",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-maths-ch07-t03-the-definite-integral-as-area",
+        "title": "The Definite Integral As Area",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/maths/ch07-integrals/t03-the-definite-integral-as-area",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 8,
+      "title": "Application of Integrals",
+      "folder": "class-12/maths/ch08-application-of-integrals",
+      "topics": [
+       {
+        "id": "ncert-c12-maths-ch08-t01-area-under-simple-curves",
+        "title": "Area Under Simple Curves",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/maths/ch08-application-of-integrals/t01-area-under-simple-curves",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 9,
+      "title": "Differential Equations",
+      "folder": "class-12/maths/ch09-differential-equations",
+      "topics": [
+       {
+        "id": "ncert-c12-maths-ch09-t01-differential-equations-and-the",
+        "title": "Differential Equations And Their Order",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/maths/ch09-differential-equations/t01-differential-equations-and-their-ord",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-maths-ch09-t02-variable-separable-and-linear",
+        "title": "Variable Separable And Linear Equations",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/maths/ch09-differential-equations/t02-variable-separable-and-linear-equati",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 10,
+      "title": "Vector Algebra",
+      "folder": "class-12/maths/ch10-vector-algebra",
+      "topics": [
+       {
+        "id": "ncert-c12-maths-ch10-t01-vectors-and-their-types",
+        "title": "Vectors And Their Types",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/maths/ch10-vector-algebra/t01-vectors-and-their-types",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-maths-ch10-t02-dot-and-cross-products",
+        "title": "Dot And Cross Products",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/maths/ch10-vector-algebra/t02-dot-and-cross-products",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 11,
+      "title": "Three Dimensional Geometry",
+      "folder": "class-12/maths/ch11-three-dimensional-geometry",
+      "topics": [
+       {
+        "id": "ncert-c12-maths-ch11-t01-direction-cosines-and-lines-in",
+        "title": "Direction Cosines And Lines In Space",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/maths/ch11-three-dimensional-geometry/t01-direction-cosines-and-lines-in-space",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-maths-ch11-t02-shortest-distance-between-two",
+        "title": "Shortest Distance Between Two Lines",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/maths/ch11-three-dimensional-geometry/t02-shortest-distance-between-two-lines",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 12,
+      "title": "Linear Programming",
+      "folder": "class-12/maths/ch12-linear-programming",
+      "topics": [
+       {
+        "id": "ncert-c12-maths-ch12-t01-linear-programming-problems",
+        "title": "Linear Programming Problems",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/maths/ch12-linear-programming/t01-linear-programming-problems",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-maths-ch12-t02-the-corner-point-method",
+        "title": "The Corner Point Method",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/maths/ch12-linear-programming/t02-the-corner-point-method",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 13,
+      "title": "Probability",
+      "folder": "class-12/maths/ch13-probability",
+      "topics": [
+       {
+        "id": "ncert-c12-maths-ch13-t01-conditional-probability",
+        "title": "Conditional Probability",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/maths/ch13-probability/t01-conditional-probability",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-maths-ch13-t02-bayes-theorem",
+        "title": "Bayes' Theorem",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/maths/ch13-probability/t02-bayes-theorem",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-maths-ch13-t03-random-variables-and-distribut",
+        "title": "Random Variables And Distributions",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/maths/ch13-probability/t03-random-variables-and-distributions",
+        "published_as": null
+       }
+      ]
+     }
+    ]
+   },
+   "physics": {
+    "book": "Physics (Part I and Part II)",
+    "book_code": "leph1+leph2",
+    "title_source": "book",
+    "chapters": [
+     {
+      "no": 1,
+      "title": "Electric Charges and Fields",
+      "folder": "class-12/physics/ch01-electric-charges-and-fields",
+      "topics": [
+       {
+        "id": "ncert-c12-physics-ch01-t01-electric-charge-and-its-proper",
+        "title": "Electric Charge And Its Properties",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch01-electric-charges-and-fields/t01-electric-charge-and-its-properties",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-physics-ch01-t02-coulombs-law",
+        "title": "Coulomb's Law",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch01-electric-charges-and-fields/t02-coulombs-law",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-physics-ch01-t03-electric-field-lines",
+        "title": "Electric Field Lines",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch01-electric-charges-and-fields/t03-electric-field-lines",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-physics-ch01-t04-gausss-law",
+        "title": "Gauss's Law",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch01-electric-charges-and-fields/t04-gausss-law",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 2,
+      "title": "Electrostatic Potential and Capacitance",
+      "folder": "class-12/physics/ch02-electrostatic-potential-and-capacitance",
+      "topics": [
+       {
+        "id": "ncert-c12-physics-ch02-t01-electric-potential",
+        "title": "Electric Potential",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch02-electrostatic-potential-and-capacitance/t01-electric-potential",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-physics-ch02-t02-equipotential-surfaces",
+        "title": "Equipotential Surfaces",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch02-electrostatic-potential-and-capacitance/t02-equipotential-surfaces",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-physics-ch02-t03-capacitors-and-dielectrics",
+        "title": "Capacitors And Dielectrics",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch02-electrostatic-potential-and-capacitance/t03-capacitors-and-dielectrics",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 3,
+      "title": "Current Electricity",
+      "folder": "class-12/physics/ch03-current-electricity",
+      "topics": [
+       {
+        "id": "ncert-c12-physics-ch03-t01-electric-current-and-drift-vel",
+        "title": "Electric Current And Drift Velocity",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch03-current-electricity/t01-electric-current-and-drift-velocity",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-physics-ch03-t02-ohms-law-and-resistivity",
+        "title": "Ohm's Law And Resistivity",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch03-current-electricity/t02-ohms-law-and-resistivity",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-physics-ch03-t03-kirchhoffs-rules",
+        "title": "Kirchhoff's Rules",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch03-current-electricity/t03-kirchhoffs-rules",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-physics-ch03-t04-wheatstone-bridge",
+        "title": "Wheatstone Bridge",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch03-current-electricity/t04-wheatstone-bridge",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 4,
+      "title": "Moving Charges and Magnetism",
+      "folder": "class-12/physics/ch04-moving-charges-and-magnetism",
+      "topics": [
+       {
+        "id": "ncert-c12-physics-ch04-t01-force-on-a-moving-charge-in-a",
+        "title": "Force On A Moving Charge In A Magnetic Field",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch04-moving-charges-and-magnetism/t01-force-on-a-moving-charge-in-a-magnet",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-physics-ch04-t02-biot-savart-law-and-amperes-la",
+        "title": "Biot-Savart Law And Ampere's Law",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch04-moving-charges-and-magnetism/t02-biot-savart-law-and-amperes-law",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-physics-ch04-t03-the-solenoid",
+        "title": "The Solenoid",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch04-moving-charges-and-magnetism/t03-the-solenoid",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-physics-ch04-t04-the-moving-coil-galvanometer",
+        "title": "The Moving Coil Galvanometer",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch04-moving-charges-and-magnetism/t04-the-moving-coil-galvanometer",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 5,
+      "title": "Magnetism and Matter",
+      "folder": "class-12/physics/ch05-magnetism-and-matter",
+      "topics": [
+       {
+        "id": "ncert-c12-physics-ch05-t01-the-bar-magnet-and-magnetic-fi",
+        "title": "The Bar Magnet And Magnetic Field Lines",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch05-magnetism-and-matter/t01-the-bar-magnet-and-magnetic-field-li",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-physics-ch05-t02-magnetic-materials",
+        "title": "Magnetic Materials",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch05-magnetism-and-matter/t02-magnetic-materials",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 6,
+      "title": "Electromagnetic Induction",
+      "folder": "class-12/physics/ch06-electromagnetic-induction",
+      "topics": [
+       {
+        "id": "ncert-c12-physics-ch06-t01-faradays-law-of-induction",
+        "title": "Faraday's Law Of Induction",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch06-electromagnetic-induction/t01-faradays-law-of-induction",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-physics-ch06-t02-lenzs-law",
+        "title": "Lenz's Law",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch06-electromagnetic-induction/t02-lenzs-law",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-physics-ch06-t03-the-ac-generator",
+        "title": "The AC Generator",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch06-electromagnetic-induction/t03-the-ac-generator",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 7,
+      "title": "Alternating Current",
+      "folder": "class-12/physics/ch07-alternating-current",
+      "topics": [
+       {
+        "id": "ncert-c12-physics-ch07-t01-alternating-current-and-rms-va",
+        "title": "Alternating Current And RMS Values",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch07-alternating-current/t01-alternating-current-and-rms-values",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-physics-ch07-t02-lcr-circuits-and-resonance",
+        "title": "LCR Circuits And Resonance",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch07-alternating-current/t02-lcr-circuits-and-resonance",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-physics-ch07-t03-transformers",
+        "title": "Transformers",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch07-alternating-current/t03-transformers",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 8,
+      "title": "Electromagnetic Waves",
+      "folder": "class-12/physics/ch08-electromagnetic-waves",
+      "topics": [
+       {
+        "id": "ncert-c12-physics-ch08-t01-displacement-current",
+        "title": "Displacement Current",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch08-electromagnetic-waves/t01-displacement-current",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-physics-ch08-t02-the-electromagnetic-spectrum",
+        "title": "The Electromagnetic Spectrum",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch08-electromagnetic-waves/t02-the-electromagnetic-spectrum",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 9,
+      "title": "Ray Optics and Optical Instruments",
+      "folder": "class-12/physics/ch09-ray-optics-and-optical-instruments",
+      "topics": [
+       {
+        "id": "ncert-c12-physics-ch09-t01-refraction-and-total-internal",
+        "title": "Refraction And Total Internal Reflection",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch09-ray-optics-and-optical-instruments/t01-refraction-and-total-internal-reflec",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-physics-ch09-t02-refraction-by-lenses",
+        "title": "Refraction By Lenses",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch09-ray-optics-and-optical-instruments/t02-refraction-by-lenses",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-physics-ch09-t03-optical-instruments",
+        "title": "Optical Instruments",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch09-ray-optics-and-optical-instruments/t03-optical-instruments",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 10,
+      "title": "Wave Optics",
+      "folder": "class-12/physics/ch10-wave-optics",
+      "topics": [
+       {
+        "id": "ncert-c12-physics-ch10-t01-huygens-principle",
+        "title": "Huygens' Principle",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch10-wave-optics/t01-huygens-principle",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-physics-ch10-t02-youngs-double-slit-experiment",
+        "title": "Young's Double-Slit Experiment",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch10-wave-optics/t02-youngs-double-slit-experiment",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-physics-ch10-t03-diffraction-and-polarisation",
+        "title": "Diffraction And Polarisation",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch10-wave-optics/t03-diffraction-and-polarisation",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 11,
+      "title": "Dual Nature of Radiation and Matter",
+      "folder": "class-12/physics/ch11-dual-nature-of-radiation-and-matter",
+      "topics": [
+       {
+        "id": "ncert-c12-physics-ch11-t01-the-photoelectric-effect",
+        "title": "The Photoelectric Effect",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch11-dual-nature-of-radiation-and-matter/t01-the-photoelectric-effect",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-physics-ch11-t02-matter-waves",
+        "title": "Matter Waves",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch11-dual-nature-of-radiation-and-matter/t02-matter-waves",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 12,
+      "title": "Atoms",
+      "folder": "class-12/physics/ch12-atoms",
+      "topics": [
+       {
+        "id": "ncert-c12-physics-ch12-t01-the-rutherford-model",
+        "title": "The Rutherford Model",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch12-atoms/t01-the-rutherford-model",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-physics-ch12-t02-the-bohr-model-and-line-spectr",
+        "title": "The Bohr Model And Line Spectra",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch12-atoms/t02-the-bohr-model-and-line-spectra",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 13,
+      "title": "Nuclei",
+      "folder": "class-12/physics/ch13-nuclei",
+      "topics": [
+       {
+        "id": "ncert-c12-physics-ch13-t01-composition-of-the-nucleus",
+        "title": "Composition Of The Nucleus",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch13-nuclei/t01-composition-of-the-nucleus",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-physics-ch13-t02-mass-defect-and-binding-energy",
+        "title": "Mass Defect And Binding Energy",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch13-nuclei/t02-mass-defect-and-binding-energy",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-physics-ch13-t03-nuclear-fission-and-fusion",
+        "title": "Nuclear Fission And Fusion",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch13-nuclei/t03-nuclear-fission-and-fusion",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 14,
+      "title": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "folder": "class-12/physics/ch14-semiconductor-electronics-materials-devices-and",
+      "topics": [
+       {
+        "id": "ncert-c12-physics-ch14-t01-semiconductors-and-doping",
+        "title": "Semiconductors And Doping",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch14-semiconductor-electronics-materials-devices-and/t01-semiconductors-and-doping",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-physics-ch14-t02-the-p-n-junction-diode",
+        "title": "The P-N Junction Diode",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch14-semiconductor-electronics-materials-devices-and/t02-the-p-n-junction-diode",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-physics-ch14-t03-rectifiers",
+        "title": "Rectifiers",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/physics/ch14-semiconductor-electronics-materials-devices-and/t03-rectifiers",
+        "published_as": null
+       }
+      ]
+     }
+    ]
+   },
+   "chemistry": {
+    "book": "Chemistry (Part I and Part II)",
+    "book_code": "lech1+lech2",
+    "title_source": "book",
+    "chapters": [
+     {
+      "no": 1,
+      "title": "Solutions",
+      "folder": "class-12/chemistry/ch01-solutions",
+      "topics": [
+       {
+        "id": "ncert-c12-chemistry-ch01-t01-types-of-solutions-and-concent",
+        "title": "Types Of Solutions And Concentration",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/chemistry/ch01-solutions/t01-types-of-solutions-and-concentration",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-chemistry-ch01-t02-raoults-law-and-vapour-pressur",
+        "title": "Raoult's Law And Vapour Pressure",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/chemistry/ch01-solutions/t02-raoults-law-and-vapour-pressure",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-chemistry-ch01-t03-colligative-properties",
+        "title": "Colligative Properties",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/chemistry/ch01-solutions/t03-colligative-properties",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 2,
+      "title": "Electrochemistry",
+      "folder": "class-12/chemistry/ch02-electrochemistry",
+      "topics": [
+       {
+        "id": "ncert-c12-chemistry-ch02-t01-galvanic-cells-and-electrode-p",
+        "title": "Galvanic Cells And Electrode Potential",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/chemistry/ch02-electrochemistry/t01-galvanic-cells-and-electrode-potenti",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-chemistry-ch02-t02-the-nernst-equation",
+        "title": "The Nernst Equation",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/chemistry/ch02-electrochemistry/t02-the-nernst-equation",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-chemistry-ch02-t03-electrolysis-batteries-and-cor",
+        "title": "Electrolysis, Batteries And Corrosion",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/chemistry/ch02-electrochemistry/t03-electrolysis-batteries-and-corrosion",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 3,
+      "title": "Chemical Kinetics",
+      "folder": "class-12/chemistry/ch03-chemical-kinetics",
+      "topics": [
+       {
+        "id": "ncert-c12-chemistry-ch03-t01-rate-of-a-reaction",
+        "title": "Rate Of A Reaction",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/chemistry/ch03-chemical-kinetics/t01-rate-of-a-reaction",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-chemistry-ch03-t02-order-of-reaction-and-half-lif",
+        "title": "Order Of Reaction And Half-Life",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/chemistry/ch03-chemical-kinetics/t02-order-of-reaction-and-half-life",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-chemistry-ch03-t03-temperature-and-activation-ene",
+        "title": "Temperature And Activation Energy",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/chemistry/ch03-chemical-kinetics/t03-temperature-and-activation-energy",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 4,
+      "title": "The d- and f-Block Elements",
+      "folder": "class-12/chemistry/ch04-the-d-and-f-block-elements",
+      "topics": [
+       {
+        "id": "ncert-c12-chemistry-ch04-t01-transition-elements",
+        "title": "Transition Elements",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/chemistry/ch04-the-d-and-f-block-elements/t01-transition-elements",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-chemistry-ch04-t02-lanthanoids-and-actinoids",
+        "title": "Lanthanoids And Actinoids",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/chemistry/ch04-the-d-and-f-block-elements/t02-lanthanoids-and-actinoids",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 5,
+      "title": "Coordination Compounds",
+      "folder": "class-12/chemistry/ch05-coordination-compounds",
+      "topics": [
+       {
+        "id": "ncert-c12-chemistry-ch05-t01-werners-theory-of-coordination",
+        "title": "Werner's Theory Of Coordination Compounds",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/chemistry/ch05-coordination-compounds/t01-werners-theory-of-coordination-compo",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-chemistry-ch05-t02-isomerism-in-coordination-comp",
+        "title": "Isomerism In Coordination Compounds",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/chemistry/ch05-coordination-compounds/t02-isomerism-in-coordination-compounds",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-chemistry-ch05-t03-crystal-field-theory-and-colou",
+        "title": "Crystal Field Theory And Colour",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/chemistry/ch05-coordination-compounds/t03-crystal-field-theory-and-colour",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 6,
+      "title": "Haloalkanes and Haloarenes",
+      "folder": "class-12/chemistry/ch06-haloalkanes-and-haloarenes",
+      "topics": [
+       {
+        "id": "ncert-c12-chemistry-ch06-t01-haloalkanes-and-haloarenes",
+        "title": "Haloalkanes And Haloarenes",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/chemistry/ch06-haloalkanes-and-haloarenes/t01-haloalkanes-and-haloarenes",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-chemistry-ch06-t02-nucleophilic-substitution",
+        "title": "Nucleophilic Substitution",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/chemistry/ch06-haloalkanes-and-haloarenes/t02-nucleophilic-substitution",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 7,
+      "title": "Alcohols, Phenols and Ethers",
+      "folder": "class-12/chemistry/ch07-alcohols-phenols-and-ethers",
+      "topics": [
+       {
+        "id": "ncert-c12-chemistry-ch07-t01-alcohols-phenols-and-ethers",
+        "title": "Alcohols, Phenols And Ethers",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/chemistry/ch07-alcohols-phenols-and-ethers/t01-alcohols-phenols-and-ethers",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-chemistry-ch07-t02-acidity-of-alcohols-and-phenol",
+        "title": "Acidity Of Alcohols And Phenols",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/chemistry/ch07-alcohols-phenols-and-ethers/t02-acidity-of-alcohols-and-phenols",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 8,
+      "title": "Aldehydes, Ketones and Carboxylic Acids",
+      "folder": "class-12/chemistry/ch08-aldehydes-ketones-and-carboxylic-acids",
+      "topics": [
+       {
+        "id": "ncert-c12-chemistry-ch08-t01-the-carbonyl-group",
+        "title": "The Carbonyl Group",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/chemistry/ch08-aldehydes-ketones-and-carboxylic-acids/t01-the-carbonyl-group",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-chemistry-ch08-t02-carboxylic-acids",
+        "title": "Carboxylic Acids",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/chemistry/ch08-aldehydes-ketones-and-carboxylic-acids/t02-carboxylic-acids",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 9,
+      "title": "Amines",
+      "folder": "class-12/chemistry/ch09-amines",
+      "topics": [
+       {
+        "id": "ncert-c12-chemistry-ch09-t01-amines",
+        "title": "Amines",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/chemistry/ch09-amines/t01-amines",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-chemistry-ch09-t02-basicity-of-amines",
+        "title": "Basicity Of Amines",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/chemistry/ch09-amines/t02-basicity-of-amines",
+        "published_as": null
+       }
+      ]
+     },
+     {
+      "no": 10,
+      "title": "Biomolecules",
+      "folder": "class-12/chemistry/ch10-biomolecules",
+      "topics": [
+       {
+        "id": "ncert-c12-chemistry-ch10-t01-carbohydrates",
+        "title": "Carbohydrates",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/chemistry/ch10-biomolecules/t01-carbohydrates",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-chemistry-ch10-t02-proteins-and-enzymes",
+        "title": "Proteins And Enzymes",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/chemistry/ch10-biomolecules/t02-proteins-and-enzymes",
+        "published_as": null
+       },
+       {
+        "id": "ncert-c12-chemistry-ch10-t03-nucleic-acids",
+        "title": "Nucleic Acids",
+        "duration_sec": 64.0,
+        "shots": 8,
+        "path": "class-12/chemistry/ch10-biomolecules/t03-nucleic-acids",
         "published_as": null
        }
       ]

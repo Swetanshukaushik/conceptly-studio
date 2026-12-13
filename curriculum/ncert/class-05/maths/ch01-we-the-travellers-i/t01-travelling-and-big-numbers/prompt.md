@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c05-maths-ch01-t01
 ## What the reel must teach
 Large numbers help us count the distances and people of long journeys and we read them by place value.
 
+## Where the book teaches it
+We the Travellers - I (eemm1, edition printed 2026): eemm101#0 Introduction (pages 1-5). Match: high.
+
+Book terms to use: ten, thousand.
+
+Depth: Teach at the level of the Class 5 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: number system (class 8), sexagesimal system (class 8), babylonian number system (class 8), positional number system (class 8), place value system (class 8), rod numerals (class 8).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

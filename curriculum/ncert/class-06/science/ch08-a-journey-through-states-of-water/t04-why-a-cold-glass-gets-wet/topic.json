@@ -8,8 +8,8 @@
   "book_code": "fecu1",
   "chapter_no": 8,
   "chapter_title": "A Journey through States of Water",
-  "chapter_title_source": "repo",
-  "topic_source": "authored from the chapter title and the book's themes; check against the printed chapter before sign-off"
+  "chapter_title_source": "book",
+  "topic_source": "authored in our own words, then matched to the NCERT book section(s) in syllabus_context; the section text is served locally at generation time (src/services/ncert_packs.py syllabus_text)"
  },
  "topic": {
   "title": "Why A Cold Glass Gets Wet",
@@ -224,5 +224,65 @@
   "topicId": "topic-science6-08-why-a-cold-glass-gets-wet",
   "reelId": "reel-science6-08-why-a-cold-glass-gets-wet-1",
   "tier": "free"
+ },
+ "syllabus_context": {
+  "book": {
+   "code": "fecu1",
+   "file": "fecu108",
+   "chapter_title": "A Journey through States of Water",
+   "edition": 2026
+  },
+  "sections": [
+   {
+    "ref": "fecu108#8.2",
+    "heading": "Another Mystery",
+    "pages": [
+     4,
+     8
+    ]
+   },
+   {
+    "ref": "fecu108#8.4",
+    "heading": "How can we change the States of Water?",
+    "pages": [
+     9,
+     11
+    ]
+   }
+  ],
+  "key_terms": [
+   "record",
+   "condensation",
+   "melting",
+   "freezing"
+  ],
+  "depth": {
+   "class": 6,
+   "age": "11 to 14",
+   "stay_within": "Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.",
+   "leave_for_later": [
+    {
+     "term": "confirm",
+     "class": 8
+    },
+    {
+     "term": "explain",
+     "class": 8
+    },
+    {
+     "term": "demonstrates",
+     "class": 8
+    },
+    {
+     "term": "examine",
+     "class": 7
+    }
+   ]
+  },
+  "match": {
+   "score": 118.04,
+   "confidence": "high"
+  },
+  "key_fact": "Water vapour in the air cools on the cold glass and turns into tiny drops of liquid water, which is condensation."
  }
 }

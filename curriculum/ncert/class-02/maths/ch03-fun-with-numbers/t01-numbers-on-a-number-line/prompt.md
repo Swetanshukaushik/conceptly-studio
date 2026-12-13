@@ -6,6 +6,13 @@ Reel length 24 s | 3 shots | audience age 6 to 8 | id `ncert-c02-maths-ch03-t01-
 ## What the reel must teach
 Numbers are placed in order along a number line, and we can find numbers before and after.
 
+## Where the book teaches it
+Fun with Numbers (bejm1, edition printed 2026): bejm103#0 Introduction (pages 1-9). Match: high.
+
+Book terms to use: ginladi, number window, exploring patterns.
+
+Depth: Teach at the level of the Class 2 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 43 words. very short sentences of 4 to 7 words, Indian English, warm and playful, one question to the child.
 
 ## Storyboard

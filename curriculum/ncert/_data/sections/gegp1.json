@@ -1,0 +1,781 @@
+{
+ "code": "gegp1",
+ "class": 7,
+ "subject": "maths",
+ "book": "Ganita Prakash Part I",
+ "book_status": "current",
+ "edition": {
+  "first": 2025,
+  "latest_print": 2026
+ },
+ "chapters": [
+  {
+   "file": "gegp101",
+   "part_no": 1,
+   "chapter_no": 1,
+   "title": "Large Numbers Around Us",
+   "pages": 38,
+   "sections": [
+    {
+     "id": "1.1",
+     "heading": "A Lakh Varieties!",
+     "pages": [
+      1,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.2",
+     "heading": "Land of Tens",
+     "pages": [
+      5,
+      8
+     ],
+     "terms": [
+      "creative chitti",
+      "buttons",
+      "land of tens",
+      "thoughtful thousands",
+      "tedious tens",
+      "handy hundreds",
+      "systematic sippy",
+      "crore"
+     ]
+    },
+    {
+     "id": "1.3",
+     "heading": "Of Crores and Crores!",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": [
+      "indian system",
+      "american system"
+     ]
+    },
+    {
+     "id": "1.4",
+     "heading": "Exact and Approximate Values",
+     "pages": [
+      9,
+      13
+     ],
+     "terms": [
+      "city"
+     ]
+    },
+    {
+     "id": "1.5",
+     "heading": "Patterns in Products",
+     "pages": [
+      13,
+      18
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.6",
+     "heading": "Did You Ever Wonder…?",
+     "pages": [
+      18,
+      22
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "SUMMARY",
+     "pages": [
+      22,
+      38
+     ],
+     "terms": [
+      "fifty three thousand",
+      "toothpick digits",
+      "waterfall",
+      "thoughtful thousand",
+      "tedious tens",
+      "five hundred",
+      "handy hundreds",
+      "four hundred",
+      "buttons",
+      "creative chitti",
+      "number of clicks",
+      "clicks as possible"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "gegp102",
+   "part_no": 2,
+   "chapter_no": 2,
+   "title": "Arithmetic Expressions",
+   "pages": 40,
+   "sections": [
+    {
+     "id": "2.1",
+     "heading": "Simple Expressions",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": [
+      "arithmetic expressions"
+     ]
+    },
+    {
+     "id": "2.2",
+     "heading": "Reading and Evaluating Complex Expressions",
+     "pages": [
+      3,
+      21
+     ],
+     "terms": [
+      "expression",
+      "terms",
+      "commutative property",
+      "addition",
+      "sign"
+     ]
+    },
+    {
+     "id": "s3",
+     "heading": "SUMMARY",
+     "pages": [
+      21,
+      40
+     ],
+     "terms": [
+      "value",
+      "expression engineer",
+      "sign",
+      "arrange",
+      "textbook of mathematics",
+      "values",
+      "children",
+      "writing",
+      "expression",
+      "expressions equal",
+      "understanding of terms",
+      "equal"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "gegp103",
+   "part_no": 3,
+   "chapter_no": 3,
+   "title": "A Peek Beyond the Point",
+   "pages": 55,
+   "sections": [
+    {
+     "id": "3.1",
+     "heading": "The Need for Smaller Units",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.2",
+     "heading": "A Tenth Part",
+     "pages": [
+      3,
+      7
+     ],
+     "terms": [
+      "four and one-tenth",
+      "four one-tenths",
+      "four-tenths",
+      "forty-one one-tenths",
+      "forty-one tenths",
+      "forty-one and one-tenth"
+     ]
+    },
+    {
+     "id": "3.3",
+     "heading": "A Hundredth Part",
+     "pages": [
+      7,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.4",
+     "heading": "Decimal Place Value",
+     "pages": [
+      13,
+      19
+     ],
+     "terms": [
+      "hundreds",
+      "tens",
+      "units",
+      "hundredths",
+      "tenths",
+      "decimal point",
+      "quantity",
+      "decimal notation",
+      "decimal",
+      "number",
+      "seventy point five",
+      "seventy and five-tenths"
+     ]
+    },
+    {
+     "id": "3.5",
+     "heading": "Units of Measurement",
+     "pages": [
+      19,
+      24
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.6",
+     "heading": "Locating and Comparing Decimals",
+     "pages": [
+      24,
+      29
+     ],
+     "terms": [
+      "decimal",
+      "number",
+      "units",
+      "tenths",
+      "hundredths",
+      "thousandths"
+     ]
+    },
+    {
+     "id": "3.7",
+     "heading": "Addition and Subtraction of Decimals",
+     "pages": [
+      29,
+      31
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.8",
+     "heading": "More on the Decimal System",
+     "pages": [
+      31,
+      35
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "SUMMARY",
+     "pages": [
+      35,
+      55
+     ],
+     "terms": [
+      "hundredths",
+      "length",
+      "markings",
+      "number",
+      "decimal number",
+      "units",
+      "tenths",
+      "thousandths",
+      "terms",
+      "paid"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "gegp104",
+   "part_no": 4,
+   "chapter_no": 4,
+   "title": "Expressions using Letter-Numbers",
+   "pages": 41,
+   "sections": [
+    {
+     "id": "4.1",
+     "heading": "The Notion of Letter-Numbers",
+     "pages": [
+      1,
+      5
+     ],
+     "terms": [
+      "letter-numbers",
+      "algebraic expressions",
+      "quantity needed",
+      "relationship",
+      "expression",
+      "expression and total",
+      "amount"
+     ]
+    },
+    {
+     "id": "4.2",
+     "heading": "Revisiting Arithmetic Expressions",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": [
+      "swapping",
+      "grouping",
+      "distributive",
+      "property"
+     ]
+    },
+    {
+     "id": "4.3",
+     "heading": "\u0007Omission of the Multiplication Symbol in Algebraic Expressions",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.4",
+     "heading": "Simplification of Algebraic Expressions",
+     "pages": [
+      7,
+      15
+     ],
+     "terms": [
+      "price",
+      "amount",
+      "simplified form",
+      "pencils",
+      "erasers",
+      "unlike terms",
+      "returned",
+      "expression",
+      "simplest form",
+      "correct simplest",
+      "form"
+     ]
+    },
+    {
+     "id": "4.5",
+     "heading": "Pick Patterns and Reveal Relationships",
+     "pages": [
+      15,
+      25
+     ],
+     "terms": [
+      "remainder"
+     ]
+    },
+    {
+     "id": "s6",
+     "heading": "SUMMARY",
+     "pages": [
+      25,
+      41
+     ],
+     "terms": [
+      "notes",
+      "expressions",
+      "expression",
+      "correct simplest",
+      "form",
+      "pipe",
+      "take",
+      "wrong",
+      "simplest form",
+      "terms in (b)",
+      "letters in (b)",
+      "matchsticks at step"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "gegp105",
+   "part_no": 5,
+   "chapter_no": 5,
+   "title": "Parallel and Intersecting Lines",
+   "pages": 34,
+   "sections": [
+    {
+     "id": "5.1",
+     "heading": "Across the Line",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": [
+      "plane surface",
+      "intersect",
+      "linear pairs",
+      "vertically opposite angles"
+     ]
+    },
+    {
+     "id": "5.2",
+     "heading": "Perpendicular Lines",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": [
+      "perpendicular lines"
+     ]
+    },
+    {
+     "id": "5.3",
+     "heading": "Between Lines",
+     "pages": [
+      4,
+      6
+     ],
+     "terms": [
+      "parallel lines"
+     ]
+    },
+    {
+     "id": "5.4",
+     "heading": "\u0007Parallel and Perpendicular Lines in Paper Folding",
+     "pages": [
+      6,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.5",
+     "heading": "Transversals",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": [
+      "transversal"
+     ]
+    },
+    {
+     "id": "5.6",
+     "heading": "Corresponding Angles",
+     "pages": [
+      10,
+      13
+     ],
+     "terms": [
+      "corresponding angles"
+     ]
+    },
+    {
+     "id": "5.7",
+     "heading": "Drawing Parallel Lines",
+     "pages": [
+      13,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.8",
+     "heading": "Alternate Angles",
+     "pages": [
+      15,
+      20
+     ],
+     "terms": [
+      "alternate angle",
+      "interior angles"
+     ]
+    },
+    {
+     "id": "5.9",
+     "heading": "Parallel Illusions",
+     "pages": [
+      20,
+      21
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "SUMMARY",
+     "pages": [
+      21,
+      34
+     ],
+     "terms": [
+      "perpendicular",
+      "parallel",
+      "first horizontal fold",
+      "subsequent horizontal folds",
+      "five",
+      "nine",
+      "endpoints",
+      "line",
+      "method"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "gegp106",
+   "part_no": 6,
+   "chapter_no": 6,
+   "title": "Number Play",
+   "pages": 32,
+   "sections": [
+    {
+     "id": "6.1",
+     "heading": "Numbers Tell us Things",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.2",
+     "heading": "Picking Parity",
+     "pages": [
+      3,
+      7
+     ],
+     "terms": [
+      "parity",
+      "even numbers",
+      "odd numbers"
+     ]
+    },
+    {
+     "id": "6.3",
+     "heading": "Some Explorations in Grids",
+     "pages": [
+      7,
+      13
+     ],
+     "terms": [
+      "magic square",
+      "magic sum"
+     ]
+    },
+    {
+     "id": "6.4",
+     "heading": "Nature’s Favourite Sequence: The Virahāṅka– Fibonacci Numbers!",
+     "pages": [
+      13,
+      16
+     ],
+     "terms": [
+      "virahāṅka–fibonacci numbers",
+      "long long",
+      "long",
+      "short syllable",
+      "long syllable",
+      "different ways",
+      "number of ways",
+      "virahāṅka sequence",
+      "virahāṅka numbers",
+      "numbers",
+      "fibonacci numbers"
+     ]
+    },
+    {
+     "id": "6.5",
+     "heading": "Digits in Disguise",
+     "pages": [
+      16,
+      19
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "SUMMARY",
+     "pages": [
+      19,
+      32
+     ],
+     "terms": [
+      "even",
+      "always",
+      "true",
+      "never true",
+      "share your reasoning",
+      "th even",
+      "number",
+      "another magic square",
+      "algebraic expressions chapter",
+      "numbers",
+      "column sums",
+      "different ways"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "gegp107",
+   "part_no": 7,
+   "chapter_no": 7,
+   "title": "A Tale of Three Intersecting Lines",
+   "pages": 34,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.1",
+     "heading": "Equilateral Triangles",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.2",
+     "heading": "\u0007Constructing a Triangle When its Sides are Given",
+     "pages": [
+      3,
+      15
+     ],
+     "terms": [
+      "triangle inequality",
+      "isosceles",
+      "triangles",
+      "lengths as sidelengths"
+     ]
+    },
+    {
+     "id": "7.3",
+     "heading": "\u0007Construction of Triangles When Some Sides and Angles are Given",
+     "pages": [
+      15,
+      22
+     ],
+     "terms": [
+      "angle sum property",
+      "exterior angle"
+     ]
+    },
+    {
+     "id": "7.4",
+     "heading": "Constructions Related to Altitudes of Triangles",
+     "pages": [
+      22,
+      25
+     ],
+     "terms": [
+      "right-angled triangles",
+      "right triangles"
+     ]
+    },
+    {
+     "id": "7.5",
+     "heading": "Types of Triangles",
+     "pages": [
+      25,
+      26
+     ],
+     "terms": [
+      "acute-angled"
+     ]
+    },
+    {
+     "id": "s6",
+     "heading": "SUMMARY",
+     "pages": [
+      26,
+      34
+     ],
+     "terms": [
+      "triangles",
+      "justify your answer",
+      "triangle is possible"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "gegp108",
+   "part_no": 8,
+   "chapter_no": 8,
+   "title": "Working with Fractions",
+   "pages": 39,
+   "sections": [
+    {
+     "id": "8.1",
+     "heading": "Multiplication of Fractions",
+     "pages": [
+      1,
+      14
+     ],
+     "terms": [
+      "finding the product",
+      "hour",
+      "distance",
+      "situation",
+      "multiplication",
+      "relationship"
+     ]
+    },
+    {
+     "id": "8.2",
+     "heading": "Division of Fractions",
+     "pages": [
+      14,
+      18
+     ],
+     "terms": [
+      "reciprocal"
+     ]
+    },
+    {
+     "id": "8.3",
+     "heading": "Some Problems Involving Fractions",
+     "pages": [
+      18,
+      26
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "SUMMARY",
+     "pages": [
+      26,
+      39
+     ],
+     "terms": [
+      "chess puzzles",
+      "non-attacking queens",
+      "tenzin drinks",
+      "representing the fractions",
+      "herself",
+      "last sapling",
+      "evaluate the following",
+      "litres of petrol",
+      "him"
+     ],
+     "end_matter": true
+    }
+   ]
+  }
+ ]
+}

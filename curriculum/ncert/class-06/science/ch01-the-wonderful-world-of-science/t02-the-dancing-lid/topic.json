@@ -8,8 +8,8 @@
   "book_code": "fecu1",
   "chapter_no": 1,
   "chapter_title": "The Wonderful World of Science",
-  "chapter_title_source": "repo",
-  "topic_source": "authored from the chapter title and the book's themes; check against the printed chapter before sign-off"
+  "chapter_title_source": "book",
+  "topic_source": "authored in our own words, then matched to the NCERT book section(s) in syllabus_context; the section text is served locally at generation time (src/services/ncert_packs.py syllabus_text)"
  },
  "topic": {
   "title": "The Dancing Lid",
@@ -224,5 +224,46 @@
   "topicId": "topic-science6-01-the-dancing-lid",
   "reelId": "reel-science6-01-the-dancing-lid-1",
   "tier": "free"
+ },
+ "syllabus_context": {
+  "book": {
+   "code": "fecu1",
+   "file": "fecu101",
+   "chapter_title": "The Wonderful World of Science",
+   "edition": 2026
+  },
+  "sections": [
+   {
+    "ref": "fecu101#s1",
+    "heading": "The Wonderful World of Science",
+    "pages": [
+     1,
+     5
+    ]
+   },
+   {
+    "ref": "fecu101#s2",
+    "heading": "Activity 1.1: Let us think and write",
+    "pages": [
+     5,
+     6
+    ]
+   }
+  ],
+  "key_terms": [
+   "scientific",
+   "method"
+  ],
+  "depth": {
+   "class": 6,
+   "age": "11 to 14",
+   "stay_within": "Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.",
+   "leave_for_later": []
+  },
+  "match": {
+   "score": 27.08,
+   "confidence": "high"
+  },
+  "key_fact": "Scientists observe, make a guess, test it, and keep the idea only if the evidence agrees."
  }
 }

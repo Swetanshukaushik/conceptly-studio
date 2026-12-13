@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-science-ch08-t
 ## What the reel must teach
 Wheat grain is ground into flour, kneaded into dough and cooked on a hot tawa.
 
+## Where the book teaches it
+How Things Are Made (deev1, edition printed 2026): deev108#s2 A Special Gift (pages 5-7). Match: medium.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-science-ch02-t
 ## What the reel must teach
 A neighbourhood has helpers like the postman, shopkeeper and doctor.
 
+## Where the book teaches it
+Exploring Our Neighbourhood (deev1, edition printed 2026): deev102#s4 Looking Around the Neighbourhood (pages 11-16); deev102#s2 Interview with Elders (pages 4-8). Match: high.
+
+Book terms to use: amount, direction, place, library, post office, people.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

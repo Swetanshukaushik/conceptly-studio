@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-maths-ch10-t0
 ## What the reel must teach
 Quantities that combine, like distance and speed, need to be added carefully with their units.
 
+## Where the book teaches it
+How Quantities Combine: Understanding Data (iemh2, edition printed 2026): iemh202#10.2.1 Stacking Columns (pages 11-14); iemh202#10.1.2 Mixtures (pages 4-6). Match: high.
+
+Book terms to use: totals, weighted mean, weighted average.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

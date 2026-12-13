@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c05-science-ch04-t
 ## What the reel must teach
 Children can keep the school clean and kind.
 
+## Where the book teaches it
+Our School: A Happy Place (eeev1, edition printed 2026): eeev104#s3 Write (pages 3-5); eeev104#s23 Activity 6 (pages 16-17). Match: high.
+
+Book terms to use: electricity savers, green guardians, water watchers, traffic trackers, waste warriors.
+
+Depth: Teach at the level of the Class 5 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: manure (class 8), decomposition (class 8).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

@@ -6,6 +6,11 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-maths-ch11-t0
 ## What the reel must teach
 An arc's length is a fraction of the circumference.
 
+## Where the book teaches it
+Areas Related to Circles (jemh1, edition printed 2025): jemh111#11.1 Areas of Sector and Segment of a Circle (pages 1-5). Match: high.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

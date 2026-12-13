@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c03-science-ch02-t
 ## What the reel must teach
 In a crowd we hold a grown-up's hand and know whom to ask for help.
 
+## Where the book teaches it
+Going to the Mela (ceev1, edition printed 2026): ceev102#0 Introduction (pages 1-15). Match: high.
+
+Depth: Teach at the level of the Class 3 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

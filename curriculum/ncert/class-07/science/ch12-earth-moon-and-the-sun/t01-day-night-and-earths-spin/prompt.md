@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-science-ch12-
 ## What the reel must teach
 Earth spins once a day on its axis, causing day and night.
 
+## Where the book teaches it
+Earth, Moon, and the Sun (gecu1, edition printed 2026): gecu112#12.1 Rotation of the Earth (pages 2-7). Match: high.
+
+Book terms to use: rotates, axis of rotation.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: albedo (class 9).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-science-ch02-
 ## What the reel must teach
 Litmus turns red in acids and blue in bases, while turmeric turns red in bases.
 
+## Where the book teaches it
+Exploring Substances: Acidic, Basic, and Neutral (gecu1, edition printed 2026): gecu102#2.1.1 Litmus as an indicator (pages 2-6); gecu102#2.1.2 Red rose as an indicator (pages 6-8). Match: high.
+
+Book terms to use: record, litmus, acidic, basic, acid-base indicator, acids, bases.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

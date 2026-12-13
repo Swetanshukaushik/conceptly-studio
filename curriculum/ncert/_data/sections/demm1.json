@@ -1,0 +1,1447 @@
+{
+ "code": "demm1",
+ "class": 4,
+ "subject": "maths",
+ "book": "Math-Mela",
+ "book_status": "current",
+ "edition": {
+  "first": 2025,
+  "latest_print": 2025
+ },
+ "chapters": [
+  {
+   "file": "demm101",
+   "part_no": 1,
+   "chapter_no": 1,
+   "title": "Shapes Around Us",
+   "pages": 23,
+   "sections": [
+    {
+     "id": "s0",
+     "heading": "Craft Prisms Pyramids",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Let Us Observe",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Build with Cubes Cube Towers",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Drawing Cubes on a Triangular Dot Paper",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Let Us Do",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "When Lines Meet",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Right Angles",
+     "pages": [
+      11,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Let Us Do",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Acute and Obtuse Angles",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Let Us Make Try to make this 5-sided shape with all sides equal (Pentagon)",
+     "pages": [
+      16,
+      17
+     ],
+     "terms": [
+      "diameters",
+      "radius"
+     ]
+    },
+    {
+     "id": "s10",
+     "heading": "Amazing Circles",
+     "pages": [
+      17,
+      18
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "Let Us Do",
+     "pages": [
+      18,
+      19
+     ],
+     "terms": []
+    },
+    {
+     "id": "s12",
+     "heading": "Puzzling Shapes",
+     "pages": [
+      19,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "s13",
+     "heading": "Card Game",
+     "pages": [
+      20,
+      21
+     ],
+     "terms": []
+    },
+    {
+     "id": "s14",
+     "heading": "Let Us Try",
+     "pages": [
+      21,
+      23
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "demm102",
+   "part_no": 2,
+   "chapter_no": 2,
+   "title": "Hide and Seek",
+   "pages": 10,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Let Us Do",
+     "pages": [
+      1,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Boxy Buldings",
+     "pages": [
+      4,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Grid Game Times-10 Grid Game — Treasure Hunt",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Drone Around the School",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Let Us Do (Project Work)",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "demm103",
+   "part_no": 3,
+   "chapter_no": 3,
+   "title": "Pattern Around Us",
+   "pages": 5,
+   "sections": [
+    {
+     "id": "s1",
+     "heading": "Let Us Count",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Patterns with Money",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "TWO WAYS",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Crayons Arrangement",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "numbers are even. _______________________________",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "demm104",
+   "part_no": 4,
+   "chapter_no": 4,
+   "title": "Thousands Around Us",
+   "pages": 23,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": [
+      "donations",
+      "number"
+     ]
+    },
+    {
+     "id": "s1",
+     "heading": "Times-10 One Thousand (1000) Let Us Break Up One-Thousand",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Grouping and Regrouping",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Times-10 Numbers Beyond 1000 (One Thousand)",
+     "pages": [
+      13,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Let Us Play",
+     "pages": [
+      16,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Let Us Think",
+     "pages": [
+      16,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Let Us Play Find Me! Read aloud the numbers and locate them in",
+     "pages": [
+      18,
+      19
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Let Us Solve",
+     "pages": [
+      19,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "COMPARING NUMBERS",
+     "pages": [
+      20,
+      21
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Let Us Do",
+     "pages": [
+      21,
+      23
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "Let Us Explore",
+     "pages": [
+      23,
+      23
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "demm105",
+   "part_no": 5,
+   "chapter_no": 5,
+   "title": "Sharing and Measuring",
+   "pages": 18,
+   "sections": [
+    {
+     "id": "s1",
+     "heading": "PARTS AND WHOLES",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Let Us Discuss",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Let Us Do",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Let Us Try",
+     "pages": [
+      3,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Let Us Discuss",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Let Us Do",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Let Us Discuss",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Let Us Do",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Do It Yourself",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "Let Us Do Let Us Find Fractions in Our Surroundings",
+     "pages": [
+      14,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "Try Yourself",
+     "pages": [
+      14,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s12",
+     "heading": "Let Us Do",
+     "pages": [
+      15,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "s13",
+     "heading": "Let Us Try",
+     "pages": [
+      16,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "s14",
+     "heading": "Let Us Discuss",
+     "pages": [
+      16,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "s15",
+     "heading": "Let Us Do",
+     "pages": [
+      17,
+      18
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "demm106",
+   "part_no": 6,
+   "chapter_no": 6,
+   "title": "Measuring Length",
+   "pages": 15,
+   "sections": [
+    {
+     "id": "s1",
+     "heading": "Let Us Observe",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Measuring is Fun",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Let Us Do",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Let Us Think: Guess the Length",
+     "pages": [
+      4,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Let Us Observe",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": [
+      "centimetre (cm)"
+     ]
+    },
+    {
+     "id": "s6",
+     "heading": "Measuring Small Things",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Let Us Do",
+     "pages": [
+      6,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Let Us Do Let Us Explore",
+     "pages": [
+      11,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Fencing and Lacing",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "Let Us Do",
+     "pages": [
+      13,
+      15
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "demm107",
+   "part_no": 7,
+   "chapter_no": 7,
+   "title": "The Cleanest Village",
+   "pages": 20,
+   "sections": [
+    {
+     "id": "s1",
+     "heading": "My School Trip",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "SCHOOL TRIP: December 30, 2025",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "PRICE LIST",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Daisy and Lou Go Shopping",
+     "pages": [
+      2,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Let Us Play",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Add Up",
+     "pages": [
+      7,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Let Us Do",
+     "pages": [
+      11,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Let Us Solve Let Us Solve",
+     "pages": [
+      15,
+      17
+     ],
+     "terms": [
+      "people alighted"
+     ]
+    },
+    {
+     "id": "s9",
+     "heading": "Let Us Solve",
+     "pages": [
+      17,
+      18
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "Number Pair Hunt",
+     "pages": [
+      18,
+      19
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "The Missing Digits",
+     "pages": [
+      19,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "s12",
+     "heading": "Let Us Do",
+     "pages": [
+      20,
+      20
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "demm108",
+   "part_no": 8,
+   "chapter_no": 8,
+   "title": "Weigh it, Pour it",
+   "pages": 13,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Let Us Do",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Let Us Explore",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Let Us Find",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Let Us Do",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": [
+      "boxes of sweet"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "Let Us Think",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": [
+      "weighing machines"
+     ]
+    },
+    {
+     "id": "s6",
+     "heading": "Let Us Do",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Let Us Do",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Measuring Capacity",
+     "pages": [
+      8,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Let Us Find",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "Let Us Do",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "Find how many",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": [
+      "container",
+      "capacity"
+     ]
+    },
+    {
+     "id": "s12",
+     "heading": "Let Us Explore",
+     "pages": [
+      11,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s13",
+     "heading": "Let Us Find",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "demm109",
+   "part_no": 9,
+   "chapter_no": 9,
+   "title": "Equal Groups",
+   "pages": 21,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Find how many jumps the animal needs to take to reach",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Animal Jumps",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Common Multiples",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Gulabo’s Garden",
+     "pages": [
+      4,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "The Doubling Magic",
+     "pages": [
+      6,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Multiples of Tens",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Multiplying Using 10s",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Let Us Solve",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Division",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "Let Us Solve",
+     "pages": [
+      14,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "Multiples of 100",
+     "pages": [
+      15,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "s12",
+     "heading": "More Multiplication",
+     "pages": [
+      16,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "s13",
+     "heading": "Let Us Solve",
+     "pages": [
+      17,
+      18
+     ],
+     "terms": []
+    },
+    {
+     "id": "s14",
+     "heading": "More Division",
+     "pages": [
+      18,
+      19
+     ],
+     "terms": []
+    },
+    {
+     "id": "s15",
+     "heading": "Patterns in Division",
+     "pages": [
+      19,
+      19
+     ],
+     "terms": []
+    },
+    {
+     "id": "s16",
+     "heading": "Let Us Solve",
+     "pages": [
+      20,
+      21
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "demm110",
+   "part_no": 10,
+   "chapter_no": 10,
+   "title": "Elephants, Tigers, and Leopards",
+   "pages": 15,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Can you win the game if",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "NIM Game (2 Player Game)",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Addition Chart",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Reverse and Add",
+     "pages": [
+      3,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Let Us Do",
+     "pages": [
+      9,
+      11
+     ],
+     "terms": [
+      "number of visitors",
+      "type of juice",
+      "deposit slip"
+     ]
+    },
+    {
+     "id": "s6",
+     "heading": "Raju",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Deposit Slip",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Deposit Slip",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Let Us Solve",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "Let Us Solve",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "demm111",
+   "part_no": 11,
+   "chapter_no": 11,
+   "title": "Fun with Symmetry",
+   "pages": 11,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Let Us Do",
+     "pages": [
+      1,
+      4
+     ],
+     "terms": [
+      "symmetry in shapes"
+     ]
+    },
+    {
+     "id": "s2",
+     "heading": "Let Us Do",
+     "pages": [
+      4,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Tiling the Tiles",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Tiles at the Tile Shop",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Let Us Do",
+     "pages": [
+      9,
+      11
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "demm112",
+   "part_no": 12,
+   "chapter_no": 12,
+   "title": "Ticking Clocks and Turning Calendar",
+   "pages": 9,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Let Us Do",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Let Us Explore",
+     "pages": [
+      3,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Let Us Do",
+     "pages": [
+      7,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Let Us Check",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "demm113",
+   "part_no": 13,
+   "chapter_no": 13,
+   "title": "The Transport Museum",
+   "pages": 19,
+   "sections": [
+    {
+     "id": "s1",
+     "heading": "Mystery Matrix",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Times-10",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Times-10",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Times-10 A Day at the Transport Museum",
+     "pages": [
+      7,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Let Us Solve",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Multiples of 100",
+     "pages": [
+      9,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Let Us Solve",
+     "pages": [
+      14,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Dividing by 10 and 100",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Times-10 Chinnu’s Coins",
+     "pages": [
+      18,
+      19
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "demm114",
+   "part_no": 14,
+   "chapter_no": 14,
+   "title": "Data Handling",
+   "pages": 22,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      4
+     ],
+     "terms": [
+      "subjects",
+      "no. of children"
+     ]
+    },
+    {
+     "id": "s1",
+     "heading": "Colourful Golas",
+     "pages": [
+      4,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Activity — Chess or Cricket",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": [
+      "nature of games",
+      "no. of girls",
+      "no. of boys"
+     ]
+    },
+    {
+     "id": "s3",
+     "heading": "Bal Mela",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Let Us Do",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Nets of a Triangular Prism and Rectangular Prism / Cuboid",
+     "pages": [
+      9,
+      22
+     ],
+     "terms": []
+    }
+   ]
+  }
+ ]
+}

@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-science-ch05-t
 ## What the reel must teach
 Cereals, pulses, vegetables, fruits and milk each give us something different.
 
+## Where the book teaches it
+Food for Health (deev1, edition printed 2026): deev105#s4 Food Groups (pages 8-10); deev105#s7 A Balanced Food Plate (pages 11-12). Match: high.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: nutrients (class 6), carbohydrates (class 6), fat (class 6), energy-giving (class 6), foods (class 6), proteins (class 6).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

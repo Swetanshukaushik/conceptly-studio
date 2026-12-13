@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-maths-ch08-t0
 ## What the reel must teach
 A sequence follows a rule that we can write down.
 
+## Where the book teaches it
+Predicting What Comes Next: Exploring Sequences and Progressions (iemh1, edition printed 2026): iemh108#8.4.1 Visualising an AP (pages 8-10); iemh108#8.4 Arithmetic Progressions (pages 7-8). Match: high.
+
+Book terms to use: arithmetic progression, first term, common difference.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

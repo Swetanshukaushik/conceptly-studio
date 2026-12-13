@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c05-maths-ch04-t01
 ## What the reel must teach
 Time of a journey is found from the start and end times.
 
+## Where the book teaches it
+We the Travellers - II (eemm1, edition printed 2026): eemm104#s16 Even and Odd Numbers (pages 13-13); eemm104#s13 Let Us Solve (pages 9-10). Match: high.
+
+Depth: Teach at the level of the Class 5 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

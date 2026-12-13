@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-maths-ch15-t0
 ## What the reel must teach
 We solve a simple equation by undoing the operations.
 
+## Where the book teaches it
+Finding the Unknown (gegp2, edition printed 2025): gegp207#7.2 Solving Equations Systematically (pages 5-18); gegp207#7.4 A Pinch of History (pages 19-27). Match: high.
+
+Book terms to use: trial and error, expression, generating equations, algebra, modern notation.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: method of substitution (class 9), method of elimination (class 9), substitution method (class 9).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

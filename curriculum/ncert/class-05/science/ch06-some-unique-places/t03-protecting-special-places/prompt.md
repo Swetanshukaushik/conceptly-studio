@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c05-science-ch06-t
 ## What the reel must teach
 Visitors should keep special places clean and safe.
 
+## Where the book teaches it
+Some Unique Places (eeev1, edition printed 2026): eeev106#s1 Islands of India (pages 2-6); eeev106#s2 Northeast India: Green Hills and Great Traditions (pages 8-12). Match: high.
+
+Depth: Teach at the level of the Class 5 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

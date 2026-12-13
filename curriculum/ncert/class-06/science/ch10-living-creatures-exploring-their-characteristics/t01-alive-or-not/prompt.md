@@ -8,6 +8,13 @@ Already published as an animated reel: `topic-science6-10-alive-or-not` (see doc
 ## What the reel must teach
 Living things need food, breathe, grow, respond to their surroundings, reproduce, and eventually die.
 
+## Where the book teaches it
+Living Creatures: Exploring their Characteristics (fecu1, edition printed 2026): fecu110#10.1 What Sets the Living Apart from the Non-living? (pages 2-6). Match: high.
+
+Book terms to use: surroundings, movement, growth, nutrition, respiration, living.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: forest (class 8), biotic (class 8), abiotic (class 8).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

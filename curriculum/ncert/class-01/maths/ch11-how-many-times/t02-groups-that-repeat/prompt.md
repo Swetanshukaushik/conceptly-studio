@@ -6,6 +6,11 @@ Reel length 24 s | 3 shots | audience age 6 to 8 | id `ncert-c01-maths-ch11-t02-
 ## What the reel must teach
 Equal groups can be counted by groups, as in two plates with three biscuits each.
 
+## Where the book teaches it
+How Many Times? (aejm1, edition printed 2026): aejm111#0 Introduction (pages 1-4). Match: high.
+
+Depth: Teach at the level of the Class 1 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 43 words. very short sentences of 4 to 7 words, Indian English, warm and playful, one question to the child.
 
 ## Storyboard

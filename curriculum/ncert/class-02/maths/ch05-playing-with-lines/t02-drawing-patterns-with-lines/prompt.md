@@ -6,6 +6,13 @@ Reel length 24 s | 3 shots | audience age 6 to 8 | id `ncert-c02-maths-ch05-t02-
 ## What the reel must teach
 Lines can make repeated patterns.
 
+## Where the book teaches it
+Playing with Lines (bejm1, edition printed 2026): bejm105#0 Introduction (pages 1-6). Match: high.
+
+Book terms to use: horizontal and slanting.
+
+Depth: Teach at the level of the Class 2 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 43 words. very short sentences of 4 to 7 words, Indian English, warm and playful, one question to the child.
 
 ## Storyboard

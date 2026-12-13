@@ -1,0 +1,1057 @@
+{
+ "code": "hemh1",
+ "class": 8,
+ "subject": "maths",
+ "book": "Mathematics",
+ "book_status": "previous",
+ "edition": {
+  "first": 2008,
+  "latest_print": 2024
+ },
+ "chapters": [
+  {
+   "file": "hemh101",
+   "part_no": 1,
+   "chapter_no": 1,
+   "title": "Rational Numbers",
+   "pages": 14,
+   "sections": [
+    {
+     "id": "1.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "natural number",
+      "whole number",
+      "rational numbers"
+     ]
+    },
+    {
+     "id": "1.2",
+     "heading": "Properties of Rational Numbers",
+     "pages": [
+      2,
+      12
+     ],
+     "terms": [
+      "ii integers",
+      "iii rational numbers",
+      "addition",
+      "subtraction",
+      "multiplication",
+      "division",
+      "rational number"
+     ]
+    },
+    {
+     "id": "s3",
+     "heading": "EXERCISE 1.1",
+     "pages": [
+      12,
+      14
+     ],
+     "terms": [
+      "closed",
+      "commutative",
+      "associative",
+      "additive identity",
+      "multiplicative identity",
+      "mean"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hemh102",
+   "part_no": 2,
+   "chapter_no": 2,
+   "title": " ",
+   "pages": 6,
+   "sections": [
+    {
+     "id": "2.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "algebraic expressions",
+      "equations",
+      "solutions"
+     ]
+    },
+    {
+     "id": "2.2",
+     "heading": "Solving Equations having the Variable on",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "EXERCISE 2.1",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "2.3",
+     "heading": "Reducing Equations to Simpler Form",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": [
+      "check"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "EXERCISE 2.2",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hemh103",
+   "part_no": 3,
+   "chapter_no": 3,
+   "title": "Understanding Quadrilaterals",
+   "pages": 16,
+   "sections": [
+    {
+     "id": "3.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "plane surface",
+      "plane curve",
+      "polygon"
+     ]
+    },
+    {
+     "id": "s2",
+     "heading": "EXERCISE 3.1",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "3.2",
+     "heading": "Sum of the Measures of the Exterior Angles of a",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "EXERCISE 3.2",
+     "pages": [
+      4,
+      4
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "3.3",
+     "heading": "Kinds of Quadrilaterals",
+     "pages": [
+      4,
+      10
+     ],
+     "terms": [
+      "property",
+      "distinct consecutive pairs",
+      "opposite sides",
+      "opposite angles",
+      "adjacent sides",
+      "adjacent angles"
+     ]
+    },
+    {
+     "id": "s6",
+     "heading": "EXERCISE 3.3",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "3.4",
+     "heading": "Some Special Parallelograms",
+     "pages": [
+      12,
+      15
+     ],
+     "terms": [
+      "property",
+      "rhombus"
+     ]
+    },
+    {
+     "id": "s8",
+     "heading": "EXERCISE 3.4",
+     "pages": [
+      15,
+      16
+     ],
+     "terms": [
+      "parallelogram",
+      "rhombus",
+      "rectangle",
+      "square",
+      "kite"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hemh104",
+   "part_no": 4,
+   "chapter_no": 4,
+   "title": "",
+   "pages": 14,
+   "sections": [
+    {
+     "id": "4.1",
+     "heading": "Looking for Information",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": [
+      "data",
+      "graphically"
+     ]
+    },
+    {
+     "id": "4.2",
+     "heading": "Circle Graph or Pie Chart",
+     "pages": [
+      3,
+      8
+     ],
+     "terms": [
+      "pie chart"
+     ]
+    },
+    {
+     "id": "s3",
+     "heading": "EXERCISE 4.1",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": [
+      "total"
+     ],
+     "end_matter": true
+    },
+    {
+     "id": "4.3",
+     "heading": "Chance and Probability",
+     "pages": [
+      9,
+      13
+     ],
+     "terms": [
+      "random experiment",
+      "outcomes",
+      "event"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "EXERCISE 4.2",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": [
+      "pie chart",
+      "random experiment",
+      "equally likely",
+      "event"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hemh105",
+   "part_no": 5,
+   "chapter_no": 5,
+   "title": " ",
+   "pages": 20,
+   "sections": [
+    {
+     "id": "5.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "square numbers",
+      "square number",
+      "perfect",
+      "squares"
+     ]
+    },
+    {
+     "id": "5.2",
+     "heading": "Properties of Square Numbers",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.3",
+     "heading": "Some More Interesting Patterns",
+     "pages": [
+      4,
+      8
+     ],
+     "terms": [
+      "odd"
+     ]
+    },
+    {
+     "id": "s4",
+     "heading": "EXERCISE 5.1",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "5.4",
+     "heading": "Finding the Square of a Number",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": [
+      "pythagorean triplet"
+     ]
+    },
+    {
+     "id": "s6",
+     "heading": "EXERCISE 5.2",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "5.5",
+     "heading": "Square Roots",
+     "pages": [
+      10,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "EXERCISE 5.3",
+     "pages": [
+      14,
+      17
+     ],
+     "terms": [
+      "estimating the number"
+     ],
+     "end_matter": true
+    },
+    {
+     "id": "5.6",
+     "heading": "Square Roots of Decimals",
+     "pages": [
+      17,
+      19
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "EXERCISE 5.4",
+     "pages": [
+      19,
+      20
+     ],
+     "terms": [
+      "square number"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hemh106",
+   "part_no": 6,
+   "chapter_no": 6,
+   "title": "",
+   "pages": 8,
+   "sections": [
+    {
+     "id": "6.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.2",
+     "heading": "Cubes",
+     "pages": [
+      1,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "EXERCISE 6.1",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "6.3",
+     "heading": "Cube Roots",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": [
+      "denotes ‘cube-root"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "EXERCISE 6.2",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": [
+      "cube numbers"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hemh107",
+   "part_no": 7,
+   "chapter_no": 7,
+   "title": "",
+   "pages": 14,
+   "sections": [
+    {
+     "id": "7.1",
+     "heading": "Recalling Ratios and Percentages",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "EXERCISE 7.1",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "7.2",
+     "heading": "Finding Discounts",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": [
+      "discount"
+     ]
+    },
+    {
+     "id": "7.3",
+     "heading": "Sales Tax/Value Added Tax/Goods and",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": [
+      "finding sales tax"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "EXERCISE 7.2",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "7.4",
+     "heading": "Compound Interest",
+     "pages": [
+      7,
+      9
+     ],
+     "terms": [
+      "interest",
+      "simple interest",
+      "compound",
+      "calculating compound interest"
+     ]
+    },
+    {
+     "id": "7.5",
+     "heading": "Deducing a Formula for Compound Interest",
+     "pages": [
+      9,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.6",
+     "heading": "Applications of Compound Interest Formula",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "EXERCISE 7.3",
+     "pages": [
+      12,
+      14
+     ],
+     "terms": [
+      "overhead expenses"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hemh108",
+   "part_no": 8,
+   "chapter_no": 8,
+   "title": "Algebraic Expressions and Identities",
+   "pages": 10,
+   "sections": [
+    {
+     "id": "8.1",
+     "heading": "Addition and Subtraction of Algebraic",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "EXERCISE 8.1",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "8.3",
+     "heading": "Multiplying a Monomial by a Monomial",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": [
+      "monomial"
+     ]
+    },
+    {
+     "id": "s4",
+     "heading": "EXERCISE 8.2",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "8.4",
+     "heading": "Multiplying a Monomial by a Polynomial",
+     "pages": [
+      6,
+      8
+     ],
+     "terms": [
+      "binomial",
+      "trinomial",
+      "polynomial"
+     ]
+    },
+    {
+     "id": "s6",
+     "heading": "EXERCISE 8.3",
+     "pages": [
+      8,
+      8
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "8.5",
+     "heading": "Multiplying a Polynomial by a Polynomial",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "EXERCISE 8.4",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": [
+      "variables",
+      "constants",
+      "expressions",
+      "factors",
+      "monomials",
+      "binomials",
+      "trinomials",
+      "polynomial"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hemh109",
+   "part_no": 9,
+   "chapter_no": 9,
+   "title": "Mensuration",
+   "pages": 18,
+   "sections": [
+    {
+     "id": "9.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.2",
+     "heading": "Area of a Polygon",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "EXERCISE 9.1",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "9.3",
+     "heading": "Solid Shapes",
+     "pages": [
+      4,
+      6
+     ],
+     "terms": [
+      "right circular cylinders"
+     ]
+    },
+    {
+     "id": "9.4",
+     "heading": "Surface Area of Cube, Cuboid and Cylinder",
+     "pages": [
+      6,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "EXERCISE 9.2",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "9.5",
+     "heading": "Volume of Cube, Cuboid and Cylinder",
+     "pages": [
+      13,
+      16
+     ],
+     "terms": [
+      "volume",
+      "cuboid",
+      "length",
+      "breadth",
+      "height"
+     ]
+    },
+    {
+     "id": "9.6",
+     "heading": "Volume and Capacity",
+     "pages": [
+      16,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "EXERCISE 9.3",
+     "pages": [
+      17,
+      18
+     ],
+     "terms": [
+      "volume"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hemh110",
+   "part_no": 10,
+   "chapter_no": 10,
+   "title": "",
+   "pages": 8,
+   "sections": [
+    {
+     "id": "10.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.2",
+     "heading": "Powers with Negative Exponents",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.3",
+     "heading": "Laws of Exponents",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "EXERCISE 10.1",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "10.4",
+     "heading": "Use of Exponents to Express Small Numbers",
+     "pages": [
+      6,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "EXERCISE 10.2",
+     "pages": [
+      8,
+      8
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hemh111",
+   "part_no": 11,
+   "chapter_no": 11,
+   "title": " ",
+   "pages": 16,
+   "sections": [
+    {
+     "id": "11.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.2",
+     "heading": "Direct Proportion",
+     "pages": [
+      1,
+      8
+     ],
+     "terms": [
+      "direct",
+      "proportion",
+      "alternate method"
+     ]
+    },
+    {
+     "id": "s3",
+     "heading": "EXERCISE 11.1",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "11.3",
+     "heading": "Inverse Proportion",
+     "pages": [
+      9,
+      13
+     ],
+     "terms": [
+      "inverse proportion"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "EXERCISE 11.2",
+     "pages": [
+      13,
+      16
+     ],
+     "terms": [
+      "direct proportion",
+      "inverse proportion"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hemh112",
+   "part_no": 12,
+   "chapter_no": 12,
+   "title": "Factorisation",
+   "pages": 12,
+   "sections": [
+    {
+     "id": "12.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.2",
+     "heading": "What is Factorisation?",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "EXERCISE 12.1",
+     "pages": [
+      4,
+      7
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s4",
+     "heading": "EXERCISE 12.2",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "12.3",
+     "heading": "Division of Algebraic Expressions",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.4",
+     "heading": "Division of Algebraic Expressions Continued",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "EXERCISE 12.3",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hemh113",
+   "part_no": 13,
+   "chapter_no": 13,
+   "title": "Introduction to Graphs",
+   "pages": 14,
+   "sections": [
+    {
+     "id": "13.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      4
+     ],
+     "terms": [
+      "comparison",
+      "line graph"
+     ]
+    },
+    {
+     "id": "s2",
+     "heading": "EXERCISE 13.1",
+     "pages": [
+      4,
+      8
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "13.2",
+     "heading": "Some Applications",
+     "pages": [
+      8,
+      12
+     ],
+     "terms": [
+      "independent variable",
+      "control variable",
+      "quantity and cost",
+      "time and distance"
+     ]
+    },
+    {
+     "id": "s4",
+     "heading": "EXERCISE 13.2",
+     "pages": [
+      12,
+      14
+     ],
+     "terms": [
+      "coordinate",
+      "line graph",
+      "linear graph",
+      "dependent variable",
+      "independent variable"
+     ],
+     "end_matter": true
+    }
+   ]
+  }
+ ]
+}

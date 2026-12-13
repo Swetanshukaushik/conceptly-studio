@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-science-ch09-
 ## What the reel must teach
 Atoms join in fixed ratios to make molecules, such as two hydrogen atoms and one oxygen atom making water.
 
+## Where the book teaches it
+Atomic Foundations of Matter (iesc1, edition printed 2026): iesc109#9.4.1 Bonding by sharing of electrons — Covalent Bond (pages 8-11); iesc109#9.3 Dalton’s Atomic Theory (pages 7-8). Match: high.
+
+Book terms to use: covalent bond, single bond, double bond, molecules.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

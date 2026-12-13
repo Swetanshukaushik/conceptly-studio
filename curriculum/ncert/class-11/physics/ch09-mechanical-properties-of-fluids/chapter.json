@@ -1,0 +1,12 @@
+{
+ "class": 11,
+ "subject": "physics",
+ "chapter_no": 9,
+ "title": "Mechanical Properties of Fluids",
+ "title_confirmed": true,
+ "topics": [
+  "Pressure In Fluids And Pascal's Law",
+  "Bernoulli's Principle",
+  "Viscosity And Surface Tension"
+ ]
+}

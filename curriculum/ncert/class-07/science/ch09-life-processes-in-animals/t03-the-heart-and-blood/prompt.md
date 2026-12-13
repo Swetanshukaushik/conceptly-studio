@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-science-ch09-
 ## What the reel must teach
 The heart pumps blood around the body, delivering oxygen and food and carrying wastes.
 
+## Where the book teaches it
+Life Processes in Animals (gecu1, edition printed 2026): gecu109#9.2.1 Respiration in humans (pages 9-13); gecu109#9.2.2 Do other animals breathe the same way as humans do? (pages 13-14). Match: high.
+
+Book terms to use: respiratory system, nostrils, nasal passages, gases happen, respiration.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: connective tissue (class 9).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

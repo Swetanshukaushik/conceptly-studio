@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-science-ch06-
 ## What the reel must teach
 Balanced food, sleep, exercise and talking to trusted adults keep teens healthy.
 
+## Where the book teaches it
+Adolescence: A Stage of Growth and Change (gecu1, edition printed 2026): gecu106#6.4.5 Avoiding harmful substances — learn to say NO (pages 11-12); gecu106#6.4.3 Physical activities (pages 9-10). Match: high.
+
+Book terms to use: substance abuse.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: air quality (class 8).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

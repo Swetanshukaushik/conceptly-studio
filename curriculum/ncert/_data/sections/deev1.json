@@ -1,0 +1,785 @@
+{
+ "code": "deev1",
+ "class": 4,
+ "subject": "science",
+ "book": "Our Wondrous World",
+ "book_status": "current",
+ "edition": {
+  "first": 2025,
+  "latest_print": 2026
+ },
+ "chapters": [
+  {
+   "file": "deev101",
+   "part_no": 1,
+   "chapter_no": 1,
+   "title": "Living Together",
+   "pages": 16,
+   "sections": [
+    {
+     "id": "s1",
+     "heading": "Our Community",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "A Tour Around My Village",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Van Mahotsav: A Festival for Planting Trees",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "John",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Helping Hands in the Community",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Sheela",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Babita",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Noor",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Babita",
+     "pages": [
+      7,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "Celebrating Van Mahotsav",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "Sharing a Meal",
+     "pages": [
+      10,
+      16
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "deev102",
+   "part_no": 2,
+   "chapter_no": 2,
+   "title": "Exploring Our Neighbourhood",
+   "pages": 16,
+   "sections": [
+    {
+     "id": "s1",
+     "heading": "On Our Way Back Home",
+     "pages": [
+      1,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Interview with Elders",
+     "pages": [
+      4,
+      8
+     ],
+     "terms": [
+      "communication",
+      "parents",
+      "grandparents",
+      "people"
+     ]
+    },
+    {
+     "id": "s3",
+     "heading": "Savings for the Future",
+     "pages": [
+      8,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Looking Around the Neighbourhood",
+     "pages": [
+      11,
+      16
+     ],
+     "terms": [
+      "amount",
+      "direction",
+      "place",
+      "library",
+      "post office",
+      "fire station",
+      "hospital",
+      "police station"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "deev103",
+   "part_no": 3,
+   "chapter_no": 3,
+   "title": "Nature Trail",
+   "pages": 24,
+   "sections": [
+    {
+     "id": "s1",
+     "heading": "Life Around Us",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "The Adventure Begins",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Safety Rules",
+     "pages": [
+      5,
+      10
+     ],
+     "terms": [
+      "animal",
+      "feature"
+     ]
+    },
+    {
+     "id": "s4",
+     "heading": "Arya",
+     "pages": [
+      10,
+      15
+     ],
+     "terms": [
+      "food item",
+      "appropriate tool(s)"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "Appearance Interesting Facts",
+     "pages": [
+      15,
+      17
+     ],
+     "terms": [
+      "movements"
+     ]
+    },
+    {
+     "id": "s6",
+     "heading": "Tiny Animals",
+     "pages": [
+      17,
+      20
+     ],
+     "terms": [
+      "shape"
+     ]
+    },
+    {
+     "id": "s7",
+     "heading": "Leaf Autograph",
+     "pages": [
+      20,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Let us Play the Game ‘Web of Life’",
+     "pages": [
+      20,
+      24
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "deev104",
+   "part_no": 4,
+   "chapter_no": 4,
+   "title": "Growing Up with Nature",
+   "pages": 12,
+   "sections": [
+    {
+     "id": "s1",
+     "heading": "A Journey Through a Forest",
+     "pages": [
+      1,
+      8
+     ],
+     "terms": [
+      "flower",
+      "local name",
+      "plant"
+     ]
+    },
+    {
+     "id": "s2",
+     "heading": "Sparkling Light, Happy Life",
+     "pages": [
+      8,
+      12
+     ],
+     "terms": [
+      "festival",
+      "associated",
+      "collected from nature"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "deev105",
+   "part_no": 5,
+   "chapter_no": 5,
+   "title": "Food for Health",
+   "pages": 16,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Health and Well-being",
+     "pages": [
+      1,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Mystery Masala",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "A Stall of ‘Super Food’",
+     "pages": [
+      6,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Food Groups",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Say ‘No’ to Junk Food",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Make a Food Diary",
+     "pages": [
+      11,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "A Balanced Food Plate",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Water for Health",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Different Methods of Cooking",
+     "pages": [
+      13,
+      16
+     ],
+     "terms": [
+      "honey"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "deev106",
+   "part_no": 6,
+   "chapter_no": 6,
+   "title": "Happy and Healthy Living",
+   "pages": 17,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Journey of the Grains",
+     "pages": [
+      2,
+      7
+     ],
+     "terms": [
+      "journey",
+      "grains",
+      "soil",
+      "farmer earthworm"
+     ]
+    },
+    {
+     "id": "s2",
+     "heading": "Mindful Eating",
+     "pages": [
+      7,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Valuing Food",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Enjoy Sports",
+     "pages": [
+      10,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Feeling Safe",
+     "pages": [
+      14,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "comfortable and put a cross () for the situation where the",
+     "pages": [
+      14,
+      17
+     ],
+     "terms": [
+      "elements",
+      "animals",
+      "people"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "deev107",
+   "part_no": 7,
+   "chapter_no": 7,
+   "title": "How Things Work",
+   "pages": 15,
+   "sections": [
+    {
+     "id": "s0",
+     "heading": "made in the shape of a",
+     "pages": [
+      11,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Strengths of your boat Challenges of your boat",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "while others might break easily. Some might tip",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Things that sink Things that float 3. Do an activity",
+     "pages": [
+      15,
+      15
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "deev108",
+   "part_no": 8,
+   "chapter_no": 8,
+   "title": "How Things Are Made",
+   "pages": 11,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Natural Colour Experiment",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": [
+      "natural",
+      "brightness"
+     ]
+    },
+    {
+     "id": "s2",
+     "heading": "A Special Gift",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Different Types of Paper and their Uses",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": [
+      "types of paper",
+      "uses"
+     ]
+    },
+    {
+     "id": "s4",
+     "heading": "Making Responsible Choices",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": [
+      "management"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "Let Us Get Creative with Paper",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "deev109",
+   "part_no": 9,
+   "chapter_no": 9,
+   "title": "Different Lands, Different Lives",
+   "pages": 24,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Our Environment",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Back to School from Holidays",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "In the Land of Agriculture, with Gurpreet",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "In the Land of Endless Sand, with Ritika",
+     "pages": [
+      7,
+      12
+     ],
+     "terms": [
+      "observations"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "On the Seashore, with Chandni",
+     "pages": [
+      12,
+      14
+     ],
+     "terms": [
+      "observations"
+     ]
+    },
+    {
+     "id": "s6",
+     "heading": "Let us Create",
+     "pages": [
+      14,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Living with Challenges",
+     "pages": [
+      16,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "In the Mountains, with Nayan",
+     "pages": [
+      17,
+      22
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Life in my Landform",
+     "pages": [
+      22,
+      24
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "deev110",
+   "part_no": 10,
+   "chapter_no": 10,
+   "title": "Our Sky",
+   "pages": 13,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Pictures of the Sky",
+     "pages": [
+      1,
+      4
+     ],
+     "terms": [
+      "morning sky",
+      "afternoon sky",
+      "night sky"
+     ]
+    },
+    {
+     "id": "s2",
+     "heading": "The Shadows",
+     "pages": [
+      4,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Play with Shadows",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Night Sky",
+     "pages": [
+      8,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "India’s Chandrayaan Mission",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": [
+      "enquire about something"
+     ]
+    },
+    {
+     "id": "s6",
+     "heading": "Notes",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": []
+    }
+   ]
+  }
+ ]
+}

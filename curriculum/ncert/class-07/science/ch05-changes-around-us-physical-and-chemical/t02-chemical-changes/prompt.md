@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-science-ch05-
 ## What the reel must teach
 In a chemical change a new substance forms, like burning or baking.
 
+## Where the book teaches it
+Changes Around Us: Physical and Chemical (gecu1, edition printed 2026): gecu105#5.3.2 Combustion (pages 6-8); gecu105#5.4 Can Physical and Chemical Changes Occur in the Same Process? (pages 8-10). Match: high.
+
+Book terms to use: combustion, combustible, substances, ignition, temperature.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: sodium hydroxide (class 10), bleaching powder (class 10), baking soda (class 10), washing soda (class 10).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

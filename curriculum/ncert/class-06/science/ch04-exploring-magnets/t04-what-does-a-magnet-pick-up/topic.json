@@ -8,8 +8,8 @@
   "book_code": "fecu1",
   "chapter_no": 4,
   "chapter_title": "Exploring Magnets",
-  "chapter_title_source": "repo",
-  "topic_source": "authored from the chapter title and the book's themes; check against the printed chapter before sign-off"
+  "chapter_title_source": "book",
+  "topic_source": "authored in our own words, then matched to the NCERT book section(s) in syllabus_context; the section text is served locally at generation time (src/services/ncert_packs.py syllabus_text)"
  },
  "topic": {
   "title": "What Does A Magnet Pick Up?",
@@ -224,5 +224,46 @@
   "topicId": "topic-science6-04-what-does-a-magnet-pick-up",
   "reelId": "reel-science6-04-what-does-a-magnet-pick-up-1",
   "tier": "free"
+ },
+ "syllabus_context": {
+  "book": {
+   "code": "fecu1",
+   "file": "fecu104",
+   "chapter_title": "Exploring Magnets",
+   "edition": 2026
+  },
+  "sections": [
+   {
+    "ref": "fecu104#4.5",
+    "heading": "Fun with Magnets",
+    "pages": [
+     11,
+     12
+    ]
+   },
+   {
+    "ref": "fecu104#4.1",
+    "heading": "Magnetic and Non-magnetic Materials",
+    "pages": [
+     2,
+     4
+    ]
+   }
+  ],
+  "key_terms": [
+   "non-magnetic materials",
+   "magnetic materials"
+  ],
+  "depth": {
+   "class": 6,
+   "age": "11 to 14",
+   "stay_within": "Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.",
+   "leave_for_later": []
+  },
+  "match": {
+   "score": 93.95,
+   "confidence": "high"
+  },
+  "key_fact": "Magnets attract iron and things that contain iron, but not wood, plastic, glass, aluminium or copper."
  }
 }

@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-maths-ch11-t0
 ## What the reel must teach
 A number algorithm such as finding the greatest common factor repeats a simple step.
 
+## Where the book teaches it
+The World of Algorithms (iemh2, edition printed 2026): iemh203#11.2 Greatest Common Divisor (pages 3-4); iemh203#11.2.2 Finding the Greatest Common Divisor (pages 5-6). Match: high.
+
+Book terms to use: greatest common.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

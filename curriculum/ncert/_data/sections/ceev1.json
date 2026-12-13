@@ -1,0 +1,644 @@
+{
+ "code": "ceev1",
+ "class": 3,
+ "subject": "science",
+ "book": "Our Wondrous World",
+ "book_status": "current",
+ "edition": {
+  "first": 2024,
+  "latest_print": 2026
+ },
+ "chapters": [
+  {
+   "file": "ceev101",
+   "part_no": 1,
+   "chapter_no": 1,
+   "title": "Family and Friends",
+   "pages": 18,
+   "sections": [
+    {
+     "id": "s0",
+     "heading": "Our Families and Communities About the unit",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Note to the Teacher",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Playing Together",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Singing Together",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "A Rain Song",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Laughing Together",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Types of Families",
+     "pages": [
+      7,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Helping Each Other",
+     "pages": [
+      9,
+      16
+     ],
+     "terms": [
+      "relative",
+      "related"
+     ]
+    },
+    {
+     "id": "s8",
+     "heading": "Fun with Family and Friends",
+     "pages": [
+      16,
+      18
+     ],
+     "terms": [
+      "work",
+      "b.\t draw",
+      "c.\t discuss",
+      "d.\t activity"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "ceev102",
+   "part_no": 2,
+   "chapter_no": 2,
+   "title": "Going to the Mela",
+   "pages": 15,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      15
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "ceev103",
+   "part_no": 3,
+   "chapter_no": 3,
+   "title": "Celebrating Festivals",
+   "pages": 11,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Festival of Flowers",
+     "pages": [
+      1,
+      11
+     ],
+     "terms": [
+      "special food prepared",
+      "festivals",
+      "seasons",
+      "b.\t write",
+      "c.\t draw",
+      "enjoy"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "ceev104",
+   "part_no": 4,
+   "chapter_no": 4,
+   "title": "Getting to Know Plants",
+   "pages": 17,
+   "sections": [
+    {
+     "id": "s0",
+     "heading": "Life Around Us About the Unit",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Note to the Teacher",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "So Many Kinds of Plants",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": [
+      "trees"
+     ]
+    },
+    {
+     "id": "s3",
+     "heading": "Trees",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Shrubs",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": [
+      "shrubs"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "Herbs and Grasses",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": [
+      "herbs",
+      "grasses"
+     ]
+    },
+    {
+     "id": "s6",
+     "heading": "Herbs",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Grasses",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Climbers and Creepers",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": [
+      "climbers and creepers"
+     ]
+    },
+    {
+     "id": "s9",
+     "heading": "Climbers",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "Creepers",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "Guess",
+     "pages": [
+      10,
+      14
+     ],
+     "terms": [
+      "ber",
+      "shape",
+      "plant",
+      "parts"
+     ]
+    },
+    {
+     "id": "s12",
+     "heading": "Parts of a Plant",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "s13",
+     "heading": "Get to know Barks",
+     "pages": [
+      15,
+      17
+     ],
+     "terms": [
+      "b.\t write",
+      "c.\t draw",
+      "rangoli"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "ceev105",
+   "part_no": 5,
+   "chapter_no": 5,
+   "title": "Plants and Animals Live Together",
+   "pages": 10,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Life in the Soil",
+     "pages": [
+      3,
+      10
+     ],
+     "terms": [
+      "sounds of birds",
+      "b. write",
+      "c. draw"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "ceev106",
+   "part_no": 6,
+   "chapter_no": 6,
+   "title": "Living in Harmony",
+   "pages": 12,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "The Mango Tree",
+     "pages": [
+      4,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "We Need Each Other",
+     "pages": [
+      6,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Visiting your plant friend",
+     "pages": [
+      8,
+      12
+     ],
+     "terms": [
+      "b.\t write",
+      "c.\t draw"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "ceev107",
+   "part_no": 7,
+   "chapter_no": 7,
+   "title": "Water: A Precious Gift",
+   "pages": 16,
+   "sections": [
+    {
+     "id": "s0",
+     "heading": "Gifts of Nature About the unit",
+     "pages": [
+      1,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Water in Our Daily Lives",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Storing water",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Storing Water",
+     "pages": [
+      9,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Every drop counts",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Take action",
+     "pages": [
+      13,
+      16
+     ],
+     "terms": [
+      "b.\t draw",
+      "c.\t discuss"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "ceev108",
+   "part_no": 8,
+   "chapter_no": 8,
+   "title": "Food We Eat",
+   "pages": 9,
+   "sections": [
+    {
+     "id": "s1",
+     "heading": "My favourite food",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Story of Shirin — the Runner",
+     "pages": [
+      2,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "We eat different things",
+     "pages": [
+      5,
+      9
+     ],
+     "terms": [
+      "winter",
+      "summer",
+      "puzzle time",
+      "b.\t write",
+      "c.\t draw",
+      "d.\t eating together",
+      "e.   think"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "ceev109",
+   "part_no": 9,
+   "chapter_no": 9,
+   "title": "Staying Healthy and Happy",
+   "pages": 12,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Clean and bright",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Daily routine",
+     "pages": [
+      2,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Playing outdoors and indoors too",
+     "pages": [
+      5,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Playing safely",
+     "pages": [
+      9,
+      12
+     ],
+     "terms": [
+      "b.\t draw",
+      "c.\t discuss"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "ceev110",
+   "part_no": 10,
+   "chapter_no": 10,
+   "title": "This World of Things",
+   "pages": 14,
+   "sections": [
+    {
+     "id": "s0",
+     "heading": "Things Around Us About the unit",
+     "pages": [
+      1,
+      13
+     ],
+     "terms": [
+      "understand your classroom",
+      "spot the metals",
+      "partially",
+      "clearly",
+      "seeing through things",
+      "take care",
+      "chain game",
+      "odd pairs",
+      "objects"
+     ]
+    },
+    {
+     "id": "s1",
+     "heading": "Natural — Artificial",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": [
+      "transparent",
+      "translucent",
+      "opaque",
+      "b.\t discuss",
+      "c.\t draw"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "ceev111",
+   "part_no": 11,
+   "chapter_no": 11,
+   "title": "Making Things",
+   "pages": 14,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      14
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "ceev112",
+   "part_no": 12,
+   "chapter_no": 12,
+   "title": "Taking Charge of Waste",
+   "pages": 16,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      16
+     ],
+     "terms": [
+      "blue dustbin",
+      "recycling"
+     ]
+    }
+   ]
+  }
+ ]
+}

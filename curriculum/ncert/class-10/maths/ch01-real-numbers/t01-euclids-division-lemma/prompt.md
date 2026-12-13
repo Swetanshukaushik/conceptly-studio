@@ -6,6 +6,11 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-maths-ch01-t0
 ## What the reel must teach
 Any number a equals a divisor times a quotient plus a remainder smaller than the divisor.
 
+## Where the book teaches it
+Real Numbers (jemh1, edition printed 2025): jemh101#1.1 Introduction (pages 1-2). Match: high.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

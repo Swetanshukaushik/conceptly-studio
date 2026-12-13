@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-maths-ch10-t0
 ## What the reel must teach
 A percentage change compares the new with the old quantity.
 
+## Where the book teaches it
+How Quantities Combine: Understanding Data (iemh2, edition printed 2026): iemh202#10.2.2 An Alternative to Pie Chart (pages 15-22); iemh202#10.2.1 Stacking Columns (pages 11-14). Match: high.
+
+Book terms to use: statement (i), statement (iv), totals.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

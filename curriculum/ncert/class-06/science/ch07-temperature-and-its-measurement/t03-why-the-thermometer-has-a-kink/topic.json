@@ -8,8 +8,8 @@
   "book_code": "fecu1",
   "chapter_no": 7,
   "chapter_title": "Temperature and its Measurement",
-  "chapter_title_source": "repo",
-  "topic_source": "authored from the chapter title and the book's themes; check against the printed chapter before sign-off"
+  "chapter_title_source": "book",
+  "topic_source": "authored in our own words, then matched to the NCERT book section(s) in syllabus_context; the section text is served locally at generation time (src/services/ncert_packs.py syllabus_text)"
  },
  "topic": {
   "title": "Why The Thermometer Has A Kink",
@@ -224,5 +224,49 @@
   "topicId": "topic-science6-07-thermometer-kink",
   "reelId": "reel-science6-07-thermometer-kink-1",
   "tier": "free"
+ },
+ "syllabus_context": {
+  "book": {
+   "code": "fecu1",
+   "file": "fecu107",
+   "chapter_title": "Temperature and its Measurement",
+   "edition": 2026
+  },
+  "sections": [
+   {
+    "ref": "fecu107#7.3.1",
+    "heading": "Clinical thermometer",
+    "pages": [
+     3,
+     8
+    ]
+   },
+   {
+    "ref": "fecu107#7.3.2",
+    "heading": "Laboratory thermometer",
+    "pages": [
+     8,
+     12
+    ]
+   }
+  ],
+  "key_terms": [
+   "scale",
+   "degree",
+   "kelvin",
+   "record",
+   "laboratory thermometer"
+  ],
+  "depth": {
+   "class": 6,
+   "age": "11 to 14",
+   "stay_within": "Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.",
+   "leave_for_later": []
+  },
+  "match": {
+   "score": 111.37,
+   "confidence": "high"
+  },
+  "key_fact": "A kink in a clinical thermometer stops the mercury falling, so the reading stays until you shake it down."
  }
 }

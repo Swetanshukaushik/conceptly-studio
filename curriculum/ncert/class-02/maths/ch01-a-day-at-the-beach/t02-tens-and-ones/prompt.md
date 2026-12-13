@@ -6,6 +6,13 @@ Reel length 24 s | 3 shots | audience age 6 to 8 | id `ncert-c02-maths-ch01-t02-
 ## What the reel must teach
 A two-digit number is made of tens and ones.
 
+## Where the book teaches it
+A Day at the Beach (bejm1, edition printed 2026): bejm101#0 Introduction (pages 1-15). Match: high.
+
+Book terms to use: chikoos, counting through cards, complete the following, trays of oranges, flash card game.
+
+Depth: Teach at the level of the Class 2 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 43 words. very short sentences of 4 to 7 words, Indian English, warm and playful, one question to the child.
 
 ## Storyboard

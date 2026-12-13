@@ -1,0 +1,157 @@
+{
+ "code": "kech2",
+ "class": 11,
+ "subject": "chemistry",
+ "book": "Chemistry Part II",
+ "book_status": "current",
+ "edition": {
+  "first": 2006,
+  "latest_print": 2026
+ },
+ "chapters": [
+  {
+   "file": "kech201",
+   "part_no": 1,
+   "chapter_no": 7,
+   "title": "Redox Reactions",
+   "pages": 21,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.1",
+     "heading": "CLASSICAL IDEA OF REDOX REACTIONS – OXIDATION AND REDUCTION REACTIONS",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.2",
+     "heading": "REDOX REACTIONS IN TERMS OF ELECTRON TRANSFER REACTIONS",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.3",
+     "heading": "OXIDATION NUMBER",
+     "pages": [
+      5,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.4",
+     "heading": "REDOX REACTIONS AND ELECTRODE PROCESSES",
+     "pages": [
+      15,
+      21
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "kech202",
+   "part_no": 2,
+   "chapter_no": 8,
+   "title": "Organic Chemistry: Some Basic Principles and Techniques",
+   "pages": 39,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      39
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "kech203",
+   "part_no": 3,
+   "chapter_no": 9,
+   "title": "Hydrocarbons",
+   "pages": 33,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.1",
+     "heading": "CLASSIFICATION",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.2",
+     "heading": "ALKANES",
+     "pages": [
+      2,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.3",
+     "heading": "ALKENES",
+     "pages": [
+      12,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.4",
+     "heading": "ALKYNES",
+     "pages": [
+      20,
+      24
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.5",
+     "heading": "AROMATIC HYDROCARBON",
+     "pages": [
+      24,
+      31
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.6",
+     "heading": "CARCINOGENICITY AND TOXICITY",
+     "pages": [
+      31,
+      33
+     ],
+     "terms": []
+    }
+   ]
+  }
+ ]
+}

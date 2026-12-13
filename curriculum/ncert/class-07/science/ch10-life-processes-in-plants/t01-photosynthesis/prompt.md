@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-science-ch10-
 ## What the reel must teach
 Plants make food from carbon dioxide and water using sunlight, and release oxygen.
 
+## Where the book teaches it
+Life Processes in Plants (gecu1, edition printed 2026): gecu110#10.2.2 Role of air in the preparation of food (pages 7-10); gecu110#10.2.4 How do leaves exchange gases during photosynthesis? (pages 10-11). Match: high.
+
+Book terms to use: demonstration activity, sunlight, water, chlorophyll, carbon dioxide, photosynthesis.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

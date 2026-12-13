@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-science-ch04-
 ## What the reel must teach
 Iron rusts when it meets oxygen and water, and paint or oil keeps them away.
 
+## Where the book teaches it
+The World of Metals and Non-metals (gecu1, edition printed 2026): gecu104#4.2 Effect of Air and Water on Metals: Iron (pages 8-11). Match: high.
+
+Book terms to use: rusting, corrosion.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

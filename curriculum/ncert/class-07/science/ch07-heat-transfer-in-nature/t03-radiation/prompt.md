@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-science-ch07-
 ## What the reel must teach
 Heat from the Sun reaches us by radiation, which needs no material to travel.
 
+## Where the book teaches it
+Heat Transfer in Nature (gecu1, edition printed 2026): gecu107#7.3 Radiation (pages 8-10). Match: high.
+
+Book terms to use: radiation.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: electromagnetic (em) waves (class 9), gamma rays (class 9), infrared (class 9), radio waves (class 9), electromagnetic (class 9), spectrum (class 9).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

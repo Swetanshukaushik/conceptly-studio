@@ -8,6 +8,13 @@ Already published as an animated reel: `topic-science6-11-a-million-year-recipe`
 ## What the reel must teach
 Coal, petroleum and natural gas formed from ancient plants and sea creatures buried for millions of years.
 
+## Where the book teaches it
+Nature's Treasures (fecu1, edition printed 2026): fecu111#11.6 Fossil Fuels (pages 15-17); fecu111#11.7 Natural Resources: renewable and non-renewable (pages 17-18). Match: high.
+
+Book terms to use: fossil fuels, natural resources, human-made resources, renewable resources, non-renewable resources.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: bud (class 9), budding (class 9), clones (class 9).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

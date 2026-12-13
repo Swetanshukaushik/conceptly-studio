@@ -1,0 +1,1115 @@
+{
+ "code": "jemh1",
+ "class": 10,
+ "subject": "maths",
+ "book": "Mathematics",
+ "book_status": "current",
+ "edition": {
+  "first": 2006,
+  "latest_print": 2025
+ },
+ "chapters": [
+  {
+   "file": "jemh101",
+   "part_no": 1,
+   "chapter_no": 1,
+   "title": "Real Numbers",
+   "pages": 9,
+   "sections": [
+    {
+     "id": "1.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.2",
+     "heading": "The Fundamental Theorem of Arithmetic",
+     "pages": [
+      2,
+      5
+     ],
+     "terms": [
+      "carl friedrich gauss",
+      "unique"
+     ]
+    },
+    {
+     "id": "s3",
+     "heading": "EXERCISE 1.1",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "1.3",
+     "heading": "Revisiting Irrational Numbers",
+     "pages": [
+      6,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "EXERCISE 1.2",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "1.4",
+     "heading": "Summary",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "jemh102",
+   "part_no": 2,
+   "chapter_no": 2,
+   "title": "Polynomials",
+   "pages": 14,
+   "sections": [
+    {
+     "id": "2.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "linear polynomial",
+      "quadratic polynomial",
+      "cubic polynomial",
+      "polynomial"
+     ]
+    },
+    {
+     "id": "2.2",
+     "heading": "Geometrical Meaning of the Zeroes of a Polynomial",
+     "pages": [
+      2,
+      9
+     ],
+     "terms": [
+      "geometrical",
+      "parabolas"
+     ]
+    },
+    {
+     "id": "s3",
+     "heading": "EXERCISE 2.1",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "2.3",
+     "heading": "Relationship between Zeroes and Coefficients of a Polynomial",
+     "pages": [
+      9,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "EXERCISE 2.2",
+     "pages": [
+      14,
+      14
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "2.4",
+     "heading": "Summary",
+     "pages": [
+      14,
+      14
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "jemh103",
+   "part_no": 3,
+   "chapter_no": 3,
+   "title": "Pair of Linear Equations in Two Variables",
+   "pages": 14,
+   "sections": [
+    {
+     "id": "3.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.2",
+     "heading": "Graphical Method of Solution of a Pair of Linear Equations",
+     "pages": [
+      2,
+      5
+     ],
+     "terms": [
+      "verify"
+     ]
+    },
+    {
+     "id": "s3",
+     "heading": "EXERCISE 3.1",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "3.3",
+     "heading": "Algebraic Methods of Solving a Pair of Linear Equations",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.3.1",
+     "heading": "Substitution Method : We shall explain the method of substitution by taking",
+     "pages": [
+      7,
+      10
+     ],
+     "terms": [
+      "substituted"
+     ]
+    },
+    {
+     "id": "s6",
+     "heading": "EXERCISE 3.2",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "3.3.2",
+     "heading": "Elimination Method",
+     "pages": [
+      11,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "EXERCISE 3.3",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "3.4",
+     "heading": "Summary",
+     "pages": [
+      14,
+      14
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "jemh104",
+   "part_no": 4,
+   "chapter_no": 4,
+   "title": "Quadratic Equations",
+   "pages": 11,
+   "sections": [
+    {
+     "id": "4.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.2",
+     "heading": "Quadratic Equations",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "EXERCISE 4.1",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "4.3",
+     "heading": "Solution of a Quadratic Equation by Factorisation",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": [
+      "equation",
+      "verify"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "EXERCISE 4.2",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "4.4",
+     "heading": "Nature of Roots",
+     "pages": [
+      7,
+      10
+     ],
+     "terms": [
+      "discriminant",
+      "iii"
+     ]
+    },
+    {
+     "id": "s7",
+     "heading": "EXERCISE 4.3",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "4.5",
+     "heading": "Summary",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "jemh105",
+   "part_no": 5,
+   "chapter_no": 5,
+   "title": "Arithmetic Progressions",
+   "pages": 24,
+   "sections": [
+    {
+     "id": "5.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.2",
+     "heading": "Arithmetic Progressions",
+     "pages": [
+      3,
+      7
+     ],
+     "terms": [
+      "term",
+      "arithmetic",
+      "common difference",
+      "finite ap",
+      "infinite arithmetic progressions"
+     ]
+    },
+    {
+     "id": "s3",
+     "heading": "EXERCISE 5.1",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "5.3",
+     "heading": "nth Term of an AP",
+     "pages": [
+      8,
+      13
+     ],
+     "terms": [
+      "second term",
+      "third",
+      "fourth",
+      "th term",
+      "alternative solution"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "EXERCISE 5.2",
+     "pages": [
+      13,
+      15
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "5.4",
+     "heading": "Sum of First n Terms of an AP",
+     "pages": [
+      15,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "EXERCISE 5.3",
+     "pages": [
+      20,
+      23
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s8",
+     "heading": "EXERCISE 5.4 (Optional)*",
+     "pages": [
+      23,
+      24
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "5.5",
+     "heading": "Summary",
+     "pages": [
+      24,
+      24
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "jemh106",
+   "part_no": 6,
+   "chapter_no": 6,
+   "title": "Triangles",
+   "pages": 26,
+   "sections": [
+    {
+     "id": "6.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.2",
+     "heading": "Similar Figures",
+     "pages": [
+      2,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "EXERCISE 6.1",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "6.3",
+     "heading": "Similarity of Triangles",
+     "pages": [
+      7,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "EXERCISE 6.2",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "6.4",
+     "heading": "Criteria for Similarity of Triangles",
+     "pages": [
+      13,
+      22
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "EXERCISE 6.3",
+     "pages": [
+      22,
+      25
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "6.5",
+     "heading": "Summary",
+     "pages": [
+      25,
+      26
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "jemh107",
+   "part_no": 7,
+   "chapter_no": 7,
+   "title": "Coordinate Geometry",
+   "pages": 14,
+   "sections": [
+    {
+     "id": "7.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "coordinate",
+      "abscissa",
+      "ordinate"
+     ]
+    },
+    {
+     "id": "7.2",
+     "heading": "Distance Formula",
+     "pages": [
+      2,
+      7
+     ],
+     "terms": [
+      "distance formula",
+      "alternative solution"
+     ]
+    },
+    {
+     "id": "s3",
+     "heading": "EXERCISE 7.1",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "7.3",
+     "heading": "Section Formula",
+     "pages": [
+      8,
+      13
+     ],
+     "terms": [
+      "special case"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "EXERCISE 7.2",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "7.4",
+     "heading": "Summary",
+     "pages": [
+      14,
+      14
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "jemh108",
+   "part_no": 8,
+   "chapter_no": 8,
+   "title": "Introduction to Trigonometry",
+   "pages": 20,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "trigonometry",
+      "trigonometric identities"
+     ]
+    },
+    {
+     "id": "8.2",
+     "heading": "Trigonometric Ratios",
+     "pages": [
+      2,
+      9
+     ],
+     "terms": [
+      "jiva",
+      "sine",
+      "sinus",
+      "trigonometric ratios",
+      "ardha-jya",
+      "jya",
+      "sin",
+      "cosine",
+      "tangent",
+      "kotijya",
+      "cosinus",
+      "cos"
+     ]
+    },
+    {
+     "id": "s3",
+     "heading": "EXERCISE 8.1",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "8.3",
+     "heading": "Trigonometric Ratios of Some Specific Angles",
+     "pages": [
+      9,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "EXERCISE 8.2",
+     "pages": [
+      15,
+      16
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "8.4",
+     "heading": "Trigonometric Identities",
+     "pages": [
+      16,
+      19
+     ],
+     "terms": [
+      "trigonometric identity",
+      "cos",
+      "cot"
+     ]
+    },
+    {
+     "id": "s7",
+     "heading": "EXERCISE 8.3",
+     "pages": [
+      19,
+      20
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "8.5",
+     "heading": "Summary",
+     "pages": [
+      20,
+      20
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "jemh109",
+   "part_no": 9,
+   "chapter_no": 9,
+   "title": "Some Applications of Trigonometry",
+   "pages": 11,
+   "sections": [
+    {
+     "id": "9.1",
+     "heading": "Heights and Distances",
+     "pages": [
+      1,
+      9
+     ],
+     "terms": [
+      "line of sight",
+      "angle of elevation",
+      "angle of depression"
+     ]
+    },
+    {
+     "id": "s2",
+     "heading": "EXERCISE 9.1",
+     "pages": [
+      9,
+      11
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "9.2",
+     "heading": "Summary",
+     "pages": [
+      11,
+      11
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "jemh110",
+   "part_no": 10,
+   "chapter_no": 10,
+   "title": "Circles",
+   "pages": 10,
+   "sections": [
+    {
+     "id": "10.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "non-intersecting",
+      "secant",
+      "tangent"
+     ]
+    },
+    {
+     "id": "10.2",
+     "heading": "Tangent to a Circle",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": [
+      "point of contact",
+      "touch"
+     ]
+    },
+    {
+     "id": "s3",
+     "heading": "EXERCISE 10.1",
+     "pages": [
+      4,
+      4
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "10.3",
+     "heading": "Number of Tangents from a Point on a Circle",
+     "pages": [
+      4,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "EXERCISE",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "10.4",
+     "heading": "Summary",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "jemh111",
+   "part_no": 11,
+   "chapter_no": 11,
+   "title": "Areas Related to Circles",
+   "pages": 7,
+   "sections": [
+    {
+     "id": "11.1",
+     "heading": "Areas of Sector and Segment of a Circle",
+     "pages": [
+      1,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "EXERCISE 11.1",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "11.2",
+     "heading": "Summary",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "jemh112",
+   "part_no": 12,
+   "chapter_no": 12,
+   "title": "Surface Areas and Volumes",
+   "pages": 10,
+   "sections": [
+    {
+     "id": "12.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.2",
+     "heading": "Surface Area of a Combination of Solids",
+     "pages": [
+      2,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "EXERCISE 12.1",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "12.3",
+     "heading": "Volume of a Combination of Solids",
+     "pages": [
+      7,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "EXERCISE 12.2",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "12.4",
+     "heading": "Summary",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "jemh113",
+   "part_no": 13,
+   "chapter_no": 13,
+   "title": "Statistics",
+   "pages": 31,
+   "sections": [
+    {
+     "id": "13.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.2",
+     "heading": "Mean of Grouped Data",
+     "pages": [
+      1,
+      11
+     ],
+     "terms": [
+      "total",
+      "number of students",
+      "marks obtained",
+      "wickets",
+      "bowlers",
+      "direct method",
+      "deviation",
+      "assumed mean method",
+      "female teachers",
+      "percentage of female",
+      "states /u.t",
+      "female"
+     ]
+    },
+    {
+     "id": "s3",
+     "heading": "EXERCISE 13.1",
+     "pages": [
+      11,
+      13
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "13.3",
+     "heading": "Mode of Grouped Data",
+     "pages": [
+      13,
+      16
+     ],
+     "terms": [
+      "wickets",
+      "matches",
+      "modal class",
+      "family size",
+      "families"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "EXERCISE 13.2",
+     "pages": [
+      16,
+      18
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "13.4",
+     "heading": "Median of Grouped Data",
+     "pages": [
+      18,
+      28
+     ],
+     "terms": [
+      "number of students",
+      "marks obtained",
+      "cumulative frequency",
+      "frequency",
+      "marks",
+      "cumulative frequency",
+      "total",
+      "median class",
+      "height (in cm)",
+      "number of girls"
+     ]
+    },
+    {
+     "id": "s7",
+     "heading": "EXERCISE 13.3",
+     "pages": [
+      28,
+      30
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "13.5",
+     "heading": "Summary",
+     "pages": [
+      30,
+      31
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "jemh114",
+   "part_no": 14,
+   "chapter_no": 14,
+   "title": "Probability",
+   "pages": 16,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "14.1",
+     "heading": "Probability — A Theoretical Approach",
+     "pages": [
+      1,
+      13
+     ],
+     "terms": [
+      "theoretical probability",
+      "classical probability",
+      "complement",
+      "complementary",
+      "impossible event",
+      "sure event",
+      "certain event"
+     ]
+    },
+    {
+     "id": "s2",
+     "heading": "EXERCISE 14.1",
+     "pages": [
+      13,
+      16
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "14.2",
+     "heading": "Summary",
+     "pages": [
+      16,
+      16
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  }
+ ]
+}

@@ -8,8 +8,8 @@
   "book_code": "aejm1",
   "chapter_no": 13,
   "chapter_title": "So Many Toys",
-  "chapter_title_source": "public",
-  "topic_source": "authored from the chapter title and the book's themes; check against the printed chapter before sign-off"
+  "chapter_title_source": "book",
+  "topic_source": "authored in our own words, then matched to the NCERT book section(s) in syllabus_context; the section text is served locally at generation time (src/services/ncert_packs.py syllabus_text)"
  },
  "topic": {
   "title": "More Or Less Toys",
@@ -136,5 +136,35 @@
   "3. Request the clip length in clip_request_sec and trim to the shot's seconds. Re-roll a shot that drifts from its keyframe rather than editing the prompt.",
   "4. Write the narration with _spec/master_prompt.md (word budget above), render the voice with the studio voice step, then place the shots on the timeline, add overlays and captions, and export 9:16."
  ],
- "existing_reel": null
+ "existing_reel": null,
+ "syllabus_context": {
+  "book": {
+   "code": "aejm1",
+   "file": "aejm113",
+   "chapter_title": "So Many Toys",
+   "edition": 2026
+  },
+  "sections": [
+   {
+    "ref": "aejm113#all",
+    "heading": "So Many Toys",
+    "pages": [
+     1,
+     11
+    ]
+   }
+  ],
+  "key_terms": [],
+  "depth": {
+   "class": 1,
+   "age": "6 to 8",
+   "stay_within": "Teach at the level of the Class 1 NCERT book: use its words and examples, and do not bring in ideas from later classes.",
+   "leave_for_later": []
+  },
+  "match": {
+   "score": 0.0,
+   "confidence": "low"
+  },
+  "key_fact": "We can say which group has more and which has fewer."
+ }
 }

@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c06-maths-ch02-t0
 ## What the reel must teach
 An angle is the turn between two rays and a protractor measures it in degrees.
 
+## Where the book teaches it
+Lines and Angles (fegp1, edition printed 2026): fegp102#2.9 Measuring Angles (pages 20-34); fegp102#2.11 Types of Angles and their Measures (pages 38-53). Match: high.
+
+Book terms to use: bisecting the angle, angle bisector, line, point, segment, ray, degrees, protractor.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

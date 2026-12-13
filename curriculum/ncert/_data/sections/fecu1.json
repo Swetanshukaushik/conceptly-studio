@@ -1,0 +1,1481 @@
+{
+ "code": "fecu1",
+ "class": 6,
+ "subject": "science",
+ "book": "Curiosity",
+ "book_status": "current",
+ "edition": {
+  "first": 2024,
+  "latest_print": 2026
+ },
+ "chapters": [
+  {
+   "file": "fecu101",
+   "part_no": 1,
+   "chapter_no": 1,
+   "title": "The Wonderful World of Science",
+   "pages": 8,
+   "sections": [
+    {
+     "id": "s1",
+     "heading": "The Wonderful World of Science",
+     "pages": [
+      1,
+      5
+     ],
+     "terms": [
+      "scientific",
+      "method"
+     ]
+    },
+    {
+     "id": "s2",
+     "heading": "Activity 1.1: Let us think and write",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Activity 1.2: Let us think and write",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Activity 1.3: Let us think and write",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "fecu102",
+   "part_no": 2,
+   "chapter_no": 2,
+   "title": "Diversity in the Living World",
+   "pages": 26,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.1",
+     "heading": "Diversity in Plants and Animals Around Us",
+     "pages": [
+      2,
+      6
+     ],
+     "terms": [
+      "create",
+      "record",
+      "biodiversity"
+     ]
+    },
+    {
+     "id": "2.2",
+     "heading": "How to Group Plants and Animals?",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": [
+      "group"
+     ]
+    },
+    {
+     "id": "2.2.1",
+     "heading": "How to group plants?",
+     "pages": [
+      7,
+      12
+     ],
+     "terms": [
+      "trees",
+      "shrubs",
+      "herbs",
+      "climbers",
+      "creepers",
+      "veins",
+      "venation",
+      "reticulate venation",
+      "parallel venation",
+      "taproot",
+      "fibrous roots",
+      "cotyledon"
+     ]
+    },
+    {
+     "id": "2.2.2",
+     "heading": "How to group animals?",
+     "pages": [
+      12,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.3",
+     "heading": "Plants and Animals in Different Surroundings",
+     "pages": [
+      15,
+      21
+     ],
+     "terms": [
+      "rhododendrons",
+      "adaptations",
+      "habitat",
+      "terrestrial",
+      "aquatic",
+      "amphibians"
+     ]
+    },
+    {
+     "id": "s6",
+     "heading": "Keywords",
+     "pages": [
+      21,
+      22
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s7",
+     "heading": "Summary",
+     "pages": [
+      22,
+      23
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s8",
+     "heading": "Let us enhance our learning",
+     "pages": [
+      23,
+      26
+     ],
+     "terms": [
+      "group",
+      "type of seed",
+      "type of root"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "fecu103",
+   "part_no": 3,
+   "chapter_no": 3,
+   "title": "Mindful Eating: A Path to a Healthy Body",
+   "pages": 26,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.1",
+     "heading": "What Do We Eat?",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "compare"
+     ]
+    },
+    {
+     "id": "3.1.1",
+     "heading": "Food in different regions",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": [
+      "cultivation"
+     ]
+    },
+    {
+     "id": "3.1.2",
+     "heading": "How have cooking practices changed over time?",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": [
+      "culinary practices"
+     ]
+    },
+    {
+     "id": "3.2",
+     "heading": "What are the Components of Food?",
+     "pages": [
+      5,
+      14
+     ],
+     "terms": [
+      "nutrients",
+      "carbohydrates",
+      "fat",
+      "energy-giving",
+      "foods",
+      "proteins",
+      "body-building foods",
+      "food",
+      "components",
+      "interpret",
+      "vitamins",
+      "minerals"
+     ]
+    },
+    {
+     "id": "3.3",
+     "heading": "How to Test Different Components of Food?",
+     "pages": [
+      14,
+      14
+     ],
+     "terms": [
+      "starch"
+     ]
+    },
+    {
+     "id": "3.3.1",
+     "heading": "Test for starch",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.3.2",
+     "heading": "Test for fats",
+     "pages": [
+      15,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.3.3",
+     "heading": "Test for proteins",
+     "pages": [
+      15,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.4",
+     "heading": "Balanced Diet",
+     "pages": [
+      17,
+      19
+     ],
+     "terms": [
+      "balanced diet"
+     ]
+    },
+    {
+     "id": "3.5",
+     "heading": "Millets: Nutrition-rich Cereals",
+     "pages": [
+      19,
+      20
+     ],
+     "terms": [
+      "millets"
+     ]
+    },
+    {
+     "id": "3.6",
+     "heading": "Food Miles: From Farm to Our Plate",
+     "pages": [
+      20,
+      21
+     ],
+     "terms": [
+      "food miles"
+     ]
+    },
+    {
+     "id": "s12",
+     "heading": "Summary",
+     "pages": [
+      21,
+      21
+     ],
+     "terms": [
+      "producers"
+     ],
+     "end_matter": true
+    },
+    {
+     "id": "s13",
+     "heading": "Keywords",
+     "pages": [
+      21,
+      22
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s14",
+     "heading": "Let us enhance our learning",
+     "pages": [
+      22,
+      26
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "fecu104",
+   "part_no": 4,
+   "chapter_no": 4,
+   "title": "Exploring Magnets",
+   "pages": 18,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.1",
+     "heading": "Magnetic and Non-magnetic Materials",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": [
+      "magnetic materials",
+      "non-magnetic materials"
+     ]
+    },
+    {
+     "id": "4.2",
+     "heading": "Poles of Magnet",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.3",
+     "heading": "Finding Directions",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.4",
+     "heading": "Attraction and Repulsion between Magnets",
+     "pages": [
+      8,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.5",
+     "heading": "Fun with Magnets",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": [
+      "non-magnetic materials"
+     ]
+    },
+    {
+     "id": "s6",
+     "heading": "Keywords",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s7",
+     "heading": "Let us enhance our learning",
+     "pages": [
+      14,
+      14
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s8",
+     "heading": "Summary",
+     "pages": [
+      14,
+      18
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "fecu105",
+   "part_no": 5,
+   "chapter_no": 5,
+   "title": "Measurement of Length and Motion",
+   "pages": 22,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.1",
+     "heading": "How do we Measure?",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.2",
+     "heading": "Standard Units",
+     "pages": [
+      4,
+      6
+     ],
+     "terms": [
+      "metre",
+      "centimetre",
+      "millimetre",
+      "kilometre"
+     ]
+    },
+    {
+     "id": "5.3",
+     "heading": "Correct Way of Measuring Length",
+     "pages": [
+      6,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.4",
+     "heading": "Measuring the length of a curved line",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.5",
+     "heading": "Describing Position",
+     "pages": [
+      9,
+      12
+     ],
+     "terms": [
+      "distance",
+      "reference point"
+     ]
+    },
+    {
+     "id": "5.6",
+     "heading": "Moving Things",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": [
+      "justification",
+      "motion"
+     ]
+    },
+    {
+     "id": "5.7",
+     "heading": "Types of Motion",
+     "pages": [
+      13,
+      18
+     ],
+     "terms": [
+      "circular motion",
+      "linear",
+      "motion",
+      "oscillatory motion"
+     ]
+    },
+    {
+     "id": "s8",
+     "heading": "Summary",
+     "pages": [
+      18,
+      19
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s9",
+     "heading": "Let us enhance our learning",
+     "pages": [
+      19,
+      22
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "fecu106",
+   "part_no": 6,
+   "chapter_no": 6,
+   "title": "Materials Around Us",
+   "pages": 22,
+   "sections": [
+    {
+     "id": "6.1",
+     "heading": "Observing Objects Around Us",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.2",
+     "heading": "How to Group Materials?",
+     "pages": [
+      3,
+      6
+     ],
+     "terms": [
+      "classification",
+      "record"
+     ]
+    },
+    {
+     "id": "6.3",
+     "heading": "What are the different Properties of Materials?",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.3.1",
+     "heading": "\u0007Observe and identify appearance of materials",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": [
+      "lustrous",
+      "non-lustrous"
+     ]
+    },
+    {
+     "id": "6.3.2",
+     "heading": "Which materials are hard?",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": [
+      "soft",
+      "hard"
+     ]
+    },
+    {
+     "id": "6.3.3",
+     "heading": "Explore materials through which one can see or cannot see",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": [
+      "transparent",
+      "opaque",
+      "translucent"
+     ]
+    },
+    {
+     "id": "6.3.4",
+     "heading": "What is soluble in water; what is not?",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": [
+      "soluble",
+      "insoluble"
+     ]
+    },
+    {
+     "id": "6.3.5",
+     "heading": "How heavy or light?",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": [
+      "mass"
+     ]
+    },
+    {
+     "id": "6.3.6",
+     "heading": "Space and volume",
+     "pages": [
+      13,
+      15
+     ],
+     "terms": [
+      "volume"
+     ]
+    },
+    {
+     "id": "6.4",
+     "heading": "What is Matter?",
+     "pages": [
+      15,
+      16
+     ],
+     "terms": [
+      "matter"
+     ]
+    },
+    {
+     "id": "s11",
+     "heading": "Keywords",
+     "pages": [
+      17,
+      18
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s12",
+     "heading": "Summary",
+     "pages": [
+      18,
+      19
+     ],
+     "terms": [
+      "grid"
+     ],
+     "end_matter": true
+    },
+    {
+     "id": "s13",
+     "heading": "Let us enhance our learning",
+     "pages": [
+      19,
+      22
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "fecu107",
+   "part_no": 7,
+   "chapter_no": 7,
+   "title": "Temperature and its Measurement",
+   "pages": 20,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.1",
+     "heading": "Hot or Cold?",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": [
+      "compare"
+     ]
+    },
+    {
+     "id": "7.2",
+     "heading": "Temperature",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": [
+      "temperature",
+      "thermometer"
+     ]
+    },
+    {
+     "id": "7.3.1",
+     "heading": "Clinical thermometer",
+     "pages": [
+      3,
+      8
+     ],
+     "terms": [
+      "scale",
+      "degree",
+      "kelvin",
+      "record"
+     ]
+    },
+    {
+     "id": "7.3.2",
+     "heading": "Laboratory thermometer",
+     "pages": [
+      8,
+      12
+     ],
+     "terms": [
+      "laboratory thermometer"
+     ]
+    },
+    {
+     "id": "7.3.3",
+     "heading": "Air temperature",
+     "pages": [
+      12,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Keywords",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s7",
+     "heading": "Let us enhance our learning",
+     "pages": [
+      15,
+      20
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "fecu108",
+   "part_no": 8,
+   "chapter_no": 8,
+   "title": "A Journey through States of Water",
+   "pages": 20,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.1",
+     "heading": "Investigating Water’s Disappearing Act",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": [
+      "reason",
+      "water vapour",
+      "evaporation"
+     ]
+    },
+    {
+     "id": "8.2",
+     "heading": "Another Mystery",
+     "pages": [
+      4,
+      8
+     ],
+     "terms": [
+      "record",
+      "condensation"
+     ]
+    },
+    {
+     "id": "8.3",
+     "heading": "What are the different States of Water?",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": [
+      "ice (solid state)",
+      "water (liquid state)"
+     ]
+    },
+    {
+     "id": "8.4",
+     "heading": "How can we change the States of Water?",
+     "pages": [
+      9,
+      11
+     ],
+     "terms": [
+      "melting",
+      "freezing"
+     ]
+    },
+    {
+     "id": "8.5",
+     "heading": "How can Water be Evaporated Faster or Slower?",
+     "pages": [
+      11,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.6",
+     "heading": "Cooling Effect",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": [
+      "humidity"
+     ]
+    },
+    {
+     "id": "8.7",
+     "heading": "How do Clouds give us Rain?",
+     "pages": [
+      15,
+      18
+     ],
+     "terms": [
+      "water cycle"
+     ]
+    },
+    {
+     "id": "s8",
+     "heading": "Keywords",
+     "pages": [
+      18,
+      19
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s9",
+     "heading": "Let us enhance our learning",
+     "pages": [
+      19,
+      20
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "fecu109",
+   "part_no": 9,
+   "chapter_no": 9,
+   "title": "Methods of Separation in Everyday Life",
+   "pages": 20,
+   "sections": [
+    {
+     "id": "s0",
+     "heading": "you learn",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Activity 9.1: Let us explore",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": [
+      "winnowing"
+     ]
+    },
+    {
+     "id": "s2",
+     "heading": "More to know!",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": [
+      "sieving"
+     ]
+    },
+    {
+     "id": "s3",
+     "heading": "More to do!",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Activity 9.2: Let us observe and create",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": [
+      "evaporates"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "More to do!",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Activity 9.3: Let us investigate",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Do you know?",
+     "pages": [
+      7,
+      9
+     ],
+     "terms": [
+      "sedimentation",
+      "decantation",
+      "filtration"
+     ]
+    },
+    {
+     "id": "s8",
+     "heading": "Activity 9.4: Let us experiment",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Do you know? Activity 9.5: Let us design and create",
+     "pages": [
+      10,
+      13
+     ],
+     "terms": [
+      "create",
+      "churning",
+      "magnetic separation"
+     ]
+    },
+    {
+     "id": "s10",
+     "heading": "Activity 9.6: Let us play",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "More to know!",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s12",
+     "heading": "Keywords",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s13",
+     "heading": "Summary",
+     "pages": [
+      15,
+      16
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s14",
+     "heading": "Let us enhance our learning",
+     "pages": [
+      16,
+      18
+     ],
+     "terms": [
+      "column ii"
+     ],
+     "end_matter": true
+    },
+    {
+     "id": "s15",
+     "heading": "Learning further",
+     "pages": [
+      18,
+      20
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "fecu110",
+   "part_no": 10,
+   "chapter_no": 10,
+   "title": "Living Creatures: Exploring their Characteristics",
+   "pages": 24,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.1",
+     "heading": "What Sets the Living Apart from the Non-living?",
+     "pages": [
+      2,
+      6
+     ],
+     "terms": [
+      "surroundings",
+      "movement",
+      "growth",
+      "nutrition",
+      "respiration",
+      "excretion",
+      "stimulus",
+      "response",
+      "respond to stimuli",
+      "reproduction",
+      "dead",
+      "living"
+     ]
+    },
+    {
+     "id": "10.2",
+     "heading": "Essential Conditions for Germination of a Seed",
+     "pages": [
+      6,
+      9
+     ],
+     "terms": [
+      "germination",
+      "predictions",
+      "observations",
+      "water",
+      "air and soil"
+     ]
+    },
+    {
+     "id": "10.3",
+     "heading": "Growth and Movement in Plants",
+     "pages": [
+      9,
+      12
+     ],
+     "terms": [
+      "design",
+      "know",
+      "experiment"
+     ]
+    },
+    {
+     "id": "10.4",
+     "heading": "Life Cycle of a Plant",
+     "pages": [
+      12,
+      14
+     ],
+     "terms": [
+      "life cycle"
+     ]
+    },
+    {
+     "id": "10.5",
+     "heading": "Life Cycle of Animals",
+     "pages": [
+      14,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.5.1",
+     "heading": "Life cycle of a mosquito",
+     "pages": [
+      14,
+      17
+     ],
+     "terms": [
+      "larva",
+      "pupa",
+      "create",
+      "know"
+     ]
+    },
+    {
+     "id": "10.5.2",
+     "heading": "Life cycle of a frog",
+     "pages": [
+      17,
+      20
+     ],
+     "terms": [
+      "spawn",
+      "tadpole",
+      "froglet"
+     ]
+    },
+    {
+     "id": "s8",
+     "heading": "Keywords",
+     "pages": [
+      20,
+      21
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s9",
+     "heading": "Summary",
+     "pages": [
+      21,
+      21
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s10",
+     "heading": "Let us enhance our learning",
+     "pages": [
+      21,
+      24
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "fecu111",
+   "part_no": 11,
+   "chapter_no": 11,
+   "title": "Nature's Treasures",
+   "pages": 24,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.1",
+     "heading": "Air",
+     "pages": [
+      2,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.2",
+     "heading": "Water",
+     "pages": [
+      5,
+      8
+     ],
+     "terms": [
+      "rainwater",
+      "harvesting"
+     ]
+    },
+    {
+     "id": "11.3",
+     "heading": "Energy from the Sun",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.4",
+     "heading": "Forests",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.5",
+     "heading": "Soil, Rocks and Minerals",
+     "pages": [
+      12,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.6",
+     "heading": "Fossil Fuels",
+     "pages": [
+      15,
+      17
+     ],
+     "terms": [
+      "fossil fuels"
+     ]
+    },
+    {
+     "id": "11.7",
+     "heading": "Natural Resources: renewable and non-renewable",
+     "pages": [
+      17,
+      18
+     ],
+     "terms": [
+      "natural resources",
+      "human-made resources",
+      "renewable resources",
+      "non-renewable resources"
+     ]
+    },
+    {
+     "id": "11.8",
+     "heading": "Resources we use",
+     "pages": [
+      18,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Keywords",
+     "pages": [
+      20,
+      21
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s10",
+     "heading": "Let us enhance our learning",
+     "pages": [
+      21,
+      24
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "fecu112",
+   "part_no": 12,
+   "chapter_no": 12,
+   "title": "Beyond Earth",
+   "pages": 24,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.1",
+     "heading": "Stars and Constellations",
+     "pages": [
+      3,
+      6
+     ],
+     "terms": [
+      "pole star"
+     ]
+    },
+    {
+     "id": "12.2",
+     "heading": "Night Sky Watching",
+     "pages": [
+      6,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.3",
+     "heading": "Our Solar System",
+     "pages": [
+      8,
+      17
+     ],
+     "terms": [
+      "revolution",
+      "moons",
+      "smaller",
+      "objects",
+      "including",
+      "asteroids",
+      "solar system"
+     ]
+    },
+    {
+     "id": "12.4",
+     "heading": "The Milky Way Galaxy",
+     "pages": [
+      17,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.5",
+     "heading": "The Universe",
+     "pages": [
+      17,
+      18
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Keywords",
+     "pages": [
+      18,
+      18
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s7",
+     "heading": "Summary",
+     "pages": [
+      18,
+      19
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s8",
+     "heading": "Let us enhance our learning",
+     "pages": [
+      19,
+      24
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  }
+ ]
+}

@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-science-ch07-
 ## What the reel must teach
 In conduction heat travels through a solid from the hot end to the cooler end.
 
+## Where the book teaches it
+Heat Transfer in Nature (gecu1, edition printed 2026): gecu107#7.1 Conduction of Heat (pages 2-4); gecu107#7.3 Radiation (pages 8-10). Match: high.
+
+Book terms to use: record, observed, conduction, good conductors, poor conductors.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

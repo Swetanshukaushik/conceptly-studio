@@ -37,7 +37,7 @@ def plan(packs, tier, db=None):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--class", dest="cls", type=int, help="NCERT class 1 to 10")
-    ap.add_argument("--subject", choices=["science", "maths"])
+    ap.add_argument("--subject", choices=["science", "maths", "physics", "chemistry"])
     ap.add_argument("--chapter", type=int)
     ap.add_argument("--limit", type=int, help="at most this many packs")
     ap.add_argument("--tier", default="FREE", help="studio tier (default FREE)")

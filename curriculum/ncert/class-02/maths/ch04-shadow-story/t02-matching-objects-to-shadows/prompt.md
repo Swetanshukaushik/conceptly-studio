@@ -6,6 +6,13 @@ Reel length 24 s | 3 shots | audience age 6 to 8 | id `ncert-c02-maths-ch04-t02-
 ## What the reel must teach
 Each shadow matches the shape of its object.
 
+## Where the book teaches it
+Shadow Story (bejm1, edition printed 2026): bejm104#s1 (Togalu) (pages 1-8); bejm104#s2 Patterns (pages 9-12). Match: high.
+
+Book terms to use: fun with shadows, hide and seek, catch the corner, origami fun.
+
+Depth: Teach at the level of the Class 2 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 43 words. very short sentences of 4 to 7 words, Indian English, warm and playful, one question to the child.
 
 ## Storyboard

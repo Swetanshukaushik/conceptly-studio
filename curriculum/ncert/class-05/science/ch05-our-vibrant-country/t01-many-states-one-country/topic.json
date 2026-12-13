@@ -8,8 +8,8 @@
   "book_code": "eeev1",
   "chapter_no": 5,
   "chapter_title": "Our Vibrant Country",
-  "chapter_title_source": "public",
-  "topic_source": "authored from the chapter title and the book's themes; check against the printed chapter before sign-off"
+  "chapter_title_source": "book",
+  "topic_source": "authored in our own words, then matched to the NCERT book section(s) in syllabus_context; the section text is served locally at generation time (src/services/ncert_packs.py syllabus_text)"
  },
  "topic": {
   "title": "Many States, One Country",
@@ -192,5 +192,67 @@
   "3. Request the clip length in clip_request_sec and trim to the shot's seconds. Re-roll a shot that drifts from its keyframe rather than editing the prompt.",
   "4. Write the narration with _spec/master_prompt.md (word budget above), render the voice with the studio voice step, then place the shots on the timeline, add overlays and captions, and export 9:16."
  ],
- "existing_reel": null
+ "existing_reel": null,
+ "syllabus_context": {
+  "book": {
+   "code": "eeev1",
+   "file": "eeev105",
+   "chapter_title": "Our Vibrant Country",
+   "edition": 2026
+  },
+  "sections": [
+   {
+    "ref": "eeev105#s22",
+    "heading": "Let us reflect",
+    "pages": [
+     19,
+     21
+    ]
+   },
+   {
+    "ref": "eeev105#s19",
+    "heading": "Activity 7",
+    "pages": [
+     17,
+     17
+    ]
+   }
+  ],
+  "key_terms": [
+   "monument",
+   "group activity"
+  ],
+  "depth": {
+   "class": 5,
+   "age": "8 to 11",
+   "stay_within": "Teach at the level of the Class 5 NCERT book: use its words and examples, and do not bring in ideas from later classes.",
+   "leave_for_later": [
+    {
+     "term": "cultivation",
+     "class": 6
+    },
+    {
+     "term": "ice (solid state)",
+     "class": 6
+    },
+    {
+     "term": "water (liquid state)",
+     "class": 6
+    },
+    {
+     "term": "melting",
+     "class": 6
+    },
+    {
+     "term": "freezing",
+     "class": 6
+    }
+   ]
+  },
+  "match": {
+   "score": 40.88,
+   "confidence": "high"
+  },
+  "key_fact": "India has many states with different languages, foods and dances, yet one nation."
+ }
 }

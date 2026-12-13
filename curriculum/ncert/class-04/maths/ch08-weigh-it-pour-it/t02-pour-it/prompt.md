@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-maths-ch08-t02
 ## What the reel must teach
 Capacity is measured in millilitres and litres.
 
+## Where the book teaches it
+Weigh it, Pour it (demm1, edition printed 2025): demm108#s11 Find how many (pages 10-11). Match: high.
+
+Book terms to use: container, capacity.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

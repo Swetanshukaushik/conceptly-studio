@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-maths-ch14-t0
 ## What the reel must teach
 A triangle can be drawn exactly from three sides or two sides and the angle between them.
 
+## Where the book teaches it
+Constructions and Tilings (gegp2, edition printed 2025): gegp206#6.1 Geometric Constructions (pages 1-20). Match: high.
+
+Book terms to use: eyes, bisection, trefoil arch.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: geometric reasoning (class 9).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-maths-ch12-t0
 ## What the reel must teach
 Parallelograms, rectangles and rhombuses have special sides, angles and diagonals.
 
+## Where the book teaches it
+Quadrilaterals (iemh2, edition printed 2026): iemh204#12.2 Parallelograms (pages 6-10). Match: high.
+
+Book terms to use: converse.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

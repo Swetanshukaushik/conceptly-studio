@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-maths-ch14-t0
 ## What the reel must teach
 Plans and maps represent real space at a smaller scale.
 
+## Where the book teaches it
+Math of Space: Surface Area and Volume (iemh2, edition printed 2026): iemh206#14.1 Cuboids and Cubes (pages 1-3); iemh206#14.6.1 Guesstimates: Did You Ever Wonder? (pages 19-41). Match: high.
+
+Book terms to use: project.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

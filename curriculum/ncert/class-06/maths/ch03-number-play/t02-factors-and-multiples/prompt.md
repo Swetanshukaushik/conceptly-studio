@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c06-maths-ch03-t0
 ## What the reel must teach
 A factor divides a number exactly and a multiple is a number counted in steps of it.
 
+## Where the book teaches it
+Number Play (fegp1, edition printed 2026): fegp103#3.12 Games and Winning Strategies (pages 17-32); fegp103#3.2 Supercells (pages 3-5). Match: high.
+
+Book terms to use: digit, numbers, number play, coloured cells, neighbours.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

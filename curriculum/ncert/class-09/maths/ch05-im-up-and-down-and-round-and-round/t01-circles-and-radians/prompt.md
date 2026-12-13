@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-maths-ch05-t0
 ## What the reel must teach
 A circle's angle at the centre can be measured by the arc length it cuts.
 
+## Where the book teaches it
+I'm Up and Down, and Round and Round (iemh1, edition printed 2026): iemh105#5.8 Concyclicity of Points (pages 20-26); iemh105#5.7.1 Angle subtended by an arc at a point on the circle outside the arc (pages 16-19). Match: high.
+
+Book terms to use: concyclic, cyclic, radius, centre, reflection symmetry.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

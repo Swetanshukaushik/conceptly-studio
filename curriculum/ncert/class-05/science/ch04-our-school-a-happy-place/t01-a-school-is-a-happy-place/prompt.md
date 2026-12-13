@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c05-science-ch04-t
 ## What the reel must teach
 A school is a place where people learn, play and help each other.
 
+## Where the book teaches it
+Our School: A Happy Place (eeev1, edition printed 2026): eeev104#s16 Activity 5 (pages 12-13); eeev104#s24 Let us reflect (pages 17-18). Match: high.
+
+Depth: Teach at the level of the Class 5 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

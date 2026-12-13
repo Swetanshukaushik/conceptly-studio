@@ -6,6 +6,11 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-science-ch12-
 ## What the reel must teach
 Scientists classify living things by shared features.
 
+## Where the book teaches it
+Patterns in Life: Diversity and Classification (iesc1, edition printed 2026): iesc112#12.3 How to Classify Organisms? (pages 3-4); iesc112#12.3.1 Some criteria to classify living organisms (pages 4-5). Match: high.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

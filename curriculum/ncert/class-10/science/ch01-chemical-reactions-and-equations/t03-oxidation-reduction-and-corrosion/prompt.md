@@ -6,6 +6,11 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-science-ch01-
 ## What the reel must teach
 Oxidation adds oxygen or removes hydrogen, and corrosion and rancidity are everyday oxidations.
 
+## Where the book teaches it
+Chemical Reactions and Equations (jesc1, edition printed 2026): jesc101#1.2.5 Oxidation and Reduction (pages 12-13); jesc101#1.3.1 Corrosion (pages 13-13). Match: high.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

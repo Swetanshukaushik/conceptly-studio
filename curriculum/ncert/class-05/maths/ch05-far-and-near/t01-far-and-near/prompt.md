@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c05-maths-ch05-t01
 ## What the reel must teach
 Distances are measured in metres and kilometres, and a kilometre is a thousand metres.
 
+## Where the book teaches it
+Far and Near (eemm1, edition printed 2026): eemm105#s9 Adding and Subtracting Lengths (pages 8-10); eemm105#s11 Let Us Do (pages 10-12). Match: high.
+
+Depth: Teach at the level of the Class 5 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

@@ -6,6 +6,11 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-science-ch06-
 ## What the reel must teach
 Plant hormones such as auxin make stems bend towards light and roots grow down.
 
+## Where the book teaches it
+Control and Coordination (jesc1, edition printed 2026): jesc106#6.2.2 Movement Due to Growth (pages 7-10). Match: high.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

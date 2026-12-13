@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c03-maths-ch01-t01
 ## What the reel must teach
 Counting the letters in names gives numbers we can compare and order.
 
+## Where the book teaches it
+What's in a Name? (cemm1, edition printed 2025): cemm101#s2 (a) Tick ü the longest name(s) and cross  the shortest (pages 4-5); cemm101#s3 Let us Think (pages 5-6). Match: high.
+
+Depth: Teach at the level of the Class 3 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

@@ -8,6 +8,13 @@ Already published as an animated reel: `topic-science6-08-why-a-cold-glass-gets-
 ## What the reel must teach
 Water vapour in the air cools on the cold glass and turns into tiny drops of liquid water, which is condensation.
 
+## Where the book teaches it
+A Journey through States of Water (fecu1, edition printed 2026): fecu108#8.2 Another Mystery (pages 4-8); fecu108#8.4 How can we change the States of Water? (pages 9-11). Match: high.
+
+Book terms to use: record, condensation, melting, freezing.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: confirm (class 8), explain (class 8), demonstrates (class 8), examine (class 7).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

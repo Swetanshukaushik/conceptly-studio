@@ -1,0 +1,11 @@
+{
+ "class": 11,
+ "subject": "maths",
+ "chapter_no": 11,
+ "title": "Introduction to Three Dimensional Geometry",
+ "title_confirmed": true,
+ "topics": [
+  "Coordinates In Three Dimensions",
+  "Distance Between Two Points In Space"
+ ]
+}

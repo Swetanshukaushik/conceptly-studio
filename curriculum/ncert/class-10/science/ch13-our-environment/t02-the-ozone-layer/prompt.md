@@ -6,6 +6,11 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-science-ch13-
 ## What the reel must teach
 The ozone layer shields us from ultraviolet rays, and chemicals called CFCs damage it.
 
+## Where the book teaches it
+Our Environment (jesc1, edition printed 2026): jesc113#13.2.1 Ozone Layer and How it is Getting Depleted (pages 5-6). Match: high.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

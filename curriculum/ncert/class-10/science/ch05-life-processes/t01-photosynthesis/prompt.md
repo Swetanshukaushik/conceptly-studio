@@ -6,6 +6,11 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-science-ch05-
 ## What the reel must teach
 Plants use sunlight, carbon dioxide and water to make glucose and oxygen in chloroplasts.
 
+## Where the book teaches it
+Life Processes (jesc1, edition printed 2026): jesc105#5.2.1 Autotrophic Nutrition (pages 3-6); jesc105#5.3 RESPIRATION (pages 9-13). Match: high.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

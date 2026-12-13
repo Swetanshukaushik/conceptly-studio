@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c03-maths-ch04-t01
 ## What the reel must teach
 Distance and time help us plan a journey, and we can add the distances of parts.
 
+## Where the book teaches it
+Vacation with My Nani Maa (cemm1, edition printed 2025): cemm104#s4 Let us Play (pages 14-15); cemm104#s2 Let us Do (pages 4-6). Match: high.
+
+Book terms to use: total.
+
+Depth: Teach at the level of the Class 3 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

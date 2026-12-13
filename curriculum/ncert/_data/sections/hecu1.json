@@ -1,0 +1,1709 @@
+{
+ "code": "hecu1",
+ "class": 8,
+ "subject": "science",
+ "book": "Curiosity",
+ "book_status": "current",
+ "edition": {
+  "first": 2025,
+  "latest_print": 2026
+ },
+ "chapters": [
+  {
+   "file": "hecu101",
+   "part_no": 1,
+   "chapter_no": 1,
+   "title": "Exploring the Investigative World of Science",
+   "pages": 7,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Probe and ponder",
+     "pages": [
+      1,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Chaitra",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "hecu102",
+   "part_no": 2,
+   "chapter_no": 2,
+   "title": "The Invisible Living World: Beyond Our Naked Eye",
+   "pages": 20,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": [
+      "lens",
+      "organisms"
+     ]
+    },
+    {
+     "id": "2.1",
+     "heading": "What Is a Cell?",
+     "pages": [
+      3,
+      6
+     ],
+     "terms": [
+      "cells",
+      "compare",
+      "cell membrane",
+      "nucleus",
+      "cytoplasm",
+      "cell wall"
+     ]
+    },
+    {
+     "id": "2.1.1",
+     "heading": "Variation in shape and structure of cells",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": [
+      "muscle",
+      "nerve",
+      "neurons"
+     ]
+    },
+    {
+     "id": "2.2",
+     "heading": "What Are the Levels of Organisation in the Body of a Living Organism?",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": [
+      "tissue",
+      "organ",
+      "organ system",
+      "organism",
+      "cell",
+      "multicellular",
+      "organisms"
+     ]
+    },
+    {
+     "id": "2.3",
+     "heading": "What Are Microorganisms?",
+     "pages": [
+      8,
+      11
+     ],
+     "terms": [
+      "microorganisms",
+      "soil",
+      "suspension",
+      "microbes",
+      "observed",
+      "recorded data",
+      "diagram"
+     ]
+    },
+    {
+     "id": "2.4",
+     "heading": "How Are We Connected to Microbes?",
+     "pages": [
+      11,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.4.1",
+     "heading": "Key players in cleaning the environment",
+     "pages": [
+      11,
+      13
+     ],
+     "terms": [
+      "manure",
+      "decomposition"
+     ]
+    },
+    {
+     "id": "2.4.2",
+     "heading": "Microorganisms and food",
+     "pages": [
+      13,
+      15
+     ],
+     "terms": [
+      "fungi",
+      "appearance of milk",
+      "possible",
+      "reason"
+     ]
+    },
+    {
+     "id": "2.4.3",
+     "heading": "Amazing microalgae: tiny helpers in water",
+     "pages": [
+      15,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.5",
+     "heading": "\u0007Why Is Cell Considered to Be a Basic Unit of Life?",
+     "pages": [
+      16,
+      18
+     ],
+     "terms": [
+      "multicellular",
+      "unicellular"
+     ]
+    },
+    {
+     "id": "s10",
+     "heading": "Keep the curiosity alive",
+     "pages": [
+      18,
+      20
+     ],
+     "terms": [
+      "learnings so far"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hecu103",
+   "part_no": 3,
+   "chapter_no": 3,
+   "title": "Health: The Ultimate Treasure",
+   "pages": 18,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.1",
+     "heading": "Health: Is It More Than Not Falling Sick?",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.2",
+     "heading": "How Can We Stay Healthy?",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.2.1",
+     "heading": "Maintain a healthy lifestyle",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.2.2",
+     "heading": "Keep the environment clean",
+     "pages": [
+      4,
+      4
+     ],
+     "terms": [
+      "air quality"
+     ]
+    },
+    {
+     "id": "3.3",
+     "heading": "How Do We Know That We Are Unwell?",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.4",
+     "heading": "Diseases: What Are the Causes and Types?",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": [
+      "pathogens",
+      "non-communicable",
+      "diseases",
+      "communicable diseases"
+     ]
+    },
+    {
+     "id": "3.4.1",
+     "heading": "How are communicable diseases caused and spread?",
+     "pages": [
+      5,
+      8
+     ],
+     "terms": [
+      "vectors",
+      "diseases",
+      "agent",
+      "infection",
+      "symptoms",
+      "preventive",
+      "measures",
+      "parasites"
+     ]
+    },
+    {
+     "id": "3.4.2",
+     "heading": "How are non-communicable diseases caused?",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": [
+      "deficiency diseases",
+      "chronic diseases",
+      "lifestyle-related diseases",
+      "symptoms",
+      "lifestyle change(s)"
+     ]
+    },
+    {
+     "id": "3.5",
+     "heading": "How to Prevent and Control Diseases?",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": [
+      "immunity",
+      "vaccines",
+      "acquired immunity"
+     ]
+    },
+    {
+     "id": "3.5.1",
+     "heading": "Treatment of diseases",
+     "pages": [
+      12,
+      15
+     ],
+     "terms": [
+      "antibiotics",
+      "antibiotic resistance"
+     ]
+    },
+    {
+     "id": "s11",
+     "heading": "Keep the curiosity alive",
+     "pages": [
+      15,
+      18
+     ],
+     "terms": [
+      "no. of dengue",
+      "learnings so far"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hecu104",
+   "part_no": 4,
+   "chapter_no": 4,
+   "title": "Electricity: Magnetic and Heating Effects",
+   "pages": 16,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.1",
+     "heading": "\u0007Does an Electric Current Have a Magnetic Effect?",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": [
+      "magnetic field"
+     ]
+    },
+    {
+     "id": "4.1.1",
+     "heading": "Electromagnets",
+     "pages": [
+      4,
+      7
+     ],
+     "terms": [
+      "electromagnet"
+     ]
+    },
+    {
+     "id": "4.1.2",
+     "heading": "Lifting electromagnets",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.2",
+     "heading": "Does a Current Carrying Wire Get Hot?",
+     "pages": [
+      7,
+      10
+     ],
+     "terms": [
+      "confirm",
+      "heating"
+     ]
+    },
+    {
+     "id": "4.3",
+     "heading": "How Does a Battery Generate Electricity?",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.3.1",
+     "heading": "Voltaic cell",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.3.2",
+     "heading": "Dry cells",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.3.3",
+     "heading": "Rechargeable batteries",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Keep the curiosity alive",
+     "pages": [
+      13,
+      16
+     ],
+     "terms": [
+      "learnings so far"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hecu105",
+   "part_no": 5,
+   "chapter_no": 5,
+   "title": "Exploring Forces",
+   "pages": 18,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.1",
+     "heading": "What Is a Force?",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.2",
+     "heading": "\u0007What Can a Force Do to the Objects on Which It Is Applied?",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": [
+      "action",
+      "effect"
+     ]
+    },
+    {
+     "id": "5.3",
+     "heading": "\u0007Are Forces an Interaction Between Two or More Objects?",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": [
+      "force",
+      "newton"
+     ]
+    },
+    {
+     "id": "5.4.1",
+     "heading": "Contact forces",
+     "pages": [
+      5,
+      8
+     ],
+     "terms": [
+      "contact forces",
+      "muscular force",
+      "force",
+      "friction"
+     ]
+    },
+    {
+     "id": "5.4.2",
+     "heading": "Non-contact forces",
+     "pages": [
+      8,
+      11
+     ],
+     "terms": [
+      "non-contact",
+      "forces",
+      "magnetic force",
+      "static charges",
+      "charged object",
+      "indicate",
+      "electrostatic force",
+      "gravitational force",
+      "force of gravity",
+      "gravity",
+      "vertical motion"
+     ]
+    },
+    {
+     "id": "5.5",
+     "heading": "Weight and Its Measurement",
+     "pages": [
+      11,
+      15
+     ],
+     "terms": [
+      "weight",
+      "newton (n)",
+      "spring balance",
+      "measure",
+      "object",
+      "weight (n)",
+      "upthrust",
+      "buoyant force",
+      "sinks",
+      "floats"
+     ]
+    },
+    {
+     "id": "5.6",
+     "heading": "Floating and Sinking",
+     "pages": [
+      15,
+      16
+     ],
+     "terms": [
+      "understand"
+     ]
+    },
+    {
+     "id": "s8",
+     "heading": "Keep the curiosity alive",
+     "pages": [
+      16,
+      18
+     ],
+     "terms": [
+      "learnings so far"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hecu106",
+   "part_no": 6,
+   "chapter_no": 6,
+   "title": "Pressure, Winds, Storms, and Cyclones",
+   "pages": 18,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.1",
+     "heading": "Pressure",
+     "pages": [
+      2,
+      6
+     ],
+     "terms": [
+      "area",
+      "pressure",
+      "si unit",
+      "narrow straps",
+      "smaller",
+      "broad straps",
+      "larger",
+      "force",
+      "newton",
+      "pascal",
+      "record",
+      "explain"
+     ]
+    },
+    {
+     "id": "6.2",
+     "heading": "Pressure Exerted by Air",
+     "pages": [
+      6,
+      8
+     ],
+     "terms": [
+      "atmosphere",
+      "atmospheric pressure"
+     ]
+    },
+    {
+     "id": "6.3",
+     "heading": "Formation of Wind",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.4",
+     "heading": "\u0007High-Speed Winds Result in Lowering of Air Pressure",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.5",
+     "heading": "Storms, Thunderstorms, and Lightning",
+     "pages": [
+      11,
+      13
+     ],
+     "terms": [
+      "storm",
+      "lightning",
+      "thunder",
+      "thunderstorm"
+     ]
+    },
+    {
+     "id": "6.6",
+     "heading": "Cyclone",
+     "pages": [
+      13,
+      15
+     ],
+     "terms": [
+      "cyclones",
+      "cyclone",
+      "eye"
+     ]
+    },
+    {
+     "id": "s7",
+     "heading": "Keep the curiosity alive",
+     "pages": [
+      15,
+      18
+     ],
+     "terms": [
+      "learnings so far"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hecu107",
+   "part_no": 7,
+   "chapter_no": 7,
+   "title": "Particulate Nature of Matter",
+   "pages": 18,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.1",
+     "heading": "What Is Matter Composed of?",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": [
+      "constituent particle",
+      "interparticle spaces"
+     ]
+    },
+    {
+     "id": "7.2",
+     "heading": "What Decides Different States of Matter?",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": [
+      "interparticle attractions"
+     ]
+    },
+    {
+     "id": "7.2.1",
+     "heading": "Solid state",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": [
+      "melting point",
+      "solids",
+      "definite shape",
+      "volume"
+     ]
+    },
+    {
+     "id": "7.2.2",
+     "heading": "Liquid state",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": [
+      "liquids",
+      "definite volume",
+      "compare",
+      "boiling",
+      "point"
+     ]
+    },
+    {
+     "id": "7.2.3",
+     "heading": "Gaseous state",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": [
+      "classify",
+      "fluids"
+     ]
+    },
+    {
+     "id": "7.3",
+     "heading": "\u0007How Does the Interparticle Spacing Differ in the Three States of Matter?",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": [
+      "perform"
+     ]
+    },
+    {
+     "id": "7.4",
+     "heading": "\u0007How Particles Move in Different States of Matter?",
+     "pages": [
+      12,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Keep the curiosity alive",
+     "pages": [
+      16,
+      18
+     ],
+     "terms": [
+      "learnings so far"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hecu108",
+   "part_no": 8,
+   "chapter_no": 8,
+   "title": "Nature of Matter: Elements, Compounds, and Mixtures",
+   "pages": 18,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "matter"
+     ]
+    },
+    {
+     "id": "8.1",
+     "heading": "What Are Mixtures?",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": [
+      "mixture",
+      "components",
+      "non-uniform",
+      "uniform"
+     ]
+    },
+    {
+     "id": "8.1.1",
+     "heading": "Is air a mixture?",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": [
+      "confirm",
+      "explain",
+      "demonstrates",
+      "examine"
+     ]
+    },
+    {
+     "id": "8.1.2",
+     "heading": "Types of mixtures",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": [
+      "non-uniform"
+     ]
+    },
+    {
+     "id": "8.2",
+     "heading": "What Are Pure Substances?",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": [
+      "pure",
+      "impure",
+      "substance"
+     ]
+    },
+    {
+     "id": "8.3",
+     "heading": "What Are the Types of Pure Substances?",
+     "pages": [
+      6,
+      8
+     ],
+     "terms": [
+      "perform"
+     ]
+    },
+    {
+     "id": "8.3.1",
+     "heading": "Elements",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": [
+      "elements",
+      "metals",
+      "non-metals",
+      "metalloids"
+     ]
+    },
+    {
+     "id": "8.3.2",
+     "heading": "Compounds",
+     "pages": [
+      9,
+      14
+     ],
+     "terms": [
+      "compounds",
+      "record",
+      "experiment",
+      "observations",
+      "categorise"
+     ]
+    },
+    {
+     "id": "8.5",
+     "heading": "What Are Minerals?",
+     "pages": [
+      14,
+      16
+     ],
+     "terms": [
+      "minerals",
+      "elements",
+      "compounds"
+     ]
+    },
+    {
+     "id": "s9",
+     "heading": "Keep the curiosity alive",
+     "pages": [
+      16,
+      18
+     ],
+     "terms": [
+      "learnings so far",
+      "elements",
+      "compounds",
+      "mixtures"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hecu109",
+   "part_no": 9,
+   "chapter_no": 9,
+   "title": "The Amazing World of Solutes, Solvents, and Solutions",
+   "pages": 18,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "uniform",
+      "mixture",
+      "non-uniform",
+      "mixtures"
+     ]
+    },
+    {
+     "id": "9.1",
+     "heading": "What Are Solute, Solvent, and Solution?",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": [
+      "solute",
+      "solvent"
+     ]
+    },
+    {
+     "id": "9.2",
+     "heading": "How Much Solute Can a Fixed Amount of Solvent Dissolve?",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": [
+      "record",
+      "unsaturated",
+      "saturated",
+      "concentration",
+      "dilute solution",
+      "concentrated",
+      "solubility"
+     ]
+    },
+    {
+     "id": "9.2.1",
+     "heading": "How does temperature affect the solubility of a solute?",
+     "pages": [
+      4,
+      6
+     ],
+     "terms": [
+      "measure"
+     ]
+    },
+    {
+     "id": "9.3",
+     "heading": "Solubility of Gases",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.4",
+     "heading": "Why Do Objects Float or Sink in Water?",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": [
+      "float",
+      "sink"
+     ]
+    },
+    {
+     "id": "9.5",
+     "heading": "What Is Density?",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": [
+      "density",
+      "si units",
+      "mass",
+      "volume",
+      "kilogram",
+      "cubic metre",
+      "si unit",
+      "kilogram per cubic",
+      "metre"
+     ]
+    },
+    {
+     "id": "9.5.1",
+     "heading": "Determination of density",
+     "pages": [
+      8,
+      14
+     ],
+     "terms": [
+      "cylinder (ml)",
+      "mass",
+      "balance",
+      "digital weighing balance",
+      "volume",
+      "measuring",
+      "cylinder",
+      "meniscus",
+      "calculate",
+      "object",
+      "initial volume",
+      "final volume"
+     ]
+    },
+    {
+     "id": "9.5.2",
+     "heading": "Effect of temperature on density",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.5.3",
+     "heading": "Effect of pressure on density",
+     "pages": [
+      15,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "Keep the curiosity alive",
+     "pages": [
+      16,
+      18
+     ],
+     "terms": [
+      "learnings so far"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hecu110",
+   "part_no": 10,
+   "chapter_no": 10,
+   "title": "Light: Mirrors and Lenses",
+   "pages": 18,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.1",
+     "heading": "What Are Spherical Mirrors?",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": [
+      "observing",
+      "spherical mirrors",
+      "concave mirror",
+      "convex mirror"
+     ]
+    },
+    {
+     "id": "10.2",
+     "heading": "What Are the Characteristics of Images Formed by Spherical Mirrors?",
+     "pages": [
+      4,
+      6
+     ],
+     "terms": [
+      "enlarged",
+      "diminished"
+     ]
+    },
+    {
+     "id": "10.3",
+     "heading": "What Are the Laws of Reflection?",
+     "pages": [
+      6,
+      11
+     ],
+     "terms": [
+      "angle of incidence",
+      "angle of reflection",
+      "rays",
+      "incident",
+      "ray",
+      "reflected ray",
+      "normal",
+      "measure",
+      "incidence",
+      "converge",
+      "diverge"
+     ]
+    },
+    {
+     "id": "10.4",
+     "heading": "What Is a Lens?",
+     "pages": [
+      11,
+      15
+     ],
+     "terms": [
+      "lens",
+      "convex lens",
+      "concave",
+      "compare",
+      "converging",
+      "diverging lens"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "Keep the curiosity alive",
+     "pages": [
+      15,
+      18
+     ],
+     "terms": [
+      "image",
+      "mirror",
+      "lens/glass type",
+      "column ii",
+      "learnings so far"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hecu111",
+   "part_no": 11,
+   "chapter_no": 11,
+   "title": "Keeping Time with the Skies",
+   "pages": 20,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.1",
+     "heading": "\u0007How Does the Moon’s Appearance Change and Why?",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": [
+      "watch",
+      "understand",
+      "spot",
+      "date",
+      "moon seen",
+      "appearance",
+      "bright portion",
+      "previous day",
+      "moon and sun"
+     ]
+    },
+    {
+     "id": "11.1.1",
+     "heading": "Phases of the Moon",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": [
+      "waning",
+      "full moon",
+      "new moon",
+      "waxing",
+      "phases"
+     ]
+    },
+    {
+     "id": "11.1.2",
+     "heading": "Locating the Moon",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.1.3",
+     "heading": "Making sense of our observations",
+     "pages": [
+      5,
+      9
+     ],
+     "terms": [
+      "gibbous phase",
+      "crescent phase"
+     ]
+    },
+    {
+     "id": "11.2",
+     "heading": "\u0007How Did Calendars Come into Existence?",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": [
+      "mean solar",
+      "day",
+      "date",
+      "solar year"
+     ]
+    },
+    {
+     "id": "11.2.1",
+     "heading": "Lunar calendars",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": [
+      "lunar",
+      "calendars"
+     ]
+    },
+    {
+     "id": "11.2.2",
+     "heading": "Solar calendars",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": [
+      "solar",
+      "calendars",
+      "leap year"
+     ]
+    },
+    {
+     "id": "11.2.3",
+     "heading": "Luni-solar calendars",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": [
+      "luni-solar calendars"
+     ]
+    },
+    {
+     "id": "11.2.4",
+     "heading": "The Indian National Calendar",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.3",
+     "heading": "\u0007Are Festivals Related to Astronomical Phenomena?",
+     "pages": [
+      14,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.4",
+     "heading": "\u0007Why Do We Launch Artificial Satellites in Space?",
+     "pages": [
+      16,
+      18
+     ],
+     "terms": [
+      "artificial satellites"
+     ]
+    },
+    {
+     "id": "s12",
+     "heading": "Keep the curiosity alive",
+     "pages": [
+      18,
+      20
+     ],
+     "terms": [
+      "phase of moon",
+      "learnings so far",
+      "check",
+      "confirm",
+      "sketch",
+      "label"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hecu112",
+   "part_no": 12,
+   "chapter_no": 12,
+   "title": "How Nature Works in Harmony",
+   "pages": 20,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.1",
+     "heading": "\u0007How Do We Experience and Interpret Our Surroundings?",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": [
+      "record",
+      "pond",
+      "forest",
+      "biotic",
+      "abiotic"
+     ]
+    },
+    {
+     "id": "12.2",
+     "heading": "Who All Live Together in Nature?",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": [
+      "population",
+      "community"
+     ]
+    },
+    {
+     "id": "12.3",
+     "heading": "\u0007Does Every Organism in a Community Matter?",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": [
+      "conducted"
+     ]
+    },
+    {
+     "id": "12.4",
+     "heading": "\u0007What Are the Different Types of Interactions Among Organisms and their Surroundings?",
+     "pages": [
+      6,
+      9
+     ],
+     "terms": [
+      "describe",
+      "relate",
+      "ecosystem",
+      "aquatic",
+      "ecosystems",
+      "terrestrial ecosystems",
+      "human-made ecosystem",
+      "organism",
+      "photosynthesis",
+      "plant products",
+      "animals",
+      "producers"
+     ]
+    },
+    {
+     "id": "12.5",
+     "heading": "Who Eats Whom?",
+     "pages": [
+      9,
+      11
+     ],
+     "terms": [
+      "food chain",
+      "trophic level",
+      "food web"
+     ]
+    },
+    {
+     "id": "12.6",
+     "heading": "What Happens to Waste in Nature?",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": [
+      "decomposition",
+      "decomposers",
+      "saprotrophs"
+     ]
+    },
+    {
+     "id": "12.7",
+     "heading": "How Does One Change Lead to Another?",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": [
+      "environmental issues",
+      "ecological",
+      "damage"
+     ]
+    },
+    {
+     "id": "12.8",
+     "heading": "\u0007How Do Interactions Maintain Balance in Ecosystems?",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": [
+      "mutualism",
+      "commensalism",
+      "parasitism"
+     ]
+    },
+    {
+     "id": "12.9",
+     "heading": "What Are the Benefits of an Ecosystem?",
+     "pages": [
+      14,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.9.1",
+     "heading": "Human-made ecosystems",
+     "pages": [
+      16,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.9.2",
+     "heading": "How do healthy ecosystems serve our farms?",
+     "pages": [
+      16,
+      18
+     ],
+     "terms": [
+      "green revolution",
+      "prepare",
+      "interact",
+      "monoculture"
+     ]
+    },
+    {
+     "id": "s12",
+     "heading": "Keep the curiosity alive",
+     "pages": [
+      18,
+      20
+     ],
+     "terms": [
+      "learnings so far"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hecu113",
+   "part_no": 13,
+   "chapter_no": 13,
+   "title": "Our Home: Earth, a Unique Life Sustaining Planet",
+   "pages": 19,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.1",
+     "heading": "Why Is Earth a Unique Planet?",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.2",
+     "heading": "\u0007What Do the Planets of Our Solar System Look Like?",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": [
+      "planet",
+      "average",
+      "temperature",
+      "atmosphere"
+     ]
+    },
+    {
+     "id": "13.3.1",
+     "heading": "Position of the Earth",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.3.2",
+     "heading": "Size of the Earth",
+     "pages": [
+      6,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.3.3",
+     "heading": "Magnetic field of the Earth",
+     "pages": [
+      8,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.4",
+     "heading": "What Allows Life to Be Sustained on Earth?",
+     "pages": [
+      8,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.4.1",
+     "heading": "Air, water, and sunlight",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.4.2",
+     "heading": "Soil, rocks, and minerals",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.4.3",
+     "heading": "Plants, animals, and microorganisms",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.4.4",
+     "heading": "The importance of balance",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.5",
+     "heading": "What Keeps Life from Disappearing?",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.5.1",
+     "heading": "Asexual reproduction",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.5.2",
+     "heading": "Sexual reproduction",
+     "pages": [
+      12,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.6",
+     "heading": "What Are the Threats to Life on Earth?",
+     "pages": [
+      14,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "s15",
+     "heading": "Keep the curiosity alive",
+     "pages": [
+      17,
+      19
+     ],
+     "terms": [
+      "learnings so far",
+      "curiosity"
+     ],
+     "end_matter": true
+    }
+   ]
+  }
+ ]
+}

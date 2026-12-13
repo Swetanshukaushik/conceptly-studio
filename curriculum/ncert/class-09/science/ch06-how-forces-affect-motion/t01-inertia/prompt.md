@@ -6,6 +6,11 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-science-ch06-
 ## What the reel must teach
 An object stays at rest or moves steadily unless a force acts on it.
 
+## Where the book teaches it
+How Forces Affect Motion (iesc1, edition printed 2026): iesc106#6.3 The Force of Friction: Often (pages 4-7); iesc106#6.4 Newton’s First Law of Motion (pages 7-9). Match: high.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: radius of gyration (class 11), gyration (class 11), flywheel (class 11).
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

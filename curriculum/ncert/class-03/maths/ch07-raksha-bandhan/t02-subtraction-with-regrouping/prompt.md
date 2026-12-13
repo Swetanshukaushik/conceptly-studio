@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c03-maths-ch07-t02
 ## What the reel must teach
 When there are too few ones, we open one ten into ten ones.
 
+## Where the book teaches it
+Raksha Bandhan (cemm1, edition printed 2025): cemm107#s16 Try these (pages 24-25); cemm107#s8 Fun Way of Writing Tables (pages 17-18). Match: high.
+
+Depth: Teach at the level of the Class 3 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

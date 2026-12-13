@@ -1,0 +1,12 @@
+{
+ "class": 11,
+ "subject": "chemistry",
+ "chapter_no": 5,
+ "title": "Thermodynamics",
+ "title_confirmed": true,
+ "topics": [
+  "System, Surroundings And Internal Energy",
+  "Enthalpy Of Reaction",
+  "Spontaneity And Gibbs Energy"
+ ]
+}

@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-science-ch02-
 ## What the reel must teach
 Baking soda, washing soda, bleaching powder and plaster of Paris are useful salts.
 
+## Where the book teaches it
+Acids, Bases and Salts (jesc1, edition printed 2026): jesc102#2.4.3 Chemicals from Common Salt (pages 13-16). Match: high.
+
+Book terms to use: sodium hydroxide, bleaching powder, baking soda, washing soda.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

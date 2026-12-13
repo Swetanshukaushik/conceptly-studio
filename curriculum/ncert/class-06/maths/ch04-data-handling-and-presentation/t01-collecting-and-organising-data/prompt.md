@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c06-maths-ch04-t0
 ## What the reel must teach
 Data collected in a table can be counted using tally marks.
 
+## Where the book teaches it
+Data Handling and Presentation (fegp1, edition printed 2026): fegp104#4.1 Collecting and Organising Data (pages 1-6). Match: high.
+
+Book terms to use: frequencies, tree, no. of trees, letter.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: measure (class 7), individual project (class 7), small-group project (class 7), data visualisation (class 7), clustered column graph (class 7), double column graph (class 7).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

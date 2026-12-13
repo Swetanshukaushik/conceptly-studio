@@ -6,6 +6,11 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-maths-ch12-t0
 ## What the reel must teach
 A solid made of several shapes has a surface area and a volume found by adding parts.
 
+## Where the book teaches it
+Surface Areas and Volumes (jemh1, edition printed 2025): jemh112#12.3 Volume of a Combination of Solids (pages 7-9); jemh112#12.2 Surface Area of a Combination of Solids (pages 2-6). Match: high.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

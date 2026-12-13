@@ -6,6 +6,13 @@ Reel length 24 s | 3 shots | audience age 6 to 8 | id `ncert-c02-maths-ch02-t01-
 ## What the reel must teach
 Everyday things have shapes like circle, square, triangle and rectangle.
 
+## Where the book teaches it
+Shapes Around Us (bejm1, edition printed 2026): bejm102#0 Introduction (pages 1-7). Match: high.
+
+Book terms to use: instruments, classmates, heena and atif.
+
+Depth: Teach at the level of the Class 2 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 43 words. very short sentences of 4 to 7 words, Indian English, warm and playful, one question to the child.
 
 ## Storyboard

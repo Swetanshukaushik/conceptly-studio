@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-maths-ch03-t0
 ## What the reel must teach
 Some numbers like the square root of two cannot be written as a fraction and are irrational.
 
+## Where the book teaches it
+The World of Numbers (iemh1, edition printed 2026): iemh103#3.7 Conclusion: The Never-Ending Journey (pages 22-27); iemh103#3.5 Irrational Numbers (pages 13-13). Match: high.
+
+Book terms to use: imaginary numbers, rational numbers, real number line, natural, numbers, irrational numbers.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

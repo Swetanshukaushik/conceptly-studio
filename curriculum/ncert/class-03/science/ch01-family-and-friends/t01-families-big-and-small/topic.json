@@ -8,8 +8,8 @@
   "book_code": "ceev1",
   "chapter_no": 1,
   "chapter_title": "Family and Friends",
-  "chapter_title_source": "public",
-  "topic_source": "authored from the chapter title and the book's themes; check against the printed chapter before sign-off"
+  "chapter_title_source": "book",
+  "topic_source": "authored in our own words, then matched to the NCERT book section(s) in syllabus_context; the section text is served locally at generation time (src/services/ncert_packs.py syllabus_text)"
  },
  "topic": {
   "title": "Families Big And Small",
@@ -192,5 +192,46 @@
   "3. Request the clip length in clip_request_sec and trim to the shot's seconds. Re-roll a shot that drifts from its keyframe rather than editing the prompt.",
   "4. Write the narration with _spec/master_prompt.md (word budget above), render the voice with the studio voice step, then place the shots on the timeline, add overlays and captions, and export 9:16."
  ],
- "existing_reel": null
+ "existing_reel": null,
+ "syllabus_context": {
+  "book": {
+   "code": "ceev1",
+   "file": "ceev101",
+   "chapter_title": "Family and Friends",
+   "edition": 2026
+  },
+  "sections": [
+   {
+    "ref": "ceev101#s6",
+    "heading": "Types of Families",
+    "pages": [
+     7,
+     9
+    ]
+   },
+   {
+    "ref": "ceev101#s7",
+    "heading": "Helping Each Other",
+    "pages": [
+     9,
+     16
+    ]
+   }
+  ],
+  "key_terms": [
+   "relative",
+   "related"
+  ],
+  "depth": {
+   "class": 3,
+   "age": "8 to 11",
+   "stay_within": "Teach at the level of the Class 3 NCERT book: use its words and examples, and do not bring in ideas from later classes.",
+   "leave_for_later": []
+  },
+  "match": {
+   "score": 111.06,
+   "confidence": "high"
+  },
+  "key_fact": "A family is the people who live together and care for one another, and families can be small or big."
+ }
 }

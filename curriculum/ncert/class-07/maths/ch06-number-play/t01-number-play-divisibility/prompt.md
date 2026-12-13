@@ -6,6 +6,11 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-maths-ch06-t0
 ## What the reel must teach
 Digit patterns tell if a number is divisible by 2, 3, 5 or 9.
 
+## Where the book teaches it
+Number Play (gegp1, edition printed 2026): gegp106#6.1 Numbers Tell us Things (pages 1-3); gegp106#6.5 Digits in Disguise (pages 16-19). Match: high.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: cube (class 8), perfect cubes (class 8), taxicab numbers (class 8).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

@@ -6,6 +6,11 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-science-ch03-
 ## What the reel must teach
 Rusting damages iron, and alloys such as steel and brass improve properties.
 
+## Where the book teaches it
+Metals and Non-metals (jesc1, edition printed 2026): jesc103#3.5.1 Prevention of Corrosion (pages 18-19); jesc103#3.5 CORROSION (pages 17-18). Match: high.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

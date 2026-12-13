@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-maths-ch13-t0
 ## What the reel must teach
 An equation with two variables has many solutions, which together make a straight line.
 
+## Where the book teaches it
+Two Variables, One Line (iemh2, edition printed 2026): iemh205#13.2.2 Geometric Visualisation of Solutions (pages 4-9); iemh205#13.6 Graphical Method for Solving A Pair of Linear (pages 28-32). Match: high.
+
+Book terms to use: unique solution.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: verify (class 10).
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

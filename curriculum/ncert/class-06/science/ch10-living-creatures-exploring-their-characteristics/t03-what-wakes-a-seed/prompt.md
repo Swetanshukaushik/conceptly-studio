@@ -8,6 +8,13 @@ Already published as an animated reel: `topic-science6-10-what-wakes-a-seed` (se
 ## What the reel must teach
 A seed needs water, air and the right warmth to germinate, then its root grows down and its shoot grows up.
 
+## Where the book teaches it
+Living Creatures: Exploring their Characteristics (fecu1, edition printed 2026): fecu110#10.3 Growth and Movement in Plants (pages 9-12); fecu110#10.2 Essential Conditions for Germination of a Seed (pages 6-9). Match: high.
+
+Book terms to use: design, know, experiment, germination, predictions, water.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: apical meristems (class 9), lateral meristem (class 9).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

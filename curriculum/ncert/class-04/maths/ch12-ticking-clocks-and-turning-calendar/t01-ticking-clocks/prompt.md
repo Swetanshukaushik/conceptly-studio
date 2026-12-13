@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-maths-ch12-t01
 ## What the reel must teach
 A clock shows hours and minutes with its two hands, and the time can be read in am and pm.
 
+## Where the book teaches it
+Ticking Clocks and Turning Calendar (demm1, edition printed 2025): demm112#s3 Let Us Do (pages 7-9); demm112#s2 Let Us Explore (pages 3-7). Match: high.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

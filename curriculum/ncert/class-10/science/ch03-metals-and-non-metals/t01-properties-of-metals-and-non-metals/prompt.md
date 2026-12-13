@@ -6,6 +6,11 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-science-ch03-
 ## What the reel must teach
 Metals are lustrous, malleable, ductile and conduct electricity, while non-metals are dull and brittle.
 
+## Where the book teaches it
+Metals and Non-metals (jesc1, edition printed 2026): jesc103#3.1.1 Metals (pages 1-3); jesc103#3.1.2 Non-metals (pages 3-4). Match: high.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: periodic table (class 11), blocks (class 11), semi-metals (class 11).
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

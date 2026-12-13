@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c03-science-ch06-t
 ## What the reel must teach
 Living things need food, water, air and a safe place to live.
 
+## Where the book teaches it
+Living in Harmony (ceev1, edition printed 2026): ceev106#s2 We Need Each Other (pages 6-8); ceev106#s1 The Mango Tree (pages 4-6). Match: high.
+
+Depth: Teach at the level of the Class 3 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: surroundings (class 6), movement (class 5), growth (class 6), nutrition (class 6), respiration (class 6), excretion (class 6).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

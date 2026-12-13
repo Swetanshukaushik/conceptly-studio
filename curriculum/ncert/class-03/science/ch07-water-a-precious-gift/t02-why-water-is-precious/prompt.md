@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c03-science-ch07-t
 ## What the reel must teach
 Every living thing needs water, and clean water is limited.
 
+## Where the book teaches it
+Water: A Precious Gift (ceev1, edition printed 2026): ceev107#s5 Take action (pages 13-16); ceev107#s3 Storing Water (pages 9-13). Match: high.
+
+Book terms to use: b.	 draw, c.	 discuss.
+
+Depth: Teach at the level of the Class 3 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: rainwater (class 6), harvesting (class 6).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

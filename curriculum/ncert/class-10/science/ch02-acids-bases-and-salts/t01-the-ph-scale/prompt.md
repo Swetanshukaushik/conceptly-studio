@@ -6,6 +6,11 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-science-ch02-
 ## What the reel must teach
 The pH scale measures how acidic or basic a solution is, with 7 neutral.
 
+## Where the book teaches it
+Acids, Bases and Salts (jesc1, edition printed 2026): jesc102#0 Introduction (pages 1-2); jesc102#2.3 HOW STRONG ARE ACID OR BASE SOLUTIONS? (pages 9-10). Match: high.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

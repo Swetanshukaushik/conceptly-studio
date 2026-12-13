@@ -1,0 +1,2298 @@
+{
+ "code": "iesc1",
+ "class": 9,
+ "subject": "science",
+ "book": "Exploration",
+ "book_status": "current",
+ "edition": {
+  "first": 2026,
+  "latest_print": 2026
+ },
+ "chapters": [
+  {
+   "file": "iesc101",
+   "part_no": 1,
+   "chapter_no": 1,
+   "title": "Exploration: Entering the World of Secondary Science",
+   "pages": 7,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "exploration"
+     ]
+    },
+    {
+     "id": "s1",
+     "heading": "Activity 1.1: Let us model",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": [
+      "symbols"
+     ]
+    },
+    {
+     "id": "s2",
+     "heading": "Meet a Scientist",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Ready to Go Beyond",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Threads of Curiosity",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": [
+      "law",
+      "theory",
+      "principles",
+      "predictions"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "Pause and Ponder",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Threads of Curiosity",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Ready to Go Beyond",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Pause and Ponder",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Pause and Ponder",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "Ready to Go Beyond",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "iesc102",
+   "part_no": 2,
+   "chapter_no": 2,
+   "title": "Cell: The Building Block of Life",
+   "pages": 20,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "thermophiles"
+     ]
+    },
+    {
+     "id": "2.1",
+     "heading": "How to Study Cells?",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": [
+      "limit of resolution",
+      "magnification"
+     ]
+    },
+    {
+     "id": "2.2",
+     "heading": "Structure of a Cell",
+     "pages": [
+      4,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.2.1",
+     "heading": "Cell membrane — The universal feature of a cell",
+     "pages": [
+      4,
+      6
+     ],
+     "terms": [
+      "plasma",
+      "membrane",
+      "osmosis",
+      "diffusion",
+      "fluid-mosaic model",
+      "fluid",
+      "mosaic"
+     ]
+    },
+    {
+     "id": "2.2.2",
+     "heading": "Cell wall — The outer covering of cells",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": [
+      "cell wall"
+     ]
+    },
+    {
+     "id": "2.3",
+     "heading": "\u0007The Cell Interior — A Coordinated Working System",
+     "pages": [
+      7,
+      9
+     ],
+     "terms": [
+      "organelles",
+      "prokaryotic cells",
+      "eukaryotic cells"
+     ]
+    },
+    {
+     "id": "2.3.1",
+     "heading": "Why do eukaryotic cells need these organelles?",
+     "pages": [
+      9,
+      13
+     ],
+     "terms": [
+      "nucleoid",
+      "lysosomes",
+      "outer membrane",
+      "inner membrane",
+      "cristae",
+      "plastids",
+      "chlorophyll",
+      "stroma",
+      "leucoplasts",
+      "large central vacuole",
+      "cell sap"
+     ]
+    },
+    {
+     "id": "2.4",
+     "heading": "How do Normal Cells Grow and Divide?",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": [
+      "cell division",
+      "cell cycle"
+     ]
+    },
+    {
+     "id": "2.4.1",
+     "heading": "Cell division",
+     "pages": [
+      14,
+      16
+     ],
+     "terms": [
+      "ovaries",
+      "mitosis and meiosis",
+      "testes",
+      "anthers"
+     ]
+    },
+    {
+     "id": "2.5",
+     "heading": "Cell Theory — The Unifying Principle of Biology",
+     "pages": [
+      16,
+      16
+     ],
+     "terms": [
+      "cell theory"
+     ]
+    },
+    {
+     "id": "2.5.1",
+     "heading": "Do cells grow and reproduce forever?",
+     "pages": [
+      16,
+      20
+     ],
+     "terms": [
+      "contact inhibition",
+      "tumours"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "iesc103",
+   "part_no": 3,
+   "chapter_no": 3,
+   "title": "Tissues in Action",
+   "pages": 20,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "tissue",
+      "organs",
+      "organ systems",
+      "organism"
+     ]
+    },
+    {
+     "id": "3.1",
+     "heading": "Why are Plant and Animal Tissues Different?",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.2",
+     "heading": "Tissues for Growth in Plants",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": [
+      "length",
+      "girth"
+     ]
+    },
+    {
+     "id": "3.2.1",
+     "heading": "Apical meristem — How do plants grow in length?",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": [
+      "apical meristems"
+     ]
+    },
+    {
+     "id": "3.2.2",
+     "heading": "Lateral meristem — How do plants grow in girth?",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": [
+      "lateral meristem"
+     ]
+    },
+    {
+     "id": "3.2.3",
+     "heading": "Intercalary meristem — How do plants grow after being cut?",
+     "pages": [
+      4,
+      4
+     ],
+     "terms": [
+      "internode",
+      "intercalary meristems",
+      "permanent",
+      "tissues",
+      "differentiation"
+     ]
+    },
+    {
+     "id": "3.2.4",
+     "heading": "Permanent tissues",
+     "pages": [
+      4,
+      7
+     ],
+     "terms": [
+      "permanent tissues",
+      "epidermis",
+      "cuticle",
+      "stomata",
+      "xylem",
+      "phloem",
+      "complex permanent",
+      "tissues",
+      "sieve tubes",
+      "companion cells",
+      "tissue systems",
+      "dermal tissue system"
+     ]
+    },
+    {
+     "id": "3.3",
+     "heading": "Animal Tissues",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.3.1",
+     "heading": "Epithelial tissues — Structure and functions",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.3.2",
+     "heading": "How are various parts connected in our body?",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": [
+      "connective tissue",
+      "compare"
+     ]
+    },
+    {
+     "id": "3.3.3",
+     "heading": "Can we control movement in our body?",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": [
+      "voluntary movements",
+      "muscle fibres",
+      "involuntary movements",
+      "smooth muscles",
+      "cardiac muscles"
+     ]
+    },
+    {
+     "id": "3.3.4",
+     "heading": "How does the body sense, communicate and respond?",
+     "pages": [
+      11,
+      11
+     ],
+     "terms": [
+      "nervous tissue",
+      "neurons",
+      "dendrites",
+      "axon"
+     ]
+    },
+    {
+     "id": "3.4",
+     "heading": "The Musculoskeletal System",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": [
+      "musculoskeletal system",
+      "tendons"
+     ]
+    },
+    {
+     "id": "3.4.1",
+     "heading": "The musculoskeletal system in action",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.5.1",
+     "heading": "Ball and socket joint",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.5.2",
+     "heading": "Hinge joint",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": [
+      "hinge joint"
+     ]
+    },
+    {
+     "id": "3.5.3",
+     "heading": "Pivot joint",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": [
+      "pivot joint"
+     ]
+    },
+    {
+     "id": "3.5.4",
+     "heading": "Fixed joints",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": [
+      "fixed joints"
+     ]
+    },
+    {
+     "id": "3.6",
+     "heading": "Skeletal System",
+     "pages": [
+      14,
+      20
+     ],
+     "terms": [
+      "backbone",
+      "vertebral column",
+      "vertebrae"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "iesc104",
+   "part_no": 4,
+   "chapter_no": 4,
+   "title": "Describing Motion Around Us",
+   "pages": 24,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.1",
+     "heading": "Motion in a Straight Line",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.1.1",
+     "heading": "Describing position",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": [
+      "reference point",
+      "origin"
+     ]
+    },
+    {
+     "id": "4.1.2",
+     "heading": "Distance travelled and displacement",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": [
+      "distance travelled",
+      "displacement",
+      "magnitude",
+      "si unit",
+      "metre (m)"
+     ]
+    },
+    {
+     "id": "4.1.3",
+     "heading": "Average speed and average velocity",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": [
+      "average velocity",
+      "average speed",
+      "metre per second",
+      "rate of change"
+     ]
+    },
+    {
+     "id": "4.1.4",
+     "heading": "Average acceleration",
+     "pages": [
+      7,
+      9
+     ],
+     "terms": [
+      "average acceleration"
+     ]
+    },
+    {
+     "id": "4.2",
+     "heading": "Graphical Representation of Motion",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.2.1",
+     "heading": "Plotting graph",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": [
+      "determine",
+      "interpret"
+     ]
+    },
+    {
+     "id": "4.2.2",
+     "heading": "Position-time graphs",
+     "pages": [
+      12,
+      14
+     ],
+     "terms": [
+      "nature of motion"
+     ]
+    },
+    {
+     "id": "4.2.3",
+     "heading": "Velocity-time graphs",
+     "pages": [
+      14,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.3",
+     "heading": "Kinematic Equations for Motion in a Straight Line with Constant Acceleration",
+     "pages": [
+      16,
+      19
+     ],
+     "terms": [
+      "kinematic equations"
+     ]
+    },
+    {
+     "id": "4.4",
+     "heading": "Motion in a Plane",
+     "pages": [
+      19,
+      19
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.4.1",
+     "heading": "Uniform circular motion",
+     "pages": [
+      19,
+      24
+     ],
+     "terms": [
+      "uniform circular motion"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "iesc105",
+   "part_no": 5,
+   "chapter_no": 5,
+   "title": "Exploring Mixtures and their Separation",
+   "pages": 22,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.1",
+     "heading": "How Can We Classify Mixtures?",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": [
+      "mixture",
+      "homogeneous",
+      "heterogeneous"
+     ]
+    },
+    {
+     "id": "5.2",
+     "heading": "Solutions",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": [
+      "solute",
+      "solvent"
+     ]
+    },
+    {
+     "id": "5.2.1",
+     "heading": "Concentration of a solution",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": [
+      "concentration"
+     ]
+    },
+    {
+     "id": "5.2.2",
+     "heading": "How do we express concentration?",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.2.3",
+     "heading": "Solubility of substances",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": [
+      "solubility",
+      "saturated",
+      "solubility curve"
+     ]
+    },
+    {
+     "id": "5.3.1",
+     "heading": "Crystallization",
+     "pages": [
+      6,
+      9
+     ],
+     "terms": [
+      "crystal",
+      "crystallization"
+     ]
+    },
+    {
+     "id": "5.3.2",
+     "heading": "Distillation",
+     "pages": [
+      9,
+      11
+     ],
+     "terms": [
+      "distillation"
+     ]
+    },
+    {
+     "id": "5.3.3",
+     "heading": "Paper Chromatography",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": [
+      "paper chromatography"
+     ]
+    },
+    {
+     "id": "5.4.1",
+     "heading": "Separation of two immiscible liquids",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": [
+      "immiscible"
+     ]
+    },
+    {
+     "id": "5.4.2",
+     "heading": "Sublimation",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": [
+      "sublimation",
+      "deposition",
+      "alloy"
+     ]
+    },
+    {
+     "id": "5.4.3",
+     "heading": "Suspensions",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": [
+      "suspensions",
+      "centrifugation",
+      "coagulation",
+      "coagulant"
+     ]
+    },
+    {
+     "id": "5.4.4",
+     "heading": "Colloids",
+     "pages": [
+      15,
+      16
+     ],
+     "terms": [
+      "colloid"
+     ]
+    },
+    {
+     "id": "5.5",
+     "heading": "Tyndall Effect",
+     "pages": [
+      16,
+      22
+     ],
+     "terms": [
+      "effect",
+      "dispersed",
+      "phase",
+      "dispersion medium"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "iesc106",
+   "part_no": 6,
+   "chapter_no": 6,
+   "title": "How Forces Affect Motion",
+   "pages": 22,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.1",
+     "heading": "The Concept of Force",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "specified",
+      "force",
+      "direction",
+      "magnitude"
+     ]
+    },
+    {
+     "id": "6.1.1",
+     "heading": "Measuring the magnitude of a force",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": [
+      "measure"
+     ]
+    },
+    {
+     "id": "6.2",
+     "heading": "Balanced and Unbalanced Forces",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": [
+      "balanced",
+      "forces",
+      "net force"
+     ]
+    },
+    {
+     "id": "6.3",
+     "heading": "The Force of Friction: Often",
+     "pages": [
+      4,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.4",
+     "heading": "Newton’s First Law of Motion",
+     "pages": [
+      7,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.5",
+     "heading": "Newton’s Second Law of Motion",
+     "pages": [
+      9,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.6",
+     "heading": "Newton’s Third Law of Motion",
+     "pages": [
+      14,
+      18
+     ],
+     "terms": [
+      "motion"
+     ]
+    },
+    {
+     "id": "6.7",
+     "heading": "Forces Acting on a System of Objects",
+     "pages": [
+      18,
+      22
+     ],
+     "terms": [
+      "system",
+      "internal forces",
+      "external forces",
+      "create"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "iesc107",
+   "part_no": 7,
+   "chapter_no": 7,
+   "title": "Work, Energy, and Simple Machines",
+   "pages": 24,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "define"
+     ]
+    },
+    {
+     "id": "7.1",
+     "heading": "Work Done by a Constant Force",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": [
+      "joule"
+     ]
+    },
+    {
+     "id": "7.1.1",
+     "heading": "When is work done equal to zero?",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.1.2",
+     "heading": "Positive and negative work done",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": [
+      "positive",
+      "negative"
+     ]
+    },
+    {
+     "id": "7.2",
+     "heading": "The Work-Energy Theorem",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": [
+      "energy",
+      "work-energy theorem",
+      "joule (j)"
+     ]
+    },
+    {
+     "id": "7.3",
+     "heading": "Forms of Energy",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.4",
+     "heading": "Mechanical Energy",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.4.1",
+     "heading": "Kinetic energy",
+     "pages": [
+      6,
+      8
+     ],
+     "terms": [
+      "kinetic energy",
+      "joule (j)",
+      "calculate"
+     ]
+    },
+    {
+     "id": "7.4.2",
+     "heading": "Potential energy",
+     "pages": [
+      8,
+      11
+     ],
+     "terms": [
+      "potential energy",
+      "joule (j)"
+     ]
+    },
+    {
+     "id": "7.4.3",
+     "heading": "Conservation of mechanical energy",
+     "pages": [
+      11,
+      14
+     ],
+     "terms": [
+      "mechanical energy",
+      "demonstrates"
+     ]
+    },
+    {
+     "id": "7.5",
+     "heading": "Power",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": [
+      "power",
+      "watt (w)"
+     ]
+    },
+    {
+     "id": "7.6",
+     "heading": "Simple Machines",
+     "pages": [
+      15,
+      15
+     ],
+     "terms": [
+      "simple machines",
+      "effort",
+      "load",
+      "mechanical",
+      "advantage"
+     ]
+    },
+    {
+     "id": "7.6.1",
+     "heading": "Pulley",
+     "pages": [
+      15,
+      16
+     ],
+     "terms": [
+      "pulley"
+     ]
+    },
+    {
+     "id": "7.6.2",
+     "heading": "Inclined plane",
+     "pages": [
+      16,
+      18
+     ],
+     "terms": [
+      "inclined plane"
+     ]
+    },
+    {
+     "id": "7.6.3",
+     "heading": "Lever",
+     "pages": [
+      18,
+      24
+     ],
+     "terms": [
+      "lever",
+      "fulcrum",
+      "load",
+      "effort",
+      "load arm",
+      "measure"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "iesc108",
+   "part_no": 8,
+   "chapter_no": 8,
+   "title": "Journey Inside the Atom",
+   "pages": 22,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "matter",
+      "atoms",
+      "examine"
+     ]
+    },
+    {
+     "id": "8.1",
+     "heading": "Rediscovering the Roots of Atomic Theory",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.2",
+     "heading": "A Short Historical Journey Through Atomic Models",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": [
+      "radiation"
+     ]
+    },
+    {
+     "id": "8.2.1",
+     "heading": "Thomson’s model of an atom",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": [
+      "radioactivity",
+      "electrons"
+     ]
+    },
+    {
+     "id": "8.2.2",
+     "heading": "\u0007Testing Thomson’s model: The gold foil experiment",
+     "pages": [
+      4,
+      7
+     ],
+     "terms": [
+      "scattering",
+      "α-ray scattering experiment",
+      "nucleus",
+      "protons"
+     ]
+    },
+    {
+     "id": "8.2.3",
+     "heading": "Bohr’s model of the atom",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": [
+      "stationary states",
+      "orbits",
+      "shells",
+      "energy levels"
+     ]
+    },
+    {
+     "id": "8.3",
+     "heading": "What Components Contribute to the Mass of an Atom?",
+     "pages": [
+      8,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.3.1",
+     "heading": "Discovery of the Neutron",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": [
+      "neutron"
+     ]
+    },
+    {
+     "id": "8.4",
+     "heading": "Symbols of Elements",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": [
+      "pictorial symbols"
+     ]
+    },
+    {
+     "id": "8.5",
+     "heading": "Atomic Number",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": [
+      "atomic number"
+     ]
+    },
+    {
+     "id": "8.6",
+     "heading": "Mass Number",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": [
+      "mass number",
+      "nucleons",
+      "symbol of element",
+      "atomic number"
+     ]
+    },
+    {
+     "id": "8.7",
+     "heading": "How Are Electrons Distributed in Different Energy Levels?",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.7.1",
+     "heading": "Building up atoms",
+     "pages": [
+      12,
+      14
+     ],
+     "terms": [
+      "electronic configuration"
+     ]
+    },
+    {
+     "id": "8.8",
+     "heading": "Combining Capacity of an Atom: Valency",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": [
+      "combining capacity",
+      "valence shell",
+      "valence",
+      "electrons",
+      "octet",
+      "valency"
+     ]
+    },
+    {
+     "id": "8.9.1",
+     "heading": "Isotopes",
+     "pages": [
+      15,
+      17
+     ],
+     "terms": [
+      "isotopes",
+      "average mass"
+     ]
+    },
+    {
+     "id": "8.9.2",
+     "heading": "Isobars",
+     "pages": [
+      17,
+      22
+     ],
+     "terms": [
+      "atomic model",
+      "correct",
+      "isobars",
+      "discovered",
+      "incorrect"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "iesc109",
+   "part_no": 9,
+   "chapter_no": 9,
+   "title": "Atomic Foundations of Matter",
+   "pages": 22,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      4
+     ],
+     "terms": [
+      "record"
+     ]
+    },
+    {
+     "id": "9.1",
+     "heading": "Law of Conservation of Mass",
+     "pages": [
+      4,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.2",
+     "heading": "Law of Constant Proportions",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": [
+      "joseph louis",
+      "theory"
+     ]
+    },
+    {
+     "id": "9.3",
+     "heading": "Dalton’s Atomic Theory",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": [
+      "molecules"
+     ]
+    },
+    {
+     "id": "9.4",
+     "heading": "How Atoms Combine?",
+     "pages": [
+      8,
+      8
+     ],
+     "terms": [
+      "sharing of electrons",
+      "transfer of electrons",
+      "chemical bond"
+     ]
+    },
+    {
+     "id": "9.4.1",
+     "heading": "Bonding by sharing of electrons — Covalent Bond",
+     "pages": [
+      8,
+      11
+     ],
+     "terms": [
+      "covalent bond",
+      "single bond",
+      "double bond"
+     ]
+    },
+    {
+     "id": "9.4.2",
+     "heading": "Bonding by electron transfer — Ionic bond",
+     "pages": [
+      11,
+      14
+     ],
+     "terms": [
+      "cation",
+      "anion",
+      "ionic bond",
+      "polyatomic ions"
+     ]
+    },
+    {
+     "id": "9.5",
+     "heading": "Writing Chemical Formulae",
+     "pages": [
+      14,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.5.1",
+     "heading": "Writing chemical formulae of covalent compounds",
+     "pages": [
+      14,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.5.2",
+     "heading": "Writing chemical formulae of ionic compounds",
+     "pages": [
+      14,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.6",
+     "heading": "Properties of the Ionic and the Covalent Compounds",
+     "pages": [
+      16,
+      18
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.7",
+     "heading": "Molecular Mass of Covalent Compounds",
+     "pages": [
+      18,
+      18
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.8",
+     "heading": "Formula Unit Mass of Ionic Compounds",
+     "pages": [
+      18,
+      22
+     ],
+     "terms": [
+      "formula unit",
+      "formula unit mass"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "iesc110",
+   "part_no": 10,
+   "chapter_no": 10,
+   "title": "Sound Waves: Characteristics and Applications",
+   "pages": 24,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.1",
+     "heading": "Production of Sound",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": [
+      "vibration"
+     ]
+    },
+    {
+     "id": "10.1.1",
+     "heading": "Tuning fork",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": [
+      "tuning fork"
+     ]
+    },
+    {
+     "id": "10.2",
+     "heading": "Propagation of Sound",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": [
+      "propagate",
+      "medium",
+      "vacuum"
+     ]
+    },
+    {
+     "id": "10.2.1",
+     "heading": "Sound needs a medium to propagate",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.3",
+     "heading": "Sound Waves",
+     "pages": [
+      5,
+      8
+     ],
+     "terms": [
+      "compression",
+      "rarefaction",
+      "sound wave",
+      "longitudinal waves",
+      "mechanical waves"
+     ]
+    },
+    {
+     "id": "10.4",
+     "heading": "Energy of Sound Waves",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.5",
+     "heading": "Graphical Representation of a Sound Wave",
+     "pages": [
+      9,
+      11
+     ],
+     "terms": [
+      "crest",
+      "trough"
+     ]
+    },
+    {
+     "id": "10.6.1",
+     "heading": "Wavelength, frequency and time period",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": [
+      "wavelength",
+      "lambda",
+      "metre",
+      "oscillation",
+      "frequency",
+      "hertz",
+      "time period",
+      "record",
+      "compare",
+      "calculate"
+     ]
+    },
+    {
+     "id": "10.6.2",
+     "heading": "Amplitude and intensity of the sound waves",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": [
+      "amplitude",
+      "intensity"
+     ]
+    },
+    {
+     "id": "10.6.3",
+     "heading": "Speed of Sound",
+     "pages": [
+      13,
+      15
+     ],
+     "terms": [
+      "speed of sound"
+     ]
+    },
+    {
+     "id": "10.6.4",
+     "heading": "Human perception of sound",
+     "pages": [
+      15,
+      17
+     ],
+     "terms": [
+      "pitch",
+      "infrasonic waves",
+      "ultrasonic waves"
+     ]
+    },
+    {
+     "id": "10.7",
+     "heading": "Reflection of Sound",
+     "pages": [
+      17,
+      18
+     ],
+     "terms": [
+      "reflection of sound"
+     ]
+    },
+    {
+     "id": "10.7.1",
+     "heading": "Echo",
+     "pages": [
+      18,
+      18
+     ],
+     "terms": [
+      "echo"
+     ]
+    },
+    {
+     "id": "10.7.2",
+     "heading": "Reverberation",
+     "pages": [
+      18,
+      19
+     ],
+     "terms": [
+      "reverberation"
+     ]
+    },
+    {
+     "id": "10.8",
+     "heading": "\u0007Ultrasonic and Infrasonic Waves, and their Applications",
+     "pages": [
+      19,
+      19
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.8.1",
+     "heading": "Echolocation",
+     "pages": [
+      19,
+      24
+     ],
+     "terms": [
+      "echolocation"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "iesc111",
+   "part_no": 11,
+   "chapter_no": 11,
+   "title": "Reproduction: How Life Continues",
+   "pages": 20,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.1",
+     "heading": "Asexual Reproduction",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.1.1",
+     "heading": "How is vegetative propagation in plants helpful in agriculture?",
+     "pages": [
+      2,
+      5
+     ],
+     "terms": [
+      "record",
+      "bud",
+      "budding",
+      "clones"
+     ]
+    },
+    {
+     "id": "11.2",
+     "heading": "Sexual Reproduction",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.2.1",
+     "heading": "How does meiosis help create variations in sexual reproduction?",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": [
+      "gametes",
+      "sperm",
+      "eggs",
+      "pollen grain",
+      "ovule"
+     ]
+    },
+    {
+     "id": "11.2.2",
+     "heading": "Sexual reproduction in flowering plants",
+     "pages": [
+      7,
+      9
+     ],
+     "terms": [
+      "angiosperms",
+      "sepal",
+      "petals",
+      "pollination"
+     ]
+    },
+    {
+     "id": "11.2.3",
+     "heading": "How does the process of pollination occur in flowers?",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": [
+      "self-pollination",
+      "cross-pollination"
+     ]
+    },
+    {
+     "id": "11.2.4",
+     "heading": "Pollination strategies and reproductive success",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": [
+      "pollinators"
+     ]
+    },
+    {
+     "id": "11.2.5",
+     "heading": "Fertilisation and seed formation",
+     "pages": [
+      9,
+      11
+     ],
+     "terms": [
+      "fertilisation",
+      "zygote"
+     ]
+    },
+    {
+     "id": "11.3",
+     "heading": "Sexual Reproduction in Animals",
+     "pages": [
+      11,
+      11
+     ],
+     "terms": [
+      "external fertilisation",
+      "internal fertilisation"
+     ]
+    },
+    {
+     "id": "11.4",
+     "heading": "Variations in Reproduction in Animals",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.5.1",
+     "heading": "Reproductive maturity",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.5.2",
+     "heading": "What are the parts of the male reproductive system?",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.5.3",
+     "heading": "What are the parts of the female reproductive system?",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": [
+      "cervix"
+     ]
+    },
+    {
+     "id": "11.5.4",
+     "heading": "How are reproductive cells made?",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": [
+      "gametogenesis"
+     ]
+    },
+    {
+     "id": "11.5.5",
+     "heading": "What happens when a sperm meets an egg?",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": [
+      "ovulation"
+     ]
+    },
+    {
+     "id": "11.5.6",
+     "heading": "What happens when an egg is not fertilised?",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": [
+      "menstruation"
+     ]
+    },
+    {
+     "id": "11.5.7",
+     "heading": "Pregnancy and childbirth",
+     "pages": [
+      15,
+      15
+     ],
+     "terms": [
+      "trimesters"
+     ]
+    },
+    {
+     "id": "11.5.8",
+     "heading": "Mother’s health during pregnancy",
+     "pages": [
+      15,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.5.9",
+     "heading": "What does it mean to be sexually mature?",
+     "pages": [
+      16,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.5.10",
+     "heading": "How can unwanted pregnancies and infections be prevented?",
+     "pages": [
+      16,
+      20
+     ],
+     "terms": [
+      "sexually transmitted infections",
+      "abortion"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "iesc112",
+   "part_no": 12,
+   "chapter_no": 12,
+   "title": "Patterns in Life: Diversity and Classification",
+   "pages": 24,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "biodiversity"
+     ]
+    },
+    {
+     "id": "12.1",
+     "heading": "India as a Biodiversity Hotspot",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": [
+      "endemic species"
+     ]
+    },
+    {
+     "id": "12.2",
+     "heading": "\u0007How has the Biodiversity Evolved?",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.3",
+     "heading": "How to Classify Organisms?",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.3.1",
+     "heading": "\u0007Some criteria to classify living organisms",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.4",
+     "heading": "The Need for Classification",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": [
+      "biological classification"
+     ]
+    },
+    {
+     "id": "12.5",
+     "heading": "\u0007Biological Classification Systems Over Time",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": [
+      "animalia"
+     ]
+    },
+    {
+     "id": "12.6",
+     "heading": "Five Kingdom Classification",
+     "pages": [
+      6,
+      8
+     ],
+     "terms": [
+      "compare"
+     ]
+    },
+    {
+     "id": "12.6.1",
+     "heading": "\u0007Kingdom Monera — Unicellular prokaryotes",
+     "pages": [
+      8,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.6.2",
+     "heading": "\u0007Kingdom Protista — Unicellular eukaryotes",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.6.3",
+     "heading": "Kingdom Fungi — Multicellular, heterotrophic eukaryotes with a cell wall",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.6.4",
+     "heading": "Kingdom Plantae — Multicellular, autotrophic eukaryotes with a cell wall",
+     "pages": [
+      10,
+      13
+     ],
+     "terms": [
+      "rhizoids",
+      "differ"
+     ]
+    },
+    {
+     "id": "12.6.5",
+     "heading": "Kingdom Animalia — Multicellular, heterotrophic eukaryotes",
+     "pages": [
+      13,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.7",
+     "heading": "\u0007Adaptations as Outcomes of Structural Change",
+     "pages": [
+      17,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.7.1",
+     "heading": "The hierarchical nature of classification",
+     "pages": [
+      17,
+      18
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.8",
+     "heading": "Scientific Naming — The Binomial System",
+     "pages": [
+      18,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.9",
+     "heading": "Fossils as Evidence",
+     "pages": [
+      20,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.10",
+     "heading": "Biodiversity Under Threat",
+     "pages": [
+      20,
+      24
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "iesc113",
+   "part_no": 13,
+   "chapter_no": 13,
+   "title": "Earth as a System: Energy, Matter, and Life",
+   "pages": 21,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "geosphere",
+      "hydrosphere",
+      "cryosphere",
+      "atmosphere",
+      "biosphere"
+     ]
+    },
+    {
+     "id": "13.1",
+     "heading": "Uneven Heating of the Earth",
+     "pages": [
+      2,
+      5
+     ],
+     "terms": [
+      "electromagnetic (em) waves",
+      "gamma rays",
+      "infrared",
+      "radio waves",
+      "electromagnetic",
+      "spectrum",
+      "insolation",
+      "solar constant"
+     ]
+    },
+    {
+     "id": "13.1.1",
+     "heading": "Interaction of solar radiation on the Earth’s surface",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": [
+      "albedo"
+     ]
+    },
+    {
+     "id": "13.1.2",
+     "heading": "Latitude and Earth’s shape",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.1.3",
+     "heading": "Role of the atmosphere",
+     "pages": [
+      6,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.2",
+     "heading": "Uneven Heating Causes Wind and Ocean Currents",
+     "pages": [
+      8,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.2.1",
+     "heading": "Local winds",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": [
+      "local",
+      "winds",
+      "valley breeze",
+      "mountain breeze"
+     ]
+    },
+    {
+     "id": "13.2.2",
+     "heading": "Planetary winds",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": [
+      "planetary winds"
+     ]
+    },
+    {
+     "id": "13.2.3",
+     "heading": "Ocean currents",
+     "pages": [
+      9,
+      11
+     ],
+     "terms": [
+      "ocean currents",
+      "gyres"
+     ]
+    },
+    {
+     "id": "13.3",
+     "heading": "Biogeochemical Cycles",
+     "pages": [
+      11,
+      11
+     ],
+     "terms": [
+      "biogeochemical",
+      "cycle"
+     ]
+    },
+    {
+     "id": "13.3.1",
+     "heading": "Water cycle",
+     "pages": [
+      11,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.3.2",
+     "heading": "Carbon cycle",
+     "pages": [
+      11,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.3.3",
+     "heading": "Nitrogen cycle",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": [
+      "ammonification",
+      "nitrification",
+      "denitrification",
+      "nitrogen",
+      "cycle"
+     ]
+    },
+    {
+     "id": "13.3.4",
+     "heading": "Oxygen cycle",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.4",
+     "heading": "Human Impact on Earth’s Processes",
+     "pages": [
+      14,
+      21
+     ],
+     "terms": [
+      "eutrophication"
+     ]
+    }
+   ]
+  }
+ ]
+}

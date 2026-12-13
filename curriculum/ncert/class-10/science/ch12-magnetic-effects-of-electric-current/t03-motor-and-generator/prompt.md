@@ -6,6 +6,11 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-science-ch12-
 ## What the reel must teach
 A motor turns electrical energy into motion, and a generator does the reverse by electromagnetic induction.
 
+## Where the book teaches it
+Magnetic Effects of Electric Current (jesc1, edition printed 2026): jesc112#12.3 FORCE ON A CURRENT-CARRYING CONDUCTOR IN A MAGNETIC FIELD (pages 8-10); jesc112#12.2.4 Magnetic Field due to a Current in a Solenoid (pages 7-8). Match: high.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-maths-ch08-t0
 ## What the reel must teach
 Sine, cosine and tangent are ratios of the sides of a right triangle.
 
+## Where the book teaches it
+Introduction to Trigonometry (jemh1, edition printed 2025): jemh108#8.2 Trigonometric Ratios (pages 2-9); jemh108#8.3 Trigonometric Ratios of Some Specific Angles (pages 9-15). Match: high.
+
+Book terms to use: jiva, sine, sinus, trigonometric ratios, ardha-jya, sin, cosine, tangent.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

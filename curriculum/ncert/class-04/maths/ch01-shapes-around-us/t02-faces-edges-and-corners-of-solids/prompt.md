@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-maths-ch01-t02
 ## What the reel must teach
 Solid shapes have flat faces, edges and corners we can count.
 
+## Where the book teaches it
+Shapes Around Us (demm1, edition printed 2025): demm101#s3 Drawing Cubes on a Triangular Dot Paper (pages 8-10); demm101#s0 Craft Prisms Pyramids (pages 3-5). Match: high.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

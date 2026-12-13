@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c03-science-ch09-t
 ## What the reel must teach
 Sleep, play and exercise keep the body strong and the mind happy.
 
+## Where the book teaches it
+Staying Healthy and Happy (ceev1, edition printed 2026): ceev109#s4 Playing safely (pages 9-12); ceev109#s3 Playing outdoors and indoors too (pages 5-9). Match: high.
+
+Book terms to use: b.	 draw, c.	 discuss.
+
+Depth: Teach at the level of the Class 3 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

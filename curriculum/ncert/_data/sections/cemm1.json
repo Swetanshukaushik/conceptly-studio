@@ -1,0 +1,1308 @@
+{
+ "code": "cemm1",
+ "class": 3,
+ "subject": "maths",
+ "book": "Maths Mela",
+ "book_status": "current",
+ "edition": {
+  "first": 2024,
+  "latest_print": 2025
+ },
+ "chapters": [
+  {
+   "file": "cemm101",
+   "part_no": 1,
+   "chapter_no": 1,
+   "title": "What's in a Name?",
+   "pages": 8,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Let us Do",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "(a) \u0007Tick ü the longest name(s) and cross  the shortest",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Let us Think",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Let us Do",
+     "pages": [
+      6,
+      8
+     ],
+     "terms": [
+      "hair styles"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "Let us Do",
+     "pages": [
+      8,
+      8
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "cemm102",
+   "part_no": 2,
+   "chapter_no": 2,
+   "title": "Toy Joy",
+   "pages": 7,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Let us Do",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Let us Discuss",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Let us Play Let us Do",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Let us Play",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "cemm103",
+   "part_no": 3,
+   "chapter_no": 3,
+   "title": "Double Century",
+   "pages": 13,
+   "sections": [
+    {
+     "id": "s0",
+     "heading": "Let us Do The Storyof Our Numbers",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Let us Play",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Let us Think",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": [
+      "number sentence"
+     ]
+    },
+    {
+     "id": "s3",
+     "heading": "Let us Do",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Let us Explore",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": [
+      "bundles and sticks",
+      "matchstick bundles",
+      "number"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "Let us Play Clap",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "and Pat",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Jumping Game Let us Do",
+     "pages": [
+      11,
+      13
+     ],
+     "terms": [
+      "number",
+      "form",
+      "matchstick",
+      "bundles"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "cemm104",
+   "part_no": 4,
+   "chapter_no": 4,
+   "title": "Vacation with My Nani Maa",
+   "pages": 15,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": [
+      "seeds",
+      "total",
+      "hidden"
+     ]
+    },
+    {
+     "id": "s1",
+     "heading": "Let us Play Let us Do",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Let us Do",
+     "pages": [
+      4,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Jump 5 Jump 6 Jump 9",
+     "pages": [
+      7,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Let us Play",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": [
+      "total"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "Let us Do",
+     "pages": [
+      15,
+      15
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "cemm105",
+   "part_no": 5,
+   "chapter_no": 5,
+   "title": "Fun with Shapes",
+   "pages": 20,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Let us Do",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Let us Do",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Baking biscuits",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Let us Do",
+     "pages": [
+      5,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Same to Same",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Let us Do",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Let us Explore",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Square Corners",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Let us Do",
+     "pages": [
+      12,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "Triangle — Triangle … So Many Triangles",
+     "pages": [
+      14,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "Let us Do",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "s12",
+     "heading": "Let us Do Let us Discuss",
+     "pages": [
+      15,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "s13",
+     "heading": "Let us Do",
+     "pages": [
+      17,
+      20
+     ],
+     "terms": [
+      "tangram"
+     ]
+    },
+    {
+     "id": "s14",
+     "heading": "Doors-dots-lines",
+     "pages": [
+      20,
+      20
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "cemm106",
+   "part_no": 6,
+   "chapter_no": 6,
+   "title": "House of Hundreds - I",
+   "pages": 18,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Let us Do",
+     "pages": [
+      3,
+      6
+     ],
+     "terms": [
+      "matchsticks",
+      "number",
+      "number sentence",
+      "flag game"
+     ]
+    },
+    {
+     "id": "s2",
+     "heading": "Let us Play",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Magical Count",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Numbers on a line",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Let us Do",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Let us Do",
+     "pages": [
+      10,
+      15
+     ],
+     "terms": [
+      "house number",
+      "floor",
+      "column",
+      "house",
+      "numbers",
+      "types of boxes",
+      "number"
+     ]
+    },
+    {
+     "id": "s7",
+     "heading": "Show and Tell",
+     "pages": [
+      15,
+      15
+     ],
+     "terms": [
+      "hundreds",
+      "tens",
+      "ones",
+      "number"
+     ]
+    },
+    {
+     "id": "s8",
+     "heading": "Let us Play",
+     "pages": [
+      15,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Let us Do",
+     "pages": [
+      16,
+      18
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "cemm107",
+   "part_no": 7,
+   "chapter_no": 7,
+   "title": "Raksha Bandhan",
+   "pages": 25,
+   "sections": [
+    {
+     "id": "s0",
+     "heading": "eet ho",
+     "pages": [
+      5,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Let us Do",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Let us Think",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Plants in the Garden",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Visit to a Farm",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Skip Jumping Game",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Let us Do",
+     "pages": [
+      15,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Let us Play",
+     "pages": [
+      16,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Fun Way of Writing Tables",
+     "pages": [
+      17,
+      18
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Seeing Patterns in Multiplication Tables",
+     "pages": [
+      18,
+      19
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "Let us Do",
+     "pages": [
+      19,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "Try these",
+     "pages": [
+      20,
+      21
+     ],
+     "terms": []
+    },
+    {
+     "id": "s12",
+     "heading": "Let us Do",
+     "pages": [
+      21,
+      22
+     ],
+     "terms": []
+    },
+    {
+     "id": "s13",
+     "heading": "Let us Think",
+     "pages": [
+      22,
+      23
+     ],
+     "terms": []
+    },
+    {
+     "id": "s14",
+     "heading": "Puri Beach",
+     "pages": [
+      23,
+      23
+     ],
+     "terms": []
+    },
+    {
+     "id": "s15",
+     "heading": "Sea-Shells",
+     "pages": [
+      23,
+      24
+     ],
+     "terms": []
+    },
+    {
+     "id": "s16",
+     "heading": "Try these",
+     "pages": [
+      24,
+      25
+     ],
+     "terms": []
+    },
+    {
+     "id": "s17",
+     "heading": "Let us Explore",
+     "pages": [
+      25,
+      25
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "cemm108",
+   "part_no": 8,
+   "chapter_no": 8,
+   "title": "Fair Share",
+   "pages": 10,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Let us Explore Let us Discuss Let us Do",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Half and Double",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Let us Do",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Quarters and Whole",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Let us Do",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "cemm109",
+   "part_no": 9,
+   "chapter_no": 9,
+   "title": "House of Hundreds - II",
+   "pages": 11,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Let us Do",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": [
+      "number",
+      "hundreds",
+      "tens"
+     ]
+    },
+    {
+     "id": "s2",
+     "heading": "Let us Think",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Tambola",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Skip and Solve",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": [
+      "number puzzles"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "Let us Do",
+     "pages": [
+      6,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "The Number Detective",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Let us Do",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": [
+      "numbers"
+     ]
+    },
+    {
+     "id": "s8",
+     "heading": "Let us Think",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": [
+      "word numerals"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "cemm110",
+   "part_no": 10,
+   "chapter_no": 10,
+   "title": "Fun at Class Party!",
+   "pages": 11,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Let us Do",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Let us Do",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Let us Do",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Let us Play",
+     "pages": [
+      5,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Let us Do",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Let us Do",
+     "pages": [
+      11,
+      11
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "cemm111",
+   "part_no": 11,
+   "chapter_no": 11,
+   "title": "Filling and Lifting",
+   "pages": 11,
+   "sections": [
+    {
+     "id": "s0",
+     "heading": "Filling and Lifting",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Let us Discuss",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": [
+      "vessel"
+     ]
+    },
+    {
+     "id": "s2",
+     "heading": "Let us Do",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Let us Do",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "A Measuring Bottle",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Let us Discuss",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Let us Explore",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Let us Think",
+     "pages": [
+      6,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Let us Do",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Weight hunt",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "Let us Do",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "Let us Explore",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s12",
+     "heading": "Tricky balls",
+     "pages": [
+      11,
+      11
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "cemm112",
+   "part_no": 12,
+   "chapter_no": 12,
+   "title": "Give and Take",
+   "pages": 15,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Let us Do",
+     "pages": [
+      5,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Let us Do",
+     "pages": [
+      12,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Let us Do",
+     "pages": [
+      15,
+      15
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "cemm113",
+   "part_no": 13,
+   "chapter_no": 13,
+   "title": "Time Goes On",
+   "pages": 12,
+   "sections": [
+    {
+     "id": "s0",
+     "heading": "Let us Do Let us Explore",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Age Fun",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "BIRTH CERTIFICATE",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Let us Do",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "BIRTH CERTIFICATE",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Let us Do",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Let us Play",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Let us Do",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Birth Certificate Visit to Nani’s House (Grandma’s House)",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Let us Think",
+     "pages": [
+      9,
+      12
+     ],
+     "terms": [
+      "process"
+     ]
+    },
+    {
+     "id": "s10",
+     "heading": "Let us Explore",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "cemm114",
+   "part_no": 14,
+   "chapter_no": 14,
+   "title": "The Surajkund Fair",
+   "pages": 32,
+   "sections": [
+    {
+     "id": "s0",
+     "heading": "Fractions Cards Net of a Cube",
+     "pages": [
+      21,
+      21
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Net of a Cuboid",
+     "pages": [
+      23,
+      23
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Net of a Cylinder",
+     "pages": [
+      25,
+      25
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Net of a Cone",
+     "pages": [
+      27,
+      27
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Diene's Blocks",
+     "pages": [
+      29,
+      29
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Diene's Blocks",
+     "pages": [
+      31,
+      31
+     ],
+     "terms": []
+    }
+   ]
+  }
+ ]
+}

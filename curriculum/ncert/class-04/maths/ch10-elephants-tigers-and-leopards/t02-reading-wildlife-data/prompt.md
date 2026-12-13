@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-maths-ch10-t02
 ## What the reel must teach
 A table of numbers lets us compare groups and find sums and differences.
 
+## Where the book teaches it
+Elephants, Tigers, and Leopards (demm1, edition printed 2025): demm110#s4 Reverse and Add (pages 3-8). Match: high.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: measure (class 7), individual project (class 7), small-group project (class 7).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

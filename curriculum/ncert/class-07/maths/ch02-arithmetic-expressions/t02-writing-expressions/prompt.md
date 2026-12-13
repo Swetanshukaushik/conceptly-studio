@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-maths-ch02-t0
 ## What the reel must teach
 A story can be written as an arithmetic expression.
 
+## Where the book teaches it
+Arithmetic Expressions (gegp1, edition printed 2026): gegp102#2.2 Reading and Evaluating Complex Expressions (pages 3-21); gegp102#2.1 Simple Expressions (pages 1-3). Match: high.
+
+Book terms to use: expression, terms, commutative property, addition, sign.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: arithmetic progression (class 9), first term (class 9), common difference (class 9).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

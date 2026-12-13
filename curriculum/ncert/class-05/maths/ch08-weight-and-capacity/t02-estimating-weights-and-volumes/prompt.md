@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c05-maths-ch08-t02
 ## What the reel must teach
 We estimate by comparing with known quantities.
 
+## Where the book teaches it
+Weight and Capacity (eemm1, edition printed 2026): eemm108#s10 Let Us Do (pages 8-8); eemm108#s3 Let Us Find (pages 3-4). Match: high.
+
+Depth: Teach at the level of the Class 5 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

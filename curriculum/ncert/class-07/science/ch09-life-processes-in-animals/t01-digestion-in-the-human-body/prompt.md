@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-science-ch09-
 ## What the reel must teach
 Food is broken down in the mouth, stomach and intestine, and nutrients are absorbed into the blood.
 
+## Where the book teaches it
+Life Processes in Animals (gecu1, edition printed 2026): gecu109#9.1.1 Digestion in human beings (pages 2-7); gecu109#9.1.2 Do all animals digest food the same way as humans do? (pages 7-8). Match: high.
+
+Book terms to use: stomach, mechanical digestion, saliva, indicates, oesophagus, small intestine.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

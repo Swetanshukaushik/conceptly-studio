@@ -1,0 +1,892 @@
+{
+ "code": "fegp1",
+ "class": 6,
+ "subject": "maths",
+ "book": "Ganita Prakash",
+ "book_status": "current",
+ "edition": {
+  "first": 2024,
+  "latest_print": 2026
+ },
+ "chapters": [
+  {
+   "file": "fegp101",
+   "part_no": 1,
+   "chapter_no": 1,
+   "title": "Patterns in Mathematics",
+   "pages": 17,
+   "sections": [
+    {
+     "id": "1.1",
+     "heading": "What is Mathematics?",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.2",
+     "heading": "Patterns in Numbers",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.3",
+     "heading": "Visualising Number Sequences",
+     "pages": [
+      3,
+      6
+     ],
+     "terms": [
+      "triangular numbers",
+      "square numbers",
+      "squares",
+      "cubes",
+      "hexagonal numbers"
+     ]
+    },
+    {
+     "id": "1.4",
+     "heading": "Relations among Number Sequences",
+     "pages": [
+      6,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.5",
+     "heading": "Patterns in Shapes",
+     "pages": [
+      9,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.6",
+     "heading": "Relation to Number Sequences",
+     "pages": [
+      11,
+      17
+     ],
+     "terms": [
+      "number",
+      "sequences",
+      "shape sequences",
+      "patterns in mathematics",
+      "everyday lives",
+      "numbers"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "fegp102",
+   "part_no": 2,
+   "chapter_no": 2,
+   "title": "Lines and Angles",
+   "pages": 53,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.1",
+     "heading": "Point",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.2",
+     "heading": "Line Segment",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.3",
+     "heading": "Line",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.4",
+     "heading": "Ray",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.5",
+     "heading": "Angle",
+     "pages": [
+      5,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.6",
+     "heading": "Comparing Angles",
+     "pages": [
+      9,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.7",
+     "heading": "Making Rotating Arms",
+     "pages": [
+      13,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.8",
+     "heading": "Special Types of Angles",
+     "pages": [
+      15,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.9",
+     "heading": "Measuring Angles",
+     "pages": [
+      20,
+      34
+     ],
+     "terms": [
+      "bisecting the angle",
+      "angle bisector"
+     ]
+    },
+    {
+     "id": "2.10",
+     "heading": "Drawing Angles",
+     "pages": [
+      34,
+      38
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.11",
+     "heading": "Types of Angles and their Measures",
+     "pages": [
+      38,
+      53
+     ],
+     "terms": [
+      "line",
+      "point",
+      "segment",
+      "ray",
+      "vertex",
+      "arms",
+      "degrees",
+      "protractor",
+      "straight",
+      "right",
+      "acute",
+      "obtuse"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "fegp103",
+   "part_no": 3,
+   "chapter_no": 3,
+   "title": "Number Play",
+   "pages": 32,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.1",
+     "heading": "Numbers can Tell us Things",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.2",
+     "heading": "Supercells",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.3",
+     "heading": "Patterns of Numbers on the Number Line",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.4",
+     "heading": "Playing with Digits",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.5",
+     "heading": "Pretty Palindromic Patterns",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.6",
+     "heading": "The Magic Number of Kaprekar",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.7",
+     "heading": "Clock and Calendar Numbers",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.8",
+     "heading": "Mental Math",
+     "pages": [
+      11,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.9",
+     "heading": "Playing with Number Patterns",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.10",
+     "heading": "An Unsolved Mystery — the Collatz Conjecture!",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.11",
+     "heading": "Simple Estimation",
+     "pages": [
+      15,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.12",
+     "heading": "Games and Winning Strategies",
+     "pages": [
+      17,
+      32
+     ],
+     "terms": [
+      "digit",
+      "numbers",
+      "number play",
+      "coloured cells",
+      "neighbours",
+      "bigger number",
+      "puzzle time",
+      "repeating",
+      "difference"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "fegp104",
+   "part_no": 4,
+   "chapter_no": 4,
+   "title": "Data Handling and Presentation",
+   "pages": 44,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.1",
+     "heading": "Collecting and Organising Data",
+     "pages": [
+      1,
+      6
+     ],
+     "terms": [
+      "frequencies",
+      "tree",
+      "no. of trees",
+      "letter"
+     ]
+    },
+    {
+     "id": "4.2",
+     "heading": "Pictographs",
+     "pages": [
+      6,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.3",
+     "heading": "Bar Graphs",
+     "pages": [
+      12,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.4",
+     "heading": "Drawing a Bar Graph",
+     "pages": [
+      16,
+      28
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.5",
+     "heading": "Artistic and Aesthetic Considerations",
+     "pages": [
+      28,
+      44
+     ],
+     "terms": [
+      "scale",
+      "data",
+      "frequencies",
+      "pictographs",
+      "bar graphs",
+      "classmates",
+      "possible reason",
+      "jetha lal",
+      "poonam ben",
+      "process",
+      "means of transport",
+      "number"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "fegp105",
+   "part_no": 5,
+   "chapter_no": 5,
+   "title": "Prime Time",
+   "pages": 33,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": [
+      "idli-vada game"
+     ]
+    },
+    {
+     "id": "5.1",
+     "heading": "Common Multiples and Common Factors",
+     "pages": [
+      1,
+      6
+     ],
+     "terms": [
+      "jump jackpot",
+      "factors",
+      "divisors",
+      "common factors"
+     ]
+    },
+    {
+     "id": "5.2",
+     "heading": "Prime Numbers",
+     "pages": [
+      6,
+      9
+     ],
+     "terms": [
+      "prime numbers",
+      "composite numbers"
+     ]
+    },
+    {
+     "id": "5.3",
+     "heading": "Co-prime numbers for safekeeping treasures",
+     "pages": [
+      9,
+      11
+     ],
+     "terms": [
+      "co-prime",
+      "co-prime art"
+     ]
+    },
+    {
+     "id": "5.4",
+     "heading": "Prime Factorisation",
+     "pages": [
+      11,
+      16
+     ],
+     "terms": [
+      "prime factorisation",
+      "multiplication"
+     ]
+    },
+    {
+     "id": "5.5",
+     "heading": "Divisibility Tests",
+     "pages": [
+      16,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.6",
+     "heading": "Fun with numbers",
+     "pages": [
+      20,
+      33
+     ],
+     "terms": [
+      "rules"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "fegp106",
+   "part_no": 6,
+   "chapter_no": 6,
+   "title": "Perimeter and Area",
+   "pages": 29,
+   "sections": [
+    {
+     "id": "6.1",
+     "heading": "Perimeter",
+     "pages": [
+      1,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.2",
+     "heading": "Area",
+     "pages": [
+      9,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.3",
+     "heading": "Area of a Triangle",
+     "pages": [
+      14,
+      29
+     ],
+     "terms": [
+      "iii",
+      "perimeter and area",
+      "form",
+      "deep dive",
+      "regular polygons",
+      "garden",
+      "grove",
+      "area maze puzzles",
+      "region",
+      "added together",
+      "rectangles added together"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "fegp107",
+   "part_no": 7,
+   "chapter_no": 7,
+   "title": "Fractions",
+   "pages": 50,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.1",
+     "heading": "Fractional Units and Equal Shares",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": [
+      "fractional unit"
+     ]
+    },
+    {
+     "id": "7.2",
+     "heading": "Fractional Units as Parts of a Whole",
+     "pages": [
+      4,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.3",
+     "heading": "Measuring Using Fractional Units",
+     "pages": [
+      6,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.4",
+     "heading": "\u0007Marking Fraction Lengths on the Number Line",
+     "pages": [
+      9,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.5",
+     "heading": "Mixed Fractions",
+     "pages": [
+      11,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.6",
+     "heading": "Equivalent Fractions",
+     "pages": [
+      13,
+      23
+     ],
+     "terms": [
+      "equivalent fractions",
+      "lowest terms",
+      "simplest form"
+     ]
+    },
+    {
+     "id": "7.7",
+     "heading": "Comparing Fractions",
+     "pages": [
+      23,
+      25
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.8",
+     "heading": "Addition and Subtraction of Fractions",
+     "pages": [
+      25,
+      32
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.9",
+     "heading": "A Pinch of History",
+     "pages": [
+      32,
+      50
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "fegp108",
+   "part_no": 8,
+   "chapter_no": 8,
+   "title": "Playing with Constructions",
+   "pages": 38,
+   "sections": [
+    {
+     "id": "8.1",
+     "heading": "Artwork",
+     "pages": [
+      1,
+      6
+     ],
+     "terms": [
+      "centre",
+      "radius",
+      "construct"
+     ]
+    },
+    {
+     "id": "8.2",
+     "heading": "Squares and Rectangles",
+     "pages": [
+      6,
+      9
+     ],
+     "terms": [
+      "opposite sides"
+     ]
+    },
+    {
+     "id": "8.3",
+     "heading": "Constructing Squares and Rectangles",
+     "pages": [
+      9,
+      11
+     ],
+     "terms": [
+      "construct"
+     ]
+    },
+    {
+     "id": "8.4",
+     "heading": "An Exploration in Rectangles",
+     "pages": [
+      11,
+      17
+     ],
+     "terms": [
+      "construct",
+      "breaking rectangles"
+     ]
+    },
+    {
+     "id": "8.5",
+     "heading": "Exploring Diagonals of Rectangles and Squares",
+     "pages": [
+      17,
+      25
+     ],
+     "terms": [
+      "construct",
+      "diagonals"
+     ]
+    },
+    {
+     "id": "8.6",
+     "heading": "Points Equidistant from Two Given Points",
+     "pages": [
+      25,
+      38
+     ],
+     "terms": [
+      "construct",
+      "house"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "fegp109",
+   "part_no": 9,
+   "chapter_no": 9,
+   "title": "Symmetry",
+   "pages": 40,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.1",
+     "heading": "Line of Symmetry",
+     "pages": [
+      3,
+      14
+     ],
+     "terms": [
+      "punching game"
+     ]
+    },
+    {
+     "id": "9.2",
+     "heading": "Rotational Symmetry",
+     "pages": [
+      14,
+      40
+     ],
+     "terms": [
+      "symmetry",
+      "rotational symmetry",
+      "symmetrical",
+      "line of symmetry",
+      "angle of symmetry",
+      "rotation",
+      "kolam",
+      "boundary",
+      "true or false",
+      "regular polygon"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "fegp110",
+   "part_no": 10,
+   "chapter_no": 10,
+   "title": "The Other Side of Zero",
+   "pages": 56,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.1",
+     "heading": "Bela’s Building of Fun",
+     "pages": [
+      2,
+      15
+     ],
+     "terms": [
+      "integers"
+     ]
+    },
+    {
+     "id": "10.2",
+     "heading": "The Token Model",
+     "pages": [
+      15,
+      18
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.3",
+     "heading": "Integers in Other Places",
+     "pages": [
+      18,
+      22
+     ],
+     "terms": [
+      "temperature",
+      "time"
+     ]
+    },
+    {
+     "id": "10.4",
+     "heading": "Explorations with Integers",
+     "pages": [
+      22,
+      25
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.5",
+     "heading": "A Pinch of History",
+     "pages": [
+      25,
+      56
+     ],
+     "terms": [
+      "negative numbers",
+      "integers",
+      "positive integers",
+      "negative integers",
+      "additive",
+      "inverse",
+      "position",
+      "movement",
+      "combining button presses",
+      "balance now",
+      "account balance now",
+      "point"
+     ]
+    }
+   ]
+  }
+ ]
+}

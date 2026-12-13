@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-maths-ch07-t0
 ## What the reel must teach
 The probability of an event is favourable outcomes over all outcomes when all are equally likely.
 
+## Where the book teaches it
+The Mathematics of Maybe: Introduction to Probability (iemh1, edition printed 2026): iemh107#7.2.2 Theoretical Probability (pages 7-8); iemh107#7.2 Measuring Probability Objectively (pages 5-6). Match: high.
+
+Book terms to use: equally likely, perfectly fair situation, theoretical probability (p), probability, possible outcomes.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: classical probability (class 10), complement (class 10), complementary (class 10), impossible event (class 10), sure event (class 10), certain event (class 10).
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

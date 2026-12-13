@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-maths-ch06-t02
 ## What the reel must teach
 We guess lengths using known objects like a handspan and check by measuring.
 
+## Where the book teaches it
+Measuring Length (demm1, edition printed 2025): demm106#s1 Let Us Observe (pages 1-1); demm106#s9 Fencing and Lacing (pages 12-12). Match: high.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

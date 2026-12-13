@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-maths-ch07-t0
 ## What the reel must teach
 The distance between two points is found from the coordinate differences using Pythagoras.
 
+## Where the book teaches it
+Coordinate Geometry (jemh1, edition printed 2025): jemh107#7.2 Distance Formula (pages 2-7). Match: high.
+
+Book terms to use: distance formula, alternative solution.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

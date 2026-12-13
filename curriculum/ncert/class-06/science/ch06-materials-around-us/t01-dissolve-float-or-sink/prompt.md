@@ -8,6 +8,13 @@ Already published as an animated reel: `topic-science6-06-dissolve-float-or-sink
 ## What the reel must teach
 Soluble things dissolve in water, insoluble things do not, and some objects float while others sink.
 
+## Where the book teaches it
+Materials Around Us (fecu1, edition printed 2026): fecu106#6.3.4 What is soluble in water; what is not? (pages 10-12). Match: high.
+
+Book terms to use: soluble, insoluble.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: understand (class 8).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

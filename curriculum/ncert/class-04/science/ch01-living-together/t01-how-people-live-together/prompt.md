@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-science-ch01-t
 ## What the reel must teach
 In a community people share space and help each other, and rules keep everyone safe.
 
+## Where the book teaches it
+Living Together (deev1, edition printed 2026): deev101#s11 Sharing a Meal (pages 10-16); deev101#s2 A Tour Around My Village (pages 3-5). Match: high.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

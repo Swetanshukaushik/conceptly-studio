@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-science-ch09-
 ## What the reel must teach
 In a chemical reaction the total mass of reactants equals the total mass of products.
 
+## Where the book teaches it
+Atomic Foundations of Matter (iesc1, edition printed 2026): iesc109#9.1 Law of Conservation of Mass (pages 4-6); iesc109#0 Introduction (pages 1-4). Match: high.
+
+Book terms to use: record.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-maths-ch07-t0
 ## What the reel must teach
 The three angles of a triangle always add up to a straight angle.
 
+## Where the book teaches it
+A Tale of Three Intersecting Lines (gegp1, edition printed 2026): gegp107#7.3 Construction of Triangles When Some Sides and Angles are Given (pages 15-22); gegp107#7.5 Types of Triangles (pages 25-26). Match: high.
+
+Book terms to use: angle sum property, exterior angle, acute-angled.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

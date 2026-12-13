@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c06-maths-ch04-t0
 ## What the reel must teach
 A bar graph shows the size of each group by height.
 
+## Where the book teaches it
+Data Handling and Presentation (fegp1, edition printed 2026): fegp104#4.5 Artistic and Aesthetic Considerations (pages 28-44); fegp104#4.3 Bar Graphs (pages 12-16). Match: high.
+
+Book terms to use: scale, data, frequencies, pictographs, bar graphs.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

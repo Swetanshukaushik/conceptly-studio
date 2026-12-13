@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c05-maths-ch11-t01
 ## What the reel must teach
 A quilt is a pattern of repeated shapes and colours that can be described by fractions.
 
+## Where the book teaches it
+Grandmother's Quilt (eemm1, edition printed 2026): eemm111#s2 Comparing Shapes (pages 3-3); eemm111#0 Introduction (pages 1-1). Match: high.
+
+Book terms to use: perimeter.
+
+Depth: Teach at the level of the Class 5 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-science-ch03-
 ## What the reel must teach
 A wire carrying current becomes hot, and a fuse wire melts to protect a circuit.
 
+## Where the book teaches it
+Electricity: Circuits and their Components (gecu1, edition printed 2026): gecu103#3.2.5 An electrical circuit (pages 8-10); gecu103#3.4 Electrical Conductors and Insulators (pages 12-15). Match: high.
+
+Book terms to use: electrical circuit, circuit is closed, circuit is open, switch, circuit diagram.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: confirm (class 8), magnetic field (class 8).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

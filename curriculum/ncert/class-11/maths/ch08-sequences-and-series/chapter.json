@@ -1,0 +1,12 @@
+{
+ "class": 11,
+ "subject": "maths",
+ "chapter_no": 8,
+ "title": "Sequences and Series",
+ "title_confirmed": true,
+ "topics": [
+  "Arithmetic Progressions",
+  "Geometric Progressions",
+  "Sum Of An Infinite Geometric Series"
+ ]
+}

@@ -6,6 +6,11 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-science-ch09-
 ## What the reel must teach
 Light bends when it passes from one medium to another, and the glass slab shifts the ray sideways.
 
+## Where the book teaches it
+Light: Reflection and Refraction (jesc1, edition printed 2026): jesc109#9.3.1 Refraction through a Rectangular Glass Slab (pages 13-15); jesc109#9.3 REFRACTION OF LIGHT (pages 12-13). Match: high.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

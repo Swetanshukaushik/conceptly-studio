@@ -8,6 +8,13 @@ Already published as an animated reel: `topic-science6-06-metal-pan-wooden-handl
 ## What the reel must teach
 Materials are chosen for their properties: metal passes heat quickly, while wood and plastic pass it slowly.
 
+## Where the book teaches it
+Materials Around Us (fecu1, edition printed 2026): fecu106#6.3.1 Observe and identify appearance of materials (pages 6-7); fecu106#6.3.3 Explore materials through which one can see or cannot see (pages 8-9). Match: high.
+
+Book terms to use: lustrous, non-lustrous, transparent, opaque, translucent.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: conductors (class 7), good (class 7), conductors of heat (class 7), observed (class 7), conduction (class 7), good conductors (class 7).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

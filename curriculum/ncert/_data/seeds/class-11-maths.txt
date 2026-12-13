@@ -1,0 +1,50 @@
+# Class 11 Mathematics (kemh1, 14 chapters), NCERT rationalised edition.
+# Topics follow the book's numbered sections; facts in our own words. Numerals, symbols and labels are added as overlays.
+[1]
+- Sets And Their Representation | A set is a well-defined collection of objects, written by listing its elements or by stating a rule they satisfy. | Fruits are gathered into a basket > only red fruits are picked into a second basket > the rule decides each fruit
+- Subsets And Venn Diagrams | A subset contains only elements of another set, and Venn diagrams show sets as overlapping regions. | A big circle holds all animals > a smaller circle of birds sits inside it > a circle of swimmers overlaps the birds
+- Union, Intersection And Complement | The union joins two sets, the intersection keeps common elements and the complement is everything outside a set. | Two overlapping circles light up together > only the overlap glows > the region outside one circle glows
+[2]
+- Cartesian Product And Relations | The Cartesian product pairs every element of one set with every element of another, and a relation is a subset of those pairs. | Three shirts and two trousers are laid out > every outfit pair is formed > only the matching outfits are kept
+- Functions | A function assigns exactly one output to each input. | Inputs enter a machine one by one > each comes out as exactly one output > arrows link inputs to outputs
+[3]
+- Radian Measure | An angle of one radian subtends an arc equal to the radius, and a full turn is two pi radians. | A radius is bent along the edge of a circle > the arc it covers marks one radian > the turns add up around the circle
+- Trigonometric Functions Of Any Angle | Sine and cosine are defined by a point moving on the unit circle, so they repeat every full turn. | A point travels around a unit circle > its height traces a wave > its horizontal shadow traces another wave
+- Sum And Difference Formulas | The sine and cosine of a sum of angles can be found from the sines and cosines of the angles. | Two angles are placed one after another > a combined angle forms > triangles inside the circle show the relation
+[4]
+- Complex Numbers | A complex number has a real part and an imaginary part, where the square of the imaginary unit is minus one. | A number line runs left to right > a second axis rises at a right angle > a point appears off the line in the plane
+- The Argand Plane And Modulus | Complex numbers are points in the Argand plane, and the modulus is the point's distance from the origin. | A point is plotted in the plane > a line joins it to the origin > the line rotates and its length stays fixed
+- Quadratic Equations With Complex Roots | A quadratic with a negative discriminant has two complex conjugate roots. | A parabola floats above the horizontal axis without touching it > two mirror-image points appear in the complex plane > they reflect across the real axis
+[5]
+- Linear Inequalities In One Variable | A linear inequality has a range of solutions, and multiplying by a negative number reverses the sign. | A balance tips to one side > weights are adjusted > a shaded ray marks all solutions on a line
+- Graphing Inequalities In Two Variables | An inequality in two variables is solved by a half-plane on one side of a boundary line. | A straight line cuts a plane > one side is shaded > a test point lands in the shaded part
+[6]
+- The Fundamental Principle Of Counting | If one task can be done in m ways and another in n ways, both together can be done in m times n ways. | Three caps and four scarves are laid out > each cap branches to every scarf > the tree of outfits is counted
+- Permutations | A permutation is an arrangement in which order matters. | Three friends line up for a photo > they swap places > every different order is shown
+- Combinations | A combination is a selection in which order does not matter. | Three friends are picked from five for a team > the same three in a different order is the same team > the teams are counted
+[7]
+- The Binomial Theorem | The binomial theorem expands a power of a sum, with coefficients from Pascal's triangle. | Rows of numbered tiles build Pascal's triangle > each tile is the sum of the two above > a row's tiles are used as coefficients
+[8]
+- Arithmetic Progressions | In an arithmetic progression each term differs from the previous one by a fixed amount. | Stairs rise by equal steps > a new step is added each time > the staircase grows evenly
+- Geometric Progressions | In a geometric progression each term is the previous one multiplied by a fixed ratio. | A cell divides into two > each divides again > the population doubles at every step
+- Sum Of An Infinite Geometric Series | When the common ratio is between minus one and one, an infinite geometric series adds up to a finite sum. | A square is halved and one half shaded > the remaining half is halved again > the shaded parts fill the whole square
+[9]
+- Slope Of A Line | The slope of a line measures its steepness as the rise for each unit of run. | A ramp rises along a wall > a steeper ramp rises faster > a flat road has no rise
+- Forms Of The Equation Of A Line | A line can be described by its slope and intercept, by a point and slope, or by two points. | A point is fixed on a grid > a line pivots through it > it locks at the given slope
+- Distance Of A Point From A Line | The shortest distance from a point to a line is along the perpendicular. | A point sits above a straight road > several paths run to the road > the perpendicular path is the shortest
+[10]
+- Sections Of A Cone | Circles, ellipses, parabolas and hyperbolas are formed when a plane cuts a double cone at different angles. | A plane slices a cone straight across into a circle > it tilts to give an ellipse > it tilts more to give a parabola and then a hyperbola
+- The Parabola | A parabola is the set of points equidistant from a fixed point and a fixed line. | A point moves keeping equal distance from a dot and a line > its path curves > a satellite dish shows the same shape
+- The Ellipse | An ellipse is the set of points whose distances from two fixed points add to a constant. | Two pins and a loop of string guide a pencil > the pencil traces an oval > a planet's orbit matches the shape
+[11]
+- Coordinates In Three Dimensions | A point in space is located by three coordinates measured along three perpendicular axes. | Three axes meet at a corner of a room > a hanging ball is located by walking along each axis > a box outlines its position
+- Distance Between Two Points In Space | The distance between two points in space extends the Pythagoras theorem to three dimensions. | Two points float in a box > the box's edges between them are drawn > the diagonal joins them
+[12]
+- Limits | A limit is the value a function approaches as the input gets closer and closer to a point. | A point slides along a curve toward a hole > it gets ever closer > the gap it approaches is filled
+- The Derivative | The derivative is the instantaneous rate of change, found as the limit of the slope of secant lines. | A secant line joins two points on a curve > one point slides toward the other > the line becomes the tangent
+[13]
+- Measures Of Dispersion | Dispersion measures how spread out data are around a central value. | Two groups have the same average height > one group stands close together > the other spreads far apart
+- Variance And Standard Deviation | Variance is the mean of squared deviations from the mean, and standard deviation is its square root. | Points scatter around a central line > each distance from the line forms a square > the squares are averaged
+[14]
+- Sample Space And Events | A sample space lists all possible outcomes of an experiment, and an event is a subset of it. | Two coins are tossed > every outcome pair is laid out > the outcomes with at least one head are circled
+- Axiomatic Probability | Probability assigns each event a number from zero to one, with the whole sample space having probability one. | A spinner is divided into sectors > larger sectors win more often > all sectors together fill the circle

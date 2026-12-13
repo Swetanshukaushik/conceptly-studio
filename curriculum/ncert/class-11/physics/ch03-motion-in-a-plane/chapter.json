@@ -1,0 +1,12 @@
+{
+ "class": 11,
+ "subject": "physics",
+ "chapter_no": 3,
+ "title": "Motion in a Plane",
+ "title_confirmed": true,
+ "topics": [
+  "Scalars And Vectors",
+  "Projectile Motion",
+  "Uniform Circular Motion"
+ ]
+}

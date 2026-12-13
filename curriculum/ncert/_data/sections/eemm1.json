@@ -1,0 +1,1792 @@
+{
+ "code": "eemm1",
+ "class": 5,
+ "subject": "maths",
+ "book": "Math-Mela",
+ "book_status": "current",
+ "edition": {
+  "first": 2025,
+  "latest_print": 2026
+ },
+ "chapters": [
+  {
+   "file": "eemm101",
+   "part_no": 1,
+   "chapter_no": 1,
+   "title": "We the Travellers - I",
+   "pages": 16,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      5
+     ],
+     "terms": [
+      "ten",
+      "thousand"
+     ]
+    },
+    {
+     "id": "s1",
+     "heading": "Let Us Do",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Nearest Tens (10s), Hundreds (100s), and Thousands (1,000s)",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Let Us Think",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Travelling, Now and Then",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Let Us Do",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Finding Large Numbers Around Us",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Pastime Mathematics",
+     "pages": [
+      11,
+      13
+     ],
+     "terms": [
+      "river",
+      "crossing puzzle",
+      "pebbles"
+     ]
+    },
+    {
+     "id": "s8",
+     "heading": "Let Us Do",
+     "pages": [
+      13,
+      15
+     ],
+     "terms": [
+      "town",
+      "population"
+     ]
+    },
+    {
+     "id": "s9",
+     "heading": "King’s Horses",
+     "pages": [
+      15,
+      16
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "eemm102",
+   "part_no": 2,
+   "chapter_no": 2,
+   "title": "Fractions",
+   "pages": 15,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Playing with a Grid",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": [
+      "yellow"
+     ]
+    },
+    {
+     "id": "s2",
+     "heading": "Let Us Do Comparing Fractions — Same Numerator",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Fractions Greater Than 1",
+     "pages": [
+      8,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Let Us Do",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Comparing Fractions With Reference to 1 (a whole)",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Comparing Fractions with Reference to 1",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Let Us Do",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Let Us Do",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Try This",
+     "pages": [
+      15,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "Fun with Relations",
+     "pages": [
+      15,
+      15
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "eemm103",
+   "part_no": 3,
+   "chapter_no": 3,
+   "title": "Angles as Turns",
+   "pages": 10,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Let Us Do",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Angle Measuring Tool",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Let Us Think",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Let Us Do",
+     "pages": [
+      7,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Fun with Turns",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "eemm104",
+   "part_no": 4,
+   "chapter_no": 4,
+   "title": "We the Travellers - II",
+   "pages": 15,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Making Sums Equal",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Fuel Arithmetic",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Let Us Solve",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Relationship Between Addition and Subtraction",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "More Fuel Arithmetic",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Let Us Solve",
+     "pages": [
+      4,
+      4
+     ],
+     "terms": [
+      "consecutive numbers"
+     ]
+    },
+    {
+     "id": "s7",
+     "heading": "Sums of Consecutive Numbers",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "The Longest Land Route — Adding Large Numbers 1885 km",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "TTh",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "Let Us Solve",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "Subtracting Large Numbers",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s12",
+     "heading": "TTh",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s13",
+     "heading": "Let Us Solve",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s14",
+     "heading": "Quick Sums and Differences",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": [
+      "palindrome numbers"
+     ]
+    },
+    {
+     "id": "s15",
+     "heading": "Let Us Think and Solve",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "s16",
+     "heading": "Even and Odd Numbers",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "s17",
+     "heading": "Let Us Think",
+     "pages": [
+      13,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "s18",
+     "heading": "Math Metric Mela",
+     "pages": [
+      15,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "s19",
+     "heading": "Let Us Do",
+     "pages": [
+      15,
+      15
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "eemm105",
+   "part_no": 5,
+   "chapter_no": 5,
+   "title": "Far and Near",
+   "pages": 13,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Let Us Find",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Different Units but Same Measure",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Let Us Compare",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Let Us Explore The World of Small Things Let Us Measure",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Let Us Do",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Relationships between Different Units",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Let Us Draw",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Let Us Do",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Adding and Subtracting Lengths",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "Multiplying and Dividing Lengths",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "Let Us Do",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s12",
+     "heading": "Let Us Explore",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s13",
+     "heading": "Let Us Estimate",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s14",
+     "heading": "Try This",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "s15",
+     "heading": "Measure Your Height",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "eemm106",
+   "part_no": 6,
+   "chapter_no": 6,
+   "title": "The Dairy Farm",
+   "pages": 22,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Let Us Think",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Patterns in Multiplication by 10s and 100s",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Order of Numbers in Multiplication",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Many Ways to Multiply",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Doubling and Halving",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Nearest Multiple",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Let Us Solve",
+     "pages": [
+      8,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Waste and Composting",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Let Us Multiply",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "Let Us Do",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "Dairy Cooperative",
+     "pages": [
+      12,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s12",
+     "heading": "Let Us Solve",
+     "pages": [
+      14,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "s13",
+     "heading": "Let Us Do",
+     "pages": [
+      17,
+      18
+     ],
+     "terms": []
+    },
+    {
+     "id": "s14",
+     "heading": "Let Us Think",
+     "pages": [
+      18,
+      19
+     ],
+     "terms": []
+    },
+    {
+     "id": "s15",
+     "heading": "The King’s Reward",
+     "pages": [
+      19,
+      20
+     ],
+     "terms": [
+      "choose wisely"
+     ]
+    },
+    {
+     "id": "s16",
+     "heading": "Multiplication Patterns",
+     "pages": [
+      20,
+      21
+     ],
+     "terms": [
+      "number pairs"
+     ]
+    },
+    {
+     "id": "s17",
+     "heading": "Let Us Solve",
+     "pages": [
+      22,
+      22
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "eemm107",
+   "part_no": 7,
+   "chapter_no": 7,
+   "title": "Shapes and Patterns",
+   "pages": 12,
+   "sections": [
+    {
+     "id": "s1",
+     "heading": "Let Us Try Tiling and Tessellation",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": [
+      "regular pentagon",
+      "regular shapes"
+     ]
+    },
+    {
+     "id": "s2",
+     "heading": "Find Out",
+     "pages": [
+      3,
+      6
+     ],
+     "terms": [
+      "regular triangles",
+      "equilateral",
+      "triangles",
+      "regular hexagons",
+      "regular octagon",
+      "rhombus"
+     ]
+    },
+    {
+     "id": "s3",
+     "heading": "Try This",
+     "pages": [
+      6,
+      8
+     ],
+     "terms": [
+      "isosceles triangles",
+      "kite",
+      "adjacent sides",
+      "parallelograms",
+      "rectangle"
+     ]
+    },
+    {
+     "id": "s4",
+     "heading": "Tangram",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Circle Designs Play with Circles",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Cube Connections",
+     "pages": [
+      11,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Puzzle",
+     "pages": [
+      11,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Icosahedron and Dodecahedron",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "eemm108",
+   "part_no": 8,
+   "chapter_no": 8,
+   "title": "Weight and Capacity",
+   "pages": 15,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Let Us Do",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Different Units but Same Measure",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Let Us Find",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Comparison between Different Weights",
+     "pages": [
+      4,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Milligram",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Let Us Find",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "King’s Weight",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "From Tiny to Big",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "The Grocery Store",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "Let Us Do",
+     "pages": [
+      8,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "More Operations on Weight",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s12",
+     "heading": "Let Us Do",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": [
+      "item",
+      "weight",
+      "total cost"
+     ]
+    },
+    {
+     "id": "s13",
+     "heading": "Measuring Capacity",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s14",
+     "heading": "Big to Small, Small to Big",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s15",
+     "heading": "Different Units but Same Measure",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": [
+      "family"
+     ]
+    },
+    {
+     "id": "s16",
+     "heading": "Let Us Think",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s17",
+     "heading": "Let Us Compare",
+     "pages": [
+      12,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s18",
+     "heading": "Let Us Solve",
+     "pages": [
+      15,
+      15
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "eemm109",
+   "part_no": 9,
+   "chapter_no": 9,
+   "title": "Coconut Farm",
+   "pages": 17,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Let Us Play",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Let Us Do",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Patterns in Division and Place Value",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Let Us Do",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Mental Strategies for Division 1.1248 ÷ 6",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Susie’s Farm in Kerala",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Let Us Solve",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Let Us Learn to Divide",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Solve the following word problems",
+     "pages": [
+      8,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "Let Us Solve",
+     "pages": [
+      8,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "Kalpavruksha Coconut Oil",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s12",
+     "heading": "Division Using Place Value",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s13",
+     "heading": "12 (Ones)",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s14",
+     "heading": "24 (Ones)",
+     "pages": [
+      11,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s15",
+     "heading": "16 (Ones)",
+     "pages": [
+      11,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s16",
+     "heading": "Let Us Divide",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s17",
+     "heading": "10 (Hundreds)",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s18",
+     "heading": "43 (Tens)",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s19",
+     "heading": "12 (Ones)",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s20",
+     "heading": "00 (Tens)",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s21",
+     "heading": "0(Ones)",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "s22",
+     "heading": "Let Us Do",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s23",
+     "heading": "Let Us Solve Vegetable Market",
+     "pages": [
+      16,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "s24",
+     "heading": "Mathematical Statements",
+     "pages": [
+      17,
+      17
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "eemm110",
+   "part_no": 10,
+   "chapter_no": 10,
+   "title": "Symmetrical Designs",
+   "pages": 6,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Alphabet Cutout",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Symmetrical Designs",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Let Us Make a Windmill Firki",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Making Designs Let Us Think",
+     "pages": [
+      4,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Let Us Do",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Let Us Explore",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "symmetry? Put a () mark on them. Put a * on the shapes that have",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Project Work",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Let Us Do",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "eemm111",
+   "part_no": 11,
+   "chapter_no": 11,
+   "title": "Grandmother's Quilt",
+   "pages": 13,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": [
+      "perimeter"
+     ]
+    },
+    {
+     "id": "s1",
+     "heading": "Let Us Do",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "area"
+     ]
+    },
+    {
+     "id": "s2",
+     "heading": "Comparing Shapes",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Let Us Do",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Let Us Do",
+     "pages": [
+      4,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Let Us Explore",
+     "pages": [
+      6,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Let Us Do",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": [
+      "area",
+      "perimeter of square"
+     ]
+    },
+    {
+     "id": "s7",
+     "heading": "Let Us Do",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": [
+      "area",
+      "perimeter"
+     ]
+    },
+    {
+     "id": "s8",
+     "heading": "Let Us Play",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "eemm112",
+   "part_no": 12,
+   "chapter_no": 12,
+   "title": "Racing Seconds",
+   "pages": 9,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "School Race",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": [
+      "seconds"
+     ]
+    },
+    {
+     "id": "s2",
+     "heading": "Let Us Do",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Let Us Find",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Let Us Do",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Conversion of Hours to Minutes",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Let Us Do",
+     "pages": [
+      7,
+      9
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "eemm113",
+   "part_no": 13,
+   "chapter_no": 13,
+   "title": "Animal Jumps",
+   "pages": 7,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "factors",
+      "multiples",
+      "common multiples"
+     ]
+    },
+    {
+     "id": "s1",
+     "heading": "Let Us Do",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Animal Jumps",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Let Us Do",
+     "pages": [
+      3,
+      7
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "eemm114",
+   "part_no": 14,
+   "chapter_no": 14,
+   "title": "Maps and Locations",
+   "pages": 8,
+   "sections": [
+    {
+     "id": "s1",
+     "heading": "Finding Directions …",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Map of a Room",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Zoo Trip",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Bus Route",
+     "pages": [
+      4,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Let Us Do Anthill in the Zoo",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Locating the Animals in the Zoological Park (Zoo)",
+     "pages": [
+      8,
+      8
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "eemm115",
+   "part_no": 15,
+   "chapter_no": 15,
+   "title": "Data Through Pictures",
+   "pages": 22,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Child TV Reporter",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Stock-Taking in a Shop",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Two-wheelers on the Road",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Recording a Day",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": [
+      "bar graph"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "Day in My Life",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Cut along the dotted lines and fold along the solid lines Net of a Icosahedron Net of a Dodecahedron",
+     "pages": [
+      19,
+      19
+     ],
+     "terms": []
+    }
+   ]
+  }
+ ]
+}

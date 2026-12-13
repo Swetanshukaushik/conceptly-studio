@@ -41,3 +41,7 @@
 [15]
 - Data Through Pictures | Pictures and tallies show how often something happens. | A class counts favourite fruits with pictures > the tallies are drawn > the biggest group is shown
 - Pictographs | A pictograph shows a number with one picture standing for a quantity. | Rows of pictures each stand for a set number > a child counts the pictures > the total is found
+[6]
+- Multiplying By Tens And Hundreds | Multiplying by ten moves every digit one place to the left, adding a zero at the end. | Milk bottles stand in a single row > the row is copied ten times into a crate > ten crates fill a truck
+- Doubling And Halving | A product stays the same when one number is doubled and the other is halved. | A grid of milk packets is arranged in a long thin rectangle > it is cut in half and the halves are stacked > a shorter wider rectangle holds the same packets
+- Many Ways To Multiply | A large multiplication can be split into easier parts that are added together. | A large crate of bottles is split into two smaller blocks > each block is counted > the two counts are combined

@@ -1,0 +1,2150 @@
+{
+ "code": "kech1",
+ "class": 11,
+ "subject": "chemistry",
+ "book": "Chemistry Part I",
+ "book_status": "current",
+ "edition": {
+  "first": 2006,
+  "latest_print": 2026
+ },
+ "chapters": [
+  {
+   "file": "kech101",
+   "part_no": 1,
+   "chapter_no": 1,
+   "title": "Some Basic Concepts of Chemistry",
+   "pages": 28,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      4
+     ],
+     "terms": [
+      "atoms",
+      "molecules"
+     ]
+    },
+    {
+     "id": "1.1",
+     "heading": "IMPORTANCE OF CHEMISTRY",
+     "pages": [
+      4,
+      4
+     ],
+     "terms": [
+      "cisplatin",
+      "taxol"
+     ]
+    },
+    {
+     "id": "1.2",
+     "heading": "Nature of Matter",
+     "pages": [
+      4,
+      4
+     ],
+     "terms": [
+      "matter"
+     ]
+    },
+    {
+     "id": "1.2.1",
+     "heading": "States of Matter",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": [
+      "solid",
+      "liquid",
+      "gas",
+      "solids",
+      "liquids",
+      "gases"
+     ]
+    },
+    {
+     "id": "1.2.2",
+     "heading": "Classification of Matter",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": [
+      "mixture",
+      "pure substance",
+      "mixtures",
+      "homogeneous",
+      "heterogeneous",
+      "homogeneous mixture",
+      "heterogeneous mixture",
+      "pure substances",
+      "elements",
+      "compounds",
+      "element",
+      "atoms"
+     ]
+    },
+    {
+     "id": "1.3.1",
+     "heading": "Physical and chemical properties",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": [
+      "physical properties",
+      "chemical properties",
+      "chemical",
+      "properties",
+      "compound"
+     ]
+    },
+    {
+     "id": "1.3.2",
+     "heading": "Measurement of physical properties",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": [
+      "english system",
+      "metric system"
+     ]
+    },
+    {
+     "id": "1.3.3",
+     "heading": "The International System of Units (SI)",
+     "pages": [
+      7,
+      9
+     ],
+     "terms": [
+      "maintaining the national",
+      "standards of measurement"
+     ]
+    },
+    {
+     "id": "1.3.4",
+     "heading": "Mass and Weight",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": [
+      "mass",
+      "weight"
+     ]
+    },
+    {
+     "id": "1.3.5",
+     "heading": "Volume",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.4",
+     "heading": "Uncertainty in Measurement",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.3.6",
+     "heading": "Density",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.3.7",
+     "heading": "Temperature",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.4.1",
+     "heading": "Scientific Notation",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": [
+      "reference standard",
+      "multiplication and division",
+      "significant figures",
+      "addition and subtraction"
+     ]
+    },
+    {
+     "id": "1.4.2",
+     "heading": "Significant Figures",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": [
+      "precision",
+      "accuracy"
+     ]
+    },
+    {
+     "id": "1.4.3",
+     "heading": "Dimensional Analysis",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": [
+      "factor label method",
+      "dimensional analysis",
+      "factors"
+     ]
+    },
+    {
+     "id": "1.5",
+     "heading": "Laws of Chemical",
+     "pages": [
+      14,
+      14
+     ],
+     "terms": [
+      "combinations"
+     ]
+    },
+    {
+     "id": "1.5.1",
+     "heading": "Law of Conservation of Mass",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.5.5",
+     "heading": "Avogadro’s Law",
+     "pages": [
+      15,
+      15
+     ],
+     "terms": [
+      "atoms",
+      "molecules",
+      "polyatomic",
+      "diatomic"
+     ]
+    },
+    {
+     "id": "1.5.2",
+     "heading": "Law of Definite Proportions",
+     "pages": [
+      15,
+      15
+     ],
+     "terms": [
+      "definite composition"
+     ]
+    },
+    {
+     "id": "1.5.3",
+     "heading": "Law of Multiple Proportions",
+     "pages": [
+      15,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.5.4",
+     "heading": "Gay",
+     "pages": [
+      15,
+      16
+     ],
+     "terms": [
+      "gaseous",
+      "volumes"
+     ]
+    },
+    {
+     "id": "1.6",
+     "heading": "Dalton’s Atomic Theory",
+     "pages": [
+      16,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.7",
+     "heading": "Atomic and Molecular Masses",
+     "pages": [
+      16,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.7.1",
+     "heading": "Atomic Mass",
+     "pages": [
+      16,
+      17
+     ],
+     "terms": [
+      "amu",
+      "relative",
+      "isotopes",
+      "atomic",
+      "mass unit",
+      "unified mass"
+     ]
+    },
+    {
+     "id": "1.7.2",
+     "heading": "Average Atomic Mass",
+     "pages": [
+      17,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.7.3",
+     "heading": "Molecular Mass",
+     "pages": [
+      17,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.7.4",
+     "heading": "Formula Mass",
+     "pages": [
+      17,
+      18
+     ],
+     "terms": [
+      "formula mass",
+      "constant",
+      "molar mass"
+     ]
+    },
+    {
+     "id": "1.9",
+     "heading": "Percentage Composition",
+     "pages": [
+      18,
+      18
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.8",
+     "heading": "Mole concept and Molar Masses",
+     "pages": [
+      18,
+      19
+     ],
+     "terms": [
+      "mole"
+     ]
+    },
+    {
+     "id": "1.9.1",
+     "heading": "Empirical Formula for Molecular",
+     "pages": [
+      19,
+      20
+     ],
+     "terms": [
+      "mole",
+      "moles",
+      "molecule",
+      "empirical formula",
+      "molecular",
+      "formula",
+      "molecules"
+     ]
+    },
+    {
+     "id": "1.10.1",
+     "heading": "Limiting Reagent",
+     "pages": [
+      20,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.10",
+     "heading": "Stoichiometry and",
+     "pages": [
+      20,
+      21
+     ],
+     "terms": [
+      "stoichiometric calculations",
+      "balanced",
+      "elements",
+      "limiting reagent"
+     ]
+    },
+    {
+     "id": "1.10.2",
+     "heading": "Reactions in Solutions",
+     "pages": [
+      21,
+      24
+     ],
+     "terms": []
+    },
+    {
+     "id": "s34",
+     "heading": "Summary",
+     "pages": [
+      24,
+      25
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s35",
+     "heading": "exerciseS",
+     "pages": [
+      25,
+      28
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "kech102",
+   "part_no": 2,
+   "chapter_no": 2,
+   "title": "Structure of Atom",
+   "pages": 45,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "atomic theory"
+     ]
+    },
+    {
+     "id": "2.1",
+     "heading": "Discovery of Sub-atomic",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": [
+      "particles"
+     ]
+    },
+    {
+     "id": "2.1.1",
+     "heading": "Discovery of Electron",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": [
+      "cathode ray particles",
+      "electrons"
+     ]
+    },
+    {
+     "id": "2.1.2",
+     "heading": "Charge to Mass Ratio of Electron",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.1.3",
+     "heading": "Charge on the Electron",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.1.4",
+     "heading": "Discovery of Protons and Neutrons",
+     "pages": [
+      4,
+      4
+     ],
+     "terms": [
+      "canal",
+      "rays",
+      "proton",
+      "neutrons"
+     ]
+    },
+    {
+     "id": "2.2",
+     "heading": "Atomic Models",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.2.1",
+     "heading": "Thomson Model of Atom",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": [
+      "plum pudding"
+     ]
+    },
+    {
+     "id": "2.2.2",
+     "heading": "Rutherford’s Nuclear Model of Atom",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": [
+      "particle scattering experiment",
+      "nucleus",
+      "orbits"
+     ]
+    },
+    {
+     "id": "2.2.3",
+     "heading": "Atomic Number and Mass Number",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": [
+      "atomic number",
+      "number of electrons",
+      "nucleons",
+      "mass number (a)",
+      "neutrons (n)"
+     ]
+    },
+    {
+     "id": "2.2.4",
+     "heading": "Isobars and Isotopes",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": [
+      "isotopes",
+      "protium",
+      "deuterium",
+      "tritium"
+     ]
+    },
+    {
+     "id": "2.2.5",
+     "heading": "Drawbacks of Rutherford Model",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.3",
+     "heading": "Developments Leading to the",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.3.1",
+     "heading": "Wave Nature of Electromagnetic Radiation",
+     "pages": [
+      9,
+      11
+     ],
+     "terms": [
+      "electromagnetic waves",
+      "electromagnetic radiation",
+      "electromagnetic spectrum",
+      "visible",
+      "light",
+      "speed",
+      "wavenumber"
+     ]
+    },
+    {
+     "id": "2.3.2",
+     "heading": "Particle Nature of Electromagnetic",
+     "pages": [
+      11,
+      16
+     ],
+     "terms": [
+      "radiation",
+      "quantum",
+      "photoelectric effect",
+      "theory",
+      "threshold frequency",
+      "dual",
+      "behaviour",
+      "electromagnetic"
+     ]
+    },
+    {
+     "id": "2.3.3",
+     "heading": "Evidence for",
+     "pages": [
+      16,
+      18
+     ],
+     "terms": [
+      "quantized",
+      "spectra",
+      "spectrum",
+      "continuous spectrum",
+      "emission spectrum",
+      "excited",
+      "spectroscopy",
+      "line spectra",
+      "atomic spectra",
+      "line emission spectra",
+      "balmer series",
+      "rydberg constant"
+     ]
+    },
+    {
+     "id": "2.4",
+     "heading": "Bohr’s Model for Hydrogen",
+     "pages": [
+      18,
+      20
+     ],
+     "terms": [
+      "atom",
+      "orbits",
+      "angular momentum",
+      "principal quantum numbers",
+      "orbit",
+      "rydberg constant",
+      "energy"
+     ]
+    },
+    {
+     "id": "2.4.1",
+     "heading": "Explanation of Line Spectrum of Hydrogen",
+     "pages": [
+      20,
+      21
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.4.2",
+     "heading": "Limitations of Bohr’s Model",
+     "pages": [
+      21,
+      21
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.5",
+     "heading": "Towards Quantum Mechanical",
+     "pages": [
+      21,
+      21
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.5.1",
+     "heading": "Dual Behaviour of Matter",
+     "pages": [
+      21,
+      22
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.5.2",
+     "heading": "Heisenberg’s Uncertainty Principle",
+     "pages": [
+      22,
+      25
+     ],
+     "terms": [
+      "particles",
+      "consequence"
+     ]
+    },
+    {
+     "id": "2.6",
+     "heading": "Quantum Mechanical Model of",
+     "pages": [
+      25,
+      26
+     ],
+     "terms": [
+      "atom",
+      "quantum mechanics",
+      "schrödinger equation",
+      "equation",
+      "principal quantum number",
+      "azimuthal quantum number",
+      "magnetic quantum number",
+      "atomic orbitals"
+     ]
+    },
+    {
+     "id": "2.6.1",
+     "heading": "Orbitals and Quantum Numbers",
+     "pages": [
+      26,
+      29
+     ],
+     "terms": [
+      "electron",
+      "shell",
+      "azimuthal quantum number",
+      "subsidiary quantum number",
+      "sub-shells",
+      "sub-levels",
+      "electron spin ‘s",
+      "spin quantum number",
+      "nodal surfaces",
+      "nodes"
+     ]
+    },
+    {
+     "id": "2.6.2",
+     "heading": "Shapes of Atomic Orbitals",
+     "pages": [
+      29,
+      31
+     ],
+     "terms": [
+      "boundary surface diagrams",
+      "radial nodes"
+     ]
+    },
+    {
+     "id": "2.6.3",
+     "heading": "Energies of Orbitals",
+     "pages": [
+      31,
+      33
+     ],
+     "terms": [
+      "degenerate",
+      "ground state",
+      "excited state",
+      "inner shell electrons",
+      "effective nuclear charge",
+      "atomic number"
+     ]
+    },
+    {
+     "id": "2.6.4",
+     "heading": "Filling of Orbitals in Atom",
+     "pages": [
+      33,
+      35
+     ],
+     "terms": [
+      "aufbau principle",
+      "rule",
+      "pauli exclusion principle",
+      "quantum number",
+      "degenerate orbitals"
+     ]
+    },
+    {
+     "id": "2.6.5",
+     "heading": "Electronic Configuration of Atoms",
+     "pages": [
+      35,
+      36
+     ],
+     "terms": [
+      "electronic configuration",
+      "valence electrons"
+     ]
+    },
+    {
+     "id": "2.6.6",
+     "heading": "Stability of Completely Filled and Half Filled Subshells",
+     "pages": [
+      36,
+      40
+     ],
+     "terms": []
+    },
+    {
+     "id": "s29",
+     "heading": "Summary",
+     "pages": [
+      40,
+      41
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s30",
+     "heading": "EXERCISES",
+     "pages": [
+      41,
+      45
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "kech103",
+   "part_no": 3,
+   "chapter_no": 3,
+   "title": "Classification of Elements and Periodicity in Properties",
+   "pages": 26,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.1",
+     "heading": "WHY DO WE NEED TO CLASSIFY ELEMENTS ?",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.2",
+     "heading": "GENESIS OF PERIODIC CLASSIFICATION",
+     "pages": [
+      2,
+      5
+     ],
+     "terms": [
+      "law of octaves",
+      "law of triads",
+      "weights",
+      "eka-silicon (germanium)"
+     ]
+    },
+    {
+     "id": "3.3",
+     "heading": "MODERN PERIODIC LAW AND THE PRESENT FORM OF THE PERIODIC",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": [
+      "groups",
+      "periodic table",
+      "modern periodic law",
+      "periodic law",
+      "long form",
+      "periodic",
+      "series",
+      "periods",
+      "families"
+     ]
+    },
+    {
+     "id": "3.4",
+     "heading": "NOMENCLATURE OF ELEMENTS WITH ATOMIC NUMBERS > 100",
+     "pages": [
+      5,
+      8
+     ],
+     "terms": [
+      "notation for iupac",
+      "nomenclature of elements"
+     ]
+    },
+    {
+     "id": "3.5",
+     "heading": "ELECTRONIC CONFIGURATIONS OF ELEMENTS AND THE PERIODIC",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": [
+      "block",
+      "orbitals",
+      "transition series",
+      "inner transition series",
+      "shell",
+      "electronic",
+      "configuration",
+      "lanthanoid series",
+      "inner transition",
+      "series",
+      "actinoid series"
+     ]
+    },
+    {
+     "id": "3.6",
+     "heading": "ELECTRONIC CONFIGURATIONS",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.6.1",
+     "heading": "The s-Block Elements",
+     "pages": [
+      9,
+      11
+     ],
+     "terms": [
+      "block elements"
+     ]
+    },
+    {
+     "id": "3.6.2",
+     "heading": "The p-Block Elements",
+     "pages": [
+      11,
+      11
+     ],
+     "terms": [
+      "block elements",
+      "group elements",
+      "noble gases",
+      "halogens",
+      "chalcogens"
+     ]
+    },
+    {
+     "id": "3.6.3",
+     "heading": "The d-Block Elements (Transition Elements)",
+     "pages": [
+      11,
+      11
+     ],
+     "terms": [
+      "block elements",
+      "transition",
+      "elements"
+     ]
+    },
+    {
+     "id": "3.6.4",
+     "heading": "The f-Block Elements",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": [
+      "inner-transition elements",
+      "lanthanoids",
+      "actinoids",
+      "inner",
+      "transition elements",
+      "block elements",
+      "transuranium",
+      "elements"
+     ]
+    },
+    {
+     "id": "3.6.5",
+     "heading": "Metals, Non-metals and Metalloids",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": [
+      "periodic table",
+      "blocks",
+      "metals",
+      "non-metals",
+      "semi-metals",
+      "metalloids"
+     ]
+    },
+    {
+     "id": "3.7",
+     "heading": "PERIODIC TRENDS IN PROPERTIES OF ELEMENTS",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.7.1",
+     "heading": "Trends in Physical Properties",
+     "pages": [
+      12,
+      19
+     ],
+     "terms": [
+      "covalent radius",
+      "metallic radius",
+      "atomic radius",
+      "periodic table",
+      "cation",
+      "anion",
+      "isoelectronic species",
+      "ionization enthalpy",
+      "shielding",
+      "screening",
+      "electron gain",
+      "enthalpy"
+     ]
+    },
+    {
+     "id": "3.7.2",
+     "heading": "Periodic Trends in Chemical",
+     "pages": [
+      19,
+      21
+     ],
+     "terms": [
+      "properties",
+      "states",
+      "period elements",
+      "compounds",
+      "diagonal relationship",
+      "blocks"
+     ]
+    },
+    {
+     "id": "3.7.3",
+     "heading": "Periodic",
+     "pages": [
+      21,
+      22
+     ],
+     "terms": [
+      "trends",
+      "chemical",
+      "reactivity"
+     ]
+    },
+    {
+     "id": "s16",
+     "heading": "SUMMARY",
+     "pages": [
+      22,
+      23
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s17",
+     "heading": "Exercises",
+     "pages": [
+      23,
+      26
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "kech104",
+   "part_no": 4,
+   "chapter_no": 4,
+   "title": "Chemical Bonding and Molecular Structure",
+   "pages": 36,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.1",
+     "heading": "KÖSSEL-LEWIS APPROACH TO CHEMICAL BONDING",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": [
+      "chemical bonds",
+      "lewis symbols",
+      "valence electrons",
+      "symbols",
+      "group valence"
+     ]
+    },
+    {
+     "id": "4.1.1",
+     "heading": "Octet Rule",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": [
+      "electronic theory",
+      "chemical bonding",
+      "octet rule"
+     ]
+    },
+    {
+     "id": "4.1.2",
+     "heading": "Covalent Bond",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": [
+      "covalent",
+      "bond",
+      "structures",
+      "multiple bonds"
+     ]
+    },
+    {
+     "id": "4.1.3",
+     "heading": "Lewis Representation of Simple Molecules (the Lewis Structures)",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": [
+      "rule"
+     ]
+    },
+    {
+     "id": "4.1.4",
+     "heading": "Formal Charge",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.1.5",
+     "heading": "Limitations of the Octet Rule",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": [
+      "odd-electron molecules"
+     ]
+    },
+    {
+     "id": "4.2",
+     "heading": "IONIC OR ELECTROVALENT BOND",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": [
+      "electron gain enthalpy"
+     ]
+    },
+    {
+     "id": "4.2.1",
+     "heading": "Lattice Enthalpy",
+     "pages": [
+      8,
+      8
+     ],
+     "terms": [
+      "ions"
+     ]
+    },
+    {
+     "id": "4.3.1",
+     "heading": "Bond Length",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": [
+      "nonbonded situation"
+     ]
+    },
+    {
+     "id": "4.3.2",
+     "heading": "Bond Angle",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.3.3",
+     "heading": "Bond Enthalpy",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": [
+      "molecules"
+     ]
+    },
+    {
+     "id": "4.3.4",
+     "heading": "Bond Order",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": [
+      "molecule",
+      "decreases"
+     ]
+    },
+    {
+     "id": "4.3.5",
+     "heading": "Resonance Structures",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": [
+      "accurately",
+      "resonance hybrid",
+      "carbonate ion",
+      "misconceptions"
+     ]
+    },
+    {
+     "id": "4.3.6",
+     "heading": "Polarity of Bonds",
+     "pages": [
+      11,
+      13
+     ],
+     "terms": [
+      "dipole moment"
+     ]
+    },
+    {
+     "id": "4.4",
+     "heading": "THE VALENCE SHELL ELECTRON PAIR REPULSION (VSEPR) THEORY",
+     "pages": [
+      13,
+      18
+     ],
+     "terms": [
+      "trigonal-bipyramidal and octahedral"
+     ]
+    },
+    {
+     "id": "4.5",
+     "heading": "VALENCE BOND THEORY",
+     "pages": [
+      18,
+      19
+     ],
+     "terms": [
+      "valence bond theory",
+      "bond enthalpy"
+     ]
+    },
+    {
+     "id": "4.5.1",
+     "heading": "Orbital Overlap Concept",
+     "pages": [
+      19,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.5.2",
+     "heading": "Directional Properties of Bonds",
+     "pages": [
+      20,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.5.3",
+     "heading": "Overlapping of Atomic Orbitals",
+     "pages": [
+      20,
+      21
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.5.4",
+     "heading": "Types of Overlapping and Nature of Covalent Bonds",
+     "pages": [
+      21,
+      21
+     ],
+     "terms": [
+      "overlapping",
+      "sigma",
+      "bond"
+     ]
+    },
+    {
+     "id": "4.5.5",
+     "heading": "Strength of Sigma and pi Bonds",
+     "pages": [
+      21,
+      21
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.6",
+     "heading": "HYBRIDISATION",
+     "pages": [
+      21,
+      22
+     ],
+     "terms": [
+      "hybrid orbitals",
+      "hybridisation"
+     ]
+    },
+    {
+     "id": "4.6.1",
+     "heading": "Types of Hybridisation",
+     "pages": [
+      22,
+      25
+     ],
+     "terms": [
+      "hybridisation",
+      "molecule",
+      "sp hybridisation",
+      "having"
+     ]
+    },
+    {
+     "id": "4.6.3",
+     "heading": "Hybridisation of Elements involving d Orbitals",
+     "pages": [
+      25,
+      26
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.7",
+     "heading": "MOLECULAR ORBITAL THEORY",
+     "pages": [
+      26,
+      27
+     ],
+     "terms": [
+      "bonding",
+      "molecular orbital",
+      "antibonding molecular orbital"
+     ]
+    },
+    {
+     "id": "4.7.1",
+     "heading": "Formation of Molecular Orbitals Linear",
+     "pages": [
+      27,
+      28
+     ],
+     "terms": [
+      "combination",
+      "atomic",
+      "orbitals (lcao)",
+      "bonding",
+      "molecular orbital",
+      "antibonding molecular orbital"
+     ]
+    },
+    {
+     "id": "4.7.2",
+     "heading": "Conditions for the Combination of Atomic Orbitals",
+     "pages": [
+      28,
+      28
+     ],
+     "terms": [
+      "molecular axis"
+     ]
+    },
+    {
+     "id": "4.7.3",
+     "heading": "Types of Molecular Orbitals",
+     "pages": [
+      28,
+      28
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.7.4",
+     "heading": "Energy Level Diagram for Molecular Orbitals",
+     "pages": [
+      28,
+      30
+     ],
+     "terms": [
+      "molecular orbitals"
+     ]
+    },
+    {
+     "id": "4.7.5",
+     "heading": "Electronic Configuration and",
+     "pages": [
+      30,
+      30
+     ],
+     "terms": [
+      "molecular behaviour",
+      "electronic",
+      "stability of molecules",
+      "bond order",
+      "orbitals",
+      "magnetic nature"
+     ]
+    },
+    {
+     "id": "4.8",
+     "heading": "BONDING IN SOME HOMONUCLEAR DIATOMIC MOLECULES",
+     "pages": [
+      30,
+      32
+     ],
+     "terms": [
+      "experimental observation"
+     ]
+    },
+    {
+     "id": "4.9",
+     "heading": "HYDROGEN BONDING",
+     "pages": [
+      32,
+      32
+     ],
+     "terms": [
+      "molecule"
+     ]
+    },
+    {
+     "id": "4.9.1",
+     "heading": "Cause of Formation of Hydrogen Bond",
+     "pages": [
+      32,
+      33
+     ],
+     "terms": []
+    },
+    {
+     "id": "s34",
+     "heading": "SUMMARY",
+     "pages": [
+      33,
+      33
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "4.9.2",
+     "heading": "Types of H-Bonds",
+     "pages": [
+      33,
+      34
+     ],
+     "terms": []
+    },
+    {
+     "id": "s36",
+     "heading": "EXERCISES",
+     "pages": [
+      34,
+      36
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "kech105",
+   "part_no": 5,
+   "chapter_no": 5,
+   "title": "Thermodynamics",
+   "pages": 32,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.1",
+     "heading": "Thermodynamic terms",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.1.1",
+     "heading": "The System and the Surroundings",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": [
+      "system",
+      "surroundings",
+      "boundary"
+     ]
+    },
+    {
+     "id": "5.1.2",
+     "heading": "Types of the System",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.1.3",
+     "heading": "The State of the System",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": [
+      "state variables",
+      "state",
+      "state functions",
+      "functions"
+     ]
+    },
+    {
+     "id": "5.1.4",
+     "heading": "The Internal Energy as a State Function",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": [
+      "adiabatic",
+      "second way",
+      "thermodynamics"
+     ]
+    },
+    {
+     "id": "5.2",
+     "heading": "Applications",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.2.1",
+     "heading": "Work",
+     "pages": [
+      5,
+      8
+     ],
+     "terms": [
+      "reversible conditions",
+      "ideal gas"
+     ]
+    },
+    {
+     "id": "5.2.2",
+     "heading": "Enthalpy, H",
+     "pages": [
+      8,
+      17
+     ],
+     "terms": [
+      "extensive property",
+      "intensive properties",
+      "calorimetry",
+      "enthalpy change",
+      "reaction enthalpy",
+      "standard states",
+      "changes",
+      "phase",
+      "transformations",
+      "constant",
+      "heat"
+     ]
+    },
+    {
+     "id": "5.5",
+     "heading": "Enthalpies for different types of reactions",
+     "pages": [
+      17,
+      22
+     ],
+     "terms": [
+      "reactants and products",
+      "atoms",
+      "mean bond enthalpy",
+      "born-haber cycle"
+     ]
+    },
+    {
+     "id": "5.6",
+     "heading": "spontaneity",
+     "pages": [
+      22,
+      27
+     ],
+     "terms": [
+      "thermodynamics",
+      "entropy",
+      "heat"
+     ]
+    },
+    {
+     "id": "5.7",
+     "heading": "Gibbs energy change and equilibrium",
+     "pages": [
+      27,
+      29
+     ],
+     "terms": []
+    },
+    {
+     "id": "s12",
+     "heading": "Summary",
+     "pages": [
+      29,
+      30
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s13",
+     "heading": "Exercises",
+     "pages": [
+      30,
+      32
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "kech106",
+   "part_no": 6,
+   "chapter_no": 6,
+   "title": "Equilibrium",
+   "pages": 53,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "equilibrium state",
+      "equilibrium mixture",
+      "dynamic equilibrium",
+      "chemical equilibrium",
+      "ionic equilibrium",
+      "phase transformation processes"
+     ]
+    },
+    {
+     "id": "6.1.1",
+     "heading": "Solid-Liquid Equilibrium",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.1.2",
+     "heading": "Liquid-Vapour Equilibrium",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.1.3",
+     "heading": "Solid – Vapour Equilibrium",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.1.4",
+     "heading": "Equilibrium Involving Dissolution of Solid or Gases in Liquids",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": [
+      "solids in liquids",
+      "gases in liquids"
+     ]
+    },
+    {
+     "id": "6.1.5",
+     "heading": "General Characteristics of",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": [
+      "equilibria involving physical",
+      "processes"
+     ]
+    },
+    {
+     "id": "6.2",
+     "heading": "EQUILIBRIUM IN CHEMICAL PROCESSES – DYNAMIC",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": [
+      "chemical"
+     ]
+    },
+    {
+     "id": "6.3",
+     "heading": "LAW OF CHEMICAL EQUILIBRIUM AND EQUILIBRIUM CONSTANT",
+     "pages": [
+      7,
+      10
+     ],
+     "terms": [
+      "equilibrium",
+      "equation",
+      "direction"
+     ]
+    },
+    {
+     "id": "6.4",
+     "heading": "HOMOGENEOUS EQUILIBRIA",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.4.1",
+     "heading": "Equilibrium Constant in Gaseous Systems",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.5",
+     "heading": "HETEROGENEOUS EQUILIBRIA",
+     "pages": [
+      12,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.6.1",
+     "heading": "Predicting the Extent of a",
+     "pages": [
+      14,
+      14
+     ],
+     "terms": [
+      "reaction"
+     ]
+    },
+    {
+     "id": "6.6",
+     "heading": "APPLICATIONS OF EQUILIBRIUM CONSTANTS",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.6.2",
+     "heading": "Predicting the Direction of the Reaction",
+     "pages": [
+      15,
+      16
+     ],
+     "terms": [
+      "reaction quotient"
+     ]
+    },
+    {
+     "id": "6.6.3",
+     "heading": "Calculating Equilibrium",
+     "pages": [
+      16,
+      17
+     ],
+     "terms": [
+      "concentrations"
+     ]
+    },
+    {
+     "id": "6.8",
+     "heading": "FACTORS AFFECTING EQUILIBRIA",
+     "pages": [
+      17,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.7",
+     "heading": "Relationship between",
+     "pages": [
+      17,
+      18
+     ],
+     "terms": [
+      "equilibrium constant",
+      "reaction quotient",
+      "gibbs energy"
+     ]
+    },
+    {
+     "id": "6.8.1",
+     "heading": "Effect of Concentration Change",
+     "pages": [
+      18,
+      19
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.8.2",
+     "heading": "Effect of Pressure Change",
+     "pages": [
+      19,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.8.3",
+     "heading": "Effect of Inert Gas Addition",
+     "pages": [
+      20,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.8.4",
+     "heading": "Effect of Temperature Change",
+     "pages": [
+      20,
+      21
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.8.5",
+     "heading": "Effect of a Catalyst",
+     "pages": [
+      21,
+      21
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.9",
+     "heading": "IONIC EQUILIBRIUM IN SOLUTION",
+     "pages": [
+      21,
+      22
+     ],
+     "terms": [
+      "ionic",
+      "equilibrium"
+     ]
+    },
+    {
+     "id": "6.10",
+     "heading": "ACIDS, BASES AND SALTS",
+     "pages": [
+      22,
+      23
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.10.1",
+     "heading": "Arrhenius Concept of Acids and Bases",
+     "pages": [
+      23,
+      23
+     ],
+     "terms": [
+      "hydronium ion"
+     ]
+    },
+    {
+     "id": "6.10.2",
+     "heading": "The Brönsted-Lowry Acids and",
+     "pages": [
+      23,
+      25
+     ],
+     "terms": [
+      "bases",
+      "conjugate acid-base pair",
+      "vice",
+      "versa",
+      "species",
+      "conjugate\t     conjugate",
+      "acid",
+      "base"
+     ]
+    },
+    {
+     "id": "6.10.3",
+     "heading": "Lewis Acids and Bases",
+     "pages": [
+      25,
+      25
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.11",
+     "heading": "IONIZATION OF ACIDS AND BASES",
+     "pages": [
+      25,
+      26
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.11.1",
+     "heading": "The Ionization Constant of Water and its Ionic Product",
+     "pages": [
+      26,
+      26
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.11.2",
+     "heading": "The pH Scale",
+     "pages": [
+      26,
+      28
+     ],
+     "terms": [
+      "ph scale"
+     ]
+    },
+    {
+     "id": "6.11.3",
+     "heading": "Ionization Constants of Weak Acids",
+     "pages": [
+      28,
+      30
+     ],
+     "terms": [
+      "dissociation or ionization",
+      "constant",
+      "acid"
+     ]
+    },
+    {
+     "id": "6.11.4",
+     "heading": "Ionization of Weak Bases",
+     "pages": [
+      30,
+      32
+     ],
+     "terms": [
+      "base ionization constant",
+      "equilibrium constant",
+      "reactions"
+     ]
+    },
+    {
+     "id": "6.11.6",
+     "heading": "Di- and Polybasic Acids and Di-and Polyacidic Bases",
+     "pages": [
+      32,
+      33
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.11.8",
+     "heading": "Common Ion Effect in the",
+     "pages": [
+      33,
+      33
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.11.7",
+     "heading": "Factors Affecting Acid Strength",
+     "pages": [
+      33,
+      34
+     ],
+     "terms": [
+      "strength",
+      "polarity",
+      "common ion effect"
+     ]
+    },
+    {
+     "id": "6.11.9",
+     "heading": "Hydrolysis of Salts and the pH of their Solutions",
+     "pages": [
+      34,
+      35
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.12",
+     "heading": "BUFFER SOLUTIONS",
+     "pages": [
+      35,
+      36
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.12.1",
+     "heading": "Designing Buffer Solution",
+     "pages": [
+      36,
+      37
+     ],
+     "terms": [
+      "henderson–hasselbalch equation"
+     ]
+    },
+    {
+     "id": "6.13",
+     "heading": "SOLUBILITY EQUILIBRIA OF SPARINGLY SOLUBLE SALTS",
+     "pages": [
+      37,
+      37
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.13.1",
+     "heading": "Solubility Product Constant",
+     "pages": [
+      37,
+      39
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.13.2",
+     "heading": "Common Ion Effect on Solubility of Ionic Salts",
+     "pages": [
+      39,
+      40
+     ],
+     "terms": []
+    },
+    {
+     "id": "s41",
+     "heading": "SUMMARY",
+     "pages": [
+      40,
+      41
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s42",
+     "heading": "EXERCISES",
+     "pages": [
+      41,
+      53
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  }
+ ]
+}

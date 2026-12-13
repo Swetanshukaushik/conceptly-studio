@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-maths-ch04-t0
 ## What the reel must teach
 A letter can stand for a number we do not know yet.
 
+## Where the book teaches it
+Expressions using Letter-Numbers (gegp1, edition printed 2026): gegp104#4.3 Omission of the Multiplication Symbol in Algebraic Expressions (pages 6-7); gegp104#4.1 The Notion of Letter-Numbers (pages 1-5). Match: high.
+
+Book terms to use: letter-numbers, algebraic expressions, quantity needed, relationship, expression.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

@@ -8,6 +8,11 @@ Already published as an animated reel: `topic-science6-11-why-forests-matter` (s
 ## What the reel must teach
 Tree roots hold soil in place and leaves feed it, so cutting forests lets rain wash away good soil.
 
+## Where the book teaches it
+Nature's Treasures (fecu1, edition printed 2026): fecu111#11.4 Forests (pages 10-12); fecu111#11.5 Soil, Rocks and Minerals (pages 12-15). Match: high.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

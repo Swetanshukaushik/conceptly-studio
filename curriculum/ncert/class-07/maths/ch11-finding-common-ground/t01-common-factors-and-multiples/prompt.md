@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-maths-ch11-t0
 ## What the reel must teach
 The greatest common factor and the least common multiple help solve sharing and meeting problems.
 
+## Where the book teaches it
+Finding Common Ground (gegp2, edition printed 2025): gegp203#3.2 Least, but not Last! (pages 9-12); gegp203#3.3 Patterns, Properties, and a Pretty Procedure! (pages 12-19). Match: high.
+
+Book terms to use: general, statement, generalisation.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: divides (class 8).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

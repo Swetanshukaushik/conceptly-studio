@@ -302,3 +302,22 @@ An audit of one still per scene type (anatomy, biology, chemistry, molecules, ph
   - `--real` and `--jobs` options.
   - Bench: 81.5 before the note and dedupe, then 84.8.
   - 1302c154's science score still counts the kittens in the old design. The regeneration source (`designs_real`) has them fixed.
+
+## Studio Tools page (2026-12-13)
+`/tools` (linked as "🧰 Tools" in the Studio header). API: `src/api/tools.py` (`/api/tools/*`, signed-in only). Page: `src/web/tools/`.
+- **Syllabus:**
+  - browse class, subject, chapter and topic from the NCERT index;
+  - open a topic to see the fact it must teach, its storyboard and its syllabus grounding (local NCERT text, when indexed);
+  - select topics and queue reel jobs on a tier (topics with a job are skipped).
+- **Quality:**
+  - per live reel, a background check runs the scorecard (realism, accuracy, sync, audio, …) plus the renderer's accuracy and layout lint, and grabs 4 frames;
+  - shows blocking problems and advisories.
+- **Regenerate:** every live reel with its design (outdoor real, redesign or original), quality and latest local render.
+  - **Preview** re-renders and checks without publishing.
+  - **Compare** plays the live and new videos side by side.
+  - **Publish** and **Rollback** change the live app and need a confirm.
+  - Rollback is new in `scripts/publish_revisual.py --rollback`: it points the reel back to the video before its last republish and logs the change.
+- **Assets:** every model, photographed environment and texture, with licence, source, real size and animation clips.
+  - Thumbnails come from Poly Haven or are rendered locally into `output/thumbs` ("Render missing thumbnails").
+- Heavy work runs as background tasks, one at a time, listed under "Background tasks".
+- Tests: `tests/test_tools_api.py`.

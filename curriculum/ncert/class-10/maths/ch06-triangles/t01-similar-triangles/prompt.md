@@ -6,6 +6,11 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-maths-ch06-t0
 ## What the reel must teach
 Triangles with the same angles have sides in the same ratio.
 
+## Where the book teaches it
+Triangles (jemh1, edition printed 2025): jemh106#6.2 Similar Figures (pages 2-6); jemh106#6.4 Criteria for Similarity of Triangles (pages 13-22). Match: high.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

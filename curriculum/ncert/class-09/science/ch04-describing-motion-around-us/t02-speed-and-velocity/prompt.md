@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-science-ch04-
 ## What the reel must teach
 Speed is how fast and velocity is how fast in a given direction.
 
+## Where the book teaches it
+Describing Motion Around Us (iesc1, edition printed 2026): iesc104#4.1.3 Average speed and average velocity (pages 5-7); iesc104#4.1.4 Average acceleration (pages 7-9). Match: high.
+
+Book terms to use: average velocity, average speed, metre per second, rate of change, average acceleration.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: instantaneous velocity (class 11), graphically (class 11), process becomes clear (class 11), instants (class 11), instantaneous speed (class 11).
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

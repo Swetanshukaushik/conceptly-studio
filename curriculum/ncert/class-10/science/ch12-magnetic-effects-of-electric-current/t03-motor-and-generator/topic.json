@@ -8,8 +8,8 @@
   "book_code": "jesc1",
   "chapter_no": 12,
   "chapter_title": "Magnetic Effects of Electric Current",
-  "chapter_title_source": "recalled",
-  "topic_source": "authored from the chapter title and the book's themes; check against the printed chapter before sign-off"
+  "chapter_title_source": "book",
+  "topic_source": "authored in our own words, then matched to the NCERT book section(s) in syllabus_context; the section text is served locally at generation time (src/services/ncert_packs.py syllabus_text)"
  },
  "topic": {
   "title": "Motor And Generator",
@@ -276,5 +276,43 @@
   "3. Request the clip length in clip_request_sec and trim to the shot's seconds. Re-roll a shot that drifts from its keyframe rather than editing the prompt.",
   "4. Write the narration with _spec/master_prompt.md (word budget above), render the voice with the studio voice step, then place the shots on the timeline, add overlays and captions, and export 9:16."
  ],
- "existing_reel": null
+ "existing_reel": null,
+ "syllabus_context": {
+  "book": {
+   "code": "jesc1",
+   "file": "jesc112",
+   "chapter_title": "Magnetic Effects of Electric Current",
+   "edition": 2026
+  },
+  "sections": [
+   {
+    "ref": "jesc112#12.3",
+    "heading": "FORCE ON A CURRENT-CARRYING CONDUCTOR IN A MAGNETIC FIELD",
+    "pages": [
+     8,
+     10
+    ]
+   },
+   {
+    "ref": "jesc112#12.2.4",
+    "heading": "Magnetic Field due to a Current in a Solenoid",
+    "pages": [
+     7,
+     8
+    ]
+   }
+  ],
+  "key_terms": [],
+  "depth": {
+   "class": 10,
+   "age": "14 to 16",
+   "stay_within": "Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.",
+   "leave_for_later": []
+  },
+  "match": {
+   "score": 59.11,
+   "confidence": "high"
+  },
+  "key_fact": "A motor turns electrical energy into motion, and a generator does the reverse by electromagnetic induction."
+ }
 }

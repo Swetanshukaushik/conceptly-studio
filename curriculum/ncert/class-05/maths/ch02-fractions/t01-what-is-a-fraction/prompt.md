@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c05-maths-ch02-t01
 ## What the reel must teach
 A fraction is an equal part of a whole.
 
+## Where the book teaches it
+Fractions (eemm1, edition printed 2026): eemm102#s3 Fractions Greater Than 1 (pages 8-12); eemm102#s5 Comparing Fractions With Reference to 1 (a whole) (pages 13-13). Match: high.
+
+Depth: Teach at the level of the Class 5 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: finding the product (class 7), hour (class 7), distance (class 7), situation (class 7), multiplication (class 6), relationship (class 7).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c03-science-ch09-t
 ## What the reel must teach
 Washing hands with soap before eating and after the toilet keeps us from getting sick.
 
+## Where the book teaches it
+Staying Healthy and Happy (ceev1, edition printed 2026): ceev109#s2 Daily routine (pages 2-5); ceev109#s1 Clean and bright (pages 2-2). Match: high.
+
+Depth: Teach at the level of the Class 3 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

@@ -6,6 +6,13 @@ Reel length 24 s | 3 shots | audience age 6 to 8 | id `ncert-c01-maths-ch02-t02-
 ## What the reel must teach
 Round things roll and flat-sided things slide.
 
+## Where the book teaches it
+What is Long? What is Round? (aejm1, edition printed 2026): aejm102#0 Introduction (pages 1-8). Match: high.
+
+Book terms to use: wise grandmother.
+
+Depth: Teach at the level of the Class 1 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 43 words. very short sentences of 4 to 7 words, Indian English, warm and playful, one question to the child.
 
 ## Storyboard

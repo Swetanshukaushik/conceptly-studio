@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-science-ch04-
 ## What the reel must teach
 Non-metals such as sulphur and carbon are usually dull, brittle and poor conductors.
 
+## Where the book teaches it
+The World of Metals and Non-metals (gecu1, edition printed 2026): gecu104#4.1.5 Conduction of electricity (pages 7-8); gecu104#4.1.1 Malleability (pages 2-4). Match: high.
+
+Book terms to use: reason, design, good conductors, poor conductors, record, metals, brittle.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

@@ -1,0 +1,13 @@
+{
+ "class": 11,
+ "subject": "physics",
+ "chapter_no": 4,
+ "title": "Laws of Motion",
+ "title_confirmed": true,
+ "topics": [
+  "Newton's First Law And Inertia",
+  "Newton's Second Law",
+  "Newton's Third Law And Momentum Conservation",
+  "Friction"
+ ]
+}

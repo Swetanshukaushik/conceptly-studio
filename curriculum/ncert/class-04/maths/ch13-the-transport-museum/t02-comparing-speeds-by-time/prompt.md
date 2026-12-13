@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-maths-ch13-t02
 ## What the reel must teach
 The same distance takes less time on a faster vehicle.
 
+## Where the book teaches it
+The Transport Museum (demm1, edition printed 2025): demm113#s4 Times-10 A Day at the Transport Museum (pages 7-9); demm113#s9 Times-10 Chinnu’s Coins (pages 18-19). Match: high.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

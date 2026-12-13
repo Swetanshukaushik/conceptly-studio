@@ -6,6 +6,11 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-science-ch09-
 ## What the reel must teach
 Concave and convex mirrors form different images depending on the object's position.
 
+## Where the book teaches it
+Light: Reflection and Refraction (jesc1, edition printed 2026): jesc109#9.2.2 Representation of Images Formed by Spherical (pages 5-9); jesc109#9.2.1 Image Formation by Spherical Mirrors (pages 4-5). Match: high.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-science-ch07-
 ## What the reel must teach
 Simple machines like levers and pulleys let a small effort move a larger load.
 
+## Where the book teaches it
+Work, Energy, and Simple Machines (iesc1, edition printed 2026): iesc107#7.6.3 Lever (pages 18-24); iesc107#7.6 Simple Machines (pages 15-15). Match: high.
+
+Book terms to use: lever, fulcrum, load, effort, load arm, simple machines.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c05-science-ch09-t
 ## What the reel must teach
 Plants and animals follow daily patterns such as flowers opening and birds sleeping.
 
+## Where the book teaches it
+Rhythms of Nature (eeev1, edition printed 2026): eeev109#s2 Demonstration — Day and Night (pages 6-7); eeev109#s1 Changes Around Us in a Day (Day and Night) (pages 5-6). Match: high.
+
+Depth: Teach at the level of the Class 5 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: rhododendrons (class 6), adaptations (class 6), habitat (class 6), terrestrial (class 6), aquatic (class 6), amphibians (class 6).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-maths-ch01-t0
 ## What the reel must teach
 Large numbers are read in groups by place value, and the Indian and international systems group them differently.
 
+## Where the book teaches it
+Large Numbers Around Us (gegp1, edition printed 2026): gegp101#1.3 Of Crores and Crores! (pages 8-9); gegp101#1.1 A Lakh Varieties! (pages 1-5). Match: high.
+
+Book terms to use: indian system, american system.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: number system (class 8), sexagesimal system (class 8), babylonian number system (class 8), positional number system (class 8), place value system (class 8), rod numerals (class 8).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

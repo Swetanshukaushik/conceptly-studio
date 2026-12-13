@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-maths-ch09-t0
 ## What the reel must teach
 A statement and its converse are different, and one can be true while the other is false.
 
+## Where the book teaches it
+Propositions and their Converses (iemh2, edition printed 2026): iemh201#0 Introduction (pages 1-1); iemh201#s1 Think and Reflect (pages 1-2). Match: high.
+
+Book terms to use: proposition, converse, implies, counterexample.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

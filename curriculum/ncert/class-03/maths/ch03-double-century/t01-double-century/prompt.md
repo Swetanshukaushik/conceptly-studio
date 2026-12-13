@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c03-maths-ch03-t01
 ## What the reel must teach
 Counting to 200 and beyond uses tens and hundreds.
 
+## Where the book teaches it
+Double Century (cemm1, edition printed 2025): cemm103#s4 Let us Explore (pages 5-7); cemm103#s0 Let us Do The Storyof Our Numbers (pages 1-2). Match: high.
+
+Book terms to use: bundles and sticks, matchstick bundles, number.
+
+Depth: Teach at the level of the Class 3 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

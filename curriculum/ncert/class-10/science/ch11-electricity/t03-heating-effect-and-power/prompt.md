@@ -6,6 +6,11 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-science-ch11-
 ## What the reel must teach
 Electric power is voltage times current, and the heating effect powers heaters and fuses.
 
+## Where the book teaches it
+Electricity (jesc1, edition printed 2026): jesc111#11.7.1 Practical Applications of Heating Effect of (pages 20-21); jesc111#11.7 HEATING EFFECT OF ELECTRIC CURRENT (pages 18-20). Match: high.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

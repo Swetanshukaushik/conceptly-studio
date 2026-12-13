@@ -6,6 +6,11 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-science-ch06-
 ## What the reel must teach
 Hormones such as insulin and adrenaline are released into the blood and control body processes.
 
+## Where the book teaches it
+Control and Coordination (jesc1, edition printed 2026): jesc106#6.3 HORMONES IN ANIMALS (pages 10-12). Match: high.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

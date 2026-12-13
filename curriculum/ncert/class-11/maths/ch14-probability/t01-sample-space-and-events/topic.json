@@ -1,0 +1,328 @@
+{
+ "id": "ncert-c11-maths-ch14-t01-sample-space-and-events",
+ "status": "prompt_ready",
+ "ncert": {
+  "class": 11,
+  "subject": "maths",
+  "book": "Mathematics",
+  "book_code": "kemh1",
+  "chapter_no": 14,
+  "chapter_title": "Probability",
+  "chapter_title_source": "book",
+  "topic_source": "authored in our own words, then matched to the NCERT book section(s) in syllabus_context; the section text is served locally at generation time (src/services/ncert_packs.py syllabus_text)"
+ },
+ "topic": {
+  "title": "Sample Space And Events",
+  "order": 1
+ },
+ "audience": {
+  "band": "E",
+  "age": "16 to 18"
+ },
+ "duration_sec": 64.0,
+ "learning": {
+  "core_fact": "A sample space lists all possible outcomes of an experiment, and an event is a subset of it.",
+  "must_say": "A sample space lists all possible outcomes of an experiment, and an event is a subset of it.",
+  "narration_word_budget": 160,
+  "narration_style": "precise, rigorous sentences with correct terminology and SI units stated aloud, Indian English, aware of board and entrance exams, one idea derived or applied carefully",
+  "pace": "hook with a real phenomenon, build the model step by step, apply it once, state the rule in one line",
+  "quiz_brief": "Two multiple-choice questions (options a to d, one correct, a one-line explanation each) that test the core fact and one common mistake."
+ },
+ "style_anchor": "precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside",
+ "storyboard": [
+  {
+   "shot": 1,
+   "seconds": 8.0,
+   "role": "hook",
+   "beat": "Two coins are tossed",
+   "framing": "wide establishing view",
+   "camera": "slow push-in"
+  },
+  {
+   "shot": 2,
+   "seconds": 8.0,
+   "role": "demonstration",
+   "beat": "Two coins are tossed",
+   "framing": "medium shot on the action",
+   "camera": "slow lateral track"
+  },
+  {
+   "shot": 3,
+   "seconds": 8.0,
+   "role": "demonstration",
+   "beat": "Two coins are tossed",
+   "framing": "close-up on the key detail",
+   "camera": "slow macro push-in"
+  },
+  {
+   "shot": 4,
+   "seconds": 8.0,
+   "role": "demonstration",
+   "beat": "every outcome pair is laid out",
+   "framing": "wide establishing view",
+   "camera": "slow push-in"
+  },
+  {
+   "shot": 5,
+   "seconds": 8.0,
+   "role": "demonstration",
+   "beat": "every outcome pair is laid out",
+   "framing": "medium shot on the action",
+   "camera": "slow lateral track"
+  },
+  {
+   "shot": 6,
+   "seconds": 8.0,
+   "role": "demonstration",
+   "beat": "every outcome pair is laid out",
+   "framing": "close-up on the key detail",
+   "camera": "slow macro push-in"
+  },
+  {
+   "shot": 7,
+   "seconds": 8.0,
+   "role": "result",
+   "beat": "the outcomes with at least one head are circled",
+   "framing": "wide establishing view",
+   "camera": "slow push-in"
+  },
+  {
+   "shot": 8,
+   "seconds": 8.0,
+   "role": "recap",
+   "beat": "the outcomes with at least one head are circled",
+   "framing": "slow pull-back to the whole scene, the result held in view",
+   "camera": "slow pull-back to show the whole scene"
+  }
+ ],
+ "rules": {
+  "subject_rule": "Video and image models draw numerals and symbols badly. Maths visuals therefore use countable real objects, shapes, motion and colour only; any numeral, equation or label is added afterwards as an overlay by the studio compositor (see overlay_hint in each pack).",
+  "negative_prompt": "text, letters, numbers, digits, words, captions, subtitles, logos, watermarks, signs with writing, blurry, distorted hands, extra fingers, morphing faces, flicker, sudden scene cuts, camera shake, horror, violence",
+  "overlay_hint": "Add every label, numeral, equation and caption in post as overlays; do not ask the video model to draw them."
+ },
+ "prompts": {
+  "flux": [
+   {
+    "shot": 1,
+    "prompt": "precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside. The first frame of this moment: Two coins are tossed. Framing: wide establishing view. Vertical 9:16 composition with the subject centred and clear space around it. Surfaces are plain and unmarked, with no writing of any kind."
+   },
+   {
+    "shot": 2,
+    "prompt": "precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside. The first frame of this moment: Two coins are tossed. Framing: medium shot on the action. Vertical 9:16 composition with the subject centred and clear space around it. Surfaces are plain and unmarked, with no writing of any kind."
+   },
+   {
+    "shot": 3,
+    "prompt": "precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside. The first frame of this moment: Two coins are tossed. Framing: close-up on the key detail. Vertical 9:16 composition with the subject centred and clear space around it. Surfaces are plain and unmarked, with no writing of any kind."
+   },
+   {
+    "shot": 4,
+    "prompt": "precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside. The first frame of this moment: Every outcome pair is laid out. Framing: wide establishing view. Vertical 9:16 composition with the subject centred and clear space around it. Surfaces are plain and unmarked, with no writing of any kind."
+   },
+   {
+    "shot": 5,
+    "prompt": "precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside. The first frame of this moment: Every outcome pair is laid out. Framing: medium shot on the action. Vertical 9:16 composition with the subject centred and clear space around it. Surfaces are plain and unmarked, with no writing of any kind."
+   },
+   {
+    "shot": 6,
+    "prompt": "precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside. The first frame of this moment: Every outcome pair is laid out. Framing: close-up on the key detail. Vertical 9:16 composition with the subject centred and clear space around it. Surfaces are plain and unmarked, with no writing of any kind."
+   },
+   {
+    "shot": 7,
+    "prompt": "precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside. The first frame of this moment: The outcomes with at least one head are circled. Framing: wide establishing view. Vertical 9:16 composition with the subject centred and clear space around it. Surfaces are plain and unmarked, with no writing of any kind."
+   },
+   {
+    "shot": 8,
+    "prompt": "precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside. The first frame of this moment: The outcomes with at least one head are circled. Framing: slow pull-back to the whole scene, the result held in view. Vertical 9:16 composition with the subject centred and clear space around it. Surfaces are plain and unmarked, with no writing of any kind."
+   }
+  ],
+  "omni": [
+   {
+    "shot": 1,
+    "prompt": "precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside. Two coins are tossed. Framing: wide establishing view. Camera: slow push-in. One continuous take of 8 seconds with no cuts, vertical 9:16. Keep the same characters, objects, colours and set in every shot. Silent clip: no speech, no music. Everything in frame is clean and unlabelled: no text, letters, numbers, logos or watermarks anywhere.",
+    "clip_request_sec": 8
+   },
+   {
+    "shot": 2,
+    "prompt": "precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside. Two coins are tossed. Framing: medium shot on the action. Camera: slow lateral track. Continue directly from the previous shot with the same scene. One continuous take of 8 seconds with no cuts, vertical 9:16. Keep the same characters, objects, colours and set in every shot. Silent clip: no speech, no music. Everything in frame is clean and unlabelled: no text, letters, numbers, logos or watermarks anywhere.",
+    "clip_request_sec": 8
+   },
+   {
+    "shot": 3,
+    "prompt": "precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside. Two coins are tossed. Framing: close-up on the key detail. Camera: slow macro push-in. Continue directly from the previous shot with the same scene. One continuous take of 8 seconds with no cuts, vertical 9:16. Keep the same characters, objects, colours and set in every shot. Silent clip: no speech, no music. Everything in frame is clean and unlabelled: no text, letters, numbers, logos or watermarks anywhere.",
+    "clip_request_sec": 8
+   },
+   {
+    "shot": 4,
+    "prompt": "precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside. Every outcome pair is laid out. Framing: wide establishing view. Camera: slow push-in. Continue directly from the previous shot with the same scene. One continuous take of 8 seconds with no cuts, vertical 9:16. Keep the same characters, objects, colours and set in every shot. Silent clip: no speech, no music. Everything in frame is clean and unlabelled: no text, letters, numbers, logos or watermarks anywhere.",
+    "clip_request_sec": 8
+   },
+   {
+    "shot": 5,
+    "prompt": "precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside. Every outcome pair is laid out. Framing: medium shot on the action. Camera: slow lateral track. Continue directly from the previous shot with the same scene. One continuous take of 8 seconds with no cuts, vertical 9:16. Keep the same characters, objects, colours and set in every shot. Silent clip: no speech, no music. Everything in frame is clean and unlabelled: no text, letters, numbers, logos or watermarks anywhere.",
+    "clip_request_sec": 8
+   },
+   {
+    "shot": 6,
+    "prompt": "precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside. Every outcome pair is laid out. Framing: close-up on the key detail. Camera: slow macro push-in. Continue directly from the previous shot with the same scene. One continuous take of 8 seconds with no cuts, vertical 9:16. Keep the same characters, objects, colours and set in every shot. Silent clip: no speech, no music. Everything in frame is clean and unlabelled: no text, letters, numbers, logos or watermarks anywhere.",
+    "clip_request_sec": 8
+   },
+   {
+    "shot": 7,
+    "prompt": "precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside. The outcomes with at least one head are circled. Framing: wide establishing view. Camera: slow push-in. Continue directly from the previous shot with the same scene. One continuous take of 8 seconds with no cuts, vertical 9:16. Keep the same characters, objects, colours and set in every shot. Silent clip: no speech, no music. Everything in frame is clean and unlabelled: no text, letters, numbers, logos or watermarks anywhere.",
+    "clip_request_sec": 8
+   },
+   {
+    "shot": 8,
+    "prompt": "precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside. The outcomes with at least one head are circled. Framing: slow pull-back to the whole scene, the result held in view. Camera: slow pull-back to show the whole scene. Continue directly from the previous shot with the same scene. One continuous take of 8 seconds with no cuts, vertical 9:16. Keep the same characters, objects, colours and set in every shot. Silent clip: no speech, no music. Everything in frame is clean and unlabelled: no text, letters, numbers, logos or watermarks anywhere.",
+    "clip_request_sec": 8
+   }
+  ],
+  "kling": [
+   {
+    "shot": 1,
+    "prompt": "Style: precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside. Scene and action: Two coins are tossed. Framing: wide establishing view. Camera: slow push-in, steady and smooth. Duration 8 seconds, vertical 9:16, one continuous shot. Keep the same characters, objects, colours and set in every shot. No sound needed.",
+    "clip_request_sec": 10,
+    "negative_prompt": "text, letters, numbers, digits, words, captions, subtitles, logos, watermarks, signs with writing, blurry, distorted hands, extra fingers, morphing faces, flicker, sudden scene cuts, camera shake, horror, violence"
+   },
+   {
+    "shot": 2,
+    "prompt": "Style: precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside. Scene and action: Two coins are tossed. Framing: medium shot on the action. Camera: slow lateral track, steady and smooth. Continue directly from the previous shot with the same scene. Duration 8 seconds, vertical 9:16, one continuous shot. Keep the same characters, objects, colours and set in every shot. No sound needed.",
+    "clip_request_sec": 10,
+    "negative_prompt": "text, letters, numbers, digits, words, captions, subtitles, logos, watermarks, signs with writing, blurry, distorted hands, extra fingers, morphing faces, flicker, sudden scene cuts, camera shake, horror, violence"
+   },
+   {
+    "shot": 3,
+    "prompt": "Style: precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside. Scene and action: Two coins are tossed. Framing: close-up on the key detail. Camera: slow macro push-in, steady and smooth. Continue directly from the previous shot with the same scene. Duration 8 seconds, vertical 9:16, one continuous shot. Keep the same characters, objects, colours and set in every shot. No sound needed.",
+    "clip_request_sec": 10,
+    "negative_prompt": "text, letters, numbers, digits, words, captions, subtitles, logos, watermarks, signs with writing, blurry, distorted hands, extra fingers, morphing faces, flicker, sudden scene cuts, camera shake, horror, violence"
+   },
+   {
+    "shot": 4,
+    "prompt": "Style: precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside. Scene and action: Every outcome pair is laid out. Framing: wide establishing view. Camera: slow push-in, steady and smooth. Continue directly from the previous shot with the same scene. Duration 8 seconds, vertical 9:16, one continuous shot. Keep the same characters, objects, colours and set in every shot. No sound needed.",
+    "clip_request_sec": 10,
+    "negative_prompt": "text, letters, numbers, digits, words, captions, subtitles, logos, watermarks, signs with writing, blurry, distorted hands, extra fingers, morphing faces, flicker, sudden scene cuts, camera shake, horror, violence"
+   },
+   {
+    "shot": 5,
+    "prompt": "Style: precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside. Scene and action: Every outcome pair is laid out. Framing: medium shot on the action. Camera: slow lateral track, steady and smooth. Continue directly from the previous shot with the same scene. Duration 8 seconds, vertical 9:16, one continuous shot. Keep the same characters, objects, colours and set in every shot. No sound needed.",
+    "clip_request_sec": 10,
+    "negative_prompt": "text, letters, numbers, digits, words, captions, subtitles, logos, watermarks, signs with writing, blurry, distorted hands, extra fingers, morphing faces, flicker, sudden scene cuts, camera shake, horror, violence"
+   },
+   {
+    "shot": 6,
+    "prompt": "Style: precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside. Scene and action: Every outcome pair is laid out. Framing: close-up on the key detail. Camera: slow macro push-in, steady and smooth. Continue directly from the previous shot with the same scene. Duration 8 seconds, vertical 9:16, one continuous shot. Keep the same characters, objects, colours and set in every shot. No sound needed.",
+    "clip_request_sec": 10,
+    "negative_prompt": "text, letters, numbers, digits, words, captions, subtitles, logos, watermarks, signs with writing, blurry, distorted hands, extra fingers, morphing faces, flicker, sudden scene cuts, camera shake, horror, violence"
+   },
+   {
+    "shot": 7,
+    "prompt": "Style: precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside. Scene and action: The outcomes with at least one head are circled. Framing: wide establishing view. Camera: slow push-in, steady and smooth. Continue directly from the previous shot with the same scene. Duration 8 seconds, vertical 9:16, one continuous shot. Keep the same characters, objects, colours and set in every shot. No sound needed.",
+    "clip_request_sec": 10,
+    "negative_prompt": "text, letters, numbers, digits, words, captions, subtitles, logos, watermarks, signs with writing, blurry, distorted hands, extra fingers, morphing faces, flicker, sudden scene cuts, camera shake, horror, violence"
+   },
+   {
+    "shot": 8,
+    "prompt": "Style: precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside. Scene and action: The outcomes with at least one head are circled. Framing: slow pull-back to the whole scene, the result held in view. Camera: slow pull-back to show the whole scene, steady and smooth. Continue directly from the previous shot with the same scene. Duration 8 seconds, vertical 9:16, one continuous shot. Keep the same characters, objects, colours and set in every shot. No sound needed.",
+    "clip_request_sec": 10,
+    "negative_prompt": "text, letters, numbers, digits, words, captions, subtitles, logos, watermarks, signs with writing, blurry, distorted hands, extra fingers, morphing faces, flicker, sudden scene cuts, camera shake, horror, violence"
+   }
+  ],
+  "seedance": [
+   {
+    "shot": 1,
+    "prompt": "precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside. Two coins are tossed. Framing: wide establishing view. Camera move: slow push-in. Single continuous shot, 8 seconds, vertical 9:16. Keep the same characters, objects, colours and set in every shot. The frame contains no writing, letters, numerals or logos; all surfaces are plain.",
+    "clip_request_sec": 10
+   },
+   {
+    "shot": 2,
+    "prompt": "precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside. Two coins are tossed. Framing: medium shot on the action. Camera move: slow lateral track. Continue directly from the previous shot with the same scene. Single continuous shot, 8 seconds, vertical 9:16. Keep the same characters, objects, colours and set in every shot. The frame contains no writing, letters, numerals or logos; all surfaces are plain.",
+    "clip_request_sec": 10
+   },
+   {
+    "shot": 3,
+    "prompt": "precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside. Two coins are tossed. Framing: close-up on the key detail. Camera move: slow macro push-in. Continue directly from the previous shot with the same scene. Single continuous shot, 8 seconds, vertical 9:16. Keep the same characters, objects, colours and set in every shot. The frame contains no writing, letters, numerals or logos; all surfaces are plain.",
+    "clip_request_sec": 10
+   },
+   {
+    "shot": 4,
+    "prompt": "precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside. Every outcome pair is laid out. Framing: wide establishing view. Camera move: slow push-in. Continue directly from the previous shot with the same scene. Single continuous shot, 8 seconds, vertical 9:16. Keep the same characters, objects, colours and set in every shot. The frame contains no writing, letters, numerals or logos; all surfaces are plain.",
+    "clip_request_sec": 10
+   },
+   {
+    "shot": 5,
+    "prompt": "precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside. Every outcome pair is laid out. Framing: medium shot on the action. Camera move: slow lateral track. Continue directly from the previous shot with the same scene. Single continuous shot, 8 seconds, vertical 9:16. Keep the same characters, objects, colours and set in every shot. The frame contains no writing, letters, numerals or logos; all surfaces are plain.",
+    "clip_request_sec": 10
+   },
+   {
+    "shot": 6,
+    "prompt": "precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside. Every outcome pair is laid out. Framing: close-up on the key detail. Camera move: slow macro push-in. Continue directly from the previous shot with the same scene. Single continuous shot, 8 seconds, vertical 9:16. Keep the same characters, objects, colours and set in every shot. The frame contains no writing, letters, numerals or logos; all surfaces are plain.",
+    "clip_request_sec": 10
+   },
+   {
+    "shot": 7,
+    "prompt": "precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside. The outcomes with at least one head are circled. Framing: wide establishing view. Camera move: slow push-in. Continue directly from the previous shot with the same scene. Single continuous shot, 8 seconds, vertical 9:16. Keep the same characters, objects, colours and set in every shot. The frame contains no writing, letters, numerals or logos; all surfaces are plain.",
+    "clip_request_sec": 10
+   },
+   {
+    "shot": 8,
+    "prompt": "precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside. The outcomes with at least one head are circled. Framing: slow pull-back to the whole scene, the result held in view. Camera move: slow pull-back to show the whole scene. Continue directly from the previous shot with the same scene. Single continuous shot, 8 seconds, vertical 9:16. Keep the same characters, objects, colours and set in every shot. The frame contains no writing, letters, numerals or logos; all surfaces are plain.",
+    "clip_request_sec": 10
+   }
+  ]
+ },
+ "workflow": [
+  "1. Flux: render one keyframe per storyboard shot from prompts.flux (9:16). Reject any frame containing writing or a different-looking subject.",
+  "2. Pick one video model (omni, kling or seedance). For every shot, give it that shot's keyframe as the first frame and its prompt from prompts.<model>.",
+  "3. Request the clip length in clip_request_sec and trim to the shot's seconds. Re-roll a shot that drifts from its keyframe rather than editing the prompt.",
+  "4. Write the narration with _spec/master_prompt.md (word budget above), render the voice with the studio voice step, then place the shots on the timeline, add overlays and captions, and export 9:16."
+ ],
+ "existing_reel": null,
+ "syllabus_context": {
+  "book": {
+   "code": "kemh1",
+   "file": "kemh114",
+   "chapter_title": "Probability",
+   "edition": 2026
+  },
+  "sections": [
+   {
+    "ref": "kemh114#14.1",
+    "heading": "Event",
+    "pages": [
+     1,
+     6
+    ]
+   },
+   {
+    "ref": "kemh114#14.2",
+    "heading": "Axiomatic Approach to Probability",
+    "pages": [
+     7,
+     11
+    ]
+   }
+  ],
+  "key_terms": [
+   "types of events",
+   "algebra of events",
+   "mutually exclusive events",
+   "exhaustive events"
+  ],
+  "depth": {
+   "class": 11,
+   "age": "16 to 18",
+   "stay_within": "Teach at the level of the Class 11 NCERT book: use its words and examples, and do not bring in ideas from later classes.",
+   "leave_for_later": [
+    {
+     "term": "remarks",
+     "class": 12
+    }
+   ]
+  },
+  "match": {
+   "score": 115.62,
+   "confidence": "high"
+  },
+  "key_fact": "A sample space lists all possible outcomes of an experiment, and an event is a subset of it."
+ }
+}

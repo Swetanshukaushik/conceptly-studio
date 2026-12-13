@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c03-science-ch10-t
 ## What the reel must teach
 Things are made of materials like wood, metal, plastic, cloth and glass.
 
+## Where the book teaches it
+This World of Things (ceev1, edition printed 2026): ceev110#s0 Things Around Us About the unit (pages 1-13); ceev110#s1 Natural — Artificial (pages 13-14). Match: high.
+
+Book terms to use: understand your classroom, spot the metals, partially, clearly, seeing through things.
+
+Depth: Teach at the level of the Class 3 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: magnetic materials (class 6), non-magnetic materials (class 6), classification (class 6), record (class 6).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

@@ -8,6 +8,11 @@ Already published as an animated reel: `topic-science6-04-how-a-compass-finds-no
 ## What the reel must teach
 A freely turning magnet lines up north and south because Earth itself acts like a giant magnet.
 
+## Where the book teaches it
+Exploring Magnets (fecu1, edition printed 2026): fecu104#4.3 Finding Directions (pages 5-7); fecu104#4.4 Attraction and Repulsion between Magnets (pages 8-11). Match: high.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

@@ -8,8 +8,8 @@
   "book_code": "ceev1",
   "chapter_no": 7,
   "chapter_title": "Water: A Precious Gift",
-  "chapter_title_source": "public",
-  "topic_source": "authored from the chapter title and the book's themes; check against the printed chapter before sign-off"
+  "chapter_title_source": "book",
+  "topic_source": "authored in our own words, then matched to the NCERT book section(s) in syllabus_context; the section text is served locally at generation time (src/services/ncert_packs.py syllabus_text)"
  },
  "topic": {
   "title": "Why Water Is Precious",
@@ -192,5 +192,55 @@
   "3. Request the clip length in clip_request_sec and trim to the shot's seconds. Re-roll a shot that drifts from its keyframe rather than editing the prompt.",
   "4. Write the narration with _spec/master_prompt.md (word budget above), render the voice with the studio voice step, then place the shots on the timeline, add overlays and captions, and export 9:16."
  ],
- "existing_reel": null
+ "existing_reel": null,
+ "syllabus_context": {
+  "book": {
+   "code": "ceev1",
+   "file": "ceev107",
+   "chapter_title": "Water: A Precious Gift",
+   "edition": 2026
+  },
+  "sections": [
+   {
+    "ref": "ceev107#s5",
+    "heading": "Take action",
+    "pages": [
+     13,
+     16
+    ]
+   },
+   {
+    "ref": "ceev107#s3",
+    "heading": "Storing Water",
+    "pages": [
+     9,
+     13
+    ]
+   }
+  ],
+  "key_terms": [
+   "b.\t draw",
+   "c.\t discuss"
+  ],
+  "depth": {
+   "class": 3,
+   "age": "8 to 11",
+   "stay_within": "Teach at the level of the Class 3 NCERT book: use its words and examples, and do not bring in ideas from later classes.",
+   "leave_for_later": [
+    {
+     "term": "rainwater",
+     "class": 6
+    },
+    {
+     "term": "harvesting",
+     "class": 6
+    }
+   ]
+  },
+  "match": {
+   "score": 60.9,
+   "confidence": "high"
+  },
+  "key_fact": "Every living thing needs water, and clean water is limited."
+ }
 }

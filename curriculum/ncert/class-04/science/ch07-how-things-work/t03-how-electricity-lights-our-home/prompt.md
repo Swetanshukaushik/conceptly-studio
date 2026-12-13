@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-science-ch07-t
 ## What the reel must teach
 Electricity flows through wires to make things like lamps and fans work.
 
+## Where the book teaches it
+How Things Work (deev1, edition printed 2026): deev107#s3 Things that sink Things that float 3. Do an activity (pages 15-15); deev107#s2 while others might break easily. Some might tip (pages 13-14). Match: medium.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: incandescent lamp (class 7), examine (class 7), filament (class 7), incandescent lamps (class 7), led lamp (class 7).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

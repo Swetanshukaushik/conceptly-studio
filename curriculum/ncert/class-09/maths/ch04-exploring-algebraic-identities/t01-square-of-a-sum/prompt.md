@@ -6,6 +6,11 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-maths-ch04-t0
 ## What the reel must teach
 The square of a sum is the first squared, plus twice the product, plus the second squared.
 
+## Where the book teaches it
+Exploring Algebraic Identities (iemh1, edition printed 2026): iemh104#4.3 Factorisation of Algebraic Expressions Using (pages 5-8); iemh104#4.1 Introduction (pages 1-2). Match: high.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

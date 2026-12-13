@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c03-science-ch04-t
 ## What the reel must teach
 Plants can be big or small, with thick or thin stems, and some climb.
 
+## Where the book teaches it
+Getting to Know Plants (ceev1, edition printed 2026): ceev104#s8 Climbers and Creepers (pages 8-9); ceev104#s2 So Many Kinds of Plants (pages 3-4). Match: high.
+
+Book terms to use: climbers and creepers, trees.
+
+Depth: Teach at the level of the Class 3 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: climbers (class 6), creepers (class 6), veins (class 6), venation (class 6), reticulate venation (class 6), parallel venation (class 6).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

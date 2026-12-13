@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-science-ch10-t
 ## What the reel must teach
 The Sun gives us light and heat by day, and the Moon and stars shine in the night sky.
 
+## Where the book teaches it
+Our Sky (deev1, edition printed 2026): deev110#s1 Pictures of the Sky (pages 1-4); deev110#s4 Night Sky (pages 8-11). Match: high.
+
+Book terms to use: morning sky, afternoon sky, night sky.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

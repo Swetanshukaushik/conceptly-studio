@@ -1,0 +1,498 @@
+{
+ "code": "hegp2",
+ "class": 8,
+ "subject": "maths",
+ "book": "Ganita Prakash Part II",
+ "book_status": "current",
+ "edition": {
+  "first": 2025,
+  "latest_print": 2025
+ },
+ "chapters": [
+  {
+   "file": "hegp201",
+   "part_no": 1,
+   "chapter_no": 8,
+   "title": "Fractions in Disguise",
+   "pages": 32,
+   "sections": [
+    {
+     "id": "1.1",
+     "heading": "Fractions as Percentages",
+     "pages": [
+      1,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.2",
+     "heading": "Percentage of Some Quantity",
+     "pages": [
+      6,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.3",
+     "heading": "Using Percentages",
+     "pages": [
+      14,
+      31
+     ],
+     "terms": [
+      "profit and loss",
+      "marked price",
+      "selling price",
+      "cost price",
+      "gross profit",
+      "net profit",
+      "interest",
+      "rate of interest",
+      "principal",
+      "compounding",
+      "depreciation"
+     ]
+    },
+    {
+     "id": "s4",
+     "heading": "SUMMARY",
+     "pages": [
+      31,
+      32
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hegp202",
+   "part_no": 2,
+   "chapter_no": 9,
+   "title": "The Baudhayana-Pythagoras Theorem",
+   "pages": 22,
+   "sections": [
+    {
+     "id": "2.1",
+     "heading": "Doubling a Square",
+     "pages": [
+      1,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.2",
+     "heading": "Halving a Square",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.3",
+     "heading": "Hypotenuse of an Isosceles Right Triangle",
+     "pages": [
+      5,
+      9
+     ],
+     "terms": [
+      "hypotenuse",
+      "general solution"
+     ]
+    },
+    {
+     "id": "2.4",
+     "heading": "Combining Two Different Squares",
+     "pages": [
+      9,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.5",
+     "heading": "Right–Triangles Having Integer Sidelengths",
+     "pages": [
+      16,
+      18
+     ],
+     "terms": [
+      "triples",
+      "baudhāyana-pythagoras triples",
+      "pythagorean triples",
+      "right-angled triangle triples",
+      "conjecture",
+      "scaled version",
+      "primitive",
+      "triple"
+     ]
+    },
+    {
+     "id": "2.6",
+     "heading": "A Long-Standing Open Problem",
+     "pages": [
+      18,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.7",
+     "heading": "Further Applications of the Baudhāyana -Pythagoras Theorem",
+     "pages": [
+      20,
+      22
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "SUMMARY",
+     "pages": [
+      22,
+      22
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hegp203",
+   "part_no": 3,
+   "chapter_no": 10,
+   "title": "Proportional Reasoning-2",
+   "pages": 15,
+   "sections": [
+    {
+     "id": "3.1",
+     "heading": "Proportionality — A Quick Recap",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.2",
+     "heading": "Ratios in Maps",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": [
+      "map making activity"
+     ]
+    },
+    {
+     "id": "3.3",
+     "heading": "Ratios with More than 2 Terms",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.4",
+     "heading": "Dividing a Whole in a Given Ratio",
+     "pages": [
+      4,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.5",
+     "heading": "A Slice of the Pie",
+     "pages": [
+      6,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.6",
+     "heading": "Inverse Proportions",
+     "pages": [
+      9,
+      15
+     ],
+     "terms": [
+      "direct proportions",
+      "increases",
+      "decreases",
+      "inverse proportions"
+     ]
+    },
+    {
+     "id": "s7",
+     "heading": "SUMMARY",
+     "pages": [
+      15,
+      15
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hegp204",
+   "part_no": 4,
+   "chapter_no": 11,
+   "title": "Exploring Some Geometric Themes",
+   "pages": 33,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.1",
+     "heading": "Fractals",
+     "pages": [
+      1,
+      6
+     ],
+     "terms": [
+      "sierpinski carpet",
+      "sierpinski triangle/gasket"
+     ]
+    },
+    {
+     "id": "4.2",
+     "heading": "Visualising Solids",
+     "pages": [
+      6,
+      33
+     ],
+     "terms": [
+      "projections",
+      "isometric",
+      "tetrahedron",
+      "projection",
+      "vertical plane",
+      "horizontal plane",
+      "side plane",
+      "front view",
+      "top view",
+      "side view",
+      "profile",
+      "outline"
+     ]
+    },
+    {
+     "id": "s3",
+     "heading": "SUMMARY",
+     "pages": [
+      33,
+      33
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hegp205",
+   "part_no": 5,
+   "chapter_no": 12,
+   "title": "Tales by Dots and Lines",
+   "pages": 32,
+   "sections": [
+    {
+     "id": "5.1",
+     "heading": "The Balancing Act",
+     "pages": [
+      1,
+      14
+     ],
+     "terms": [
+      "cells"
+     ]
+    },
+    {
+     "id": "5.2",
+     "heading": "Visualising and Interpreting Data",
+     "pages": [
+      14,
+      31
+     ],
+     "terms": [
+      "temperature",
+      "line graph"
+     ]
+    },
+    {
+     "id": "s3",
+     "heading": "SUMMARY",
+     "pages": [
+      31,
+      32
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hegp206",
+   "part_no": 6,
+   "chapter_no": 13,
+   "title": "Algebra Play",
+   "pages": 13,
+   "sections": [
+    {
+     "id": "6.1",
+     "heading": "Algebra Play",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.2",
+     "heading": "Thinking about ‘Think of a Number’ Tricks",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.3",
+     "heading": "Number Pyramids",
+     "pages": [
+      3,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.4",
+     "heading": "Fun with Grids",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.5",
+     "heading": "The Largest Product",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.6",
+     "heading": "Decoding Divisibility Tricks",
+     "pages": [
+      10,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "SUMMARY",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hegp207",
+   "part_no": 7,
+   "chapter_no": 14,
+   "title": "Area",
+   "pages": 29,
+   "sections": [
+    {
+     "id": "s1",
+     "heading": "7.1 Rectangle and Squares",
+     "pages": [
+      1,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Triangles",
+     "pages": [
+      6,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Area of any Polygon",
+     "pages": [
+      12,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Parallelogram",
+     "pages": [
+      14,
+      17
+     ],
+     "terms": [
+      "height",
+      "dissection"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "Rhombus",
+     "pages": [
+      17,
+      19
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Trapezium",
+     "pages": [
+      19,
+      21
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "SUMMARY LEARNING MATERIAL SHEETS Isometric Grid",
+     "pages": [
+      28,
+      28
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  }
+ ]
+}

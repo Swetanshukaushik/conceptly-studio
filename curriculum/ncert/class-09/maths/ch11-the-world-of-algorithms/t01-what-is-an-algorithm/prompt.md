@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-maths-ch11-t0
 ## What the reel must teach
 An algorithm is a precise sequence of steps that solves a problem.
 
+## Where the book teaches it
+The World of Algorithms (iemh2, edition printed 2026): iemh203#11.3.4 Āryabhaṭa’s Division Algorithm (pages 12-14); iemh203#11.3.3 Euclid’s Subtraction Algorithm (pages 10-12). Match: high.
+
+Book terms to use: algorithm.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c03-maths-ch05-t02
 ## What the reel must teach
 Different shapes fit together to cover a surface.
 
+## Where the book teaches it
+Fun with Shapes (cemm1, edition printed 2025): cemm105#s8 Square Corners (pages 11-12); cemm105#s5 Same to Same (pages 8-9). Match: high.
+
+Depth: Teach at the level of the Class 3 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

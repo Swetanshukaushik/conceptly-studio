@@ -6,6 +6,11 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-science-ch01-
 ## What the reel must teach
 Reactions can join substances, break one down, or let a more reactive element take the place of a less reactive one.
 
+## Where the book teaches it
+Chemical Reactions and Equations (jesc1, edition printed 2026): jesc101#1.2.3 Displacement Reaction (pages 10-11); jesc101#1.2.1 Combination Reaction (pages 6-8). Match: high.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

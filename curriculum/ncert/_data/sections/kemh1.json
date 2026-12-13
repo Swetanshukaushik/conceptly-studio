@@ -1,0 +1,1673 @@
+{
+ "code": "kemh1",
+ "class": 11,
+ "subject": "maths",
+ "book": "Mathematics",
+ "book_status": "current",
+ "edition": {
+  "first": 2006,
+  "latest_print": 2026
+ },
+ "chapters": [
+  {
+   "file": "kemh101",
+   "part_no": 1,
+   "chapter_no": 1,
+   "title": "Sets",
+   "pages": 23,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.2",
+     "heading": "Sets and their Representations",
+     "pages": [
+      1,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "EXERCISE 1.1",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "1.3",
+     "heading": "The Empty Set",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.4",
+     "heading": "Finite and Infinite Sets",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.5",
+     "heading": "Equal Sets",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "EXERCISE 1.2",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "1.6",
+     "heading": "Subsets",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.6.1",
+     "heading": "Subsets of set of real numbers",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.7",
+     "heading": "Universal Set",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "EXERCISE 1.3",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "1.8",
+     "heading": "Venn Diagrams",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.9",
+     "heading": "Operations on Sets",
+     "pages": [
+      13,
+      17
+     ],
+     "terms": [
+      "union of sets",
+      "intersection of sets",
+      "difference of sets"
+     ]
+    },
+    {
+     "id": "s14",
+     "heading": "EXERCISE 1.4",
+     "pages": [
+      17,
+      18
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "1.10",
+     "heading": "Complement of a Set",
+     "pages": [
+      18,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "s16",
+     "heading": "EXERCISE 1.5",
+     "pages": [
+      20,
+      22
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s17",
+     "heading": "Summary",
+     "pages": [
+      22,
+      23
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "kemh102",
+   "part_no": 2,
+   "chapter_no": 2,
+   "title": "Relations and Functions",
+   "pages": 19,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.2",
+     "heading": "Cartesian Products of Sets",
+     "pages": [
+      1,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "EXERCISE 2.1",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "2.3",
+     "heading": "Relations",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "EXERCISE 2.2",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "2.4",
+     "heading": "Functions",
+     "pages": [
+      7,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.4.1",
+     "heading": "Some functions and their graphs",
+     "pages": [
+      9,
+      15
+     ],
+     "terms": [
+      "identity function",
+      "constant function",
+      "polynomial function",
+      "rational functions",
+      "signum function",
+      "greatest integer function"
+     ]
+    },
+    {
+     "id": "s8",
+     "heading": "EXERCISE 2.3",
+     "pages": [
+      15,
+      18
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s9",
+     "heading": "Summary",
+     "pages": [
+      18,
+      19
+     ],
+     "terms": [
+      "ordered pair",
+      "cartesian product",
+      "relation",
+      "image",
+      "domain",
+      "range",
+      "function",
+      "algebra of functions"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "kemh103",
+   "part_no": 3,
+   "chapter_no": 3,
+   "title": "Trigonometric Functions",
+   "pages": 33,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.2",
+     "heading": "Angles",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "vertex"
+     ]
+    },
+    {
+     "id": "3.2.1",
+     "heading": "Degree measure If a rotation from the initial side to terminal side is",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.2.2",
+     "heading": "Radian measure There is another unit for measurement of an angle, called",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.2.3",
+     "heading": "Relation between radian and real numbers",
+     "pages": [
+      4,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.2.4",
+     "heading": "Relation between degree and radian Since a circle subtends at the centre",
+     "pages": [
+      4,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "EXERCISE 3.1",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "3.3",
+     "heading": "Trigonometric Functions",
+     "pages": [
+      7,
+      9
+     ],
+     "terms": [
+      "sin",
+      "cos"
+     ]
+    },
+    {
+     "id": "3.3.1",
+     "heading": "Sign of trigonometric functions",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.3.2",
+     "heading": "Domain and range of trigonometric functions From the definition of sine",
+     "pages": [
+      10,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "EXERCISE 3.2",
+     "pages": [
+      15,
+      15
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "3.4",
+     "heading": "Trigonometric Functions of Sum and Difference of Two Angles",
+     "pages": [
+      15,
+      25
+     ],
+     "terms": [
+      "cos",
+      "sin",
+      "cot",
+      "tan"
+     ]
+    },
+    {
+     "id": "s13",
+     "heading": "EXERCISE 3.3",
+     "pages": [
+      25,
+      30
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s14",
+     "heading": "Summary",
+     "pages": [
+      30,
+      33
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "kemh104",
+   "part_no": 4,
+   "chapter_no": 4,
+   "title": "Complex Numbers and Quadratic Equations",
+   "pages": 13,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.2",
+     "heading": "Complex Numbers",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.3",
+     "heading": "Algebra of Complex Numbers",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": [
+      "commutative law"
+     ]
+    },
+    {
+     "id": "4.3.5",
+     "heading": "Power of i we know that",
+     "pages": [
+      4,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.3.6",
+     "heading": "The square roots of a negative real number",
+     "pages": [
+      4,
+      6
+     ],
+     "terms": [
+      "identities"
+     ]
+    },
+    {
+     "id": "4.4",
+     "heading": "The Modulus and the Conjugate of a Complex Number",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "EXERCISE 4.1",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "4.5",
+     "heading": "Argand Plane and Polar Representation",
+     "pages": [
+      8,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Summary",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "kemh105",
+   "part_no": 5,
+   "chapter_no": 5,
+   "title": "Linear Inequalities",
+   "pages": 11,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": [
+      "different ways"
+     ]
+    },
+    {
+     "id": "5.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.2",
+     "heading": "Inequalities",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.3",
+     "heading": "Algebraic Solutions of Linear Inequalities in One Variable and their Graphical Representation",
+     "pages": [
+      3,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "EXERCISE 5.1",
+     "pages": [
+      7,
+      11
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s5",
+     "heading": "Summary",
+     "pages": [
+      11,
+      11
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "kemh106",
+   "part_no": 6,
+   "chapter_no": 6,
+   "title": "Permutations and Combinations",
+   "pages": 26,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.2",
+     "heading": "Fundamental Principle of Counting",
+     "pages": [
+      1,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "EXERCISE 6.1",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "6.3",
+     "heading": "Permutations",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.3.1",
+     "heading": "Permutations when all the objects are distinct",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": [
+      "factorial notation"
+     ]
+    },
+    {
+     "id": "s6",
+     "heading": "EXERCISE 6.2",
+     "pages": [
+      7,
+      9
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "6.3.4",
+     "heading": "Permutations when all the objects are not distinct objects Suppose we have",
+     "pages": [
+      9,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "EXERCISE 6.3",
+     "pages": [
+      15,
+      15
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "6.4",
+     "heading": "Combinations",
+     "pages": [
+      15,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "EXERCISE 6.4",
+     "pages": [
+      20,
+      24
+     ],
+     "terms": [
+      "alternative method"
+     ],
+     "end_matter": true
+    },
+    {
+     "id": "s11",
+     "heading": "Summary",
+     "pages": [
+      24,
+      26
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "kemh107",
+   "part_no": 7,
+   "chapter_no": 7,
+   "title": "Binomial Theorem",
+   "pages": 9,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": [
+      "absolute proofs"
+     ]
+    },
+    {
+     "id": "7.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.2",
+     "heading": "Binomial Theorem for Positive Integral Indices",
+     "pages": [
+      1,
+      7
+     ],
+     "terms": [
+      "binomial theorem",
+      "observations"
+     ]
+    },
+    {
+     "id": "s3",
+     "heading": "EXERCISE 7.1",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s4",
+     "heading": "Summary",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "kemh108",
+   "part_no": 8,
+   "chapter_no": 8,
+   "title": "Sequences and Series",
+   "pages": 16,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.2",
+     "heading": "Sequences",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.3",
+     "heading": "Series",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "EXERCISE 8.1",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "8.4",
+     "heading": "Geometric Progression (G . P.)",
+     "pages": [
+      5,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "EXERCISE 8.2",
+     "pages": [
+      11,
+      15
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s7",
+     "heading": "Summary",
+     "pages": [
+      15,
+      16
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "kemh109",
+   "part_no": 9,
+   "chapter_no": 9,
+   "title": "Straight Lines",
+   "pages": 25,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.2",
+     "heading": "Slope of a Line",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.2.1",
+     "heading": "Slope of a line when coordinates of any two points on the line are given",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.2.2",
+     "heading": "Conditions for parallelism and perpendicularity of lines in terms of their",
+     "pages": [
+      4,
+      8
+     ],
+     "terms": [
+      "slopes"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "EXERCISE 9.1",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "9.3",
+     "heading": "Various Formsof the Equation of a Line",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.3.2",
+     "heading": "Point-slope form Suppose that",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.3.3",
+     "heading": "Two-point form Let the",
+     "pages": [
+      11,
+      13
+     ],
+     "terms": [
+      "slope-intercept form"
+     ]
+    },
+    {
+     "id": "s9",
+     "heading": "EXERCISE 9.2",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "9.4",
+     "heading": "Distance of a PointFroma Line",
+     "pages": [
+      14,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.4.1",
+     "heading": "Distance between two",
+     "pages": [
+      16,
+      17
+     ],
+     "terms": [
+      "parallel lines"
+     ]
+    },
+    {
+     "id": "s12",
+     "heading": "EXERCISE 9.3",
+     "pages": [
+      17,
+      24
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s13",
+     "heading": "Summary",
+     "pages": [
+      24,
+      25
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "kemh110",
+   "part_no": 10,
+   "chapter_no": 10,
+   "title": "Conic Sections",
+   "pages": 32,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.2",
+     "heading": "Sections of a Cone",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.2.2",
+     "heading": "Degenerated conic sections",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.3",
+     "heading": "Circle",
+     "pages": [
+      4,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "EXERCISE 10.1",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "10.4",
+     "heading": "Parabola",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.4.1",
+     "heading": "Standard equations of parabola",
+     "pages": [
+      7,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.4.2",
+     "heading": "Latus rectum",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "EXERCISE 10.2",
+     "pages": [
+      11,
+      13
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "10.5.1",
+     "heading": "Relationship between semi-major axis, semi-minor axis and the distance of",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.5.2",
+     "heading": "Eccentricity",
+     "pages": [
+      13,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.5.4",
+     "heading": "Latus rectum",
+     "pages": [
+      17,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "s13",
+     "heading": "EXERCISE 10.3",
+     "pages": [
+      20,
+      20
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "10.6",
+     "heading": "Hyperbola",
+     "pages": [
+      20,
+      22
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.6.1",
+     "heading": "Eccentricity",
+     "pages": [
+      22,
+      25
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.6.3",
+     "heading": "Latus rectum",
+     "pages": [
+      25,
+      27
+     ],
+     "terms": []
+    },
+    {
+     "id": "s17",
+     "heading": "EXERCISE 10.4",
+     "pages": [
+      27,
+      30
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s18",
+     "heading": "Summary",
+     "pages": [
+      30,
+      32
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "kemh111",
+   "part_no": 11,
+   "chapter_no": 11,
+   "title": "Introduction to Three Dimensional Geometry",
+   "pages": 9,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.2",
+     "heading": "Coordinate Axes and Coordinate Planes in Three Dimensional Space",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.3",
+     "heading": "Coordinates of a Point in Space",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "EXERCISE 11.1",
+     "pages": [
+      4,
+      4
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "11.4",
+     "heading": "Distance between Two Points",
+     "pages": [
+      4,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "EXERCISE 11.2",
+     "pages": [
+      6,
+      8
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s7",
+     "heading": "Summary",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "kemh112",
+   "part_no": 12,
+   "chapter_no": 12,
+   "title": "Limits and Derivatives",
+   "pages": 40,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.2",
+     "heading": "Intuitive Idea of Derivatives",
+     "pages": [
+      1,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.3",
+     "heading": "Limits",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Summary",
+     "pages": [
+      5,
+      12
+     ],
+     "terms": [
+      "algebra of limits"
+     ],
+     "end_matter": true
+    },
+    {
+     "id": "12.3.2",
+     "heading": "Limits of polynomials and rational functionsA function f is said to be a",
+     "pages": [
+      12,
+      18
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.4",
+     "heading": "Limits of Trigonometric Functions",
+     "pages": [
+      18,
+      21
+     ],
+     "terms": [
+      "sandwich theorem"
+     ]
+    },
+    {
+     "id": "s7",
+     "heading": "EXERCISE 12.1",
+     "pages": [
+      21,
+      23
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "12.5",
+     "heading": "Derivatives",
+     "pages": [
+      23,
+      30
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.5.2",
+     "heading": "Derivative of polynomials and trigonometric functions We start with the",
+     "pages": [
+      30,
+      32
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "EXERCISE 12.2",
+     "pages": [
+      32,
+      38
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s11",
+     "heading": "Summary",
+     "pages": [
+      38,
+      40
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "kemh113",
+   "part_no": 13,
+   "chapter_no": 13,
+   "title": "Statistics",
+   "pages": 32,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": [
+      "estimates"
+     ]
+    },
+    {
+     "id": "13.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.2",
+     "heading": "Measures of Dispersion",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.3",
+     "heading": "Range",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.4",
+     "heading": "Mean Deviation",
+     "pages": [
+      3,
+      14
+     ],
+     "terms": [
+      "discrete frequency distribution"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "EXERCISE 13.1",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "13.5",
+     "heading": "Variance and Standard Deviation",
+     "pages": [
+      15,
+      19
+     ],
+     "terms": [
+      "variance",
+      "standard deviation"
+     ]
+    },
+    {
+     "id": "13.5.2",
+     "heading": "Standard deviation of a discrete frequency distribution Let the given discrete",
+     "pages": [
+      19,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.5.3",
+     "heading": "Standard deviation of a continuous frequency distributionThe given",
+     "pages": [
+      20,
+      23
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.5.4",
+     "heading": "Shortcut method to find variance and standard deviation Sometimes the",
+     "pages": [
+      23,
+      25
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "EXERCISE 13.2",
+     "pages": [
+      25,
+      30
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s11",
+     "heading": "Summary",
+     "pages": [
+      30,
+      32
+     ],
+     "terms": [
+      "measures of dispersion"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "kemh114",
+   "part_no": 14,
+   "chapter_no": 14,
+   "title": "Probability",
+   "pages": 25,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "14.1",
+     "heading": "Event",
+     "pages": [
+      1,
+      6
+     ],
+     "terms": [
+      "types of events",
+      "algebra of events",
+      "mutually exclusive events",
+      "exhaustive events"
+     ]
+    },
+    {
+     "id": "s2",
+     "heading": "EXERCISE 14.1",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "14.2",
+     "heading": "Axiomatic Approach to Probability",
+     "pages": [
+      7,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "14.2.2",
+     "heading": "Probabilities of equally likely outcomes Let a sample space of an",
+     "pages": [
+      11,
+      17
+     ],
+     "terms": [
+      "probability of event"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "EXERCISE 14.2",
+     "pages": [
+      17,
+      24
+     ],
+     "terms": [
+      "age in years"
+     ],
+     "end_matter": true
+    },
+    {
+     "id": "s6",
+     "heading": "Summary",
+     "pages": [
+      24,
+      25
+     ],
+     "terms": [
+      "event",
+      "impossible event",
+      "sure event",
+      "mutually exclusive event",
+      "probability",
+      "equally likely outcomes"
+     ],
+     "end_matter": true
+    }
+   ]
+  }
+ ]
+}

@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c06-maths-ch06-t0
 ## What the reel must teach
 Area is the number of unit squares covering a shape.
 
+## Where the book teaches it
+Perimeter and Area (fegp1, edition printed 2026): fegp106#6.2 Area (pages 9-14); fegp106#6.3 Area of a Triangle (pages 14-29). Match: high.
+
+Book terms to use: iii, perimeter and area, form, deep dive, regular polygons.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

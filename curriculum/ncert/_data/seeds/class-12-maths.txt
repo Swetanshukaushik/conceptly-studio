@@ -1,0 +1,46 @@
+# Class 12 Mathematics: Mathematics Part I (lemh1, chapters 1-6) and Part II (lemh2, chapters 7-13), NCERT rationalised edition.
+# Topics follow the book's numbered sections; facts in our own words. Numerals, symbols and labels are added as overlays.
+[1]
+- Types Of Relations | A relation can be reflexive, symmetric or transitive, and one with all three is an equivalence relation. | Students are linked to classmates of the same height > every link goes both ways > the students fall into separate groups
+- One-One And Onto Functions | A one-one function sends different inputs to different outputs, and an onto function reaches every output. | Arrows join each student to a different seat > every seat is filled > the arrows can be reversed
+- Composition And Inverse Functions | Composing functions applies one after another, and an invertible function can be undone by its inverse. | An input passes through one machine and then another > a reverse machine undoes the second > the original input returns
+[2]
+- Inverse Trigonometric Functions | Inverse trigonometric functions give an angle from a ratio, defined on restricted principal ranges. | A sine wave is shown > one rising section is highlighted > it is reflected to give the inverse curve
+[3]
+- Matrices And Their Types | A matrix is a rectangular arrangement of numbers in rows and columns, such as row, column, square and identity matrices. | Seats in a cinema are arranged in rows and columns > a single row is highlighted > a square block glows along its diagonal
+- Matrix Multiplication | Two matrices are multiplied by combining rows of the first with columns of the second, and order matters. | A row slides over a column > matching pairs combine > the result fills one cell of a new grid
+- Transpose And Symmetric Matrices | The transpose swaps rows and columns, and a symmetric matrix equals its own transpose. | A grid flips over its diagonal > rows become columns > a symmetric grid looks unchanged
+[4]
+- Determinants | A determinant is a number calculated from a square matrix that tells whether the matrix is invertible. | Two arrows span a parallelogram > the arrows turn to lie along one line > the area collapses to nothing
+- Area Of A Triangle Using Determinants | The area of a triangle with known vertices can be found using a determinant. | Three points are plotted on a grid > they join into a triangle > its area is shaded
+- Solving Linear Equations With Matrices | A system of linear equations can be solved using the inverse of its coefficient matrix. | Two straight lines cross on a grid > their crossing point glows > a matrix and its inverse appear as two machines
+[5]
+- Continuity | A function is continuous at a point if its graph has no break there. | A pen traces a smooth curve without lifting > a second curve has a jump > the pen must lift to cross the gap
+- Differentiability And The Chain Rule | A differentiable function has a well-defined tangent at each point, and the chain rule differentiates composite functions. | A tangent slides smoothly along a curve > at a sharp corner it cannot settle > a gear inside a gear shows linked rates
+- Exponential And Logarithmic Functions | The exponential function is its own derivative, and the logarithm is its inverse. | An exponential curve shoots upward > its tangent slope matches its height > a mirror reflects it into the logarithm curve
+[6]
+- Rate Of Change | A derivative measures how fast one quantity changes with another. | A balloon is inflated > its radius grows steadily > its volume grows faster and faster
+- Increasing And Decreasing Functions | A function increases where its derivative is positive and decreases where it is negative. | A hiker climbs a hill > the slope under her is upward > after the top she walks downhill
+- Maxima And Minima | At a local maximum or minimum the derivative is zero, and the second derivative tells which one it is. | A ball rolls over a hilltop and into a valley > it pauses at the top > it rests at the bottom
+[7]
+- Integration As Antiderivative | Integration reverses differentiation, giving a family of functions that differ by a constant. | Several curves of the same shape are stacked vertically > their tangents at matching points are parallel > one curve is picked out
+- Methods Of Integration | Integrals are found by substitution, partial fractions or integration by parts. | A complicated shape is cut into simpler pieces > each piece is handled > the pieces are combined
+- The Definite Integral As Area | A definite integral gives the area under a curve between two limits, found as the limit of a sum of thin strips. | Thin rectangles fill the space under a curve > they get thinner and more numerous > they merge into the exact area
+[8]
+- Area Under Simple Curves | The area bounded by a curve, the x-axis and two vertical lines is found by definite integration. | A parabola is drawn > two vertical lines mark a region > the region fills with colour
+[9]
+- Differential Equations And Their Order | A differential equation relates a function to its derivatives, and its order is the highest derivative involved. | A cup of hot tea cools > its rate of cooling depends on how hot it is > a curve of temperature flattens
+- Variable Separable And Linear Equations | First-order differential equations can be solved by separating variables or using an integrating factor. | Terms with one variable slide to the left > terms with the other slide to the right > both sides are integrated
+[10]
+- Vectors And Their Types | A vector has magnitude and direction, and vectors add by the triangle or parallelogram law. | A boat heads across a river > the current pushes it sideways > the arrows combine into its actual path
+- Dot And Cross Products | The dot product of two vectors is a number linked to the angle between them, and the cross product is a vector perpendicular to both. | Two arrows meet at a point > one casts a shadow along the other > a third arrow rises perpendicular to both
+[11]
+- Direction Cosines And Lines In Space | A line in space is described by a point on it and its direction cosines or direction ratios. | A rod is held in a room > its angles with the three axes light up > the rod extends through a fixed point
+- Shortest Distance Between Two Lines | Skew lines neither meet nor are parallel, and the shortest distance between them is along their common perpendicular. | Two straight rods pass each other at different heights > a short bar joins them at a right angle to both > other connections are longer
+[12]
+- Linear Programming Problems | Linear programming finds the best value of a linear objective subject to linear constraints. | Constraint lines fence off a region on a grid > the feasible region is shaded > a line slides across it to the best corner
+- The Corner Point Method | The optimal value of a linear programme on a bounded feasible region occurs at a corner point. | The corners of a shaded region glow > each corner is tested > one corner gives the best value
+[13]
+- Conditional Probability | Conditional probability is the chance of an event given that another event has occurred. | Cards are dealt and only red cards are kept > the chance of a king is checked within the red cards > fewer cards change the chance
+- Bayes' Theorem | Bayes' theorem updates the probability of a cause after an outcome is observed. | Balls are drawn from two different bags > a red ball is seen > the likelier bag lights up
+- Random Variables And Distributions | A random variable assigns numbers to outcomes, and its probability distribution lists each value's probability. | Two dice are rolled many times > the sums are counted > a bar chart rises highest in the middle

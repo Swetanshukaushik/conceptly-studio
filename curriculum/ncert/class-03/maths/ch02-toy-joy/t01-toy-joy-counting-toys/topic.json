@@ -8,8 +8,8 @@
   "book_code": "cemm1",
   "chapter_no": 2,
   "chapter_title": "Toy Joy",
-  "chapter_title_source": "public",
-  "topic_source": "authored from the chapter title and the book's themes; check against the printed chapter before sign-off"
+  "chapter_title_source": "book",
+  "topic_source": "authored in our own words, then matched to the NCERT book section(s) in syllabus_context; the section text is served locally at generation time (src/services/ncert_packs.py syllabus_text)"
  },
  "topic": {
   "title": "Toy Joy: Counting Toys",
@@ -192,5 +192,43 @@
   "3. Request the clip length in clip_request_sec and trim to the shot's seconds. Re-roll a shot that drifts from its keyframe rather than editing the prompt.",
   "4. Write the narration with _spec/master_prompt.md (word budget above), render the voice with the studio voice step, then place the shots on the timeline, add overlays and captions, and export 9:16."
  ],
- "existing_reel": null
+ "existing_reel": null,
+ "syllabus_context": {
+  "book": {
+   "code": "cemm1",
+   "file": "cemm102",
+   "chapter_title": "Toy Joy",
+   "edition": 2025
+  },
+  "sections": [
+   {
+    "ref": "cemm102#s1",
+    "heading": "Let us Do",
+    "pages": [
+     1,
+     2
+    ]
+   },
+   {
+    "ref": "cemm102#s3",
+    "heading": "Let us Play Let us Do",
+    "pages": [
+     3,
+     5
+    ]
+   }
+  ],
+  "key_terms": [],
+  "depth": {
+   "class": 3,
+   "age": "8 to 11",
+   "stay_within": "Teach at the level of the Class 3 NCERT book: use its words and examples, and do not bring in ideas from later classes.",
+   "leave_for_later": []
+  },
+  "match": {
+   "score": 79.44,
+   "confidence": "high"
+  },
+  "key_fact": "Large numbers are easier when counted in tens and hundreds."
+ }
 }

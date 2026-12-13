@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c03-science-ch06-t
 ## What the reel must teach
 We should be kind to animals and give them food and water.
 
+## Where the book teaches it
+Living in Harmony (ceev1, edition printed 2026): ceev106#s2 We Need Each Other (pages 6-8); ceev106#0 Introduction (pages 1-4). Match: high.
+
+Depth: Teach at the level of the Class 3 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: create (class 6), record (class 6), biodiversity (class 6), rhododendrons (class 6), adaptations (class 6), habitat (class 6).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

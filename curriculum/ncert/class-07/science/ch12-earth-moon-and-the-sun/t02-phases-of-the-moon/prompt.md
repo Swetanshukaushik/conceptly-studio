@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-science-ch12-
 ## What the reel must teach
 The Moon shows phases because we see different amounts of its sunlit half as it orbits Earth.
 
+## Where the book teaches it
+Earth, Moon, and the Sun (gecu1, edition printed 2026): gecu112#12.1 Rotation of the Earth (pages 2-7); gecu112#12.3.1 Solar eclipse (pages 12-14). Match: high.
+
+Book terms to use: rotates, axis of rotation, solar eclipse, apparent size, total solar eclipse.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: waning (class 8), new moon (class 8), waxing (class 8).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

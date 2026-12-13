@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-maths-ch11-t02
 ## What the reel must teach
 We can complete a symmetric pattern by reflecting it across a line.
 
+## Where the book teaches it
+Fun with Symmetry (demm1, edition printed 2025): demm111#s1 Let Us Do (pages 1-4); demm111#0 Introduction (pages 1-1). Match: high.
+
+Book terms to use: symmetry in shapes.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: punching game (class 6).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

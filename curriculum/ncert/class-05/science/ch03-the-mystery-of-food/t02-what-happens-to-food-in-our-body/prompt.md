@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c05-science-ch03-t
 ## What the reel must teach
 Food is broken down in our body to give us energy.
 
+## Where the book teaches it
+The Mystery of Food (eeev1, edition printed 2026): eeev103#s7 Food in Our Body (pages 16-16); eeev103#s6 The Danger of Choking (pages 15-16). Match: high.
+
+Book terms to use: final discovery.
+
+Depth: Teach at the level of the Class 5 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: nutrients (class 6), carbohydrates (class 6), fat (class 6), energy-giving (class 6), foods (class 6), proteins (class 6).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

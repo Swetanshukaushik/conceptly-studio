@@ -6,6 +6,11 @@ Reel length 24 s | 3 shots | audience age 6 to 8 | id `ncert-c01-maths-ch10-t01-
 ## What the reel must teach
 The day has a sequence of things we do, from morning to night.
 
+## Where the book teaches it
+How do I Spend my Day? (aejm1, edition printed 2026): aejm110#0 Introduction (pages 1-4). Match: high.
+
+Depth: Teach at the level of the Class 1 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 43 words. very short sentences of 4 to 7 words, Indian English, warm and playful, one question to the child.
 
 ## Storyboard

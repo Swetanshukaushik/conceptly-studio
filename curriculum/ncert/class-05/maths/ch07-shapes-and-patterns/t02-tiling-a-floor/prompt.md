@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c05-maths-ch07-t02
 ## What the reel must teach
 Shapes that fit with no gaps tile a floor.
 
+## Where the book teaches it
+Shapes and Patterns (eemm1, edition printed 2026): eemm107#s1 Let Us Try Tiling and Tessellation (pages 3-3); eemm107#s2 Find Out (pages 3-6). Match: high.
+
+Book terms to use: regular pentagon, regular shapes, regular triangles, equilateral, triangles.
+
+Depth: Teach at the level of the Class 5 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

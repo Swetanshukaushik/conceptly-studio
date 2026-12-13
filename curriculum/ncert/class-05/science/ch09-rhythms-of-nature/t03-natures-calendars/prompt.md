@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c05-science-ch09-t
 ## What the reel must teach
 Birds migrate and trees shed leaves in step with the seasons.
 
+## Where the book teaches it
+Rhythms of Nature (eeev1, edition printed 2026): eeev109#s3 Classroom Activity — Seasons’ Chart (pages 8-13); eeev109#0 Introduction (pages 1-1). Match: high.
+
+Book terms to use: chart template, discovering seasons.
+
+Depth: Teach at the level of the Class 5 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: decomposition (class 8), decomposers (class 8), saprotrophs (class 8), luni-solar calendars (class 8).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

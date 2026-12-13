@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-science-ch03-t
 ## What the reel must teach
 Slowing down and looking closely shows how many small living things there are.
 
+## Where the book teaches it
+Nature Trail (deev1, edition printed 2026): deev103#s3 Safety Rules (pages 5-10); deev103#s1 Life Around Us (pages 1-3). Match: high.
+
+Book terms to use: animal, feature.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

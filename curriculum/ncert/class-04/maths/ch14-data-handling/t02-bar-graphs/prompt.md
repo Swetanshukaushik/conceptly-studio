@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-maths-ch14-t02
 ## What the reel must teach
 A bar graph shows how many in each group by the height of the bar.
 
+## Where the book teaches it
+Data Handling (demm1, edition printed 2025): demm114#s3 Bal Mela (pages 6-6); demm114#s4 Let Us Do (pages 6-7). Match: medium.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

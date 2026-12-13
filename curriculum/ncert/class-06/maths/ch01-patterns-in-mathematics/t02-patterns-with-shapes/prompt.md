@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c06-maths-ch01-t0
 ## What the reel must teach
 A shape pattern grows by a fixed rule.
 
+## Where the book teaches it
+Patterns in Mathematics (fegp1, edition printed 2026): fegp101#1.5 Patterns in Shapes (pages 9-11); fegp101#1.6 Relation to Number Sequences (pages 11-17). Match: high.
+
+Book terms to use: number, sequences, shape sequences, patterns in mathematics, everyday lives.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: remainder (class 7).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

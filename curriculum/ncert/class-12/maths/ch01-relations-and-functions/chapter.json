@@ -1,0 +1,12 @@
+{
+ "class": 12,
+ "subject": "maths",
+ "chapter_no": 1,
+ "title": "Relations and Functions",
+ "title_confirmed": true,
+ "topics": [
+  "Types Of Relations",
+  "One-One And Onto Functions",
+  "Composition And Inverse Functions"
+ ]
+}

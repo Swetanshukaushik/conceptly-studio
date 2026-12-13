@@ -8,6 +8,13 @@ Already published as an animated reel: `topic-science6-07-read-a-thermometer-pro
 ## What the reel must teach
 Hold it upright in the liquid without touching the sides, wait, read at eye level, and know the smallest division.
 
+## Where the book teaches it
+Temperature and its Measurement (fecu1, edition printed 2026): fecu107#7.3.2 Laboratory thermometer (pages 8-12). Match: high.
+
+Book terms to use: laboratory thermometer.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

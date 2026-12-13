@@ -6,6 +6,11 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-science-ch05-
 ## What the reel must teach
 Food is digested by enzymes along the alimentary canal and absorbed in the small intestine.
 
+## Where the book teaches it
+Life Processes (jesc1, edition printed 2026): jesc105#5.2.4 Nutrition in Human Beings (pages 6-9). Match: high.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

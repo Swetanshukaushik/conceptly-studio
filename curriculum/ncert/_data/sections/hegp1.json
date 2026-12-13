@@ -1,0 +1,572 @@
+{
+ "code": "hegp1",
+ "class": 8,
+ "subject": "maths",
+ "book": "Ganita Prakash Part I",
+ "book_status": "current",
+ "edition": {
+  "first": 2025,
+  "latest_print": 2026
+ },
+ "chapters": [
+  {
+   "file": "hegp101",
+   "part_no": 1,
+   "chapter_no": 1,
+   "title": "A Square and a Cube",
+   "pages": 22,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": [
+      "square number",
+      "square"
+     ]
+    },
+    {
+     "id": "1.1",
+     "heading": "Square Numbers",
+     "pages": [
+      3,
+      11
+     ],
+     "terms": [
+      "square root",
+      "sidelength",
+      "area",
+      "perfect squares"
+     ]
+    },
+    {
+     "id": "1.2",
+     "heading": "Cubic Numbers",
+     "pages": [
+      11,
+      15
+     ],
+     "terms": [
+      "cube",
+      "perfect cubes",
+      "taxicab numbers",
+      "number"
+     ]
+    },
+    {
+     "id": "1.3",
+     "heading": "A Pinch of History",
+     "pages": [
+      15,
+      17
+     ],
+     "terms": [
+      "square number",
+      "perfect squares",
+      "square root",
+      "number",
+      "cube"
+     ]
+    },
+    {
+     "id": "s4",
+     "heading": "SUMMARY",
+     "pages": [
+      17,
+      22
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hegp102",
+   "part_no": 2,
+   "chapter_no": 2,
+   "title": "Power Play",
+   "pages": 38,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": [
+      "fold",
+      "thickness",
+      "multiplicative growth",
+      "exponential growth"
+     ]
+    },
+    {
+     "id": "2.2",
+     "heading": "Exponential Notation and Operations",
+     "pages": [
+      3,
+      9
+     ],
+     "terms": [
+      "exponent/power",
+      "base"
+     ]
+    },
+    {
+     "id": "2.3",
+     "heading": "The Other Side of Powers",
+     "pages": [
+      9,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.4",
+     "heading": "Powers of 10",
+     "pages": [
+      12,
+      15
+     ],
+     "terms": [
+      "standard form"
+     ]
+    },
+    {
+     "id": "2.5",
+     "heading": "Did You Ever Wonder?",
+     "pages": [
+      15,
+      28
+     ],
+     "terms": [
+      "linear growth",
+      "time in seconds",
+      "non",
+      "standard form",
+      "scientific notation"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "SUMMARY",
+     "pages": [
+      28,
+      38
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hegp103",
+   "part_no": 3,
+   "chapter_no": 3,
+   "title": "A Story of Numbers",
+   "pages": 46,
+   "sections": [
+    {
+     "id": "3.1",
+     "heading": "Reema’s Curiosity",
+     "pages": [
+      1,
+      7
+     ],
+     "terms": [
+      "number system",
+      "roman number system",
+      "numerals"
+     ]
+    },
+    {
+     "id": "3.2",
+     "heading": "Some Early Number Systems",
+     "pages": [
+      7,
+      14
+     ],
+     "terms": [
+      "tally marks",
+      "landmark numbers",
+      "abacus"
+     ]
+    },
+    {
+     "id": "3.3",
+     "heading": "The Idea of a Base",
+     "pages": [
+      14,
+      23
+     ],
+     "terms": [
+      "base",
+      "decimal number system",
+      "system"
+     ]
+    },
+    {
+     "id": "3.4",
+     "heading": "Place Value Representation",
+     "pages": [
+      23,
+      34
+     ],
+     "terms": [
+      "number system",
+      "sexagesimal system",
+      "babylonian number system",
+      "positional number system",
+      "place value system",
+      "rod numerals",
+      "ring",
+      "numerals",
+      "landmark numbers",
+      "base",
+      "positional number systems",
+      "place value systems"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "SUMMARY",
+     "pages": [
+      34,
+      46
+     ],
+     "terms": [
+      "number",
+      "gumulgal system",
+      "hindu number system",
+      "roman numerals"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hegp104",
+   "part_no": 4,
+   "chapter_no": 4,
+   "title": "Quadrilaterals",
+   "pages": 39,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.1",
+     "heading": "Rectangles and Squares",
+     "pages": [
+      2,
+      13
+     ],
+     "terms": [
+      "rectangle",
+      "conjecture",
+      "square",
+      "venn diagram"
+     ]
+    },
+    {
+     "id": "4.2",
+     "heading": "Angles in a Quadrilateral",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.3",
+     "heading": "\u0007More Quadrilaterals with Parallel Opposite Sides",
+     "pages": [
+      14,
+      18
+     ],
+     "terms": [
+      "parallelograms"
+     ]
+    },
+    {
+     "id": "4.4",
+     "heading": "Quadrilaterals with Equal Sidelengths",
+     "pages": [
+      18,
+      22
+     ],
+     "terms": [
+      "rhombus"
+     ]
+    },
+    {
+     "id": "4.5",
+     "heading": "Playing with Quadrilaterals",
+     "pages": [
+      22,
+      24
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.6",
+     "heading": "Kite and Trapezium",
+     "pages": [
+      24,
+      28
+     ],
+     "terms": [
+      "kite",
+      "trapezium",
+      "isosceles trapezium",
+      "rectangle",
+      "square",
+      "parallelogram",
+      "rhombus"
+     ]
+    },
+    {
+     "id": "s7",
+     "heading": "SUMMARY",
+     "pages": [
+      28,
+      39
+     ],
+     "terms": [
+      "kite",
+      "trapezium"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hegp105",
+   "part_no": 5,
+   "chapter_no": 5,
+   "title": "Number Play",
+   "pages": 37,
+   "sections": [
+    {
+     "id": "5.1",
+     "heading": "Is This a Multiple Of?",
+     "pages": [
+      1,
+      12
+     ],
+     "terms": [
+      "divides"
+     ]
+    },
+    {
+     "id": "5.2",
+     "heading": "Checking Divisibility Quickly",
+     "pages": [
+      12,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.3",
+     "heading": "Digits in Disguise",
+     "pages": [
+      20,
+      23
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "SUMMARY",
+     "pages": [
+      23,
+      37
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hegp106",
+   "part_no": 6,
+   "chapter_no": 6,
+   "title": "We Distribute, Yet Things Multiply",
+   "pages": 35,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.1",
+     "heading": "Some Properties of Multiplication",
+     "pages": [
+      1,
+      10
+     ],
+     "terms": [
+      "distributive property",
+      "identities",
+      "ista-gunana"
+     ]
+    },
+    {
+     "id": "6.2",
+     "heading": "Special Cases of the Distributive Property",
+     "pages": [
+      10,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.3",
+     "heading": "Mind the Mistake, Mend the Mistake",
+     "pages": [
+      15,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.4",
+     "heading": "This Way or That Way, All Ways Lead to the Bay",
+     "pages": [
+      15,
+      22
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "SUMMARY",
+     "pages": [
+      22,
+      35
+     ],
+     "terms": [
+      "difference",
+      "number",
+      "pattern"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hegp107",
+   "part_no": 7,
+   "chapter_no": 7,
+   "title": "Proportional Reasoning-1",
+   "pages": 30,
+   "sections": [
+    {
+     "id": "7.1",
+     "heading": "Observing Similarity in Change",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": [
+      "image",
+      "width (in mm)",
+      "height (in mm)",
+      "images look similar",
+      "proportional"
+     ]
+    },
+    {
+     "id": "7.2",
+     "heading": "Ratios",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": [
+      "ratio",
+      "terms",
+      "simplest form"
+     ]
+    },
+    {
+     "id": "7.3",
+     "heading": "Ratios in their Simplest Form",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": [
+      "proportion",
+      "proportional"
+     ]
+    },
+    {
+     "id": "7.4",
+     "heading": "Problem Solving with Proportional Reasoning",
+     "pages": [
+      4,
+      14
+     ],
+     "terms": [
+      "filter coffee",
+      "coffee decoction",
+      "milk (in ml)",
+      "volume",
+      "price"
+     ]
+    },
+    {
+     "id": "7.5",
+     "heading": "Sharing, but Not Equally!",
+     "pages": [
+      14,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.6",
+     "heading": "Unit Conversions",
+     "pages": [
+      17,
+      19
+     ],
+     "terms": [
+      "length",
+      "area",
+      "volume"
+     ]
+    },
+    {
+     "id": "s7",
+     "heading": "SUMMARY",
+     "pages": [
+      19,
+      30
+     ],
+     "terms": [
+      "dot grid"
+     ],
+     "end_matter": true
+    }
+   ]
+  }
+ ]
+}

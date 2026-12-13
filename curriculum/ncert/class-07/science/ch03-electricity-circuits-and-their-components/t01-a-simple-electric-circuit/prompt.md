@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-science-ch03-
 ## What the reel must teach
 A cell, a bulb and wires joined in a loop make a circuit, and the bulb glows when current flows.
 
+## Where the book teaches it
+Electricity: Circuits and their Components (gecu1, edition printed 2026): gecu103#3.2.3 Electric lamp (pages 4-5); gecu103#3.2.4 Making an electric lamp glow using an electric cell or battery (pages 5-8). Match: high.
+
+Book terms to use: incandescent lamp, examine, filament, incandescent lamps, led lamp.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

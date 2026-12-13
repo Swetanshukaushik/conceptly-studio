@@ -8,6 +8,13 @@ Already published as an animated reel: `topic-science6-08-the-water-cycle` (see 
 ## What the reel must teach
 The Sun evaporates water, vapour condenses into clouds, rain falls and flows back to the sea, and the cycle repeats.
 
+## Where the book teaches it
+A Journey through States of Water (fecu1, edition printed 2026): fecu108#8.7 How do Clouds give us Rain? (pages 15-18). Match: high.
+
+Book terms to use: water cycle.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: precipitation (class 7), convection (class 7), sea breeze (class 7), land breeze (class 7).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

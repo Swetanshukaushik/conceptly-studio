@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c03-maths-ch10-t01
 ## What the reel must teach
 Multiplication helps count the same group again and again, such as plates of samosas.
 
+## Where the book teaches it
+Fun at Class Party! (cemm1, edition printed 2025): cemm110#s3 Let us Do (pages 3-5); cemm110#s5 Let us Do (pages 10-11). Match: high.
+
+Depth: Teach at the level of the Class 3 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

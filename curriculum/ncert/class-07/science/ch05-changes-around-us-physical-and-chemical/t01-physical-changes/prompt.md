@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-science-ch05-
 ## What the reel must teach
 In a physical change the material stays the same and only its look changes, like ice melting.
 
+## Where the book teaches it
+Changes Around Us: Physical and Chemical (gecu1, edition printed 2026): gecu105#0 Introduction (pages 1-3); gecu105#5.5 Are Changes Permanent? (pages 10-10). Match: high.
+
+Book terms to use: observed, reversed.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

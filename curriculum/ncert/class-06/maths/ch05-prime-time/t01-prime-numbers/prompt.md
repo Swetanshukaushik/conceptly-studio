@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c06-maths-ch05-t0
 ## What the reel must teach
 A prime has exactly two factors, one and itself.
 
+## Where the book teaches it
+Prime Time (fegp1, edition printed 2026): fegp105#5.2 Prime Numbers (pages 6-9); fegp105#5.6 Fun with numbers (pages 20-33). Match: high.
+
+Book terms to use: prime numbers, composite numbers, rules.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: cube (class 8), perfect cubes (class 8), taxicab numbers (class 8), square root (class 8), sidelength (class 8), perfect squares (class 8).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

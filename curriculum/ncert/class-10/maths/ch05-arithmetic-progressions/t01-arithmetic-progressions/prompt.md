@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-maths-ch05-t0
 ## What the reel must teach
 An arithmetic progression has the same difference between consecutive terms.
 
+## Where the book teaches it
+Arithmetic Progressions (jemh1, edition printed 2025): jemh105#5.2 Arithmetic Progressions (pages 3-7); jemh105#5.1 Introduction (pages 1-3). Match: high.
+
+Book terms to use: term, arithmetic, common difference, finite ap, infinite arithmetic progressions.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

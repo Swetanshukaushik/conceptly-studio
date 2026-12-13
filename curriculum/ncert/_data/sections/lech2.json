@@ -1,0 +1,573 @@
+{
+ "code": "lech2",
+ "class": 12,
+ "subject": "chemistry",
+ "book": "Chemistry Part II",
+ "book_status": "current",
+ "edition": {
+  "first": 2007,
+  "latest_print": 2026
+ },
+ "chapters": [
+  {
+   "file": "lech201",
+   "part_no": 1,
+   "chapter_no": 6,
+   "title": "Haloalkanes and Haloarenes",
+   "pages": 34,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.1",
+     "heading": "Classification",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.2",
+     "heading": "Nomenclature",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.3",
+     "heading": "Nature of",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.4",
+     "heading": "Methods of",
+     "pages": [
+      6,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.5",
+     "heading": "Preparation of",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.6",
+     "heading": "Physical",
+     "pages": [
+      9,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.7",
+     "heading": "Chemical",
+     "pages": [
+      11,
+      29
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.8",
+     "heading": "Polyhalogen",
+     "pages": [
+      29,
+      30
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Summary",
+     "pages": [
+      30,
+      31
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s10",
+     "heading": "Exercises",
+     "pages": [
+      31,
+      34
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "lech202",
+   "part_no": 2,
+   "chapter_no": 7,
+   "title": "Alcohols, Phenols and Ethers",
+   "pages": 34,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.1",
+     "heading": "Classification",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.2",
+     "heading": "Nomenclature",
+     "pages": [
+      3,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.3",
+     "heading": "Structures of",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.4",
+     "heading": "Alcohols and",
+     "pages": [
+      7,
+      22
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.5",
+     "heading": "Some",
+     "pages": [
+      22,
+      23
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.6",
+     "heading": "Ethers",
+     "pages": [
+      23,
+      29
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Summary",
+     "pages": [
+      29,
+      30
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s8",
+     "heading": "Exercises",
+     "pages": [
+      30,
+      34
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "lech203",
+   "part_no": 3,
+   "chapter_no": 8,
+   "title": "Aldehydes, Ketones and Carboxylic Acids",
+   "pages": 32,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.1",
+     "heading": "Nomenclature and Structure of Carbonyl Group",
+     "pages": [
+      2,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.2",
+     "heading": "Preparation of Aldehydes",
+     "pages": [
+      5,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.3",
+     "heading": "Physical",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.4",
+     "heading": "Chemical",
+     "pages": [
+      10,
+      17
+     ],
+     "terms": [
+      "aldol reaction",
+      "aldol condensation"
+     ]
+    },
+    {
+     "id": "8.5",
+     "heading": "Uses of",
+     "pages": [
+      17,
+      18
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.6",
+     "heading": "Nomenclature and Structure of Carboxyl Group",
+     "pages": [
+      18,
+      19
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.7",
+     "heading": "Methods of",
+     "pages": [
+      19,
+      23
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.8",
+     "heading": "Physical",
+     "pages": [
+      23,
+      23
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.9",
+     "heading": "Chemical Reactions",
+     "pages": [
+      23,
+      27
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.9.3",
+     "heading": "Reactions",
+     "pages": [
+      27,
+      27
+     ],
+     "terms": [
+      "involving",
+      "group",
+      "kolbe electrolysis",
+      "hell-volhard-zelinsky reaction"
+     ]
+    },
+    {
+     "id": "8.9.4",
+     "heading": "Substitution",
+     "pages": [
+      27,
+      28
+     ],
+     "terms": [
+      "hydrocarbon part"
+     ]
+    },
+    {
+     "id": "8.10",
+     "heading": "Uses of",
+     "pages": [
+      28,
+      28
+     ],
+     "terms": []
+    },
+    {
+     "id": "s13",
+     "heading": "Summary",
+     "pages": [
+      28,
+      29
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s14",
+     "heading": "Exercises",
+     "pages": [
+      29,
+      32
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "lech204",
+   "part_no": 4,
+   "chapter_no": 9,
+   "title": "Amines",
+   "pages": 22,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.1",
+     "heading": "Structure of Amines",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.2",
+     "heading": "Classification",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.3",
+     "heading": "Nomenclature",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.4",
+     "heading": "Preparation",
+     "pages": [
+      4,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.5",
+     "heading": "Physical",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.6",
+     "heading": "Chemical",
+     "pages": [
+      8,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.7",
+     "heading": "Method of",
+     "pages": [
+      16,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.8",
+     "heading": "Physical",
+     "pages": [
+      17,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.9",
+     "heading": "Chemical",
+     "pages": [
+      17,
+      18
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.10",
+     "heading": ".10 Importance",
+     "pages": [
+      18,
+      19
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "Summary",
+     "pages": [
+      19,
+      20
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s12",
+     "heading": "Exercises",
+     "pages": [
+      20,
+      22
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "lech205",
+   "part_no": 5,
+   "chapter_no": 10,
+   "title": "Biomolecules",
+   "pages": 22,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.1",
+     "heading": "Carbohydrates",
+     "pages": [
+      1,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.2",
+     "heading": "Proteins",
+     "pages": [
+      10,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.3",
+     "heading": "Enzymes",
+     "pages": [
+      15,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.6",
+     "heading": "Hormones",
+     "pages": [
+      20,
+      21
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Summary",
+     "pages": [
+      21,
+      22
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s6",
+     "heading": "Exercises",
+     "pages": [
+      22,
+      22
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  }
+ ]
+}

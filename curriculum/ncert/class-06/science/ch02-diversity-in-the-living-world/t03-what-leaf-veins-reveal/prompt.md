@@ -8,6 +8,13 @@ Already published as an animated reel: `topic-science6-02-what-leaf-veins-reveal
 ## What the reel must teach
 Parallel veins usually go with fibrous roots, and net-like veins usually go with a tap root.
 
+## Where the book teaches it
+Diversity in the Living World (fecu1, edition printed 2026): fecu102#2.2.1 How to group plants? (pages 7-12). Match: high.
+
+Book terms to use: trees, shrubs, herbs, climbers, creepers, veins, fibrous roots.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

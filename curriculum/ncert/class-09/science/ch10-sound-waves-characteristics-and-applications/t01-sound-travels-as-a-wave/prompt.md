@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-science-ch10-
 ## What the reel must teach
 Sound moves through air as compressions and rarefactions of particles.
 
+## Where the book teaches it
+Sound Waves: Characteristics and Applications (iesc1, edition printed 2026): iesc110#10.3 Sound Waves (pages 5-8); iesc110#10.4 Energy of Sound Waves (pages 8-9). Match: high.
+
+Book terms to use: compression, rarefaction, sound wave, longitudinal waves, mechanical waves.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: capillary waves (class 11), gravity waves (class 11).
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

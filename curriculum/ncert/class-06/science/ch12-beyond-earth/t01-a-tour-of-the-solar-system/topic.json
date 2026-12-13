@@ -8,8 +8,8 @@
   "book_code": "fecu1",
   "chapter_no": 12,
   "chapter_title": "Beyond Earth",
-  "chapter_title_source": "repo",
-  "topic_source": "authored from the chapter title and the book's themes; check against the printed chapter before sign-off"
+  "chapter_title_source": "book",
+  "topic_source": "authored in our own words, then matched to the NCERT book section(s) in syllabus_context; the section text is served locally at generation time (src/services/ncert_packs.py syllabus_text)"
  },
  "topic": {
   "title": "A Tour Of The Solar System",
@@ -224,5 +224,67 @@
   "topicId": "topic-science6-12-a-tour-of-the-solar-system",
   "reelId": "reel-science6-12-a-tour-of-the-solar-system-1",
   "tier": "free"
+ },
+ "syllabus_context": {
+  "book": {
+   "code": "fecu1",
+   "file": "fecu112",
+   "chapter_title": "Beyond Earth",
+   "edition": 2026
+  },
+  "sections": [
+   {
+    "ref": "fecu112#12.3",
+    "heading": "Our Solar System",
+    "pages": [
+     8,
+     17
+    ]
+   }
+  ],
+  "key_terms": [
+   "revolution",
+   "moons",
+   "smaller",
+   "objects",
+   "including",
+   "solar system"
+  ],
+  "depth": {
+   "class": 6,
+   "age": "11 to 14",
+   "stay_within": "Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.",
+   "leave_for_later": [
+    {
+     "term": "average",
+     "class": 8
+    },
+    {
+     "term": "atmosphere",
+     "class": 8
+    },
+    {
+     "term": "solar eclipse",
+     "class": 7
+    },
+    {
+     "term": "apparent size",
+     "class": 7
+    },
+    {
+     "term": "total solar eclipse",
+     "class": 7
+    },
+    {
+     "term": "partial solar eclipse",
+     "class": 7
+    }
+   ]
+  },
+  "match": {
+   "score": 109.45,
+   "confidence": "high"
+  },
+  "key_fact": "Eight planets orbit the Sun: four small rocky ones close in and four giants farther out."
  }
 }

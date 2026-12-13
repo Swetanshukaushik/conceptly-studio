@@ -1,0 +1,12 @@
+{
+ "class": 11,
+ "subject": "physics",
+ "chapter_no": 10,
+ "title": "Thermal Properties of Matter",
+ "title_confirmed": true,
+ "topics": [
+  "Thermal Expansion",
+  "Specific Heat Capacity",
+  "Heat Transfer"
+ ]
+}

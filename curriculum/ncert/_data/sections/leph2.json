@@ -1,0 +1,766 @@
+{
+ "code": "leph2",
+ "class": 12,
+ "subject": "physics",
+ "book": "Physics Part II",
+ "book_status": "current",
+ "edition": {
+  "first": 2007,
+  "latest_print": 2025
+ },
+ "chapters": [
+  {
+   "file": "leph201",
+   "part_no": 1,
+   "chapter_no": 9,
+   "title": "Ray Optics and Optical Instruments",
+   "pages": 34,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.1",
+     "heading": "INTRODUCTION",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.2",
+     "heading": "REFLECTIONOF LIGHTBY SPHERICAL MIRRORS",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.2.1",
+     "heading": "Sign convention",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.2.2",
+     "heading": "Focal length of spherical mirrors",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.2.3",
+     "heading": "The mirror equation",
+     "pages": [
+      4,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.3",
+     "heading": "REFRACTION",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.4",
+     "heading": "TOTAL INTERNAL REFLECTION",
+     "pages": [
+      9,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.4.1",
+     "heading": "Total internal reflection in nature and",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.5",
+     "heading": "REFRACTIONAT SPHERICAL SURFACES ANDBY LENSES",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.5.1",
+     "heading": "Refraction at a spherical surface",
+     "pages": [
+      12,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.5.2",
+     "heading": "Refraction by a lens",
+     "pages": [
+      14,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.5.3",
+     "heading": "Power of a lens",
+     "pages": [
+      16,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.5.4",
+     "heading": "Combination of thin lenses in contact",
+     "pages": [
+      17,
+      19
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.6",
+     "heading": "REFRACTIONTHROUGHA PRISM",
+     "pages": [
+      19,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.7",
+     "heading": "OPTICAL INSTRUMENTS",
+     "pages": [
+      20,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.7.1",
+     "heading": "The microscope",
+     "pages": [
+      20,
+      24
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.7.2",
+     "heading": "Telescope",
+     "pages": [
+      24,
+      29
+     ],
+     "terms": []
+    },
+    {
+     "id": "s18",
+     "heading": "EXERCISES",
+     "pages": [
+      29,
+      34
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "leph202",
+   "part_no": 2,
+   "chapter_no": 10,
+   "title": "Wave Optics",
+   "pages": 19,
+   "sections": [
+    {
+     "id": "10.1",
+     "heading": "INTRODUCTION",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.2",
+     "heading": "HUYGENS PRINCIPLE",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.3.1",
+     "heading": "Refraction of a plane wave",
+     "pages": [
+      4,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.3.2",
+     "heading": "Refraction at a rarer medium",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.3.3",
+     "heading": "Reflection of a plane wave by a plane surface",
+     "pages": [
+      6,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.4",
+     "heading": "COHERENTAND INCOHERENT ADDITIONOF WAVES",
+     "pages": [
+      8,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.5",
+     "heading": "INTERFERENCEOF LIGHT WAVESAND YOUNG’S EXPERIMENT",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.6",
+     "heading": "DIFFRACTION",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.6.1",
+     "heading": "The single slit",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.6.2",
+     "heading": "Seeing the single slit diffraction pattern",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.7",
+     "heading": "POLARISATION",
+     "pages": [
+      15,
+      19
+     ],
+     "terms": []
+    },
+    {
+     "id": "s12",
+     "heading": "EXERCISES",
+     "pages": [
+      19,
+      19
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "leph203",
+   "part_no": 3,
+   "chapter_no": 11,
+   "title": "Dual Nature of Radiation and Matter",
+   "pages": 16,
+   "sections": [
+    {
+     "id": "11.1",
+     "heading": "INTRODUCTION",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.2",
+     "heading": "ELECTRON EMISSION",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.3.1",
+     "heading": "Hertz’s observations",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.3.2",
+     "heading": "Hallwachs’ and Lenard’s observations",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.4",
+     "heading": "EXPERIMENTAL STUDYOF PHOTOELECTRIC EFFECT",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.4.1",
+     "heading": "Effect of intensity of light on photocurrent",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.4.2",
+     "heading": "Effect of potential on photoelectric current",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.4.3",
+     "heading": "Effect of frequency of incident radiation on",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.5",
+     "heading": "PHOTOELECTRIC EFFECTAND WAVE THEORY OF LIGHT",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.6",
+     "heading": "EINSTEIN’S PHOTOELECTRIC EQUATION: ENERGY QUANTUMOF RADIATION",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.7",
+     "heading": "PARTICLE NATUREOF LIGHT: THE PHOTON",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.8",
+     "heading": "WAVE NATUREOF MATTER",
+     "pages": [
+      11,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "s13",
+     "heading": "EXERCISES",
+     "pages": [
+      15,
+      16
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "leph204",
+   "part_no": 4,
+   "chapter_no": 12,
+   "title": "Atoms",
+   "pages": 16,
+   "sections": [
+    {
+     "id": "12.1",
+     "heading": "INTRODUCTION",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.2",
+     "heading": "ALPHA-PAR ARTICLE",
+     "pages": [
+      2,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.2.1",
+     "heading": "Alpha-particle trajectory",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.2.2",
+     "heading": "Electron orbits",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.3",
+     "heading": "ATOMIC SPECTRA",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.4",
+     "heading": "BOHR MODELOFTHE HYDROGEN ATOM",
+     "pages": [
+      8,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.4.1",
+     "heading": "Energy levels",
+     "pages": [
+      11,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.5",
+     "heading": "THE LINE SPECTRAOFTHE HYDROGEN ATOM",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.6",
+     "heading": "DE BROGLIE’S EXPLANATIONOF BOHR’S SECOND POSTULATEOF QUANTISATION",
+     "pages": [
+      12,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "EXERCISES",
+     "pages": [
+      16,
+      16
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "leph205",
+   "part_no": 5,
+   "chapter_no": 13,
+   "title": "Nuclei",
+   "pages": 17,
+   "sections": [
+    {
+     "id": "13.1",
+     "heading": "INTRODUCTION",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.2",
+     "heading": "ATOMIC MASSESAND COMPOSITIONOF NUCLEUS",
+     "pages": [
+      1,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.3",
+     "heading": "SIZEOFTHE NUCLEUS",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.4.1",
+     "heading": "Mass – Energy",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.4.2",
+     "heading": "Nuclear binding energy",
+     "pages": [
+      5,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.5",
+     "heading": "NUCLEAR FORCE",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.6",
+     "heading": "RADIOACTIVITY",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.7",
+     "heading": "NUCLEAR ENERGY",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.7.1",
+     "heading": "Fission",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.7.2",
+     "heading": "Nuclear fusion – energy generation in stars",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.7.3",
+     "heading": "Controlled thermonuclear fusion",
+     "pages": [
+      12,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "s12",
+     "heading": "EXERCISES",
+     "pages": [
+      16,
+      17
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "leph206",
+   "part_no": 6,
+   "chapter_no": 14,
+   "title": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+   "pages": 21,
+   "sections": [
+    {
+     "id": "14.1",
+     "heading": "INTRODUCTION",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "14.2",
+     "heading": "CLASSIFICATIONOF METALS, CONDUCTORSAND SEMICONDUCTORS",
+     "pages": [
+      2,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "14.3",
+     "heading": "INTRINSIC SEMICONDUCTOR",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "14.4",
+     "heading": "EXTRINSIC SEMICONDUCTOR",
+     "pages": [
+      7,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "14.5",
+     "heading": "p-n JUNCTION",
+     "pages": [
+      11,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "14.5.1",
+     "heading": "p-n junction formation",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "14.6",
+     "heading": "SEMICONDUCTOR DIODE",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "14.6.1",
+     "heading": "p-n junction diode under forward bias",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "14.6.2",
+     "heading": "p-n junction diode under reverse bias",
+     "pages": [
+      13,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "14.7",
+     "heading": "APPLICATIONOF JUNCTION DIODEASA RECTIFIER",
+     "pages": [
+      16,
+      19
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "EXERCISES",
+     "pages": [
+      19,
+      21
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  }
+ ]
+}

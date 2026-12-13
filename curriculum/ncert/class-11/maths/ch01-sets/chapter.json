@@ -1,0 +1,12 @@
+{
+ "class": 11,
+ "subject": "maths",
+ "chapter_no": 1,
+ "title": "Sets",
+ "title_confirmed": true,
+ "topics": [
+  "Sets And Their Representation",
+  "Subsets And Venn Diagrams",
+  "Union, Intersection And Complement"
+ ]
+}

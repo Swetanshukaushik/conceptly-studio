@@ -6,6 +6,11 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-science-ch09-
 ## What the reel must teach
 A convex lens forms real or virtual images depending on how far the object is.
 
+## Where the book teaches it
+Light: Reflection and Refraction (jesc1, edition printed 2026): jesc109#9.3.4 Image Formation by Lenses (pages 19-20); jesc109#9.3.5 Image Formation in Lenses Using Ray Diagrams (pages 20-22). Match: high.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

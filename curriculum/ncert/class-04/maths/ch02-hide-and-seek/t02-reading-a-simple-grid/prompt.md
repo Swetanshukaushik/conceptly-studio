@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-maths-ch02-t02
 ## What the reel must teach
 A grid uses rows and columns to name a square.
 
+## Where the book teaches it
+Hide and Seek (demm1, edition printed 2025): demm102#s3 Grid Game Times-10 Grid Game — Treasure Hunt (pages 7-8). Match: high.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: magic square (class 7), magic sum (class 7).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

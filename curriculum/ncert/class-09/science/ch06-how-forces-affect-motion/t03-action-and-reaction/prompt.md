@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-science-ch06-
 ## What the reel must teach
 When one object pushes another, the second pushes back equally and oppositely.
 
+## Where the book teaches it
+How Forces Affect Motion (iesc1, edition printed 2026): iesc106#6.6 Newton’s Third Law of Motion (pages 14-18). Match: high.
+
+Book terms to use: motion.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

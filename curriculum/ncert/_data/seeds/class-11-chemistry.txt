@@ -1,0 +1,36 @@
+# Class 11 Chemistry: Chemistry Part I (kech1, chapters 1-6) and Part II (kech2, chapters 7-9), NCERT rationalised edition.
+# Topics follow the book's numbered sections; facts in our own words. Formulae and values are added as overlays.
+[1]
+- The Mole Concept | One mole of any substance contains the Avogadro number of particles, and its mass in grams equals its molar mass. | A heap of carbon, a jar of water and a balloon of gas sit side by side > each holds the same huge number of particles > the heaps are weighed and differ
+- Laws Of Chemical Combination | Elements combine in fixed mass ratios, and mass is neither created nor destroyed in a reaction. | Two powders are weighed together on a balance > they react inside a sealed flask > the balance stays level
+- Stoichiometry And Limiting Reagent | A balanced equation gives the ratio in which substances react, and the reactant that runs out first limits the product. | Hydrogen and oxygen molecules pair up > extra hydrogen molecules are left over > water molecules form only until oxygen runs out
+[2]
+- Discovery Of Subatomic Particles | Atoms contain negatively charged electrons, positively charged protons and neutral neutrons. | A cathode ray beam bends near a magnet > a gold foil scatters a few alpha particles back > a tiny dense nucleus is revealed
+- Bohr's Model Of The Hydrogen Atom | In Bohr's model the electron moves in fixed energy levels and emits or absorbs light when it jumps between them. | An electron circles in an inner orbit > it absorbs light and jumps to an outer orbit > it falls back and gives out a flash of colour
+- Quantum Numbers And Orbitals | Electrons occupy orbitals described by quantum numbers, and orbitals have characteristic shapes such as s and p. | A spherical cloud surrounds a nucleus > dumbbell-shaped clouds appear along three axes > electrons fill them in order of energy
+[3]
+- The Modern Periodic Table | Elements are arranged by increasing atomic number, so elements with similar outer electron arrangements fall in the same group. | Element blocks line up by number > they fold into rows > similar elements stack in columns
+- Periodic Trends | Atomic size decreases across a period and increases down a group, while ionisation enthalpy follows the opposite trend. | Atoms shrink from left to right along a row > they grow going down a column > the outermost electron is held more tightly in smaller atoms
+[4]
+- Ionic And Covalent Bonds | Atoms bond by transferring electrons to form ions or by sharing electron pairs to complete their octets. | A sodium atom gives an electron to chlorine > the two ions attract > two chlorine atoms share a pair of electrons
+- VSEPR Theory And Molecular Shapes | Electron pairs around a central atom repel and spread out as far as possible, which decides the shape of the molecule. | Balloons tied together spread apart > four balloons point to a tetrahedron's corners > a methane molecule takes the same shape
+- Hybridisation | Atomic orbitals mix to form equivalent hybrid orbitals that explain the shapes and bond angles of molecules. | An s and three p orbitals blend > four identical lobes point outward > they overlap with hydrogen orbitals
+- Hydrogen Bonding | A hydrogen bond is an attraction between a hydrogen atom bonded to a very electronegative atom and another such atom nearby. | Water molecules jostle > hydrogen links form between neighbours > ice forms an open, spacious network
+[5]
+- System, Surroundings And Internal Energy | Thermodynamics studies energy changes of a system, which exchanges heat and work with its surroundings. | A beaker of reacting liquid sits in a room > heat flows out into the air > a gas pushes a piston and does work
+- Enthalpy Of Reaction | Enthalpy change is the heat absorbed or released at constant pressure, negative for exothermic and positive for endothermic reactions. | Fuel burns and warms a flask > ammonium salt dissolves and the flask turns cold > the energy levels drop and rise
+- Spontaneity And Gibbs Energy | A process is spontaneous at constant temperature and pressure when its Gibbs energy decreases. | Ice melts on a warm day > water stays frozen in a freezer > a ball rolls downhill on its own but not up
+[6]
+- Dynamic Equilibrium | At equilibrium the forward and reverse reactions continue at equal rates, so concentrations stay constant. | Two tanks are linked by moving buckets > water flows both ways > the levels stop changing while the buckets keep moving
+- Le Chatelier's Principle | If an equilibrium is disturbed, it shifts in the direction that partly undoes the change. | A brown gas mixture in a syringe is compressed > its colour first darkens > it then fades as the equilibrium shifts
+- The pH Scale And Buffers | pH measures hydrogen-ion concentration on a logarithmic scale, and buffers resist changes in pH. | Indicator drops colour lemon juice and soap water > acid is added to a buffer > its colour hardly changes
+[7]
+- Oxidation And Reduction | Oxidation is loss of electrons and reduction is gain of electrons, and they always happen together. | A zinc strip is placed in blue copper sulphate solution > copper coats the zinc > the blue colour fades
+- Oxidation Number | Oxidation numbers track electrons in a reaction and help balance redox equations. | Atoms in a molecule carry small charge tags > during a reaction one tag rises and another falls > the totals balance
+[8]
+- Organic Compounds And Functional Groups | Carbon forms chains and rings, and functional groups decide how organic compounds react. | Carbon atoms link into a chain > a ring closes > a hydroxyl group attaches and the molecule behaves like an alcohol
+- Isomerism | Isomers have the same molecular formula but different arrangements of atoms. | Four carbon atoms join in a straight chain > the same atoms rearrange into a branched shape > the two molecules are shown side by side
+- Purification Of Organic Compounds | Organic compounds are purified by crystallisation, distillation and chromatography, and identified by their properties. | Ink is spotted on paper dipped in solvent > the colours climb and separate > a liquid boils off and condenses pure
+[9]
+- Alkanes, Alkenes And Alkynes | Hydrocarbons are saturated alkanes with single bonds, or unsaturated alkenes and alkynes with double or triple bonds. | Carbon atoms join with single links > a double link forms > a triple link forms and the molecules turn straighter
+- Aromatic Hydrocarbons | Benzene is a flat ring of six carbon atoms with delocalised electrons that make it unusually stable. | Six carbon atoms close into a hexagon > a ring of electron cloud spreads above and below > the ring resists breaking

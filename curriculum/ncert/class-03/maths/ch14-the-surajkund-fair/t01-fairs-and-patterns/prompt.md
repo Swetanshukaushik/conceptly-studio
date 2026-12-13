@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c03-maths-ch14-t01
 ## What the reel must teach
 Fairs show patterns in shapes and numbers.
 
+## Where the book teaches it
+The Surajkund Fair (cemm1, edition printed 2025): cemm114#s4 Diene's Blocks (pages 29-29); cemm114#s5 Diene's Blocks (pages 31-31). Match: high.
+
+Depth: Teach at the level of the Class 3 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

@@ -11,6 +11,7 @@ from src.models.entities import User
 from src.api.auth import router as auth_router
 from src.api.reels import router as reels_router
 from src.api.avatars import router as avatars_router
+from src.api.tools import router as tools_router
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -39,6 +40,18 @@ def serve_studio_ui():
     index_file = os.path.join(os.path.dirname(__file__), "web", "index.html")
     return FileResponse(index_file)
 
+# Studio tools page (syllabus, quality, regeneration, assets) and the local files it shows
+for _d in ("thumbs", "quality", "republish"):
+    os.makedirs(os.path.join("output", _d), exist_ok=True)
+    app.mount(f"/{_d}", StaticFiles(directory=os.path.join("output", _d)), name=_d)
+app.mount("/tools-static", StaticFiles(directory=os.path.join(os.path.dirname(__file__), "web", "tools")), name="tools-static")
+
+
+@app.get("/tools", include_in_schema=False)
+def serve_tools_ui():
+    return FileResponse(os.path.join(os.path.dirname(__file__), "web", "tools", "index.html"))
+
+
 @app.get("/system-design", include_in_schema=False)
 def serve_system_design_ui():
     design_file = os.path.join(os.path.dirname(__file__), "web", "system_design.html")
@@ -48,6 +61,7 @@ def serve_system_design_ui():
 app.include_router(auth_router, prefix=settings.API_V1_STR)
 app.include_router(reels_router, prefix=settings.API_V1_STR)
 app.include_router(avatars_router, prefix=settings.API_V1_STR)
+app.include_router(tools_router, prefix=settings.API_V1_STR)
 
 @app.on_event("startup")
 def on_startup():

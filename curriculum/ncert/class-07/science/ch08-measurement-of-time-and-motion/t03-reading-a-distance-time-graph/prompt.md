@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-science-ch08-
 ## What the reel must teach
 A steeper line on a distance-time graph means higher speed and a flat line means rest.
 
+## Where the book teaches it
+Measurement of Time and Motion (gecu1, edition printed 2026): gecu108#8.4 Uniform and Non-uniform Linear Motion (pages 12-14); gecu108#8.2 Slow or Fast (pages 8-9). Match: high.
+
+Book terms to use: uniform linear motion, non-uniform linear motion, decide.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: kinematic equations (class 9), nature of motion (class 9).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

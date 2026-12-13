@@ -8,8 +8,8 @@
   "book_code": "gecu1",
   "chapter_no": 8,
   "chapter_title": "Measurement of Time and Motion",
-  "chapter_title_source": "public",
-  "topic_source": "authored from the chapter title and the book's themes; check against the printed chapter before sign-off"
+  "chapter_title_source": "book",
+  "topic_source": "authored in our own words, then matched to the NCERT book section(s) in syllabus_context; the section text is served locally at generation time (src/services/ncert_packs.py syllabus_text)"
  },
  "topic": {
   "title": "Speed Is Distance Over Time",
@@ -220,5 +220,72 @@
   "3. Request the clip length in clip_request_sec and trim to the shot's seconds. Re-roll a shot that drifts from its keyframe rather than editing the prompt.",
   "4. Write the narration with _spec/master_prompt.md (word budget above), render the voice with the studio voice step, then place the shots on the timeline, add overlays and captions, and export 9:16."
  ],
- "existing_reel": null
+ "existing_reel": null,
+ "syllabus_context": {
+  "book": {
+   "code": "gecu1",
+   "file": "gecu108",
+   "chapter_title": "Measurement of Time and Motion",
+   "edition": 2026
+  },
+  "sections": [
+   {
+    "ref": "gecu108#8.2",
+    "heading": "Slow or Fast",
+    "pages": [
+     8,
+     9
+    ]
+   },
+   {
+    "ref": "gecu108#8.4",
+    "heading": "Uniform and Non-uniform Linear Motion",
+    "pages": [
+     12,
+     14
+    ]
+   }
+  ],
+  "key_terms": [
+   "decide",
+   "uniform linear motion",
+   "non-uniform linear motion"
+  ],
+  "depth": {
+   "class": 7,
+   "age": "11 to 14",
+   "stay_within": "Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes.",
+   "leave_for_later": [
+    {
+     "term": "average velocity",
+     "class": 9
+    },
+    {
+     "term": "metre per second",
+     "class": 9
+    },
+    {
+     "term": "rate of change",
+     "class": 9
+    },
+    {
+     "term": "speed of sound",
+     "class": 9
+    },
+    {
+     "term": "distance travelled",
+     "class": 9
+    },
+    {
+     "term": "displacement",
+     "class": 9
+    }
+   ]
+  },
+  "match": {
+   "score": 56.46,
+   "confidence": "high"
+  },
+  "key_fact": "Speed tells how fast an object moves and equals distance divided by time."
+ }
 }

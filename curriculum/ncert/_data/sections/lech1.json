@@ -1,0 +1,521 @@
+{
+ "code": "lech1",
+ "class": 12,
+ "subject": "chemistry",
+ "book": "Chemistry Part I",
+ "book_status": "current",
+ "edition": {
+  "first": 2007,
+  "latest_print": 2026
+ },
+ "chapters": [
+  {
+   "file": "lech101",
+   "part_no": 1,
+   "chapter_no": 1,
+   "title": "Solutions",
+   "pages": 30,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.1",
+     "heading": "Types of",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.2",
+     "heading": "Expressing",
+     "pages": [
+      2,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.3",
+     "heading": "Solubility",
+     "pages": [
+      5,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.4",
+     "heading": "Vapour",
+     "pages": [
+      9,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.5",
+     "heading": "Ideal and Non-",
+     "pages": [
+      13,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.6",
+     "heading": "Colligative",
+     "pages": [
+      15,
+      23
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.7",
+     "heading": "Abnormal",
+     "pages": [
+      23,
+      27
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Summary",
+     "pages": [
+      27,
+      27
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s9",
+     "heading": "Exercises",
+     "pages": [
+      27,
+      30
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "lech102",
+   "part_no": 2,
+   "chapter_no": 2,
+   "title": "Electrochemistry",
+   "pages": 30,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.1",
+     "heading": "Electrochemical",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.2",
+     "heading": "Galvanic Cells",
+     "pages": [
+      3,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.3",
+     "heading": "Nernst",
+     "pages": [
+      6,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.4",
+     "heading": "Conductance",
+     "pages": [
+      11,
+      21
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.5",
+     "heading": "Electrolytic",
+     "pages": [
+      21,
+      24
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.6",
+     "heading": "Batteries",
+     "pages": [
+      24,
+      26
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.7",
+     "heading": "Fuel Cells",
+     "pages": [
+      26,
+      27
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.8",
+     "heading": "Corrosion",
+     "pages": [
+      27,
+      28
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Summary",
+     "pages": [
+      28,
+      29
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s10",
+     "heading": "Exercises",
+     "pages": [
+      29,
+      30
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "lech103",
+   "part_no": 3,
+   "chapter_no": 3,
+   "title": "Chemical Kinetics",
+   "pages": 28,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.1",
+     "heading": "Rate of a",
+     "pages": [
+      2,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.2",
+     "heading": "In a reaction, 2A ® Products, the concentration of A decreases from 0.5",
+     "pages": [
+      6,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.3",
+     "heading": "Integrated",
+     "pages": [
+      11,
+      18
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.4",
+     "heading": "Temperature",
+     "pages": [
+      18,
+      22
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.5",
+     "heading": "Collision",
+     "pages": [
+      22,
+      24
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Summary",
+     "pages": [
+      24,
+      25
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s7",
+     "heading": "Exercises",
+     "pages": [
+      25,
+      28
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "lech104",
+   "part_no": 4,
+   "chapter_no": 4,
+   "title": "The d- and f-Block Elements",
+   "pages": 29,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.1",
+     "heading": "Position in the",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.2",
+     "heading": "Electronic",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.3",
+     "heading": "General",
+     "pages": [
+      4,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.4",
+     "heading": "Some",
+     "pages": [
+      17,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.5",
+     "heading": "The",
+     "pages": [
+      20,
+      23
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.6",
+     "heading": "The Actinoids",
+     "pages": [
+      23,
+      25
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.7",
+     "heading": "Some",
+     "pages": [
+      25,
+      26
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Summary",
+     "pages": [
+      26,
+      27
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s9",
+     "heading": "Exercises",
+     "pages": [
+      27,
+      29
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "lech105",
+   "part_no": 5,
+   "chapter_no": 5,
+   "title": "Coordination Compounds",
+   "pages": 23,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.1",
+     "heading": "Werner’s",
+     "pages": [
+      1,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.2",
+     "heading": "Definitions of",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.3",
+     "heading": "Nomenclature",
+     "pages": [
+      5,
+      8
+     ],
+     "terms": [
+      "cis",
+      "trans"
+     ]
+    },
+    {
+     "id": "5.4",
+     "heading": "Isomerism in",
+     "pages": [
+      8,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.4.1",
+     "heading": "Geometric Isomerism",
+     "pages": [
+      8,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.5",
+     "heading": "Bonding in",
+     "pages": [
+      11,
+      18
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.6",
+     "heading": "Bonding in",
+     "pages": [
+      18,
+      19
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.7",
+     "heading": "Importance",
+     "pages": [
+      19,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Summary",
+     "pages": [
+      20,
+      21
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s10",
+     "heading": "Exercises",
+     "pages": [
+      21,
+      23
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  }
+ ]
+}

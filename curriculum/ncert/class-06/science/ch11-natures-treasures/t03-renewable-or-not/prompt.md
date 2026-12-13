@@ -8,6 +8,13 @@ Already published as an animated reel: `topic-science6-11-renewable-or-not` (see
 ## What the reel must teach
 Renewable resources are replaced naturally, while non-renewable ones like coal and petroleum can run out.
 
+## Where the book teaches it
+Nature's Treasures (fecu1, edition printed 2026): fecu111#11.7 Natural Resources: renewable and non-renewable (pages 17-18); fecu111#11.8 Resources we use (pages 18-20). Match: high.
+
+Book terms to use: natural resources, human-made resources, renewable resources, non-renewable resources.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

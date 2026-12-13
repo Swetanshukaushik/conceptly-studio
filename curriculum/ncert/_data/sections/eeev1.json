@@ -1,0 +1,1401 @@
+{
+ "code": "eeev1",
+ "class": 5,
+ "subject": "science",
+ "book": "Our Wondrous World",
+ "book_status": "current",
+ "edition": {
+  "first": 2025,
+  "latest_print": 2026
+ },
+ "chapters": [
+  {
+   "file": "eeev101",
+   "part_no": 1,
+   "chapter_no": 1,
+   "title": "Water — The Essence of Life",
+   "pages": 20,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Life Around Us",
+     "pages": [
+      1,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Discuss",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Activity 1",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Water has Different Forms",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": [
+      "sources"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "Activity 2",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Observing Changes",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Water Cycle",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Activity 3",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Groundwater",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "Activity 4",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "Activity 5",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s12",
+     "heading": "Surface Water",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s13",
+     "heading": "Activity 6",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s14",
+     "heading": "Our Lifeline — Rivers in India",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "s15",
+     "heading": "Activity 7",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": [
+      "follow the flow",
+      "bay of bengal",
+      "arabian sea"
+     ]
+    },
+    {
+     "id": "s16",
+     "heading": "Life in Water",
+     "pages": [
+      14,
+      16
+     ],
+     "terms": [
+      "animals on land",
+      "animals in water",
+      "water scorpion",
+      "pond heron",
+      "freshwater turtle",
+      "water snake",
+      "reeds (edge plants)",
+      "rooted floating",
+      "water hyacinth"
+     ]
+    },
+    {
+     "id": "s17",
+     "heading": "Information Card",
+     "pages": [
+      16,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "s18",
+     "heading": "Activity 8",
+     "pages": [
+      17,
+      18
+     ],
+     "terms": [
+      "animal",
+      "movement",
+      "fins",
+      "names",
+      "local name"
+     ]
+    },
+    {
+     "id": "s19",
+     "heading": "Activity 9",
+     "pages": [
+      18,
+      19
+     ],
+     "terms": []
+    },
+    {
+     "id": "s20",
+     "heading": "Activity 10",
+     "pages": [
+      19,
+      19
+     ],
+     "terms": []
+    },
+    {
+     "id": "s21",
+     "heading": "Types of Plants in Water",
+     "pages": [
+      19,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "s22",
+     "heading": "Let us reflect",
+     "pages": [
+      20,
+      20
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "eeev102",
+   "part_no": 2,
+   "chapter_no": 2,
+   "title": "Journey of a River",
+   "pages": 17,
+   "sections": [
+    {
+     "id": "s1",
+     "heading": "Where I Begin, Where I Flow",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "The Life I Hold",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Dams — Storing My Water, Changing My Flow",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "What Pollutes Me and Why it Matters",
+     "pages": [
+      7,
+      11
+     ],
+     "terms": [
+      "dissolve in water"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "When a River Floods",
+     "pages": [
+      11,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Let us reflect",
+     "pages": [
+      17,
+      17
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "eeev103",
+   "part_no": 3,
+   "chapter_no": 3,
+   "title": "The Mystery of Food",
+   "pages": 17,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Health and Well-being",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Food Spoilage",
+     "pages": [
+      3,
+      11
+     ],
+     "terms": [
+      "uttapam",
+      "spoil",
+      "food preservation",
+      "drying and dehydration",
+      "pickling and oiling",
+      "refrigeration and freezing"
+     ]
+    },
+    {
+     "id": "s3",
+     "heading": "My Food, My Pride",
+     "pages": [
+      11,
+      14
+     ],
+     "terms": [
+      "mouth"
+     ]
+    },
+    {
+     "id": "s4",
+     "heading": "Teeth and Chewing",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Oral Hygiene",
+     "pages": [
+      15,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "The Danger of Choking",
+     "pages": [
+      15,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Food in Our Body",
+     "pages": [
+      16,
+      16
+     ],
+     "terms": [
+      "final discovery"
+     ]
+    },
+    {
+     "id": "s8",
+     "heading": "Let us reflect",
+     "pages": [
+      16,
+      17
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "eeev104",
+   "part_no": 4,
+   "chapter_no": 4,
+   "title": "Our School: A Happy Place",
+   "pages": 18,
+   "sections": [
+    {
+     "id": "s1",
+     "heading": "Green School",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Activity 1",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Write",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": [
+      "electricity savers",
+      "green guardians",
+      "water watchers",
+      "traffic trackers",
+      "waste warriors"
+     ]
+    },
+    {
+     "id": "s4",
+     "heading": "Waste Management",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Write",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Write",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Find out",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Activity 2",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": [
+      "segregation game"
+     ]
+    },
+    {
+     "id": "s9",
+     "heading": "Discuss",
+     "pages": [
+      8,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "Activity 3",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "Write",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s12",
+     "heading": "Discuss",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s13",
+     "heading": "Dripping Water",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s14",
+     "heading": "Activity 4",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s15",
+     "heading": "Greenery Around Us Write",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s16",
+     "heading": "Activity 5",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "s17",
+     "heading": "Traffic Signs",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "s18",
+     "heading": "Write",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s19",
+     "heading": "Discuss",
+     "pages": [
+      14,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s20",
+     "heading": "Fire Safety",
+     "pages": [
+      14,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s21",
+     "heading": "Write",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "s22",
+     "heading": "Let us practice",
+     "pages": [
+      15,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "s23",
+     "heading": "Activity 6",
+     "pages": [
+      16,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "s24",
+     "heading": "Let us reflect",
+     "pages": [
+      17,
+      18
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "eeev105",
+   "part_no": 5,
+   "chapter_no": 5,
+   "title": "Our Vibrant Country",
+   "pages": 21,
+   "sections": [
+    {
+     "id": "s1",
+     "heading": "Incredible India",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "A Special Day in School",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Write",
+     "pages": [
+      4,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Republic Day Celebration at Delhi",
+     "pages": [
+      4,
+      6
+     ],
+     "terms": [
+      "rivers",
+      "mountain ranges"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "Activity 1",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Write",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Finding India in Currency Notes Activity 3",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Activity 4",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Symbols that Speak",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "Write",
+     "pages": [
+      11,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "Discuss",
+     "pages": [
+      11,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s12",
+     "heading": "Find out",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s13",
+     "heading": "Draw",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s14",
+     "heading": "Our Vibrant Culture",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s15",
+     "heading": "Activity 5",
+     "pages": [
+      12,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s16",
+     "heading": "Diversity Everywhere",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "s17",
+     "heading": "Activity 6",
+     "pages": [
+      15,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "s18",
+     "heading": "Indian Drums",
+     "pages": [
+      16,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "s19",
+     "heading": "Activity 7",
+     "pages": [
+      17,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "s20",
+     "heading": "Write",
+     "pages": [
+      17,
+      18
+     ],
+     "terms": []
+    },
+    {
+     "id": "s21",
+     "heading": "Spirit of Togetherness",
+     "pages": [
+      18,
+      19
+     ],
+     "terms": []
+    },
+    {
+     "id": "s22",
+     "heading": "Let us reflect",
+     "pages": [
+      19,
+      21
+     ],
+     "terms": [
+      "monument",
+      "group activity"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "eeev106",
+   "part_no": 6,
+   "chapter_no": 6,
+   "title": "Some Unique Places",
+   "pages": 18,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Islands of India",
+     "pages": [
+      2,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Northeast India: Green Hills and Great Traditions",
+     "pages": [
+      8,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Western Ghats",
+     "pages": [
+      12,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Let us reflect",
+     "pages": [
+      16,
+      18
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "eeev107",
+   "part_no": 7,
+   "chapter_no": 7,
+   "title": "Energy: How Things Work",
+   "pages": 19,
+   "sections": [
+    {
+     "id": "s1",
+     "heading": "Things Around Us",
+     "pages": [
+      1,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Discuss",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Activity 1",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Activity 2",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": [
+      "rubber band guitar"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "Activity 3",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": [
+      "sun-powered water warmer"
+     ]
+    },
+    {
+     "id": "s6",
+     "heading": "Sources of Energy",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Energy from Fuel",
+     "pages": [
+      8,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Write",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Discuss",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "Activity 4",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "Electricity",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s12",
+     "heading": "Generating Energy from the Sun, Wind and Water",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s13",
+     "heading": "Activity 6",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": [
+      "pinwheel"
+     ]
+    },
+    {
+     "id": "s14",
+     "heading": "Activity 7",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": [
+      "sunlight in focus"
+     ]
+    },
+    {
+     "id": "s15",
+     "heading": "Activity 8",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": [
+      "water wheel"
+     ]
+    },
+    {
+     "id": "s16",
+     "heading": "Write",
+     "pages": [
+      14,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "s17",
+     "heading": "Write",
+     "pages": [
+      16,
+      17
+     ],
+     "terms": [
+      "source of energy"
+     ]
+    },
+    {
+     "id": "s18",
+     "heading": "Activity 9",
+     "pages": [
+      17,
+      19
+     ],
+     "terms": [
+      "energy flow game"
+     ]
+    },
+    {
+     "id": "s19",
+     "heading": "Let us reflect",
+     "pages": [
+      19,
+      19
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "eeev108",
+   "part_no": 8,
+   "chapter_no": 8,
+   "title": "Clothes: How Things Are Made",
+   "pages": 14,
+   "sections": [
+    {
+     "id": "s1",
+     "heading": "Patterns with Threads",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Discuss",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Activity 1",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Activity 2",
+     "pages": [
+      4,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Traditions of Weaving",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Thread",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Activity 3",
+     "pages": [
+      5,
+      8
+     ],
+     "terms": [
+      "natural fibres",
+      "synthetic fibres"
+     ]
+    },
+    {
+     "id": "s8",
+     "heading": "Activity 4",
+     "pages": [
+      8,
+      8
+     ],
+     "terms": [
+      "natural",
+      "synthetic"
+     ]
+    },
+    {
+     "id": "s9",
+     "heading": "Crafting with Needle and Thread",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "Activity 5",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "Activity 6",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s12",
+     "heading": "Activity 7",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s13",
+     "heading": "Activity 8",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": [
+      "stitching clothes together"
+     ]
+    },
+    {
+     "id": "s14",
+     "heading": "Stitch and Decorate",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s15",
+     "heading": "Recycle",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "s16",
+     "heading": "Exhibition",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "s17",
+     "heading": "Let us reflect",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "eeev109",
+   "part_no": 9,
+   "chapter_no": 9,
+   "title": "Rhythms of Nature",
+   "pages": 16,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Changes Around Us in a Day (Day and Night)",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Demonstration — Day and Night",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Classroom Activity — Seasons’ Chart",
+     "pages": [
+      8,
+      13
+     ],
+     "terms": [
+      "chart template",
+      "discovering seasons"
+     ]
+    },
+    {
+     "id": "s4",
+     "heading": "Celebrating Seasons",
+     "pages": [
+      13,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Let us reflect",
+     "pages": [
+      15,
+      16
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "eeev110",
+   "part_no": 10,
+   "chapter_no": 10,
+   "title": "Earth: Our Shared Home",
+   "pages": 24,
+   "sections": [
+    {
+     "id": "s1",
+     "heading": "The Blue Planet",
+     "pages": [
+      1,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Story 5: The Mexican Marigold Moves into India!",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Web of Life",
+     "pages": [
+      12,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Let us reflect",
+     "pages": [
+      16,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Notes Notes",
+     "pages": [
+      24,
+      24
+     ],
+     "terms": []
+    }
+   ]
+  }
+ ]
+}

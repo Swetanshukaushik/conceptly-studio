@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c03-maths-ch11-t01
 ## What the reel must teach
 Capacity and weight are measured in litres and kilograms.
 
+## Where the book teaches it
+Filling and Lifting (cemm1, edition printed 2025): cemm111#s9 Weight hunt (pages 9-9); cemm111#s2 Let us Do (pages 3-4). Match: high.
+
+Depth: Teach at the level of the Class 3 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

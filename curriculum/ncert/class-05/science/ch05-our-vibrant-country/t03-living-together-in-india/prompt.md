@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c05-science-ch05-t
 ## What the reel must teach
 People of many cultures live and celebrate together.
 
+## Where the book teaches it
+Our Vibrant Country (eeev1, edition printed 2026): eeev105#s1 Incredible India (pages 1-2); eeev105#s21 Spirit of Togetherness (pages 18-19). Match: high.
+
+Depth: Teach at the level of the Class 5 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: population (class 8), community (class 8), tissue (class 8), organ (class 8), organ system (class 8), organism (class 8).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

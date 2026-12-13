@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c03-maths-ch04-t02
 ## What the reel must teach
 A map shows places and paths in order.
 
+## Where the book teaches it
+Vacation with My Nani Maa (cemm1, edition printed 2025): cemm104#0 Introduction (pages 1-1). Match: high.
+
+Book terms to use: seeds, total, hidden.
+
+Depth: Teach at the level of the Class 3 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

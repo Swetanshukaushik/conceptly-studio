@@ -1,0 +1,13 @@
+{
+ "class": 12,
+ "subject": "physics",
+ "chapter_no": 1,
+ "title": "Electric Charges and Fields",
+ "title_confirmed": true,
+ "topics": [
+  "Electric Charge And Its Properties",
+  "Coulomb's Law",
+  "Electric Field Lines",
+  "Gauss's Law"
+ ]
+}

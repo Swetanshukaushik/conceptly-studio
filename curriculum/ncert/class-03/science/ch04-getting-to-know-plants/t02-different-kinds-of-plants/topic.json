@@ -8,8 +8,8 @@
   "book_code": "ceev1",
   "chapter_no": 4,
   "chapter_title": "Getting to Know Plants",
-  "chapter_title_source": "public",
-  "topic_source": "authored from the chapter title and the book's themes; check against the printed chapter before sign-off"
+  "chapter_title_source": "book",
+  "topic_source": "authored in our own words, then matched to the NCERT book section(s) in syllabus_context; the section text is served locally at generation time (src/services/ncert_packs.py syllabus_text)"
  },
  "topic": {
   "title": "Different Kinds Of Plants",
@@ -192,5 +192,71 @@
   "3. Request the clip length in clip_request_sec and trim to the shot's seconds. Re-roll a shot that drifts from its keyframe rather than editing the prompt.",
   "4. Write the narration with _spec/master_prompt.md (word budget above), render the voice with the studio voice step, then place the shots on the timeline, add overlays and captions, and export 9:16."
  ],
- "existing_reel": null
+ "existing_reel": null,
+ "syllabus_context": {
+  "book": {
+   "code": "ceev1",
+   "file": "ceev104",
+   "chapter_title": "Getting to Know Plants",
+   "edition": 2026
+  },
+  "sections": [
+   {
+    "ref": "ceev104#s8",
+    "heading": "Climbers and Creepers",
+    "pages": [
+     8,
+     9
+    ]
+   },
+   {
+    "ref": "ceev104#s2",
+    "heading": "So Many Kinds of Plants",
+    "pages": [
+     3,
+     4
+    ]
+   }
+  ],
+  "key_terms": [
+   "climbers and creepers",
+   "trees"
+  ],
+  "depth": {
+   "class": 3,
+   "age": "8 to 11",
+   "stay_within": "Teach at the level of the Class 3 NCERT book: use its words and examples, and do not bring in ideas from later classes.",
+   "leave_for_later": [
+    {
+     "term": "climbers",
+     "class": 6
+    },
+    {
+     "term": "creepers",
+     "class": 6
+    },
+    {
+     "term": "veins",
+     "class": 6
+    },
+    {
+     "term": "venation",
+     "class": 6
+    },
+    {
+     "term": "reticulate venation",
+     "class": 6
+    },
+    {
+     "term": "parallel venation",
+     "class": 6
+    }
+   ]
+  },
+  "match": {
+   "score": 86.19,
+   "confidence": "high"
+  },
+  "key_fact": "Plants can be big or small, with thick or thin stems, and some climb."
+ }
 }

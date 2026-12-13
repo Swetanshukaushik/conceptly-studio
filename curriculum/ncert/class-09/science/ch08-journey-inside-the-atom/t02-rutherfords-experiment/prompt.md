@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-science-ch08-
 ## What the reel must teach
 Most alpha particles passed straight through gold foil while a few bounced back, showing a small dense nucleus.
 
+## Where the book teaches it
+Journey Inside the Atom (iesc1, edition printed 2026): iesc108#8.2.2 Testing Thomson’s model: The gold foil experiment (pages 4-7). Match: high.
+
+Book terms to use: scattering, α-ray scattering experiment, nucleus, protons.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: particle scattering experiment (class 11).
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

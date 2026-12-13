@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-maths-ch04-t0
 ## What the reel must teach
 A quadratic can be solved by factorising, completing the square or the formula.
 
+## Where the book teaches it
+Quadratic Equations (jemh1, edition printed 2025): jemh104#4.3 Solution of a Quadratic Equation by Factorisation (pages 5-7); jemh104#4.1 Introduction (pages 1-2). Match: high.
+
+Book terms to use: equation, verify.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

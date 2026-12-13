@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-maths-ch13-t0
 ## What the reel must teach
 The slope of a line tells how fast one quantity changes with another.
 
+## Where the book teaches it
+Two Variables, One Line (iemh2, edition printed 2026): iemh205#13.3.1 Understanding Slope (pages 10-14); iemh205#13.3.2 Slope-Intercept Form (pages 14-18). Match: high.
+
+Book terms to use: slope, gradient, positive slope, negative slope, rise.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: identity function (class 11), constant function (class 11), polynomial function (class 11), rational functions (class 11), signum function (class 11), greatest integer function (class 11).
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

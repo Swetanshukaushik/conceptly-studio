@@ -6,6 +6,11 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-science-ch10-
 ## What the reel must teach
 The lens focuses light onto the retina, and the ciliary muscles change its curvature.
 
+## Where the book teaches it
+The Human Eye and the Colourful World (jesc1, edition printed 2026): jesc110#10.1 THE HUMAN EYE (pages 1-2); jesc110#10.2 DEFECTS OF VISION AND THEIR CORRECTION (pages 2-5). Match: high.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

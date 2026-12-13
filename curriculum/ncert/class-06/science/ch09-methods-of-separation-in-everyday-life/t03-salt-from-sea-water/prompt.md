@@ -8,6 +8,13 @@ Already published as an animated reel: `topic-science6-09-salt-from-sea-water` (
 ## What the reel must teach
 Evaporation removes the water as vapour and leaves the dissolved salt behind as crystals.
 
+## Where the book teaches it
+Methods of Separation in Everyday Life (fecu1, edition printed 2026): fecu109#s4 Activity 9.2: Let us observe and create (pages 6-6); fecu109#s6 Activity 9.3: Let us investigate (pages 7-7). Match: high.
+
+Book terms to use: evaporates.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

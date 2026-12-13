@@ -8,8 +8,8 @@
   "book_code": "gecu1",
   "chapter_no": 11,
   "chapter_title": "Light: Shadows and Reflections",
-  "chapter_title_source": "public",
-  "topic_source": "authored from the chapter title and the book's themes; check against the printed chapter before sign-off"
+  "chapter_title_source": "book",
+  "topic_source": "authored in our own words, then matched to the NCERT book section(s) in syllabus_context; the section text is served locally at generation time (src/services/ncert_packs.py syllabus_text)"
  },
  "topic": {
   "title": "Reflection Of Light",
@@ -220,5 +220,70 @@
   "3. Request the clip length in clip_request_sec and trim to the shot's seconds. Re-roll a shot that drifts from its keyframe rather than editing the prompt.",
   "4. Write the narration with _spec/master_prompt.md (word budget above), render the voice with the studio voice step, then place the shots on the timeline, add overlays and captions, and export 9:16."
  ],
- "existing_reel": null
+ "existing_reel": null,
+ "syllabus_context": {
+  "book": {
+   "code": "gecu1",
+   "file": "gecu111",
+   "chapter_title": "Light: Shadows and Reflections",
+   "edition": 2026
+  },
+  "sections": [
+   {
+    "ref": "gecu111#11.5",
+    "heading": "Refl ection of Light",
+    "pages": [
+     7,
+     9
+    ]
+   },
+   {
+    "ref": "gecu111#11.8.2",
+    "heading": "Kaleidoscope",
+    "pages": [
+     12,
+     13
+    ]
+   }
+  ],
+  "key_terms": [
+   "reflection of light"
+  ],
+  "depth": {
+   "class": 7,
+   "age": "11 to 14",
+   "stay_within": "Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes.",
+   "leave_for_later": [
+    {
+     "term": "rays",
+     "class": 8
+    },
+    {
+     "term": "incident",
+     "class": 8
+    },
+    {
+     "term": "reflected ray",
+     "class": 8
+    },
+    {
+     "term": "normal",
+     "class": 8
+    },
+    {
+     "term": "converge",
+     "class": 8
+    },
+    {
+     "term": "diverge",
+     "class": 8
+    }
+   ]
+  },
+  "match": {
+   "score": 77.34,
+   "confidence": "high"
+  },
+  "key_fact": "A ray of light bounces off a mirror with the angle of incidence equal to the angle of reflection."
+ }
 }

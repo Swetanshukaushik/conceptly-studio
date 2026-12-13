@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-science-ch01-
 ## What the reel must teach
 Careful measurement with the right units and repeated trials makes results reliable.
 
+## Where the book teaches it
+Exploration: Entering the World of Secondary Science (iesc1, edition printed 2026): iesc101#s4 Threads of Curiosity (pages 3-4); iesc101#s1 Activity 1.1: Let us model (pages 2-2). Match: high.
+
+Book terms to use: law, theory, principles, predictions, symbols.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

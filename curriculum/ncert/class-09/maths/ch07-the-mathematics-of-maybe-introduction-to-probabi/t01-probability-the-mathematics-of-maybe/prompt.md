@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-maths-ch07-t0
 ## What the reel must teach
 Probability measures how likely an event is, between zero and one.
 
+## Where the book teaches it
+The Mathematics of Maybe: Introduction to Probability (iemh1, edition printed 2026): iemh107#7.1.1 What is Randomness? (pages 2-3); iemh107#7.2.1 Experimental Probability: Performing Observations or Experiments (pages 6-7). Match: high.
+
+Book terms to use: randomness, experiments, trials, equally likely, outcome.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: classical probability (class 10), complement (class 10), complementary (class 10), impossible event (class 10), sure event (class 10), certain event (class 10).
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

@@ -1,0 +1,1475 @@
+{
+ "code": "gecu1",
+ "class": 7,
+ "subject": "science",
+ "book": "Curiosity",
+ "book_status": "current",
+ "edition": {
+  "first": 2025,
+  "latest_print": 2026
+ },
+ "chapters": [
+  {
+   "file": "gecu101",
+   "part_no": 1,
+   "chapter_no": 1,
+   "title": "The Ever-Evolving World of Science",
+   "pages": 6,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      6
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "gecu102",
+   "part_no": 2,
+   "chapter_no": 2,
+   "title": "Exploring Substances: Acidic, Basic, and Neutral",
+   "pages": 16,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "reason"
+     ]
+    },
+    {
+     "id": "2.1.1",
+     "heading": "Litmus as an indicator",
+     "pages": [
+      2,
+      6
+     ],
+     "terms": [
+      "record",
+      "litmus",
+      "acidic",
+      "basic",
+      "acid-base indicator",
+      "classify",
+      "neutral",
+      "acids",
+      "bases"
+     ]
+    },
+    {
+     "id": "2.1.2",
+     "heading": "Red rose as an indicator",
+     "pages": [
+      6,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.1.3",
+     "heading": "Turmeric as an indicator",
+     "pages": [
+      8,
+      11
+     ],
+     "terms": [
+      "olfactory indicators"
+     ]
+    },
+    {
+     "id": "2.2",
+     "heading": "What Happens When Acidic Substances Mix with Basic Substances?",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": [
+      "experiment",
+      "neutralisation",
+      "salt"
+     ]
+    },
+    {
+     "id": "2.3",
+     "heading": "Neutralisation in Daily Life",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "In a Nutshell",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s7",
+     "heading": "Let Us Enhance Our Learning",
+     "pages": [
+      14,
+      16
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "gecu103",
+   "part_no": 3,
+   "chapter_no": 3,
+   "title": "Electricity: Circuits and their Components",
+   "pages": 18,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.1",
+     "heading": "A Torchlight",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.2",
+     "heading": "A Simple Electrical Circuit",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.2.1",
+     "heading": "Electric cell",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": [
+      "terminal",
+      "positive",
+      "negative"
+     ]
+    },
+    {
+     "id": "3.2.2",
+     "heading": "Battery",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": [
+      "battery"
+     ]
+    },
+    {
+     "id": "3.2.3",
+     "heading": "Electric lamp",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": [
+      "incandescent lamp",
+      "examine",
+      "filament",
+      "incandescent lamps",
+      "led lamp"
+     ]
+    },
+    {
+     "id": "3.2.4",
+     "heading": "Making an electric lamp glow using an electric cell or battery",
+     "pages": [
+      5,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.2.5",
+     "heading": "An electrical circuit",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": [
+      "electrical circuit",
+      "circuit is closed",
+      "circuit is open",
+      "switch"
+     ]
+    },
+    {
+     "id": "3.2.6",
+     "heading": "Electric switch",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.3",
+     "heading": "Circuit Diagrams",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.4",
+     "heading": "Electrical Conductors and Insulators",
+     "pages": [
+      12,
+      15
+     ],
+     "terms": [
+      "circuit diagram",
+      "good conductors",
+      "electricity",
+      "insulators"
+     ]
+    },
+    {
+     "id": "s11",
+     "heading": "In a Nutshell",
+     "pages": [
+      15,
+      15
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s12",
+     "heading": "Let Us Enhance Our Learning",
+     "pages": [
+      15,
+      18
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "gecu104",
+   "part_no": 4,
+   "chapter_no": 4,
+   "title": "The World of Metals and Non-metals",
+   "pages": 16,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.1.1",
+     "heading": "Malleability",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": [
+      "record",
+      "objects or materials",
+      "lustrous",
+      "hard",
+      "metals",
+      "non-lustrous",
+      "soft",
+      "malleability",
+      "brittle"
+     ]
+    },
+    {
+     "id": "4.1.2",
+     "heading": "Ductility",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": [
+      "ductility"
+     ]
+    },
+    {
+     "id": "4.1.3",
+     "heading": "Sonority",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": [
+      "sonority"
+     ]
+    },
+    {
+     "id": "4.1.4",
+     "heading": "Conduction of heat",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": [
+      "conductors",
+      "good",
+      "conductors of heat"
+     ]
+    },
+    {
+     "id": "4.1.5",
+     "heading": "Conduction of electricity",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": [
+      "reason",
+      "design",
+      "good conductors",
+      "poor conductors"
+     ]
+    },
+    {
+     "id": "4.2",
+     "heading": "Effect of Air and Water on Metals: Iron",
+     "pages": [
+      8,
+      11
+     ],
+     "terms": [
+      "rusting",
+      "corrosion"
+     ]
+    },
+    {
+     "id": "4.3",
+     "heading": "Eﬀ ect of Air and Water on Other Metals",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.4",
+     "heading": "Substances that Behave Diﬀ erently from Metals in Air and Water",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": [
+      "non-metals"
+     ]
+    },
+    {
+     "id": "4.5",
+     "heading": "Are Non-metals Essential in",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "In a Nutshell",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s11",
+     "heading": "Let Us Enhance Our Learning",
+     "pages": [
+      15,
+      16
+     ],
+     "terms": [
+      "column ii"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "gecu105",
+   "part_no": 5,
+   "chapter_no": 5,
+   "title": "Changes Around Us: Physical and Chemical",
+   "pages": 16,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": [
+      "observed"
+     ]
+    },
+    {
+     "id": "5.1",
+     "heading": "A Substance May Change in",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": [
+      "physical changes"
+     ]
+    },
+    {
+     "id": "5.2",
+     "heading": "A Substance May Change in",
+     "pages": [
+      4,
+      6
+     ],
+     "terms": [
+      "chemical",
+      "changes",
+      "chemical reaction"
+     ]
+    },
+    {
+     "id": "5.3.1",
+     "heading": "Rusting",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.3.2",
+     "heading": "Combustion",
+     "pages": [
+      6,
+      8
+     ],
+     "terms": [
+      "combustion",
+      "combustible",
+      "substances",
+      "ignition",
+      "temperature"
+     ]
+    },
+    {
+     "id": "5.4",
+     "heading": "Can Physical and Chemical Changes Occur in the Same Process?",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.5",
+     "heading": "Are Changes Permanent?",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": [
+      "reversed"
+     ]
+    },
+    {
+     "id": "5.6",
+     "heading": "Are All Changes Desirable?",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": [
+      "desirable",
+      "undesirable"
+     ]
+    },
+    {
+     "id": "5.7.1",
+     "heading": "Weathering of rocks",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": [
+      "weathering"
+     ]
+    },
+    {
+     "id": "5.7.2",
+     "heading": "Erosion",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": [
+      "erosion"
+     ]
+    },
+    {
+     "id": "s10",
+     "heading": "In a Nutshell",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s11",
+     "heading": "Let Us Enhance Our Learning",
+     "pages": [
+      13,
+      16
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "gecu106",
+   "part_no": 6,
+   "chapter_no": 6,
+   "title": "Adolescence: A Stage of Growth and Change",
+   "pages": 16,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.1",
+     "heading": "Growing With Age: The Teenage Years",
+     "pages": [
+      2,
+      5
+     ],
+     "terms": [
+      "list",
+      "adolescence",
+      "strength",
+      "increase in height",
+      "changes in voice",
+      "secondary sexual",
+      "characteristics",
+      "puberty"
+     ]
+    },
+    {
+     "id": "6.2",
+     "heading": "Changes that Indicate Reproductive Capability",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": [
+      "menstrual cycle",
+      "menstruation"
+     ]
+    },
+    {
+     "id": "6.3",
+     "heading": "Emotional and Behavioural Changes in Adolescents",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.4",
+     "heading": "Making Adolescence a Joyful",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.4.1",
+     "heading": "Meeting nutritional needs",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.4.2",
+     "heading": "Personal hygiene",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.4.3",
+     "heading": "Physical activities",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.4.4",
+     "heading": "Balanced social life",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": [
+      "design"
+     ]
+    },
+    {
+     "id": "6.4.5",
+     "heading": "\u0007Avoiding harmful substances — learn to say NO",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": [
+      "substance abuse"
+     ]
+    },
+    {
+     "id": "6.5",
+     "heading": "The ‘Why’ Question for Adolescence",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": [
+      "hormones"
+     ]
+    },
+    {
+     "id": "s11",
+     "heading": "In a Nutshell",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s12",
+     "heading": "Let Us Enhance Our Learning",
+     "pages": [
+      13,
+      16
+     ],
+     "terms": [
+      "boys and girls"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "gecu107",
+   "part_no": 7,
+   "chapter_no": 7,
+   "title": "Heat Transfer in Nature",
+   "pages": 16,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "perform"
+     ]
+    },
+    {
+     "id": "7.1",
+     "heading": "Conduction of Heat",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": [
+      "record",
+      "observed",
+      "conduction",
+      "good conductors",
+      "poor conductors",
+      "classify"
+     ]
+    },
+    {
+     "id": "7.2",
+     "heading": "Convection",
+     "pages": [
+      4,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.2.1",
+     "heading": "Land and Sea Breeze",
+     "pages": [
+      6,
+      8
+     ],
+     "terms": [
+      "convection",
+      "sea breeze",
+      "land breeze"
+     ]
+    },
+    {
+     "id": "7.3",
+     "heading": "Radiation",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": [
+      "radiation"
+     ]
+    },
+    {
+     "id": "7.4",
+     "heading": "Water Cycle",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": [
+      "precipitation",
+      "water",
+      "cycle"
+     ]
+    },
+    {
+     "id": "7.4.1",
+     "heading": "Seepage of water beneath the",
+     "pages": [
+      11,
+      13
+     ],
+     "terms": [
+      "infiltration",
+      "groundwater",
+      "aquifers",
+      "ice stupa"
+     ]
+    },
+    {
+     "id": "s7",
+     "heading": "In a Nutshell",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s8",
+     "heading": "Let Us Enhance Our Learning",
+     "pages": [
+      14,
+      16
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "gecu108",
+   "part_no": 8,
+   "chapter_no": 8,
+   "title": "Measurement of Time and Motion",
+   "pages": 16,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.1",
+     "heading": "Measurement of Time",
+     "pages": [
+      2,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.1.1",
+     "heading": "A simple pendulum",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": [
+      "bob",
+      "mean position",
+      "periodic",
+      "time period",
+      "measure",
+      "record",
+      "calculate"
+     ]
+    },
+    {
+     "id": "8.1.2",
+     "heading": "SI unit of time",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": [
+      "second",
+      "symbol",
+      "minute",
+      "min",
+      "hour"
+     ]
+    },
+    {
+     "id": "8.2",
+     "heading": "Slow or Fast",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": [
+      "decide"
+     ]
+    },
+    {
+     "id": "8.3",
+     "heading": "Speed",
+     "pages": [
+      9,
+      12
+     ],
+     "terms": [
+      "speed",
+      "total distance covered",
+      "total time taken",
+      "determine",
+      "metre/second",
+      "express",
+      "kilometre/hour",
+      "compare",
+      "average speed"
+     ]
+    },
+    {
+     "id": "8.4",
+     "heading": "Uniform and Non-uniform Linear Motion",
+     "pages": [
+      12,
+      14
+     ],
+     "terms": [
+      "uniform linear motion",
+      "non-uniform linear motion"
+     ]
+    },
+    {
+     "id": "s7",
+     "heading": "In a Nutshell",
+     "pages": [
+      14,
+      14
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s8",
+     "heading": "Let Us Enhance Our Learning",
+     "pages": [
+      14,
+      16
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "gecu109",
+   "part_no": 9,
+   "chapter_no": 9,
+   "title": "Life Processes in Animals",
+   "pages": 16,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "alimentary canal"
+     ]
+    },
+    {
+     "id": "9.1",
+     "heading": "Nutrition in Animals",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.1.1",
+     "heading": "Digestion in human beings",
+     "pages": [
+      2,
+      7
+     ],
+     "terms": [
+      "stomach",
+      "mechanical digestion",
+      "saliva",
+      "indicates",
+      "oesophagus",
+      "small intestine",
+      "liver",
+      "pancreas",
+      "absorption",
+      "stool",
+      "rectum",
+      "egestion"
+     ]
+    },
+    {
+     "id": "9.1.2",
+     "heading": "Do all animals digest food the same way as humans do?",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": [
+      "respiration"
+     ]
+    },
+    {
+     "id": "9.2",
+     "heading": "Respiration in Animals",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.2.1",
+     "heading": "Respiration in humans",
+     "pages": [
+      9,
+      13
+     ],
+     "terms": [
+      "respiratory system",
+      "nostrils",
+      "nasal passages",
+      "gases happen",
+      "respiration"
+     ]
+    },
+    {
+     "id": "9.2.2",
+     "heading": "\u0007Do other animals breathe the same way as humans do?",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": [
+      "gills"
+     ]
+    },
+    {
+     "id": "s7",
+     "heading": "In a Nutshell",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s8",
+     "heading": "Let Us Enhance Our Learning",
+     "pages": [
+      15,
+      16
+     ],
+     "terms": [
+      "functions"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "gecu110",
+   "part_no": 10,
+   "chapter_no": 10,
+   "title": "Life Processes in Plants",
+   "pages": 16,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.1",
+     "heading": "How Do Plants Grow?",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": [
+      "record"
+     ]
+    },
+    {
+     "id": "10.2",
+     "heading": "How Do Plants Get Food for their Growth?",
+     "pages": [
+      4,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.2.1",
+     "heading": "Leaves: the ̒ food factories̓ of plants",
+     "pages": [
+      4,
+      7
+     ],
+     "terms": [
+      "chlorophyll",
+      "leaves of plants"
+     ]
+    },
+    {
+     "id": "10.2.2",
+     "heading": "Role of air in the preparation of food",
+     "pages": [
+      7,
+      10
+     ],
+     "terms": [
+      "demonstration activity",
+      "sunlight",
+      "water",
+      "chlorophyll",
+      "carbon dioxide",
+      "photosynthesis",
+      "compare"
+     ]
+    },
+    {
+     "id": "10.2.3",
+     "heading": "Photosynthesis: in a nutshell",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.2.4",
+     "heading": "How do leaves exchange gases during photosynthesis?",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": [
+      "conduct",
+      "demonstration activity",
+      "stomata"
+     ]
+    },
+    {
+     "id": "10.3.1",
+     "heading": "Transport of water and minerals",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": [
+      "xylem"
+     ]
+    },
+    {
+     "id": "10.3.2",
+     "heading": "Transport of food",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": [
+      "phloem"
+     ]
+    },
+    {
+     "id": "10.4",
+     "heading": "Do Plants Respire?",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": [
+      "demonstration activity"
+     ]
+    },
+    {
+     "id": "s10",
+     "heading": "In a Nutshell",
+     "pages": [
+      14,
+      14
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s11",
+     "heading": "Let Us Enhance Our Learning",
+     "pages": [
+      14,
+      16
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "gecu111",
+   "part_no": 11,
+   "chapter_no": 11,
+   "title": "Light: Shadows and Reflections",
+   "pages": 16,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.1",
+     "heading": "Sources of Light",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": [
+      "luminous",
+      "non-luminous"
+     ]
+    },
+    {
+     "id": "11.2",
+     "heading": "Does Light Travel in a Straight Line?",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": [
+      "classify",
+      "transparent",
+      "translucent",
+      "opaque"
+     ]
+    },
+    {
+     "id": "11.4",
+     "heading": "Shadow Formation",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": [
+      "shadow",
+      "conclusions"
+     ]
+    },
+    {
+     "id": "11.5",
+     "heading": "Refl ection of Light",
+     "pages": [
+      7,
+      9
+     ],
+     "terms": [
+      "reflection of light"
+     ]
+    },
+    {
+     "id": "11.6",
+     "heading": "Images Formed in a Plane Mirror",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": [
+      "image",
+      "object",
+      "compare",
+      "erect",
+      "lateral inversion"
+     ]
+    },
+    {
+     "id": "11.7",
+     "heading": "Pinhole Camera",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.8",
+     "heading": "Making Some Useful Items",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": [
+      "create"
+     ]
+    },
+    {
+     "id": "11.8.1",
+     "heading": "Periscope",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.8.2",
+     "heading": "Kaleidoscope",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "In a Nutshell",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s11",
+     "heading": "Let Us Enhance Our Learning",
+     "pages": [
+      13,
+      16
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "gecu112",
+   "part_no": 12,
+   "chapter_no": 12,
+   "title": "Earth, Moon, and the Sun",
+   "pages": 20,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.1",
+     "heading": "Rotation of the Earth",
+     "pages": [
+      2,
+      7
+     ],
+     "terms": [
+      "rotates",
+      "axis of rotation"
+     ]
+    },
+    {
+     "id": "12.2",
+     "heading": "Revolution of the Earth",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": [
+      "revolution",
+      "orbit"
+     ]
+    },
+    {
+     "id": "12.2.1",
+     "heading": "Changing view of night sky from the Earth",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.2.2",
+     "heading": "Seasons on the Earth",
+     "pages": [
+      9,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.3",
+     "heading": "Eclipses",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.3.1",
+     "heading": "Solar eclipse",
+     "pages": [
+      12,
+      14
+     ],
+     "terms": [
+      "solar eclipse",
+      "apparent size",
+      "total solar eclipse",
+      "partial solar eclipse"
+     ]
+    },
+    {
+     "id": "12.3.2",
+     "heading": "Lunar eclipse",
+     "pages": [
+      14,
+      16
+     ],
+     "terms": [
+      "lunar eclipse",
+      "total lunar eclipse",
+      "partial lunar eclipse"
+     ]
+    },
+    {
+     "id": "s8",
+     "heading": "In a Nutshell",
+     "pages": [
+      16,
+      16
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s9",
+     "heading": "Let Us Enhance Our Learning",
+     "pages": [
+      16,
+      20
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "class": 12,
+ "subject": "physics",
+ "chapter_no": 14,
+ "title": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+ "title_confirmed": true,
+ "topics": [
+  "Semiconductors And Doping",
+  "The P-N Junction Diode",
+  "Rectifiers"
+ ]
+}

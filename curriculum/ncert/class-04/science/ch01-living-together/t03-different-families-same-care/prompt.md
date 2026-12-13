@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-science-ch01-t
 ## What the reel must teach
 Families can look different, but they all care for their members.
 
+## Where the book teaches it
+Living Together (deev1, edition printed 2026): deev101#s11 Sharing a Meal (pages 10-16); deev101#s10 Celebrating Van Mahotsav (pages 9-10). Match: high.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

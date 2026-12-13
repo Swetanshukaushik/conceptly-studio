@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-science-ch04-
 ## What the reel must teach
 Distance is the length of the path travelled and displacement is the straight-line change in position.
 
+## Where the book teaches it
+Describing Motion Around Us (iesc1, edition printed 2026): iesc104#4.1.2 Distance travelled and displacement (pages 3-5); iesc104#4.4.1 Uniform circular motion (pages 19-24). Match: high.
+
+Book terms to use: distance travelled, displacement, magnitude, si unit, metre (m).
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: displacement vector (class 11).
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

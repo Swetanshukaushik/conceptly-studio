@@ -1,0 +1,321 @@
+{
+ "code": "aejm1",
+ "class": 1,
+ "subject": "maths",
+ "book": "Joyful Mathematics",
+ "book_status": "current",
+ "edition": {
+  "first": 2023,
+  "latest_print": 2026
+ },
+ "chapters": [
+  {
+   "file": "aejm101",
+   "part_no": 1,
+   "chapter_no": 1,
+   "title": "Finding the Furry Cat!",
+   "pages": 9,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      9
+     ],
+     "terms": [
+      "saffron",
+      "outside",
+      "top",
+      "white",
+      "green",
+      "inside",
+      "bottom",
+      "correct word",
+      "near",
+      "above/ under /on",
+      "inside/outside/on",
+      "under/inside/on"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "aejm102",
+   "part_no": 2,
+   "chapter_no": 2,
+   "title": "What is Long? What is Round?",
+   "pages": 8,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      8
+     ],
+     "terms": [
+      "wise grandmother"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "aejm103",
+   "part_no": 3,
+   "chapter_no": 3,
+   "title": "Mango Treat",
+   "pages": 15,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      15
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "aejm104",
+   "part_no": 4,
+   "chapter_no": 4,
+   "title": "Making 10",
+   "pages": 15,
+   "sections": [
+    {
+     "id": "s0",
+     "heading": "10 and 10 is 20 Twenty",
+     "pages": [
+      10,
+      15
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "aejm105",
+   "part_no": 5,
+   "chapter_no": 5,
+   "title": "How Many?",
+   "pages": 16,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      5
+     ],
+     "terms": [
+      "add and draw"
+     ]
+    },
+    {
+     "id": "s1",
+     "heading": "won and how many times Nitya won by putting the () on",
+     "pages": [
+      5,
+      16
+     ],
+     "terms": [
+      "beads and string",
+      "addition story",
+      "five little children"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "aejm106",
+   "part_no": 6,
+   "chapter_no": 6,
+   "title": "Vegetable Farm",
+   "pages": 8,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      8
+     ],
+     "terms": [
+      "ginladi",
+      "hop and jump",
+      "problem stories"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "aejm107",
+   "part_no": 7,
+   "chapter_no": 7,
+   "title": "Lina's Family",
+   "pages": 12,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      12
+     ],
+     "terms": [
+      "together",
+      "amazing facts"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "aejm108",
+   "part_no": 8,
+   "chapter_no": 8,
+   "title": "Fun with Numbers",
+   "pages": 14,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      14
+     ],
+     "terms": [
+      "neem daatun",
+      "warli",
+      "drawing"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "aejm109",
+   "part_no": 9,
+   "chapter_no": 9,
+   "title": "Utsav",
+   "pages": 7,
+   "sections": [
+    {
+     "id": "s0",
+     "heading": "by using your finger print in the",
+     "pages": [
+      4,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Let us Do",
+     "pages": [
+      4,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Murthy and Vani are helping their Amma in making kolam or rangoli. You can also help them by completing",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "aejm110",
+   "part_no": 10,
+   "chapter_no": 10,
+   "title": "How do I Spend my Day?",
+   "pages": 6,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "Seasons",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": [
+      "monsoon",
+      "spring",
+      "summer",
+      "winter",
+      "pictures"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "aejm111",
+   "part_no": 11,
+   "chapter_no": 11,
+   "title": "How Many Times?",
+   "pages": 4,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      4
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "aejm112",
+   "part_no": 12,
+   "chapter_no": 12,
+   "title": "How Much Can We Spend?",
+   "pages": 5,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      5
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "aejm113",
+   "part_no": 13,
+   "chapter_no": 13,
+   "title": "So Many Toys",
+   "pages": 11,
+   "sections": [
+    {
+     "id": "s0",
+     "heading": "Notes Notes",
+     "pages": [
+      11,
+      11
+     ],
+     "terms": []
+    }
+   ]
+  }
+ ]
+}

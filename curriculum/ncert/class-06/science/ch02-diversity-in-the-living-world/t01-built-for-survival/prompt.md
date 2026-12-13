@@ -8,6 +8,13 @@ Already published as an animated reel: `topic-science6-02-built-for-survival` (s
 ## What the reel must teach
 An adaptation is a body feature that helps an animal survive where it lives.
 
+## Where the book teaches it
+Diversity in the Living World (fecu1, edition printed 2026): fecu102#2.3 Plants and Animals in Different Surroundings (pages 15-21). Match: high.
+
+Book terms to use: rhododendrons, adaptations, habitat, terrestrial, aquatic.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: gills (class 7).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

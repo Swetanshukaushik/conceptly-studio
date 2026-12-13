@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c03-science-ch07-t
 ## What the reel must teach
 We get water from rain, rivers, ponds, wells and taps.
 
+## Where the book teaches it
+Water: A Precious Gift (ceev1, edition printed 2026): ceev107#s0 Gifts of Nature About the unit (pages 1-9); ceev107#s3 Storing Water (pages 9-13). Match: high.
+
+Depth: Teach at the level of the Class 3 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: water cycle (class 6), animals on land (class 5), animals in water (class 5), water scorpion (class 5), pond heron (class 5), freshwater turtle (class 5).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

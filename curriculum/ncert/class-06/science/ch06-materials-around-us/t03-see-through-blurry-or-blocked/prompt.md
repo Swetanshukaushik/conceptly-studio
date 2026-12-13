@@ -8,6 +8,13 @@ Already published as an animated reel: `topic-science6-06-see-through-blurry-blo
 ## What the reel must teach
 Transparent things let light pass, translucent things let some through and scatter it, and opaque things block it.
 
+## Where the book teaches it
+Materials Around Us (fecu1, edition printed 2026): fecu106#6.3.3 Explore materials through which one can see or cannot see (pages 8-9). Match: high.
+
+Book terms to use: transparent, opaque, translucent.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: classify (class 7), reflection of light (class 7).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

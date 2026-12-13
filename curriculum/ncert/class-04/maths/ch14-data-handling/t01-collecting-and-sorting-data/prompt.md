@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-maths-ch14-t01
 ## What the reel must teach
 Data can be collected, sorted and counted.
 
+## Where the book teaches it
+Data Handling (demm1, edition printed 2025): demm114#s2 Activity — Chess or Cricket (pages 5-5); demm114#s3 Bal Mela (pages 6-6). Match: high.
+
+Book terms to use: nature of games, no. of girls, no. of boys.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: measure (class 7), difference (class 6), individual project (class 7), small-group project (class 7), frequencies (class 6), tree (class 6).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

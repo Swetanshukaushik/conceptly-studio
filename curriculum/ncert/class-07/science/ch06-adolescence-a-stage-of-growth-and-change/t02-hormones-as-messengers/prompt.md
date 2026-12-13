@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-science-ch06-
 ## What the reel must teach
 Glands release hormones that travel in blood to guide growth and change.
 
+## Where the book teaches it
+Adolescence: A Stage of Growth and Change (gecu1, edition printed 2026): gecu106#6.5 The ‘Why’ Question for Adolescence (pages 12-13); gecu106#6.4.1 Meeting nutritional needs (pages 7-8). Match: high.
+
+Book terms to use: hormones.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

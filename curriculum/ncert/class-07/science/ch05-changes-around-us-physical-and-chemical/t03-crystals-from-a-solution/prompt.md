@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-science-ch05-
 ## What the reel must teach
 A saturated solution cools to form crystals.
 
+## Where the book teaches it
+Changes Around Us: Physical and Chemical (gecu1, edition printed 2026): gecu105#5.7.1 Weathering of rocks (pages 11-12); gecu105#5.2 A Substance May Change in (pages 4-6). Match: medium.
+
+Book terms to use: weathering, chemical, changes, chemical reaction.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

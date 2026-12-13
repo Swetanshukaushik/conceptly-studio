@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-science-ch08-
 ## What the reel must teach
 Speed tells how fast an object moves and equals distance divided by time.
 
+## Where the book teaches it
+Measurement of Time and Motion (gecu1, edition printed 2026): gecu108#8.2 Slow or Fast (pages 8-9); gecu108#8.4 Uniform and Non-uniform Linear Motion (pages 12-14). Match: high.
+
+Book terms to use: decide, uniform linear motion, non-uniform linear motion.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: average velocity (class 9), metre per second (class 9), rate of change (class 9), speed of sound (class 9), distance travelled (class 9), displacement (class 9).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

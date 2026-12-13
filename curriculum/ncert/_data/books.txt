@@ -1,14 +1,13 @@
-# NCERT books for Class 1-10, science and maths. Book names, codes and chapter counts were read from ncert.nic.in/textbook.php on 2026-12-10.
+# NCERT books for Class 1-12 (science and maths; physics and chemistry in Class 11-12), the current English editions listed on
+# ncert.nic.in/textbook.php on 2026-12-13 (Class 8 moved to the 2025 books Curiosity and Ganita Prakash).
 # Header: @ class | subject | book | ncert_code | chapter_count | title_source
-# title_source: public = chapter titles collected from public study sites / CIET (not yet checked against the printed book)
-#               recalled = established (rationalised) edition whose count matches the NCERT site
-#               repo = confirmed earlier in config/syllabus/science_6.json
-# A title of "?" means the title could not be confirmed; no prompts are written for that chapter until it is.
+# title_source: book = every chapter title was checked against the downloaded NCERT PDF (scripts/ncert_source.py, _data/sources.json)
+# Multi-part books are joined with "+" and numbered straight through (Part II of Class 11 Physics starts at chapter 8).
 
 @ 1 | science | (none: NCERT publishes no science or EVS textbook for Class 1) | - | 0 | none
 @ 2 | science | (none: NCERT publishes no science or EVS textbook for Class 2) | - | 0 | none
 
-@ 3 | science | Our Wondrous World (The World Around Us) | ceev1 | 12 | public
+@ 3 | science | Our Wondrous World (The World Around Us) | ceev1 | 12 | book
 1 Family and Friends
 2 Going to the Mela
 3 Celebrating Festivals
@@ -22,7 +21,7 @@
 11 Making Things
 12 Taking Charge of Waste
 
-@ 4 | science | Our Wondrous World (The World Around Us) | deev1 | 10 | public
+@ 4 | science | Our Wondrous World (The World Around Us) | deev1 | 10 | book
 1 Living Together
 2 Exploring Our Neighbourhood
 3 Nature Trail
@@ -34,8 +33,8 @@
 9 Different Lands, Different Lives
 10 Our Sky
 
-@ 5 | science | Our Wondrous World (The World Around Us) | eeev1 | 10 | public
-1 ?
+@ 5 | science | Our Wondrous World (The World Around Us) | eeev1 | 10 | book
+1 Water — The Essence of Life
 2 Journey of a River
 3 The Mystery of Food
 4 Our School: A Happy Place
@@ -46,7 +45,7 @@
 9 Rhythms of Nature
 10 Earth: Our Shared Home
 
-@ 6 | science | Curiosity | fecu1 | 12 | repo
+@ 6 | science | Curiosity | fecu1 | 12 | book
 1 The Wonderful World of Science
 2 Diversity in the Living World
 3 Mindful Eating: A Path to a Healthy Body
@@ -60,7 +59,7 @@
 11 Nature's Treasures
 12 Beyond Earth
 
-@ 7 | science | Curiosity | gecu1 | 12 | public
+@ 7 | science | Curiosity | gecu1 | 12 | book
 1 The Ever-Evolving World of Science
 2 Exploring Substances: Acidic, Basic, and Neutral
 3 Electricity: Circuits and their Components
@@ -74,25 +73,25 @@
 11 Light: Shadows and Reflections
 12 Earth, Moon, and the Sun
 
-@ 8 | science | Science | hesc1 | 13 | recalled
-1 Crop Production and Management
-2 Microorganisms: Friend and Foe
-3 Coal and Petroleum
-4 Combustion and Flame
-5 Conservation of Plants and Animals
-6 Reproduction in Animals
-7 Reaching the Age of Adolescence
-8 Force and Pressure
-9 Friction
-10 Sound
-11 Chemical Effects of Electric Current
-12 Some Natural Phenomena
-13 Light
+@ 8 | science | Curiosity | hecu1 | 13 | book
+1 Exploring the Investigative World of Science
+2 The Invisible Living World: Beyond Our Naked Eye
+3 Health: The Ultimate Treasure
+4 Electricity: Magnetic and Heating Effects
+5 Exploring Forces
+6 Pressure, Winds, Storms, and Cyclones
+7 Particulate Nature of Matter
+8 Nature of Matter: Elements, Compounds, and Mixtures
+9 The Amazing World of Solutes, Solvents, and Solutions
+10 Light: Mirrors and Lenses
+11 Keeping Time with the Skies
+12 How Nature Works in Harmony
+13 Our Home: Earth, a Unique Life Sustaining Planet
 
-@ 9 | science | Exploration | iesc1 | 13 | public
+@ 9 | science | Exploration | iesc1 | 13 | book
 1 Exploration: Entering the World of Secondary Science
 2 Cell: The Building Block of Life
-3 ?
+3 Tissues in Action
 4 Describing Motion Around Us
 5 Exploring Mixtures and their Separation
 6 How Forces Affect Motion
@@ -104,7 +103,7 @@
 12 Patterns in Life: Diversity and Classification
 13 Earth as a System: Energy, Matter, and Life
 
-@ 10 | science | Science | jesc1 | 13 | recalled
+@ 10 | science | Science | jesc1 | 13 | book
 1 Chemical Reactions and Equations
 2 Acids, Bases and Salts
 3 Metals and Non-metals
@@ -119,7 +118,7 @@
 12 Magnetic Effects of Electric Current
 13 Our Environment
 
-@ 1 | maths | Joyful Mathematics | aejm1 | 13 | public
+@ 1 | maths | Joyful Mathematics | aejm1 | 13 | book
 1 Finding the Furry Cat!
 2 What is Long? What is Round?
 3 Mango Treat
@@ -134,7 +133,7 @@
 12 How Much Can We Spend?
 13 So Many Toys
 
-@ 2 | maths | Joyful Mathematics | bejm1 | 11 | public
+@ 2 | maths | Joyful Mathematics | bejm1 | 11 | book
 1 A Day at the Beach
 2 Shapes Around Us
 3 Fun with Numbers
@@ -147,7 +146,7 @@
 10 Fun at the Fair
 11 Data Handling
 
-@ 3 | maths | Maths Mela | cemm1 | 14 | public
+@ 3 | maths | Maths Mela | cemm1 | 14 | book
 1 What's in a Name?
 2 Toy Joy
 3 Double Century
@@ -163,7 +162,7 @@
 13 Time Goes On
 14 The Surajkund Fair
 
-@ 4 | maths | Math-Mela | demm1 | 14 | public
+@ 4 | maths | Math-Mela | demm1 | 14 | book
 1 Shapes Around Us
 2 Hide and Seek
 3 Pattern Around Us
@@ -179,13 +178,13 @@
 13 The Transport Museum
 14 Data Handling
 
-@ 5 | maths | Math-Mela | eemm1 | 15 | public
+@ 5 | maths | Math-Mela | eemm1 | 15 | book
 1 We the Travellers - I
 2 Fractions
 3 Angles as Turns
 4 We the Travellers - II
 5 Far and Near
-6 ?
+6 The Dairy Farm
 7 Shapes and Patterns
 8 Weight and Capacity
 9 Coconut Farm
@@ -196,7 +195,7 @@
 14 Maps and Locations
 15 Data Through Pictures
 
-@ 6 | maths | Ganita Prakash | fegp1 | 10 | recalled
+@ 6 | maths | Ganita Prakash | fegp1 | 10 | book
 1 Patterns in Mathematics
 2 Lines and Angles
 3 Number Play
@@ -208,7 +207,7 @@
 9 Symmetry
 10 The Other Side of Zero
 
-@ 7 | maths | Ganita Prakash (Part I and Part II) | gegp1+gegp2 | 15 | public
+@ 7 | maths | Ganita Prakash (Part I and Part II) | gegp1+gegp2 | 15 | book
 1 Large Numbers Around Us
 2 Arithmetic Expressions
 3 A Peek Beyond the Point
@@ -225,22 +224,23 @@
 14 Constructions and Tilings
 15 Finding the Unknown
 
-@ 8 | maths | Mathematics | hemh1 | 13 | recalled
-1 Rational Numbers
-2 Linear Equations in One Variable
-3 Understanding Quadrilaterals
-4 Data Handling
-5 Squares and Square Roots
-6 Cubes and Cube Roots
-7 Comparing Quantities
-8 Algebraic Expressions and Identities
-9 Mensuration
-10 Exponents and Powers
-11 Direct and Inverse Proportions
-12 Factorisation
-13 Introduction to Graphs
+@ 8 | maths | Ganita Prakash (Part I and Part II) | hegp1+hegp2 | 14 | book
+1 A Square and a Cube
+2 Power Play
+3 A Story of Numbers
+4 Quadrilaterals
+5 Number Play
+6 We Distribute, Yet Things Multiply
+7 Proportional Reasoning-1
+8 Fractions in Disguise
+9 The Baudhayana-Pythagoras Theorem
+10 Proportional Reasoning-2
+11 Exploring Some Geometric Themes
+12 Tales by Dots and Lines
+13 Algebra Play
+14 Area
 
-@ 9 | maths | Ganita Manjari (Part I and Part II) | iemh1+iemh2 | 14 | public
+@ 9 | maths | Ganita Manjari (Part I and Part II) | iemh1+iemh2 | 14 | book
 1 Orienting Yourself: The Use of Coordinates
 2 Introduction to Linear Polynomials
 3 The World of Numbers
@@ -256,7 +256,7 @@
 13 Two Variables, One Line
 14 Math of Space: Surface Area and Volume
 
-@ 10 | maths | Mathematics | jemh1 | 14 | recalled
+@ 10 | maths | Mathematics | jemh1 | 14 | book
 1 Real Numbers
 2 Polynomials
 3 Pair of Linear Equations in Two Variables
@@ -271,3 +271,89 @@
 12 Surface Areas and Volumes
 13 Statistics
 14 Probability
+
+@ 11 | maths | Mathematics | kemh1 | 14 | book
+1 Sets
+2 Relations and Functions
+3 Trigonometric Functions
+4 Complex Numbers and Quadratic Equations
+5 Linear Inequalities
+6 Permutations and Combinations
+7 Binomial Theorem
+8 Sequences and Series
+9 Straight Lines
+10 Conic Sections
+11 Introduction to Three Dimensional Geometry
+12 Limits and Derivatives
+13 Statistics
+14 Probability
+
+@ 11 | physics | Physics (Part I and Part II) | keph1+keph2 | 14 | book
+1 Units and Measurement
+2 Motion in a Straight Line
+3 Motion in a Plane
+4 Laws of Motion
+5 Work, Energy and Power
+6 System of Particles and Rotational Motion
+7 Gravitation
+8 Mechanical Properties of Solids
+9 Mechanical Properties of Fluids
+10 Thermal Properties of Matter
+11 Thermodynamics
+12 Kinetic Theory
+13 Oscillations
+14 Waves
+
+@ 11 | chemistry | Chemistry (Part I and Part II) | kech1+kech2 | 9 | book
+1 Some Basic Concepts of Chemistry
+2 Structure of Atom
+3 Classification of Elements and Periodicity in Properties
+4 Chemical Bonding and Molecular Structure
+5 Thermodynamics
+6 Equilibrium
+7 Redox Reactions
+8 Organic Chemistry: Some Basic Principles and Techniques
+9 Hydrocarbons
+
+@ 12 | maths | Mathematics (Part I and Part II) | lemh1+lemh2 | 13 | book
+1 Relations and Functions
+2 Inverse Trigonometric Functions
+3 Matrices
+4 Determinants
+5 Continuity and Differentiability
+6 Application of Derivatives
+7 Integrals
+8 Application of Integrals
+9 Differential Equations
+10 Vector Algebra
+11 Three Dimensional Geometry
+12 Linear Programming
+13 Probability
+
+@ 12 | physics | Physics (Part I and Part II) | leph1+leph2 | 14 | book
+1 Electric Charges and Fields
+2 Electrostatic Potential and Capacitance
+3 Current Electricity
+4 Moving Charges and Magnetism
+5 Magnetism and Matter
+6 Electromagnetic Induction
+7 Alternating Current
+8 Electromagnetic Waves
+9 Ray Optics and Optical Instruments
+10 Wave Optics
+11 Dual Nature of Radiation and Matter
+12 Atoms
+13 Nuclei
+14 Semiconductor Electronics: Materials, Devices and Simple Circuits
+
+@ 12 | chemistry | Chemistry (Part I and Part II) | lech1+lech2 | 10 | book
+1 Solutions
+2 Electrochemistry
+3 Chemical Kinetics
+4 The d- and f-Block Elements
+5 Coordination Compounds
+6 Haloalkanes and Haloarenes
+7 Alcohols, Phenols and Ethers
+8 Aldehydes, Ketones and Carboxylic Acids
+9 Amines
+10 Biomolecules

@@ -1,0 +1,12 @@
+{
+ "class": 12,
+ "subject": "chemistry",
+ "chapter_no": 2,
+ "title": "Electrochemistry",
+ "title_confirmed": true,
+ "topics": [
+  "Galvanic Cells And Electrode Potential",
+  "The Nernst Equation",
+  "Electrolysis, Batteries And Corrosion"
+ ]
+}

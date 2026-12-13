@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-science-ch07-
 ## What the reel must teach
 A moving object has kinetic energy and a raised object has potential energy.
 
+## Where the book teaches it
+Work, Energy, and Simple Machines (iesc1, edition printed 2026): iesc107#7.4.2 Potential energy (pages 8-11); iesc107#7.4.3 Conservation of mechanical energy (pages 11-14). Match: high.
+
+Book terms to use: potential energy, joule (j), mechanical energy, demonstrates.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

@@ -1,0 +1,5814 @@
+{
+ "note": "Official NCERT textbook PDFs (c) NCERT. Downloaded to curriculum/ncert/_source/ (git-ignored); this manifest records what was used.",
+ "site": "https://ncert.nic.in/textbook.php",
+ "files": {
+  "aejm101.pdf": {
+   "class": 1,
+   "subject": "maths",
+   "code": "aejm1",
+   "book": "Joyful Mathematics",
+   "book_status": "current",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/aejm101.pdf",
+   "sha256": "4ebb9faa841f2bb7405f46a710c61f9e924b05a5b243f9d7445f9b94ce37e8cb",
+   "bytes": 3921503,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2023,
+    "latest_print": 2026
+   }
+  },
+  "aejm102.pdf": {
+   "class": 1,
+   "subject": "maths",
+   "code": "aejm1",
+   "book": "Joyful Mathematics",
+   "book_status": "current",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/aejm102.pdf",
+   "sha256": "bb625c685d5bb8539aca678946a156e3ba381a2b0dd1b34f1fe384b6764940b3",
+   "bytes": 2909738,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2023,
+    "latest_print": 2026
+   }
+  },
+  "aejm103.pdf": {
+   "class": 1,
+   "subject": "maths",
+   "code": "aejm1",
+   "book": "Joyful Mathematics",
+   "book_status": "current",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/aejm103.pdf",
+   "sha256": "44596bed43fd7041e859f3eeefbb077b4c91c8534aaf23f5f89fee22d6390c05",
+   "bytes": 24517554,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2023,
+    "latest_print": 2026
+   }
+  },
+  "aejm104.pdf": {
+   "class": 1,
+   "subject": "maths",
+   "code": "aejm1",
+   "book": "Joyful Mathematics",
+   "book_status": "current",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/aejm104.pdf",
+   "sha256": "4c01130ca68b201ce470a00d3cc13fa6f994dd5fb1319885af647df2e3f1c75b",
+   "bytes": 12896677,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2023,
+    "latest_print": 2026
+   }
+  },
+  "aejm105.pdf": {
+   "class": 1,
+   "subject": "maths",
+   "code": "aejm1",
+   "book": "Joyful Mathematics",
+   "book_status": "current",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/aejm105.pdf",
+   "sha256": "c2a6184dd8880ad056c1662153a75c7875b64c6f3af9e7f8dd104b73ba38836c",
+   "bytes": 17104368,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2023,
+    "latest_print": 2026
+   }
+  },
+  "aejm106.pdf": {
+   "class": 1,
+   "subject": "maths",
+   "code": "aejm1",
+   "book": "Joyful Mathematics",
+   "book_status": "current",
+   "part": 6,
+   "url": "https://ncert.nic.in/textbook/pdf/aejm106.pdf",
+   "sha256": "7cf9bafb557b571f903ef1c590c8b028551c75ab98f951abd5a07fd1fdc5dfe8",
+   "bytes": 11463546,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2023,
+    "latest_print": 2026
+   }
+  },
+  "aejm107.pdf": {
+   "class": 1,
+   "subject": "maths",
+   "code": "aejm1",
+   "book": "Joyful Mathematics",
+   "book_status": "current",
+   "part": 7,
+   "url": "https://ncert.nic.in/textbook/pdf/aejm107.pdf",
+   "sha256": "e13ff78ec8d65d2fb6f295578b8e6427904521178d340b9eeb63bb111920e55e",
+   "bytes": 12525793,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2023,
+    "latest_print": 2026
+   }
+  },
+  "aejm108.pdf": {
+   "class": 1,
+   "subject": "maths",
+   "code": "aejm1",
+   "book": "Joyful Mathematics",
+   "book_status": "current",
+   "part": 8,
+   "url": "https://ncert.nic.in/textbook/pdf/aejm108.pdf",
+   "sha256": "dffca4cf457378c7afc954b85606a5026f1e191c8f45d403ee5167b2dbdd1b38",
+   "bytes": 3675287,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2023,
+    "latest_print": 2026
+   }
+  },
+  "aejm109.pdf": {
+   "class": 1,
+   "subject": "maths",
+   "code": "aejm1",
+   "book": "Joyful Mathematics",
+   "book_status": "current",
+   "part": 9,
+   "url": "https://ncert.nic.in/textbook/pdf/aejm109.pdf",
+   "sha256": "625431012838e55e2a07cded659dcfdbdf05e8f8094fe437c791ade36e074500",
+   "bytes": 2820781,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2023,
+    "latest_print": 2026
+   }
+  },
+  "aejm110.pdf": {
+   "class": 1,
+   "subject": "maths",
+   "code": "aejm1",
+   "book": "Joyful Mathematics",
+   "book_status": "current",
+   "part": 10,
+   "url": "https://ncert.nic.in/textbook/pdf/aejm110.pdf",
+   "sha256": "5197c8697a91f7f710f21b99202722f1946e5f1f641f8986225f621e2d5e854d",
+   "bytes": 2782648,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2023,
+    "latest_print": 2026
+   }
+  },
+  "aejm111.pdf": {
+   "class": 1,
+   "subject": "maths",
+   "code": "aejm1",
+   "book": "Joyful Mathematics",
+   "book_status": "current",
+   "part": 11,
+   "url": "https://ncert.nic.in/textbook/pdf/aejm111.pdf",
+   "sha256": "7422507ee9e35beee051a8133744ab63890ea4fe94983c73549cae297ef88983",
+   "bytes": 1553174,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2023,
+    "latest_print": 2026
+   }
+  },
+  "aejm112.pdf": {
+   "class": 1,
+   "subject": "maths",
+   "code": "aejm1",
+   "book": "Joyful Mathematics",
+   "book_status": "current",
+   "part": 12,
+   "url": "https://ncert.nic.in/textbook/pdf/aejm112.pdf",
+   "sha256": "e6347c23f4c9f4658374cea65adb165e6e01b87ed5aa8221c2e56a7c22203b3d",
+   "bytes": 1917383,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2023,
+    "latest_print": 2026
+   }
+  },
+  "aejm113.pdf": {
+   "class": 1,
+   "subject": "maths",
+   "code": "aejm1",
+   "book": "Joyful Mathematics",
+   "book_status": "current",
+   "part": 13,
+   "url": "https://ncert.nic.in/textbook/pdf/aejm113.pdf",
+   "sha256": "81879534d419e268ac0314be3a844ba57e5ef7c4f146fe21cbed6493e744ea5f",
+   "bytes": 3002330,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2023,
+    "latest_print": 2026
+   }
+  },
+  "aejm1ps.pdf": {
+   "class": 1,
+   "subject": "maths",
+   "code": "aejm1",
+   "book": "Joyful Mathematics",
+   "book_status": "current",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/aejm1ps.pdf",
+   "sha256": "ee12d6002641a43ea5499db1ea86b28cd8f25814102bb229886c4cc126a59895",
+   "bytes": 7878625,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2023,
+    "latest_print": 2026
+   }
+  },
+  "bejm101.pdf": {
+   "class": 2,
+   "subject": "maths",
+   "code": "bejm1",
+   "book": "Joyful Mathematics",
+   "book_status": "current",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/bejm101.pdf",
+   "sha256": "ead718df99c547945c2b91072ccb4acd404f938244bf7aecda0c4e62d15f5b1d",
+   "bytes": 18510236,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2023,
+    "latest_print": 2026
+   }
+  },
+  "bejm102.pdf": {
+   "class": 2,
+   "subject": "maths",
+   "code": "bejm1",
+   "book": "Joyful Mathematics",
+   "book_status": "current",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/bejm102.pdf",
+   "sha256": "e10a9e89b025c49d9e09f10646b1afa7a2914cdbe3113a31c3761ee8d59cd12d",
+   "bytes": 3246886,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2023,
+    "latest_print": 2026
+   }
+  },
+  "bejm103.pdf": {
+   "class": 2,
+   "subject": "maths",
+   "code": "bejm1",
+   "book": "Joyful Mathematics",
+   "book_status": "current",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/bejm103.pdf",
+   "sha256": "50aae164e6b0afecf06146e89590c9295340def4d2d04a330f9accd138f68e75",
+   "bytes": 1975931,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2023,
+    "latest_print": 2026
+   }
+  },
+  "bejm104.pdf": {
+   "class": 2,
+   "subject": "maths",
+   "code": "bejm1",
+   "book": "Joyful Mathematics",
+   "book_status": "current",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/bejm104.pdf",
+   "sha256": "4e4179a780d250af7a5e224884a39352fbf23e7bbf81572cfbf231cae340f521",
+   "bytes": 2852153,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2023,
+    "latest_print": 2026
+   }
+  },
+  "bejm105.pdf": {
+   "class": 2,
+   "subject": "maths",
+   "code": "bejm1",
+   "book": "Joyful Mathematics",
+   "book_status": "current",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/bejm105.pdf",
+   "sha256": "0e0c9c3c859a61f3c445282a538c4b3f5d54fcace503412ae4945511e97c9bb5",
+   "bytes": 1601310,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2023,
+    "latest_print": 2026
+   }
+  },
+  "bejm106.pdf": {
+   "class": 2,
+   "subject": "maths",
+   "code": "bejm1",
+   "book": "Joyful Mathematics",
+   "book_status": "current",
+   "part": 6,
+   "url": "https://ncert.nic.in/textbook/pdf/bejm106.pdf",
+   "sha256": "c1abaf8014726e27e379ebbe4983ebd18207286083dc17f5071954833474c77e",
+   "bytes": 23239557,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2023,
+    "latest_print": 2026
+   }
+  },
+  "bejm107.pdf": {
+   "class": 2,
+   "subject": "maths",
+   "code": "bejm1",
+   "book": "Joyful Mathematics",
+   "book_status": "current",
+   "part": 7,
+   "url": "https://ncert.nic.in/textbook/pdf/bejm107.pdf",
+   "sha256": "14f870100d12aaad24055d26025d4d45af7e38ffeb334cf48b85fe1866adbb5d",
+   "bytes": 4004355,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2023,
+    "latest_print": 2026
+   }
+  },
+  "bejm108.pdf": {
+   "class": 2,
+   "subject": "maths",
+   "code": "bejm1",
+   "book": "Joyful Mathematics",
+   "book_status": "current",
+   "part": 8,
+   "url": "https://ncert.nic.in/textbook/pdf/bejm108.pdf",
+   "sha256": "3dd3b7075398ea08638e1703850548d4a6ab50446c6758141b057b95a17f41f9",
+   "bytes": 4397879,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2023,
+    "latest_print": 2026
+   }
+  },
+  "bejm109.pdf": {
+   "class": 2,
+   "subject": "maths",
+   "code": "bejm1",
+   "book": "Joyful Mathematics",
+   "book_status": "current",
+   "part": 9,
+   "url": "https://ncert.nic.in/textbook/pdf/bejm109.pdf",
+   "sha256": "02fbceec63a33eafe168ca92ee746e018ccaaa317a7e21647ac29aa32a5195a2",
+   "bytes": 21215150,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2023,
+    "latest_print": 2026
+   }
+  },
+  "bejm110.pdf": {
+   "class": 2,
+   "subject": "maths",
+   "code": "bejm1",
+   "book": "Joyful Mathematics",
+   "book_status": "current",
+   "part": 10,
+   "url": "https://ncert.nic.in/textbook/pdf/bejm110.pdf",
+   "sha256": "7070c75f6b25101883da5a4fab480eb9f1806770e2c40a2d748be327482d1763",
+   "bytes": 2570404,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2023,
+    "latest_print": 2026
+   }
+  },
+  "bejm111.pdf": {
+   "class": 2,
+   "subject": "maths",
+   "code": "bejm1",
+   "book": "Joyful Mathematics",
+   "book_status": "current",
+   "part": 11,
+   "url": "https://ncert.nic.in/textbook/pdf/bejm111.pdf",
+   "sha256": "1ffd8c2b779633eb21c729ca5de29edc72be1f4aa41e971b1bf5e7295ec0c8f0",
+   "bytes": 6832883,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2023,
+    "latest_print": 2026
+   }
+  },
+  "bejm1ps.pdf": {
+   "class": 2,
+   "subject": "maths",
+   "code": "bejm1",
+   "book": "Joyful Mathematics",
+   "book_status": "current",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/bejm1ps.pdf",
+   "sha256": "3dfd634b51958dca6c3731ddbde180177ebf5729ed4a3daa56bb93353cd57988",
+   "bytes": 3855895,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2023,
+    "latest_print": 2026
+   }
+  },
+  "ceev101.pdf": {
+   "class": 3,
+   "subject": "science",
+   "code": "ceev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/ceev101.pdf",
+   "sha256": "16d57d64453c3f2c0e74aa93fa4b2d02ae53d2fb2dca3824f6fbcf8acdb18ba8",
+   "bytes": 5856496,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "ceev102.pdf": {
+   "class": 3,
+   "subject": "science",
+   "code": "ceev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/ceev102.pdf",
+   "sha256": "6b319db51be412ae1945819ce053c6535421c45b7f7f5fe28ae450af66b7bc53",
+   "bytes": 6119270,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "ceev103.pdf": {
+   "class": 3,
+   "subject": "science",
+   "code": "ceev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/ceev103.pdf",
+   "sha256": "674c08e607fdfe6be8662323dc0f444c6885422a0a38844168f31edc2a44e58b",
+   "bytes": 4148480,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "ceev104.pdf": {
+   "class": 3,
+   "subject": "science",
+   "code": "ceev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/ceev104.pdf",
+   "sha256": "eb3755a47f3ce56379fe4427801d3b5e4fe9fc9d0132106b088135a22d641f7a",
+   "bytes": 5484266,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "ceev105.pdf": {
+   "class": 3,
+   "subject": "science",
+   "code": "ceev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/ceev105.pdf",
+   "sha256": "45ccdcffab2cf363f12326fa3730c590e787965a0f15e453ec845ebe7bf76c60",
+   "bytes": 3059578,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "ceev106.pdf": {
+   "class": 3,
+   "subject": "science",
+   "code": "ceev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": 6,
+   "url": "https://ncert.nic.in/textbook/pdf/ceev106.pdf",
+   "sha256": "c6ff12909dfe671eb18647d47c05e7eea646e0610974853148843e5ad401b638",
+   "bytes": 3198888,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "ceev107.pdf": {
+   "class": 3,
+   "subject": "science",
+   "code": "ceev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": 7,
+   "url": "https://ncert.nic.in/textbook/pdf/ceev107.pdf",
+   "sha256": "cd42cb5b8674897c326ff05b9c4f5c30b5a428c8035b351b00993be9823a2691",
+   "bytes": 4178455,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "ceev108.pdf": {
+   "class": 3,
+   "subject": "science",
+   "code": "ceev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": 8,
+   "url": "https://ncert.nic.in/textbook/pdf/ceev108.pdf",
+   "sha256": "88b5d32e26c28f5d6d1ed203e548c652c230f8229d23da16f04eb89220f609c1",
+   "bytes": 2767386,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "ceev109.pdf": {
+   "class": 3,
+   "subject": "science",
+   "code": "ceev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": 9,
+   "url": "https://ncert.nic.in/textbook/pdf/ceev109.pdf",
+   "sha256": "533b7395b960d76ba192d2aca12e0177025fdbef66f7e12693f39d0e8b2aed17",
+   "bytes": 3335971,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "ceev110.pdf": {
+   "class": 3,
+   "subject": "science",
+   "code": "ceev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": 10,
+   "url": "https://ncert.nic.in/textbook/pdf/ceev110.pdf",
+   "sha256": "309ead0009e901e3bb651ee2759f1392f9e2b1a3c91ad93402e88e51e1555600",
+   "bytes": 2999258,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "ceev111.pdf": {
+   "class": 3,
+   "subject": "science",
+   "code": "ceev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": 11,
+   "url": "https://ncert.nic.in/textbook/pdf/ceev111.pdf",
+   "sha256": "2bc47bbe9b1d516d506fa31d15fa4a39a4b8ea22440de83acf56613578323f0e",
+   "bytes": 4117796,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "ceev112.pdf": {
+   "class": 3,
+   "subject": "science",
+   "code": "ceev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": 12,
+   "url": "https://ncert.nic.in/textbook/pdf/ceev112.pdf",
+   "sha256": "d6246972a3459874cdfa8ff6c6acb200b71e6d4adc0267c3af14fd3d7651642e",
+   "bytes": 4043864,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "ceev1ps.pdf": {
+   "class": 3,
+   "subject": "science",
+   "code": "ceev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/ceev1ps.pdf",
+   "sha256": "b2bfeab4f62f74981984bf75f2c086366cf13e91191f0affc13e2b0115402093",
+   "bytes": 8216668,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "cemm101.pdf": {
+   "class": 3,
+   "subject": "maths",
+   "code": "cemm1",
+   "book": "Maths Mela",
+   "book_status": "current",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/cemm101.pdf",
+   "sha256": "132dd4936bba5e6c667d185cd8aba40291f2e38c58dae33edd370771c39e2d07",
+   "bytes": 4195750,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2025
+   }
+  },
+  "cemm102.pdf": {
+   "class": 3,
+   "subject": "maths",
+   "code": "cemm1",
+   "book": "Maths Mela",
+   "book_status": "current",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/cemm102.pdf",
+   "sha256": "51c5e4d3fd9f17f2d0d52547e21283b42bdb68d6978c8a5c1c07ecc998c131f4",
+   "bytes": 3957838,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2025
+   }
+  },
+  "cemm103.pdf": {
+   "class": 3,
+   "subject": "maths",
+   "code": "cemm1",
+   "book": "Maths Mela",
+   "book_status": "current",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/cemm103.pdf",
+   "sha256": "8d8a22be9fbe6d12902aedf31b6dc2aa7feb922b8c62d59278be828dbaf9f482",
+   "bytes": 4228316,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2025
+   }
+  },
+  "cemm104.pdf": {
+   "class": 3,
+   "subject": "maths",
+   "code": "cemm1",
+   "book": "Maths Mela",
+   "book_status": "current",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/cemm104.pdf",
+   "sha256": "40c381af94720ce3b9138f522f3ab36bfdb0127069ad53740078fb10643cafab",
+   "bytes": 6233450,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2025
+   }
+  },
+  "cemm105.pdf": {
+   "class": 3,
+   "subject": "maths",
+   "code": "cemm1",
+   "book": "Maths Mela",
+   "book_status": "current",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/cemm105.pdf",
+   "sha256": "a004efac4fc26edf30854f610a93cf3f8f2c9db0ef0b49785945456662cb6d73",
+   "bytes": 7099849,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2025
+   }
+  },
+  "cemm106.pdf": {
+   "class": 3,
+   "subject": "maths",
+   "code": "cemm1",
+   "book": "Maths Mela",
+   "book_status": "current",
+   "part": 6,
+   "url": "https://ncert.nic.in/textbook/pdf/cemm106.pdf",
+   "sha256": "b2a63a9f5b7b704ccf7e8898a3343fd2bb10b92e26c5f4a02f8d271c60dd57dd",
+   "bytes": 8714855,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2025
+   }
+  },
+  "cemm107.pdf": {
+   "class": 3,
+   "subject": "maths",
+   "code": "cemm1",
+   "book": "Maths Mela",
+   "book_status": "current",
+   "part": 7,
+   "url": "https://ncert.nic.in/textbook/pdf/cemm107.pdf",
+   "sha256": "2dbfef60f731ab5184fe00c5167ebfe379a26c31c7377e5e29ab027853198c5b",
+   "bytes": 7369427,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2025
+   }
+  },
+  "cemm108.pdf": {
+   "class": 3,
+   "subject": "maths",
+   "code": "cemm1",
+   "book": "Maths Mela",
+   "book_status": "current",
+   "part": 8,
+   "url": "https://ncert.nic.in/textbook/pdf/cemm108.pdf",
+   "sha256": "1d292fbeaea2dbcef03edcda7f1aff88922a60b334b99a80152b4fe2f22002c9",
+   "bytes": 6159112,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2025
+   }
+  },
+  "cemm109.pdf": {
+   "class": 3,
+   "subject": "maths",
+   "code": "cemm1",
+   "book": "Maths Mela",
+   "book_status": "current",
+   "part": 9,
+   "url": "https://ncert.nic.in/textbook/pdf/cemm109.pdf",
+   "sha256": "11995377670386e115d2e9134da8ef223e4747e91b43251097e0fa2aab7d2d45",
+   "bytes": 5279895,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2025
+   }
+  },
+  "cemm110.pdf": {
+   "class": 3,
+   "subject": "maths",
+   "code": "cemm1",
+   "book": "Maths Mela",
+   "book_status": "current",
+   "part": 10,
+   "url": "https://ncert.nic.in/textbook/pdf/cemm110.pdf",
+   "sha256": "796a5f4b8e432c1e9460aaf1ce77aca853b0aacc7b278f4f3c98f41af653ad3e",
+   "bytes": 4472104,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2025
+   }
+  },
+  "cemm111.pdf": {
+   "class": 3,
+   "subject": "maths",
+   "code": "cemm1",
+   "book": "Maths Mela",
+   "book_status": "current",
+   "part": 11,
+   "url": "https://ncert.nic.in/textbook/pdf/cemm111.pdf",
+   "sha256": "098adfa8a5b2687824b06115fb8b639dfa3f7dd19934d69ea1f5bcb9ed56836a",
+   "bytes": 4162065,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2025
+   }
+  },
+  "cemm112.pdf": {
+   "class": 3,
+   "subject": "maths",
+   "code": "cemm1",
+   "book": "Maths Mela",
+   "book_status": "current",
+   "part": 12,
+   "url": "https://ncert.nic.in/textbook/pdf/cemm112.pdf",
+   "sha256": "ab468f8a5242626c61dea706c7fabc1e7bc05004716c211e671213ae28eefb44",
+   "bytes": 6648952,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2025
+   }
+  },
+  "cemm113.pdf": {
+   "class": 3,
+   "subject": "maths",
+   "code": "cemm1",
+   "book": "Maths Mela",
+   "book_status": "current",
+   "part": 13,
+   "url": "https://ncert.nic.in/textbook/pdf/cemm113.pdf",
+   "sha256": "57c09d321f5f8a8d668d24b1556b6cf07ed26650dcede0003ae4915e8a2bbfd6",
+   "bytes": 4585128,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2025
+   }
+  },
+  "cemm114.pdf": {
+   "class": 3,
+   "subject": "maths",
+   "code": "cemm1",
+   "book": "Maths Mela",
+   "book_status": "current",
+   "part": 14,
+   "url": "https://ncert.nic.in/textbook/pdf/cemm114.pdf",
+   "sha256": "06184b26b1f137e81423051423298fa56290b4ba7539a29bf0d1199a50ae21f1",
+   "bytes": 9052975,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2025
+   }
+  },
+  "cemm1ps.pdf": {
+   "class": 3,
+   "subject": "maths",
+   "code": "cemm1",
+   "book": "Maths Mela",
+   "book_status": "current",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/cemm1ps.pdf",
+   "sha256": "3ed7e999560e77434fccccf3ad15ec1efc1b0675ee3ffde47f1e9755bcf2c6e7",
+   "bytes": 7201002,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2025
+   }
+  },
+  "deev101.pdf": {
+   "class": 4,
+   "subject": "science",
+   "code": "deev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/deev101.pdf",
+   "sha256": "5f4ceaa6a57f16b033db8605b5eee8e0ad6b8ca2e6ebcb1740ef3d015aaccd75",
+   "bytes": 6663587,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "deev102.pdf": {
+   "class": 4,
+   "subject": "science",
+   "code": "deev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/deev102.pdf",
+   "sha256": "a50dbbac024f5daf88b6be29dcded4d9e9454c4561c3fd46e6cd86c71de39c65",
+   "bytes": 3053630,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "deev103.pdf": {
+   "class": 4,
+   "subject": "science",
+   "code": "deev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/deev103.pdf",
+   "sha256": "104732b1691cea7bef1a650a3e59c8ff496b93be37753dbff0be5e5dd3a66d2d",
+   "bytes": 9195138,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "deev104.pdf": {
+   "class": 4,
+   "subject": "science",
+   "code": "deev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/deev104.pdf",
+   "sha256": "64d1975477e7927dd10e4021dd81185e0a1ca88cc10a483cffe7f3c63baad45a",
+   "bytes": 4933578,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "deev105.pdf": {
+   "class": 4,
+   "subject": "science",
+   "code": "deev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/deev105.pdf",
+   "sha256": "0f0d0b9559ead32ff09eb6a09f44e7f70c2bee4b54bb2df075c9ab17a2aba7fe",
+   "bytes": 4759949,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "deev106.pdf": {
+   "class": 4,
+   "subject": "science",
+   "code": "deev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": 6,
+   "url": "https://ncert.nic.in/textbook/pdf/deev106.pdf",
+   "sha256": "16fe029296a5cf708721fa4035bb5dadd5fc932b937a25bc6f4dea543e352028",
+   "bytes": 5291724,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "deev107.pdf": {
+   "class": 4,
+   "subject": "science",
+   "code": "deev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": 7,
+   "url": "https://ncert.nic.in/textbook/pdf/deev107.pdf",
+   "sha256": "2df6ff55568abfa56071b6cdeadcf75f1eb0e23349f808624a8ac8289e9b5797",
+   "bytes": 3809712,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "deev108.pdf": {
+   "class": 4,
+   "subject": "science",
+   "code": "deev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": 8,
+   "url": "https://ncert.nic.in/textbook/pdf/deev108.pdf",
+   "sha256": "6c332567754b5afc0b272e9a88629b68823bb4e71137662e27575612d472c643",
+   "bytes": 2349918,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "deev109.pdf": {
+   "class": 4,
+   "subject": "science",
+   "code": "deev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": 9,
+   "url": "https://ncert.nic.in/textbook/pdf/deev109.pdf",
+   "sha256": "07773b10715fd1308c3cb6006c5db8ad03976b54ed5ee2adbf59ab33bef33de0",
+   "bytes": 9020281,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "deev110.pdf": {
+   "class": 4,
+   "subject": "science",
+   "code": "deev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": 10,
+   "url": "https://ncert.nic.in/textbook/pdf/deev110.pdf",
+   "sha256": "e2e234a351039e97c12136f58b1410b3933207b2408bceba818f0e47324d5707",
+   "bytes": 2224088,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "deev1ps.pdf": {
+   "class": 4,
+   "subject": "science",
+   "code": "deev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/deev1ps.pdf",
+   "sha256": "7be7e6f6a7c2d1ad3e59f23046bb59807685963179c4d9ce06a0be92f41c56eb",
+   "bytes": 8967069,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "demm101.pdf": {
+   "class": 4,
+   "subject": "maths",
+   "code": "demm1",
+   "book": "Math-Mela",
+   "book_status": "current",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/demm101.pdf",
+   "sha256": "995681c844bbca58feba5da6623d7b11595ee8d93e73cf09a808054e13162fa9",
+   "bytes": 6307610,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2025
+   }
+  },
+  "demm102.pdf": {
+   "class": 4,
+   "subject": "maths",
+   "code": "demm1",
+   "book": "Math-Mela",
+   "book_status": "current",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/demm102.pdf",
+   "sha256": "2e229dba22aa43c18a27537ad5a3037b49613b64715b6cf06037de45ddf677f3",
+   "bytes": 3891523,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2025
+   }
+  },
+  "demm103.pdf": {
+   "class": 4,
+   "subject": "maths",
+   "code": "demm1",
+   "book": "Math-Mela",
+   "book_status": "current",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/demm103.pdf",
+   "sha256": "6220398c87a88455ae821908bc744d73307153432aef59197166f12505090c2e",
+   "bytes": 1473015,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2025
+   }
+  },
+  "demm104.pdf": {
+   "class": 4,
+   "subject": "maths",
+   "code": "demm1",
+   "book": "Math-Mela",
+   "book_status": "current",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/demm104.pdf",
+   "sha256": "773f900e825e470c8a94c3f29c57131ca98fd581d1f9d17e4215f0f952a2cba9",
+   "bytes": 4210420,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2025
+   }
+  },
+  "demm105.pdf": {
+   "class": 4,
+   "subject": "maths",
+   "code": "demm1",
+   "book": "Math-Mela",
+   "book_status": "current",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/demm105.pdf",
+   "sha256": "fa03f2e318eefc2621b38f9966c965017355ac85346206423e21148c772a0c79",
+   "bytes": 2835444,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2025
+   }
+  },
+  "demm106.pdf": {
+   "class": 4,
+   "subject": "maths",
+   "code": "demm1",
+   "book": "Math-Mela",
+   "book_status": "current",
+   "part": 6,
+   "url": "https://ncert.nic.in/textbook/pdf/demm106.pdf",
+   "sha256": "23c6f9bdce8c45c84f8fc86c8a9027ef249e80a48718db2c1ac2d5b5b6c1bd43",
+   "bytes": 3207736,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2025
+   }
+  },
+  "demm107.pdf": {
+   "class": 4,
+   "subject": "maths",
+   "code": "demm1",
+   "book": "Math-Mela",
+   "book_status": "current",
+   "part": 7,
+   "url": "https://ncert.nic.in/textbook/pdf/demm107.pdf",
+   "sha256": "7d9f1979241520f9ac09685a10c635da424b9a9f3a22eef80862d7f769fc1ad7",
+   "bytes": 3432639,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2025
+   }
+  },
+  "demm108.pdf": {
+   "class": 4,
+   "subject": "maths",
+   "code": "demm1",
+   "book": "Math-Mela",
+   "book_status": "current",
+   "part": 8,
+   "url": "https://ncert.nic.in/textbook/pdf/demm108.pdf",
+   "sha256": "f28a6d197249a1e190b38f52d2cb784caa383535f6aca34fe1dff01e516037ea",
+   "bytes": 3690347,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2025
+   }
+  },
+  "demm109.pdf": {
+   "class": 4,
+   "subject": "maths",
+   "code": "demm1",
+   "book": "Math-Mela",
+   "book_status": "current",
+   "part": 9,
+   "url": "https://ncert.nic.in/textbook/pdf/demm109.pdf",
+   "sha256": "3ab156a774e1838be3606e6b7957f72f0dd9d4224b21604f235c26c40b8f6bc5",
+   "bytes": 2849050,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2025
+   }
+  },
+  "demm110.pdf": {
+   "class": 4,
+   "subject": "maths",
+   "code": "demm1",
+   "book": "Math-Mela",
+   "book_status": "current",
+   "part": 10,
+   "url": "https://ncert.nic.in/textbook/pdf/demm110.pdf",
+   "sha256": "74233f57da2ecdecf5b3d32811d57ccc60c0efe91941caf7d7fbf9609b9dce83",
+   "bytes": 2765691,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2025
+   }
+  },
+  "demm111.pdf": {
+   "class": 4,
+   "subject": "maths",
+   "code": "demm1",
+   "book": "Math-Mela",
+   "book_status": "current",
+   "part": 11,
+   "url": "https://ncert.nic.in/textbook/pdf/demm111.pdf",
+   "sha256": "ea96b4e42fff6192a82a216b8482eae109adb676b6d33ae34c443581c0971be4",
+   "bytes": 2197893,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2025
+   }
+  },
+  "demm112.pdf": {
+   "class": 4,
+   "subject": "maths",
+   "code": "demm1",
+   "book": "Math-Mela",
+   "book_status": "current",
+   "part": 12,
+   "url": "https://ncert.nic.in/textbook/pdf/demm112.pdf",
+   "sha256": "a793dba412bfcf3dddd71c7b8f5f7b7472e9acdc5e92015dd536f7f4890dfd9c",
+   "bytes": 1507022,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2025
+   }
+  },
+  "demm113.pdf": {
+   "class": 4,
+   "subject": "maths",
+   "code": "demm1",
+   "book": "Math-Mela",
+   "book_status": "current",
+   "part": 13,
+   "url": "https://ncert.nic.in/textbook/pdf/demm113.pdf",
+   "sha256": "7070608fbf6db844822fca1ff73c10a2f614c8d180b5421154f66165318d893c",
+   "bytes": 2290600,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2025
+   }
+  },
+  "demm114.pdf": {
+   "class": 4,
+   "subject": "maths",
+   "code": "demm1",
+   "book": "Math-Mela",
+   "book_status": "current",
+   "part": 14,
+   "url": "https://ncert.nic.in/textbook/pdf/demm114.pdf",
+   "sha256": "5ba6a1829c4da2d351f2a10f093f519a311f966e7f498cc64fa12d2cb70417b5",
+   "bytes": 2380415,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2025
+   }
+  },
+  "demm1ps.pdf": {
+   "class": 4,
+   "subject": "maths",
+   "code": "demm1",
+   "book": "Math-Mela",
+   "book_status": "current",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/demm1ps.pdf",
+   "sha256": "ea174ec4e11d982fe2e0ff17283afb793cbb2d86b80163a2a0ce12f314ebd79a",
+   "bytes": 2913002,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2025
+   }
+  },
+  "eeev101.pdf": {
+   "class": 5,
+   "subject": "science",
+   "code": "eeev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/eeev101.pdf",
+   "sha256": "dd9dc913db77fdaf5eaab8f46724c4dade510cb87eda098633239fb030d2d156",
+   "bytes": 6144756,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "eeev102.pdf": {
+   "class": 5,
+   "subject": "science",
+   "code": "eeev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/eeev102.pdf",
+   "sha256": "d6b82400924c083a833ed5d9349cbc60d3366a467a38477f40ae2e467743bd73",
+   "bytes": 4542056,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "eeev103.pdf": {
+   "class": 5,
+   "subject": "science",
+   "code": "eeev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/eeev103.pdf",
+   "sha256": "f841cd982c06092d4056ba7de1cf9aaddbca9cad7401861b8fc935f89ff0150e",
+   "bytes": 5194810,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "eeev104.pdf": {
+   "class": 5,
+   "subject": "science",
+   "code": "eeev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/eeev104.pdf",
+   "sha256": "24f341c89983db9446d4c00fffae99b13b7239e4fcabcbf24fc60f051c6395c5",
+   "bytes": 2785002,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "eeev105.pdf": {
+   "class": 5,
+   "subject": "science",
+   "code": "eeev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/eeev105.pdf",
+   "sha256": "3c5569c2a391f91d02255f2b7778e39bab2b0cd3a5db2318724d8a90c0400a66",
+   "bytes": 5548144,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "eeev106.pdf": {
+   "class": 5,
+   "subject": "science",
+   "code": "eeev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": 6,
+   "url": "https://ncert.nic.in/textbook/pdf/eeev106.pdf",
+   "sha256": "bd27c521573bec0807e17e2f78794a293814de9aa2002152a994661a8cc8e0f4",
+   "bytes": 3387928,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "eeev107.pdf": {
+   "class": 5,
+   "subject": "science",
+   "code": "eeev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": 7,
+   "url": "https://ncert.nic.in/textbook/pdf/eeev107.pdf",
+   "sha256": "9d314f09449453e160bb1465cbc25b297b65b25450b10e87a612d86ac01e85f1",
+   "bytes": 3110187,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "eeev108.pdf": {
+   "class": 5,
+   "subject": "science",
+   "code": "eeev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": 8,
+   "url": "https://ncert.nic.in/textbook/pdf/eeev108.pdf",
+   "sha256": "6007266cc7bd7832cd9b6157540f0106bf50c216ff6135fd51bda843ff3482f5",
+   "bytes": 3554808,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "eeev109.pdf": {
+   "class": 5,
+   "subject": "science",
+   "code": "eeev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": 9,
+   "url": "https://ncert.nic.in/textbook/pdf/eeev109.pdf",
+   "sha256": "4086eae4d6f930d11453da262fc1add6e16a60e0626f9c50cd6a5f6fa05c203a",
+   "bytes": 4580322,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "eeev110.pdf": {
+   "class": 5,
+   "subject": "science",
+   "code": "eeev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": 10,
+   "url": "https://ncert.nic.in/textbook/pdf/eeev110.pdf",
+   "sha256": "138822abfc78d0bbd27687b7b882f06b9f84a40b4012752a2e3965efddecafcb",
+   "bytes": 4403925,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "eeev1ps.pdf": {
+   "class": 5,
+   "subject": "science",
+   "code": "eeev1",
+   "book": "Our Wondrous World",
+   "book_status": "current",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/eeev1ps.pdf",
+   "sha256": "d53885920c708eec72ef340bfb554504edd99a4c927f625192d9e8d1bd386a7a",
+   "bytes": 2914002,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "eemm101.pdf": {
+   "class": 5,
+   "subject": "maths",
+   "code": "eemm1",
+   "book": "Math-Mela",
+   "book_status": "current",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/eemm101.pdf",
+   "sha256": "71a246543ba0107b101d1864398c15159ba61f0604c008c59134df3b14eaf1e9",
+   "bytes": 1967931,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "eemm102.pdf": {
+   "class": 5,
+   "subject": "maths",
+   "code": "eemm1",
+   "book": "Math-Mela",
+   "book_status": "current",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/eemm102.pdf",
+   "sha256": "427b49545a9221e241cbf86a8b77dc8d8e546cda4ce06a19509ff27eb8afd8ee",
+   "bytes": 1744656,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "eemm103.pdf": {
+   "class": 5,
+   "subject": "maths",
+   "code": "eemm1",
+   "book": "Math-Mela",
+   "book_status": "current",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/eemm103.pdf",
+   "sha256": "c5c9cb94c03873bea2244becb451be84f6d5da383ed4d0590c7bcd7ba75870c8",
+   "bytes": 2437324,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "eemm104.pdf": {
+   "class": 5,
+   "subject": "maths",
+   "code": "eemm1",
+   "book": "Math-Mela",
+   "book_status": "current",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/eemm104.pdf",
+   "sha256": "5fcc0365f8a0089c6cb18106f2283adb66eb4bd6bc09382fd5e2e1426aa66b65",
+   "bytes": 1761160,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "eemm105.pdf": {
+   "class": 5,
+   "subject": "maths",
+   "code": "eemm1",
+   "book": "Math-Mela",
+   "book_status": "current",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/eemm105.pdf",
+   "sha256": "a6ea6b5c54cb7d0872f31ad779ac0b42bd4383c9f834f9c4347eba2174bc0762",
+   "bytes": 1681510,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "eemm106.pdf": {
+   "class": 5,
+   "subject": "maths",
+   "code": "eemm1",
+   "book": "Math-Mela",
+   "book_status": "current",
+   "part": 6,
+   "url": "https://ncert.nic.in/textbook/pdf/eemm106.pdf",
+   "sha256": "e106704d30f703b2ede972ece84db5745af55e374ecd4ef84e6bf5216f589daa",
+   "bytes": 2223791,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "eemm107.pdf": {
+   "class": 5,
+   "subject": "maths",
+   "code": "eemm1",
+   "book": "Math-Mela",
+   "book_status": "current",
+   "part": 7,
+   "url": "https://ncert.nic.in/textbook/pdf/eemm107.pdf",
+   "sha256": "6c52aad011542a757afb0076388daddbb7d2eb59d7a43287fbc08a780edcfa60",
+   "bytes": 1677462,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "eemm108.pdf": {
+   "class": 5,
+   "subject": "maths",
+   "code": "eemm1",
+   "book": "Math-Mela",
+   "book_status": "current",
+   "part": 8,
+   "url": "https://ncert.nic.in/textbook/pdf/eemm108.pdf",
+   "sha256": "5b33f25bf2e5dd4a8d816b563c6cf42ae3d04cd2c30d5d8272f402930577a940",
+   "bytes": 2094850,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "eemm109.pdf": {
+   "class": 5,
+   "subject": "maths",
+   "code": "eemm1",
+   "book": "Math-Mela",
+   "book_status": "current",
+   "part": 9,
+   "url": "https://ncert.nic.in/textbook/pdf/eemm109.pdf",
+   "sha256": "616a7dc8f715aef6d9ad27f63122ad89cc6476080a92aec73095f56b101ac5e6",
+   "bytes": 1816610,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "eemm110.pdf": {
+   "class": 5,
+   "subject": "maths",
+   "code": "eemm1",
+   "book": "Math-Mela",
+   "book_status": "current",
+   "part": 10,
+   "url": "https://ncert.nic.in/textbook/pdf/eemm110.pdf",
+   "sha256": "37231ac9ac0fdff8dd703ae81437f271b5e59f371c0b8ddc61883f361c096d62",
+   "bytes": 1238160,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "eemm111.pdf": {
+   "class": 5,
+   "subject": "maths",
+   "code": "eemm1",
+   "book": "Math-Mela",
+   "book_status": "current",
+   "part": 11,
+   "url": "https://ncert.nic.in/textbook/pdf/eemm111.pdf",
+   "sha256": "c671dfef223f6e0c7d5731021456e731da53bbf7438dee5f20152e348d9af13b",
+   "bytes": 1828193,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "eemm112.pdf": {
+   "class": 5,
+   "subject": "maths",
+   "code": "eemm1",
+   "book": "Math-Mela",
+   "book_status": "current",
+   "part": 12,
+   "url": "https://ncert.nic.in/textbook/pdf/eemm112.pdf",
+   "sha256": "45c9f0267597f6506874149df0ca779d34864d225ef11340bc0086e61f0c27ec",
+   "bytes": 1308713,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "eemm113.pdf": {
+   "class": 5,
+   "subject": "maths",
+   "code": "eemm1",
+   "book": "Math-Mela",
+   "book_status": "current",
+   "part": 13,
+   "url": "https://ncert.nic.in/textbook/pdf/eemm113.pdf",
+   "sha256": "51a96d8c22bf51fd18fd4efd9358089e0de66ff9daba171f260404d3f29e6c14",
+   "bytes": 1109526,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "eemm114.pdf": {
+   "class": 5,
+   "subject": "maths",
+   "code": "eemm1",
+   "book": "Math-Mela",
+   "book_status": "current",
+   "part": 14,
+   "url": "https://ncert.nic.in/textbook/pdf/eemm114.pdf",
+   "sha256": "aa39cae0640a444f70cb079eb7dea0fcff186dfe93e3c5a610dca473f583333d",
+   "bytes": 6795431,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "eemm115.pdf": {
+   "class": 5,
+   "subject": "maths",
+   "code": "eemm1",
+   "book": "Math-Mela",
+   "book_status": "current",
+   "part": 15,
+   "url": "https://ncert.nic.in/textbook/pdf/eemm115.pdf",
+   "sha256": "0fd10e68667a87f7a32646c02ff09981f28b5ea8b02349e37b202e69064899fd",
+   "bytes": 3061117,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "eemm1ps.pdf": {
+   "class": 5,
+   "subject": "maths",
+   "code": "eemm1",
+   "book": "Math-Mela",
+   "book_status": "current",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/eemm1ps.pdf",
+   "sha256": "c6d079f9c13d249b8252e76141a19eaa824c2e9011d77b14af54ed0a8a8c0845",
+   "bytes": 2347315,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "fecu101.pdf": {
+   "class": 6,
+   "subject": "science",
+   "code": "fecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/fecu101.pdf",
+   "sha256": "8173ff76c173f2775d490aaa4beb311c08ba343212de44142caa9090d6e44183",
+   "bytes": 2844408,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "fecu102.pdf": {
+   "class": 6,
+   "subject": "science",
+   "code": "fecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/fecu102.pdf",
+   "sha256": "554cd7f2bb9cddd99065d80de739fe60cb1be6375c878115ecc4cbd1cd04c48b",
+   "bytes": 8906024,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "fecu103.pdf": {
+   "class": 6,
+   "subject": "science",
+   "code": "fecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/fecu103.pdf",
+   "sha256": "8152108ef9672c8588183481c2d9aceea3bef0121f66827421f77b0c83fa03c8",
+   "bytes": 9464094,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "fecu104.pdf": {
+   "class": 6,
+   "subject": "science",
+   "code": "fecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/fecu104.pdf",
+   "sha256": "e455c054ef54832a898da0d65368e3e21dea3146aabdf57d7a96ca9f805944bb",
+   "bytes": 7462076,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "fecu105.pdf": {
+   "class": 6,
+   "subject": "science",
+   "code": "fecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/fecu105.pdf",
+   "sha256": "7d3ee8442e26b6f496661f934ea295eec231b5eb9ff4db3b86a5fe3575184693",
+   "bytes": 5706898,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "fecu106.pdf": {
+   "class": 6,
+   "subject": "science",
+   "code": "fecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 6,
+   "url": "https://ncert.nic.in/textbook/pdf/fecu106.pdf",
+   "sha256": "724430ffe475776fd2fb6690152d5e3a869a202cbbbafbc325562a223bdf64b8",
+   "bytes": 7125762,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "fecu107.pdf": {
+   "class": 6,
+   "subject": "science",
+   "code": "fecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 7,
+   "url": "https://ncert.nic.in/textbook/pdf/fecu107.pdf",
+   "sha256": "27baf8b9f3d6b5e33f02dd8ea08dadfce95ec68c466fd81b721f6b9d865afd73",
+   "bytes": 6982652,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "fecu108.pdf": {
+   "class": 6,
+   "subject": "science",
+   "code": "fecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 8,
+   "url": "https://ncert.nic.in/textbook/pdf/fecu108.pdf",
+   "sha256": "c85586ac03db887157e2773fa22d15ac444921a5b744a5bd0939fa92d0081c4a",
+   "bytes": 7233382,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "fecu109.pdf": {
+   "class": 6,
+   "subject": "science",
+   "code": "fecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 9,
+   "url": "https://ncert.nic.in/textbook/pdf/fecu109.pdf",
+   "sha256": "1f35f9f23d3bf085e2806057a13f584dafe7016d54291010761150eb1237220c",
+   "bytes": 7587586,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "fecu110.pdf": {
+   "class": 6,
+   "subject": "science",
+   "code": "fecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 10,
+   "url": "https://ncert.nic.in/textbook/pdf/fecu110.pdf",
+   "sha256": "f19717a6196b75fb719f5122ad107ec440339399137a626e3f3c77eb91607aa9",
+   "bytes": 8490293,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "fecu111.pdf": {
+   "class": 6,
+   "subject": "science",
+   "code": "fecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 11,
+   "url": "https://ncert.nic.in/textbook/pdf/fecu111.pdf",
+   "sha256": "59908f5a38e8b654a21e05b8f8872f2dd1c2dac6e2321055f04064c7a49e0cfc",
+   "bytes": 9826670,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "fecu112.pdf": {
+   "class": 6,
+   "subject": "science",
+   "code": "fecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 12,
+   "url": "https://ncert.nic.in/textbook/pdf/fecu112.pdf",
+   "sha256": "514963bedfef5679733b4d2b6b7274629ebc9031dcded7777bf0324bf7404928",
+   "bytes": 7208237,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "fecu1ps.pdf": {
+   "class": 6,
+   "subject": "science",
+   "code": "fecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/fecu1ps.pdf",
+   "sha256": "0f143518474320c83059c0ca2036cf292e7a3f8a460c1c1c22719de193a0a058",
+   "bytes": 3089282,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "fegp101.pdf": {
+   "class": 6,
+   "subject": "maths",
+   "code": "fegp1",
+   "book": "Ganita Prakash",
+   "book_status": "current",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/fegp101.pdf",
+   "sha256": "9a2ff6ddbbd42bbd140a340c20ab27d4e7b8626148518acbb5adca7b93644347",
+   "bytes": 665543,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "fegp102.pdf": {
+   "class": 6,
+   "subject": "maths",
+   "code": "fegp1",
+   "book": "Ganita Prakash",
+   "book_status": "current",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/fegp102.pdf",
+   "sha256": "057f2a0a5e74afd850f2b8e41315d58fa2b9409fbd587f7d9b92a7420f190db1",
+   "bytes": 3569854,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "fegp103.pdf": {
+   "class": 6,
+   "subject": "maths",
+   "code": "fegp1",
+   "book": "Ganita Prakash",
+   "book_status": "current",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/fegp103.pdf",
+   "sha256": "c33f3769dc238bf1593ae3bc16c8721d422fe4e57d79b18f085b1ed1669f9cdb",
+   "bytes": 1732246,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "fegp104.pdf": {
+   "class": 6,
+   "subject": "maths",
+   "code": "fegp1",
+   "book": "Ganita Prakash",
+   "book_status": "current",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/fegp104.pdf",
+   "sha256": "8f7d28bab6f2108de771ff4a16c03a383b0e23a2f5699f8cf41915bbf0a921f2",
+   "bytes": 4925332,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "fegp105.pdf": {
+   "class": 6,
+   "subject": "maths",
+   "code": "fegp1",
+   "book": "Ganita Prakash",
+   "book_status": "current",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/fegp105.pdf",
+   "sha256": "467aa97ca5a18533a7738ddd57020de3d322c63013018edd06714ac23436dabf",
+   "bytes": 1114610,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "fegp106.pdf": {
+   "class": 6,
+   "subject": "maths",
+   "code": "fegp1",
+   "book": "Ganita Prakash",
+   "book_status": "current",
+   "part": 6,
+   "url": "https://ncert.nic.in/textbook/pdf/fegp106.pdf",
+   "sha256": "f03f2030420f0f1aa173348bd4fbb3b133a4b8de93cb56db9f5085d5c03a4d53",
+   "bytes": 1047151,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "fegp107.pdf": {
+   "class": 6,
+   "subject": "maths",
+   "code": "fegp1",
+   "book": "Ganita Prakash",
+   "book_status": "current",
+   "part": 7,
+   "url": "https://ncert.nic.in/textbook/pdf/fegp107.pdf",
+   "sha256": "c142b8d472ced617817fb9986e73e44656a9d8c0693e80228f7e0a21d8817e12",
+   "bytes": 1642774,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "fegp108.pdf": {
+   "class": 6,
+   "subject": "maths",
+   "code": "fegp1",
+   "book": "Ganita Prakash",
+   "book_status": "current",
+   "part": 8,
+   "url": "https://ncert.nic.in/textbook/pdf/fegp108.pdf",
+   "sha256": "7c777e26cad8154b5bb55308c36cc47173084ad1ec1ad3c2f5a7cf863e132e53",
+   "bytes": 1640009,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "fegp109.pdf": {
+   "class": 6,
+   "subject": "maths",
+   "code": "fegp1",
+   "book": "Ganita Prakash",
+   "book_status": "current",
+   "part": 9,
+   "url": "https://ncert.nic.in/textbook/pdf/fegp109.pdf",
+   "sha256": "2a675ebe6523c343d88ae43ba173a8dabac2881e3caabeffa8d0379435f02f04",
+   "bytes": 4421915,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "fegp110.pdf": {
+   "class": 6,
+   "subject": "maths",
+   "code": "fegp1",
+   "book": "Ganita Prakash",
+   "book_status": "current",
+   "part": 10,
+   "url": "https://ncert.nic.in/textbook/pdf/fegp110.pdf",
+   "sha256": "2c286fb7a738c1f17824a338248b40ccaaf0733f6f37b356c6349e27e317f2ec",
+   "bytes": 1986132,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "fegp1ps.pdf": {
+   "class": 6,
+   "subject": "maths",
+   "code": "fegp1",
+   "book": "Ganita Prakash",
+   "book_status": "current",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/fegp1ps.pdf",
+   "sha256": "902147cff853df0023b4e13293711573562bf42abf91253e5045e877c76d51df",
+   "bytes": 2983798,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2024,
+    "latest_print": 2026
+   }
+  },
+  "gecu101.pdf": {
+   "class": 7,
+   "subject": "science",
+   "code": "gecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/gecu101.pdf",
+   "sha256": "55e5b0ae85748680168f39679977f43e8273ae803115673338ed1cdbf7766707",
+   "bytes": 1568750,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "gecu102.pdf": {
+   "class": 7,
+   "subject": "science",
+   "code": "gecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/gecu102.pdf",
+   "sha256": "e2bd98df3f63a3847c295d9e62458b9b22098ec33d97da4bd2238e5754503b80",
+   "bytes": 3265878,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "gecu103.pdf": {
+   "class": 7,
+   "subject": "science",
+   "code": "gecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/gecu103.pdf",
+   "sha256": "a614bde9f6897e0cfa77e3f5a7eb820afdc11c89479ca7f0caaf1b2e2085866f",
+   "bytes": 4685046,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "gecu104.pdf": {
+   "class": 7,
+   "subject": "science",
+   "code": "gecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/gecu104.pdf",
+   "sha256": "d9853a7d3276595ca71088a1770eba63e2e7e373bf64d358c1b2bc1e64d15949",
+   "bytes": 3552187,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "gecu105.pdf": {
+   "class": 7,
+   "subject": "science",
+   "code": "gecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/gecu105.pdf",
+   "sha256": "d5bfcea77a1e89edceb2a5c3617cbb6721d90223deb5eb3c7ec36a429012a86b",
+   "bytes": 3314791,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "gecu106.pdf": {
+   "class": 7,
+   "subject": "science",
+   "code": "gecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 6,
+   "url": "https://ncert.nic.in/textbook/pdf/gecu106.pdf",
+   "sha256": "a91bdc2cc986ab51faf52dae5f9defe8a406b29e2f55366fe0e52edd594ed872",
+   "bytes": 4289180,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "gecu107.pdf": {
+   "class": 7,
+   "subject": "science",
+   "code": "gecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 7,
+   "url": "https://ncert.nic.in/textbook/pdf/gecu107.pdf",
+   "sha256": "c5340809b551610bef0bf58965d1ff91cb3e61d528135c1801a577b1fe8543df",
+   "bytes": 4037640,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "gecu108.pdf": {
+   "class": 7,
+   "subject": "science",
+   "code": "gecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 8,
+   "url": "https://ncert.nic.in/textbook/pdf/gecu108.pdf",
+   "sha256": "204892238bd67b9e2185827ee13c030079c50bc219e1a8167086b5f0b5b1042b",
+   "bytes": 4208057,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "gecu109.pdf": {
+   "class": 7,
+   "subject": "science",
+   "code": "gecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 9,
+   "url": "https://ncert.nic.in/textbook/pdf/gecu109.pdf",
+   "sha256": "9c8e63c21665340a87b7cce86f44f118fcd5f99a9f555bcc3925ba883ad0a0fb",
+   "bytes": 4329765,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "gecu110.pdf": {
+   "class": 7,
+   "subject": "science",
+   "code": "gecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 10,
+   "url": "https://ncert.nic.in/textbook/pdf/gecu110.pdf",
+   "sha256": "dca5bd39d9a877e7a2f67ccfba9447b3c47355bd21d2b0c763e2d6c1613b78f6",
+   "bytes": 3907214,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "gecu111.pdf": {
+   "class": 7,
+   "subject": "science",
+   "code": "gecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 11,
+   "url": "https://ncert.nic.in/textbook/pdf/gecu111.pdf",
+   "sha256": "c5f4520442e45cc96d9c1d849b34f40387cb888f95330ac13ad0ccbdcc696219",
+   "bytes": 4456260,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "gecu112.pdf": {
+   "class": 7,
+   "subject": "science",
+   "code": "gecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 12,
+   "url": "https://ncert.nic.in/textbook/pdf/gecu112.pdf",
+   "sha256": "94c1900a9066a6783f4494f28aa21b0d01cce9cb952275abb5cf380c24de3260",
+   "bytes": 5281311,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "gecu1ps.pdf": {
+   "class": 7,
+   "subject": "science",
+   "code": "gecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/gecu1ps.pdf",
+   "sha256": "1c3d49d5609cf52ac4c007bd42d0810d2449f08cb8870c535f8fe6246811b56d",
+   "bytes": 4268625,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "gegp101.pdf": {
+   "class": 7,
+   "subject": "maths",
+   "code": "gegp1",
+   "book": "Ganita Prakash Part I",
+   "book_status": "current",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/gegp101.pdf",
+   "sha256": "5e2cc8878ff163c7a40bfce14fe322d590d6f6f326423f654a1ece84ef6db5d5",
+   "bytes": 3514664,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "gegp102.pdf": {
+   "class": 7,
+   "subject": "maths",
+   "code": "gegp1",
+   "book": "Ganita Prakash Part I",
+   "book_status": "current",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/gegp102.pdf",
+   "sha256": "3f9a4898905a8043a72c49f7c49e52658a0877dafdb277dc3d9c5f628d8cee99",
+   "bytes": 1680261,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "gegp103.pdf": {
+   "class": 7,
+   "subject": "maths",
+   "code": "gegp1",
+   "book": "Ganita Prakash Part I",
+   "book_status": "current",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/gegp103.pdf",
+   "sha256": "1c723a273318d9d7b146830ca1fd365af64b384c1290f363852ec63d4312642c",
+   "bytes": 4401928,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "gegp104.pdf": {
+   "class": 7,
+   "subject": "maths",
+   "code": "gegp1",
+   "book": "Ganita Prakash Part I",
+   "book_status": "current",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/gegp104.pdf",
+   "sha256": "34f6d4228ab4cff1f9804622aefd55518c6e4cf013acf2eaf5e5d92ebb3e333b",
+   "bytes": 1730609,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "gegp105.pdf": {
+   "class": 7,
+   "subject": "maths",
+   "code": "gegp1",
+   "book": "Ganita Prakash Part I",
+   "book_status": "current",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/gegp105.pdf",
+   "sha256": "0215377a79c8ca5e673fdef22c39aed98c9a92e3d9725b616e61b9a97fda25ed",
+   "bytes": 1504627,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "gegp106.pdf": {
+   "class": 7,
+   "subject": "maths",
+   "code": "gegp1",
+   "book": "Ganita Prakash Part I",
+   "book_status": "current",
+   "part": 6,
+   "url": "https://ncert.nic.in/textbook/pdf/gegp106.pdf",
+   "sha256": "cad0c8c0d298550c6d9db0b855be037cee5af4856da286fc7fb4af7a8739a166",
+   "bytes": 1967442,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "gegp107.pdf": {
+   "class": 7,
+   "subject": "maths",
+   "code": "gegp1",
+   "book": "Ganita Prakash Part I",
+   "book_status": "current",
+   "part": 7,
+   "url": "https://ncert.nic.in/textbook/pdf/gegp107.pdf",
+   "sha256": "e6c4aee5b9f7d24be24b999d0a52c04c9e977a9d48c9e577a8f93dade000e359",
+   "bytes": 1485430,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "gegp108.pdf": {
+   "class": 7,
+   "subject": "maths",
+   "code": "gegp1",
+   "book": "Ganita Prakash Part I",
+   "book_status": "current",
+   "part": 8,
+   "url": "https://ncert.nic.in/textbook/pdf/gegp108.pdf",
+   "sha256": "649d566aabbdc5508096e279669edeb96c0cf9a03caa71933c383e2a80538034",
+   "bytes": 2083116,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "gegp1ps.pdf": {
+   "class": 7,
+   "subject": "maths",
+   "code": "gegp1",
+   "book": "Ganita Prakash Part I",
+   "book_status": "current",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/gegp1ps.pdf",
+   "sha256": "d05d0fe3524eaa7727683387787f04c84f3d444e9f6b4b44819b97a6ee023d2c",
+   "bytes": 2727751,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "gegp201.pdf": {
+   "class": 7,
+   "subject": "maths",
+   "code": "gegp2",
+   "book": "Ganita Prakash Part II",
+   "book_status": "current",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/gegp201.pdf",
+   "sha256": "5c3bf1c0b399fb415696bd3edb2e9bb248806ff4359b81860e4d5985dc4b2e74",
+   "bytes": 2307220,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2025
+   }
+  },
+  "gegp202.pdf": {
+   "class": 7,
+   "subject": "maths",
+   "code": "gegp2",
+   "book": "Ganita Prakash Part II",
+   "book_status": "current",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/gegp202.pdf",
+   "sha256": "f1fcfba8edb1fe7ae4007430b15777890ee77bc920f6fa3b9302c809a7d52011",
+   "bytes": 2699950,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2025
+   }
+  },
+  "gegp203.pdf": {
+   "class": 7,
+   "subject": "maths",
+   "code": "gegp2",
+   "book": "Ganita Prakash Part II",
+   "book_status": "current",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/gegp203.pdf",
+   "sha256": "f2bcd34a7ea217badd90ebda2829c365b6a2dd0ce5f63dc11e7a1a6437f0093d",
+   "bytes": 2123328,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2025
+   }
+  },
+  "gegp204.pdf": {
+   "class": 7,
+   "subject": "maths",
+   "code": "gegp2",
+   "book": "Ganita Prakash Part II",
+   "book_status": "current",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/gegp204.pdf",
+   "sha256": "de3ff27baad26a24ebfa498433bb12d184131f5cb0661ba9825707cdd65ee233",
+   "bytes": 3156942,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2025
+   }
+  },
+  "gegp205.pdf": {
+   "class": 7,
+   "subject": "maths",
+   "code": "gegp2",
+   "book": "Ganita Prakash Part II",
+   "book_status": "current",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/gegp205.pdf",
+   "sha256": "08a56fb462cf4d0568f6e72db023ebafebd73aa72d61bbb65a1e9e1e0ddc953d",
+   "bytes": 5384815,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2025
+   }
+  },
+  "gegp206.pdf": {
+   "class": 7,
+   "subject": "maths",
+   "code": "gegp2",
+   "book": "Ganita Prakash Part II",
+   "book_status": "current",
+   "part": 6,
+   "url": "https://ncert.nic.in/textbook/pdf/gegp206.pdf",
+   "sha256": "3516883abf7943f4b33bb0880971542166672357f0cfbbee8c6dcb30dd9b0bbe",
+   "bytes": 2954966,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2025
+   }
+  },
+  "gegp207.pdf": {
+   "class": 7,
+   "subject": "maths",
+   "code": "gegp2",
+   "book": "Ganita Prakash Part II",
+   "book_status": "current",
+   "part": 7,
+   "url": "https://ncert.nic.in/textbook/pdf/gegp207.pdf",
+   "sha256": "d067e703f929400fba03a7d8606662003feeb3840fd9e538a0b85ce1ca823dea",
+   "bytes": 3414240,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2025
+   }
+  },
+  "gegp2ps.pdf": {
+   "class": 7,
+   "subject": "maths",
+   "code": "gegp2",
+   "book": "Ganita Prakash Part II",
+   "book_status": "current",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/gegp2ps.pdf",
+   "sha256": "59a3b897ce08f71605805ee73ecbfeef126a930bc0d9a3716d15e9dcf2c430aa",
+   "bytes": 2830369,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2025
+   }
+  },
+  "hecu101.pdf": {
+   "class": 8,
+   "subject": "science",
+   "code": "hecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/hecu101.pdf",
+   "sha256": "6880453a226ff6d8a9d690583ec20986444521fa9885e29d481965340158a978",
+   "bytes": 1697788,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "hecu102.pdf": {
+   "class": 8,
+   "subject": "science",
+   "code": "hecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/hecu102.pdf",
+   "sha256": "44e418ea2de5db0c1ff2f17ad2569f1a6152e68d1dd939964dc403280c17148d",
+   "bytes": 4249386,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "hecu103.pdf": {
+   "class": 8,
+   "subject": "science",
+   "code": "hecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/hecu103.pdf",
+   "sha256": "49a37e79e8ba271ecfad48cd6b3303d34bb33cc66c76b2359d2b1554f3e6087c",
+   "bytes": 4296386,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "hecu104.pdf": {
+   "class": 8,
+   "subject": "science",
+   "code": "hecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/hecu104.pdf",
+   "sha256": "ce743fd7c7b46b8cb5bddd311a1ceec0f77ded78a7f30e99876ca560a7d7f6d2",
+   "bytes": 3473059,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "hecu105.pdf": {
+   "class": 8,
+   "subject": "science",
+   "code": "hecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/hecu105.pdf",
+   "sha256": "e9e58080c80e1f6a4b2887ffd8433df875cf18f390d53f26eb8a996b205a8da8",
+   "bytes": 3623485,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "hecu106.pdf": {
+   "class": 8,
+   "subject": "science",
+   "code": "hecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 6,
+   "url": "https://ncert.nic.in/textbook/pdf/hecu106.pdf",
+   "sha256": "412b6dd3d2431ad61f85f1f8f1fd3d43d6f617d2ea2e2e2373e792c8d4355383",
+   "bytes": 4528853,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "hecu107.pdf": {
+   "class": 8,
+   "subject": "science",
+   "code": "hecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 7,
+   "url": "https://ncert.nic.in/textbook/pdf/hecu107.pdf",
+   "sha256": "36e2285f24c68257565ce80269985747ec4d6274222f2b3a33638f4cdfe92de1",
+   "bytes": 4310087,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "hecu108.pdf": {
+   "class": 8,
+   "subject": "science",
+   "code": "hecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 8,
+   "url": "https://ncert.nic.in/textbook/pdf/hecu108.pdf",
+   "sha256": "275edc2c38f72c75862de365a614e59ecc7477434b9075c1796e52a2875a1011",
+   "bytes": 3401991,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "hecu109.pdf": {
+   "class": 8,
+   "subject": "science",
+   "code": "hecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 9,
+   "url": "https://ncert.nic.in/textbook/pdf/hecu109.pdf",
+   "sha256": "70bedff48c0bf93db66fd37148ead74ee46a0aab4879b14f02857950011eacc7",
+   "bytes": 3366845,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "hecu110.pdf": {
+   "class": 8,
+   "subject": "science",
+   "code": "hecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 10,
+   "url": "https://ncert.nic.in/textbook/pdf/hecu110.pdf",
+   "sha256": "41be07dc5b17b6dfa3d9dd75a65a3a9fdc464dd685f658dd202c6f5ccdc8f73f",
+   "bytes": 3596854,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "hecu111.pdf": {
+   "class": 8,
+   "subject": "science",
+   "code": "hecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 11,
+   "url": "https://ncert.nic.in/textbook/pdf/hecu111.pdf",
+   "sha256": "35f46ca4aeb55d895f35803400363efb360454ae006347395b51f08da9cc71eb",
+   "bytes": 3177304,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "hecu112.pdf": {
+   "class": 8,
+   "subject": "science",
+   "code": "hecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 12,
+   "url": "https://ncert.nic.in/textbook/pdf/hecu112.pdf",
+   "sha256": "f9d70cc4401b86b28c3d3c2b6c7296636110c28654af4aa318c5f98eb48a3269",
+   "bytes": 5151891,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "hecu113.pdf": {
+   "class": 8,
+   "subject": "science",
+   "code": "hecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": 13,
+   "url": "https://ncert.nic.in/textbook/pdf/hecu113.pdf",
+   "sha256": "cb06970aeefb4618d3fdd7fb6a1108c06d137f24d563410fdb9d08c5503a9a23",
+   "bytes": 5778779,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "hecu1ps.pdf": {
+   "class": 8,
+   "subject": "science",
+   "code": "hecu1",
+   "book": "Curiosity",
+   "book_status": "current",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/hecu1ps.pdf",
+   "sha256": "cf752771b28a3328bf37ec768907ed0f46d2a2507a77803222b435c651830955",
+   "bytes": 3676711,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "hegp101.pdf": {
+   "class": 8,
+   "subject": "maths",
+   "code": "hegp1",
+   "book": "Ganita Prakash Part I",
+   "book_status": "current",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/hegp101.pdf",
+   "sha256": "5bff054e99d47c7ef525a5a038f8d7304c7342e7b396752839d832fe431c8b7d",
+   "bytes": 2253242,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "hegp102.pdf": {
+   "class": 8,
+   "subject": "maths",
+   "code": "hegp1",
+   "book": "Ganita Prakash Part I",
+   "book_status": "current",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/hegp102.pdf",
+   "sha256": "400d905fd0cc06dfa66c13947b243a2f102086f91cef8dbb8cf2ac4352647fdc",
+   "bytes": 5533884,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "hegp103.pdf": {
+   "class": 8,
+   "subject": "maths",
+   "code": "hegp1",
+   "book": "Ganita Prakash Part I",
+   "book_status": "current",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/hegp103.pdf",
+   "sha256": "a7ff2708e1a325cd2883b551bfa080116b76a6828be2d0748f436d8c6b2f7e31",
+   "bytes": 7088188,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "hegp104.pdf": {
+   "class": 8,
+   "subject": "maths",
+   "code": "hegp1",
+   "book": "Ganita Prakash Part I",
+   "book_status": "current",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/hegp104.pdf",
+   "sha256": "6e5cc17aad981c1cfd2d494cdbe646a232c66d7e33e3fc9c41795b3eecd9773b",
+   "bytes": 2260046,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "hegp105.pdf": {
+   "class": 8,
+   "subject": "maths",
+   "code": "hegp1",
+   "book": "Ganita Prakash Part I",
+   "book_status": "current",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/hegp105.pdf",
+   "sha256": "be42c7861c9dd363df01c5173635cf4a44de1b7ef98942c0f439a3e45e4a9714",
+   "bytes": 3266092,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "hegp106.pdf": {
+   "class": 8,
+   "subject": "maths",
+   "code": "hegp1",
+   "book": "Ganita Prakash Part I",
+   "book_status": "current",
+   "part": 6,
+   "url": "https://ncert.nic.in/textbook/pdf/hegp106.pdf",
+   "sha256": "e61e89b86b4a13a15b05ef419e140394b0604f243ae9d75e8dc1ff42cd0164a2",
+   "bytes": 2132751,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "hegp107.pdf": {
+   "class": 8,
+   "subject": "maths",
+   "code": "hegp1",
+   "book": "Ganita Prakash Part I",
+   "book_status": "current",
+   "part": 7,
+   "url": "https://ncert.nic.in/textbook/pdf/hegp107.pdf",
+   "sha256": "fa57f58fe2e00e2fda965ff731677b6c98ec2f7d15f7c493761d7e64c78e9655",
+   "bytes": 2537413,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "hegp1ps.pdf": {
+   "class": 8,
+   "subject": "maths",
+   "code": "hegp1",
+   "book": "Ganita Prakash Part I",
+   "book_status": "current",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/hegp1ps.pdf",
+   "sha256": "e08bdb82e719ba12a1b2482c94629a4f35df91852539b4413f2a26e9eaab3dfd",
+   "bytes": 2847866,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2026
+   }
+  },
+  "hegp201.pdf": {
+   "class": 8,
+   "subject": "maths",
+   "code": "hegp2",
+   "book": "Ganita Prakash Part II",
+   "book_status": "current",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/hegp201.pdf",
+   "sha256": "86cfb50d292280dd30b5d8a70f62b060fd8496fdb7975e32d4eecbbe8050af37",
+   "bytes": 9551589,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2025
+   }
+  },
+  "hegp202.pdf": {
+   "class": 8,
+   "subject": "maths",
+   "code": "hegp2",
+   "book": "Ganita Prakash Part II",
+   "book_status": "current",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/hegp202.pdf",
+   "sha256": "c4620bea2d56af50a6b759b34b6754863473c60a453548d0f791db7e1e9bfab6",
+   "bytes": 8217864,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2025
+   }
+  },
+  "hegp203.pdf": {
+   "class": 8,
+   "subject": "maths",
+   "code": "hegp2",
+   "book": "Ganita Prakash Part II",
+   "book_status": "current",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/hegp203.pdf",
+   "sha256": "e863bec516556be8cfaa2c77d5f2ff5f6d0de03bae6f67908310d2563e2ebddc",
+   "bytes": 3752993,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2025
+   }
+  },
+  "hegp204.pdf": {
+   "class": 8,
+   "subject": "maths",
+   "code": "hegp2",
+   "book": "Ganita Prakash Part II",
+   "book_status": "current",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/hegp204.pdf",
+   "sha256": "7ce5eee54576d367c51d59aea1985a55d8e0eba74434265a76d064b3b54214ef",
+   "bytes": 12320504,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2025
+   }
+  },
+  "hegp205.pdf": {
+   "class": 8,
+   "subject": "maths",
+   "code": "hegp2",
+   "book": "Ganita Prakash Part II",
+   "book_status": "current",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/hegp205.pdf",
+   "sha256": "73a3818f47e42d5415cc4df82c21b4ade71ebaaea58238f329ce7d94ae451653",
+   "bytes": 11519953,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2025
+   }
+  },
+  "hegp206.pdf": {
+   "class": 8,
+   "subject": "maths",
+   "code": "hegp2",
+   "book": "Ganita Prakash Part II",
+   "book_status": "current",
+   "part": 6,
+   "url": "https://ncert.nic.in/textbook/pdf/hegp206.pdf",
+   "sha256": "24d0580fb1b50295626bdb9130654b9f8a7ae6e879eeccaa7f7fd8b8b6e80a5b",
+   "bytes": 5378116,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2025
+   }
+  },
+  "hegp207.pdf": {
+   "class": 8,
+   "subject": "maths",
+   "code": "hegp2",
+   "book": "Ganita Prakash Part II",
+   "book_status": "current",
+   "part": 7,
+   "url": "https://ncert.nic.in/textbook/pdf/hegp207.pdf",
+   "sha256": "a525f2c348fc53cf899189210da1b2a3a0c93e21310ad853bddf3df528e33a24",
+   "bytes": 3912355,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2025
+   }
+  },
+  "hegp2ps.pdf": {
+   "class": 8,
+   "subject": "maths",
+   "code": "hegp2",
+   "book": "Ganita Prakash Part II",
+   "book_status": "current",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/hegp2ps.pdf",
+   "sha256": "c5f4d86252edb391401831f279ab5f2065ecb2f2d0631607aa4044e5a0d74cc8",
+   "bytes": 5503192,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2025,
+    "latest_print": 2025
+   }
+  },
+  "hemh101.pdf": {
+   "class": 8,
+   "subject": "maths",
+   "code": "hemh1",
+   "book": "Mathematics",
+   "book_status": "previous",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/hemh101.pdf",
+   "sha256": "5b0a59778a646d528a18b3bb8fd212c1b9e097b9e79e29d24157493bddd60d98",
+   "bytes": 1354555,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2008,
+    "latest_print": 2024
+   }
+  },
+  "hemh102.pdf": {
+   "class": 8,
+   "subject": "maths",
+   "code": "hemh1",
+   "book": "Mathematics",
+   "book_status": "previous",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/hemh102.pdf",
+   "sha256": "9fbc7fb1dd20fa5db801e1746b4d8cdba952a0b3540998c4949e4028e618ced1",
+   "bytes": 570667,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2008,
+    "latest_print": 2024
+   }
+  },
+  "hemh103.pdf": {
+   "class": 8,
+   "subject": "maths",
+   "code": "hemh1",
+   "book": "Mathematics",
+   "book_status": "previous",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/hemh103.pdf",
+   "sha256": "555982f898add6cd2ab3b10a661a9e3ab429c855621c7e12eac99a9b404ec9b6",
+   "bytes": 1465358,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2008,
+    "latest_print": 2024
+   }
+  },
+  "hemh104.pdf": {
+   "class": 8,
+   "subject": "maths",
+   "code": "hemh1",
+   "book": "Mathematics",
+   "book_status": "previous",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/hemh104.pdf",
+   "sha256": "4ce2b47521628339b6b5f30d2610f3fedafadeb03d7777e067d35ebaa319f0e3",
+   "bytes": 1970362,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2008,
+    "latest_print": 2024
+   }
+  },
+  "hemh105.pdf": {
+   "class": 8,
+   "subject": "maths",
+   "code": "hemh1",
+   "book": "Mathematics",
+   "book_status": "previous",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/hemh105.pdf",
+   "sha256": "06f46510baa665b723c2978567bbe572d4a0bd944421aa6a85b90ceefc05a1d5",
+   "bytes": 1704796,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2008,
+    "latest_print": 2024
+   }
+  },
+  "hemh106.pdf": {
+   "class": 8,
+   "subject": "maths",
+   "code": "hemh1",
+   "book": "Mathematics",
+   "book_status": "previous",
+   "part": 6,
+   "url": "https://ncert.nic.in/textbook/pdf/hemh106.pdf",
+   "sha256": "d5bc9c2733e90e186285bd5667e5a2477efca9b9c46082c7987873e90ef3a1e8",
+   "bytes": 712155,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2008,
+    "latest_print": 2024
+   }
+  },
+  "hemh107.pdf": {
+   "class": 8,
+   "subject": "maths",
+   "code": "hemh1",
+   "book": "Mathematics",
+   "book_status": "previous",
+   "part": 7,
+   "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf",
+   "sha256": "c50b76f470ee6b4bf6e269d189ebd659d73525ecf9bd62f7aebcf56e038604f5",
+   "bytes": 1632177,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2008,
+    "latest_print": 2024
+   }
+  },
+  "hemh108.pdf": {
+   "class": 8,
+   "subject": "maths",
+   "code": "hemh1",
+   "book": "Mathematics",
+   "book_status": "previous",
+   "part": 8,
+   "url": "https://ncert.nic.in/textbook/pdf/hemh108.pdf",
+   "sha256": "a4b5982de85f9a97ab9f6a7e75bfd9fbe483ad8e639331b455a239bb8ad4e0a8",
+   "bytes": 972720,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2008,
+    "latest_print": 2024
+   }
+  },
+  "hemh109.pdf": {
+   "class": 8,
+   "subject": "maths",
+   "code": "hemh1",
+   "book": "Mathematics",
+   "book_status": "previous",
+   "part": 9,
+   "url": "https://ncert.nic.in/textbook/pdf/hemh109.pdf",
+   "sha256": "84c976677bd56938870dbe88bf3dd291e84959d1ff466983855deaafb1b69c24",
+   "bytes": 2147993,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2008,
+    "latest_print": 2024
+   }
+  },
+  "hemh110.pdf": {
+   "class": 8,
+   "subject": "maths",
+   "code": "hemh1",
+   "book": "Mathematics",
+   "book_status": "previous",
+   "part": 10,
+   "url": "https://ncert.nic.in/textbook/pdf/hemh110.pdf",
+   "sha256": "3ba5f78f8c63b3303020664974e7943388ed0a21457b1466b33a0251bb175f8d",
+   "bytes": 826731,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2008,
+    "latest_print": 2024
+   }
+  },
+  "hemh111.pdf": {
+   "class": 8,
+   "subject": "maths",
+   "code": "hemh1",
+   "book": "Mathematics",
+   "book_status": "previous",
+   "part": 11,
+   "url": "https://ncert.nic.in/textbook/pdf/hemh111.pdf",
+   "sha256": "d839f2e947d9c85b47bb0146ec676a19a7f7d1296d1238b2343283a259fdc272",
+   "bytes": 1970372,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2008,
+    "latest_print": 2024
+   }
+  },
+  "hemh112.pdf": {
+   "class": 8,
+   "subject": "maths",
+   "code": "hemh1",
+   "book": "Mathematics",
+   "book_status": "previous",
+   "part": 12,
+   "url": "https://ncert.nic.in/textbook/pdf/hemh112.pdf",
+   "sha256": "610301e4275a4cc60603c581ff3e9f4bd260af6e6245e860649e7b6043a54186",
+   "bytes": 996975,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2008,
+    "latest_print": 2024
+   }
+  },
+  "hemh113.pdf": {
+   "class": 8,
+   "subject": "maths",
+   "code": "hemh1",
+   "book": "Mathematics",
+   "book_status": "previous",
+   "part": 13,
+   "url": "https://ncert.nic.in/textbook/pdf/hemh113.pdf",
+   "sha256": "dc34a28b227969b3e5d900fb8e414ac2575fc6a70a551ffccc8c723d697c3e3a",
+   "bytes": 1460255,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2008,
+    "latest_print": 2024
+   }
+  },
+  "hemh1ps.pdf": {
+   "class": 8,
+   "subject": "maths",
+   "code": "hemh1",
+   "book": "Mathematics",
+   "book_status": "previous",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/hemh1ps.pdf",
+   "sha256": "dcc244ed3e1237e20648ec9367939772012155925592be628e238af99b1a8fc4",
+   "bytes": 1037621,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2008,
+    "latest_print": 2024
+   }
+  },
+  "hesc101.pdf": {
+   "class": 8,
+   "subject": "science",
+   "code": "hesc1",
+   "book": "Science",
+   "book_status": "previous",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/hesc101.pdf",
+   "sha256": "0640c479963c8fb3e60eb03132e5cbbffd7dbd80ec83bb45dfd76d24eb442e64",
+   "bytes": 2371131,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2008,
+    "latest_print": 2024
+   }
+  },
+  "hesc102.pdf": {
+   "class": 8,
+   "subject": "science",
+   "code": "hesc1",
+   "book": "Science",
+   "book_status": "previous",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/hesc102.pdf",
+   "sha256": "9ed99dd59080f8a94a2c092b78809537247a819c20c3051deca5dc09499850dc",
+   "bytes": 2034357,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2008,
+    "latest_print": 2024
+   }
+  },
+  "hesc103.pdf": {
+   "class": 8,
+   "subject": "science",
+   "code": "hesc1",
+   "book": "Science",
+   "book_status": "previous",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/hesc103.pdf",
+   "sha256": "0b2ed5cca40343287a51dfc177aeb0bb0a0c5732f852970a8752ee6a8ca8f134",
+   "bytes": 777760,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2008,
+    "latest_print": 2024
+   }
+  },
+  "hesc104.pdf": {
+   "class": 8,
+   "subject": "science",
+   "code": "hesc1",
+   "book": "Science",
+   "book_status": "previous",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/hesc104.pdf",
+   "sha256": "d39c7be4c078f48b970f810af99d37c22e02b03fec4e6219752e38f2cea3f81f",
+   "bytes": 1260194,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2008,
+    "latest_print": 2024
+   }
+  },
+  "hesc105.pdf": {
+   "class": 8,
+   "subject": "science",
+   "code": "hesc1",
+   "book": "Science",
+   "book_status": "previous",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/hesc105.pdf",
+   "sha256": "19c3ef27e39a7db8f07ab7fd8f193a4d3bd3b6d45434badcc3b66eec4426f51e",
+   "bytes": 1524696,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2008,
+    "latest_print": 2024
+   }
+  },
+  "hesc106.pdf": {
+   "class": 8,
+   "subject": "science",
+   "code": "hesc1",
+   "book": "Science",
+   "book_status": "previous",
+   "part": 6,
+   "url": "https://ncert.nic.in/textbook/pdf/hesc106.pdf",
+   "sha256": "3b72321468f309ebe8e84ed449bc9bf8833ff2693f4892fcc23190117e0182b7",
+   "bytes": 1244889,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2008,
+    "latest_print": 2024
+   }
+  },
+  "hesc107.pdf": {
+   "class": 8,
+   "subject": "science",
+   "code": "hesc1",
+   "book": "Science",
+   "book_status": "previous",
+   "part": 7,
+   "url": "https://ncert.nic.in/textbook/pdf/hesc107.pdf",
+   "sha256": "cc9a4fdd497105a7e49d28aeb08d77179c8527e2a0817273374a2a328eaac39e",
+   "bytes": 1277037,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2008,
+    "latest_print": 2024
+   }
+  },
+  "hesc108.pdf": {
+   "class": 8,
+   "subject": "science",
+   "code": "hesc1",
+   "book": "Science",
+   "book_status": "previous",
+   "part": 8,
+   "url": "https://ncert.nic.in/textbook/pdf/hesc108.pdf",
+   "sha256": "5f90703bdf4a20e45567489035646b1883c38e6e15a8040c53832c636b0457d0",
+   "bytes": 1868278,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2008,
+    "latest_print": 2024
+   }
+  },
+  "hesc109.pdf": {
+   "class": 8,
+   "subject": "science",
+   "code": "hesc1",
+   "book": "Science",
+   "book_status": "previous",
+   "part": 9,
+   "url": "https://ncert.nic.in/textbook/pdf/hesc109.pdf",
+   "sha256": "7fcf2afca1e4c181fbfdb5dee3ac9d3c7020c1cfb8e5ee42a5fef878cf82a20f",
+   "bytes": 1287796,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2008,
+    "latest_print": 2024
+   }
+  },
+  "hesc110.pdf": {
+   "class": 8,
+   "subject": "science",
+   "code": "hesc1",
+   "book": "Science",
+   "book_status": "previous",
+   "part": 10,
+   "url": "https://ncert.nic.in/textbook/pdf/hesc110.pdf",
+   "sha256": "67d164b95714d7d6f3737796c345f7c47abfe0fa5739ea276e40a6c05647daff",
+   "bytes": 1737412,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2008,
+    "latest_print": 2024
+   }
+  },
+  "hesc111.pdf": {
+   "class": 8,
+   "subject": "science",
+   "code": "hesc1",
+   "book": "Science",
+   "book_status": "previous",
+   "part": 11,
+   "url": "https://ncert.nic.in/textbook/pdf/hesc111.pdf",
+   "sha256": "6565e0f88fa371b9b4ccbdaf7c99280935357f5a854f0ba73e9ddbaa3e845251",
+   "bytes": 2147564,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2008,
+    "latest_print": 2024
+   }
+  },
+  "hesc112.pdf": {
+   "class": 8,
+   "subject": "science",
+   "code": "hesc1",
+   "book": "Science",
+   "book_status": "previous",
+   "part": 12,
+   "url": "https://ncert.nic.in/textbook/pdf/hesc112.pdf",
+   "sha256": "e505885f9d40b41c76aa41ccaee7d08524bcef2977fac5200238e02050118f4d",
+   "bytes": 1524291,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2008,
+    "latest_print": 2024
+   }
+  },
+  "hesc113.pdf": {
+   "class": 8,
+   "subject": "science",
+   "code": "hesc1",
+   "book": "Science",
+   "book_status": "previous",
+   "part": 13,
+   "url": "https://ncert.nic.in/textbook/pdf/hesc113.pdf",
+   "sha256": "2834f664306768c3092d0e3962b00214b6c32597ec7a7a1fda0e0e9f478011f8",
+   "bytes": 1587133,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2008,
+    "latest_print": 2024
+   }
+  },
+  "hesc1ps.pdf": {
+   "class": 8,
+   "subject": "science",
+   "code": "hesc1",
+   "book": "Science",
+   "book_status": "previous",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/hesc1ps.pdf",
+   "sha256": "7e808b4448eeb5ad22cb723996343adfc59d2367f67ae43e4ce707124f83e155",
+   "bytes": 1354269,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2008,
+    "latest_print": 2024
+   }
+  },
+  "iemh101.pdf": {
+   "class": 9,
+   "subject": "maths",
+   "code": "iemh1",
+   "book": "Ganita Manjari Part I",
+   "book_status": "current",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/iemh101.pdf",
+   "sha256": "bd5267d4f51e3ef2c091d3dfe70feffa717e5c2ca3fa010aef0f5bb36e8801e7",
+   "bytes": 1497655,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2026,
+    "latest_print": 2026
+   }
+  },
+  "iemh102.pdf": {
+   "class": 9,
+   "subject": "maths",
+   "code": "iemh1",
+   "book": "Ganita Manjari Part I",
+   "book_status": "current",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/iemh102.pdf",
+   "sha256": "dbc30792858fa1858d248e4802977cb794b537c1a49f166e2777ea37baf57b02",
+   "bytes": 2875060,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2026,
+    "latest_print": 2026
+   }
+  },
+  "iemh103.pdf": {
+   "class": 9,
+   "subject": "maths",
+   "code": "iemh1",
+   "book": "Ganita Manjari Part I",
+   "book_status": "current",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/iemh103.pdf",
+   "sha256": "f1b291650c2139f101ef623f124aa7bc4ed654771c9c557334089f08acc697a9",
+   "bytes": 2489935,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2026,
+    "latest_print": 2026
+   }
+  },
+  "iemh104.pdf": {
+   "class": 9,
+   "subject": "maths",
+   "code": "iemh1",
+   "book": "Ganita Manjari Part I",
+   "book_status": "current",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/iemh104.pdf",
+   "sha256": "c18321e78f4da53ccc2e587a143597678ce0e48f0d7bd31d3a8794684ac1d70e",
+   "bytes": 2254660,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2026,
+    "latest_print": 2026
+   }
+  },
+  "iemh105.pdf": {
+   "class": 9,
+   "subject": "maths",
+   "code": "iemh1",
+   "book": "Ganita Manjari Part I",
+   "book_status": "current",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/iemh105.pdf",
+   "sha256": "f35918e40c5d5ca72b1a9499081ab65a46bddbb625d0188a4597fdca9db71393",
+   "bytes": 2191396,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2026,
+    "latest_print": 2026
+   }
+  },
+  "iemh106.pdf": {
+   "class": 9,
+   "subject": "maths",
+   "code": "iemh1",
+   "book": "Ganita Manjari Part I",
+   "book_status": "current",
+   "part": 6,
+   "url": "https://ncert.nic.in/textbook/pdf/iemh106.pdf",
+   "sha256": "82afd11834306e742e8c33c8f2b6cb85f346372675e76bec906a857175503a54",
+   "bytes": 3325755,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2026,
+    "latest_print": 2026
+   }
+  },
+  "iemh107.pdf": {
+   "class": 9,
+   "subject": "maths",
+   "code": "iemh1",
+   "book": "Ganita Manjari Part I",
+   "book_status": "current",
+   "part": 7,
+   "url": "https://ncert.nic.in/textbook/pdf/iemh107.pdf",
+   "sha256": "1093d94c576a695b1fbc6c04d7e2b98001d67340b54ec5ca5c993df4b5698444",
+   "bytes": 1799139,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2026,
+    "latest_print": 2026
+   }
+  },
+  "iemh108.pdf": {
+   "class": 9,
+   "subject": "maths",
+   "code": "iemh1",
+   "book": "Ganita Manjari Part I",
+   "book_status": "current",
+   "part": 8,
+   "url": "https://ncert.nic.in/textbook/pdf/iemh108.pdf",
+   "sha256": "71fa97928a2aeff91b97f5ac3bc9b8efea2a31b186dffcc9a62029932b355d92",
+   "bytes": 2726466,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2026,
+    "latest_print": 2026
+   }
+  },
+  "iemh1ps.pdf": {
+   "class": 9,
+   "subject": "maths",
+   "code": "iemh1",
+   "book": "Ganita Manjari Part I",
+   "book_status": "current",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/iemh1ps.pdf",
+   "sha256": "e2e2f01f4ccba8fd5d9dbe7a48af89d882e3518e4e889ca139805b76cf43aca9",
+   "bytes": 2787821,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2026,
+    "latest_print": 2026
+   }
+  },
+  "iemh201.pdf": {
+   "class": 9,
+   "subject": "maths",
+   "code": "iemh2",
+   "book": "Ganita Manjari Part II",
+   "book_status": "current",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/iemh201.pdf",
+   "sha256": "116328c911a4b3c957bd3e55ea44a2189fef69f7f0ceebe51142f02ad2ac8763",
+   "bytes": 897066,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2026,
+    "latest_print": 2026
+   }
+  },
+  "iemh202.pdf": {
+   "class": 9,
+   "subject": "maths",
+   "code": "iemh2",
+   "book": "Ganita Manjari Part II",
+   "book_status": "current",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/iemh202.pdf",
+   "sha256": "4a397aad93ec14d38eb881605f5d2d9b9a97d400af3e0ebc14f60370ce84d23f",
+   "bytes": 2491590,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2026,
+    "latest_print": 2026
+   }
+  },
+  "iemh203.pdf": {
+   "class": 9,
+   "subject": "maths",
+   "code": "iemh2",
+   "book": "Ganita Manjari Part II",
+   "book_status": "current",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/iemh203.pdf",
+   "sha256": "9944d312bad23619e5c7d2a1b19cfb9bc1cba91b870073a4b4d2c9f7fbe010c5",
+   "bytes": 1596404,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2026,
+    "latest_print": 2026
+   }
+  },
+  "iemh204.pdf": {
+   "class": 9,
+   "subject": "maths",
+   "code": "iemh2",
+   "book": "Ganita Manjari Part II",
+   "book_status": "current",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/iemh204.pdf",
+   "sha256": "399b08028cb51d253acd2b9942de49a418fbd159bf330de758603426a24d8fb2",
+   "bytes": 3617750,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2026,
+    "latest_print": 2026
+   }
+  },
+  "iemh205.pdf": {
+   "class": 9,
+   "subject": "maths",
+   "code": "iemh2",
+   "book": "Ganita Manjari Part II",
+   "book_status": "current",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/iemh205.pdf",
+   "sha256": "239eebbe7a7cee9b8c19ac466c2d9d4616c52d31c381737637a7055b502abb44",
+   "bytes": 3193269,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2026,
+    "latest_print": 2026
+   }
+  },
+  "iemh206.pdf": {
+   "class": 9,
+   "subject": "maths",
+   "code": "iemh2",
+   "book": "Ganita Manjari Part II",
+   "book_status": "current",
+   "part": 6,
+   "url": "https://ncert.nic.in/textbook/pdf/iemh206.pdf",
+   "sha256": "87bbf662953c453ba91b65b1d6b6fde52a74a552eaba183f0cc2deabd4d9955c",
+   "bytes": 3717036,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2026,
+    "latest_print": 2026
+   }
+  },
+  "iemh2ps.pdf": {
+   "class": 9,
+   "subject": "maths",
+   "code": "iemh2",
+   "book": "Ganita Manjari Part II",
+   "book_status": "current",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/iemh2ps.pdf",
+   "sha256": "fe0eaaef40dd6fb53bffa99b361700a7e8f9faaef3d9ccd7f1870b98f56e6f9e",
+   "bytes": 3136735,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2026,
+    "latest_print": 2026
+   }
+  },
+  "iesc101.pdf": {
+   "class": 9,
+   "subject": "science",
+   "code": "iesc1",
+   "book": "Exploration",
+   "book_status": "current",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/iesc101.pdf",
+   "sha256": "dc82ff62186838191296abe19bfef785749ca11f9a7f58d06357043a82702e44",
+   "bytes": 3601705,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2026,
+    "latest_print": 2026
+   }
+  },
+  "iesc102.pdf": {
+   "class": 9,
+   "subject": "science",
+   "code": "iesc1",
+   "book": "Exploration",
+   "book_status": "current",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/iesc102.pdf",
+   "sha256": "f50bf0b4d8a7fb0c7b9adffd335acd0d29d807336c0e011cce0ce898aac22a5c",
+   "bytes": 11024748,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2026,
+    "latest_print": 2026
+   }
+  },
+  "iesc103.pdf": {
+   "class": 9,
+   "subject": "science",
+   "code": "iesc1",
+   "book": "Exploration",
+   "book_status": "current",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/iesc103.pdf",
+   "sha256": "a0d1f9b22e6bf084e6ce89d98fa60ec92b956a6f26f3cfdfe2354003d04192fe",
+   "bytes": 13793111,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2026,
+    "latest_print": 2026
+   }
+  },
+  "iesc104.pdf": {
+   "class": 9,
+   "subject": "science",
+   "code": "iesc1",
+   "book": "Exploration",
+   "book_status": "current",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/iesc104.pdf",
+   "sha256": "9a9299f272e2e760b7b58e4ecbf697fd65e51ab0fe181d55c0aff8ce4d19e8a4",
+   "bytes": 7393239,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2026,
+    "latest_print": 2026
+   }
+  },
+  "iesc105.pdf": {
+   "class": 9,
+   "subject": "science",
+   "code": "iesc1",
+   "book": "Exploration",
+   "book_status": "current",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/iesc105.pdf",
+   "sha256": "aad4f4a0a9bcfd429f95454daebaba1ecd10c3e73ce2595250120af60b74b396",
+   "bytes": 11737442,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2026,
+    "latest_print": 2026
+   }
+  },
+  "iesc106.pdf": {
+   "class": 9,
+   "subject": "science",
+   "code": "iesc1",
+   "book": "Exploration",
+   "book_status": "current",
+   "part": 6,
+   "url": "https://ncert.nic.in/textbook/pdf/iesc106.pdf",
+   "sha256": "29b329c7508ffa12ef5114ebe0c9f5602414981aacb7075de37a7869c12351b9",
+   "bytes": 7413450,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2026,
+    "latest_print": 2026
+   }
+  },
+  "iesc107.pdf": {
+   "class": 9,
+   "subject": "science",
+   "code": "iesc1",
+   "book": "Exploration",
+   "book_status": "current",
+   "part": 7,
+   "url": "https://ncert.nic.in/textbook/pdf/iesc107.pdf",
+   "sha256": "90171eb6b71ddb64de9fc33bbd813dc483a7a284d0a063134edb14ea3567bf38",
+   "bytes": 7711075,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2026,
+    "latest_print": 2026
+   }
+  },
+  "iesc108.pdf": {
+   "class": 9,
+   "subject": "science",
+   "code": "iesc1",
+   "book": "Exploration",
+   "book_status": "current",
+   "part": 8,
+   "url": "https://ncert.nic.in/textbook/pdf/iesc108.pdf",
+   "sha256": "b400e01b4d4f045c97c2bfee4508cc1dd1d1f43fa455dc0758e6f21b42d10124",
+   "bytes": 5780286,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2026,
+    "latest_print": 2026
+   }
+  },
+  "iesc109.pdf": {
+   "class": 9,
+   "subject": "science",
+   "code": "iesc1",
+   "book": "Exploration",
+   "book_status": "current",
+   "part": 9,
+   "url": "https://ncert.nic.in/textbook/pdf/iesc109.pdf",
+   "sha256": "d588c71178ea87439e9bce3234dadde876c9b54b71587cf4b1b367860c289d57",
+   "bytes": 6766201,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2026,
+    "latest_print": 2026
+   }
+  },
+  "iesc110.pdf": {
+   "class": 9,
+   "subject": "science",
+   "code": "iesc1",
+   "book": "Exploration",
+   "book_status": "current",
+   "part": 10,
+   "url": "https://ncert.nic.in/textbook/pdf/iesc110.pdf",
+   "sha256": "0ac97e4f2c0a983147f3d5a4e34df5f776f26de88fa8f4ec4e4eda2272e5f49e",
+   "bytes": 14325226,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2026,
+    "latest_print": 2026
+   }
+  },
+  "iesc111.pdf": {
+   "class": 9,
+   "subject": "science",
+   "code": "iesc1",
+   "book": "Exploration",
+   "book_status": "current",
+   "part": 11,
+   "url": "https://ncert.nic.in/textbook/pdf/iesc111.pdf",
+   "sha256": "e00c130dbb0b415c435ffc1be89da297057c4a5a5b01d04c4773440d7ca1748d",
+   "bytes": 10808712,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2026,
+    "latest_print": 2026
+   }
+  },
+  "iesc112.pdf": {
+   "class": 9,
+   "subject": "science",
+   "code": "iesc1",
+   "book": "Exploration",
+   "book_status": "current",
+   "part": 12,
+   "url": "https://ncert.nic.in/textbook/pdf/iesc112.pdf",
+   "sha256": "c3cfe38c7345eb1a9062a9f4d79b236a51b15eba07fb42005e9f4b427402120a",
+   "bytes": 15495811,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2026,
+    "latest_print": 2026
+   }
+  },
+  "iesc113.pdf": {
+   "class": 9,
+   "subject": "science",
+   "code": "iesc1",
+   "book": "Exploration",
+   "book_status": "current",
+   "part": 13,
+   "url": "https://ncert.nic.in/textbook/pdf/iesc113.pdf",
+   "sha256": "c690fbd95e16f6e82f386f8e543114ee61954a829d2e58476850d6f5fb067723",
+   "bytes": 15306165,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2026,
+    "latest_print": 2026
+   }
+  },
+  "iesc1ps.pdf": {
+   "class": 9,
+   "subject": "science",
+   "code": "iesc1",
+   "book": "Exploration",
+   "book_status": "current",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/iesc1ps.pdf",
+   "sha256": "6dfb484cc05eeea3886bd4db603b81e19c6b5e146d4a77a9a60a55cf12b2cdee",
+   "bytes": 9506968,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2026,
+    "latest_print": 2026
+   }
+  },
+  "jemh101.pdf": {
+   "class": 10,
+   "subject": "maths",
+   "code": "jemh1",
+   "book": "Mathematics",
+   "book_status": "current",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/jemh101.pdf",
+   "sha256": "bd6466e8e7d437af89d7e640ff8381e68b57f91bf56cd4ce345ca031091d748f",
+   "bytes": 1534149,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2025
+   }
+  },
+  "jemh102.pdf": {
+   "class": 10,
+   "subject": "maths",
+   "code": "jemh1",
+   "book": "Mathematics",
+   "book_status": "current",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/jemh102.pdf",
+   "sha256": "f040ca888111fc005d6c1ed4153bbaddaeb3d001272b7a952e2421bb3190250d",
+   "bytes": 1686285,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2025
+   }
+  },
+  "jemh103.pdf": {
+   "class": 10,
+   "subject": "maths",
+   "code": "jemh1",
+   "book": "Mathematics",
+   "book_status": "current",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/jemh103.pdf",
+   "sha256": "d04ef69d830a97243be9bd1cab0aa82399056f0f4a621bb71bbe97ecd1dfa147",
+   "bytes": 2084232,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2025
+   }
+  },
+  "jemh104.pdf": {
+   "class": 10,
+   "subject": "maths",
+   "code": "jemh1",
+   "book": "Mathematics",
+   "book_status": "current",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/jemh104.pdf",
+   "sha256": "9aca4b28ad57ae78a5e69ce67d19344c44b1390c5b8afd13db83b46ad54e8e9d",
+   "bytes": 1499207,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2025
+   }
+  },
+  "jemh105.pdf": {
+   "class": 10,
+   "subject": "maths",
+   "code": "jemh1",
+   "book": "Mathematics",
+   "book_status": "current",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/jemh105.pdf",
+   "sha256": "1367857e5cd3206b1862655d17bf31778e6af768821d8dfc8c71d3ea0e19274c",
+   "bytes": 2357823,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2025
+   }
+  },
+  "jemh106.pdf": {
+   "class": 10,
+   "subject": "maths",
+   "code": "jemh1",
+   "book": "Mathematics",
+   "book_status": "current",
+   "part": 6,
+   "url": "https://ncert.nic.in/textbook/pdf/jemh106.pdf",
+   "sha256": "028a1243ccd005e952fca0f9c498be86cd526b74deb0bc6cd5147e15eef12f58",
+   "bytes": 2799087,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2025
+   }
+  },
+  "jemh107.pdf": {
+   "class": 10,
+   "subject": "maths",
+   "code": "jemh1",
+   "book": "Mathematics",
+   "book_status": "current",
+   "part": 7,
+   "url": "https://ncert.nic.in/textbook/pdf/jemh107.pdf",
+   "sha256": "ca7a4c2071221ddad13eca8c3bf2deba6be2f21b2a47b07f10443131bad53f04",
+   "bytes": 2152902,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2025
+   }
+  },
+  "jemh108.pdf": {
+   "class": 10,
+   "subject": "maths",
+   "code": "jemh1",
+   "book": "Mathematics",
+   "book_status": "current",
+   "part": 8,
+   "url": "https://ncert.nic.in/textbook/pdf/jemh108.pdf",
+   "sha256": "5a4033fd2ab3fbb245f783a3e2c24fb5c31a00ae7fa7b9a7212633d11e06d2ac",
+   "bytes": 2230227,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2025
+   }
+  },
+  "jemh109.pdf": {
+   "class": 10,
+   "subject": "maths",
+   "code": "jemh1",
+   "book": "Mathematics",
+   "book_status": "current",
+   "part": 9,
+   "url": "https://ncert.nic.in/textbook/pdf/jemh109.pdf",
+   "sha256": "89c6c125039bfb8c7708b6bc5a27321021de629d4a1608f7f94812a96698f63f",
+   "bytes": 1838085,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2025
+   }
+  },
+  "jemh110.pdf": {
+   "class": 10,
+   "subject": "maths",
+   "code": "jemh1",
+   "book": "Mathematics",
+   "book_status": "current",
+   "part": 10,
+   "url": "https://ncert.nic.in/textbook/pdf/jemh110.pdf",
+   "sha256": "aef0ee7e58d4ec4dc043e943843da7981b4b782483b7b8b8bcdd08657bad1ae3",
+   "bytes": 1366412,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2025
+   }
+  },
+  "jemh111.pdf": {
+   "class": 10,
+   "subject": "maths",
+   "code": "jemh1",
+   "book": "Mathematics",
+   "book_status": "current",
+   "part": 11,
+   "url": "https://ncert.nic.in/textbook/pdf/jemh111.pdf",
+   "sha256": "1c73d7750139b63e98acf3682a7cae1a9bd163ed40d8e90e2199ab72e99c73b1",
+   "bytes": 1310079,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2025
+   }
+  },
+  "jemh112.pdf": {
+   "class": 10,
+   "subject": "maths",
+   "code": "jemh1",
+   "book": "Mathematics",
+   "book_status": "current",
+   "part": 12,
+   "url": "https://ncert.nic.in/textbook/pdf/jemh112.pdf",
+   "sha256": "5108400be07a99d6df322df607b90d51ba841f8a060276d05f9e75accc2b8be9",
+   "bytes": 1620005,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2025
+   }
+  },
+  "jemh113.pdf": {
+   "class": 10,
+   "subject": "maths",
+   "code": "jemh1",
+   "book": "Mathematics",
+   "book_status": "current",
+   "part": 13,
+   "url": "https://ncert.nic.in/textbook/pdf/jemh113.pdf",
+   "sha256": "18815e1f62dfd05048e7539a2444007409b3d20b6dc62a57f69702f236511929",
+   "bytes": 2803743,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2025
+   }
+  },
+  "jemh114.pdf": {
+   "class": 10,
+   "subject": "maths",
+   "code": "jemh1",
+   "book": "Mathematics",
+   "book_status": "current",
+   "part": 14,
+   "url": "https://ncert.nic.in/textbook/pdf/jemh114.pdf",
+   "sha256": "d5f516dc7109fe926ae7388aac3f4b87a776e41098fc517baec0eec000528d11",
+   "bytes": 1847788,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2025
+   }
+  },
+  "jemh1ps.pdf": {
+   "class": 10,
+   "subject": "maths",
+   "code": "jemh1",
+   "book": "Mathematics",
+   "book_status": "current",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/jemh1ps.pdf",
+   "sha256": "62867d1b27b42e110948ee1301446a15e89ed386e04bb5b29dc6e301fa679f94",
+   "bytes": 1969484,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2025
+   }
+  },
+  "jesc101.pdf": {
+   "class": 10,
+   "subject": "science",
+   "code": "jesc1",
+   "book": "Science",
+   "book_status": "current",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf",
+   "sha256": "9d58fa614b2d1064f4ef13423eaf85155b0efc5e74bdf3e8c5e6f15f1b742d36",
+   "bytes": 4161216,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "jesc102.pdf": {
+   "class": 10,
+   "subject": "science",
+   "code": "jesc1",
+   "book": "Science",
+   "book_status": "current",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/jesc102.pdf",
+   "sha256": "8ce001e9cd1ab5f842064d1f332d4a64e010c37d5e5e29664bacd9da526f7340",
+   "bytes": 3958510,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "jesc103.pdf": {
+   "class": 10,
+   "subject": "science",
+   "code": "jesc1",
+   "book": "Science",
+   "book_status": "current",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/jesc103.pdf",
+   "sha256": "cda8ac2d0dfd62366bc8949b901df3f28128137b7e0971968f7568dccb715117",
+   "bytes": 2891263,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "jesc104.pdf": {
+   "class": 10,
+   "subject": "science",
+   "code": "jesc1",
+   "book": "Science",
+   "book_status": "current",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/jesc104.pdf",
+   "sha256": "efbb053ea8cedf29bc6891834613fdbcc17772e369f6b35405f3bb4701c41abe",
+   "bytes": 12420418,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "jesc105.pdf": {
+   "class": 10,
+   "subject": "science",
+   "code": "jesc1",
+   "book": "Science",
+   "book_status": "current",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/jesc105.pdf",
+   "sha256": "685ec7228afeb79d7bc9b989648e381e5eb4b5a6d290d6a13374489c9284054f",
+   "bytes": 9022079,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "jesc106.pdf": {
+   "class": 10,
+   "subject": "science",
+   "code": "jesc1",
+   "book": "Science",
+   "book_status": "current",
+   "part": 6,
+   "url": "https://ncert.nic.in/textbook/pdf/jesc106.pdf",
+   "sha256": "bf4ddfa158e117a71a32b2f19c8fcd87140ef325e8672faad5d4a599d36ea913",
+   "bytes": 2378288,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "jesc107.pdf": {
+   "class": 10,
+   "subject": "science",
+   "code": "jesc1",
+   "book": "Science",
+   "book_status": "current",
+   "part": 7,
+   "url": "https://ncert.nic.in/textbook/pdf/jesc107.pdf",
+   "sha256": "575cb5a50b488a46715e500d4cbeaf3b687bf01f9da7989c928d35f1a3a88ec0",
+   "bytes": 4057580,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "jesc108.pdf": {
+   "class": 10,
+   "subject": "science",
+   "code": "jesc1",
+   "book": "Science",
+   "book_status": "current",
+   "part": 8,
+   "url": "https://ncert.nic.in/textbook/pdf/jesc108.pdf",
+   "sha256": "b0357c0bcc860190c9d3dccc7c91ee31a65012442e795be5bc00cd9f621bff5b",
+   "bytes": 18120968,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "jesc109.pdf": {
+   "class": 10,
+   "subject": "science",
+   "code": "jesc1",
+   "book": "Science",
+   "book_status": "current",
+   "part": 9,
+   "url": "https://ncert.nic.in/textbook/pdf/jesc109.pdf",
+   "sha256": "a647d66cd9dd9e767c1fea57baac3a7aeaf9cb7461f87dc3f619e6fee8947497",
+   "bytes": 2745224,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "jesc110.pdf": {
+   "class": 10,
+   "subject": "science",
+   "code": "jesc1",
+   "book": "Science",
+   "book_status": "current",
+   "part": 10,
+   "url": "https://ncert.nic.in/textbook/pdf/jesc110.pdf",
+   "sha256": "c8ed49fa55eedeb9ee5d5fbfa6d02061adb94075e94a32ca9bd16f4caf67c423",
+   "bytes": 1725226,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "jesc111.pdf": {
+   "class": 10,
+   "subject": "science",
+   "code": "jesc1",
+   "book": "Science",
+   "book_status": "current",
+   "part": 11,
+   "url": "https://ncert.nic.in/textbook/pdf/jesc111.pdf",
+   "sha256": "640a680a24070d4add6d580d03d5377768ee5a6b4f89f9bfb66b350d457ab52f",
+   "bytes": 2595813,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "jesc112.pdf": {
+   "class": 10,
+   "subject": "science",
+   "code": "jesc1",
+   "book": "Science",
+   "book_status": "current",
+   "part": 12,
+   "url": "https://ncert.nic.in/textbook/pdf/jesc112.pdf",
+   "sha256": "ab82bae095324b3854eed3db8513d201e01477154df902b9dfc166be3dfd0a42",
+   "bytes": 2215684,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "jesc113.pdf": {
+   "class": 10,
+   "subject": "science",
+   "code": "jesc1",
+   "book": "Science",
+   "book_status": "current",
+   "part": 13,
+   "url": "https://ncert.nic.in/textbook/pdf/jesc113.pdf",
+   "sha256": "3f61f0574e60bb8fc41feb3cc13f818621d9c17a5d5f51634154a5de35918b2d",
+   "bytes": 4194929,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "jesc1ps.pdf": {
+   "class": 10,
+   "subject": "science",
+   "code": "jesc1",
+   "book": "Science",
+   "book_status": "current",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/jesc1ps.pdf",
+   "sha256": "cf2a2afb28bd01b4518dbd7e9517b8a9b4a85c989bf3a047cd96d1a8408fdcb0",
+   "bytes": 3429027,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "kech101.pdf": {
+   "class": 11,
+   "subject": "chemistry",
+   "code": "kech1",
+   "book": "Chemistry Part I",
+   "book_status": "current",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/kech101.pdf",
+   "sha256": "36404b6804adf41c7d02abcf23286ab6db698f5fca495dfe46a9027b83920045",
+   "bytes": 4007589,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "kech102.pdf": {
+   "class": 11,
+   "subject": "chemistry",
+   "code": "kech1",
+   "book": "Chemistry Part I",
+   "book_status": "current",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/kech102.pdf",
+   "sha256": "068596155f1fd5e4056aef3d4ca7d63d2e1b6618e9eebac4ab285fded1f1ed6e",
+   "bytes": 5484319,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "kech103.pdf": {
+   "class": 11,
+   "subject": "chemistry",
+   "code": "kech1",
+   "book": "Chemistry Part I",
+   "book_status": "current",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/kech103.pdf",
+   "sha256": "e01e686a520667030de33f2b2bfd93d825f9f107acd3a82a4b29404f4cb2f1e1",
+   "bytes": 3442597,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "kech104.pdf": {
+   "class": 11,
+   "subject": "chemistry",
+   "code": "kech1",
+   "book": "Chemistry Part I",
+   "book_status": "current",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/kech104.pdf",
+   "sha256": "4cf435255e6aa810c1e519420d6403cf552946948e3f27c40b5ed1a21d106992",
+   "bytes": 4543597,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "kech105.pdf": {
+   "class": 11,
+   "subject": "chemistry",
+   "code": "kech1",
+   "book": "Chemistry Part I",
+   "book_status": "current",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/kech105.pdf",
+   "sha256": "e2b5d180e6f16f33f6d636a742ed6c23ce6a55636e5edb7f26207a8ed48ec5f8",
+   "bytes": 5123690,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "kech106.pdf": {
+   "class": 11,
+   "subject": "chemistry",
+   "code": "kech1",
+   "book": "Chemistry Part I",
+   "book_status": "current",
+   "part": 6,
+   "url": "https://ncert.nic.in/textbook/pdf/kech106.pdf",
+   "sha256": "e4671fd2df7310063a18617ac0fe63eb714eae4d02a7d4a196f3adc809c9543b",
+   "bytes": 5673525,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "kech1ps.pdf": {
+   "class": 11,
+   "subject": "chemistry",
+   "code": "kech1",
+   "book": "Chemistry Part I",
+   "book_status": "current",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/kech1ps.pdf",
+   "sha256": "b79907421fdc31dc49646eb5b33a303c1d5228feb2bf9fd91f138bfde40e250b",
+   "bytes": 2228753,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "kech201.pdf": {
+   "class": 11,
+   "subject": "chemistry",
+   "code": "kech2",
+   "book": "Chemistry Part II",
+   "book_status": "current",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/kech201.pdf",
+   "sha256": "e80210c578356baacefe980fad8714b251affac3c7ef36b866a45469327c848a",
+   "bytes": 1929426,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "kech202.pdf": {
+   "class": 11,
+   "subject": "chemistry",
+   "code": "kech2",
+   "book": "Chemistry Part II",
+   "book_status": "current",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/kech202.pdf",
+   "sha256": "2508afbdbbd6c34ed1eb619fb096738b312e6bc87658dbcb014fbc9f70979b89",
+   "bytes": 4461600,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "kech203.pdf": {
+   "class": 11,
+   "subject": "chemistry",
+   "code": "kech2",
+   "book": "Chemistry Part II",
+   "book_status": "current",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/kech203.pdf",
+   "sha256": "0afd5c294084a15d8c2d2be7d3b6bc09dd7a9a43d61691b29ff9791374a33046",
+   "bytes": 3296381,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "kech2ps.pdf": {
+   "class": 11,
+   "subject": "chemistry",
+   "code": "kech2",
+   "book": "Chemistry Part II",
+   "book_status": "current",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/kech2ps.pdf",
+   "sha256": "01938cca738e1717912a9aab686649cdfd984b0a96c48bb9f1ab6c665fcfb846",
+   "bytes": 1612754,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "kemh101.pdf": {
+   "class": 11,
+   "subject": "maths",
+   "code": "kemh1",
+   "book": "Mathematics",
+   "book_status": "current",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/kemh101.pdf",
+   "sha256": "5e0c0b629e68222bc31fd35d952c5e6b19db23d835cff3cf1c1b7b780e55f798",
+   "bytes": 2223290,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "kemh102.pdf": {
+   "class": 11,
+   "subject": "maths",
+   "code": "kemh1",
+   "book": "Mathematics",
+   "book_status": "current",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/kemh102.pdf",
+   "sha256": "78814c5329d1d3581440ed31ea57a00530441e00e775908ec01504b7b676829d",
+   "bytes": 2048256,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "kemh103.pdf": {
+   "class": 11,
+   "subject": "maths",
+   "code": "kemh1",
+   "book": "Mathematics",
+   "book_status": "current",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/kemh103.pdf",
+   "sha256": "f56f55f3bce8c81fdc5aff851e7f3b518c2a926f6165bab071b256ab3096a37e",
+   "bytes": 3036342,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "kemh104.pdf": {
+   "class": 11,
+   "subject": "maths",
+   "code": "kemh1",
+   "book": "Mathematics",
+   "book_status": "current",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/kemh104.pdf",
+   "sha256": "a1c0708f4588b85d75254bd1825c4248598c1dc0da482056225d411d40a638e2",
+   "bytes": 1559701,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "kemh105.pdf": {
+   "class": 11,
+   "subject": "maths",
+   "code": "kemh1",
+   "book": "Mathematics",
+   "book_status": "current",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/kemh105.pdf",
+   "sha256": "fb49d11c1f59ca25c9b0a9489cf808fe25ecd871aabf07a3c7142c9e896bd3d1",
+   "bytes": 1361673,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "kemh106.pdf": {
+   "class": 11,
+   "subject": "maths",
+   "code": "kemh1",
+   "book": "Mathematics",
+   "book_status": "current",
+   "part": 6,
+   "url": "https://ncert.nic.in/textbook/pdf/kemh106.pdf",
+   "sha256": "14d21d90a15339a19a4a32b773b3f23618c061d0d55cd444cca3a1295400bd42",
+   "bytes": 2407476,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "kemh107.pdf": {
+   "class": 11,
+   "subject": "maths",
+   "code": "kemh1",
+   "book": "Mathematics",
+   "book_status": "current",
+   "part": 7,
+   "url": "https://ncert.nic.in/textbook/pdf/kemh107.pdf",
+   "sha256": "421f2fb76773dc87f109f7a5eb9c27b997d540759a070084e15190e107c52d0a",
+   "bytes": 1286287,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "kemh108.pdf": {
+   "class": 11,
+   "subject": "maths",
+   "code": "kemh1",
+   "book": "Mathematics",
+   "book_status": "current",
+   "part": 8,
+   "url": "https://ncert.nic.in/textbook/pdf/kemh108.pdf",
+   "sha256": "981289b5700e34750d420c072e0e24b7c63147a9fe0c9e13d25b3f03e3478aba",
+   "bytes": 1721128,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "kemh109.pdf": {
+   "class": 11,
+   "subject": "maths",
+   "code": "kemh1",
+   "book": "Mathematics",
+   "book_status": "current",
+   "part": 9,
+   "url": "https://ncert.nic.in/textbook/pdf/kemh109.pdf",
+   "sha256": "a162e0c15553689ad82f91b3595c87dcbc4b9f03a0a31660f61da1871167d385",
+   "bytes": 2468017,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "kemh110.pdf": {
+   "class": 11,
+   "subject": "maths",
+   "code": "kemh1",
+   "book": "Mathematics",
+   "book_status": "current",
+   "part": 10,
+   "url": "https://ncert.nic.in/textbook/pdf/kemh110.pdf",
+   "sha256": "f4c1153fc0b2d647b2e67e46b83fb790d630936a6c2c5a402d2a4b44ff5bde4b",
+   "bytes": 3045392,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "kemh111.pdf": {
+   "class": 11,
+   "subject": "maths",
+   "code": "kemh1",
+   "book": "Mathematics",
+   "book_status": "current",
+   "part": 11,
+   "url": "https://ncert.nic.in/textbook/pdf/kemh111.pdf",
+   "sha256": "a122b628970880c7a9738ba64a440e55d16a931800ae0e0e162cf7d5f9cef561",
+   "bytes": 1256066,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "kemh112.pdf": {
+   "class": 11,
+   "subject": "maths",
+   "code": "kemh1",
+   "book": "Mathematics",
+   "book_status": "current",
+   "part": 12,
+   "url": "https://ncert.nic.in/textbook/pdf/kemh112.pdf",
+   "sha256": "958f84db2b6254741392033e67e2467c55742af4f21b54065334982f703b1ce0",
+   "bytes": 3426516,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "kemh113.pdf": {
+   "class": 11,
+   "subject": "maths",
+   "code": "kemh1",
+   "book": "Mathematics",
+   "book_status": "current",
+   "part": 13,
+   "url": "https://ncert.nic.in/textbook/pdf/kemh113.pdf",
+   "sha256": "a49176920c5960318e0912b79de0190e55f3d4f6d9d2a0af3d7623bad5244a6a",
+   "bytes": 2851701,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "kemh114.pdf": {
+   "class": 11,
+   "subject": "maths",
+   "code": "kemh1",
+   "book": "Mathematics",
+   "book_status": "current",
+   "part": 14,
+   "url": "https://ncert.nic.in/textbook/pdf/kemh114.pdf",
+   "sha256": "5fa16487face00ddff9fe2b4668fb3bdac0e0694a4ca515616ffea89506ac4ee",
+   "bytes": 2329163,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "kemh1ps.pdf": {
+   "class": 11,
+   "subject": "maths",
+   "code": "kemh1",
+   "book": "Mathematics",
+   "book_status": "current",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/kemh1ps.pdf",
+   "sha256": "cd9c1697533ef25daed84bff0c93d305978485edb88564168357ad62d983c45e",
+   "bytes": 1933522,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "keph101.pdf": {
+   "class": 11,
+   "subject": "physics",
+   "code": "keph1",
+   "book": "Physics Part I",
+   "book_status": "current",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/keph101.pdf",
+   "sha256": "2685cb3e2582bc0b3eb48f121a3959a3ad7e93d87bcda03762e605f034fa8380",
+   "bytes": 1131750,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": null,
+    "latest_print": null
+   }
+  },
+  "keph102.pdf": {
+   "class": 11,
+   "subject": "physics",
+   "code": "keph1",
+   "book": "Physics Part I",
+   "book_status": "current",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/keph102.pdf",
+   "sha256": "cd0307176cef6d2ccf50a48f4342d82cec49d191f1869dc71da4ff5173846f27",
+   "bytes": 1428396,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": null,
+    "latest_print": null
+   }
+  },
+  "keph103.pdf": {
+   "class": 11,
+   "subject": "physics",
+   "code": "keph1",
+   "book": "Physics Part I",
+   "book_status": "current",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/keph103.pdf",
+   "sha256": "7619da28a2e58c099426fe256a966383a8d7da6e23c69deee42b62481aecd355",
+   "bytes": 2199149,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": null,
+    "latest_print": null
+   }
+  },
+  "keph104.pdf": {
+   "class": 11,
+   "subject": "physics",
+   "code": "keph1",
+   "book": "Physics Part I",
+   "book_status": "current",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/keph104.pdf",
+   "sha256": "8a5df412b53d86040d73ec589ddc98ae23201c420973c7b910e1acca85d234ef",
+   "bytes": 2107298,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": null,
+    "latest_print": null
+   }
+  },
+  "keph105.pdf": {
+   "class": 11,
+   "subject": "physics",
+   "code": "keph1",
+   "book": "Physics Part I",
+   "book_status": "current",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/keph105.pdf",
+   "sha256": "a6d4b72b0fc10230bd54393f86e58630ccd258d54269b60de226c68d0eaa937e",
+   "bytes": 1989036,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": null,
+    "latest_print": null
+   }
+  },
+  "keph106.pdf": {
+   "class": 11,
+   "subject": "physics",
+   "code": "keph1",
+   "book": "Physics Part I",
+   "book_status": "current",
+   "part": 6,
+   "url": "https://ncert.nic.in/textbook/pdf/keph106.pdf",
+   "sha256": "88e0ad16f315b3510e40cdc20e6d70d7b5412bac1926fd505a6a1836464ca3bb",
+   "bytes": 4225580,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": null,
+    "latest_print": null
+   }
+  },
+  "keph107.pdf": {
+   "class": 11,
+   "subject": "physics",
+   "code": "keph1",
+   "book": "Physics Part I",
+   "book_status": "current",
+   "part": 7,
+   "url": "https://ncert.nic.in/textbook/pdf/keph107.pdf",
+   "sha256": "631fbe30827cd5faa745698fe337ca2cf829356aa8124f1abb4f3d82b44d499a",
+   "bytes": 1803762,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": null,
+    "latest_print": null
+   }
+  },
+  "keph1ps.pdf": {
+   "class": 11,
+   "subject": "physics",
+   "code": "keph1",
+   "book": "Physics Part I",
+   "book_status": "current",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/keph1ps.pdf",
+   "sha256": "b06cce4e3d6c4c150869bd4f6221ed5aa86bb0ff1725e4effcd2615e85ff5782",
+   "bytes": 1890608,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": null,
+    "latest_print": null
+   }
+  },
+  "keph201.pdf": {
+   "class": 11,
+   "subject": "physics",
+   "code": "keph2",
+   "book": "Physics Part II",
+   "book_status": "current",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/keph201.pdf",
+   "sha256": "54ef32e2d3eb1e47e87f9d8e6a49423b8b2cc77e4ac5efbc7c34670c49462de6",
+   "bytes": 1223622,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "keph202.pdf": {
+   "class": 11,
+   "subject": "physics",
+   "code": "keph2",
+   "book": "Physics Part II",
+   "book_status": "current",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/keph202.pdf",
+   "sha256": "3ff64c89dcbfaf99ecec307d753b0bd2d3f731f17e2f16875d74749840d223b6",
+   "bytes": 2186730,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "keph203.pdf": {
+   "class": 11,
+   "subject": "physics",
+   "code": "keph2",
+   "book": "Physics Part II",
+   "book_status": "current",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/keph203.pdf",
+   "sha256": "b062894aea80298f8df2f83e34dc11f5f96577bfe08d0ad35e2e647a8446854e",
+   "bytes": 2259386,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "keph204.pdf": {
+   "class": 11,
+   "subject": "physics",
+   "code": "keph2",
+   "book": "Physics Part II",
+   "book_status": "current",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/keph204.pdf",
+   "sha256": "00462650d55bda8843f5fbf4eba1a7996faf13d04a8858fa04061b1309e090ba",
+   "bytes": 1810896,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "keph205.pdf": {
+   "class": 11,
+   "subject": "physics",
+   "code": "keph2",
+   "book": "Physics Part II",
+   "book_status": "current",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/keph205.pdf",
+   "sha256": "198ca1df5f392ee6aaac7fa8541d65a3354345a79eeca05875c19247adc7ddd9",
+   "bytes": 1478476,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "keph206.pdf": {
+   "class": 11,
+   "subject": "physics",
+   "code": "keph2",
+   "book": "Physics Part II",
+   "book_status": "current",
+   "part": 6,
+   "url": "https://ncert.nic.in/textbook/pdf/keph206.pdf",
+   "sha256": "adc85e61480ab919f13c6b0951a91d44315958b37bc5f6bfb3304fd256b1978d",
+   "bytes": 1595588,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "keph207.pdf": {
+   "class": 11,
+   "subject": "physics",
+   "code": "keph2",
+   "book": "Physics Part II",
+   "book_status": "current",
+   "part": 7,
+   "url": "https://ncert.nic.in/textbook/pdf/keph207.pdf",
+   "sha256": "9f39d09b0556c3a59b89d6b979189f960e5c663af11cdd52d6c7af0cd2e7d1c9",
+   "bytes": 2026091,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "keph2ps.pdf": {
+   "class": 11,
+   "subject": "physics",
+   "code": "keph2",
+   "book": "Physics Part II",
+   "book_status": "current",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/keph2ps.pdf",
+   "sha256": "75b36508385f54afb66906cc52d871325802d156535c102b17c1e96842298482",
+   "bytes": 1443978,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "lech101.pdf": {
+   "class": 12,
+   "subject": "chemistry",
+   "code": "lech1",
+   "book": "Chemistry Part I",
+   "book_status": "current",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/lech101.pdf",
+   "sha256": "99d19dbb008280c361496c6e184be91b214d70fb40837749c692c8c52add341f",
+   "bytes": 3944788,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2007,
+    "latest_print": 2026
+   }
+  },
+  "lech102.pdf": {
+   "class": 12,
+   "subject": "chemistry",
+   "code": "lech1",
+   "book": "Chemistry Part I",
+   "book_status": "current",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/lech102.pdf",
+   "sha256": "ca0f380fbfe6a0a4363251a646aafe451fe99c5fc8dba1aa9317438d2bc8705a",
+   "bytes": 4383876,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2007,
+    "latest_print": 2026
+   }
+  },
+  "lech103.pdf": {
+   "class": 12,
+   "subject": "chemistry",
+   "code": "lech1",
+   "book": "Chemistry Part I",
+   "book_status": "current",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/lech103.pdf",
+   "sha256": "7c822864c114aa805cc63b1e44a028d16d0d4704afc3ad304d4dc4054945f320",
+   "bytes": 3984702,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2007,
+    "latest_print": 2026
+   }
+  },
+  "lech104.pdf": {
+   "class": 12,
+   "subject": "chemistry",
+   "code": "lech1",
+   "book": "Chemistry Part I",
+   "book_status": "current",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/lech104.pdf",
+   "sha256": "4f33bf2825d1d693b78ae52c13002f45bce3881a3934790eaf34133b6ccb8972",
+   "bytes": 4187695,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2007,
+    "latest_print": 2026
+   }
+  },
+  "lech105.pdf": {
+   "class": 12,
+   "subject": "chemistry",
+   "code": "lech1",
+   "book": "Chemistry Part I",
+   "book_status": "current",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/lech105.pdf",
+   "sha256": "9cca0d995461bb4ba9e02dd4c40b9c3ba40fccfdc132f4a8a0959a82cea209b3",
+   "bytes": 3698309,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2007,
+    "latest_print": 2026
+   }
+  },
+  "lech1ps.pdf": {
+   "class": 12,
+   "subject": "chemistry",
+   "code": "lech1",
+   "book": "Chemistry Part I",
+   "book_status": "current",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/lech1ps.pdf",
+   "sha256": "4ee7d6795559fc185f092a5f39431420d4f45aacddbe95dfa84d79056750b3d5",
+   "bytes": 2854404,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2007,
+    "latest_print": 2026
+   }
+  },
+  "lech201.pdf": {
+   "class": 12,
+   "subject": "chemistry",
+   "code": "lech2",
+   "book": "Chemistry Part II",
+   "book_status": "current",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/lech201.pdf",
+   "sha256": "faca920f61f7ac668957201f3a8093d204f6364949f4e1ad733af6b01cc4cb17",
+   "bytes": 4346904,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2007,
+    "latest_print": 2026
+   }
+  },
+  "lech202.pdf": {
+   "class": 12,
+   "subject": "chemistry",
+   "code": "lech2",
+   "book": "Chemistry Part II",
+   "book_status": "current",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/lech202.pdf",
+   "sha256": "e7aedb4059f435db596bd76015684fa1186be8d6bee4ee4a6c3f2e81f58585be",
+   "bytes": 4595173,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2007,
+    "latest_print": 2026
+   }
+  },
+  "lech203.pdf": {
+   "class": 12,
+   "subject": "chemistry",
+   "code": "lech2",
+   "book": "Chemistry Part II",
+   "book_status": "current",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/lech203.pdf",
+   "sha256": "23067221e09a8a61873f3a3a587a2ecb15d3104aeea00914dbc15111e772154e",
+   "bytes": 4386923,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2007,
+    "latest_print": 2026
+   }
+  },
+  "lech204.pdf": {
+   "class": 12,
+   "subject": "chemistry",
+   "code": "lech2",
+   "book": "Chemistry Part II",
+   "book_status": "current",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/lech204.pdf",
+   "sha256": "a267ffea998fb68174c2abc87f79a71e646e93460efa73bbe15796a995cea29a",
+   "bytes": 2920268,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2007,
+    "latest_print": 2026
+   }
+  },
+  "lech205.pdf": {
+   "class": 12,
+   "subject": "chemistry",
+   "code": "lech2",
+   "book": "Chemistry Part II",
+   "book_status": "current",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/lech205.pdf",
+   "sha256": "a6e215335dff95dfc4023bfbf1a994cbca7b35890ab75952a6cc1c390ba9c072",
+   "bytes": 3124512,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2007,
+    "latest_print": 2026
+   }
+  },
+  "lech2ps.pdf": {
+   "class": 12,
+   "subject": "chemistry",
+   "code": "lech2",
+   "book": "Chemistry Part II",
+   "book_status": "current",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/lech2ps.pdf",
+   "sha256": "cced7943f47e78ef4abe798243021a46a02c39a5eff719b534cd153377fd9e58",
+   "bytes": 2388903,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2007,
+    "latest_print": 2026
+   }
+  },
+  "lemh101.pdf": {
+   "class": 12,
+   "subject": "maths",
+   "code": "lemh1",
+   "book": "Mathematics Part I",
+   "book_status": "current",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/lemh101.pdf",
+   "sha256": "9d2abedec1052e72b51edbe1fe902f070f1debfca02c80d4d77e86003097848a",
+   "bytes": 1405041,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "lemh102.pdf": {
+   "class": 12,
+   "subject": "maths",
+   "code": "lemh1",
+   "book": "Mathematics Part I",
+   "book_status": "current",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/lemh102.pdf",
+   "sha256": "7387c02883d71d3f07a35f6c59b207677d7f62ad83e28a1f036f75c11e76531a",
+   "bytes": 1433383,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "lemh103.pdf": {
+   "class": 12,
+   "subject": "maths",
+   "code": "lemh1",
+   "book": "Mathematics Part I",
+   "book_status": "current",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/lemh103.pdf",
+   "sha256": "8d19ddd4eeeedb09d85a4aaedb8eef08f1642d9b48986ea80cc654008e2c5450",
+   "bytes": 3437138,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "lemh104.pdf": {
+   "class": 12,
+   "subject": "maths",
+   "code": "lemh1",
+   "book": "Mathematics Part I",
+   "book_status": "current",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/lemh104.pdf",
+   "sha256": "919d031e5c8a8cea13361d0ecd3791064d85b58bf315470c952a6fd60593e386",
+   "bytes": 2053094,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "lemh105.pdf": {
+   "class": 12,
+   "subject": "maths",
+   "code": "lemh1",
+   "book": "Mathematics Part I",
+   "book_status": "current",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/lemh105.pdf",
+   "sha256": "fba3ab4455b472773e03524fb25d263732e3e57c6e1ad7bbcc889a6eaa39ee4b",
+   "bytes": 3221347,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "lemh106.pdf": {
+   "class": 12,
+   "subject": "maths",
+   "code": "lemh1",
+   "book": "Mathematics Part I",
+   "book_status": "current",
+   "part": 6,
+   "url": "https://ncert.nic.in/textbook/pdf/lemh106.pdf",
+   "sha256": "8fa2f383f84c031011fc1ce2938fe0221f2d7df5570493bcb27e59de9e7a7060",
+   "bytes": 3282999,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "lemh1ps.pdf": {
+   "class": 12,
+   "subject": "maths",
+   "code": "lemh1",
+   "book": "Mathematics Part I",
+   "book_status": "current",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/lemh1ps.pdf",
+   "sha256": "96441eb9592091d45369a43aa9f9de8d4a439cf95eaac28baf1a04372feaba65",
+   "bytes": 1975316,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "lemh201.pdf": {
+   "class": 12,
+   "subject": "maths",
+   "code": "lemh2",
+   "book": "Mathematics Part II",
+   "book_status": "current",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/lemh201.pdf",
+   "sha256": "bc4b4a0b2d3ec8d71d479c0ea549969028c2ac28d3613e97a888e2845144112f",
+   "bytes": 5662676,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2007,
+    "latest_print": 2024
+   }
+  },
+  "lemh202.pdf": {
+   "class": 12,
+   "subject": "maths",
+   "code": "lemh2",
+   "book": "Mathematics Part II",
+   "book_status": "current",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/lemh202.pdf",
+   "sha256": "d15f9a85ea9e3a478769a37f46db76decbe3505e2453ee165c075cd76906945f",
+   "bytes": 1395951,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2007,
+    "latest_print": 2024
+   }
+  },
+  "lemh203.pdf": {
+   "class": 12,
+   "subject": "maths",
+   "code": "lemh2",
+   "book": "Mathematics Part II",
+   "book_status": "current",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/lemh203.pdf",
+   "sha256": "fb6505ab814389b54088295036dde2a803d75520df4f83b942f90f4755c09b58",
+   "bytes": 3378135,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2007,
+    "latest_print": 2024
+   }
+  },
+  "lemh204.pdf": {
+   "class": 12,
+   "subject": "maths",
+   "code": "lemh2",
+   "book": "Mathematics Part II",
+   "book_status": "current",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/lemh204.pdf",
+   "sha256": "c41979c010dd06c60aebf29e2a22ff211eff8e5aa64e6f23377dcdf9afcee985",
+   "bytes": 5008653,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2007,
+    "latest_print": 2024
+   }
+  },
+  "lemh205.pdf": {
+   "class": 12,
+   "subject": "maths",
+   "code": "lemh2",
+   "book": "Mathematics Part II",
+   "book_status": "current",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/lemh205.pdf",
+   "sha256": "f68fe586ef43f86f5d75dc3210b02860df7b65957133cb63a2ff498e563c1824",
+   "bytes": 2062481,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2007,
+    "latest_print": 2024
+   }
+  },
+  "lemh206.pdf": {
+   "class": 12,
+   "subject": "maths",
+   "code": "lemh2",
+   "book": "Mathematics Part II",
+   "book_status": "current",
+   "part": 6,
+   "url": "https://ncert.nic.in/textbook/pdf/lemh206.pdf",
+   "sha256": "279e24218606f8e26d821cfdbf904132dc3c7f9b4064670afd19499bee64e32b",
+   "bytes": 1567810,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2007,
+    "latest_print": 2024
+   }
+  },
+  "lemh207.pdf": {
+   "class": 12,
+   "subject": "maths",
+   "code": "lemh2",
+   "book": "Mathematics Part II",
+   "book_status": "current",
+   "part": 7,
+   "url": "https://ncert.nic.in/textbook/pdf/lemh207.pdf",
+   "sha256": "354482a4adbacf6ece1a6a3e2cf49e9b1034cdb0a8cd7831822f790d54cb2b85",
+   "bytes": 2922597,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2007,
+    "latest_print": 2024
+   }
+  },
+  "lemh2ps.pdf": {
+   "class": 12,
+   "subject": "maths",
+   "code": "lemh2",
+   "book": "Mathematics Part II",
+   "book_status": "current",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/lemh2ps.pdf",
+   "sha256": "288843e5359d15b4bcd559392f7f28a8f8dc5592b7cd3213cbf70255729a202a",
+   "bytes": 1969919,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2007,
+    "latest_print": 2024
+   }
+  },
+  "leph101.pdf": {
+   "class": 12,
+   "subject": "physics",
+   "code": "leph1",
+   "book": "Physics Part I",
+   "book_status": "current",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/leph101.pdf",
+   "sha256": "ebfbdf8057d7e855385b1720c1771a89d807cb45f5f3b7b79d530f1e8880209f",
+   "bytes": 3950051,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "leph102.pdf": {
+   "class": 12,
+   "subject": "physics",
+   "code": "leph1",
+   "book": "Physics Part I",
+   "book_status": "current",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/leph102.pdf",
+   "sha256": "d69c4f007bde6809f6d9cd401ec8d7ccd3d775070408ccc5b4c37c444c8faf24",
+   "bytes": 3877189,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "leph103.pdf": {
+   "class": 12,
+   "subject": "physics",
+   "code": "leph1",
+   "book": "Physics Part I",
+   "book_status": "current",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/leph103.pdf",
+   "sha256": "a00ff04c376523c1e368ee80ef8338b615afceade4f5b293d5bb5849bb3cd894",
+   "bytes": 2164963,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "leph104.pdf": {
+   "class": 12,
+   "subject": "physics",
+   "code": "leph1",
+   "book": "Physics Part I",
+   "book_status": "current",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/leph104.pdf",
+   "sha256": "9bea19084fa95e103eb4b22a7c008248395c022e7adae04fe11a9228067b6746",
+   "bytes": 3693096,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "leph105.pdf": {
+   "class": 12,
+   "subject": "physics",
+   "code": "leph1",
+   "book": "Physics Part I",
+   "book_status": "current",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/leph105.pdf",
+   "sha256": "7ec2926362f9193efdb93c6e2e7b3cdc0909eeed29626c00f5afdcda84b6af80",
+   "bytes": 1920361,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "leph106.pdf": {
+   "class": 12,
+   "subject": "physics",
+   "code": "leph1",
+   "book": "Physics Part I",
+   "book_status": "current",
+   "part": 6,
+   "url": "https://ncert.nic.in/textbook/pdf/leph106.pdf",
+   "sha256": "014dc9fb7804acee25838361b1a720e40e0c7ca0b0fb162adfc37706b9d1b932",
+   "bytes": 2389063,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "leph107.pdf": {
+   "class": 12,
+   "subject": "physics",
+   "code": "leph1",
+   "book": "Physics Part I",
+   "book_status": "current",
+   "part": 7,
+   "url": "https://ncert.nic.in/textbook/pdf/leph107.pdf",
+   "sha256": "0d5759d1dda452a9a553e68756d31b5a4e5df7177f4d82d678cb0d32fe3b818f",
+   "bytes": 2407491,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "leph108.pdf": {
+   "class": 12,
+   "subject": "physics",
+   "code": "leph1",
+   "book": "Physics Part I",
+   "book_status": "current",
+   "part": 8,
+   "url": "https://ncert.nic.in/textbook/pdf/leph108.pdf",
+   "sha256": "3aa3a0d342659b5ce090a76d3406d5a74eed7653f2e2ba3479f83b6008b7aea8",
+   "bytes": 1363968,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "leph1ps.pdf": {
+   "class": 12,
+   "subject": "physics",
+   "code": "leph1",
+   "book": "Physics Part I",
+   "book_status": "current",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/leph1ps.pdf",
+   "sha256": "66bceeb91660d27a8c280dd7087daa874ffe2745b2905ee517ac6cbc67d5273b",
+   "bytes": 2611580,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2006,
+    "latest_print": 2026
+   }
+  },
+  "leph201.pdf": {
+   "class": 12,
+   "subject": "physics",
+   "code": "leph2",
+   "book": "Physics Part II",
+   "book_status": "current",
+   "part": 1,
+   "url": "https://ncert.nic.in/textbook/pdf/leph201.pdf",
+   "sha256": "5c9570cc9f45cbe8f8d62100ccecd3370f8d8085f57041764bd1940bf467d235",
+   "bytes": 3392485,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2007,
+    "latest_print": 2025
+   }
+  },
+  "leph202.pdf": {
+   "class": 12,
+   "subject": "physics",
+   "code": "leph2",
+   "book": "Physics Part II",
+   "book_status": "current",
+   "part": 2,
+   "url": "https://ncert.nic.in/textbook/pdf/leph202.pdf",
+   "sha256": "315c746f4733971ab171e0cb145810ef8b5648c2604745a4fb57769f2714c91e",
+   "bytes": 2682100,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2007,
+    "latest_print": 2025
+   }
+  },
+  "leph203.pdf": {
+   "class": 12,
+   "subject": "physics",
+   "code": "leph2",
+   "book": "Physics Part II",
+   "book_status": "current",
+   "part": 3,
+   "url": "https://ncert.nic.in/textbook/pdf/leph203.pdf",
+   "sha256": "8b465f3a3fddc009ec98b9065014231740bd2f1c29aba6c142ceabfbb73bf764",
+   "bytes": 1791818,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2007,
+    "latest_print": 2025
+   }
+  },
+  "leph204.pdf": {
+   "class": 12,
+   "subject": "physics",
+   "code": "leph2",
+   "book": "Physics Part II",
+   "book_status": "current",
+   "part": 4,
+   "url": "https://ncert.nic.in/textbook/pdf/leph204.pdf",
+   "sha256": "6ddc6d11f464a9370911bdf349b46c9ba422d0f3d73ec69392d4b538e59dc31b",
+   "bytes": 2055114,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2007,
+    "latest_print": 2025
+   }
+  },
+  "leph205.pdf": {
+   "class": 12,
+   "subject": "physics",
+   "code": "leph2",
+   "book": "Physics Part II",
+   "book_status": "current",
+   "part": 5,
+   "url": "https://ncert.nic.in/textbook/pdf/leph205.pdf",
+   "sha256": "1f58e53087014ecb2da30275d3b240458e94c2a5d92a6910b64632261dad28b9",
+   "bytes": 1830495,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2007,
+    "latest_print": 2025
+   }
+  },
+  "leph206.pdf": {
+   "class": 12,
+   "subject": "physics",
+   "code": "leph2",
+   "book": "Physics Part II",
+   "book_status": "current",
+   "part": 6,
+   "url": "https://ncert.nic.in/textbook/pdf/leph206.pdf",
+   "sha256": "a7e5dc3f4128097d6200a34fa6ad43260178db4d614eced95881f220cd8f7250",
+   "bytes": 1883124,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2007,
+    "latest_print": 2025
+   }
+  },
+  "leph2ps.pdf": {
+   "class": 12,
+   "subject": "physics",
+   "code": "leph2",
+   "book": "Physics Part II",
+   "book_status": "current",
+   "part": "prelims",
+   "url": "https://ncert.nic.in/textbook/pdf/leph2ps.pdf",
+   "sha256": "ec55ddcdc76286a233424784c52294f4352ff41a1e34846f6b8182c0145ff247",
+   "bytes": 1718367,
+   "downloaded": "2026-12-13",
+   "edition": {
+    "first": 2007,
+    "latest_print": 2025
+   }
+  }
+ }
+}

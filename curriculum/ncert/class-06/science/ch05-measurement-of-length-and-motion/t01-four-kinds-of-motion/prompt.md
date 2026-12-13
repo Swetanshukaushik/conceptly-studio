@@ -8,6 +8,13 @@ Already published as an animated reel: `topic-science6-05-four-motions` (see doc
 ## What the reel must teach
 Motion can be along a line, around a circle, to and fro, or repeating at regular times.
 
+## Where the book teaches it
+Measurement of Length and Motion (fecu1, edition printed 2026): fecu105#5.7 Types of Motion (pages 13-18). Match: high.
+
+Book terms to use: circular motion, linear, motion, oscillatory motion.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: uniform circular motion (class 9).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

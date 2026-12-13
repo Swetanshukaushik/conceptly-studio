@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-maths-ch05-t0
 ## What the reel must teach
 The sum of an AP is found by pairing first and last terms.
 
+## Where the book teaches it
+Arithmetic Progressions (jemh1, edition printed 2025): jemh105#5.4 Sum of First n Terms of an AP (pages 15-20); jemh105#5.3 nth Term of an AP (pages 8-13). Match: high.
+
+Book terms to use: second term, third, fourth, th term, alternative solution.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

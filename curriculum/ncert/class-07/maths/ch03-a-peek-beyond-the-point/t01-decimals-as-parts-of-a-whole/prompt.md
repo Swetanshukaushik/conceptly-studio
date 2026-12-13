@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-maths-ch03-t0
 ## What the reel must teach
 Tenths and hundredths are parts of a whole written after the decimal point.
 
+## Where the book teaches it
+A Peek Beyond the Point (gegp1, edition printed 2026): gegp103#3.4 Decimal Place Value (pages 13-19); gegp103#3.8 More on the Decimal System (pages 31-35). Match: high.
+
+Book terms to use: hundreds, tens, units, hundredths, tenths, decimal point, decimal.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

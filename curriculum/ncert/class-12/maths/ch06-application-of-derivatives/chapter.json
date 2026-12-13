@@ -1,0 +1,12 @@
+{
+ "class": 12,
+ "subject": "maths",
+ "chapter_no": 6,
+ "title": "Application of Derivatives",
+ "title_confirmed": true,
+ "topics": [
+  "Rate Of Change",
+  "Increasing And Decreasing Functions",
+  "Maxima And Minima"
+ ]
+}

@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-maths-ch05-t01
 ## What the reel must teach
 Dividing a quantity into equal parts is sharing.
 
+## Where the book teaches it
+Sharing and Measuring (demm1, edition printed 2025): demm105#s12 Let Us Do (pages 15-15); demm105#s13 Let Us Try (pages 16-16). Match: high.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: fractional unit (class 6).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

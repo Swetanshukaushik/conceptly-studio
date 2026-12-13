@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-science-ch12-
 ## What the reel must teach
 Plants range from simple algae and mosses to ferns, conifers and flowering plants.
 
+## Where the book teaches it
+Patterns in Life: Diversity and Classification (iesc1, edition printed 2026): iesc112#12.6.4 Kingdom Plantae — Multicellular, autotrophic eukaryotes with a cell wall (pages 10-13). Match: high.
+
+Book terms to use: rhizoids, differ.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

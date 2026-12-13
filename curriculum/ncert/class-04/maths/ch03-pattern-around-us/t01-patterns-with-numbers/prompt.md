@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-maths-ch03-t01
 ## What the reel must teach
 Number patterns follow a rule, such as adding the same amount each time.
 
+## Where the book teaches it
+Pattern Around Us (demm1, edition printed 2025): demm103#s2 Patterns with Money (pages 2-2); demm103#s3 TWO WAYS (pages 2-4). Match: high.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: remainder (class 7), sequences (class 6), shape sequences (class 6), patterns in mathematics (class 6), everyday lives (class 6).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

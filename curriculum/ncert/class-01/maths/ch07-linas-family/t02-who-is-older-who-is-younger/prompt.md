@@ -6,6 +6,13 @@ Reel length 24 s | 3 shots | audience age 6 to 8 | id `ncert-c01-maths-ch07-t02-
 ## What the reel must teach
 We compare who is taller or older and put them in order.
 
+## Where the book teaches it
+Lina's Family (aejm1, edition printed 2026): aejm107#0 Introduction (pages 1-12). Match: high.
+
+Book terms to use: together, amazing facts.
+
+Depth: Teach at the level of the Class 1 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 43 words. very short sentences of 4 to 7 words, Indian English, warm and playful, one question to the child.
 
 ## Storyboard

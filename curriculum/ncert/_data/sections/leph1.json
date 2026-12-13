@@ -1,0 +1,1239 @@
+{
+ "code": "leph1",
+ "class": 12,
+ "subject": "physics",
+ "book": "Physics Part I",
+ "book_status": "current",
+ "edition": {
+  "first": 2006,
+  "latest_print": 2026
+ },
+ "chapters": [
+  {
+   "file": "leph101",
+   "part_no": 1,
+   "chapter_no": 1,
+   "title": "Electric Charges and Fields",
+   "pages": 44,
+   "sections": [
+    {
+     "id": "1.1",
+     "heading": "INTRODUCTION",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.2",
+     "heading": "ELECTRIC CHARGE",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.3",
+     "heading": "CONDUCTORSAND INSULATORS",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.4",
+     "heading": "BASIC PROPERTIESOF ELECTRIC CHARGE",
+     "pages": [
+      4,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.4.1",
+     "heading": "Additivity of charges",
+     "pages": [
+      4,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.4.2",
+     "heading": "Charge is conserved",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.4.3",
+     "heading": "Quantisation of charge",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.5",
+     "heading": "COULOMB’S LAW",
+     "pages": [
+      6,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.6",
+     "heading": "FORCESBETWEEN MULTIPLE CHARGES",
+     "pages": [
+      11,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.7",
+     "heading": "ELECTRIC FIELD",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.7.1",
+     "heading": "Electric field due to a system of charges",
+     "pages": [
+      15,
+      19
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.8",
+     "heading": "ELECTRIC FIELD LINES",
+     "pages": [
+      19,
+      21
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.9",
+     "heading": "ELECTRIC FLUX",
+     "pages": [
+      21,
+      23
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.10",
+     "heading": "ELECTRIC DIPOLE",
+     "pages": [
+      23,
+      23
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.10.1",
+     "heading": "The field of an electric dipole",
+     "pages": [
+      23,
+      25
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.10.2",
+     "heading": "Physical significance of dipoles",
+     "pages": [
+      25,
+      27
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.11",
+     "heading": "DIPOLEINA UNIFORM EXTERNAL FIELD",
+     "pages": [
+      27,
+      28
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.12",
+     "heading": "CONTINUOUS CHARGE DISTRIBUTION",
+     "pages": [
+      28,
+      29
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.13",
+     "heading": "GAUSS’S LAW",
+     "pages": [
+      29,
+      33
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.14",
+     "heading": "APPLICATIONSOF GAUSS’S LAW",
+     "pages": [
+      33,
+      33
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.14.1",
+     "heading": "Field due to an infinitely",
+     "pages": [
+      33,
+      34
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.14.2",
+     "heading": "Field due to a uniformly charged infinite plane sheet",
+     "pages": [
+      34,
+      42
+     ],
+     "terms": []
+    },
+    {
+     "id": "s23",
+     "heading": "EXERCISES",
+     "pages": [
+      42,
+      44
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "leph102",
+   "part_no": 2,
+   "chapter_no": 2,
+   "title": "Electrostatic Potential and Capacitance",
+   "pages": 36,
+   "sections": [
+    {
+     "id": "2.1",
+     "heading": "INTRODUCTION",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.2",
+     "heading": "ELECTROSTATIC POTENTIAL",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.3",
+     "heading": "POTENTIALDUETOA POINT CHARGE",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.4",
+     "heading": "POTENTIALDUETOAN ELECTRIC DIPOLE",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.5",
+     "heading": "POTENTIALDUETOA SYSTEMOF CHARGES",
+     "pages": [
+      7,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.6",
+     "heading": "EQUIPOTENTIAL SURFACES",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.6.1",
+     "heading": "Relation between field and potential",
+     "pages": [
+      11,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.7",
+     "heading": "POTENTIAL ENERGYOFA SYSTEMOF CHARGES",
+     "pages": [
+      11,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.8.1",
+     "heading": "Potential energy of a single charge",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.8.2",
+     "heading": "Potential energy of a system of two charges in an",
+     "pages": [
+      15,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.8.3",
+     "heading": "Potential energy of a dipole in an external field",
+     "pages": [
+      16,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.9",
+     "heading": "ELECTROSTATICSOF CONDUCTORS",
+     "pages": [
+      17,
+      21
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.10",
+     "heading": "DIELECTRICSAND POLARISATION",
+     "pages": [
+      21,
+      23
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.11",
+     "heading": "CAPACITORSAND CAPACITANCE",
+     "pages": [
+      23,
+      24
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.12",
+     "heading": "THE PARALLEL PLATE CAPACITOR",
+     "pages": [
+      24,
+      25
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.13",
+     "heading": "EFFECTOF DIELECTRICON CAPACITANCE",
+     "pages": [
+      25,
+      27
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.14",
+     "heading": "COMBINATIONOF CAPACITORS",
+     "pages": [
+      27,
+      27
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.14.1",
+     "heading": "Capacitors in series",
+     "pages": [
+      27,
+      28
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.14.2",
+     "heading": "Capacitors in parallel",
+     "pages": [
+      28,
+      29
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.15",
+     "heading": "ENERGY STOREDINA CAPACITOR",
+     "pages": [
+      29,
+      35
+     ],
+     "terms": []
+    },
+    {
+     "id": "s21",
+     "heading": "EXERCISES",
+     "pages": [
+      35,
+      36
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "leph103",
+   "part_no": 3,
+   "chapter_no": 3,
+   "title": "Current Electricity",
+   "pages": 26,
+   "sections": [
+    {
+     "id": "3.1",
+     "heading": "INTRODUCTION",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.2",
+     "heading": "ELECTRIC CURRENT",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.3",
+     "heading": "ELECTRIC CURRENTSIN CONDUCTORS",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.4",
+     "heading": "OHM’S LAW",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.5",
+     "heading": "DRIFTOF ELECTRONSANDTHE ORIGIN OF RESISTIVITY",
+     "pages": [
+      5,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.5.1",
+     "heading": "Mobility",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.6",
+     "heading": "LIMITATIONSOF OHM’S LAW",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.7",
+     "heading": "RESISTIVITYOF VARIOUS MATERIALS",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.8",
+     "heading": "TEMPERATURE DEPENDENCEOF RESISTIVITY",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.9",
+     "heading": "ELECTRICAL ENERGY, POWER",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.10",
+     "heading": "CELLS, EMF, INTERNAL RESISTANCE",
+     "pages": [
+      13,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.11",
+     "heading": "CELLSIN",
+     "pages": [
+      15,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.12",
+     "heading": "KIRCHHOFF’S RULES",
+     "pages": [
+      17,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.13",
+     "heading": "WHEATSTONE BRIDGE",
+     "pages": [
+      20,
+      24
+     ],
+     "terms": []
+    },
+    {
+     "id": "s15",
+     "heading": "POINTS TO PONDER",
+     "pages": [
+      24,
+      25
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s16",
+     "heading": "EXERCISES",
+     "pages": [
+      25,
+      26
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "leph104",
+   "part_no": 4,
+   "chapter_no": 4,
+   "title": "Moving Charges and Magnetism",
+   "pages": 29,
+   "sections": [
+    {
+     "id": "4.1",
+     "heading": "INTRODUCTION",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.2.1",
+     "heading": "Sources and fields",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.2.2",
+     "heading": "Magnetic Field, Lorentz Force",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.2.3",
+     "heading": "Magnetic force on a current-carrying conductor",
+     "pages": [
+      4,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.3",
+     "heading": "MOTIONINA MAGNETIC FIELD",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.4",
+     "heading": "MAGNETIC FIELDDUETOA CURRENT ELEMENT, BIOT-SAVART LAW",
+     "pages": [
+      7,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.5",
+     "heading": "MAGNETIC FIELDONTHE AXISOFA CIRCULAR CURRENT LOOP",
+     "pages": [
+      9,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.6",
+     "heading": "AMPERE’S CIRCUITAL LAW",
+     "pages": [
+      11,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.7",
+     "heading": "THE SOLENOID",
+     "pages": [
+      15,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.8",
+     "heading": "FORCEBETWEEN TWO PARALLEL CURRENTS, THE AMPERE",
+     "pages": [
+      16,
+      18
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.9.1",
+     "heading": "Torque on a rectangular current loop in a uniform magnetic field",
+     "pages": [
+      18,
+      22
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.9.2",
+     "heading": "Circular current loop as a magnetic dipole",
+     "pages": [
+      22,
+      23
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.10",
+     "heading": "THE MOVING COIL GALVANOMETER",
+     "pages": [
+      23,
+      26
+     ],
+     "terms": []
+    },
+    {
+     "id": "s14",
+     "heading": "SUMMARY",
+     "pages": [
+      26,
+      28
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s15",
+     "heading": "POINTS TO PONDER",
+     "pages": [
+      28,
+      28
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s16",
+     "heading": "EXERCISES",
+     "pages": [
+      28,
+      29
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "leph105",
+   "part_no": 5,
+   "chapter_no": 5,
+   "title": "Magnetism and Matter",
+   "pages": 18,
+   "sections": [
+    {
+     "id": "5.1",
+     "heading": "INTRODUCTION",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.2",
+     "heading": "THE",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.2.1",
+     "heading": "The magnetic field lines",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.2.2",
+     "heading": "Bar magnet as an equivalent solenoid",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.2.3",
+     "heading": "The dipole in a uniform magnetic field",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.2.4",
+     "heading": "The electrostatic analog",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": [
+      "electrostatics",
+      "magnetism"
+     ]
+    },
+    {
+     "id": "5.3",
+     "heading": "MAGNETISMAND GAUSS’S LAW",
+     "pages": [
+      7,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.4",
+     "heading": "MAGNETISATIONAND MAGNETIC INTENSITY",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.5",
+     "heading": "MAGNETIC PROPERTIESOF MATERIALS",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": [
+      "diamagnetic",
+      "paramagnetic",
+      "ferromagnetic"
+     ]
+    },
+    {
+     "id": "5.5.1",
+     "heading": "Diamagnetism",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.5.2",
+     "heading": "Paramagnetism",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.5.3",
+     "heading": "Ferromagnetism",
+     "pages": [
+      14,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s13",
+     "heading": "SUMMARY",
+     "pages": [
+      14,
+      16
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s14",
+     "heading": "POINTS TO PONDER",
+     "pages": [
+      16,
+      17
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s15",
+     "heading": "EXERCISES",
+     "pages": [
+      17,
+      18
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "leph106",
+   "part_no": 6,
+   "chapter_no": 6,
+   "title": "Electromagnetic Induction",
+   "pages": 23,
+   "sections": [
+    {
+     "id": "6.1",
+     "heading": "INTRODUCTION",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.2",
+     "heading": "THE EXPERIMENTSOF FARADAYAND HENRY",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.3",
+     "heading": "MAGNETIC FLUX",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.4",
+     "heading": "FARADAY’S LAWOF INDUCTION",
+     "pages": [
+      4,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.5",
+     "heading": "LENZ’S LAWAND CONSERVATIONOF ENERGY",
+     "pages": [
+      7,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.6",
+     "heading": "MOTIONAL ELECTROMOTIVE FORCE",
+     "pages": [
+      9,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.7",
+     "heading": "INDUCTANCE",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.7.1",
+     "heading": "Mutual inductance",
+     "pages": [
+      12,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.7.2",
+     "heading": "Self-inductance",
+     "pages": [
+      15,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.8",
+     "heading": "AC GENERATOR",
+     "pages": [
+      17,
+      21
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "EXERCISES",
+     "pages": [
+      21,
+      23
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "leph107",
+   "part_no": 7,
+   "chapter_no": 7,
+   "title": "Alternating Current",
+   "pages": 24,
+   "sections": [
+    {
+     "id": "7.1",
+     "heading": "INTRODUCTION",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.2",
+     "heading": "AC VOLTAGE APPLIEDTOA RESISTOR",
+     "pages": [
+      2,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.3",
+     "heading": "REPRESENTATIONOF AC CURRENTAND VOLTAGE BY ROTATING VECTORS — PHASORS",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.4",
+     "heading": "AC VOLTAGE APPLIEDTOAN INDUCTOR",
+     "pages": [
+      5,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.5",
+     "heading": "AC VOLTAGE APPLIEDTOA CAPACITOR",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.6",
+     "heading": "AC VOLTAGE APPLIEDTOA SERIES LCR CIRCUIT",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.6.1",
+     "heading": "Phasor-diagram solution",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.6.2",
+     "heading": "Resonance",
+     "pages": [
+      12,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.7",
+     "heading": "POWERIN AC CIRCUIT: THE POWER FACTOR",
+     "pages": [
+      14,
+      18
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.8",
+     "heading": "TRANSFORMERS",
+     "pages": [
+      18,
+      24
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "EXERCISES",
+     "pages": [
+      24,
+      24
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "leph108",
+   "part_no": 8,
+   "chapter_no": 8,
+   "title": "Electromagnetic Waves",
+   "pages": 14,
+   "sections": [
+    {
+     "id": "8.1",
+     "heading": "INTRODUCTION",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.2",
+     "heading": "DISPLACEMENT CURRENT",
+     "pages": [
+      2,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.3.1",
+     "heading": "Sources of electromagnetic waves",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.3.2",
+     "heading": "Nature of electromagnetic waves",
+     "pages": [
+      6,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.4",
+     "heading": "ELECTROMAGNETIC SPECTRUM",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.4.1",
+     "heading": "Radio waves",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.4.2",
+     "heading": "Microwaves",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.4.3",
+     "heading": "Infrared waves",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.4.4",
+     "heading": "Visible rays",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.4.5",
+     "heading": "Ultraviolet rays",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.4.6",
+     "heading": "X-rays",
+     "pages": [
+      11,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.4.7",
+     "heading": "Gamma rays",
+     "pages": [
+      11,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "s13",
+     "heading": "EXERCISES",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  }
+ ]
+}

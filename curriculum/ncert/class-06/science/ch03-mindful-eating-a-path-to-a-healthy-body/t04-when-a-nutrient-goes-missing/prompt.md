@@ -8,6 +8,13 @@ Already published as an animated reel: `topic-science6-03-when-a-nutrient-goes-m
 ## What the reel must teach
 Missing a nutrient for a long time causes a deficiency disease, and a varied diet prevents it.
 
+## Where the book teaches it
+Mindful Eating: A Path to a Healthy Body (fecu1, edition printed 2026): fecu103#3.2 What are the Components of Food? (pages 5-14). Match: high.
+
+Book terms to use: nutrients, carbohydrates, fat, energy-giving, foods.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

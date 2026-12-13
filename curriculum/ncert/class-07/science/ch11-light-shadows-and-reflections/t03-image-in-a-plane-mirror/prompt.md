@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-science-ch11-
 ## What the reel must teach
 A plane mirror forms an image of the same size, as far behind the mirror as the object is in front, flipped left to right.
 
+## Where the book teaches it
+Light: Shadows and Reflections (gecu1, edition printed 2026): gecu111#11.6 Images Formed in a Plane Mirror (pages 9-10). Match: high.
+
+Book terms to use: image, object, compare, erect, lateral inversion.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: enlarged (class 8), diminished (class 8).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

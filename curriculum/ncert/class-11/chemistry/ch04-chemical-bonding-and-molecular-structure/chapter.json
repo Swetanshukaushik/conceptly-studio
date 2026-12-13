@@ -1,0 +1,13 @@
+{
+ "class": 11,
+ "subject": "chemistry",
+ "chapter_no": 4,
+ "title": "Chemical Bonding and Molecular Structure",
+ "title_confirmed": true,
+ "topics": [
+  "Ionic And Covalent Bonds",
+  "VSEPR Theory And Molecular Shapes",
+  "Hybridisation",
+  "Hydrogen Bonding"
+ ]
+}

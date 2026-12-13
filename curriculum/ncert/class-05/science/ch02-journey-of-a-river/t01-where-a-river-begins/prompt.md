@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c05-science-ch02-t
 ## What the reel must teach
 A river starts in the mountains from melting snow and rain and flows downhill.
 
+## Where the book teaches it
+Journey of a River (eeev1, edition printed 2026): eeev102#s1 Where I Begin, Where I Flow (pages 1-3); eeev102#s5 When a River Floods (pages 11-17). Match: high.
+
+Depth: Teach at the level of the Class 5 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: water cycle (class 6).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

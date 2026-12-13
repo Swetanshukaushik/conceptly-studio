@@ -1,3 +1,6 @@
 # Only needed to build asset-library models (scripts/build_anatomy.py); the renderer and the studio do not import these.
 trimesh>=4
 scipy
+
+# Only needed to extract the NCERT textbooks (scripts/ncert_source.py extract); retrieval itself needs nothing extra.
+pymupdf>=1.24

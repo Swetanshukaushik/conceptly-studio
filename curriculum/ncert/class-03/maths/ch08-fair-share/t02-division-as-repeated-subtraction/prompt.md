@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c03-maths-ch08-t02
 ## What the reel must teach
 Taking away equal groups again and again shows division.
 
+## Where the book teaches it
+Fair Share (cemm1, edition printed 2025): cemm108#s2 Half and Double (pages 5-7). Match: high.
+
+Depth: Teach at the level of the Class 3 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

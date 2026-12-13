@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c03-science-ch01-t
 ## What the reel must teach
 A family is the people who live together and care for one another, and families can be small or big.
 
+## Where the book teaches it
+Family and Friends (ceev1, edition printed 2026): ceev101#s6 Types of Families (pages 7-9); ceev101#s7 Helping Each Other (pages 9-16). Match: high.
+
+Book terms to use: relative, related.
+
+Depth: Teach at the level of the Class 3 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

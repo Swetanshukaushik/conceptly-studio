@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c03-maths-ch10-t02
 ## What the reel must teach
 Times tables are repeated groups.
 
+## Where the book teaches it
+Fun at Class Party! (cemm1, edition printed 2025): cemm110#s3 Let us Do (pages 3-5); cemm110#0 Introduction (pages 1-1). Match: low.
+
+Depth: Teach at the level of the Class 3 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

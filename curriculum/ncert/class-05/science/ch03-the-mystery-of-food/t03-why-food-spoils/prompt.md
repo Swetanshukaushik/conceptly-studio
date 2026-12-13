@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c05-science-ch03-t
 ## What the reel must teach
 Food can spoil if left out because tiny living things grow on it, so we keep it covered and cool.
 
+## Where the book teaches it
+The Mystery of Food (eeev1, edition printed 2026): eeev103#s2 Food Spoilage (pages 3-11). Match: high.
+
+Book terms to use: uttapam, spoil, food preservation, drying and dehydration, pickling and oiling.
+
+Depth: Teach at the level of the Class 5 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: nutrients (class 6), carbohydrates (class 6), fat (class 6), energy-giving (class 6), foods (class 6), proteins (class 6).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

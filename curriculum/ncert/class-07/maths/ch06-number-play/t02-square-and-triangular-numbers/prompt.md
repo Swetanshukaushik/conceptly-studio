@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-maths-ch06-t0
 ## What the reel must teach
 Dots can be arranged into squares or triangles to make special numbers.
 
+## Where the book teaches it
+Number Play (gegp1, edition printed 2026): gegp106#6.3 Some Explorations in Grids (pages 7-13). Match: high.
+
+Book terms to use: magic square, magic sum.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: square root (class 8), sidelength (class 8), perfect squares (class 8).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

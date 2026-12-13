@@ -8,8 +8,8 @@
   "book_code": "fecu1",
   "chapter_no": 6,
   "chapter_title": "Materials Around Us",
-  "chapter_title_source": "repo",
-  "topic_source": "authored from the chapter title and the book's themes; check against the printed chapter before sign-off"
+  "chapter_title_source": "book",
+  "topic_source": "authored in our own words, then matched to the NCERT book section(s) in syllabus_context; the section text is served locally at generation time (src/services/ncert_packs.py syllabus_text)"
  },
  "topic": {
   "title": "Metal Pan, Wooden Handle",
@@ -224,5 +224,74 @@
   "topicId": "topic-science6-06-metal-pan-wooden-handle",
   "reelId": "reel-science6-06-metal-pan-wooden-handle-1",
   "tier": "free"
+ },
+ "syllabus_context": {
+  "book": {
+   "code": "fecu1",
+   "file": "fecu106",
+   "chapter_title": "Materials Around Us",
+   "edition": 2026
+  },
+  "sections": [
+   {
+    "ref": "fecu106#6.3.1",
+    "heading": "\u0007Observe and identify appearance of materials",
+    "pages": [
+     6,
+     7
+    ]
+   },
+   {
+    "ref": "fecu106#6.3.3",
+    "heading": "Explore materials through which one can see or cannot see",
+    "pages": [
+     8,
+     9
+    ]
+   }
+  ],
+  "key_terms": [
+   "lustrous",
+   "non-lustrous",
+   "transparent",
+   "opaque",
+   "translucent"
+  ],
+  "depth": {
+   "class": 6,
+   "age": "11 to 14",
+   "stay_within": "Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.",
+   "leave_for_later": [
+    {
+     "term": "conductors",
+     "class": 7
+    },
+    {
+     "term": "good",
+     "class": 7
+    },
+    {
+     "term": "conductors of heat",
+     "class": 7
+    },
+    {
+     "term": "observed",
+     "class": 7
+    },
+    {
+     "term": "conduction",
+     "class": 7
+    },
+    {
+     "term": "good conductors",
+     "class": 7
+    }
+   ]
+  },
+  "match": {
+   "score": 41.09,
+   "confidence": "high"
+  },
+  "key_fact": "Materials are chosen for their properties: metal passes heat quickly, while wood and plastic pass it slowly."
  }
 }

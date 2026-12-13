@@ -1,0 +1,1732 @@
+{
+ "code": "jesc1",
+ "class": 10,
+ "subject": "science",
+ "book": "Science",
+ "book_status": "current",
+ "edition": {
+  "first": 2006,
+  "latest_print": 2026
+ },
+ "chapters": [
+  {
+   "file": "jesc101",
+   "part_no": 1,
+   "chapter_no": 1,
+   "title": "Chemical Reactions and Equations",
+   "pages": 16,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.1",
+     "heading": "CHEMICAL EQUATIONS",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.1.1",
+     "heading": "Writing a Chemical Equation",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.1.2",
+     "heading": "Balanced Chemical Equations",
+     "pages": [
+      3,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.2",
+     "heading": "TYPES OF CHEMICAL REACTIONS",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.2.1",
+     "heading": "Combination Reaction",
+     "pages": [
+      6,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.2.2",
+     "heading": "Decomposition Reaction",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.2.3",
+     "heading": "Displacement Reaction",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.2.4",
+     "heading": "Double Displacement Reaction",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.2.5",
+     "heading": "Oxidation and Reduction",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.3",
+     "heading": "HA",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.3.1",
+     "heading": "Corrosion",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.3.2",
+     "heading": "Rancidity",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s13",
+     "heading": "What you have learnt",
+     "pages": [
+      14,
+      16
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "jesc102",
+   "part_no": 2,
+   "chapter_no": 2,
+   "title": "Acids, Bases and Salts",
+   "pages": 20,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.1.1",
+     "heading": "Acids and Bases in the Laboratory",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.1.2",
+     "heading": "How do Acids and Bases React with Metals?",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.1.3",
+     "heading": "How do Metal Carbonates and Metal",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.1.5",
+     "heading": "Reaction of Metallic Oxides with Acids",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.1.4",
+     "heading": "How do Acids and Bases React with each other?",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.1.6",
+     "heading": "Reaction of a Non-metallic Oxide with Base",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.2",
+     "heading": "WHAT DO ALL ACIDS AND ALL BASES HAVE IN COMMON?",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.2.1",
+     "heading": "What Happens to an Acid or a Base in a Water Solution?",
+     "pages": [
+      7,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.3",
+     "heading": "HOW STRONG ARE ACID OR BASE SOLUTIONS?",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.3.1",
+     "heading": "Importance of pH in Ever",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.4",
+     "heading": "MORE ABOUT SALTS",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.4.1",
+     "heading": "Family of Salts",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.4.2",
+     "heading": "pH of Salts",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.4.3",
+     "heading": "Chemicals from Common Salt",
+     "pages": [
+      13,
+      16
+     ],
+     "terms": [
+      "sodium hydroxide",
+      "bleaching powder",
+      "baking soda",
+      "washing soda"
+     ]
+    },
+    {
+     "id": "2.4.4",
+     "heading": "Are the Crystals of Salts really Dry?",
+     "pages": [
+      16,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "s16",
+     "heading": "What you have learnt",
+     "pages": [
+      17,
+      20
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "jesc103",
+   "part_no": 3,
+   "chapter_no": 3,
+   "title": "Metals and Non-metals",
+   "pages": 21,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.1.1",
+     "heading": "Metals",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.1.2",
+     "heading": "Non-metals",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.2",
+     "heading": "CHEMICAL PROPERTIES OF METALS",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.2.1",
+     "heading": "What happens when Metals are burnt in Air?",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.2.2",
+     "heading": "What happens when Metals react with Water?",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.2.3",
+     "heading": "What happens when Metals react with Acids?",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.2.4",
+     "heading": "How do Metals react with Solutions of other Metal",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.2.5",
+     "heading": "The Reactivity Series",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.3",
+     "heading": "HOW DO METALS AND NON-METALS REACT?",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.3.1",
+     "heading": "Properties of Ionic Compounds",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.4",
+     "heading": "OCCURRENCE OF METALS",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.4.1",
+     "heading": "Extraction of Metals",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.4.2",
+     "heading": "Enrichment of Ores",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.4.3",
+     "heading": "Extracting Metals Low in the Activity Series",
+     "pages": [
+      15,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.4.4",
+     "heading": "Extracting Metals in the Middle of the Activity Series",
+     "pages": [
+      15,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.4.5",
+     "heading": "Extracting Metals towards the Top of the",
+     "pages": [
+      16,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.4.6",
+     "heading": "Refining of Metals",
+     "pages": [
+      16,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.5",
+     "heading": "CORROSION",
+     "pages": [
+      17,
+      18
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.5.1",
+     "heading": "Prevention of Corrosion",
+     "pages": [
+      18,
+      19
+     ],
+     "terms": []
+    },
+    {
+     "id": "s20",
+     "heading": "What you have learnt",
+     "pages": [
+      19,
+      21
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "jesc104",
+   "part_no": 4,
+   "chapter_no": 4,
+   "title": "Carbon and its Compounds",
+   "pages": 21,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.1",
+     "heading": "BONDING IN CARBON – THE COVALENT BOND",
+     "pages": [
+      1,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.2",
+     "heading": "VERSATILE NATURE OF CARBON",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.2.1",
+     "heading": "Saturated and Unsaturated Carbon Compounds",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.2.2",
+     "heading": "Chains, Branches and Rings",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.2.3",
+     "heading": "Will you be my Friend?",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.2.4",
+     "heading": "Homologous Series",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.2.5",
+     "heading": "Nomenclature of Carbon Compounds",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.3",
+     "heading": "CHEMICAL PROPERTIES OF CARBON COMPOUNDS",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.3.1",
+     "heading": "Combustion",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.3.2",
+     "heading": "Oxidation",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.3.3",
+     "heading": "Addition Reaction",
+     "pages": [
+      14,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.3.4",
+     "heading": "Substitution Reaction",
+     "pages": [
+      14,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.4",
+     "heading": "SOME IMPORTANT CARBON COMPOUNDS – ETHANOL AND ETHANOIC ACID",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.4.1",
+     "heading": "Properties of Ethanol",
+     "pages": [
+      15,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.4.2",
+     "heading": "Properties of Ethanoic Acid",
+     "pages": [
+      16,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.5",
+     "heading": "SOAPS AND DETERGENTS",
+     "pages": [
+      17,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "s17",
+     "heading": "What you have learnt",
+     "pages": [
+      20,
+      21
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "jesc105",
+   "part_no": 5,
+   "chapter_no": 5,
+   "title": "Life Processes",
+   "pages": 21,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.1",
+     "heading": "WHAT ARE LIFE PROCESSES?",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.2",
+     "heading": "NUTRITION",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.2.1",
+     "heading": "Autotrophic Nutrition",
+     "pages": [
+      3,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.2.2",
+     "heading": "Heterotrophic Nutrition",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.2.3",
+     "heading": "How do Organisms obtain their Nutrition?",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.2.4",
+     "heading": "Nutrition in Human Beings",
+     "pages": [
+      6,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.3",
+     "heading": "RESPIRATION",
+     "pages": [
+      9,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.4.1",
+     "heading": "Transportation in Human Beings",
+     "pages": [
+      13,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.4.2",
+     "heading": "Transportation in Plants",
+     "pages": [
+      16,
+      18
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.5",
+     "heading": "EXCRETION",
+     "pages": [
+      18,
+      18
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.5.1",
+     "heading": "Excretion in Human Beings",
+     "pages": [
+      18,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.5.2",
+     "heading": "Excretion in Plants",
+     "pages": [
+      20,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "s13",
+     "heading": "What you have learnt",
+     "pages": [
+      20,
+      21
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "jesc106",
+   "part_no": 6,
+   "chapter_no": 6,
+   "title": "Control and Coordination",
+   "pages": 13,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.1",
+     "heading": "ANIMALS – NERVOUS SYSTEM",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.1.1",
+     "heading": "What happens in Reflex Actions?",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.1.2",
+     "heading": "Human Brain",
+     "pages": [
+      4,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.1.3",
+     "heading": "How are these Tissues protected?",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.1.4",
+     "heading": "How does the Nervous Tissue cause Action?",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.2",
+     "heading": "COORDINATION IN PLANTS",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.2.1",
+     "heading": "Immediate Response to Stimulus",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.2.2",
+     "heading": "Movement Due to Growth",
+     "pages": [
+      7,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.3",
+     "heading": "HORMONES IN ANIMALS",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "What you have learnt",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "jesc107",
+   "part_no": 7,
+   "chapter_no": 7,
+   "title": "How do Organisms Reproduce?",
+   "pages": 15,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.1",
+     "heading": "DO ORGANISMS CREATE EXACT COPIES OF THEMSELVES?",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.1.1",
+     "heading": "The Importance of Variation",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.2",
+     "heading": "MODES OF REPRODUCTION USED BY SINGLE ORGANISMS",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.2.1",
+     "heading": "Fission",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.2.2",
+     "heading": "Fragmentation",
+     "pages": [
+      4,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.2.3",
+     "heading": "Regeneration",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.2.4",
+     "heading": "Budding",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.2.5",
+     "heading": "Vegetative Propagation",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.2.6",
+     "heading": "Spore Formation",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.3",
+     "heading": "SEXUAL REPRODUCTION",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.3.1",
+     "heading": "Why the Sexual Mode of Reproduction?",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.3.2",
+     "heading": "Sexual Reproduction in Flowering Plants",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.3.3",
+     "heading": "Reproduction in Human Beings",
+     "pages": [
+      9,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s14",
+     "heading": "What you have learnt",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "jesc108",
+   "part_no": 8,
+   "chapter_no": 8,
+   "title": "Heredity",
+   "pages": 6,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.1",
+     "heading": "ACCUMULATION OF VARIATION DURING REPRODUCTION",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.2",
+     "heading": "HEREDITY",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.2.1",
+     "heading": "Inherited Traits",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.2.2",
+     "heading": "Rules for the Inheritance of Traits –",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.2.3",
+     "heading": "How do these Traits get Expressed?",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.2.4",
+     "heading": "Sex Determination",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "What you have learnt",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "jesc109",
+   "part_no": 9,
+   "chapter_no": 9,
+   "title": "Light: Reflection and Refraction",
+   "pages": 27,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.1",
+     "heading": "REFLECTION OF LIGHT",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.2",
+     "heading": "SPHERICAL MIRRORS",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.2.1",
+     "heading": "Image Formation by Spherical Mirrors",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.2.2",
+     "heading": "Representation of Images Formed by Spherical",
+     "pages": [
+      5,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.2.3",
+     "heading": "Sign Convention for Reflection by Spherical Mirrors",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.2.4",
+     "heading": "Mirror Formula and Magnification",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.3",
+     "heading": "REFRACTION OF LIGHT",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.3.1",
+     "heading": "Refraction through a Rectangular Glass Slab",
+     "pages": [
+      13,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.3.2",
+     "heading": "The Refractive Index",
+     "pages": [
+      15,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.3.3",
+     "heading": "Refraction by Spherical Lenses",
+     "pages": [
+      17,
+      19
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.3.4",
+     "heading": "Image Formation by Lenses",
+     "pages": [
+      19,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.3.5",
+     "heading": "Image Formation in Lenses Using Ray Diagrams",
+     "pages": [
+      20,
+      22
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.3.6",
+     "heading": "Sign Convention for Spherical Lenses",
+     "pages": [
+      22,
+      22
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.3.7",
+     "heading": "Lens Formula and Magnification",
+     "pages": [
+      22,
+      24
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.3.8",
+     "heading": "Power of a Lens",
+     "pages": [
+      24,
+      25
+     ],
+     "terms": []
+    },
+    {
+     "id": "s16",
+     "heading": "What you have learnt",
+     "pages": [
+      25,
+      27
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "jesc110",
+   "part_no": 10,
+   "chapter_no": 10,
+   "title": "The Human Eye and the Colourful World",
+   "pages": 10,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.1",
+     "heading": "THE HUMAN EYE",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.1.1",
+     "heading": "Power of Accommodation",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.2",
+     "heading": "DEFECTS OF VISION AND THEIR CORRECTION",
+     "pages": [
+      2,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.3",
+     "heading": "REFRACTION OF LIGHT THROUGH A PRISM",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.4",
+     "heading": "DISPERSION OF WHITE LIGHT BY A GLASS PRISM",
+     "pages": [
+      6,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.5",
+     "heading": "ATMOSPHERIC REFRACTION",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.6",
+     "heading": "SCATTERING OF LIGHT",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.6.1",
+     "heading": "Tyndall Effect",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.6.2",
+     "heading": "Why is the colour of the clear Sky Blue?",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "What you have learnt",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "jesc111",
+   "part_no": 11,
+   "chapter_no": 11,
+   "title": "Electricity",
+   "pages": 24,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.1",
+     "heading": "ELECTRIC CURRENT AND CIRCUIT",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.2",
+     "heading": "ELECTRIC POTENTIAL AND POTENTIAL DIFFERENCE",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.3",
+     "heading": "CIRCUIT DIAGRAM",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.4",
+     "heading": "OHM’S LAW",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.5",
+     "heading": "FACTORS ON WHICH THE RESISTANCE OF A CONDUCTOR DEPENDS",
+     "pages": [
+      7,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.6",
+     "heading": "RESISTANCE OF A SYSTEM OF RESISTORS",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.6.1",
+     "heading": "Resistors in Series",
+     "pages": [
+      12,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.6.2",
+     "heading": "Resistors in Parallel",
+     "pages": [
+      15,
+      18
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.7",
+     "heading": "HEATING EFFECT OF ELECTRIC CURRENT",
+     "pages": [
+      18,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.7.1",
+     "heading": "Practical Applications of Heating Effect of",
+     "pages": [
+      20,
+      21
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.8",
+     "heading": "ELECTRIC POWER",
+     "pages": [
+      21,
+      22
+     ],
+     "terms": []
+    },
+    {
+     "id": "s12",
+     "heading": "What you have learnt",
+     "pages": [
+      22,
+      24
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "jesc112",
+   "part_no": 12,
+   "chapter_no": 12,
+   "title": "Magnetic Effects of Electric Current",
+   "pages": 13,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.1",
+     "heading": "MAGNETIC FIELD AND FIELD LINES",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.2",
+     "heading": "MA",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.2.1",
+     "heading": "Magnetic Field due to a Current through a Straight",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.2.2",
+     "heading": "Right-Hand Thumb Rule",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.2.3",
+     "heading": "Magnetic Field due to a Current through a",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.2.4",
+     "heading": "Magnetic Field due to a Current in a Solenoid",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.3",
+     "heading": "FORCE ON A CURRENT-CARRYING CONDUCTOR IN A MAGNETIC FIELD",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.4",
+     "heading": "DOMESTIC ELECTRIC CIRCUITS",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "What you have learnt",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "jesc113",
+   "part_no": 13,
+   "chapter_no": 13,
+   "title": "Our Environment",
+   "pages": 10,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.1",
+     "heading": "ECO-SYSTEM — WHAT ARE ITS COMPONENTS?",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.1.1",
+     "heading": "Food Chains and Webs",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.2",
+     "heading": "HOW DO OUR ACTIVITIES AFFECT THE ENVIRONMENT?",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.2.1",
+     "heading": "Ozone Layer and How it is Getting Depleted",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.2.2",
+     "heading": "Managing the Garbage we Produce",
+     "pages": [
+      6,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "What you have learnt",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  }
+ ]
+}

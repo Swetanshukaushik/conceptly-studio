@@ -8,6 +8,13 @@ Already published as an animated reel: `topic-science6-02-why-every-species-matt
 ## What the reel must teach
 Living things are linked in a web, so losing one species can weaken the whole web.
 
+## Where the book teaches it
+Diversity in the Living World (fecu1, edition printed 2026): fecu102#2.1 Diversity in Plants and Animals Around Us (pages 2-6); fecu102#2.2.1 How to group plants? (pages 7-12). Match: high.
+
+Book terms to use: create, record, biodiversity, trees, shrubs.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

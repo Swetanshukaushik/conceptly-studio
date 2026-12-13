@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c05-science-ch07-t
 ## What the reel must teach
 Energy comes from the Sun, food, wind, water and fuels.
 
+## Where the book teaches it
+Energy: How Things Work (eeev1, edition printed 2026): eeev107#s18 Activity 9 (pages 17-19); eeev107#s16 Write (pages 14-16). Match: high.
+
+Book terms to use: energy flow game.
+
+Depth: Teach at the level of the Class 5 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

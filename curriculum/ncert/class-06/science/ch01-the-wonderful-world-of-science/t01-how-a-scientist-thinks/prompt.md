@@ -8,6 +8,11 @@ Already published as an animated reel: `topic-science6-01-how-a-scientist-thinks
 ## What the reel must teach
 Scientists observe, ask a question, test it with a fair experiment, and record what they find honestly.
 
+## Where the book teaches it
+The Wonderful World of Science (fecu1, edition printed 2026): fecu101#s2 Activity 1.1: Let us think and write (pages 5-6); fecu101#s4 Activity 1.3: Let us think and write (pages 7-8). Match: high.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

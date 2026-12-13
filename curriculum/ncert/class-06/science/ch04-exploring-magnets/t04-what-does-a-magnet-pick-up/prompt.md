@@ -8,6 +8,13 @@ Already published as an animated reel: `topic-science6-04-what-does-a-magnet-pic
 ## What the reel must teach
 Magnets attract iron and things that contain iron, but not wood, plastic, glass, aluminium or copper.
 
+## Where the book teaches it
+Exploring Magnets (fecu1, edition printed 2026): fecu104#4.5 Fun with Magnets (pages 11-12); fecu104#4.1 Magnetic and Non-magnetic Materials (pages 2-4). Match: high.
+
+Book terms to use: non-magnetic materials, magnetic materials.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

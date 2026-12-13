@@ -1,0 +1,37 @@
+# Class 12 Chemistry: Chemistry Part I (lech1, chapters 1-5) and Part II (lech2, chapters 6-10), NCERT rationalised edition.
+# Topics follow the book's numbered sections; facts in our own words. Formulae and values are added as overlays.
+[1]
+- Types Of Solutions And Concentration | A solution's concentration can be expressed as mass percentage, molarity, molality or mole fraction. | Sugar dissolves in a measured flask of water > more sugar is added and the colour deepens > equal samples are compared
+- Raoult's Law And Vapour Pressure | Adding a non-volatile solute lowers the vapour pressure of a solvent in proportion to the solvent's mole fraction. | Water molecules escape from a beaker's surface > solute particles take up surface space > fewer molecules escape
+- Colligative Properties | Boiling-point elevation, freezing-point depression and osmotic pressure depend on the number of solute particles, not their kind. | Salt water boils above the usual point > salted ice melts on a road > water moves across a membrane into a raisin
+[2]
+- Galvanic Cells And Electrode Potential | A galvanic cell turns chemical energy into electrical energy through a redox reaction split between two electrodes. | A zinc rod and a copper rod stand in their salt solutions > a salt bridge links them > a bulb lights
+- The Nernst Equation | The Nernst equation gives a cell's potential at any concentration and temperature. | A cell powers a meter > one solution is diluted > the meter reading falls
+- Electrolysis, Batteries And Corrosion | Electrolysis drives a non-spontaneous reaction with electricity, batteries store energy chemically, and corrosion is an unwanted electrochemical reaction. | Electricity splits water into bubbles at two electrodes > a battery powers a phone > rust spreads on a nail
+[3]
+- Rate Of A Reaction | The rate of a reaction is the change in concentration of a reactant or product per unit time. | A tablet fizzes in water > the gas collected grows quickly then slowly > a curve of amount against time flattens
+- Order Of Reaction And Half-Life | The order tells how the rate depends on concentrations, and for a first-order reaction the half-life is constant. | A heap of radioactive-like beads halves in a fixed time > halves again in the same time > the heap keeps halving
+- Temperature And Activation Energy | Raising the temperature increases the fraction of molecules with energy above the activation energy, so reactions speed up. | Molecules collide gently and bounce off > the mixture is heated > energetic collisions break bonds and form products
+[4]
+- Transition Elements | The d-block elements have partly filled d orbitals and show variable oxidation states, coloured compounds and catalytic activity. | A row of metals shines > their salts dissolve into different coloured solutions > a metal surface speeds up a reaction
+- Lanthanoids And Actinoids | The f-block elements fill f orbitals; lanthanoid contraction makes atomic size decrease steadily across the series. | Atoms of the lanthanoids line up > each is a little smaller than the one before > the actinoids follow below
+[5]
+- Werner's Theory Of Coordination Compounds | In a coordination compound a central metal ion is bonded to a fixed number of ligands, its coordination number. | A metal ion sits at the centre > six ligands bond around it > the complex forms an octahedron
+- Isomerism In Coordination Compounds | Coordination compounds show geometric and optical isomerism depending on how ligands are arranged. | Two ligands sit side by side in one complex > across from each other in another > two mirror-image complexes cannot be superimposed
+- Crystal Field Theory And Colour | Ligands split the metal's d orbitals into levels of different energy, and electron jumps between them give complexes their colour. | Five orbitals sit at one energy > ligands approach and split them into two groups > light is absorbed and the solution glows violet
+[6]
+- Haloalkanes And Haloarenes | Replacing a hydrogen of a hydrocarbon with a halogen gives a haloalkane or haloarene. | A hydrogen leaves a carbon chain > a chlorine atom takes its place > the same happens on a benzene ring
+- Nucleophilic Substitution | In nucleophilic substitution a nucleophile replaces the halogen, either in one step or through a carbocation. | A hydroxide ion approaches a carbon from behind > the halogen leaves from the front > the molecule flips like an umbrella
+[7]
+- Alcohols, Phenols And Ethers | Alcohols and phenols carry a hydroxyl group, and ethers have an oxygen atom joining two carbon groups. | A hydroxyl group attaches to a carbon chain > another attaches to a benzene ring > an oxygen bridges two chains
+- Acidity Of Alcohols And Phenols | Phenols are more acidic than alcohols because the negative charge left behind is spread over the benzene ring. | A proton leaves a phenol molecule > the charge spreads around the ring > in an alcohol the charge stays on one oxygen
+[8]
+- The Carbonyl Group | Aldehydes and ketones contain the carbonyl group, which undergoes nucleophilic addition. | A carbon double-bonded to oxygen glows > a nucleophile adds to the carbon > the double bond opens
+- Carboxylic Acids | Carboxylic acids contain the carboxyl group and are acidic because their anion is stabilised by resonance. | A carboxyl group releases a proton > the charge spreads between two oxygens > vinegar turns blue litmus red
+[9]
+- Amines | Amines are derivatives of ammonia in which hydrogen atoms are replaced by alkyl or aryl groups. | An ammonia molecule is shown > one hydrogen is swapped for a carbon chain > a second hydrogen is swapped too
+- Basicity Of Amines | Amines are basic because the lone pair on nitrogen can accept a proton. | A lone pair on nitrogen glows > a proton approaches > the nitrogen bonds to it
+[10]
+- Carbohydrates | Carbohydrates such as glucose, sucrose and starch are sugars or chains of sugar units that supply energy. | Glucose rings link into a long chain > the chain coils into starch > a potato slice turns blue-black with iodine
+- Proteins And Enzymes | Proteins are chains of amino acids folded into specific shapes, and enzymes are proteins that speed up reactions. | Amino acids link into a chain > the chain folds into a shape > a substrate fits into an enzyme like a key
+- Nucleic Acids | DNA and RNA are chains of nucleotides; DNA's double helix stores genetic information. | Nucleotides link into a strand > two strands pair up > they twist into a double helix

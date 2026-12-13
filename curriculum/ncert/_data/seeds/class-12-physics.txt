@@ -1,0 +1,57 @@
+# Class 12 Physics: Physics Part I (leph1, chapters 1-8) and Part II (leph2, chapters 9-14), NCERT rationalised edition.
+# Topics follow the book's numbered sections; facts in our own words. Equations, values and units are added as overlays.
+[1]
+- Electric Charge And Its Properties | Charge comes in two kinds, is quantised in units of the electron's charge, and is conserved. | A comb rubbed in hair lifts paper bits > two rubbed balloons push apart > charge moves from one to the other but the total stays the same
+- Coulomb's Law | The force between two point charges is proportional to the product of the charges and inversely proportional to the square of their separation. | Two charged spheres hang on threads and repel > they are brought closer > the threads swing much farther apart
+- Electric Field Lines | Field lines show the direction of the electric field; they start on positive charges, end on negative charges and never cross. | Lines spread out from a positive charge > lines converge on a negative charge > a pair of charges shows curved lines joining them
+- Gauss's Law | The total electric flux through a closed surface equals the enclosed charge divided by the permittivity of free space. | A closed bubble surrounds a charge > field lines pierce the bubble > the bubble grows but the count of lines stays the same
+[2]
+- Electric Potential | Electric potential at a point is the work done per unit charge to bring a test charge from infinity to that point. | A small positive charge is pushed toward a large positive charge > it resists more as it gets closer > it is held at a point
+- Equipotential Surfaces | No work is done moving a charge along an equipotential surface, and field lines cross these surfaces at right angles. | Concentric shells surround a point charge > a charge glides along one shell > field lines pierce every shell at right angles
+- Capacitors And Dielectrics | A capacitor stores charge and energy between conductors, and a dielectric between the plates increases its capacitance. | Two metal plates face each other across a gap > charge builds on them from a battery > a slab of glass slides between the plates
+[3]
+- Electric Current And Drift Velocity | Current is the rate of flow of charge, and in a wire free electrons drift slowly against the field. | Electrons jiggle randomly inside a wire > a battery is connected > they drift slowly in one direction
+- Ohm's Law And Resistivity | For many conductors current is proportional to voltage, and resistance depends on length, area and material. | A wire is connected to a cell and the current is read > a longer wire passes less current > a thicker wire passes more
+- Kirchhoff's Rules | Current entering a junction equals current leaving it, and the voltages around any closed loop add to zero. | Current splits at a junction into two branches > the branches join again > a walk around the loop returns to the starting potential
+- Wheatstone Bridge | A Wheatstone bridge is balanced when no current flows through the galvanometer, which lets an unknown resistance be found. | Four resistors form a diamond with a meter across it > one resistor is adjusted > the meter needle settles at zero
+[4]
+- Force On A Moving Charge In A Magnetic Field | A magnetic field exerts a force on a moving charge perpendicular to both its velocity and the field. | An electron beam crosses a magnetic field > it bends into a circle > a stronger field makes a tighter circle
+- Biot-Savart Law And Ampere's Law | A current produces a magnetic field, found from the Biot-Savart law or Ampere's circuital law. | Iron filings circle a current-carrying wire > a compass follows the circle > a coil produces a stronger field at its centre
+- The Solenoid | A long solenoid carrying current has a strong, nearly uniform magnetic field inside it. | Wire is wound into a long coil > current flows > iron filings line up straight inside it
+- The Moving Coil Galvanometer | A current-carrying coil in a magnetic field experiences a torque, which a galvanometer uses to measure current. | A coil hangs between magnet poles > current flows and the coil twists > a pointer turns against a spring
+[5]
+- The Bar Magnet And Magnetic Field Lines | A bar magnet behaves like a magnetic dipole, and its field lines form closed loops. | Iron filings settle around a bar magnet > loops leave the north pole and enter the south > the loops continue inside the magnet
+- Magnetic Materials | Materials are diamagnetic, paramagnetic or ferromagnetic depending on how they respond to a magnetic field. | A bismuth rod turns away from a strong magnet > an aluminium rod turns slightly toward it > an iron rod snaps to the poles
+[6]
+- Faraday's Law Of Induction | A changing magnetic flux through a coil induces an emf in it. | A magnet is pushed into a coil > a meter needle jumps > the magnet is pulled out and the needle jumps the other way
+- Lenz's Law | The induced current flows in a direction that opposes the change that produced it. | A magnet is dropped through a copper tube > it falls slowly > the same magnet falls quickly through a plastic tube
+- The AC Generator | A coil rotating in a magnetic field produces an alternating emf. | A coil spins between magnet poles > a light bulb flickers in step > the output traces a sine wave
+[7]
+- Alternating Current And RMS Values | Alternating current reverses direction periodically, and its rms value gives the same heating as an equal steady current. | A current arrow flips back and forth in a wire > a bulb glows steadily > a sine wave scrolls past
+- LCR Circuits And Resonance | In a series LCR circuit the current is greatest at resonance, when inductive and capacitive reactances cancel. | A radio dial is turned slowly > the signal grows loud at one setting > it fades on either side
+- Transformers | A transformer changes alternating voltage using mutual induction between two coils on an iron core. | Two coils wrap an iron ring > alternating current flows in one > a higher voltage appears in the coil with more turns
+[8]
+- Displacement Current | A changing electric field produces a magnetic field, just as a current does, which Maxwell called displacement current. | A capacitor charges in a circuit > no charge crosses the gap > a compass near the gap still turns
+- The Electromagnetic Spectrum | Electromagnetic waves range from radio waves to gamma rays, all travelling at the speed of light in vacuum. | A radio tower sends long waves > the waves shorten through microwaves and visible light > X-rays and gamma rays appear at the end
+[9]
+- Refraction And Total Internal Reflection | Light bends when it passes between media, and beyond the critical angle it is totally reflected inside the denser medium. | A pencil looks bent in water > a beam inside glass strikes the surface at a steep angle > it reflects completely inside an optical fibre
+- Refraction By Lenses | A lens forms images by refraction, and its focal length depends on its curvature and material. | Parallel rays pass through a convex lens > they meet at a focus > an image of a candle forms on a screen
+- Optical Instruments | Microscopes and telescopes use combinations of lenses or mirrors to magnify small or distant objects. | A compound microscope magnifies a cell > a telescope brings a distant moon closer > the eyepiece enlarges the image again
+[10]
+- Huygens' Principle | Every point on a wavefront acts as a source of secondary wavelets, and their envelope gives the new wavefront. | A straight wavefront moves forward > tiny circular wavelets spread from each point > their common edge forms the next wavefront
+- Young's Double-Slit Experiment | Light from two coherent slits interferes to form alternate bright and dark fringes. | Light passes through two narrow slits > the waves overlap > bright and dark bands appear on a screen
+- Diffraction And Polarisation | Light spreads around small obstacles by diffraction, and polarisation shows that light is a transverse wave. | Light passes through a single narrow slit > it spreads into a broad central band > a second polaroid is rotated and the light dims
+[11]
+- The Photoelectric Effect | Light ejects electrons from a metal only if its frequency exceeds a threshold, showing that light comes in photons. | Red light shines on a metal plate and nothing happens > violet light shines and electrons fly out > brighter violet light ejects more electrons
+- Matter Waves | Moving particles such as electrons have wave properties with a de Broglie wavelength that depends on their momentum. | An electron beam passes through a crystal > rings appear on a screen > they match a wave pattern
+[12]
+- The Rutherford Model | Alpha-particle scattering showed that an atom's positive charge and mass are concentrated in a tiny nucleus. | Alpha particles stream at a thin gold foil > most pass straight through > a few bounce back
+- The Bohr Model And Line Spectra | Electrons in hydrogen occupy fixed energy levels, and jumps between them emit or absorb light of definite wavelengths. | An electron drops from a high level to a lower one > a photon of one colour is emitted > bright lines appear in a spectrum
+[13]
+- Composition Of The Nucleus | A nucleus contains protons and neutrons held together by the strong nuclear force. | A nucleus is zoomed into > protons and neutrons cluster together > the cluster stays bound despite proton repulsion
+- Mass Defect And Binding Energy | A nucleus has less mass than its separate nucleons, and the missing mass is its binding energy. | Separate protons and neutrons are weighed > they are joined into a nucleus > the nucleus weighs a little less
+- Nuclear Fission And Fusion | Splitting heavy nuclei and fusing light nuclei both release energy because the products are more tightly bound. | A neutron strikes a heavy nucleus > it splits and releases more neutrons > two light nuclei fuse in the Sun's core
+[14]
+- Semiconductors And Doping | Adding tiny amounts of impurity to a semiconductor creates n-type or p-type material with more free electrons or holes. | A silicon crystal lattice is shown > a phosphorus atom adds a free electron > a boron atom leaves a hole
+- The P-N Junction Diode | A p-n junction conducts easily in forward bias and hardly at all in reverse bias. | A p-type and n-type block are joined > a battery is connected one way and current flows > reversed, the current stops
+- Rectifiers | A diode circuit converts alternating current into direct current by letting current pass in one direction only. | An alternating wave enters a diode circuit > only the upper halves pass > a capacitor smooths them into a steady level

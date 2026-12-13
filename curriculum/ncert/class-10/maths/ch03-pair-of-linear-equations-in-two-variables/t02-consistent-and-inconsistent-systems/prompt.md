@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-maths-ch03-t0
 ## What the reel must teach
 Two lines may cross once, never, or lie on top of each other.
 
+## Where the book teaches it
+Pair of Linear Equations in Two Variables (jemh1, edition printed 2025): jemh103#3.2 Graphical Method of Solution of a Pair of Linear Equations (pages 2-5). Match: high.
+
+Book terms to use: verify.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

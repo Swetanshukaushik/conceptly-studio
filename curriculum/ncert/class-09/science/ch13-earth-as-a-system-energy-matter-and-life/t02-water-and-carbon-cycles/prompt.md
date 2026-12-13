@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-science-ch13-
 ## What the reel must teach
 Water and carbon move between air, land, water and living things in cycles.
 
+## Where the book teaches it
+Earth as a System: Energy, Matter, and Life (iesc1, edition printed 2026): iesc113#13.3 Biogeochemical Cycles (pages 11-11); iesc113#13.3.2 Carbon cycle (pages 11-13). Match: high.
+
+Book terms to use: biogeochemical, cycle.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

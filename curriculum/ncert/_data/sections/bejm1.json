@@ -1,0 +1,320 @@
+{
+ "code": "bejm1",
+ "class": 2,
+ "subject": "maths",
+ "book": "Joyful Mathematics",
+ "book_status": "current",
+ "edition": {
+  "first": 2023,
+  "latest_print": 2026
+ },
+ "chapters": [
+  {
+   "file": "bejm101",
+   "part_no": 1,
+   "chapter_no": 1,
+   "title": "A Day at the Beach",
+   "pages": 15,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      15
+     ],
+     "terms": [
+      "chikoos",
+      "counting through cards",
+      "complete the following",
+      "trays of oranges",
+      "flash card game",
+      "play with numbers",
+      "vallam kali"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "bejm102",
+   "part_no": 2,
+   "chapter_no": 2,
+   "title": "Shapes Around Us",
+   "pages": 7,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      7
+     ],
+     "terms": [
+      "instruments",
+      "classmates",
+      "heena and atif"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "bejm103",
+   "part_no": 3,
+   "chapter_no": 3,
+   "title": "Fun with Numbers",
+   "pages": 9,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      9
+     ],
+     "terms": [
+      "ginladi",
+      "number window",
+      "exploring patterns"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "bejm104",
+   "part_no": 4,
+   "chapter_no": 4,
+   "title": "Shadow Story",
+   "pages": 12,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "(Togalu)",
+     "pages": [
+      1,
+      8
+     ],
+     "terms": [
+      "fun with shadows",
+      "hide and seek",
+      "catch the corner",
+      "origami fun"
+     ]
+    },
+    {
+     "id": "s2",
+     "heading": "Patterns",
+     "pages": [
+      9,
+      12
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "bejm105",
+   "part_no": 5,
+   "chapter_no": 5,
+   "title": "Playing with Lines",
+   "pages": 6,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      6
+     ],
+     "terms": [
+      "horizontal and slanting"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "bejm106",
+   "part_no": 6,
+   "chapter_no": 6,
+   "title": "Decoration for Festival",
+   "pages": 21,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      21
+     ],
+     "terms": [
+      "ginladi",
+      "playing with blocks",
+      "decoration for celebration",
+      "together",
+      "number line",
+      "add these numbers",
+      "following",
+      "decorating with garlands",
+      "skip the rope"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "bejm107",
+   "part_no": 7,
+   "chapter_no": 7,
+   "title": "Rani's Gift",
+   "pages": 12,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      8
+     ],
+     "terms": [
+      "objects"
+     ]
+    },
+    {
+     "id": "s1",
+     "heading": "Tick üthe vegetables and fruits which will make the",
+     "pages": [
+      8,
+      12
+     ],
+     "terms": [
+      "nimbu pani",
+      "water",
+      "lemon juice",
+      "salt"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "bejm108",
+   "part_no": 8,
+   "chapter_no": 8,
+   "title": "Grouping and Sharing",
+   "pages": 15,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      15
+     ],
+     "terms": [
+      "complete the table",
+      "making multiplication table"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "bejm109",
+   "part_no": 9,
+   "chapter_no": 9,
+   "title": "Which Season is it?",
+   "pages": 15,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      6
+     ],
+     "terms": [
+      "months",
+      "seasons",
+      "spring",
+      "autumn",
+      "calendar fun",
+      "number of days",
+      "hours",
+      "days"
+     ]
+    },
+    {
+     "id": "s1",
+     "heading": "Tripto Vijayawada",
+     "pages": [
+      7,
+      15
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "bejm110",
+   "part_no": 10,
+   "chapter_no": 10,
+   "title": "Fun at the Fair",
+   "pages": 10,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      10
+     ],
+     "terms": [
+      "indian currency",
+      "money",
+      "pop the balloon",
+      "following balloons"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "bejm111",
+   "part_no": 11,
+   "chapter_no": 11,
+   "title": "Data Handling",
+   "pages": 16,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      15
+     ],
+     "terms": [
+      "favourite colours",
+      "green",
+      "picnic day",
+      "games we play",
+      "house",
+      "matchsticks"
+     ]
+    },
+    {
+     "id": "s1",
+     "heading": "Notes",
+     "pages": [
+      16,
+      16
+     ],
+     "terms": []
+    }
+   ]
+  }
+ ]
+}

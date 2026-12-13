@@ -8,6 +8,13 @@ Already published as an animated reel: `topic-science6-09-potato-salt-and-sawdus
 ## What the reel must teach
 Use water to float the sawdust, a sieve to catch the potato, and evaporation to recover the salt.
 
+## Where the book teaches it
+Methods of Separation in Everyday Life (fecu1, edition printed 2026): fecu109#s10 Activity 9.6: Let us play (pages 13-13); fecu109#s9 Do you know? Activity 9.5: Let us design and create (pages 10-13). Match: high.
+
+Book terms to use: create, churning, magnetic separation.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

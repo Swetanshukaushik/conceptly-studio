@@ -8,8 +8,8 @@
   "book_code": "fecu1",
   "chapter_no": 4,
   "chapter_title": "Exploring Magnets",
-  "chapter_title_source": "repo",
-  "topic_source": "authored from the chapter title and the book's themes; check against the printed chapter before sign-off"
+  "chapter_title_source": "book",
+  "topic_source": "authored in our own words, then matched to the NCERT book section(s) in syllabus_context; the section text is served locally at generation time (src/services/ncert_packs.py syllabus_text)"
  },
  "topic": {
   "title": "How A Compass Finds North",
@@ -224,5 +224,43 @@
   "topicId": "topic-science6-04-how-a-compass-finds-north",
   "reelId": "reel-science6-04-how-a-compass-finds-north-1",
   "tier": "free"
+ },
+ "syllabus_context": {
+  "book": {
+   "code": "fecu1",
+   "file": "fecu104",
+   "chapter_title": "Exploring Magnets",
+   "edition": 2026
+  },
+  "sections": [
+   {
+    "ref": "fecu104#4.3",
+    "heading": "Finding Directions",
+    "pages": [
+     5,
+     7
+    ]
+   },
+   {
+    "ref": "fecu104#4.4",
+    "heading": "Attraction and Repulsion between Magnets",
+    "pages": [
+     8,
+     11
+    ]
+   }
+  ],
+  "key_terms": [],
+  "depth": {
+   "class": 6,
+   "age": "11 to 14",
+   "stay_within": "Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.",
+   "leave_for_later": []
+  },
+  "match": {
+   "score": 148.46,
+   "confidence": "high"
+  },
+  "key_fact": "A freely turning magnet lines up north and south because Earth itself acts like a giant magnet."
  }
 }

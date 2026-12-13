@@ -1,0 +1,1295 @@
+{
+ "code": "keph2",
+ "class": 11,
+ "subject": "physics",
+ "book": "Physics Part II",
+ "book_status": "current",
+ "edition": {
+  "first": 2006,
+  "latest_print": 2026
+ },
+ "chapters": [
+  {
+   "file": "keph201",
+   "part_no": 1,
+   "chapter_no": 8,
+   "title": "Mechanical Properties of Solids",
+   "pages": 13,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.1",
+     "heading": "INTRODUCTION",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "elasticity",
+      "elastic",
+      "plastic",
+      "plasticity"
+     ]
+    },
+    {
+     "id": "8.2",
+     "heading": "STRESS AND STRAIN",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": [
+      "stress",
+      "tensile stress",
+      "compressive stress",
+      "longitudinal strain",
+      "tangential",
+      "shearing stress",
+      "shearing",
+      "strain",
+      "hydraulic stress",
+      "volume strain"
+     ]
+    },
+    {
+     "id": "8.3",
+     "heading": "HOOKE’S LAW",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.4",
+     "heading": "STRESS-STRAIN CURVE",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": [
+      "yield point",
+      "elastic limit",
+      "yield",
+      "strength",
+      "permanent",
+      "set",
+      "plastic",
+      "deformation",
+      "ultimate tensile strength",
+      "brittle",
+      "ductile",
+      "elastomers"
+     ]
+    },
+    {
+     "id": "8.5",
+     "heading": "ELASTIC MODULI",
+     "pages": [
+      4,
+      4
+     ],
+     "terms": [
+      "modulus of elasticity"
+     ]
+    },
+    {
+     "id": "8.5.1",
+     "heading": "Young’s Modulus",
+     "pages": [
+      4,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.5.2",
+     "heading": "Shear Modulus",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.5.3",
+     "heading": "Bulk Modulus",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": [
+      "solids",
+      "liquids",
+      "gases",
+      "lateral strain",
+      "ratio"
+     ]
+    },
+    {
+     "id": "8.5.5",
+     "heading": "Elastic Potential Energy in a Stretched Wire",
+     "pages": [
+      8,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.6",
+     "heading": "APPLICATIONS OF ELASTIC BEHAVIOUR OF MATERIALS",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "SUMMARY",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s12",
+     "heading": "POINTS TO PONDER",
+     "pages": [
+      11,
+      11
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s13",
+     "heading": "EXERCISES",
+     "pages": [
+      11,
+      13
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "keph202",
+   "part_no": 2,
+   "chapter_no": 9,
+   "title": "Mechanical Properties of Fluids",
+   "pages": 22,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.1",
+     "heading": "INTRODUCTION",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.2",
+     "heading": "PRESSURE",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": [
+      "average pressure"
+     ]
+    },
+    {
+     "id": "9.2.1",
+     "heading": "Pascal’s Law",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.2.2",
+     "heading": "Variation of Pressure with Depth",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": [
+      "gauge pressure",
+      "hydrostatic paradox"
+     ]
+    },
+    {
+     "id": "9.2.3",
+     "heading": "Atmospheric Pressure and",
+     "pages": [
+      4,
+      6
+     ],
+     "terms": [
+      "gauge pressure"
+     ]
+    },
+    {
+     "id": "9.2.4",
+     "heading": "Hydraulic Machines",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": [
+      "whenever",
+      "hydraulic lift",
+      "hydraulic brakes"
+     ]
+    },
+    {
+     "id": "9.3",
+     "heading": "STREAMLINE FLOW",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": [
+      "steady",
+      "streamline",
+      "equation of continuity",
+      "turbulent"
+     ]
+    },
+    {
+     "id": "9.4",
+     "heading": "BERNOULLI’S PRINCIPLE",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.4.1",
+     "heading": "Speed of Efflux: Torricelli’s Law",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.4.2",
+     "heading": "Dynamic Lift",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": [
+      "magnus effect"
+     ]
+    },
+    {
+     "id": "9.5",
+     "heading": "VISCOSITY",
+     "pages": [
+      11,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.5.1",
+     "heading": "Stokes’ Law",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.6",
+     "heading": "SURFACE TENSION",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.6.2",
+     "heading": "Surface Energy and Surface Tension",
+     "pages": [
+      14,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.6.1",
+     "heading": "Surface Energy",
+     "pages": [
+      14,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.6.3",
+     "heading": "Angle of Contact",
+     "pages": [
+      16,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.6.4",
+     "heading": "Drops and Bubbles",
+     "pages": [
+      17,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.6.5",
+     "heading": "Capillary Rise",
+     "pages": [
+      17,
+      18
+     ],
+     "terms": [
+      "capillary is concave"
+     ]
+    },
+    {
+     "id": "s19",
+     "heading": "SUMMARY",
+     "pages": [
+      18,
+      19
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s20",
+     "heading": "POINTS TO PONDER",
+     "pages": [
+      19,
+      20
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s21",
+     "heading": "EXERCISES",
+     "pages": [
+      20,
+      22
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "keph203",
+   "part_no": 3,
+   "chapter_no": 10,
+   "title": "Thermal Properties of Matter",
+   "pages": 24,
+   "sections": [
+    {
+     "id": "10.1",
+     "heading": "INTRODUCTION",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.2",
+     "heading": "TEMPERATURE AND HEAT",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "difference"
+     ]
+    },
+    {
+     "id": "10.3",
+     "heading": "MEASUREMENT OF TEMPERATURE",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.4",
+     "heading": "IDEAL-GAS EQUATION AND ABSOLUTE TEMPERATURE",
+     "pages": [
+      2,
+      7
+     ],
+     "terms": [
+      "expansion",
+      "ideal-gas equation",
+      "absolute zero",
+      "linear",
+      "area",
+      "volume expansion",
+      "coefficient of linear",
+      "coefficient of volume",
+      "thermal stress"
+     ]
+    },
+    {
+     "id": "10.6",
+     "heading": "SPECIFIC HEAT CAPACITY",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": [
+      "capacity",
+      "heat capacity",
+      "specific heat",
+      "specific heat capacity",
+      "molar specific heat",
+      "constant pressure",
+      "volume"
+     ]
+    },
+    {
+     "id": "10.7",
+     "heading": "CALORIMETRY",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": [
+      "calorimeter"
+     ]
+    },
+    {
+     "id": "10.8",
+     "heading": "CHANGE OF STATE",
+     "pages": [
+      9,
+      11
+     ],
+     "terms": [
+      "boiling point",
+      "triple point",
+      "melting",
+      "freezing",
+      "melting point",
+      "normal melting point",
+      "regelation",
+      "vaporisation",
+      "fusion",
+      "curve",
+      "vaporisation curve",
+      "sublimation curve"
+     ]
+    },
+    {
+     "id": "10.8.1",
+     "heading": "Latent Heat",
+     "pages": [
+      11,
+      13
+     ],
+     "terms": [
+      "fusion"
+     ]
+    },
+    {
+     "id": "10.9",
+     "heading": "HEAT TRANSFER",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.9.1",
+     "heading": "Conduction",
+     "pages": [
+      13,
+      16
+     ],
+     "terms": [
+      "thermal conductivity",
+      "metals",
+      "gases"
+     ]
+    },
+    {
+     "id": "10.9.2",
+     "heading": "Convection",
+     "pages": [
+      16,
+      17
+     ],
+     "terms": [
+      "trade wind"
+     ]
+    },
+    {
+     "id": "10.9.3",
+     "heading": "Radiation",
+     "pages": [
+      17,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.9.4",
+     "heading": "Blackbody Radiation",
+     "pages": [
+      17,
+      18
+     ],
+     "terms": [
+      "boltzmann law"
+     ]
+    },
+    {
+     "id": "10.10",
+     "heading": "NEWTON’S LAW OF COOLING",
+     "pages": [
+      18,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "s15",
+     "heading": "SUMMARY",
+     "pages": [
+      20,
+      22
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s16",
+     "heading": "POINTS TO PONDER",
+     "pages": [
+      22,
+      22
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s17",
+     "heading": "EXERCISES",
+     "pages": [
+      22,
+      24
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "keph204",
+   "part_no": 4,
+   "chapter_no": 11,
+   "title": "Thermodynamics",
+   "pages": 18,
+   "sections": [
+    {
+     "id": "11.1",
+     "heading": "INTRODUCTION",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.2",
+     "heading": "THERMAL EQUILIBRIUM",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": [
+      "adiabatic wall",
+      "diathermic wall"
+     ]
+    },
+    {
+     "id": "11.3",
+     "heading": "ZEROTH LAW OF THERMODYNAMICS",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": [
+      "thermodynamics"
+     ]
+    },
+    {
+     "id": "11.4",
+     "heading": "HEAT, INTERNAL ENERGY AND WORK",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": [
+      "heat"
+     ]
+    },
+    {
+     "id": "11.5",
+     "heading": "FIRST LAW OF THERMODYNAMICS",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.6",
+     "heading": "SPECIFIC HEAT CAPACITY",
+     "pages": [
+      6,
+      8
+     ],
+     "terms": [
+      "specific heat",
+      "equilibrium state",
+      "isotherm",
+      "extensive",
+      "intensive"
+     ]
+    },
+    {
+     "id": "11.8.1",
+     "heading": "Quasi-static process",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": [
+      "isothermal process",
+      "isobaric processes",
+      "isochoric",
+      "processes",
+      "adiabatic"
+     ]
+    },
+    {
+     "id": "11.8.2",
+     "heading": "Isothermal process",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.8.3",
+     "heading": "Adiabatic process",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.8.4",
+     "heading": "Isochoric process",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.8.5",
+     "heading": "Isobaric process",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.8.6",
+     "heading": "Cyclic process",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.9",
+     "heading": "SECOND LAW OF THERMODYNAMICS",
+     "pages": [
+      11,
+      11
+     ],
+     "terms": [
+      "kelvin-planck statement",
+      "clausius statement"
+     ]
+    },
+    {
+     "id": "11.10",
+     "heading": "REVERSIBLE AND IRREVERSIBLE PROCESSES",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.11",
+     "heading": "CARNOT ENGINE",
+     "pages": [
+      12,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s16",
+     "heading": "SUMMARY",
+     "pages": [
+      14,
+      16
+     ],
+     "terms": [
+      "quantity",
+      "dimensions"
+     ],
+     "end_matter": true
+    },
+    {
+     "id": "s17",
+     "heading": "POINTS TO PONDER",
+     "pages": [
+      16,
+      17
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s18",
+     "heading": "EXERCISES",
+     "pages": [
+      17,
+      18
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "keph205",
+   "part_no": 5,
+   "chapter_no": 12,
+   "title": "Kinetic Theory",
+   "pages": 15,
+   "sections": [
+    {
+     "id": "12.1",
+     "heading": "INTRODUCTION",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.2",
+     "heading": "MOLECULAR NATURE OF MATTER",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": [
+      "mean",
+      "free path"
+     ]
+    },
+    {
+     "id": "12.3",
+     "heading": "BEHAVIOUR OF GASES",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": [
+      "ideal gas"
+     ]
+    },
+    {
+     "id": "12.4",
+     "heading": "KINETIC THEORY OF AN IDEAL GAS",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.4.1",
+     "heading": "Pressure of an Ideal Gas",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.4.2",
+     "heading": "Kinetic Interpretation of Temperature",
+     "pages": [
+      7,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.5",
+     "heading": "LAW OF EQUIPARTITION OF ENERGY",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": [
+      "law"
+     ]
+    },
+    {
+     "id": "12.6.1",
+     "heading": "Monatomic Gases",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.6.2",
+     "heading": "Diatomic Gases",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.6.3",
+     "heading": "Polyatomic Gases",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.6.4",
+     "heading": "Specific Heat Capacity of Solids",
+     "pages": [
+      11,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.7",
+     "heading": "MEAN FREE PATH",
+     "pages": [
+      11,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "s13",
+     "heading": "SUMMARY",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s14",
+     "heading": "POINTS TO PONDER",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "keph206",
+   "part_no": 6,
+   "chapter_no": 13,
+   "title": "Oscillations",
+   "pages": 19,
+   "sections": [
+    {
+     "id": "13.1",
+     "heading": "INTRODUCTION",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.2",
+     "heading": "PERIODIC AND OSCILLATORY MOTIONS",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": [
+      "periodic motion",
+      "oscillations",
+      "vibrations"
+     ]
+    },
+    {
+     "id": "13.2.1",
+     "heading": "Period and frequency",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": [
+      "motion",
+      "periodic",
+      "period"
+     ]
+    },
+    {
+     "id": "13.2.2",
+     "heading": "Displacement",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": [
+      "coefficients"
+     ]
+    },
+    {
+     "id": "13.3",
+     "heading": "SIMPLE HARMONIC MOTION",
+     "pages": [
+      4,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.4",
+     "heading": "SIMPLE HARMONIC MOTION AND UNIFORM CIRCULAR MOTION",
+     "pages": [
+      6,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.5",
+     "heading": "VELOCITY AND ACCELERATION IN SIMPLE HARMONIC MOTION",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.6",
+     "heading": "FORCE LAW FOR SIMPLE HARMONIC MOTION",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.7",
+     "heading": "ENERGY IN SIMPLE HARMONIC MOTION",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.8",
+     "heading": "The Simple Pendulum",
+     "pages": [
+      12,
+      14
+     ],
+     "terms": [
+      "expressed"
+     ]
+    },
+    {
+     "id": "s11",
+     "heading": "SUMMARY",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s12",
+     "heading": "POINTS TO PONDER",
+     "pages": [
+      15,
+      16
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s13",
+     "heading": "Exercises",
+     "pages": [
+      16,
+      19
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "keph207",
+   "part_no": 7,
+   "chapter_no": 14,
+   "title": "Waves",
+   "pages": 22,
+   "sections": [
+    {
+     "id": "14.1",
+     "heading": "INTRODUCTION",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": [
+      "waves",
+      "restoring force"
+     ]
+    },
+    {
+     "id": "14.2",
+     "heading": "TRANSVERSE AND LONGITUDINAL WAVES",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": [
+      "capillary waves",
+      "gravity waves"
+     ]
+    },
+    {
+     "id": "14.3",
+     "heading": "DISPLACEMENT RELATION IN A PROGRESSIVE WAVE",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "14.3.1",
+     "heading": "Amplitude and Phase",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": [
+      "amplitude"
+     ]
+    },
+    {
+     "id": "14.3.2",
+     "heading": "Wavelength and Angular Wave",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": [
+      "number"
+     ]
+    },
+    {
+     "id": "14.3.3",
+     "heading": "Period, Angular Frequency and",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "14.4",
+     "heading": "THE SPEED OF A TRAVELLING WAVE",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "14.4.1",
+     "heading": "Speed of a Transverse Wave on Stretched String",
+     "pages": [
+      8,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "14.4.2",
+     "heading": "Speed of a Longitudinal Wave",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": [
+      "speed of sound"
+     ]
+    },
+    {
+     "id": "14.5",
+     "heading": "THE PRINCIPLE OF SUPERPOSITION OF WAVES",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "14.6",
+     "heading": "REFLECTION OF WAVES",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "14.6.1",
+     "heading": "Standing Waves and Normal Modes",
+     "pages": [
+      12,
+      16
+     ],
+     "terms": [
+      "refracted",
+      "wave",
+      "nodes",
+      "antinodes",
+      "normal modes",
+      "fundamental",
+      "mode",
+      "first harmonic",
+      "odd harmonics",
+      "resonance",
+      "second harmonic"
+     ]
+    },
+    {
+     "id": "14.7",
+     "heading": "BEATS",
+     "pages": [
+      16,
+      18
+     ],
+     "terms": [
+      "shruti pillar",
+      "laya thoongal"
+     ]
+    },
+    {
+     "id": "s14",
+     "heading": "SUMMARY",
+     "pages": [
+      18,
+      20
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s15",
+     "heading": "POINTS TO PONDER",
+     "pages": [
+      20,
+      20
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s16",
+     "heading": "EXERCISES",
+     "pages": [
+      20,
+      22
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  }
+ ]
+}

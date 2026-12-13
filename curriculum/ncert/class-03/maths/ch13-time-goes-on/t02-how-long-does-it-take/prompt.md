@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c03-maths-ch13-t02
 ## What the reel must teach
 Time is measured in minutes and hours, and we can find how long a job takes.
 
+## Where the book teaches it
+Time Goes On (cemm1, edition printed 2025): cemm113#s9 Let us Think (pages 9-12); cemm113#s8 Birth Certificate Visit to Nani’s House (Grandma’s House) (pages 9-9). Match: high.
+
+Book terms to use: process.
+
+Depth: Teach at the level of the Class 3 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

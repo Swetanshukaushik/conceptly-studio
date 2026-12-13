@@ -6,6 +6,11 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-science-ch04-
 ## What the reel must teach
 Soap molecules surround oily dirt and lift it off in water.
 
+## Where the book teaches it
+Carbon and its Compounds (jesc1, edition printed 2026): jesc104#4.5 SOAPS AND DETERGENTS (pages 17-20). Match: high.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

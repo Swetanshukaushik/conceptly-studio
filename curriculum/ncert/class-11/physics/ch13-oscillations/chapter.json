@@ -1,0 +1,11 @@
+{
+ "class": 11,
+ "subject": "physics",
+ "chapter_no": 13,
+ "title": "Oscillations",
+ "title_confirmed": true,
+ "topics": [
+  "Simple Harmonic Motion",
+  "The Simple Pendulum"
+ ]
+}

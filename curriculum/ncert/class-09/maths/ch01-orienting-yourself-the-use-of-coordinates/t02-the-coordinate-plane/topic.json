@@ -8,8 +8,8 @@
   "book_code": "iemh1+iemh2",
   "chapter_no": 1,
   "chapter_title": "Orienting Yourself: The Use of Coordinates",
-  "chapter_title_source": "public",
-  "topic_source": "authored from the chapter title and the book's themes; check against the printed chapter before sign-off"
+  "chapter_title_source": "book",
+  "topic_source": "authored in our own words, then matched to the NCERT book section(s) in syllabus_context; the section text is served locally at generation time (src/services/ncert_packs.py syllabus_text)"
  },
  "topic": {
   "title": "The Coordinate Plane",
@@ -276,5 +276,51 @@
   "3. Request the clip length in clip_request_sec and trim to the shot's seconds. Re-roll a shot that drifts from its keyframe rather than editing the prompt.",
   "4. Write the narration with _spec/master_prompt.md (word budget above), render the voice with the studio voice step, then place the shots on the timeline, add overlays and captions, and export 9:16."
  ],
- "existing_reel": null
+ "existing_reel": null,
+ "syllabus_context": {
+  "book": {
+   "code": "iemh1",
+   "file": "iemh101",
+   "chapter_title": "Orienting Yourself: The Use of Coordinates",
+   "edition": 2026
+  },
+  "sections": [
+   {
+    "ref": "iemh101#1.4",
+    "heading": "Distance Between Two Points in the 2-D Plane",
+    "pages": [
+     8,
+     15
+    ]
+   },
+   {
+    "ref": "iemh101#1.1",
+    "heading": "Introduction",
+    "pages": [
+     1,
+     2
+    ]
+   }
+  ],
+  "key_terms": [
+   "cartesian plane",
+   "coordinate plane",
+   "xy-plane",
+   "x-axis",
+   "y-axis",
+   "quadrants",
+   "origin"
+  ],
+  "depth": {
+   "class": 9,
+   "age": "14 to 16",
+   "stay_within": "Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.",
+   "leave_for_later": []
+  },
+  "match": {
+   "score": 78.05,
+   "confidence": "high"
+  },
+  "key_fact": "Two number lines meeting at zero divide the plane into four quadrants."
+ }
 }

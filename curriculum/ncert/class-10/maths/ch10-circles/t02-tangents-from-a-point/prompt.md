@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-maths-ch10-t0
 ## What the reel must teach
 Two tangents drawn from an outside point to a circle are equal in length.
 
+## Where the book teaches it
+Circles (jemh1, edition printed 2025): jemh110#10.3 Number of Tangents from a Point on a Circle (pages 4-8); jemh110#10.2 Tangent to a Circle (pages 2-4). Match: high.
+
+Book terms to use: point of contact, touch.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

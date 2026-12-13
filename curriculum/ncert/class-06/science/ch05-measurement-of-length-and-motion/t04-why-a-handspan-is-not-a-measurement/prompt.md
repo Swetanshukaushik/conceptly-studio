@@ -8,6 +8,11 @@ Already published as an animated reel: `topic-science6-05-why-a-handspan-is-not-
 ## What the reel must teach
 A fair measurement needs a standard unit like the metre, which is the same for everyone.
 
+## Where the book teaches it
+Measurement of Length and Motion (fecu1, edition printed 2026): fecu105#5.1 How do we Measure? (pages 2-4); fecu105#5.3 Correct Way of Measuring Length (pages 6-9). Match: high.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

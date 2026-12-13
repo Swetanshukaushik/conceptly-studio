@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c03-maths-ch09-t02
 ## What the reel must teach
 Digits in bigger numbers are grouped by place value to read them.
 
+## Where the book teaches it
+House of Hundreds - II (cemm1, edition printed 2025): cemm109#s5 Let us Do (pages 6-8); cemm109#s3 Tambola (pages 4-5). Match: high.
+
+Depth: Teach at the level of the Class 3 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

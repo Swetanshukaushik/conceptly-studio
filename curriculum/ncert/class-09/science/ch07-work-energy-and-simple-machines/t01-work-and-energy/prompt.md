@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-science-ch07-
 ## What the reel must teach
 Work is done when a force moves an object, and energy is the ability to do work.
 
+## Where the book teaches it
+Work, Energy, and Simple Machines (iesc1, edition printed 2026): iesc107#7.6.2 Inclined plane (pages 16-18); iesc107#7.6.3 Lever (pages 18-24). Match: high.
+
+Book terms to use: inclined plane, lever, fulcrum, load, effort.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

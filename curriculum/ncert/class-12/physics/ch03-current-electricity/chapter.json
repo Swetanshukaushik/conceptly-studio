@@ -1,0 +1,13 @@
+{
+ "class": 12,
+ "subject": "physics",
+ "chapter_no": 3,
+ "title": "Current Electricity",
+ "title_confirmed": true,
+ "topics": [
+  "Electric Current And Drift Velocity",
+  "Ohm's Law And Resistivity",
+  "Kirchhoff's Rules",
+  "Wheatstone Bridge"
+ ]
+}

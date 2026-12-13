@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-science-ch12-
 ## What the reel must teach
 A solar eclipse happens when the Moon blocks the Sun, and a lunar eclipse when Earth's shadow falls on the Moon.
 
+## Where the book teaches it
+Earth, Moon, and the Sun (gecu1, edition printed 2026): gecu112#12.3.2 Lunar eclipse (pages 14-16); gecu112#12.3.1 Solar eclipse (pages 12-14). Match: high.
+
+Book terms to use: lunar eclipse, total lunar eclipse, partial lunar eclipse, solar eclipse, apparent size.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: luni-solar calendars (class 8), calendars (class 8).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

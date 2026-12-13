@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-maths-ch05-t0
 ## What the reel must teach
 In a right triangle the sine is the ratio of the opposite side to the hypotenuse.
 
+## Where the book teaches it
+I'm Up and Down, and Round and Round (iemh1, edition printed 2026): iemh105#5.8 Concyclicity of Points (pages 20-26); iemh105#5.7.1 Angle subtended by an arc at a point on the circle outside the arc (pages 16-19). Match: high.
+
+Book terms to use: concyclic, cyclic, radius, centre, reflection symmetry.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: jiva (class 10), sinus (class 10), trigonometric ratios (class 10), ardha-jya (class 10), jya (class 10), cosine (class 10).
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

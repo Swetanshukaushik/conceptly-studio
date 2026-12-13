@@ -1,0 +1,992 @@
+{
+ "code": "keph1",
+ "class": 11,
+ "subject": "physics",
+ "book": "Physics Part I",
+ "book_status": "current",
+ "edition": {
+  "first": null,
+  "latest_print": null
+ },
+ "chapters": [
+  {
+   "file": "keph101",
+   "part_no": 1,
+   "chapter_no": 1,
+   "title": "Units and Measurement",
+   "pages": 12,
+   "sections": [
+    {
+     "id": "1.1",
+     "heading": "INTRODUCTION",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": [
+      "fundamental",
+      "base units",
+      "derived units",
+      "system of units"
+     ]
+    },
+    {
+     "id": "1.2",
+     "heading": "THE INTERNATIONAL SYSTEM OF UNITS",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.3",
+     "heading": "SIGNIFICANT FIGURES",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": [
+      "significant",
+      "digits",
+      "significant figures"
+     ]
+    },
+    {
+     "id": "1.3.1",
+     "heading": "Rules for Arithmetic Operations with Significant Figures",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": [
+      "decimal places",
+      "addition",
+      "subtraction"
+     ]
+    },
+    {
+     "id": "1.3.2",
+     "heading": "Rounding off the Uncertain Digits",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.3.3",
+     "heading": "Rules for Determining the Uncertainty in the Results of Arithmetic",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": [
+      "calculations",
+      "significant figures"
+     ]
+    },
+    {
+     "id": "1.4",
+     "heading": "DIMENSIONS OF PHYSICAL QUANTITIES",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.5",
+     "heading": "DIMENSIONAL FORMULAE",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.6",
+     "heading": "DIMENSIONAL ANALYSIS AND ITS APPLICATIONS",
+     "pages": [
+      7,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.6.2",
+     "heading": "Deducing Relation among the",
+     "pages": [
+      9,
+      12
+     ],
+     "terms": [
+      "physical"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "keph102",
+   "part_no": 2,
+   "chapter_no": 2,
+   "title": "Motion in a Straight Line",
+   "pages": 14,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.1",
+     "heading": "INTRODUCTION",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "rectilinear motion"
+     ]
+    },
+    {
+     "id": "2.2",
+     "heading": "INSTANTANEOUS VELOCITY AND SPEED",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": [
+      "instantaneous velocity",
+      "graphically",
+      "process becomes clear",
+      "instants",
+      "instantaneous speed"
+     ]
+    },
+    {
+     "id": "2.3",
+     "heading": "ACCELERATION",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": [
+      "time",
+      "curve",
+      "represents"
+     ]
+    },
+    {
+     "id": "2.4",
+     "heading": "KINEMATIC EQUATIONS",
+     "pages": [
+      5,
+      9
+     ],
+     "terms": [
+      "reaction time"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "SUMMARY",
+     "pages": [
+      9,
+      11
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s6",
+     "heading": "POINTS TO PONDER",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s7",
+     "heading": "EXERCISES",
+     "pages": [
+      12,
+      14
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "keph103",
+   "part_no": 3,
+   "chapter_no": 3,
+   "title": "Motion in a Plane",
+   "pages": 22,
+   "sections": [
+    {
+     "id": "3.1",
+     "heading": "INTRODUCTION",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.2",
+     "heading": "SCALARS AND VECTORS",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "vector"
+     ]
+    },
+    {
+     "id": "3.2.1",
+     "heading": "Position and Displacement Vectors",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": [
+      "displacement vector"
+     ]
+    },
+    {
+     "id": "3.2.2",
+     "heading": "Equality of Vectors",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.3",
+     "heading": "MULTIPLICATION OF VECTORS BY REAL NUMBERS",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.4",
+     "heading": "ADDITION AND SUBTRACTION OF VECTORS — GRAPHICAL METHOD",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.5",
+     "heading": "RESOLUTION OF VECTORS",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.6",
+     "heading": "VECTOR ADDITION – ANALYTICAL METHOD",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": [
+      "law of cosines",
+      "law of sines"
+     ]
+    },
+    {
+     "id": "3.7",
+     "heading": "MOTION IN A PLANE",
+     "pages": [
+      8,
+      11
+     ],
+     "terms": [
+      "acceleration",
+      "motion",
+      "average acceleration"
+     ]
+    },
+    {
+     "id": "3.8",
+     "heading": "MOTION IN A PLANE WITH CONSTANT ACCELERATION",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.9",
+     "heading": "PROJECTILE MOTION",
+     "pages": [
+      12,
+      14
+     ],
+     "terms": [
+      "projectile",
+      "world systems",
+      "separate simultaneous one-dimensional",
+      "perpendicular directions",
+      "time of flight",
+      "horizontal",
+      "range",
+      "sciences"
+     ]
+    },
+    {
+     "id": "3.10",
+     "heading": "UNIFORM CIRCULAR MOTION",
+     "pages": [
+      14,
+      22
+     ],
+     "terms": [
+      "uniform circular motion",
+      "centripetal",
+      "acceleration"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "keph104",
+   "part_no": 4,
+   "chapter_no": 4,
+   "title": "Laws of Motion",
+   "pages": 22,
+   "sections": [
+    {
+     "id": "4.1",
+     "heading": "INTRODUCTION",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "distance",
+      "uniform motion"
+     ]
+    },
+    {
+     "id": "4.2",
+     "heading": "ARISTOTLE’S FALLACY",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.3",
+     "heading": "THE LAW OF INERTIA",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.4",
+     "heading": "NEWTON’S FIRST LAW OF MOTION",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": [
+      "thus",
+      "different bodies"
+     ]
+    },
+    {
+     "id": "4.5",
+     "heading": "NEWTON’S SECOND LAW OF MOTION",
+     "pages": [
+      5,
+      8
+     ],
+     "terms": [
+      "momentum",
+      "impulse"
+     ]
+    },
+    {
+     "id": "4.6",
+     "heading": "NEWTON’S THIRD LAW OF MOTION",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": [
+      "opposite reaction",
+      "act"
+     ]
+    },
+    {
+     "id": "4.7",
+     "heading": "CONSERVATION OF MOMENTUM",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": [
+      "law of conservation"
+     ]
+    },
+    {
+     "id": "4.8",
+     "heading": "EQUILIBRIUM OF A PARTICLE",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.9",
+     "heading": "COMMON FORCES IN MECHANICS",
+     "pages": [
+      11,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.10",
+     "heading": "CIRCULAR MOTION",
+     "pages": [
+      15,
+      20
+     ],
+     "terms": [
+      "action-reaction pairs"
+     ]
+    },
+    {
+     "id": "s11",
+     "heading": "EXERCISES",
+     "pages": [
+      20,
+      22
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "keph105",
+   "part_no": 5,
+   "chapter_no": 5,
+   "title": "Work, Energy and Power",
+   "pages": 21,
+   "sections": [
+    {
+     "id": "5.1",
+     "heading": "INTRODUCTION",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.1.1",
+     "heading": "The Scalar Product",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.3",
+     "heading": "WORK",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.2",
+     "heading": "NOTIONS OF WORK AND KINETIC ENERGY: THE WORK-ENERGY THEOREM",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.4",
+     "heading": "KINETIC ENERGY",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.5",
+     "heading": "WORK DONE BY A VARIABLE FORCE",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.6",
+     "heading": "THE WORK-ENERGY THEOREM FOR A VARIABLE FORCE",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.7",
+     "heading": "THE CONCEPT OF POTENTIAL ENERGY",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.8",
+     "heading": "THE CONSERVATION OF MECHANICAL ENERGY",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.9",
+     "heading": "THE POTENTIAL ENERGY OF A SPRING",
+     "pages": [
+      10,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.11",
+     "heading": "COLLISIONS",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.10",
+     "heading": "POWER",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.11.1",
+     "heading": "Elastic and Inelastic Collisions",
+     "pages": [
+      14,
+      14
+     ],
+     "terms": [
+      "elastic collision",
+      "completely inelastic",
+      "collision",
+      "inelastic collision"
+     ]
+    },
+    {
+     "id": "5.11.2",
+     "heading": "Collisions in One Dimension",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": [
+      "completely inelastic collision",
+      "head-on collision"
+     ]
+    },
+    {
+     "id": "5.11.3",
+     "heading": "Collisions in Two Dimensions",
+     "pages": [
+      15,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "s16",
+     "heading": "SUMMARY",
+     "pages": [
+      16,
+      17
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s17",
+     "heading": "POINTS TO PONDER",
+     "pages": [
+      17,
+      21
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "keph106",
+   "part_no": 6,
+   "chapter_no": 6,
+   "title": "System of Particles and Rotational Motion",
+   "pages": 35,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.1",
+     "heading": "INTRODUCTION",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.1.1",
+     "heading": "What kind of motion can a rigid body have?",
+     "pages": [
+      1,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.2",
+     "heading": "CENTRE OF MASS",
+     "pages": [
+      4,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.3",
+     "heading": "MOTION OF CENTRE OF MASS",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.4",
+     "heading": "LINEAR MOMENTUM OF A SYSTEM OF PARTICLES",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": [
+      "separating"
+     ]
+    },
+    {
+     "id": "6.5",
+     "heading": "VECTOR PRODUCT OF TWO VECTORS",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.6",
+     "heading": "ANGULAR VELOCITY AND ITS RELATION WITH LINEAR VELOCITY",
+     "pages": [
+      12,
+      14
+     ],
+     "terms": [
+      "instantaneous angular velocity"
+     ]
+    },
+    {
+     "id": "6.6.1",
+     "heading": "Angular acceleration",
+     "pages": [
+      14,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.7",
+     "heading": "TORQUE AND ANGULAR MOMENTUM",
+     "pages": [
+      14,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.7.1",
+     "heading": "Moment of force (Torque)",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": [
+      "moment of force",
+      "torque",
+      "couple"
+     ]
+    },
+    {
+     "id": "6.7.2",
+     "heading": "Angular momentum of a particle",
+     "pages": [
+      15,
+      18
+     ],
+     "terms": [
+      "point",
+      "torques"
+     ]
+    },
+    {
+     "id": "6.8",
+     "heading": "EQUILIBRIUM OF A RIGID BODY",
+     "pages": [
+      18,
+      20
+     ],
+     "terms": [
+      "couple",
+      "torque"
+     ]
+    },
+    {
+     "id": "6.8.1",
+     "heading": "Principle of moments",
+     "pages": [
+      20,
+      21
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.8.2",
+     "heading": "Centre of gravity",
+     "pages": [
+      21,
+      23
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.9",
+     "heading": "MOMENT OF INERTIA",
+     "pages": [
+      23,
+      25
+     ],
+     "terms": [
+      "radius of gyration",
+      "gyration",
+      "flywheel"
+     ]
+    },
+    {
+     "id": "6.10",
+     "heading": "KINEMATICS OF ROTATIONAL MOTION ABOUT A FIXED AXIS",
+     "pages": [
+      25,
+      27
+     ],
+     "terms": [
+      "body",
+      "axis"
+     ]
+    },
+    {
+     "id": "6.11",
+     "heading": "DYNAMICS OF ROTATIONAL MOTION ABOUT A FIXED AXIS",
+     "pages": [
+      27,
+      30
+     ],
+     "terms": [
+      "simplification",
+      "linear motion"
+     ]
+    },
+    {
+     "id": "6.12",
+     "heading": "ANGULAR MOMENTUM IN CASE OF ROTATION ABOUT A FIXED AXIS",
+     "pages": [
+      30,
+      31
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.12.1",
+     "heading": "Conservation of angular momentum",
+     "pages": [
+      31,
+      32
+     ],
+     "terms": []
+    },
+    {
+     "id": "s20",
+     "heading": "SUMMARY",
+     "pages": [
+      32,
+      33
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s21",
+     "heading": "POINTS TO PONDER",
+     "pages": [
+      33,
+      34
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s22",
+     "heading": "EXERCISES",
+     "pages": [
+      34,
+      35
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "keph107",
+   "part_no": 7,
+   "chapter_no": 7,
+   "title": "Gravitation",
+   "pages": 17,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.2",
+     "heading": "KEPLER’S LAWS",
+     "pages": [
+      2,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.4",
+     "heading": "THE GRAVITATIONAL CONSTANT",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.5",
+     "heading": "ACCELERATION DUE TO GRAVITY OF THE EARTH",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.6",
+     "heading": "ACCELERATION DUE TO GRAVITY BELOW AND ABOVE THE SURFACE OF EARTH",
+     "pages": [
+      7,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.8",
+     "heading": "ESCAPE SPEED",
+     "pages": [
+      9,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.9",
+     "heading": "EARTH SATELLITES",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": [
+      "weighing the earth"
+     ]
+    },
+    {
+     "id": "7.10",
+     "heading": "ENERGY OF AN ORBITING SATELLITE",
+     "pages": [
+      12,
+      17
+     ],
+     "terms": []
+    }
+   ]
+  }
+ ]
+}

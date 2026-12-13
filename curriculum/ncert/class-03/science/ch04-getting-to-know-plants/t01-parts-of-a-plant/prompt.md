@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c03-science-ch04-t
 ## What the reel must teach
 A plant has roots, a stem, leaves, flowers and fruits, and each part has a job.
 
+## Where the book teaches it
+Getting to Know Plants (ceev1, edition printed 2026): ceev104#s12 Parts of a Plant (pages 14-15); ceev104#s13 Get to know Barks (pages 15-17). Match: high.
+
+Book terms to use: b.	 write, c.	 draw, rangoli.
+
+Depth: Teach at the level of the Class 3 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: climbers (class 6), creepers (class 6), veins (class 6), venation (class 6), reticulate venation (class 6), parallel venation (class 6).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

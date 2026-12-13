@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c05-science-ch08-t
 ## What the reel must teach
 Fibres are spun into yarn and then woven or knitted into cloth.
 
+## Where the book teaches it
+Clothes: How Things Are Made (eeev1, edition printed 2026): eeev108#s7 Activity 3 (pages 5-8); eeev108#s15 Recycle (pages 12-13). Match: high.
+
+Book terms to use: natural fibres, synthetic fibres.
+
+Depth: Teach at the level of the Class 5 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c03-maths-ch06-t02
 ## What the reel must teach
 Numbers up to 999 can be placed on a number line and compared.
 
+## Where the book teaches it
+House of Hundreds - I (cemm1, edition printed 2025): cemm106#s4 Numbers on a line (pages 7-8); cemm106#s5 Let us Do (pages 8-10). Match: high.
+
+Depth: Teach at the level of the Class 3 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

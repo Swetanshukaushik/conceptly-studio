@@ -8,6 +8,11 @@ Already published as an animated reel: `topic-science6-04-north-meets-south` (se
 ## What the reel must teach
 Like poles repel and unlike poles attract, and only a magnet can repel another magnet.
 
+## Where the book teaches it
+Exploring Magnets (fecu1, edition printed 2026): fecu104#4.4 Attraction and Repulsion between Magnets (pages 8-11); fecu104#4.2 Poles of Magnet (pages 4-5). Match: high.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

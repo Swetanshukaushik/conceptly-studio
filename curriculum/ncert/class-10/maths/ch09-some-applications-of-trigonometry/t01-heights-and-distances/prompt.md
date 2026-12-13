@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-maths-ch09-t0
 ## What the reel must teach
 Angles of elevation and depression help find heights we cannot measure.
 
+## Where the book teaches it
+Some Applications of Trigonometry (jemh1, edition printed 2025): jemh109#9.1 Heights and Distances (pages 1-9). Match: high.
+
+Book terms to use: line of sight, angle of elevation, angle of depression.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

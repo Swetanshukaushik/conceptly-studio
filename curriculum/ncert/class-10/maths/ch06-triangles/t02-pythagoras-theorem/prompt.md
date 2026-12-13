@@ -6,6 +6,11 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-maths-ch06-t0
 ## What the reel must teach
 In a right triangle the square on the hypotenuse equals the sum of the squares on the other sides.
 
+## Where the book teaches it
+Triangles (jemh1, edition printed 2025): jemh106#6.3 Similarity of Triangles (pages 7-12); jemh106#6.4 Criteria for Similarity of Triangles (pages 13-22). Match: high.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: binomial theorem (class 11), observations (class 11).
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

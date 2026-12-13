@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-maths-ch07-t01
 ## What the reel must teach
 A village's cleanliness is shown by counting and comparing waste collected.
 
+## Where the book teaches it
+The Cleanest Village (demm1, edition printed 2025): demm107#s11 The Missing Digits (pages 19-20); demm107#s1 My School Trip (pages 1-1). Match: high.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

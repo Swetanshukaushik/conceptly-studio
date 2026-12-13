@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c05-science-ch05-t
 ## What the reel must teach
 India has many states with different languages, foods and dances, yet one nation.
 
+## Where the book teaches it
+Our Vibrant Country (eeev1, edition printed 2026): eeev105#s22 Let us reflect (pages 19-21); eeev105#s19 Activity 7 (pages 17-17). Match: high.
+
+Book terms to use: monument, group activity.
+
+Depth: Teach at the level of the Class 5 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: cultivation (class 6), ice (solid state) (class 6), water (liquid state) (class 6), melting (class 6), freezing (class 6).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c03-science-ch03-t
 ## What the reel must teach
 People clean, decorate and cook together before a festival.
 
+## Where the book teaches it
+Celebrating Festivals (ceev1, edition printed 2026): ceev103#s1 Festival of Flowers (pages 1-11); ceev103#0 Introduction (pages 1-1). Match: high.
+
+Book terms to use: special food prepared, festivals, seasons, b.	 write, c.	 draw.
+
+Depth: Teach at the level of the Class 3 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: honey (class 4).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

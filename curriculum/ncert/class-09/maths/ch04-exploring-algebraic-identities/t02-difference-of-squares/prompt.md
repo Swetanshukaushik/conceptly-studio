@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-maths-ch04-t0
 ## What the reel must teach
 The difference of two squares is a product of the sum and difference.
 
+## Where the book teaches it
+Exploring Algebraic Identities (iemh1, edition printed 2026): iemh104#4.2 Visualising Identities (pages 2-4); iemh104#4.3 Factorisation of Algebraic Expressions Using (pages 5-8). Match: high.
+
+Book terms to use: algebraic ide.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

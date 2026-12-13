@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c03-science-ch11-t
 ## What the reel must teach
 Old things can become useful again instead of being thrown away.
 
+## Where the book teaches it
+Making Things (ceev1, edition printed 2026): ceev111#0 Introduction (pages 1-14). Match: high.
+
+Depth: Teach at the level of the Class 3 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

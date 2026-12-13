@@ -8,6 +8,11 @@ Already published as an animated reel: `topic-science6-04-cut-a-magnet-in-half` 
 ## What the reel must teach
 Every piece of a magnet has both a north and a south pole, however small you cut it.
 
+## Where the book teaches it
+Exploring Magnets (fecu1, edition printed 2026): fecu104#4.2 Poles of Magnet (pages 4-5); fecu104#4.3 Finding Directions (pages 5-7). Match: high.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

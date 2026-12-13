@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-science-ch11-
 ## What the reel must teach
 Animals reproduce by laying eggs or giving birth, and young are cared for in different ways.
 
+## Where the book teaches it
+Reproduction: How Life Continues (iesc1, edition printed 2026): iesc111#11.4 Variations in Reproduction in Animals (pages 11-12); iesc111#11.3 Sexual Reproduction in Animals (pages 11-11). Match: high.
+
+Book terms to use: external fertilisation, internal fertilisation.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

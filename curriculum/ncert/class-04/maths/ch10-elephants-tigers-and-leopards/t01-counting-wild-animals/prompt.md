@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-maths-ch10-t01
 ## What the reel must teach
 Data about animals such as elephants, tigers and leopards can be put into a table and compared.
 
+## Where the book teaches it
+Elephants, Tigers, and Leopards (demm1, edition printed 2025): demm110#s4 Reverse and Add (pages 3-8); demm110#s3 Addition Chart (pages 2-3). Match: high.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

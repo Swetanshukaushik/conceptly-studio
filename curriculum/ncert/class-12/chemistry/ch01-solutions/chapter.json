@@ -1,0 +1,12 @@
+{
+ "class": 12,
+ "subject": "chemistry",
+ "chapter_no": 1,
+ "title": "Solutions",
+ "title_confirmed": true,
+ "topics": [
+  "Types Of Solutions And Concentration",
+  "Raoult's Law And Vapour Pressure",
+  "Colligative Properties"
+ ]
+}

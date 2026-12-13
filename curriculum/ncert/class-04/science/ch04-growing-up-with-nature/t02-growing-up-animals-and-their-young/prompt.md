@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-science-ch04-t
 ## What the reel must teach
 Animals grow and change from babies to adults, and some change a lot.
 
+## Where the book teaches it
+Growing Up with Nature (deev1, edition printed 2026): deev104#s2 Sparkling Light, Happy Life (pages 8-12); deev104#s1 A Journey Through a Forest (pages 1-8). Match: high.
+
+Book terms to use: festival, associated, collected from nature, flower, local name.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-science-ch05-
 ## What the reel must teach
 Filtration separates solids from liquids and distillation separates liquids by boiling points.
 
+## Where the book teaches it
+Exploring Mixtures and their Separation (iesc1, edition printed 2026): iesc105#5.3.2 Distillation (pages 9-11); iesc105#5.5 Tyndall Effect (pages 16-22). Match: high.
+
+Book terms to use: distillation, effect, dispersed, phase, dispersion medium.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

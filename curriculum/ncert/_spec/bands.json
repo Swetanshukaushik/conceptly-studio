@@ -54,6 +54,19 @@
       "camera_default": "deliberate cinematic move that reveals structure: slow orbit, macro push-in, cutaway reveal",
       "pace": "hook with a real phenomenon, build the model step by step, apply it once, state the rule in one line",
       "narration": "precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware"
+    },
+    "E": {
+      "classes": [
+        11,
+        12
+      ],
+      "age": "16 to 18",
+      "duration_sec": 64,
+      "words_per_second": 2.5,
+      "style_anchor": "precise photoreal-leaning scientific visualisation: physically accurate light and materials, dark slate or clean white lab backdrop, luminous accent colour for the quantity being explained, macro and cutaway views where the idea lives inside",
+      "camera_default": "deliberate cinematic move that reveals structure: slow orbit, macro push-in, cutaway reveal",
+      "pace": "hook with a real phenomenon, build the model step by step, apply it once, state the rule in one line",
+      "narration": "precise, rigorous sentences with correct terminology and SI units stated aloud, Indian English, aware of board and entrance exams, one idea derived or applied carefully"
     }
   },
   "maths_rule": "Video and image models draw numerals and symbols badly. Maths visuals therefore use countable real objects, shapes, motion and colour only; any numeral, equation or label is added afterwards as an overlay by the studio compositor (see overlay_hint in each pack).",

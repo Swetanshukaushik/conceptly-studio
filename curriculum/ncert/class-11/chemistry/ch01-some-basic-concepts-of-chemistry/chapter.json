@@ -1,0 +1,12 @@
+{
+ "class": 11,
+ "subject": "chemistry",
+ "chapter_no": 1,
+ "title": "Some Basic Concepts of Chemistry",
+ "title_confirmed": true,
+ "topics": [
+  "The Mole Concept",
+  "Laws Of Chemical Combination",
+  "Stoichiometry And Limiting Reagent"
+ ]
+}

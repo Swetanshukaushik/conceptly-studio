@@ -1,0 +1,12 @@
+{
+ "class": 12,
+ "subject": "physics",
+ "chapter_no": 10,
+ "title": "Wave Optics",
+ "title_confirmed": true,
+ "topics": [
+  "Huygens' Principle",
+  "Young's Double-Slit Experiment",
+  "Diffraction And Polarisation"
+ ]
+}

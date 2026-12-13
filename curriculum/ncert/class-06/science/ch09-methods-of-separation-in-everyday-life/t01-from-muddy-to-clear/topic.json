@@ -8,8 +8,8 @@
   "book_code": "fecu1",
   "chapter_no": 9,
   "chapter_title": "Methods of Separation in Everyday Life",
-  "chapter_title_source": "repo",
-  "topic_source": "authored from the chapter title and the book's themes; check against the printed chapter before sign-off"
+  "chapter_title_source": "book",
+  "topic_source": "authored in our own words, then matched to the NCERT book section(s) in syllabus_context; the section text is served locally at generation time (src/services/ncert_packs.py syllabus_text)"
  },
  "topic": {
   "title": "From Muddy To Clear",
@@ -224,5 +224,47 @@
   "topicId": "topic-science6-09-muddy-to-clear",
   "reelId": "reel-science6-09-muddy-to-clear-1",
   "tier": "free"
+ },
+ "syllabus_context": {
+  "book": {
+   "code": "fecu1",
+   "file": "fecu109",
+   "chapter_title": "Methods of Separation in Everyday Life",
+   "edition": 2026
+  },
+  "sections": [
+   {
+    "ref": "fecu109#s8",
+    "heading": "Activity 9.4: Let us experiment",
+    "pages": [
+     9,
+     10
+    ]
+   },
+   {
+    "ref": "fecu109#s7",
+    "heading": "Do you know?",
+    "pages": [
+     7,
+     9
+    ]
+   }
+  ],
+  "key_terms": [
+   "sedimentation",
+   "decantation",
+   "filtration"
+  ],
+  "depth": {
+   "class": 6,
+   "age": "11 to 14",
+   "stay_within": "Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.",
+   "leave_for_later": []
+  },
+  "match": {
+   "score": 87.91,
+   "confidence": "high"
+  },
+  "key_fact": "Let it settle, pour the clear water off, then filter what is left."
  }
 }

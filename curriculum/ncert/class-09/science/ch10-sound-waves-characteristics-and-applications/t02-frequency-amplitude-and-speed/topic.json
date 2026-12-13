@@ -8,8 +8,8 @@
   "book_code": "iesc1",
   "chapter_no": 10,
   "chapter_title": "Sound Waves: Characteristics and Applications",
-  "chapter_title_source": "public",
-  "topic_source": "authored from the chapter title and the book's themes; check against the printed chapter before sign-off"
+  "chapter_title_source": "book",
+  "topic_source": "authored in our own words, then matched to the NCERT book section(s) in syllabus_context; the section text is served locally at generation time (src/services/ncert_packs.py syllabus_text)"
  },
  "topic": {
   "title": "Frequency, Amplitude And Speed",
@@ -276,5 +276,48 @@
   "3. Request the clip length in clip_request_sec and trim to the shot's seconds. Re-roll a shot that drifts from its keyframe rather than editing the prompt.",
   "4. Write the narration with _spec/master_prompt.md (word budget above), render the voice with the studio voice step, then place the shots on the timeline, add overlays and captions, and export 9:16."
  ],
- "existing_reel": null
+ "existing_reel": null,
+ "syllabus_context": {
+  "book": {
+   "code": "iesc1",
+   "file": "iesc110",
+   "chapter_title": "Sound Waves: Characteristics and Applications",
+   "edition": 2026
+  },
+  "sections": [
+   {
+    "ref": "iesc110#10.6.4",
+    "heading": "Human perception of sound",
+    "pages": [
+     15,
+     17
+    ]
+   },
+   {
+    "ref": "iesc110#10.8.1",
+    "heading": "Echolocation",
+    "pages": [
+     19,
+     24
+    ]
+   }
+  ],
+  "key_terms": [
+   "pitch",
+   "infrasonic waves",
+   "ultrasonic waves",
+   "echolocation"
+  ],
+  "depth": {
+   "class": 9,
+   "age": "14 to 16",
+   "stay_within": "Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.",
+   "leave_for_later": []
+  },
+  "match": {
+   "score": 106.71,
+   "confidence": "high"
+  },
+  "key_fact": "Frequency sets pitch, amplitude sets loudness and speed depends on the medium."
+ }
 }

@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-science-ch08-
 ## What the reel must teach
 Electrons occupy shells around the nucleus, and the outermost shell decides how an atom bonds.
 
+## Where the book teaches it
+Journey Inside the Atom (iesc1, edition printed 2026): iesc108#8.7 How Are Electrons Distributed in Different Energy Levels? (pages 12-12); iesc108#8.2.3 Bohr’s model of the atom (pages 7-8). Match: high.
+
+Book terms to use: stationary states, orbits, shells, energy levels.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: chemical bonds (class 11), lewis symbols (class 11), valence electrons (class 11), group valence (class 11), trigonal-bipyramidal and octahedral (class 11).
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

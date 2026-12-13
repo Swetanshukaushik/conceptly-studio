@@ -6,6 +6,11 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-science-ch11-
 ## What the reel must teach
 In series resistances add, and in parallel more paths reduce the total resistance.
 
+## Where the book teaches it
+Electricity (jesc1, edition printed 2026): jesc111#11.6.2 Resistors in Parallel (pages 15-18); jesc111#11.6.1 Resistors in Series (pages 12-15). Match: high.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

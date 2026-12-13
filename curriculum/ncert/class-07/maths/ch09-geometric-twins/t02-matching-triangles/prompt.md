@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-maths-ch09-t0
 ## What the reel must teach
 Triangles with equal sides or angles can be congruent.
 
+## Where the book teaches it
+Geometric Twins (gegp2, edition printed 2025): gegp201#1.2 Congruence of Triangles (pages 4-17); gegp201#1.3 Angles of Isosceles and Equilateral Triangles (pages 17-22). Match: high.
+
+Book terms to use: side side side, incorrect.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

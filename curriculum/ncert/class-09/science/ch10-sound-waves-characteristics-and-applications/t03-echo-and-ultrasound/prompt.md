@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-science-ch10-
 ## What the reel must teach
 Sound bounces off surfaces to make echoes, and ultrasound is used in sonar and medical scans.
 
+## Where the book teaches it
+Sound Waves: Characteristics and Applications (iesc1, edition printed 2026): iesc110#10.7.1 Echo (pages 18-18); iesc110#10.8.1 Echolocation (pages 19-24). Match: high.
+
+Book terms to use: echo, echolocation.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

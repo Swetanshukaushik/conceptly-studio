@@ -8,8 +8,8 @@
   "book_code": "iemh1+iemh2",
   "chapter_no": 7,
   "chapter_title": "The Mathematics of Maybe: Introduction to Probability",
-  "chapter_title_source": "public",
-  "topic_source": "authored from the chapter title and the book's themes; check against the printed chapter before sign-off"
+  "chapter_title_source": "book",
+  "topic_source": "authored in our own words, then matched to the NCERT book section(s) in syllabus_context; the section text is served locally at generation time (src/services/ncert_packs.py syllabus_text)"
  },
  "topic": {
   "title": "Experiments And Outcomes",
@@ -276,5 +276,74 @@
   "3. Request the clip length in clip_request_sec and trim to the shot's seconds. Re-roll a shot that drifts from its keyframe rather than editing the prompt.",
   "4. Write the narration with _spec/master_prompt.md (word budget above), render the voice with the studio voice step, then place the shots on the timeline, add overlays and captions, and export 9:16."
  ],
- "existing_reel": null
+ "existing_reel": null,
+ "syllabus_context": {
+  "book": {
+   "code": "iemh1",
+   "file": "iemh107",
+   "chapter_title": "The Mathematics of Maybe: Introduction to Probability",
+   "edition": 2026
+  },
+  "sections": [
+   {
+    "ref": "iemh107#7.2.2",
+    "heading": "Theoretical Probability",
+    "pages": [
+     7,
+     8
+    ]
+   },
+   {
+    "ref": "iemh107#7.2",
+    "heading": "Measuring Probability Objectively",
+    "pages": [
+     5,
+     6
+    ]
+   }
+  ],
+  "key_terms": [
+   "equally likely",
+   "perfectly fair situation",
+   "theoretical probability (p)",
+   "probability",
+   "possible outcomes"
+  ],
+  "depth": {
+   "class": 9,
+   "age": "14 to 16",
+   "stay_within": "Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.",
+   "leave_for_later": [
+    {
+     "term": "classical probability",
+     "class": 10
+    },
+    {
+     "term": "complement",
+     "class": 10
+    },
+    {
+     "term": "complementary",
+     "class": 10
+    },
+    {
+     "term": "impossible event",
+     "class": 10
+    },
+    {
+     "term": "sure event",
+     "class": 10
+    },
+    {
+     "term": "certain event",
+     "class": 10
+    }
+   ]
+  },
+  "match": {
+   "score": 84.96,
+   "confidence": "high"
+  },
+  "key_fact": "The probability of an event is favourable outcomes over all outcomes when all are equally likely."
+ }
 }

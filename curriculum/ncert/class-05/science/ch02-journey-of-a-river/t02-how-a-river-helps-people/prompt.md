@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c05-science-ch02-t
 ## What the reel must teach
 Rivers give water for drinking, farming and travel.
 
+## Where the book teaches it
+Journey of a River (eeev1, edition printed 2026): eeev102#s5 When a River Floods (pages 11-17); eeev102#s4 What Pollutes Me and Why it Matters (pages 7-11). Match: high.
+
+Book terms to use: dissolve in water.
+
+Depth: Teach at the level of the Class 5 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: precipitation (class 7), cycle (class 7), rainwater (class 6), harvesting (class 6).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

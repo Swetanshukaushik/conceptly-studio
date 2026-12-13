@@ -8,6 +8,13 @@ Already published as an animated reel: `topic-science6-03-build-a-balanced-plate
 ## What the reel must teach
 A balanced diet has a bit of every nutrient, suits your age and activity, and avoids too much salt, sugar and fat.
 
+## Where the book teaches it
+Mindful Eating: A Path to a Healthy Body (fecu1, edition printed 2026): fecu103#3.4 Balanced Diet (pages 17-19); fecu103#3.2 What are the Components of Food? (pages 5-14). Match: high.
+
+Book terms to use: balanced diet, nutrients, carbohydrates, fat, energy-giving.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

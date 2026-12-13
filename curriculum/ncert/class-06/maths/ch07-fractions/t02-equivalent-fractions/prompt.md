@@ -6,6 +6,11 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c06-maths-ch07-t0
 ## What the reel must teach
 Different fractions can show the same amount.
 
+## Where the book teaches it
+Fractions (fegp1, edition printed 2026): fegp107#7.8 Addition and Subtraction of Fractions (pages 25-32); fegp107#7.3 Measuring Using Fractional Units (pages 6-9). Match: high.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: rational numbers (class 9), rational number (class 9), finding the product (class 7), hour (class 7), distance (class 7), situation (class 7).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

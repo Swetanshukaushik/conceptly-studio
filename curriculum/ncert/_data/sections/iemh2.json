@@ -1,0 +1,893 @@
+{
+ "code": "iemh2",
+ "class": 9,
+ "subject": "maths",
+ "book": "Ganita Manjari Part II",
+ "book_status": "current",
+ "edition": {
+  "first": 2026,
+  "latest_print": 2026
+ },
+ "chapters": [
+  {
+   "file": "iemh201",
+   "part_no": 1,
+   "chapter_no": 9,
+   "title": "Propositions and their Converses",
+   "pages": 7,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": [
+      "proposition",
+      "converse",
+      "implies"
+     ]
+    },
+    {
+     "id": "s1",
+     "heading": "Think and Reflect",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "counterexample"
+     ]
+    },
+    {
+     "id": "s2",
+     "heading": "Discussion",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s3",
+     "heading": "Think and Reflect",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "A Note",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": [
+      "proposition"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "Think and Reflect",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Exercise Set 9.1",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": [
+      "proposition"
+     ],
+     "end_matter": true
+    },
+    {
+     "id": "s7",
+     "heading": "Chapter Summary",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": [
+      "proposition",
+      "converse",
+      "counterexamples"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "iemh202",
+   "part_no": 2,
+   "chapter_no": 10,
+   "title": "How Quantities Combine: Understanding Data",
+   "pages": 29,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.1",
+     "heading": "Combining Things",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.1.1",
+     "heading": "Average of Averages",
+     "pages": [
+      1,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.1.2",
+     "heading": "Mixtures",
+     "pages": [
+      4,
+      6
+     ],
+     "terms": [
+      "weighted mean",
+      "weighted average"
+     ]
+    },
+    {
+     "id": "s4",
+     "heading": "Exercise Set 10.1",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "10.1.3",
+     "heading": "Custom Weights",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Exercise Set 10.2",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s7",
+     "heading": "Exercise Set 10.3",
+     "pages": [
+      8,
+      11
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "10.2.1",
+     "heading": "Stacking Columns",
+     "pages": [
+      11,
+      14
+     ],
+     "terms": [
+      "totals"
+     ]
+    },
+    {
+     "id": "s9",
+     "heading": "Exercise Set 10.4",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "10.2.2",
+     "heading": "An Alternative to Pie Chart",
+     "pages": [
+      15,
+      22
+     ],
+     "terms": [
+      "statement (i)",
+      "statement (iv)"
+     ]
+    },
+    {
+     "id": "s11",
+     "heading": "Exercise Set 10.5",
+     "pages": [
+      22,
+      29
+     ],
+     "terms": [
+      "run rate",
+      "individual project",
+      "small-group project",
+      "whole class project",
+      "weighted average",
+      "weighted mean",
+      "stacked bar charts"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "iemh203",
+   "part_no": 3,
+   "chapter_no": 11,
+   "title": "The World of Algorithms",
+   "pages": 14,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.1",
+     "heading": "Adding Numbers",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.1.1",
+     "heading": "Adding Numbers Digit by Digit",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "algorithm"
+     ]
+    },
+    {
+     "id": "s3",
+     "heading": "Exercise Set 11.1",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "11.2",
+     "heading": "Greatest Common Divisor",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": [
+      "greatest common"
+     ]
+    },
+    {
+     "id": "11.2.1",
+     "heading": "Computing the Divisors of a Number",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": [
+      "list",
+      "executing"
+     ]
+    },
+    {
+     "id": "11.2.2",
+     "heading": "Finding the Greatest Common Divisor",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.2.3",
+     "heading": "First Algorithm for gcd",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.3",
+     "heading": "Data Structures",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": [
+      "list",
+      "data structure"
+     ]
+    },
+    {
+     "id": "s9",
+     "heading": "Exercise Set 11.2",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "11.3.1",
+     "heading": "Improving the Algorithm",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "Exercise Set 11.3",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "11.3.2",
+     "heading": "Analysing these Algorithms",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.3.3",
+     "heading": "Euclid’s Subtraction Algorithm",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.3.4",
+     "heading": "Āryabhaṭa’s Division Algorithm",
+     "pages": [
+      12,
+      14
+     ],
+     "terms": [
+      "algorithm"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "iemh204",
+   "part_no": 4,
+   "chapter_no": 12,
+   "title": "Quadrilaterals",
+   "pages": 34,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "tiling"
+     ]
+    },
+    {
+     "id": "12.1",
+     "heading": "What Exactly is a Quadrilateral?",
+     "pages": [
+      2,
+      5
+     ],
+     "terms": [
+      "vertices",
+      "sides",
+      "non-planar",
+      "quadrilateral",
+      "edges",
+      "diagonals",
+      "adjacent vertices",
+      "adjacent sides",
+      "internal angles",
+      "adjacent angles",
+      "opposite sides",
+      "opposite angles"
+     ]
+    },
+    {
+     "id": "s2",
+     "heading": "Exercise Set 12.1",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "12.2",
+     "heading": "Parallelograms",
+     "pages": [
+      6,
+      10
+     ],
+     "terms": [
+      "converse"
+     ]
+    },
+    {
+     "id": "s4",
+     "heading": "Exercise Set 12.2",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "12.3",
+     "heading": "Applications of Parallelograms",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.3.1",
+     "heading": "An Important Property of Triangles",
+     "pages": [
+      11,
+      15
+     ],
+     "terms": [
+      "geometric reasoning"
+     ]
+    },
+    {
+     "id": "12.3.2",
+     "heading": "A Surprising Property of Medians",
+     "pages": [
+      15,
+      17
+     ],
+     "terms": [
+      "geometric reasoning",
+      "medians",
+      "centroid theorem"
+     ]
+    },
+    {
+     "id": "s8",
+     "heading": "Exercise Set 12.3",
+     "pages": [
+      17,
+      19
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "12.4",
+     "heading": "Tiling the Plane Using Any 4-gon",
+     "pages": [
+      19,
+      24
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "Exercise Set 12.4",
+     "pages": [
+      24,
+      34
+     ],
+     "terms": [
+      "quadrilateral",
+      "convex",
+      "centroid"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "iemh205",
+   "part_no": 5,
+   "chapter_no": 13,
+   "title": "Two Variables, One Line",
+   "pages": 38,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "pair"
+     ]
+    },
+    {
+     "id": "13.1.1",
+     "heading": "Standard Form of Linear Equations in Two Variables",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": [
+      "linear",
+      "equation",
+      "standard form"
+     ]
+    },
+    {
+     "id": "s2",
+     "heading": "Exercise Set 13.1",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "13.2",
+     "heading": "\u0007Solution of Linear Equation in Two Variables",
+     "pages": [
+      4,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.2.1",
+     "heading": "Algebraic Meaning of Solution",
+     "pages": [
+      4,
+      4
+     ],
+     "terms": [
+      "ordered pair"
+     ]
+    },
+    {
+     "id": "13.2.2",
+     "heading": "Geometric Visualisation of Solutions",
+     "pages": [
+      4,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Exercise Set 13.2",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "13.3",
+     "heading": "\u0007Slope-intercept form of a Linear Equation",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.3.1",
+     "heading": "Understanding Slope",
+     "pages": [
+      10,
+      14
+     ],
+     "terms": [
+      "slope",
+      "gradient",
+      "positive slope",
+      "negative slope",
+      "rise"
+     ]
+    },
+    {
+     "id": "13.3.2",
+     "heading": "Slope-Intercept Form",
+     "pages": [
+      14,
+      18
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "Exercise Set 13.3",
+     "pages": [
+      18,
+      19
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "13.4",
+     "heading": "\u0007Pair of Linear Equations in Two Variables",
+     "pages": [
+      19,
+      21
+     ],
+     "terms": []
+    },
+    {
+     "id": "s12",
+     "heading": "Exercise Set 13.4",
+     "pages": [
+      21,
+      21
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "13.5",
+     "heading": "\u0007Finding Solutions to a Pair of Linear Equations",
+     "pages": [
+      21,
+      22
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.5.1",
+     "heading": "\u0007Algebraic Methods for Solving a Pair of Linear Equations",
+     "pages": [
+      22,
+      28
+     ],
+     "terms": [
+      "method of substitution",
+      "method of elimination",
+      "substitution method"
+     ]
+    },
+    {
+     "id": "13.6",
+     "heading": "\u0007Graphical Method for Solving A Pair of Linear",
+     "pages": [
+      28,
+      32
+     ],
+     "terms": [
+      "unique solution"
+     ]
+    },
+    {
+     "id": "s16",
+     "heading": "Exercise Set 13.5",
+     "pages": [
+      32,
+      38
+     ],
+     "terms": [
+      "unique",
+      "linear",
+      "slope-intercept form",
+      "infinitely many solutions",
+      "solutions"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "iemh206",
+   "part_no": 6,
+   "chapter_no": 14,
+   "title": "Math of Space: Surface Area and Volume",
+   "pages": 42,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "14.1",
+     "heading": "Cuboids and Cubes",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "Exercise Set 14.1",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "14.2",
+     "heading": "Right Circular Cylinder",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": [
+      "right circular cylinder",
+      "oblique circular",
+      "cylinder",
+      "cross-section"
+     ]
+    },
+    {
+     "id": "14.2.1",
+     "heading": "\u0007Another Way of Understanding Why the Above Formulas Are True",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Exercise Set 14.2",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "14.3",
+     "heading": "Cones",
+     "pages": [
+      8,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Exercise Set 14.3",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "14.4",
+     "heading": "Pyramidal Shapes",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "14.5",
+     "heading": "Spheres and Hemispheres",
+     "pages": [
+      13,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "14.5.1",
+     "heading": "\u0007Hands-on Activity to Verify the Formula for Surface Area of a Sphere",
+     "pages": [
+      16,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "14.5.2",
+     "heading": "Hemisphere",
+     "pages": [
+      17,
+      18
+     ],
+     "terms": []
+    },
+    {
+     "id": "s12",
+     "heading": "Exercise Set 14.4",
+     "pages": [
+      18,
+      19
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "14.6",
+     "heading": "Areas and Volumes Around Us",
+     "pages": [
+      19,
+      19
+     ],
+     "terms": []
+    },
+    {
+     "id": "14.6.1",
+     "heading": "Guesstimates: Did You Ever Wonder?",
+     "pages": [
+      19,
+      41
+     ],
+     "terms": [
+      "project"
+     ]
+    }
+   ]
+  }
+ ]
+}

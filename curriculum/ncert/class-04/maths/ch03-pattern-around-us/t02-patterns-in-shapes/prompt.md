@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-maths-ch03-t02
 ## What the reel must teach
 Shape patterns repeat in a fixed order.
 
+## Where the book teaches it
+Pattern Around Us (demm1, edition printed 2025): demm103#s4 Crayons Arrangement (pages 4-5); demm103#s3 TWO WAYS (pages 2-4). Match: high.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

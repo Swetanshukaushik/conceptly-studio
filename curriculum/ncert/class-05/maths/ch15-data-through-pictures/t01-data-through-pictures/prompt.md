@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c05-maths-ch15-t01
 ## What the reel must teach
 Pictures and tallies show how often something happens.
 
+## Where the book teaches it
+Data Through Pictures (eemm1, edition printed 2026): eemm115#0 Introduction (pages 1-1); eemm115#s1 Child TV Reporter (pages 1-2). Match: high.
+
+Depth: Teach at the level of the Class 5 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: frequencies (class 6), tree (class 6), no. of trees (class 6), letter (class 6).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

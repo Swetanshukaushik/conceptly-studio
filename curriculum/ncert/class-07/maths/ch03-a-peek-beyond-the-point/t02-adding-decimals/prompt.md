@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-maths-ch03-t0
 ## What the reel must teach
 Decimals are added by place value, lining up the point.
 
+## Where the book teaches it
+A Peek Beyond the Point (gegp1, edition printed 2026): gegp103#3.7 Addition and Subtraction of Decimals (pages 29-31); gegp103#3.4 Decimal Place Value (pages 13-19). Match: high.
+
+Book terms to use: hundreds, tens, units, hundredths, tenths, decimal.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: prime factors (class 9), number system (class 8), sexagesimal system (class 8), babylonian number system (class 8), positional number system (class 8), place value system (class 8).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

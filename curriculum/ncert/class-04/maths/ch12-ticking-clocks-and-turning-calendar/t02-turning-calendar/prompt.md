@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-maths-ch12-t02
 ## What the reel must teach
 A calendar shows days, weeks and months, and a year has twelve months.
 
+## Where the book teaches it
+Ticking Clocks and Turning Calendar (demm1, edition printed 2025): demm112#s1 Let Us Do (pages 1-3); demm112#s2 Let Us Explore (pages 3-7). Match: high.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

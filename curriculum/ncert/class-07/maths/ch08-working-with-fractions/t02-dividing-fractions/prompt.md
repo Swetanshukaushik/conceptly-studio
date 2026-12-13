@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-maths-ch08-t0
 ## What the reel must teach
 Dividing by a fraction asks how many of that part fit.
 
+## Where the book teaches it
+Working with Fractions (gegp1, edition printed 2026): gegp108#8.1 Multiplication of Fractions (pages 1-14); gegp108#8.3 Some Problems Involving Fractions (pages 18-26). Match: high.
+
+Book terms to use: finding the product, hour, distance, situation, multiplication.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: rational numbers (class 9), rational number (class 9).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

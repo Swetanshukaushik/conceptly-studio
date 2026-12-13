@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-maths-ch15-t0
 ## What the reel must teach
 An equation is a balance, and doing the same to both sides keeps it balanced.
 
+## Where the book teaches it
+Finding the Unknown (gegp2, edition printed 2025): gegp207#7.1 Find the Unknowns (pages 1-5); gegp207#7.2 Solving Equations Systematically (pages 5-18). Match: high.
+
+Book terms to use: equation, solving, trial and error, expression, generating equations.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

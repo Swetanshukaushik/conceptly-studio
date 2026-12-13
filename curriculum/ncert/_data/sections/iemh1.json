@@ -1,0 +1,1423 @@
+{
+ "code": "iemh1",
+ "class": 9,
+ "subject": "maths",
+ "book": "Ganita Manjari Part I",
+ "book_status": "current",
+ "edition": {
+  "first": 2026,
+  "latest_print": 2026
+ },
+ "chapters": [
+  {
+   "file": "iemh101",
+   "part_no": 1,
+   "chapter_no": 1,
+   "title": "Orienting Yourself: The Use of Coordinates",
+   "pages": 15,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.2",
+     "heading": "Settling In",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.3",
+     "heading": "The 2-d Cartesian Coordinate System",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Exercise Set 1.1",
+     "pages": [
+      4,
+      7
+     ],
+     "terms": [
+      "cartesian plane",
+      "coordinate plane",
+      "xy-plane",
+      "quadrants"
+     ],
+     "end_matter": true
+    },
+    {
+     "id": "s5",
+     "heading": "Exercise Set 1.2",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "1.4",
+     "heading": "Distance Between Two Points in the 2-D Plane",
+     "pages": [
+      8,
+      15
+     ],
+     "terms": [
+      "cartesian plane",
+      "coordinate plane",
+      "xy-plane",
+      "x-axis",
+      "y-axis",
+      "quadrants",
+      "origin",
+      "x-coordinate",
+      "y-coordinate",
+      "coordinates"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "iemh102",
+   "part_no": 2,
+   "chapter_no": 2,
+   "title": "Introduction to Linear Polynomials",
+   "pages": 25,
+   "sections": [
+    {
+     "id": "2.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": [
+      "linear polynomials",
+      "terms",
+      "coefficients",
+      "constant",
+      "variables",
+      "one-variable polynomials",
+      "univariate polynomials",
+      "polynomials",
+      "degree",
+      "cubic polynomials",
+      "quadratic polynomials",
+      "constant polynomials"
+     ]
+    },
+    {
+     "id": "s2",
+     "heading": "Exercise Set 2.1",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": [
+      "linear polynomials"
+     ],
+     "end_matter": true
+    },
+    {
+     "id": "2.2",
+     "heading": "Linear Polynomials",
+     "pages": [
+      4,
+      6
+     ],
+     "terms": [
+      "linear patterns",
+      "linear equation",
+      "function"
+     ]
+    },
+    {
+     "id": "s4",
+     "heading": "Exercise Set 2.2",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "2.3",
+     "heading": "Exploring linear patterns",
+     "pages": [
+      6,
+      8
+     ],
+     "terms": [
+      "linear relationship",
+      "linear pattern"
+     ]
+    },
+    {
+     "id": "s6",
+     "heading": "Exercise Set 2.3",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "2.4",
+     "heading": "Linear growth and linear decay",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": [
+      "linear growth",
+      "linear decay"
+     ]
+    },
+    {
+     "id": "s8",
+     "heading": "Exercise Set 2.4",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "2.5",
+     "heading": "Linear Relationships",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "Exercise Set 2.5",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "2.6",
+     "heading": "Visualising linear relationships",
+     "pages": [
+      12,
+      21
+     ],
+     "terms": [
+      "slope"
+     ]
+    },
+    {
+     "id": "s12",
+     "heading": "Exercise Set 2.6",
+     "pages": [
+      21,
+      25
+     ],
+     "terms": [
+      "linear growth",
+      "algebraic expression",
+      "terms",
+      "coefficients",
+      "univariate polynomials",
+      "degree",
+      "linear polynomial",
+      "linear ­decay",
+      "linear pattern",
+      "linear relationship",
+      "linear decay"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "iemh103",
+   "part_no": 3,
+   "chapter_no": 3,
+   "title": "The World of Numbers",
+   "pages": 27,
+   "sections": [
+    {
+     "id": "3.1",
+     "heading": "The Dawn of Mathematics: The Human Need to",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": [
+      "one-to-one",
+      "correspondence",
+      "natural numbers"
+     ]
+    },
+    {
+     "id": "3.1.1",
+     "heading": "A History Written in Bone",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "lebombo bone",
+      "ishango bone"
+     ]
+    },
+    {
+     "id": "3.1.2",
+     "heading": "The Indian Context: Trade and Astronomy",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Exercise Set 3.1",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "3.2",
+     "heading": "\u0007The Revolution of Śhūnya: When Nothing",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.2.1",
+     "heading": "\u0007From Philosophy to Mathematics: The Concept of Śhūnyatā",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": [
+      "śhūnyatā"
+     ]
+    },
+    {
+     "id": "3.2.2",
+     "heading": "The Bakhśhālī Manuscript and Brahmagupta’s Rules",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.3",
+     "heading": "Integers: Expanding the Horizon",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": [
+      "fortunes",
+      "dhana",
+      "debts",
+      "negative numbers",
+      "integers"
+     ]
+    },
+    {
+     "id": "3.3.1",
+     "heading": "The Arithmetic of Integers",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "Exercise Set 3.2",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "3.4",
+     "heading": "Filling the Spaces: Fractions and Rational",
+     "pages": [
+      6,
+      9
+     ],
+     "terms": [
+      "fractions",
+      "rational numbers",
+      "rational number",
+      "co-prime"
+     ]
+    },
+    {
+     "id": "s12",
+     "heading": "Exercise Set 3.3",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "3.4.1",
+     "heading": "\u0007Representation of Rational Numbers on the Number Line",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": [
+      "absolute value"
+     ]
+    },
+    {
+     "id": "3.4.2",
+     "heading": "The Density of Rational Numbers",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s15",
+     "heading": "Exercise Set 3.4",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "3.5",
+     "heading": "Irrational Numbers",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": [
+      "irrational numbers"
+     ]
+    },
+    {
+     "id": "3.5.1",
+     "heading": "The Proof of Irrationality of",
+     "pages": [
+      13,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.5.2",
+     "heading": "Construction of Length",
+     "pages": [
+      15,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.5.3",
+     "heading": "The Story of Pi (π) and Madhava’s Infinite Series",
+     "pages": [
+      16,
+      17
+     ],
+     "terms": [
+      "mādhava of sangamagrama"
+     ]
+    },
+    {
+     "id": "3.6",
+     "heading": "Real Numbers: Decimals and Cyclic Patterns",
+     "pages": [
+      17,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.6.1",
+     "heading": "Rational Decimals: Terminating and Repeating",
+     "pages": [
+      17,
+      20
+     ],
+     "terms": [
+      "prime factors"
+     ]
+    },
+    {
+     "id": "s22",
+     "heading": "Summary Table for Conversion",
+     "pages": [
+      20,
+      21
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "3.6.2",
+     "heading": "The Magic of Cyclic Numbers",
+     "pages": [
+      21,
+      21
+     ],
+     "terms": [
+      "cyclic number"
+     ]
+    },
+    {
+     "id": "3.6.3",
+     "heading": "Irrational Decimals: Chaos and Infinity",
+     "pages": [
+      21,
+      21
+     ],
+     "terms": []
+    },
+    {
+     "id": "s25",
+     "heading": "Exercise Set 3.5",
+     "pages": [
+      21,
+      22
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "3.7",
+     "heading": "Conclusion: The Never-Ending Journey",
+     "pages": [
+      22,
+      27
+     ],
+     "terms": [
+      "imaginary numbers",
+      "rational numbers",
+      "real number line",
+      "natural",
+      "numbers",
+      "integers",
+      "dense",
+      "irrational numbers",
+      "real numbers",
+      "decimal expansions",
+      "cyclic numbers"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "iemh104",
+   "part_no": 4,
+   "chapter_no": 4,
+   "title": "Exploring Algebraic Identities",
+   "pages": 24,
+   "sections": [
+    {
+     "id": "4.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.2",
+     "heading": "Visualising Identities",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": [
+      "algebraic ide"
+     ]
+    },
+    {
+     "id": "s3",
+     "heading": "Exercise Set 4.1",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "4.3",
+     "heading": "\u0007Factorisation of Algebraic Expressions Using",
+     "pages": [
+      5,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.4",
+     "heading": "More Identities",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Exercise Set 4.3",
+     "pages": [
+      9,
+      11
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "4.5",
+     "heading": "Factorisation Using Algebra Tiles",
+     "pages": [
+      11,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.6",
+     "heading": "Factorisation Without Using Algebra Tiles",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Exercise Set 4.4",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "4.7",
+     "heading": "Finding New Identities",
+     "pages": [
+      15,
+      19
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.8",
+     "heading": "Simplifying Rational Expressions",
+     "pages": [
+      19,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "s12",
+     "heading": "Exercise Set 4.5",
+     "pages": [
+      20,
+      24
+     ],
+     "terms": [
+      "identities"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "iemh105",
+   "part_no": 5,
+   "chapter_no": 5,
+   "title": "I'm Up and Down, and Round and Round",
+   "pages": 26,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.1",
+     "heading": "Definitions",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": [
+      "locus",
+      "centre",
+      "radius",
+      "chord",
+      "diameter"
+     ]
+    },
+    {
+     "id": "5.2",
+     "heading": "Symmetries of a Circle",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": [
+      "diameter"
+     ]
+    },
+    {
+     "id": "5.3",
+     "heading": "How Many Circles?",
+     "pages": [
+      3,
+      7
+     ],
+     "terms": [
+      "collinear",
+      "circumcentre",
+      "circumcircle"
+     ]
+    },
+    {
+     "id": "s4",
+     "heading": "Exercise Set 5.1",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "5.4",
+     "heading": "Chords and the Angles They Subtend",
+     "pages": [
+      7,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Exercise Set 5.2",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "5.5",
+     "heading": "Midpoints and Perpendicular Bisectors of Chords",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": [
+      "explanation"
+     ]
+    },
+    {
+     "id": "s8",
+     "heading": "Exercise Set 5.3",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "5.6",
+     "heading": "Distance of Chords from the Centre",
+     "pages": [
+      11,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "Exercise Set 5.4",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "5.6.1",
+     "heading": "\u0007Which of the two unequal chords is farther from the centre?",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s12",
+     "heading": "Exercise Set 5.5",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "5.7",
+     "heading": "Angles Subtended by an Arc",
+     "pages": [
+      15,
+      16
+     ],
+     "terms": [
+      "arc",
+      "end points",
+      "angle",
+      "subtended"
+     ]
+    },
+    {
+     "id": "5.7.1",
+     "heading": "\u0007Angle subtended by an arc at a point on the circle outside the arc",
+     "pages": [
+      16,
+      19
+     ],
+     "terms": []
+    },
+    {
+     "id": "s15",
+     "heading": "Exercise Set 5.6",
+     "pages": [
+      19,
+      20
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "5.8",
+     "heading": "Concyclicity of Points",
+     "pages": [
+      20,
+      26
+     ],
+     "terms": [
+      "concyclic",
+      "cyclic",
+      "radius",
+      "centre",
+      "reflection symmetry",
+      "rotational symmetry",
+      "unique circle",
+      "circumcircle",
+      "circumcentre"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "iemh106",
+   "part_no": 6,
+   "chapter_no": 6,
+   "title": "Measuring Space: Perimeter and Area",
+   "pages": 37,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.1",
+     "heading": "Perimeter of a Shape",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": [
+      "perimeter",
+      "circumference"
+     ]
+    },
+    {
+     "id": "6.2",
+     "heading": "Perimeter of a Circle — The C/D Ratio",
+     "pages": [
+      3,
+      6
+     ],
+     "terms": [
+      "zu chongzhi"
+     ]
+    },
+    {
+     "id": "6.3",
+     "heading": "π Is Irrational",
+     "pages": [
+      6,
+      8
+     ],
+     "terms": [
+      "pi approximation day"
+     ]
+    },
+    {
+     "id": "6.4",
+     "heading": "Length of an Arc of a Circle",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": [
+      "semicircle",
+      "quarter"
+     ]
+    },
+    {
+     "id": "6.5",
+     "heading": "Problems, Puzzles, and Paradoxes on Perimeter",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s6",
+     "heading": "Exercise Set 6.1",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "6.6",
+     "heading": "Area of a Rectangle",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.7",
+     "heading": "Area of a Parallelogram",
+     "pages": [
+      13,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.8",
+     "heading": "Area of a Triangle",
+     "pages": [
+      15,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.8.1",
+     "heading": "Heron’s formula",
+     "pages": [
+      17,
+      23
+     ],
+     "terms": [
+      "circumcircle",
+      "incircle",
+      "cyclic"
+     ]
+    },
+    {
+     "id": "6.9",
+     "heading": "Squaring a Rectangle",
+     "pages": [
+      23,
+      25
+     ],
+     "terms": []
+    },
+    {
+     "id": "s12",
+     "heading": "Exercise Set 6.2",
+     "pages": [
+      25,
+      26
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "6.10",
+     "heading": "Area of a Circle",
+     "pages": [
+      26,
+      29
+     ],
+     "terms": [
+      "square"
+     ]
+    },
+    {
+     "id": "6.10.1",
+     "heading": "Area of Sector of a Circle",
+     "pages": [
+      29,
+      31
+     ],
+     "terms": [
+      "segment"
+     ]
+    },
+    {
+     "id": "s15",
+     "heading": "Exercise Set 6.3",
+     "pages": [
+      31,
+      37
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "iemh107",
+   "part_no": 7,
+   "chapter_no": 7,
+   "title": "The Mathematics of Maybe: Introduction to Probability",
+   "pages": 19,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.1",
+     "heading": "What is Probability?",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "chance",
+      "probability",
+      "events",
+      "random",
+      "randomness",
+      "impossible",
+      "certain",
+      "less likely",
+      "equally likely",
+      "evidence",
+      "subjective probability",
+      "uncertainty"
+     ]
+    },
+    {
+     "id": "7.1.1",
+     "heading": "What is Randomness?",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": [
+      "randomness",
+      "experiments",
+      "trials",
+      "equally likely"
+     ]
+    },
+    {
+     "id": "7.1.2",
+     "heading": "The Probability Scale",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": [
+      "equally likely",
+      "impossible",
+      "probability scale"
+     ]
+    },
+    {
+     "id": "s4",
+     "heading": "Exercise Set 7.1",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "7.2",
+     "heading": "Measuring Probability Objectively",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": [
+      "probability",
+      "possible outcomes",
+      "theoretical probability"
+     ]
+    },
+    {
+     "id": "7.2.1",
+     "heading": "\u0007Experimental Probability: Performing Observations or Experiments",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": [
+      "outcome",
+      "sample space",
+      "relative frequency"
+     ]
+    },
+    {
+     "id": "7.2.2",
+     "heading": "Theoretical Probability",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": [
+      "equally likely",
+      "perfectly fair situation",
+      "theoretical probability (p)"
+     ]
+    },
+    {
+     "id": "7.2.3",
+     "heading": "Analysing Statistical Data Using Probability",
+     "pages": [
+      8,
+      11
+     ],
+     "terms": [
+      "population",
+      "sample",
+      "sampling",
+      "experimental probability",
+      "theoretical probability",
+      "large numbers",
+      "key idea"
+     ]
+    },
+    {
+     "id": "s9",
+     "heading": "Exercise Set 7.2",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "7.3",
+     "heading": "Elements of Probability: Sample Spaces and",
+     "pages": [
+      12,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.3.1",
+     "heading": "Sample Space",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": [
+      "sample",
+      "size"
+     ]
+    },
+    {
+     "id": "7.3.2",
+     "heading": "Events",
+     "pages": [
+      13,
+      13
+     ],
+     "terms": [
+      "event"
+     ]
+    },
+    {
+     "id": "s13",
+     "heading": "Exercise Set 7.3",
+     "pages": [
+      13,
+      14
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "7.4",
+     "heading": "Tree diagrams",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": [
+      "multi-step experiment"
+     ]
+    },
+    {
+     "id": "s15",
+     "heading": "Exercise Set 7.4",
+     "pages": [
+      15,
+      19
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "iemh108",
+   "part_no": 8,
+   "chapter_no": 8,
+   "title": "Predicting What Comes Next: Exploring Sequences and Progressions",
+   "pages": 27,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.1",
+     "heading": "Introduction to Sequences",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": [
+      "sequence",
+      "term"
+     ]
+    },
+    {
+     "id": "8.2",
+     "heading": "Explicit Rule for a Sequence",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": [
+      "explicit",
+      "formula"
+     ]
+    },
+    {
+     "id": "8.3",
+     "heading": "Recursive Rule for a Sequence",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": [
+      "recursive rule",
+      "recursive",
+      "formula"
+     ]
+    },
+    {
+     "id": "s4",
+     "heading": "Exercise Set 8.1",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "8.4",
+     "heading": "Arithmetic Progressions",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": [
+      "arithmetic progression",
+      "first term",
+      "common difference"
+     ]
+    },
+    {
+     "id": "8.4.1",
+     "heading": "Visualising an AP",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.5",
+     "heading": "Sum of the First n Natural Numbers",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Exercise Set 8.2",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "8.6",
+     "heading": "Geometric Progressions",
+     "pages": [
+      13,
+      15
+     ],
+     "terms": [
+      "common ratio",
+      "geometric progression (gp)",
+      "constant multiplier",
+      "geometric",
+      "progression or gp",
+      "first term",
+      "term"
+     ]
+    },
+    {
+     "id": "8.6.1",
+     "heading": "Fun with Fractals",
+     "pages": [
+      15,
+      17
+     ],
+     "terms": [
+      "sierpiński triangle",
+      "fractals"
+     ]
+    },
+    {
+     "id": "8.6.2",
+     "heading": "Visualising a GP",
+     "pages": [
+      17,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "s12",
+     "heading": "Exercise Set 8.3",
+     "pages": [
+      20,
+      27
+     ],
+     "terms": [
+      "sequence",
+      "general formula",
+      "explicit",
+      "formula",
+      "recursive formula",
+      "triangular number sequence",
+      "arithmetic progression",
+      "common difference",
+      "geometric progression",
+      "common ratio"
+     ],
+     "end_matter": true
+    }
+   ]
+  }
+ ]
+}

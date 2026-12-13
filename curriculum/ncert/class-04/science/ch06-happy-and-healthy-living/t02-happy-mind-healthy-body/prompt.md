@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-science-ch06-t
 ## What the reel must teach
 Play, rest and talking about feelings keep us happy.
 
+## Where the book teaches it
+Happy and Healthy Living (deev1, edition printed 2026): deev106#s6 comfortable and put a cross () for the situation where the (pages 14-17); deev106#s4 Enjoy Sports (pages 10-14). Match: high.
+
+Book terms to use: elements, animals, people.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

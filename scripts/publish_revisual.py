@@ -2,6 +2,7 @@
 
   venv/bin/python scripts/publish_revisual.py <job prefix> [--design content/revisuals/x.json]            check and render only
   venv/bin/python scripts/publish_revisual.py <job prefix> [--design ...] --apply                          also upload and repoint the live reel
+  venv/bin/python scripts/publish_revisual.py <job prefix> --rollback                                     undo the last republish of that reel
 
 The script, voice, word timings and quiz never change. Publishing is refused unless every check passes:
 renderer lint has no hard problems, the video is 1080x1920 and as long as the voice, and the upload is publicly reachable.
@@ -60,13 +61,43 @@ def hard_problems(problems):
     return [p for p in problems if not Scene3DDirector._is_soft(p)]
 
 
+def repoint(reel_id, url):
+    """Sets one Reel row's videoUrl in the app database (read back inside the transaction)."""
+    node = r'''
+const { PrismaClient } = require("@prisma/client"); const p = new PrismaClient({ datasourceUrl: process.env.DIRECT_URL || undefined });
+(async () => { const id = process.env.REEL, url = process.env.NEW;
+  const before = await p.reel.findUnique({ where: { id }, select: { videoUrl: true } }); if (!before) throw new Error("reel row not found");
+  const r = await p.$transaction(async (tx) => { const x = await tx.reel.update({ where: { id }, data: { videoUrl: url } }); if (x.videoUrl !== url) throw new Error("read-back mismatch"); return x; });
+  console.log(JSON.stringify({ before: before.videoUrl, after: r.videoUrl })); await p.$disconnect(); })().catch(async (e) => { console.error(e.message); await p.$disconnect(); process.exit(1); });'''
+    return subprocess.run(["node", "-e", node], cwd=APP_BACKEND, capture_output=True, text=True, env={**os.environ, "REEL": reel_id, "NEW": url})
+
+
+def rollback(entry):
+    """Points the live reel back at the video it showed before its last republish, and logs that change too."""
+    log = os.path.join(OUT, "rollback.jsonl"); last = None
+    for line in open(log, encoding="utf-8"):
+        e = json.loads(line)
+        if e["reel"] == entry["reel"]["id"]: last = e
+    if not last: print(json.dumps({"result": "refused: no republish of this reel to undo"})); return 7
+    res = repoint(entry["reel"]["id"], last["previous"])
+    if res.returncode != 0: print(json.dumps({"result": f"refused: database update failed ({res.stderr.strip()[-200:]})"})); return 5
+    change = json.loads([l for l in res.stdout.splitlines() if l.startswith("{")][-1])
+    with open(log, "a", encoding="utf-8") as f:
+        f.write(json.dumps({"reel": entry["reel"]["id"], "topic": entry["id"], "previous": change["before"], "new": change["after"], "rollback": True}) + "\n")
+    live = api_reel(entry["id"])["videoUrl"]
+    print(json.dumps({"job": entry["studioJobId"][:8], "result": "rolled back" if live == last["previous"] else "rolled back, but the API still shows the newer link", "live_now": live.split("/")[-1]}, indent=1))
+    return 0 if live == last["previous"] else 6
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("job"); ap.add_argument("--design"); ap.add_argument("--apply", action="store_true")
+    ap.add_argument("job"); ap.add_argument("--design"); ap.add_argument("--apply", action="store_true"); ap.add_argument("--rollback", action="store_true")
     a = ap.parse_args(argv)
     from src.engines.render.tier_free.studio3d_engine import Studio3DEngine
     job = rerender_job.load(a.job)
     entry = live_entry(job.id)
+    if a.rollback:
+        return rollback(entry)
     spec, folder = rerender_job.build(job)
     if a.design:
         spec = revisualize_job.apply(spec, json.load(open(a.design, encoding="utf-8")))
@@ -97,13 +128,7 @@ def main(argv=None):
     head = urllib.request.urlopen(urllib.request.Request(public, method="HEAD"), timeout=60)
     if head.status != 200 or int(head.headers.get("Content-Length", 0)) != os.path.getsize(out):
         report["result"] = "refused: uploaded file not publicly reachable intact"; print(json.dumps(report, indent=1)); return 4
-    node = r'''
-const { PrismaClient } = require("@prisma/client"); const p = new PrismaClient({ datasourceUrl: process.env.DIRECT_URL || undefined });
-(async () => { const id = process.env.REEL, url = process.env.NEW;
-  const before = await p.reel.findUnique({ where: { id }, select: { videoUrl: true } }); if (!before) throw new Error("reel row not found");
-  const r = await p.$transaction(async (tx) => { const x = await tx.reel.update({ where: { id }, data: { videoUrl: url } }); if (x.videoUrl !== url) throw new Error("read-back mismatch"); return x; });
-  console.log(JSON.stringify({ before: before.videoUrl, after: r.videoUrl })); await p.$disconnect(); })().catch(async (e) => { console.error(e.message); await p.$disconnect(); process.exit(1); });'''
-    res = subprocess.run(["node", "-e", node], cwd=APP_BACKEND, capture_output=True, text=True, env={**os.environ, "REEL": entry["reel"]["id"], "NEW": public})
+    res = repoint(entry["reel"]["id"], public)
     if res.returncode != 0:
         report["result"] = f"refused: database update failed ({res.stderr.strip()[-200:]})"; print(json.dumps(report, indent=1)); return 5
     change = json.loads([l for l in res.stdout.splitlines() if l.startswith("{")][-1])

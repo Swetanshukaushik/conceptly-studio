@@ -1,0 +1,421 @@
+{
+ "code": "gegp2",
+ "class": 7,
+ "subject": "maths",
+ "book": "Ganita Prakash Part II",
+ "book_status": "current",
+ "edition": {
+  "first": 2025,
+  "latest_print": 2025
+ },
+ "chapters": [
+  {
+   "file": "gegp201",
+   "part_no": 1,
+   "chapter_no": 9,
+   "title": "Geometric Twins",
+   "pages": 23,
+   "sections": [
+    {
+     "id": "1.1",
+     "heading": "Geometric Twins",
+     "pages": [
+      1,
+      4
+     ],
+     "terms": [
+      "congruent"
+     ]
+    },
+    {
+     "id": "1.2",
+     "heading": "Congruence of Triangles",
+     "pages": [
+      4,
+      17
+     ],
+     "terms": [
+      "side side side",
+      "incorrect"
+     ]
+    },
+    {
+     "id": "1.3",
+     "heading": "Angles of Isosceles and Equilateral Triangles",
+     "pages": [
+      17,
+      22
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "SUMMARY",
+     "pages": [
+      22,
+      23
+     ],
+     "terms": [
+      "expression engineer"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "gegp202",
+   "part_no": 2,
+   "chapter_no": 10,
+   "title": "Operations with Integers",
+   "pages": 23,
+   "sections": [
+    {
+     "id": "2.1",
+     "heading": "A Quick Recap of Integers",
+     "pages": [
+      1,
+      6
+     ],
+     "terms": [
+      "magnitude"
+     ]
+    },
+    {
+     "id": "2.2",
+     "heading": "Multiplication of Integers",
+     "pages": [
+      6,
+      22
+     ],
+     "terms": [
+      "positive",
+      "decrease",
+      "increases",
+      "negative",
+      "remove",
+      "decreases",
+      "commutative",
+      "negative numbers",
+      "division of integers",
+      "pick the pattern"
+     ]
+    },
+    {
+     "id": "s3",
+     "heading": "SUMMARY",
+     "pages": [
+      22,
+      23
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "gegp203",
+   "part_no": 3,
+   "chapter_no": 11,
+   "title": "Finding Common Ground",
+   "pages": 20,
+   "sections": [
+    {
+     "id": "3.1",
+     "heading": "The Greatest of All",
+     "pages": [
+      1,
+      9
+     ],
+     "terms": [
+      "division method"
+     ]
+    },
+    {
+     "id": "3.2",
+     "heading": "Least, but not Last!",
+     "pages": [
+      9,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.3",
+     "heading": "Patterns, Properties, and a Pretty Procedure!",
+     "pages": [
+      12,
+      19
+     ],
+     "terms": [
+      "general",
+      "statement",
+      "generalisation"
+     ]
+    },
+    {
+     "id": "s4",
+     "heading": "SUMMARY",
+     "pages": [
+      19,
+      20
+     ],
+     "terms": [
+      "mystery colours"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "gegp204",
+   "part_no": 4,
+   "chapter_no": 12,
+   "title": "Another Peek Beyond the Point",
+   "pages": 30,
+   "sections": [
+    {
+     "id": "4.1",
+     "heading": "A Quick Recap of Decimals",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.2",
+     "heading": "Decimal Multiplication",
+     "pages": [
+      3,
+      8
+     ],
+     "terms": [
+      "multiplier",
+      "multiplicand",
+      "product",
+      "multiplication",
+      "relationship"
+     ]
+    },
+    {
+     "id": "4.3",
+     "heading": "Decimal Division",
+     "pages": [
+      8,
+      22
+     ],
+     "terms": [
+      "decimal",
+      "long division"
+     ]
+    },
+    {
+     "id": "4.4",
+     "heading": "Look Before You Leap!",
+     "pages": [
+      22,
+      29
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "SUMMARY",
+     "pages": [
+      29,
+      30
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "gegp205",
+   "part_no": 5,
+   "chapter_no": 13,
+   "title": "Connecting the Dots",
+   "pages": 39,
+   "sections": [
+    {
+     "id": "5.1",
+     "heading": "Of Questions and Statements",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.2",
+     "heading": "Representative Values",
+     "pages": [
+      2,
+      18
+     ],
+     "terms": [
+      "average",
+      "arithmetic mean",
+      "mean",
+      "know your onions",
+      "minimum",
+      "maximum",
+      "total",
+      "dot plot",
+      "median",
+      "outlier"
+     ]
+    },
+    {
+     "id": "5.3",
+     "heading": "Visualising Data",
+     "pages": [
+      18,
+      29
+     ],
+     "terms": [
+      "data visualisation",
+      "clustered column graph",
+      "double column graph"
+     ]
+    },
+    {
+     "id": "5.4",
+     "heading": "Data Detective",
+     "pages": [
+      29,
+      38
+     ],
+     "terms": [
+      "measure",
+      "difference",
+      "individual project",
+      "small-group project"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "SUMMARY",
+     "pages": [
+      38,
+      39
+     ],
+     "terms": [
+      "connect the dots"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "gegp206",
+   "part_no": 6,
+   "chapter_no": 14,
+   "title": "Constructions and Tilings",
+   "pages": 28,
+   "sections": [
+    {
+     "id": "6.1",
+     "heading": "Geometric Constructions",
+     "pages": [
+      1,
+      20
+     ],
+     "terms": [
+      "eyes",
+      "bisection",
+      "trefoil arch"
+     ]
+    },
+    {
+     "id": "6.2",
+     "heading": "Tiling",
+     "pages": [
+      20,
+      28
+     ],
+     "terms": [
+      "tiling"
+     ]
+    },
+    {
+     "id": "s3",
+     "heading": "SUMMARY",
+     "pages": [
+      28,
+      28
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "gegp207",
+   "part_no": 7,
+   "chapter_no": 15,
+   "title": "Finding the Unknown",
+   "pages": 35,
+   "sections": [
+    {
+     "id": "7.1",
+     "heading": "Find the Unknowns",
+     "pages": [
+      1,
+      5
+     ],
+     "terms": [
+      "equation",
+      "solving"
+     ]
+    },
+    {
+     "id": "7.2",
+     "heading": "Solving Equations Systematically",
+     "pages": [
+      5,
+      18
+     ],
+     "terms": [
+      "trial and error",
+      "expression",
+      "generating equations"
+     ]
+    },
+    {
+     "id": "7.3",
+     "heading": "Mind the Mistake, Mend the Mistake",
+     "pages": [
+      18,
+      19
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.4",
+     "heading": "A Pinch of History",
+     "pages": [
+      19,
+      27
+     ],
+     "terms": [
+      "algebra",
+      "modern notation",
+      "ancient indian notation",
+      "generalise patterns"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "SUMMARY",
+     "pages": [
+      27,
+      28
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  }
+ ]
+}

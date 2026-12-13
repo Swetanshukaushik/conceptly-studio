@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-science-ch08-
 ## What the reel must teach
 An atom contains protons and neutrons in the nucleus and electrons around it.
 
+## Where the book teaches it
+Journey Inside the Atom (iesc1, edition printed 2026): iesc108#8.6 Mass Number (pages 11-12); iesc108#8.9.2 Isobars (pages 17-22). Match: high.
+
+Book terms to use: mass number, nucleons, symbol of element, atomic number, atomic model.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

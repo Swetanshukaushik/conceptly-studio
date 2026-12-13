@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-maths-ch04-t01
 ## What the reel must teach
 Ten hundreds make a thousand and a number's value depends on the place of its digits.
 
+## Where the book teaches it
+Thousands Around Us (demm1, edition printed 2025): demm104#s6 Let Us Play Find Me! Read aloud the numbers and locate them in (pages 18-19); demm104#s7 Let Us Solve (pages 19-20). Match: high.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: units (class 7), hundredths (class 7), tenths (class 7), decimal point (class 7), quantity (class 7), decimal notation (class 7).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

@@ -8,8 +8,8 @@
   "book_code": "fegp1",
   "chapter_no": 10,
   "chapter_title": "The Other Side of Zero",
-  "chapter_title_source": "recalled",
-  "topic_source": "authored from the chapter title and the book's themes; check against the printed chapter before sign-off"
+  "chapter_title_source": "book",
+  "topic_source": "authored in our own words, then matched to the NCERT book section(s) in syllabus_context; the section text is served locally at generation time (src/services/ncert_packs.py syllabus_text)"
  },
  "topic": {
   "title": "Adding And Subtracting Integers",
@@ -220,5 +220,75 @@
   "3. Request the clip length in clip_request_sec and trim to the shot's seconds. Re-roll a shot that drifts from its keyframe rather than editing the prompt.",
   "4. Write the narration with _spec/master_prompt.md (word budget above), render the voice with the studio voice step, then place the shots on the timeline, add overlays and captions, and export 9:16."
  ],
- "existing_reel": null
+ "existing_reel": null,
+ "syllabus_context": {
+  "book": {
+   "code": "fegp1",
+   "file": "fegp110",
+   "chapter_title": "The Other Side of Zero",
+   "edition": 2026
+  },
+  "sections": [
+   {
+    "ref": "fegp110#10.5",
+    "heading": "A Pinch of History",
+    "pages": [
+     25,
+     56
+    ]
+   },
+   {
+    "ref": "fegp110#10.1",
+    "heading": "Bela’s Building of Fun",
+    "pages": [
+     2,
+     15
+    ]
+   }
+  ],
+  "key_terms": [
+   "negative numbers",
+   "integers",
+   "positive integers",
+   "negative integers",
+   "additive",
+   "position"
+  ],
+  "depth": {
+   "class": 6,
+   "age": "11 to 14",
+   "stay_within": "Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.",
+   "leave_for_later": [
+    {
+     "term": "magnitude",
+     "class": 7
+    },
+    {
+     "term": "absolute value",
+     "class": 9
+    },
+    {
+     "term": "positive",
+     "class": 7
+    },
+    {
+     "term": "decrease",
+     "class": 7
+    },
+    {
+     "term": "increases",
+     "class": 7
+    },
+    {
+     "term": "negative",
+     "class": 7
+    }
+   ]
+  },
+  "match": {
+   "score": 52.16,
+   "confidence": "high"
+  },
+  "key_fact": "Moving right adds and moving left subtracts on a number line."
+ }
 }

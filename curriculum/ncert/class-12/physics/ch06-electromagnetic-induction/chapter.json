@@ -1,0 +1,12 @@
+{
+ "class": 12,
+ "subject": "physics",
+ "chapter_no": 6,
+ "title": "Electromagnetic Induction",
+ "title_confirmed": true,
+ "topics": [
+  "Faraday's Law Of Induction",
+  "Lenz's Law",
+  "The AC Generator"
+ ]
+}

@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-maths-ch14-t0
 ## What the reel must teach
 Probability is the number of favourable outcomes over the total, assuming all are equally likely.
 
+## Where the book teaches it
+Probability (jemh1, edition printed 2025): jemh114#14.1 Probability — A Theoretical Approach (pages 1-13). Match: high.
+
+Book terms to use: theoretical probability, classical probability, complement, complementary, impossible event.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: probability of event (class 11).
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-maths-ch12-t0
 ## What the reel must teach
 The line joining the mid-points of two sides of a triangle is parallel to the third side and half as long.
 
+## Where the book teaches it
+Quadrilaterals (iemh2, edition printed 2026): iemh204#12.3.1 An Important Property of Triangles (pages 11-15); iemh204#12.3.2 A Surprising Property of Medians (pages 15-17). Match: high.
+
+Book terms to use: geometric reasoning, medians, centroid theorem.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

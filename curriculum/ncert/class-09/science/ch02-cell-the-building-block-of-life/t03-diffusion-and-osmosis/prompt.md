@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-science-ch02-
 ## What the reel must teach
 Molecules spread from high to low concentration, and water moves across a membrane by osmosis.
 
+## Where the book teaches it
+Cell: The Building Block of Life (iesc1, edition printed 2026): iesc102#2.2.1 Cell membrane — The universal feature of a cell (pages 4-6). Match: high.
+
+Book terms to use: plasma, membrane, osmosis, diffusion, fluid-mosaic model.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

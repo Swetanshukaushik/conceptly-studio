@@ -8,8 +8,8 @@
   "book_code": "fecu1",
   "chapter_no": 12,
   "chapter_title": "Beyond Earth",
-  "chapter_title_source": "repo",
-  "topic_source": "authored from the chapter title and the book's themes; check against the printed chapter before sign-off"
+  "chapter_title_source": "book",
+  "topic_source": "authored in our own words, then matched to the NCERT book section(s) in syllabus_context; the section text is served locally at generation time (src/services/ncert_packs.py syllabus_text)"
  },
  "topic": {
   "title": "Where Do Stars Go In The Day?",
@@ -224,5 +224,49 @@
   "topicId": "topic-science6-12-where-do-stars-go-in-the-day",
   "reelId": "reel-science6-12-where-do-stars-go-in-the-day-1",
   "tier": "free"
+ },
+ "syllabus_context": {
+  "book": {
+   "code": "fecu1",
+   "file": "fecu112",
+   "chapter_title": "Beyond Earth",
+   "edition": 2026
+  },
+  "sections": [
+   {
+    "ref": "fecu112#12.3",
+    "heading": "Our Solar System",
+    "pages": [
+     8,
+     17
+    ]
+   },
+   {
+    "ref": "fecu112#12.2",
+    "heading": "Night Sky Watching",
+    "pages": [
+     6,
+     8
+    ]
+   }
+  ],
+  "key_terms": [
+   "revolution",
+   "moons",
+   "smaller",
+   "objects",
+   "including"
+  ],
+  "depth": {
+   "class": 6,
+   "age": "11 to 14",
+   "stay_within": "Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.",
+   "leave_for_later": []
+  },
+  "match": {
+   "score": 92.87,
+   "confidence": "high"
+  },
+  "key_fact": "Stars never leave; the Sun's bright scattered light simply hides them during the day."
  }
 }

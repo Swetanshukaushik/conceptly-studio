@@ -1,0 +1,11 @@
+{
+ "class": 12,
+ "subject": "maths",
+ "chapter_no": 12,
+ "title": "Linear Programming",
+ "title_confirmed": true,
+ "topics": [
+  "Linear Programming Problems",
+  "The Corner Point Method"
+ ]
+}

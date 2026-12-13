@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c05-maths-ch10-t02
 ## What the reel must teach
 A pattern is made by mirroring half of it across a line.
 
+## Where the book teaches it
+Symmetrical Designs (eemm1, edition printed 2026): eemm110#s6 Let Us Explore (pages 5-6); eemm110#0 Introduction (pages 1-1). Match: high.
+
+Depth: Teach at the level of the Class 5 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: punching game (class 6).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

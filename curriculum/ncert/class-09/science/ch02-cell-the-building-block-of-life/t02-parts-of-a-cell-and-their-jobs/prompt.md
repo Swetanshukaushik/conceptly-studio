@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-science-ch02-
 ## What the reel must teach
 The nucleus, cytoplasm, membrane, mitochondria and in plants the wall and chloroplasts each do a job.
 
+## Where the book teaches it
+Cell: The Building Block of Life (iesc1, edition printed 2026): iesc102#2.3.1 Why do eukaryotic cells need these organelles? (pages 9-13); iesc102#2.3 The Cell Interior — A Coordinated Working System (pages 7-9). Match: high.
+
+Book terms to use: nucleoid, lysosomes, outer membrane, inner membrane, cristae, organelles.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

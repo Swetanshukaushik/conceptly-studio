@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-maths-ch01-t0
 ## What the reel must teach
 Every composite number is a product of primes in exactly one way.
 
+## Where the book teaches it
+Real Numbers (jemh1, edition printed 2025): jemh101#1.2 The Fundamental Theorem of Arithmetic (pages 2-5); jemh101#1.1 Introduction (pages 1-2). Match: high.
+
+Book terms to use: carl friedrich gauss, unique.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

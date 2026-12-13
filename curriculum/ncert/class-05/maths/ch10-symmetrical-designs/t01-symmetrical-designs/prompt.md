@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c05-maths-ch10-t01
 ## What the reel must teach
 Designs can have line symmetry or rotational symmetry.
 
+## Where the book teaches it
+Symmetrical Designs (eemm1, edition printed 2026): eemm110#s6 Let Us Explore (pages 5-6); eemm110#s3 Let Us Make a Windmill Firki (pages 2-3). Match: high.
+
+Depth: Teach at the level of the Class 5 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: punching game (class 6), line of symmetry (class 6), angle of symmetry (class 6), kolam (class 6), boundary (class 6), true or false (class 6).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

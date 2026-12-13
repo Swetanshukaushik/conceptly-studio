@@ -1,0 +1,274 @@
+{
+ "id": "ncert-c08-science-ch11-t01-phases-of-the-moon",
+ "status": "prompt_ready",
+ "ncert": {
+  "class": 8,
+  "subject": "science",
+  "book": "Curiosity",
+  "book_code": "hecu1",
+  "chapter_no": 11,
+  "chapter_title": "Keeping Time with the Skies",
+  "chapter_title_source": "book",
+  "topic_source": "authored in our own words, then matched to the NCERT book section(s) in syllabus_context; the section text is served locally at generation time (src/services/ncert_packs.py syllabus_text)"
+ },
+ "topic": {
+  "title": "Phases Of The Moon",
+  "order": 1
+ },
+ "audience": {
+  "band": "C",
+  "age": "11 to 14"
+ },
+ "duration_sec": 48.0,
+ "learning": {
+  "core_fact": "The Moon's shape seems to change because we see different amounts of its sunlit half as it orbits Earth.",
+  "must_say": "The Moon's shape seems to change because we see different amounts of its sunlit half as it orbits Earth.",
+  "narration_word_budget": 110,
+  "narration_style": "clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident",
+  "pace": "hook, demonstration, cause and effect, a real-life example, one-line takeaway",
+  "quiz_brief": "Two multiple-choice questions (options a to d, one correct, a one-line explanation each) that test the core fact and one common mistake."
+ },
+ "style_anchor": "clean semi-realistic 3D science-explainer look: accurate proportions, soft global illumination, neutral studio backdrop or a realistic everyday Indian setting, crisp edges, subtle colour coding for the key parts",
+ "storyboard": [
+  {
+   "shot": 1,
+   "seconds": 8.0,
+   "role": "hook",
+   "beat": "The Moon circles Earth with sunlight from one side",
+   "framing": "wide establishing view",
+   "camera": "slow push-in"
+  },
+  {
+   "shot": 2,
+   "seconds": 8.0,
+   "role": "demonstration",
+   "beat": "The Moon circles Earth with sunlight from one side",
+   "framing": "medium shot on the action",
+   "camera": "slow lateral track"
+  },
+  {
+   "shot": 3,
+   "seconds": 8.0,
+   "role": "demonstration",
+   "beat": "its lit part grows from crescent to full",
+   "framing": "wide establishing view",
+   "camera": "slow push-in"
+  },
+  {
+   "shot": 4,
+   "seconds": 8.0,
+   "role": "demonstration",
+   "beat": "its lit part grows from crescent to full",
+   "framing": "medium shot on the action",
+   "camera": "slow lateral track"
+  },
+  {
+   "shot": 5,
+   "seconds": 8.0,
+   "role": "result",
+   "beat": "then it shrinks back to new moon",
+   "framing": "wide establishing view",
+   "camera": "slow push-in"
+  },
+  {
+   "shot": 6,
+   "seconds": 8.0,
+   "role": "recap",
+   "beat": "then it shrinks back to new moon",
+   "framing": "slow pull-back to the whole scene, the result held in view",
+   "camera": "slow pull-back to show the whole scene"
+  }
+ ],
+ "rules": {
+  "subject_rule": "No text, labels or captions inside generated frames. Labels, arrows and names are added afterwards as overlays.",
+  "negative_prompt": "text, letters, numbers, digits, words, captions, subtitles, logos, watermarks, signs with writing, blurry, distorted hands, extra fingers, morphing faces, flicker, sudden scene cuts, camera shake, horror, violence",
+  "overlay_hint": "Add every label, numeral, equation and caption in post as overlays; do not ask the video model to draw them."
+ },
+ "prompts": {
+  "flux": [
+   {
+    "shot": 1,
+    "prompt": "clean semi-realistic 3D science-explainer look: accurate proportions, soft global illumination, neutral studio backdrop or a realistic everyday Indian setting, crisp edges, subtle colour coding for the key parts. The first frame of this moment: The Moon circles Earth with sunlight from one side. Framing: wide establishing view. Vertical 9:16 composition with the subject centred and clear space around it. Surfaces are plain and unmarked, with no writing of any kind."
+   },
+   {
+    "shot": 2,
+    "prompt": "clean semi-realistic 3D science-explainer look: accurate proportions, soft global illumination, neutral studio backdrop or a realistic everyday Indian setting, crisp edges, subtle colour coding for the key parts. The first frame of this moment: The Moon circles Earth with sunlight from one side. Framing: medium shot on the action. Vertical 9:16 composition with the subject centred and clear space around it. Surfaces are plain and unmarked, with no writing of any kind."
+   },
+   {
+    "shot": 3,
+    "prompt": "clean semi-realistic 3D science-explainer look: accurate proportions, soft global illumination, neutral studio backdrop or a realistic everyday Indian setting, crisp edges, subtle colour coding for the key parts. The first frame of this moment: Its lit part grows from crescent to full. Framing: wide establishing view. Vertical 9:16 composition with the subject centred and clear space around it. Surfaces are plain and unmarked, with no writing of any kind."
+   },
+   {
+    "shot": 4,
+    "prompt": "clean semi-realistic 3D science-explainer look: accurate proportions, soft global illumination, neutral studio backdrop or a realistic everyday Indian setting, crisp edges, subtle colour coding for the key parts. The first frame of this moment: Its lit part grows from crescent to full. Framing: medium shot on the action. Vertical 9:16 composition with the subject centred and clear space around it. Surfaces are plain and unmarked, with no writing of any kind."
+   },
+   {
+    "shot": 5,
+    "prompt": "clean semi-realistic 3D science-explainer look: accurate proportions, soft global illumination, neutral studio backdrop or a realistic everyday Indian setting, crisp edges, subtle colour coding for the key parts. The first frame of this moment: Then it shrinks back to new moon. Framing: wide establishing view. Vertical 9:16 composition with the subject centred and clear space around it. Surfaces are plain and unmarked, with no writing of any kind."
+   },
+   {
+    "shot": 6,
+    "prompt": "clean semi-realistic 3D science-explainer look: accurate proportions, soft global illumination, neutral studio backdrop or a realistic everyday Indian setting, crisp edges, subtle colour coding for the key parts. The first frame of this moment: Then it shrinks back to new moon. Framing: slow pull-back to the whole scene, the result held in view. Vertical 9:16 composition with the subject centred and clear space around it. Surfaces are plain and unmarked, with no writing of any kind."
+   }
+  ],
+  "omni": [
+   {
+    "shot": 1,
+    "prompt": "clean semi-realistic 3D science-explainer look: accurate proportions, soft global illumination, neutral studio backdrop or a realistic everyday Indian setting, crisp edges, subtle colour coding for the key parts. The Moon circles Earth with sunlight from one side. Framing: wide establishing view. Camera: slow push-in. One continuous take of 8 seconds with no cuts, vertical 9:16. Keep the same characters, objects, colours and set in every shot. Silent clip: no speech, no music. Everything in frame is clean and unlabelled: no text, letters, numbers, logos or watermarks anywhere.",
+    "clip_request_sec": 8
+   },
+   {
+    "shot": 2,
+    "prompt": "clean semi-realistic 3D science-explainer look: accurate proportions, soft global illumination, neutral studio backdrop or a realistic everyday Indian setting, crisp edges, subtle colour coding for the key parts. The Moon circles Earth with sunlight from one side. Framing: medium shot on the action. Camera: slow lateral track. Continue directly from the previous shot with the same scene. One continuous take of 8 seconds with no cuts, vertical 9:16. Keep the same characters, objects, colours and set in every shot. Silent clip: no speech, no music. Everything in frame is clean and unlabelled: no text, letters, numbers, logos or watermarks anywhere.",
+    "clip_request_sec": 8
+   },
+   {
+    "shot": 3,
+    "prompt": "clean semi-realistic 3D science-explainer look: accurate proportions, soft global illumination, neutral studio backdrop or a realistic everyday Indian setting, crisp edges, subtle colour coding for the key parts. Its lit part grows from crescent to full. Framing: wide establishing view. Camera: slow push-in. Continue directly from the previous shot with the same scene. One continuous take of 8 seconds with no cuts, vertical 9:16. Keep the same characters, objects, colours and set in every shot. Silent clip: no speech, no music. Everything in frame is clean and unlabelled: no text, letters, numbers, logos or watermarks anywhere.",
+    "clip_request_sec": 8
+   },
+   {
+    "shot": 4,
+    "prompt": "clean semi-realistic 3D science-explainer look: accurate proportions, soft global illumination, neutral studio backdrop or a realistic everyday Indian setting, crisp edges, subtle colour coding for the key parts. Its lit part grows from crescent to full. Framing: medium shot on the action. Camera: slow lateral track. Continue directly from the previous shot with the same scene. One continuous take of 8 seconds with no cuts, vertical 9:16. Keep the same characters, objects, colours and set in every shot. Silent clip: no speech, no music. Everything in frame is clean and unlabelled: no text, letters, numbers, logos or watermarks anywhere.",
+    "clip_request_sec": 8
+   },
+   {
+    "shot": 5,
+    "prompt": "clean semi-realistic 3D science-explainer look: accurate proportions, soft global illumination, neutral studio backdrop or a realistic everyday Indian setting, crisp edges, subtle colour coding for the key parts. Then it shrinks back to new moon. Framing: wide establishing view. Camera: slow push-in. Continue directly from the previous shot with the same scene. One continuous take of 8 seconds with no cuts, vertical 9:16. Keep the same characters, objects, colours and set in every shot. Silent clip: no speech, no music. Everything in frame is clean and unlabelled: no text, letters, numbers, logos or watermarks anywhere.",
+    "clip_request_sec": 8
+   },
+   {
+    "shot": 6,
+    "prompt": "clean semi-realistic 3D science-explainer look: accurate proportions, soft global illumination, neutral studio backdrop or a realistic everyday Indian setting, crisp edges, subtle colour coding for the key parts. Then it shrinks back to new moon. Framing: slow pull-back to the whole scene, the result held in view. Camera: slow pull-back to show the whole scene. Continue directly from the previous shot with the same scene. One continuous take of 8 seconds with no cuts, vertical 9:16. Keep the same characters, objects, colours and set in every shot. Silent clip: no speech, no music. Everything in frame is clean and unlabelled: no text, letters, numbers, logos or watermarks anywhere.",
+    "clip_request_sec": 8
+   }
+  ],
+  "kling": [
+   {
+    "shot": 1,
+    "prompt": "Style: clean semi-realistic 3D science-explainer look: accurate proportions, soft global illumination, neutral studio backdrop or a realistic everyday Indian setting, crisp edges, subtle colour coding for the key parts. Scene and action: The Moon circles Earth with sunlight from one side. Framing: wide establishing view. Camera: slow push-in, steady and smooth. Duration 8 seconds, vertical 9:16, one continuous shot. Keep the same characters, objects, colours and set in every shot. No sound needed.",
+    "clip_request_sec": 10,
+    "negative_prompt": "text, letters, numbers, digits, words, captions, subtitles, logos, watermarks, signs with writing, blurry, distorted hands, extra fingers, morphing faces, flicker, sudden scene cuts, camera shake, horror, violence"
+   },
+   {
+    "shot": 2,
+    "prompt": "Style: clean semi-realistic 3D science-explainer look: accurate proportions, soft global illumination, neutral studio backdrop or a realistic everyday Indian setting, crisp edges, subtle colour coding for the key parts. Scene and action: The Moon circles Earth with sunlight from one side. Framing: medium shot on the action. Camera: slow lateral track, steady and smooth. Continue directly from the previous shot with the same scene. Duration 8 seconds, vertical 9:16, one continuous shot. Keep the same characters, objects, colours and set in every shot. No sound needed.",
+    "clip_request_sec": 10,
+    "negative_prompt": "text, letters, numbers, digits, words, captions, subtitles, logos, watermarks, signs with writing, blurry, distorted hands, extra fingers, morphing faces, flicker, sudden scene cuts, camera shake, horror, violence"
+   },
+   {
+    "shot": 3,
+    "prompt": "Style: clean semi-realistic 3D science-explainer look: accurate proportions, soft global illumination, neutral studio backdrop or a realistic everyday Indian setting, crisp edges, subtle colour coding for the key parts. Scene and action: Its lit part grows from crescent to full. Framing: wide establishing view. Camera: slow push-in, steady and smooth. Continue directly from the previous shot with the same scene. Duration 8 seconds, vertical 9:16, one continuous shot. Keep the same characters, objects, colours and set in every shot. No sound needed.",
+    "clip_request_sec": 10,
+    "negative_prompt": "text, letters, numbers, digits, words, captions, subtitles, logos, watermarks, signs with writing, blurry, distorted hands, extra fingers, morphing faces, flicker, sudden scene cuts, camera shake, horror, violence"
+   },
+   {
+    "shot": 4,
+    "prompt": "Style: clean semi-realistic 3D science-explainer look: accurate proportions, soft global illumination, neutral studio backdrop or a realistic everyday Indian setting, crisp edges, subtle colour coding for the key parts. Scene and action: Its lit part grows from crescent to full. Framing: medium shot on the action. Camera: slow lateral track, steady and smooth. Continue directly from the previous shot with the same scene. Duration 8 seconds, vertical 9:16, one continuous shot. Keep the same characters, objects, colours and set in every shot. No sound needed.",
+    "clip_request_sec": 10,
+    "negative_prompt": "text, letters, numbers, digits, words, captions, subtitles, logos, watermarks, signs with writing, blurry, distorted hands, extra fingers, morphing faces, flicker, sudden scene cuts, camera shake, horror, violence"
+   },
+   {
+    "shot": 5,
+    "prompt": "Style: clean semi-realistic 3D science-explainer look: accurate proportions, soft global illumination, neutral studio backdrop or a realistic everyday Indian setting, crisp edges, subtle colour coding for the key parts. Scene and action: Then it shrinks back to new moon. Framing: wide establishing view. Camera: slow push-in, steady and smooth. Continue directly from the previous shot with the same scene. Duration 8 seconds, vertical 9:16, one continuous shot. Keep the same characters, objects, colours and set in every shot. No sound needed.",
+    "clip_request_sec": 10,
+    "negative_prompt": "text, letters, numbers, digits, words, captions, subtitles, logos, watermarks, signs with writing, blurry, distorted hands, extra fingers, morphing faces, flicker, sudden scene cuts, camera shake, horror, violence"
+   },
+   {
+    "shot": 6,
+    "prompt": "Style: clean semi-realistic 3D science-explainer look: accurate proportions, soft global illumination, neutral studio backdrop or a realistic everyday Indian setting, crisp edges, subtle colour coding for the key parts. Scene and action: Then it shrinks back to new moon. Framing: slow pull-back to the whole scene, the result held in view. Camera: slow pull-back to show the whole scene, steady and smooth. Continue directly from the previous shot with the same scene. Duration 8 seconds, vertical 9:16, one continuous shot. Keep the same characters, objects, colours and set in every shot. No sound needed.",
+    "clip_request_sec": 10,
+    "negative_prompt": "text, letters, numbers, digits, words, captions, subtitles, logos, watermarks, signs with writing, blurry, distorted hands, extra fingers, morphing faces, flicker, sudden scene cuts, camera shake, horror, violence"
+   }
+  ],
+  "seedance": [
+   {
+    "shot": 1,
+    "prompt": "clean semi-realistic 3D science-explainer look: accurate proportions, soft global illumination, neutral studio backdrop or a realistic everyday Indian setting, crisp edges, subtle colour coding for the key parts. The Moon circles Earth with sunlight from one side. Framing: wide establishing view. Camera move: slow push-in. Single continuous shot, 8 seconds, vertical 9:16. Keep the same characters, objects, colours and set in every shot. The frame contains no writing, letters, numerals or logos; all surfaces are plain.",
+    "clip_request_sec": 10
+   },
+   {
+    "shot": 2,
+    "prompt": "clean semi-realistic 3D science-explainer look: accurate proportions, soft global illumination, neutral studio backdrop or a realistic everyday Indian setting, crisp edges, subtle colour coding for the key parts. The Moon circles Earth with sunlight from one side. Framing: medium shot on the action. Camera move: slow lateral track. Continue directly from the previous shot with the same scene. Single continuous shot, 8 seconds, vertical 9:16. Keep the same characters, objects, colours and set in every shot. The frame contains no writing, letters, numerals or logos; all surfaces are plain.",
+    "clip_request_sec": 10
+   },
+   {
+    "shot": 3,
+    "prompt": "clean semi-realistic 3D science-explainer look: accurate proportions, soft global illumination, neutral studio backdrop or a realistic everyday Indian setting, crisp edges, subtle colour coding for the key parts. Its lit part grows from crescent to full. Framing: wide establishing view. Camera move: slow push-in. Continue directly from the previous shot with the same scene. Single continuous shot, 8 seconds, vertical 9:16. Keep the same characters, objects, colours and set in every shot. The frame contains no writing, letters, numerals or logos; all surfaces are plain.",
+    "clip_request_sec": 10
+   },
+   {
+    "shot": 4,
+    "prompt": "clean semi-realistic 3D science-explainer look: accurate proportions, soft global illumination, neutral studio backdrop or a realistic everyday Indian setting, crisp edges, subtle colour coding for the key parts. Its lit part grows from crescent to full. Framing: medium shot on the action. Camera move: slow lateral track. Continue directly from the previous shot with the same scene. Single continuous shot, 8 seconds, vertical 9:16. Keep the same characters, objects, colours and set in every shot. The frame contains no writing, letters, numerals or logos; all surfaces are plain.",
+    "clip_request_sec": 10
+   },
+   {
+    "shot": 5,
+    "prompt": "clean semi-realistic 3D science-explainer look: accurate proportions, soft global illumination, neutral studio backdrop or a realistic everyday Indian setting, crisp edges, subtle colour coding for the key parts. Then it shrinks back to new moon. Framing: wide establishing view. Camera move: slow push-in. Continue directly from the previous shot with the same scene. Single continuous shot, 8 seconds, vertical 9:16. Keep the same characters, objects, colours and set in every shot. The frame contains no writing, letters, numerals or logos; all surfaces are plain.",
+    "clip_request_sec": 10
+   },
+   {
+    "shot": 6,
+    "prompt": "clean semi-realistic 3D science-explainer look: accurate proportions, soft global illumination, neutral studio backdrop or a realistic everyday Indian setting, crisp edges, subtle colour coding for the key parts. Then it shrinks back to new moon. Framing: slow pull-back to the whole scene, the result held in view. Camera move: slow pull-back to show the whole scene. Continue directly from the previous shot with the same scene. Single continuous shot, 8 seconds, vertical 9:16. Keep the same characters, objects, colours and set in every shot. The frame contains no writing, letters, numerals or logos; all surfaces are plain.",
+    "clip_request_sec": 10
+   }
+  ]
+ },
+ "workflow": [
+  "1. Flux: render one keyframe per storyboard shot from prompts.flux (9:16). Reject any frame containing writing or a different-looking subject.",
+  "2. Pick one video model (omni, kling or seedance). For every shot, give it that shot's keyframe as the first frame and its prompt from prompts.<model>.",
+  "3. Request the clip length in clip_request_sec and trim to the shot's seconds. Re-roll a shot that drifts from its keyframe rather than editing the prompt.",
+  "4. Write the narration with _spec/master_prompt.md (word budget above), render the voice with the studio voice step, then place the shots on the timeline, add overlays and captions, and export 9:16."
+ ],
+ "existing_reel": null,
+ "syllabus_context": {
+  "book": {
+   "code": "hecu1",
+   "file": "hecu111",
+   "chapter_title": "Keeping Time with the Skies",
+   "edition": 2026
+  },
+  "sections": [
+   {
+    "ref": "hecu111#11.1.3",
+    "heading": "Making sense of our observations",
+    "pages": [
+     5,
+     9
+    ]
+   },
+   {
+    "ref": "hecu111#11.1.1",
+    "heading": "Phases of the Moon",
+    "pages": [
+     3,
+     4
+    ]
+   }
+  ],
+  "key_terms": [
+   "gibbous phase",
+   "crescent phase",
+   "waning",
+   "full moon",
+   "new moon",
+   "phases"
+  ],
+  "depth": {
+   "class": 8,
+   "age": "11 to 14",
+   "stay_within": "Teach at the level of the Class 8 NCERT book: use its words and examples, and do not bring in ideas from later classes.",
+   "leave_for_later": [
+    {
+     "term": "weighing the earth",
+     "class": 11
+    }
+   ]
+  },
+  "match": {
+   "score": 117.56,
+   "confidence": "high"
+  },
+  "key_fact": "The Moon's shape seems to change because we see different amounts of its sunlit half as it orbits Earth."
+ }
+}

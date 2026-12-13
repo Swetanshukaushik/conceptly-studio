@@ -1,0 +1,1115 @@
+{
+ "code": "lemh2",
+ "class": 12,
+ "subject": "maths",
+ "book": "Mathematics Part II",
+ "book_status": "current",
+ "edition": {
+  "first": 2007,
+  "latest_print": 2024
+ },
+ "chapters": [
+  {
+   "file": "lemh201",
+   "part_no": 1,
+   "chapter_no": 7,
+   "title": "Integrals",
+   "pages": 67,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "indefinite integral",
+      "integral calculus"
+     ]
+    },
+    {
+     "id": "7.2",
+     "heading": "Integration as an Inverse Process of Differentiation",
+     "pages": [
+      2,
+      5
+     ],
+     "terms": [
+      "arbitrary constant",
+      "parameter",
+      "symbols/terms/phrases",
+      "derivatives",
+      "integrals (anti derivatives)"
+     ]
+    },
+    {
+     "id": "7.2.1",
+     "heading": "Some properties of indefinite integral",
+     "pages": [
+      5,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "EXERCISE 7.1",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "7.3",
+     "heading": "Methods of Integration",
+     "pages": [
+      11,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.3.1",
+     "heading": "Integration by substitution",
+     "pages": [
+      11,
+      16
+     ],
+     "terms": [
+      "tan",
+      "log sec",
+      "cot",
+      "log sin",
+      "sec",
+      "cosec",
+      "log cosec"
+     ]
+    },
+    {
+     "id": "s7",
+     "heading": "EXERCISE 7.2",
+     "pages": [
+      16,
+      17
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "7.3.2",
+     "heading": "Integration using trigonometric identities",
+     "pages": [
+      17,
+      19
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "EXERCISE 7.3",
+     "pages": [
+      19,
+      19
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "7.4",
+     "heading": "Integrals of Some Particular Functions",
+     "pages": [
+      19,
+      27
+     ],
+     "terms": [
+      "log",
+      "sin"
+     ]
+    },
+    {
+     "id": "s11",
+     "heading": "EXERCISE 7.4",
+     "pages": [
+      27,
+      28
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "7.5",
+     "heading": "Integration by Partial Fractions",
+     "pages": [
+      28,
+      34
+     ],
+     "terms": []
+    },
+    {
+     "id": "s13",
+     "heading": "EXERCISE 7.5",
+     "pages": [
+      34,
+      35
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "7.6",
+     "heading": "Integration by Parts",
+     "pages": [
+      35,
+      38
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.6.1",
+     "heading": "Integral of the type",
+     "pages": [
+      38,
+      39
+     ],
+     "terms": []
+    },
+    {
+     "id": "s16",
+     "heading": "EXERCISE 7.6",
+     "pages": [
+      39,
+      40
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "7.6.2",
+     "heading": "Integrals of some more types",
+     "pages": [
+      40,
+      42
+     ],
+     "terms": [
+      "log"
+     ]
+    },
+    {
+     "id": "s18",
+     "heading": "EXERCISE 7.7",
+     "pages": [
+      42,
+      43
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "7.7",
+     "heading": "Definite Integral",
+     "pages": [
+      43,
+      43
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.8.1",
+     "heading": "Area function",
+     "pages": [
+      43,
+      43
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.8.2",
+     "heading": "First fundamental theorem of integral calculus",
+     "pages": [
+      43,
+      44
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.8.3",
+     "heading": "Second fundamental theorem of integral calculus",
+     "pages": [
+      44,
+      46
+     ],
+     "terms": []
+    },
+    {
+     "id": "s23",
+     "heading": "EXERCISE 7.8",
+     "pages": [
+      46,
+      47
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "7.9",
+     "heading": "Evaluation of Definite Integrals by Substitution",
+     "pages": [
+      47,
+      49
+     ],
+     "terms": []
+    },
+    {
+     "id": "s25",
+     "heading": "EXERCISE 7.9",
+     "pages": [
+      49,
+      49
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "7.10",
+     "heading": "Some Properties of Definite Integrals",
+     "pages": [
+      49,
+      56
+     ],
+     "terms": []
+    },
+    {
+     "id": "s27",
+     "heading": "EXERCISE 7.10",
+     "pages": [
+      56,
+      63
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s28",
+     "heading": "Summary",
+     "pages": [
+      63,
+      67
+     ],
+     "terms": [
+      "integration by substitution",
+      "integration by parts",
+      "area function"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "lemh202",
+   "part_no": 2,
+   "chapter_no": 8,
+   "title": "Application of Integrals",
+   "pages": 8,
+   "sections": [
+    {
+     "id": "s0",
+     "heading": "8.1 Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "s1",
+     "heading": "8.2 Area under Simple Curves",
+     "pages": [
+      1,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s2",
+     "heading": "EXERCISE 8.1",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s3",
+     "heading": "Miscellaneous Examples",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Miscellaneous Exercise on Chapter 8",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Summary",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s6",
+     "heading": "Historical Note",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    }
+   ]
+  },
+  {
+   "file": "lemh203",
+   "part_no": 3,
+   "chapter_no": 9,
+   "title": "Differential Equations",
+   "pages": 38,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.2",
+     "heading": "Basic Concepts",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.2.1",
+     "heading": "Order of a differential equation",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.2.2",
+     "heading": "Degree of a differential equation",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "EXERCISE 9.1",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "9.3",
+     "heading": "General and Particular Solutions of a Differential Equation",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "EXERCISE 9.2",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "9.4",
+     "heading": "Methods of Solving First Order, First Degree Differential Equations",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.4.1",
+     "heading": "Differential equations with variables separable",
+     "pages": [
+      7,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "EXERCISE 9.3",
+     "pages": [
+      11,
+      13
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "9.4.2",
+     "heading": "Homogeneous differential equations",
+     "pages": [
+      13,
+      22
+     ],
+     "terms": []
+    },
+    {
+     "id": "s12",
+     "heading": "EXERCISE 9.4",
+     "pages": [
+      22,
+      23
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "9.4.3",
+     "heading": "Linear differential equations",
+     "pages": [
+      23,
+      29
+     ],
+     "terms": []
+    },
+    {
+     "id": "s14",
+     "heading": "EXERCISE 9.5",
+     "pages": [
+      29,
+      37
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s15",
+     "heading": "Summary",
+     "pages": [
+      37,
+      38
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "lemh204",
+   "part_no": 4,
+   "chapter_no": 10,
+   "title": "Vector Algebra",
+   "pages": 39,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.2",
+     "heading": "Some Basic Concepts",
+     "pages": [
+      1,
+      4
+     ],
+     "terms": [
+      "position vector",
+      "direction cosines"
+     ]
+    },
+    {
+     "id": "10.3",
+     "heading": "Types of Vectors",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": [
+      "zero vector",
+      "coinitial vectors",
+      "collinear vectors",
+      "equal vectors"
+     ]
+    },
+    {
+     "id": "s4",
+     "heading": "EXERCISE 10.1",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "10.4",
+     "heading": "Addition of Vectors",
+     "pages": [
+      6,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.5",
+     "heading": "Multiplication of a Vector by a Scalar",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.5.1",
+     "heading": "Components of a vector",
+     "pages": [
+      10,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.5.2",
+     "heading": "Vector joining two points",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.5.3",
+     "heading": "Section formula",
+     "pages": [
+      15,
+      17
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "EXERCISE 10.2",
+     "pages": [
+      17,
+      18
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "10.6",
+     "heading": "Product of Two Vectors",
+     "pages": [
+      18,
+      18
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.6.1",
+     "heading": "Scalar (or dot) product of two vectors",
+     "pages": [
+      18,
+      20
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.6.2",
+     "heading": "Projection of a vector on a line",
+     "pages": [
+      20,
+      24
+     ],
+     "terms": []
+    },
+    {
+     "id": "s14",
+     "heading": "EXERCISE 10.3",
+     "pages": [
+      24,
+      31
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s15",
+     "heading": "EXERCISE 10.4",
+     "pages": [
+      31,
+      36
+     ],
+     "terms": [
+      "alternatively"
+     ],
+     "end_matter": true
+    },
+    {
+     "id": "s16",
+     "heading": "Summary",
+     "pages": [
+      36,
+      39
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "lemh205",
+   "part_no": 5,
+   "chapter_no": 11,
+   "title": "Three Dimensional Geometry",
+   "pages": 17,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.2",
+     "heading": "Direction Cosines and Direction Ratios of a Line",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.2.1",
+     "heading": "Direction cosines of a line passing through two points",
+     "pages": [
+      3,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "EXERCISE 11.1",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "11.3",
+     "heading": "Equation of a Line in Space",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.3.1",
+     "heading": "Equation of a line through a given point and parallel to given vector",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.4",
+     "heading": "Angle between Two Lines",
+     "pages": [
+      7,
+      9
+     ],
+     "terms": [
+      "cos"
+     ]
+    },
+    {
+     "id": "11.5",
+     "heading": "Shortest Distance between Two Lines",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.5.1",
+     "heading": "Distance between two skew lines",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": [
+      "cartesian form"
+     ]
+    },
+    {
+     "id": "11.5.2",
+     "heading": "Distance between parallel lines",
+     "pages": [
+      11,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "EXERCISE 11.2",
+     "pages": [
+      13,
+      15
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s12",
+     "heading": "Summary",
+     "pages": [
+      15,
+      17
+     ],
+     "terms": [
+      "skew lines"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "lemh206",
+   "part_no": 6,
+   "chapter_no": 12,
+   "title": "Linear Programming",
+   "pages": 12,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": [
+      "optimisation problems",
+      "linear programming",
+      "problem"
+     ]
+    },
+    {
+     "id": "12.2",
+     "heading": "Linear Programming Problem and its Mathematical Formulation",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": [
+      "overriding conditions",
+      "constraints",
+      "maximum"
+     ]
+    },
+    {
+     "id": "12.2.1",
+     "heading": "Mathematical formulation of the problem",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": [
+      "constraints",
+      "objective function",
+      "optimisation problem",
+      "linear programming problems",
+      "optimal value",
+      "objective",
+      "function",
+      "non-negative",
+      "linear constraints",
+      "linear",
+      "linear relations",
+      "programme"
+     ]
+    },
+    {
+     "id": "12.2.2",
+     "heading": "Graphical method of solving linear programming problems",
+     "pages": [
+      4,
+      10
+     ],
+     "terms": [
+      "bounded",
+      "unbounded",
+      "feasible region",
+      "feasible choice",
+      "feasible solution",
+      "feasible",
+      "region",
+      "infeasible region",
+      "feasible solutions",
+      "infeasible solution",
+      "optimal (feasible) solution",
+      "optimal solution"
+     ]
+    },
+    {
+     "id": "s5",
+     "heading": "EXERCISE 12.1",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "s6",
+     "heading": "Summary",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": [
+      "objective function",
+      "constraints",
+      "decision variables",
+      "non-negative"
+     ],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "lemh207",
+   "part_no": 7,
+   "chapter_no": 13,
+   "title": "Probability",
+   "pages": 33,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.1",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.2",
+     "heading": "Conditional Probability",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.2.1",
+     "heading": "Properties of conditional probability",
+     "pages": [
+      3,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "EXERCISE 13.1",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "13.3",
+     "heading": "Multiplication Theorem on Probability",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.4",
+     "heading": "Independent Events",
+     "pages": [
+      12,
+      16
+     ],
+     "terms": [
+      "remarks"
+     ]
+    },
+    {
+     "id": "s7",
+     "heading": "EXERCISE 13.2",
+     "pages": [
+      16,
+      18
+     ],
+     "terms": [],
+     "end_matter": true
+    },
+    {
+     "id": "13.5",
+     "heading": "Bayes' Theorem",
+     "pages": [
+      18,
+      18
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.5.1",
+     "heading": "Partition of a sample space",
+     "pages": [
+      18,
+      19
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.5.2",
+     "heading": "Theorem of total probability",
+     "pages": [
+      19,
+      26
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "EXERCISE 13.3",
+     "pages": [
+      26,
+      32
+     ],
+     "terms": [
+      "black      white       red",
+      "marble colour",
+      "white",
+      "black"
+     ],
+     "end_matter": true
+    },
+    {
+     "id": "s12",
+     "heading": "Summary",
+     "pages": [
+      32,
+      33
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  }
+ ]
+}

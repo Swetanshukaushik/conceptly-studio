@@ -8,8 +8,8 @@
   "book_code": "gegp1+gegp2",
   "chapter_no": 4,
   "chapter_title": "Expressions using Letter-Numbers",
-  "chapter_title_source": "public",
-  "topic_source": "authored from the chapter title and the book's themes; check against the printed chapter before sign-off"
+  "chapter_title_source": "book",
+  "topic_source": "authored in our own words, then matched to the NCERT book section(s) in syllabus_context; the section text is served locally at generation time (src/services/ncert_packs.py syllabus_text)"
  },
  "topic": {
   "title": "Writing Rules With Letters",
@@ -220,5 +220,50 @@
   "3. Request the clip length in clip_request_sec and trim to the shot's seconds. Re-roll a shot that drifts from its keyframe rather than editing the prompt.",
   "4. Write the narration with _spec/master_prompt.md (word budget above), render the voice with the studio voice step, then place the shots on the timeline, add overlays and captions, and export 9:16."
  ],
- "existing_reel": null
+ "existing_reel": null,
+ "syllabus_context": {
+  "book": {
+   "code": "gegp1",
+   "file": "gegp104",
+   "chapter_title": "Expressions using Letter-Numbers",
+   "edition": 2026
+  },
+  "sections": [
+   {
+    "ref": "gegp104#4.5",
+    "heading": "Pick Patterns and Reveal Relationships",
+    "pages": [
+     15,
+     25
+    ]
+   },
+   {
+    "ref": "gegp104#4.1",
+    "heading": "The Notion of Letter-Numbers",
+    "pages": [
+     1,
+     5
+    ]
+   }
+  ],
+  "key_terms": [
+   "remainder",
+   "letter-numbers",
+   "algebraic expressions",
+   "quantity needed",
+   "relationship",
+   "expression"
+  ],
+  "depth": {
+   "class": 7,
+   "age": "11 to 14",
+   "stay_within": "Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes.",
+   "leave_for_later": []
+  },
+  "match": {
+   "score": 72.46,
+   "confidence": "high"
+  },
+  "key_fact": "A rule for a pattern can be written using a letter."
+ }
 }

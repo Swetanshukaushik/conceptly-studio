@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-maths-ch11-t01
 ## What the reel must teach
 A shape is symmetrical if a line divides it into two matching halves.
 
+## Where the book teaches it
+Fun with Symmetry (demm1, edition printed 2025): demm111#0 Introduction (pages 1-1); demm111#s3 Tiling the Tiles (pages 7-8). Match: high.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: punching game (class 6), rotational symmetry (class 6), line of symmetry (class 6), angle of symmetry (class 6), rotation (class 6), kolam (class 6).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

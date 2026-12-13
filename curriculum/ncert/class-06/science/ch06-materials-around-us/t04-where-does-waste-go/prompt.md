@@ -8,6 +8,13 @@ Already published as an animated reel: `topic-science6-06-where-does-waste-go` (
 ## What the reel must teach
 Natural waste rots away, but plastic stays, so reduce, reuse, repair and recycle.
 
+## Where the book teaches it
+Materials Around Us (fecu1, edition printed 2026): fecu106#6.3.1 Observe and identify appearance of materials (pages 6-7); fecu106#6.3.6 Space and volume (pages 13-15). Match: high.
+
+Book terms to use: lustrous, non-lustrous, volume.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: decomposition (class 8), decomposers (class 8), saprotrophs (class 8).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

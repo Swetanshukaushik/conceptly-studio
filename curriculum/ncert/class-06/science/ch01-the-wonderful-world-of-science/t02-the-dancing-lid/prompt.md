@@ -8,6 +8,13 @@ Already published as an animated reel: `topic-science6-01-the-dancing-lid` (see 
 ## What the reel must teach
 Scientists observe, make a guess, test it, and keep the idea only if the evidence agrees.
 
+## Where the book teaches it
+The Wonderful World of Science (fecu1, edition printed 2026): fecu101#s1 The Wonderful World of Science (pages 1-5); fecu101#s2 Activity 1.1: Let us think and write (pages 5-6). Match: high.
+
+Book terms to use: scientific, method.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

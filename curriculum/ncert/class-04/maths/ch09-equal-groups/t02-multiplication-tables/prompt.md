@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-maths-ch09-t02
 ## What the reel must teach
 Tables are repeated equal groups built up in order.
 
+## Where the book teaches it
+Equal Groups (demm1, edition printed 2025): demm109#s4 Gulabo’s Garden (pages 4-6); demm109#s5 The Doubling Magic (pages 6-10). Match: high.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: finding the product (class 7), hour (class 7), distance (class 7), situation (class 7), relationship (class 7).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

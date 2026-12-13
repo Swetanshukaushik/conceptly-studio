@@ -8,6 +8,13 @@ Already published as an animated reel: `topic-science6-08-three-faces-of-water` 
 ## What the reel must teach
 Ice, water and steam are all water; only the way the tiny particles are arranged and move is different.
 
+## Where the book teaches it
+A Journey through States of Water (fecu1, edition printed 2026): fecu108#8.3 What are the different States of Water? (pages 8-9); fecu108#8.4 How can we change the States of Water? (pages 9-11). Match: high.
+
+Book terms to use: ice (solid state), water (liquid state), melting, freezing.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: infiltration (class 7), groundwater (class 7), aquifers (class 7), ice stupa (class 7).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

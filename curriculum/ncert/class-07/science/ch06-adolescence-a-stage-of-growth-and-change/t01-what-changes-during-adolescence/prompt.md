@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-science-ch06-
 ## What the reel must teach
 Adolescence is the growth stage from about 10 to 19 years, with changes in height, voice and body.
 
+## Where the book teaches it
+Adolescence: A Stage of Growth and Change (gecu1, edition printed 2026): gecu106#6.1 Growing With Age: The Teenage Years (pages 2-5); gecu106#0 Introduction (pages 1-2). Match: high.
+
+Book terms to use: list, adolescence, strength, increase in height, changes in voice.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

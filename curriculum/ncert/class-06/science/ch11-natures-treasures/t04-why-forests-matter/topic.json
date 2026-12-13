@@ -8,8 +8,8 @@
   "book_code": "fecu1",
   "chapter_no": 11,
   "chapter_title": "Nature's Treasures",
-  "chapter_title_source": "repo",
-  "topic_source": "authored from the chapter title and the book's themes; check against the printed chapter before sign-off"
+  "chapter_title_source": "book",
+  "topic_source": "authored in our own words, then matched to the NCERT book section(s) in syllabus_context; the section text is served locally at generation time (src/services/ncert_packs.py syllabus_text)"
  },
  "topic": {
   "title": "Why Forests Matter",
@@ -224,5 +224,43 @@
   "topicId": "topic-science6-11-why-forests-matter",
   "reelId": "reel-science6-11-why-forests-matter-1",
   "tier": "free"
+ },
+ "syllabus_context": {
+  "book": {
+   "code": "fecu1",
+   "file": "fecu111",
+   "chapter_title": "Nature's Treasures",
+   "edition": 2026
+  },
+  "sections": [
+   {
+    "ref": "fecu111#11.4",
+    "heading": "Forests",
+    "pages": [
+     10,
+     12
+    ]
+   },
+   {
+    "ref": "fecu111#11.5",
+    "heading": "Soil, Rocks and Minerals",
+    "pages": [
+     12,
+     15
+    ]
+   }
+  ],
+  "key_terms": [],
+  "depth": {
+   "class": 6,
+   "age": "11 to 14",
+   "stay_within": "Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.",
+   "leave_for_later": []
+  },
+  "match": {
+   "score": 98.39,
+   "confidence": "high"
+  },
+  "key_fact": "Tree roots hold soil in place and leaves feed it, so cutting forests lets rain wash away good soil."
  }
 }

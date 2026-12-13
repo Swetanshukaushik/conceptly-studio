@@ -1,0 +1,11 @@
+{
+ "class": 12,
+ "subject": "maths",
+ "chapter_no": 9,
+ "title": "Differential Equations",
+ "title_confirmed": true,
+ "topics": [
+  "Differential Equations And Their Order",
+  "Variable Separable And Linear Equations"
+ ]
+}

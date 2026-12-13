@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c06-maths-ch09-t0
 ## What the reel must teach
 A figure has line symmetry if folding along a line makes both halves match.
 
+## Where the book teaches it
+Symmetry (fegp1, edition printed 2026): fegp109#9.1 Line of Symmetry (pages 3-14); fegp109#9.2 Rotational Symmetry (pages 14-40). Match: high.
+
+Book terms to use: punching game, symmetry, rotational symmetry, symmetrical, line of symmetry.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: diameter (class 9).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

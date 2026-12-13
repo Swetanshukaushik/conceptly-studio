@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c05-maths-ch03-t02
 ## What the reel must teach
 A quarter turn is a right angle, a half turn is a straight line and a full turn goes all the way round.
 
+## Where the book teaches it
+Angles as Turns (eemm1, edition printed 2026): eemm103#0 Introduction (pages 1-3); eemm103#s4 Let Us Do (pages 7-9). Match: high.
+
+Depth: Teach at the level of the Class 5 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-science-ch11-
 ## What the reel must teach
 A shadow forms when an opaque object blocks light, and its size changes with the distance from the light.
 
+## Where the book teaches it
+Light: Shadows and Reflections (gecu1, edition printed 2026): gecu111#11.4 Shadow Formation (pages 5-7); gecu111#11.5 Refl ection of Light (pages 7-9). Match: high.
+
+Book terms to use: shadow, conclusions, reflection of light.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

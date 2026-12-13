@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c05-science-ch09-t
 ## What the reel must teach
 The year has seasons because the Earth travels around the Sun and is tilted.
 
+## Where the book teaches it
+Rhythms of Nature (eeev1, edition printed 2026): eeev109#s3 Classroom Activity — Seasons’ Chart (pages 8-13); eeev109#s4 Celebrating Seasons (pages 13-15). Match: high.
+
+Book terms to use: chart template, discovering seasons.
+
+Depth: Teach at the level of the Class 5 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

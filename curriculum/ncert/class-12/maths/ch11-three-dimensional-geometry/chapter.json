@@ -1,0 +1,11 @@
+{
+ "class": 12,
+ "subject": "maths",
+ "chapter_no": 11,
+ "title": "Three Dimensional Geometry",
+ "title_confirmed": true,
+ "topics": [
+  "Direction Cosines And Lines In Space",
+  "Shortest Distance Between Two Lines"
+ ]
+}

@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-science-ch09-t
 ## What the reel must teach
 What people eat and wear depends on where they live.
 
+## Where the book teaches it
+Different Lands, Different Lives (deev1, edition printed 2026): deev109#s9 Life in my Landform (pages 22-24); deev109#s8 In the Mountains, with Nayan (pages 17-22). Match: high.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: rhododendrons (class 6), adaptations (class 6), habitat (class 6), terrestrial (class 6), aquatic (class 6), amphibians (class 6).
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

@@ -6,6 +6,13 @@ Reel length 24 s | 3 shots | audience age 6 to 8 | id `ncert-c01-maths-ch08-t01-
 ## What the reel must teach
 A number line shows numbers in order and we can hop along it.
 
+## Where the book teaches it
+Fun with Numbers (aejm1, edition printed 2026): aejm108#0 Introduction (pages 1-14). Match: high.
+
+Book terms to use: neem daatun, warli, drawing.
+
+Depth: Teach at the level of the Class 1 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 43 words. very short sentences of 4 to 7 words, Indian English, warm and playful, one question to the child.
 
 ## Storyboard

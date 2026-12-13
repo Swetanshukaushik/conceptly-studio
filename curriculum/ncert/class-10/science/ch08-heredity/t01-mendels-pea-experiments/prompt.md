@@ -6,6 +6,11 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-science-ch08-
 ## What the reel must teach
 Mendel crossed pea plants and found traits pass on in fixed patterns.
 
+## Where the book teaches it
+Heredity (jesc1, edition printed 2026): jesc108#8.2.2 Rules for the Inheritance of Traits – (pages 2-4); jesc108#8.2.3 How do these Traits get Expressed? (pages 4-5). Match: high.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-maths-ch13-t0
 ## What the reel must teach
 Mean, median and mode describe the centre of data in different ways.
 
+## Where the book teaches it
+Statistics (jemh1, edition printed 2025): jemh113#13.1 Introduction (pages 1-1); jemh113#13.4 Median of Grouped Data (pages 18-28). Match: high.
+
+Book terms to use: number of students, marks obtained, cumulative frequency, frequency, marks.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: discrete frequency distribution (class 11).
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

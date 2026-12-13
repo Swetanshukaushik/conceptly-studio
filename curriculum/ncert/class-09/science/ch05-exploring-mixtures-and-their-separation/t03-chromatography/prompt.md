@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-science-ch05-
 ## What the reel must teach
 Chromatography separates coloured substances because they travel at different speeds on paper.
 
+## Where the book teaches it
+Exploring Mixtures and their Separation (iesc1, edition printed 2026): iesc105#5.3.3 Paper Chromatography (pages 11-12). Match: high.
+
+Book terms to use: paper chromatography.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

@@ -8,6 +8,13 @@ Already published as an animated reel: `topic-science6-10-from-egg-to-frog` (see
 ## What the reel must teach
 A frog goes through stages: egg, tadpole with a tail, tadpole with legs, and adult frog.
 
+## Where the book teaches it
+Living Creatures: Exploring their Characteristics (fecu1, edition printed 2026): fecu110#10.5.2 Life cycle of a frog (pages 17-20). Match: high.
+
+Book terms to use: spawn, tadpole, froglet.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

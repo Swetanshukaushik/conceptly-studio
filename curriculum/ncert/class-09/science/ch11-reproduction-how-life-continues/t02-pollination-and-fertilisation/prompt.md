@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-science-ch11-
 ## What the reel must teach
 Pollen moves to the stigma, a pollen tube reaches the ovule, and fertilisation forms a seed.
 
+## Where the book teaches it
+Reproduction: How Life Continues (iesc1, edition printed 2026): iesc111#11.2.5 Fertilisation and seed formation (pages 9-11); iesc111#11.5.10 How can unwanted pregnancies and infections be prevented? (pages 16-20). Match: high.
+
+Book terms to use: fertilisation, zygote, sexually transmitted infections, abortion.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

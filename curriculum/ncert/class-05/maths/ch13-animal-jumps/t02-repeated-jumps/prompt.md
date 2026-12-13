@@ -6,6 +6,13 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c05-maths-ch13-t02
 ## What the reel must teach
 Repeated equal jumps multiply a distance.
 
+## Where the book teaches it
+Animal Jumps (eemm1, edition printed 2026): eemm113#s3 Let Us Do (pages 3-7); eemm113#0 Introduction (pages 1-2). Match: high.
+
+Book terms to use: factors, multiples, common multiples.
+
+Depth: Teach at the level of the Class 5 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

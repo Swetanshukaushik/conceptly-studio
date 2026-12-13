@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-maths-ch02-t0
 ## What the reel must teach
 The zero is the input that makes the output zero, and it is where the graph crosses the axis.
 
+## Where the book teaches it
+Introduction to Linear Polynomials (iemh1, edition printed 2026): iemh102#2.2 Linear Polynomials (pages 4-6); iemh102#2.6 Visualising linear relationships (pages 12-21). Match: high.
+
+Book terms to use: linear patterns, linear equation, function, slope.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: geometrical (class 10), parabolas (class 10).
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

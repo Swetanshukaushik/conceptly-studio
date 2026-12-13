@@ -6,6 +6,13 @@ Reel length 24 s | 3 shots | audience age 6 to 8 | id `ncert-c02-maths-ch07-t01-
 ## What the reel must teach
 Adding combines two groups into one total.
 
+## Where the book teaches it
+Rani's Gift (bejm1, edition printed 2026): bejm107#0 Introduction (pages 1-8); bejm107#s1 Tick üthe vegetables and fruits which will make the (pages 8-12). Match: high.
+
+Book terms to use: objects, nimbu pani, water, lemon juice, salt.
+
+Depth: Teach at the level of the Class 2 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 43 words. very short sentences of 4 to 7 words, Indian English, warm and playful, one question to the child.
 
 ## Storyboard

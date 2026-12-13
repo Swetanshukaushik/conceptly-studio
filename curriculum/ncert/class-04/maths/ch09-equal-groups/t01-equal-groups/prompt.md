@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c04-maths-ch09-t01
 ## What the reel must teach
 Equal groups can be counted by multiplying.
 
+## Where the book teaches it
+Equal Groups (demm1, edition printed 2025): demm109#s4 Gulabo’s Garden (pages 4-6); demm109#s7 Multiplying Using 10s (pages 11-12). Match: high.
+
+Depth: Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

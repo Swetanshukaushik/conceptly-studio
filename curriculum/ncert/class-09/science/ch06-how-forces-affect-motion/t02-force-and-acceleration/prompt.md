@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-science-ch06-
 ## What the reel must teach
 The same force gives a smaller acceleration to a heavier object.
 
+## Where the book teaches it
+How Forces Affect Motion (iesc1, edition printed 2026): iesc106#6.5 Newton’s Second Law of Motion (pages 9-14); iesc106#6.7 Forces Acting on a System of Objects (pages 18-22). Match: high.
+
+Book terms to use: system, internal forces, external forces, create.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

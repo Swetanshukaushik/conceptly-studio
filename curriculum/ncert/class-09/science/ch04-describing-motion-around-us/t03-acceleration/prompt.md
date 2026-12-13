@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c09-science-ch04-
 ## What the reel must teach
 Acceleration is the rate at which velocity changes.
 
+## Where the book teaches it
+Describing Motion Around Us (iesc1, edition printed 2026): iesc104#4.1.4 Average acceleration (pages 7-9); iesc104#4.3 Kinematic Equations for Motion in a Straight Line with Constant Acceleration (pages 16-19). Match: high.
+
+Book terms to use: average acceleration, kinematic equations.
+
+Depth: Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: time (class 11), curve (class 11), represents (class 11).
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

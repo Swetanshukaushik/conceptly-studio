@@ -6,6 +6,11 @@ Reel length 40 s | 5 shots | audience age 8 to 11 | id `ncert-c05-science-ch05-t
 ## What the reel must teach
 India has mountains, deserts, rivers, forests and coasts.
 
+## Where the book teaches it
+Our Vibrant Country (eeev1, edition printed 2026): eeev105#s1 Incredible India (pages 1-2); eeev105#s10 Write (pages 11-11). Match: high.
+
+Depth: Teach at the level of the Class 5 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 80 words. short sentences, simple words, one new term at a time, Indian English, curious tone.
 
 ## Storyboard

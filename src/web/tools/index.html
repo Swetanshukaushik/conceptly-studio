@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conceptly Studio — Tools</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #0b1020; }
+    .tab.on { background: rgba(99,102,241,.18); color: #c7d2fe; border-color: rgba(129,140,248,.5); }
+    .card { background: rgba(17,24,39,.75); border: 1px solid rgba(55,65,81,.7); border-radius: 14px; }
+    .pill { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+    details > summary { cursor: pointer; list-style: none; } details > summary::-webkit-details-marker { display: none; }
+    .scroll { max-height: calc(100vh - 210px); overflow: auto; }
+  </style>
+</head>
+<body class="text-gray-200 font-sans min-h-screen">
+  <header class="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b border-gray-800">
+    <div class="flex items-center gap-3">
+      <a href="/" class="text-sm text-gray-400 hover:text-white">← Studio</a>
+      <h1 class="text-lg font-bold">Studio Tools</h1>
+    </div>
+    <nav class="flex gap-2" id="tabs">
+      <button class="tab on text-sm px-3 py-1.5 rounded-lg border border-gray-700" data-tab="syllabus">Syllabus</button>
+      <button class="tab text-sm px-3 py-1.5 rounded-lg border border-gray-700" data-tab="quality">Quality</button>
+      <button class="tab text-sm px-3 py-1.5 rounded-lg border border-gray-700" data-tab="regen">Regenerate</button>
+      <button class="tab text-sm px-3 py-1.5 rounded-lg border border-gray-700" data-tab="assets">Assets</button>
+    </nav>
+    <button id="tasksBtn" class="text-xs px-3 py-1.5 rounded-lg border border-gray-700 hover:bg-gray-800">Background tasks <span id="taskCount" class="pill bg-gray-700 ml-1">0</span></button>
+  </header>
+
+  <div id="authNote" class="hidden m-6 card p-4 text-sm">You are not signed in. Sign in on the <a href="/" class="text-indigo-300 underline">Studio page</a> first, then come back.</div>
+
+  <main class="p-6">
+    <!-- 1. Syllabus -->
+    <section id="tab-syllabus">
+      <div class="grid lg:grid-cols-[minmax(320px,420px)_1fr] gap-5">
+        <div class="card p-4">
+          <div class="flex gap-2 mb-3">
+            <select id="sClass" class="bg-gray-900 border border-gray-700 rounded-lg text-sm px-2 py-1.5"></select>
+            <select id="sSubject" class="bg-gray-900 border border-gray-700 rounded-lg text-sm px-2 py-1.5"></select>
+            <input id="sSearch" placeholder="Search topics…" class="flex-1 bg-gray-900 border border-gray-700 rounded-lg text-sm px-2 py-1.5">
+          </div>
+          <div id="sTree" class="scroll text-sm space-y-1"></div>
+        </div>
+        <div class="card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <p class="text-sm text-gray-400"><span id="sSelCount">0</span> topics selected</p>
+            <div class="flex gap-2 items-center">
+              <select id="sTier" class="bg-gray-900 border border-gray-700 rounded-lg text-sm px-2 py-1.5">
+                <option value="free">⚡ Free</option><option value="premium">🎬 Premium</option><option value="premium_video">🎞️ Premium Video</option>
+              </select>
+              <button id="sGen" class="text-sm font-semibold px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40">Generate reels</button>
+            </div>
+          </div>
+          <div id="sDetail" class="text-sm text-gray-300">Pick a topic to see its pack: the fact it must teach, its storyboard and the syllabus text it is grounded in.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Quality -->
+    <section id="tab-quality" class="hidden">
+      <div class="grid lg:grid-cols-[minmax(320px,420px)_1fr] gap-5">
+        <div class="card p-4"><p class="text-xs text-gray-400 mb-2">Live reels. Run a check to score realism, accuracy, sync and audio, and list every problem.</p><div id="qList" class="scroll space-y-1 text-sm"></div></div>
+        <div class="card p-5" id="qDetail"><p class="text-sm text-gray-400">Pick a reel.</p></div>
+      </div>
+    </section>
+
+    <!-- 3. Regenerate -->
+    <section id="tab-regen" class="hidden">
+      <div class="card p-4 mb-4 flex flex-wrap gap-2 items-center">
+        <p class="text-sm text-gray-400 mr-auto">Preview renders with the current engine and keeps the video here (nothing goes live). Publish uploads it and switches the app to it; Rollback switches back.</p>
+        <button id="rPreviewSel" class="text-sm px-3 py-1.5 rounded-lg border border-gray-600 hover:bg-gray-800">Preview selected</button>
+        <button id="rPublishSel" class="text-sm px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600">Publish selected…</button>
+      </div>
+      <div class="card overflow-auto"><table class="w-full text-sm"><thead class="text-xs text-gray-400 border-b border-gray-800"><tr>
+        <th class="p-2"><input type="checkbox" id="rAll"></th><th class="p-2 text-left">Reel</th><th class="p-2 text-left">Design</th><th class="p-2 text-left">Quality</th><th class="p-2 text-left">Preview</th><th class="p-2 text-left">Actions</th>
+      </tr></thead><tbody id="rRows"></tbody></table></div>
+      <div id="rCompare" class="hidden card p-4 mt-4"></div>
+    </section>
+
+    <!-- 4. Assets -->
+    <section id="tab-assets" class="hidden">
+      <div class="card p-4 mb-4 flex flex-wrap gap-2 items-center">
+        <input id="aSearch" placeholder="Search models, environments, textures…" class="flex-1 bg-gray-900 border border-gray-700 rounded-lg text-sm px-2 py-1.5">
+        <button id="aThumbs" class="text-sm px-3 py-1.5 rounded-lg border border-gray-600 hover:bg-gray-800">Render missing thumbnails</button>
+      </div>
+      <div id="aGrid"></div>
+    </section>
+  </main>
+
+  <aside id="tasksPanel" class="hidden fixed right-4 top-16 w-[420px] max-h-[80vh] overflow-auto card p-4 shadow-2xl z-50">
+    <div class="flex justify-between mb-2"><h2 class="font-semibold text-sm">Background tasks</h2><button id="tasksClose" class="text-gray-400 text-sm">✕</button></div>
+    <div id="tasksList" class="space-y-2 text-xs"></div>
+  </aside>
+
+  <script src="/tools-static/tools.js"></script>
+</body>
+</html>

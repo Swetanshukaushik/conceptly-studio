@@ -8,8 +8,8 @@
   "book_code": "demm1",
   "chapter_no": 14,
   "chapter_title": "Data Handling",
-  "chapter_title_source": "public",
-  "topic_source": "authored from the chapter title and the book's themes; check against the printed chapter before sign-off"
+  "chapter_title_source": "book",
+  "topic_source": "authored in our own words, then matched to the NCERT book section(s) in syllabus_context; the section text is served locally at generation time (src/services/ncert_packs.py syllabus_text)"
  },
  "topic": {
   "title": "Collecting And Sorting Data",
@@ -192,5 +192,72 @@
   "3. Request the clip length in clip_request_sec and trim to the shot's seconds. Re-roll a shot that drifts from its keyframe rather than editing the prompt.",
   "4. Write the narration with _spec/master_prompt.md (word budget above), render the voice with the studio voice step, then place the shots on the timeline, add overlays and captions, and export 9:16."
  ],
- "existing_reel": null
+ "existing_reel": null,
+ "syllabus_context": {
+  "book": {
+   "code": "demm1",
+   "file": "demm114",
+   "chapter_title": "Data Handling",
+   "edition": 2025
+  },
+  "sections": [
+   {
+    "ref": "demm114#s2",
+    "heading": "Activity — Chess or Cricket",
+    "pages": [
+     5,
+     5
+    ]
+   },
+   {
+    "ref": "demm114#s3",
+    "heading": "Bal Mela",
+    "pages": [
+     6,
+     6
+    ]
+   }
+  ],
+  "key_terms": [
+   "nature of games",
+   "no. of girls",
+   "no. of boys"
+  ],
+  "depth": {
+   "class": 4,
+   "age": "8 to 11",
+   "stay_within": "Teach at the level of the Class 4 NCERT book: use its words and examples, and do not bring in ideas from later classes.",
+   "leave_for_later": [
+    {
+     "term": "measure",
+     "class": 7
+    },
+    {
+     "term": "difference",
+     "class": 6
+    },
+    {
+     "term": "individual project",
+     "class": 7
+    },
+    {
+     "term": "small-group project",
+     "class": 7
+    },
+    {
+     "term": "frequencies",
+     "class": 6
+    },
+    {
+     "term": "tree",
+     "class": 6
+    }
+   ]
+  },
+  "match": {
+   "score": 24.94,
+   "confidence": "high"
+  },
+  "key_fact": "Data can be collected, sorted and counted."
+ }
 }

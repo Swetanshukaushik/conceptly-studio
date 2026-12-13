@@ -4,15 +4,15 @@
   "type": "object",
   "required": ["id", "status", "ncert", "topic", "audience", "duration_sec", "learning", "style_anchor", "storyboard", "rules", "prompts", "workflow", "existing_reel"],
   "properties": {
-    "id": {"type": "string", "pattern": "^ncert-c(0[1-9]|10)-(science|maths)-ch\\d\\d-t\\d\\d-[a-z0-9-]+$"},
+    "id": {"type": "string", "pattern": "^ncert-c(0[1-9]|1[0-2])-(science|maths|physics|chemistry)-ch\\d\\d-t\\d\\d-[a-z0-9-]+$"},
     "status": {"enum": ["prompt_ready"]},
     "ncert": {
       "type": "object",
       "required": ["class", "subject", "book", "book_code", "chapter_no", "chapter_title", "chapter_title_source", "topic_source"],
-      "properties": {"class": {"type": "integer", "minimum": 1, "maximum": 10}, "subject": {"enum": ["science", "maths"]}, "chapter_no": {"type": "integer", "minimum": 1}}
+      "properties": {"class": {"type": "integer", "minimum": 1, "maximum": 12}, "subject": {"enum": ["science", "maths", "physics", "chemistry"]}, "chapter_no": {"type": "integer", "minimum": 1}}
     },
     "topic": {"type": "object", "required": ["title", "order"]},
-    "audience": {"type": "object", "required": ["band", "age"], "properties": {"band": {"enum": ["A", "B", "C", "D"]}}},
+    "audience": {"type": "object", "required": ["band", "age"], "properties": {"band": {"enum": ["A", "B", "C", "D", "E"]}}},
     "duration_sec": {"type": "number", "minimum": 20, "maximum": 80},
     "learning": {"type": "object", "required": ["core_fact", "must_say", "narration_word_budget", "narration_style", "pace", "quiz_brief"]},
     "style_anchor": {"type": "string", "minLength": 20},
@@ -27,6 +27,18 @@
       "additionalProperties": {"type": "array", "items": {"type": "object", "required": ["shot", "prompt"]}}
     },
     "workflow": {"type": "array", "items": {"type": "string"}},
-    "existing_reel": {"type": ["object", "null"]}
+    "existing_reel": {"type": ["object", "null"]},
+    "syllabus_context": {
+      "type": "object",
+      "required": ["book", "sections", "key_fact", "key_terms", "depth", "match"],
+      "properties": {
+        "book": {"type": "object", "required": ["code", "file", "chapter_title", "edition"]},
+        "sections": {"type": "array", "minItems": 1, "maxItems": 3, "items": {"type": "object", "required": ["ref", "heading", "pages"]}},
+        "key_fact": {"type": "string", "minLength": 20},
+        "key_terms": {"type": "array", "maxItems": 10, "items": {"type": "string", "maxLength": 60}},
+        "depth": {"type": "object", "required": ["class", "stay_within", "leave_for_later"]},
+        "match": {"type": "object", "required": ["score", "confidence"], "properties": {"confidence": {"enum": ["high", "medium", "low"]}}}
+      }
+    }
   }
 }

@@ -8,8 +8,8 @@
   "book_code": "fecu1",
   "chapter_no": 3,
   "chapter_title": "Mindful Eating: A Path to a Healthy Body",
-  "chapter_title_source": "repo",
-  "topic_source": "authored from the chapter title and the book's themes; check against the printed chapter before sign-off"
+  "chapter_title_source": "book",
+  "topic_source": "authored in our own words, then matched to the NCERT book section(s) in syllabus_context; the section text is served locally at generation time (src/services/ncert_packs.py syllabus_text)"
  },
  "topic": {
   "title": "What Your Food Gives You",
@@ -224,5 +224,52 @@
   "topicId": "topic-science6-03-what-your-food-gives-you",
   "reelId": "reel-science6-03-what-your-food-gives-you-1",
   "tier": "free"
+ },
+ "syllabus_context": {
+  "book": {
+   "code": "fecu1",
+   "file": "fecu103",
+   "chapter_title": "Mindful Eating: A Path to a Healthy Body",
+   "edition": 2026
+  },
+  "sections": [
+   {
+    "ref": "fecu103#3.2",
+    "heading": "What are the Components of Food?",
+    "pages": [
+     5,
+     14
+    ]
+   },
+   {
+    "ref": "fecu103#3.4",
+    "heading": "Balanced Diet",
+    "pages": [
+     17,
+     19
+    ]
+   }
+  ],
+  "key_terms": [
+   "nutrients",
+   "carbohydrates",
+   "fat",
+   "energy-giving",
+   "foods",
+   "proteins",
+   "food",
+   "vitamins"
+  ],
+  "depth": {
+   "class": 6,
+   "age": "11 to 14",
+   "stay_within": "Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.",
+   "leave_for_later": []
+  },
+  "match": {
+   "score": 78.87,
+   "confidence": "high"
+  },
+  "key_fact": "Food gives us carbohydrates, fats, proteins, vitamins, minerals, fibre and water, each with its own job."
  }
 }

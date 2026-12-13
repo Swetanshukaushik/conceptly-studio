@@ -61,3 +61,7 @@ studio3d/library/
 
 # Local working files: database backups, raw generated media, experiment copies (never published)
 scratch/
+
+# NCERT textbooks (c) NCERT: local only, never committed
+curriculum/ncert/_source/
+curriculum/ncert/_corpus/

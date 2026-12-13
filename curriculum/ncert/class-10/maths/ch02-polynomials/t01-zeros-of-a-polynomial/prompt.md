@@ -6,6 +6,13 @@ Reel length 64 s | 8 shots | audience age 14 to 16 | id `ncert-c10-maths-ch02-t0
 ## What the reel must teach
 The zeros of a polynomial are the points where its graph crosses the horizontal axis.
 
+## Where the book teaches it
+Polynomials (jemh1, edition printed 2025): jemh102#2.2 Geometrical Meaning of the Zeroes of a Polynomial (pages 2-9); jemh102#2.3 Relationship between Zeroes and Coefficients of a Polynomial (pages 9-14). Match: high.
+
+Book terms to use: geometrical, parabolas.
+
+Depth: Teach at the level of the Class 10 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 160 words. precise but conversational sentences, correct terminology, units stated aloud, Indian English, exam-aware.
 
 ## Storyboard

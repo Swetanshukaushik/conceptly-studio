@@ -1,0 +1,1241 @@
+{
+ "code": "hesc1",
+ "class": 8,
+ "subject": "science",
+ "book": "Science",
+ "book_status": "previous",
+ "edition": {
+  "first": 2008,
+  "latest_print": 2024
+ },
+ "chapters": [
+  {
+   "file": "hesc101",
+   "part_no": 1,
+   "chapter_no": 1,
+   "title": "CROP PRODUCTIONAND MANAGEMENT",
+   "pages": 16,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.1",
+     "heading": "Agricultural Practices",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.2",
+     "heading": "Basic Practices of Crop",
+     "pages": [
+      2,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.3",
+     "heading": "Preparation of Soil",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.4",
+     "heading": "Sowing",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": [
+      "seed drill"
+     ]
+    },
+    {
+     "id": "1.5",
+     "heading": "Adding Manure and",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": [
+      "manure",
+      "fertilisers"
+     ]
+    },
+    {
+     "id": "1.6",
+     "heading": "Irrigation",
+     "pages": [
+      7,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.7",
+     "heading": "Protection from Weeds",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.8",
+     "heading": "Harvesting",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.9",
+     "heading": "Storage",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "1.10",
+     "heading": "Food from Animals",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "Exercises",
+     "pages": [
+      13,
+      16
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hesc102",
+   "part_no": 2,
+   "chapter_no": 2,
+   "title": "MICROORGANISMS : FRIENDAND FOE",
+   "pages": 15,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.1",
+     "heading": "Microorganisms",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.2",
+     "heading": "Where do Microorganisms",
+     "pages": [
+      3,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.3",
+     "heading": "Microorganisms and Us",
+     "pages": [
+      3,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.4",
+     "heading": "Harmful Microorganisms",
+     "pages": [
+      6,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.5",
+     "heading": "Food Preservation",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.6",
+     "heading": "Nitrogen Fixation",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "2.7",
+     "heading": "Nitrogen cycle",
+     "pages": [
+      11,
+      13
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Exercises",
+     "pages": [
+      13,
+      15
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hesc103",
+   "part_no": 3,
+   "chapter_no": 3,
+   "title": "COALAND PETROLEUM",
+   "pages": 8,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.1",
+     "heading": "Coal",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.2",
+     "heading": "Petroleum",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.3",
+     "heading": "Natural Gas",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "3.4",
+     "heading": "Some Natural Resources",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "s5",
+     "heading": "Exercises",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hesc104",
+   "part_no": 4,
+   "chapter_no": 4,
+   "title": "COMBUSTIONAND FLAME",
+   "pages": 13,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.1",
+     "heading": "What is Combustion?",
+     "pages": [
+      1,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.2",
+     "heading": "How Do We Control Fire?",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.3",
+     "heading": "Types of Combustion",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.4",
+     "heading": "Flame",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.5",
+     "heading": "Structure of a Flame",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.6",
+     "heading": "What is a Fuel?",
+     "pages": [
+      9,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "4.7",
+     "heading": "Fuel Efficiency",
+     "pages": [
+      9,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s8",
+     "heading": "Exercises",
+     "pages": [
+      12,
+      13
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hesc105",
+   "part_no": 5,
+   "chapter_no": 5,
+   "title": "CONSERVATIONOF PLANTSAND ANIMALS",
+   "pages": 13,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.2",
+     "heading": "Consequences of",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.1",
+     "heading": "Deforestation and Its",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.3",
+     "heading": "Conservation of Forest",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.4",
+     "heading": "Biosphere Reserve",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.5",
+     "heading": "Flora and Fauna",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.6",
+     "heading": "Endemic Species",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.7",
+     "heading": "Wildlife Sanctuary",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.8",
+     "heading": "National Park",
+     "pages": [
+      6,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.9",
+     "heading": "Red Data Book",
+     "pages": [
+      8,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.10",
+     "heading": "Migration",
+     "pages": [
+      8,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.11",
+     "heading": "Recycling of Paper",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "5.12",
+     "heading": "Reforestation",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s13",
+     "heading": "Exercises",
+     "pages": [
+      10,
+      13
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hesc106",
+   "part_no": 6,
+   "chapter_no": 6,
+   "title": "REPRODUCTIONIN ANIMALS",
+   "pages": 13,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.1",
+     "heading": "Modes of Reproduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "6.2",
+     "heading": "Sexual Reproduction",
+     "pages": [
+      1,
+      7
+     ],
+     "terms": [
+      "metamorphosis"
+     ]
+    },
+    {
+     "id": "6.3",
+     "heading": "Asexual Reproduction",
+     "pages": [
+      7,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Exercises",
+     "pages": [
+      11,
+      13
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hesc107",
+   "part_no": 7,
+   "chapter_no": 7,
+   "title": "REACHINGTHE AGEOF ADOLESCENCE",
+   "pages": 14,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.1",
+     "heading": "Adolescence and Puberty",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.2",
+     "heading": "Changes at Puberty",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.3",
+     "heading": "Secondary Sexual",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.4",
+     "heading": "Role of Hormones in",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.5",
+     "heading": "Reproductive Phase of",
+     "pages": [
+      6,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.6",
+     "heading": "How is the Sex of the",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.7",
+     "heading": "Hormones other than",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.8",
+     "heading": "Role of Hormones in",
+     "pages": [
+      8,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "7.9",
+     "heading": "Reproductive Health",
+     "pages": [
+      8,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s10",
+     "heading": "Exercises",
+     "pages": [
+      12,
+      14
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hesc108",
+   "part_no": 8,
+   "chapter_no": 8,
+   "title": "FORCEAND PRESSURE",
+   "pages": 19,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.1",
+     "heading": "Force – A Push or a Pull",
+     "pages": [
+      1,
+      3
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.2",
+     "heading": "Forces are due to an",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.3",
+     "heading": "Exploring Forces",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.4",
+     "heading": "A Force can Change the",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.5",
+     "heading": "Force can Change the",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.6",
+     "heading": "Contact Forces",
+     "pages": [
+      8,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.7",
+     "heading": "Non-contact Forces",
+     "pages": [
+      9,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.8",
+     "heading": "Pressure",
+     "pages": [
+      11,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.9",
+     "heading": "Pressure Exerted by",
+     "pages": [
+      12,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "8.10",
+     "heading": "Atmospheric Pressure",
+     "pages": [
+      14,
+      16
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "Exercises",
+     "pages": [
+      16,
+      19
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hesc109",
+   "part_no": 9,
+   "chapter_no": 9,
+   "title": "FRICTION",
+   "pages": 11,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.1",
+     "heading": "Force of Friction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.2",
+     "heading": "Factors affecting Friction",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.3",
+     "heading": "Friction : A Necessary",
+     "pages": [
+      4,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.4",
+     "heading": "Increasing and Reducing",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.5",
+     "heading": "Wheels Reduce Friction",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "9.6",
+     "heading": "Fluid Friction",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Exercises",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hesc110",
+   "part_no": 10,
+   "chapter_no": 10,
+   "title": "SOUND",
+   "pages": 15,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.1",
+     "heading": "Sound is Produced by a",
+     "pages": [
+      2,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.2",
+     "heading": "Sound Produced by",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.3",
+     "heading": "Sound Needs a Medium",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.4",
+     "heading": "We Hear Sound through",
+     "pages": [
+      7,
+      8
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.5",
+     "heading": "Amplitude, Time Period",
+     "pages": [
+      8,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.6",
+     "heading": "Audible and Inaudible",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.7",
+     "heading": "Noise and Music",
+     "pages": [
+      10,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "10.8",
+     "heading": "Noise Pollution",
+     "pages": [
+      10,
+      12
+     ],
+     "terms": []
+    },
+    {
+     "id": "s9",
+     "heading": "Exercises",
+     "pages": [
+      12,
+      15
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hesc111",
+   "part_no": 11,
+   "chapter_no": 11,
+   "title": "CHEMICAL EFFECTSOF ELECTRIC CURRENT",
+   "pages": 12,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.1",
+     "heading": "Do Liquids Conduct",
+     "pages": [
+      1,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.2",
+     "heading": "Chemical Effects of",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "11.3",
+     "heading": "Electroplating",
+     "pages": [
+      7,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "s4",
+     "heading": "Exercises",
+     "pages": [
+      9,
+      12
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hesc112",
+   "part_no": 12,
+   "chapter_no": 12,
+   "title": "SOME NATURAL PHENOMENA",
+   "pages": 15,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      2
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.2",
+     "heading": "Charging by Rubbing",
+     "pages": [
+      2,
+      3
+     ],
+     "terms": [
+      "charged objects"
+     ]
+    },
+    {
+     "id": "12.3",
+     "heading": "Types of Charges and",
+     "pages": [
+      3,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.4",
+     "heading": "Transfer of Charge",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.5",
+     "heading": "The Story of Lightning",
+     "pages": [
+      5,
+      6
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.6",
+     "heading": "Lightning Safety",
+     "pages": [
+      6,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "12.7",
+     "heading": "Earthquakes",
+     "pages": [
+      7,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s7",
+     "heading": "Exercises",
+     "pages": [
+      14,
+      15
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  },
+  {
+   "file": "hesc113",
+   "part_no": 13,
+   "chapter_no": 13,
+   "title": "LIGHT",
+   "pages": 18,
+   "sections": [
+    {
+     "id": "0",
+     "heading": "Introduction",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.1",
+     "heading": "What makes Things",
+     "pages": [
+      1,
+      1
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.2",
+     "heading": "Laws of Reflection",
+     "pages": [
+      1,
+      4
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.3",
+     "heading": "Regular and Diffused",
+     "pages": [
+      4,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.4",
+     "heading": "Reflected Light Can be",
+     "pages": [
+      5,
+      5
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.5",
+     "heading": "Multiple Images",
+     "pages": [
+      5,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.6",
+     "heading": "Sunlight — White or",
+     "pages": [
+      7,
+      7
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.7",
+     "heading": "What is inside Our Eyes?",
+     "pages": [
+      7,
+      9
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.8",
+     "heading": "Care of the Eyes",
+     "pages": [
+      9,
+      10
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.9",
+     "heading": "Visually Impaired",
+     "pages": [
+      10,
+      11
+     ],
+     "terms": []
+    },
+    {
+     "id": "13.10",
+     "heading": "What is the Braille",
+     "pages": [
+      11,
+      14
+     ],
+     "terms": []
+    },
+    {
+     "id": "s11",
+     "heading": "Exercises",
+     "pages": [
+      14,
+      18
+     ],
+     "terms": [],
+     "end_matter": true
+    }
+   ]
+  }
+ ]
+}

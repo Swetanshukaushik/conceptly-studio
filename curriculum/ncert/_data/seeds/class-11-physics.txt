@@ -1,0 +1,56 @@
+# Class 11 Physics: Physics Part I (keph1, chapters 1-7) and Part II (keph2, chapters 8-14), NCERT rationalised edition.
+# Topics follow the book's numbered sections; facts in our own words. Equations, values and units are added as overlays.
+[1]
+- SI Units And Base Quantities | Every physical quantity is measured in units built from seven SI base units such as the metre, kilogram and second. | A metre rod, a kilogram weight and a stopwatch are laid out > each is used to measure a ball > the readings combine into its speed
+- Significant Figures | Significant figures show how precisely a quantity is measured, and a result cannot be more precise than its least precise input. | A ruler measures a pencil to the nearest millimetre > a finer vernier measures it more precisely > the extra digits appear only with the finer tool
+- Dimensional Analysis | Dimensions express a quantity in mass, length and time, and an equation is only correct if both sides have the same dimensions. | A pendulum swings > its length and the pull of gravity are compared as building blocks > the blocks balance on both sides of a scale
+[2]
+- Instantaneous Velocity | Instantaneous velocity is the rate of change of position at a single instant, the slope of the position-time graph there. | A car accelerates along a road > snapshots get closer and closer in time > a tangent touches the curve of its position graph
+- Acceleration | Acceleration is the rate of change of velocity, and it can speed an object up, slow it down or reverse it. | A ball rolls down a slope gaining speed > it rolls up another slope losing speed > it stops and rolls back
+- Equations Of Uniformly Accelerated Motion | For constant acceleration, velocity, displacement and time are linked by the kinematic equations. | A stone is dropped from a tower > its positions at equal time gaps spread farther apart > the velocity-time graph is a straight sloping line
+[3]
+- Scalars And Vectors | A scalar has only magnitude, while a vector has both magnitude and direction and adds by the triangle law. | A walker goes east and then north > arrows are drawn head to tail > a single arrow from start to end shows the displacement
+- Projectile Motion | A projectile moves with constant horizontal velocity and constant downward acceleration, so its path is a parabola. | A ball is thrown at an angle > its shadow on the ground moves steadily > its height rises and falls along a parabola
+- Uniform Circular Motion | An object moving in a circle at constant speed accelerates toward the centre because its direction keeps changing. | A stone on a string whirls in a circle > velocity arrows keep turning > an arrow points to the centre at every point
+[4]
+- Newton's First Law And Inertia | A body stays at rest or in uniform straight-line motion unless an external force acts on it. | A coin rests on a card over a glass > the card is flicked away > the coin drops straight into the glass
+- Newton's Second Law | The net force on a body equals the rate of change of its momentum, which for fixed mass is mass times acceleration. | The same push is given to an empty and a loaded trolley > the empty one speeds away > the loaded one accelerates slowly
+- Newton's Third Law And Momentum Conservation | Forces come in equal and opposite pairs, so the total momentum of an isolated system stays constant. | A gun recoils as a bullet leaves > two skaters push apart > they glide away in opposite directions
+- Friction | Friction opposes relative motion between surfaces, and static friction can be larger than kinetic friction. | A heavy box resists a push > it suddenly starts sliding > it keeps moving with a smaller push
+[5]
+- Work Done By A Force | Work is done when a force moves its point of application, equal to force times displacement along the force. | A trolley is pulled by a rope at an angle > only the part of the pull along the floor moves it > the trolley rolls forward
+- Work-Energy Theorem | The work done by the net force on a body equals the change in its kinetic energy. | A ball is pushed along a track > it speeds up > a brake pad does negative work and slows it
+- Conservation Of Mechanical Energy | When only conservative forces act, kinetic plus potential energy stays constant. | A pendulum is released from a height > it swings fastest at the bottom > it rises to the same height on the other side
+- Collisions | Momentum is conserved in all collisions, and kinetic energy is also conserved only in elastic collisions. | Two steel balls collide and bounce apart > two clay balls collide and stick together > the stuck pair moves on slowly
+[6]
+- Centre Of Mass | The centre of mass of a system moves as if all its mass were there and all external forces acted on it. | A spinning hammer is thrown > its handle and head wobble > one point on it follows a smooth parabola
+- Torque And Angular Momentum | Torque is the turning effect of a force, and without external torque angular momentum is conserved. | A door is pushed near its hinge and barely turns > pushed at its edge it swings easily > a spinning skater pulls her arms in and spins faster
+- Moment Of Inertia | Moment of inertia measures how hard it is to change a body's rotation and depends on how mass is spread about the axis. | A ring and a disc of equal mass roll down a slope > the disc reaches the bottom first > the ring follows
+[7]
+- Kepler's Laws | Planets move in ellipses with the Sun at one focus, sweeping equal areas in equal times. | A planet moves along an ellipse around the Sun > it speeds up near the Sun > two equal-area slices are swept in equal times
+- Universal Law Of Gravitation | Every two masses attract each other with a force proportional to their masses and inversely proportional to the square of their separation. | Two spheres pull on each other > they are moved twice as far apart > the pull weakens to a quarter
+- Escape Speed And Satellites | A satellite stays in orbit because gravity provides the centripetal force, and a body needs escape speed to leave Earth for good. | A cannon fires faster and faster from a mountain > the ball falls farther each time > at last it circles Earth
+[8]
+- Stress And Strain | Stress is force per unit area inside a body and strain is the fractional change in its size. | A wire is pulled by a hanging weight > it stretches slightly > more weight stretches it more
+- Hooke's Law And Elastic Moduli | Within the elastic limit stress is proportional to strain, and the ratio is the modulus of elasticity. | A spring is loaded with equal weights one by one > each weight adds the same stretch > beyond a limit it no longer springs back
+[9]
+- Pressure In Fluids And Pascal's Law | Pressure in a fluid increases with depth and is transmitted equally in all directions, which a hydraulic lift uses. | Water spurts farther from lower holes in a bottle > a small piston is pushed > a large piston lifts a car
+- Bernoulli's Principle | Along a streamline, faster-moving fluid has lower pressure, which helps explain lift on a wing. | Air is blown over a strip of paper > the paper rises > air flows faster over a curved wing
+- Viscosity And Surface Tension | Viscosity is a fluid's internal friction, and surface tension makes a liquid surface act like a stretched film. | Honey flows slowly from a spoon > a steel needle floats on water > a drop pulls itself into a sphere
+[10]
+- Thermal Expansion | Most substances expand when heated because their particles vibrate more and move apart. | A metal ball passes through a ring > the ball is heated > it no longer fits
+- Specific Heat Capacity | Specific heat capacity is the heat needed to raise the temperature of unit mass by one degree, and water's is very high. | Equal masses of sand and water sit in the sun > the sand gets hot quickly > the water warms slowly
+- Heat Transfer | Heat moves by conduction through solids, by convection in fluids and by radiation without a medium. | A metal spoon in hot tea warms at its handle > water circulates in a heated pan > sunlight warms a face
+[11]
+- Zeroth And First Laws Of Thermodynamics | Bodies in thermal equilibrium share a temperature, and heat supplied equals the rise in internal energy plus work done. | A gas in a cylinder is heated > its piston rises and does work > the gas also gets hotter
+- Second Law And Heat Engines | Heat cannot be fully turned into work, so every heat engine rejects some heat to a colder reservoir. | Steam pushes a piston > some heat leaves through a cold radiator > only part of the heat turns the wheel
+[12]
+- Kinetic Theory Of Gases | Gas pressure comes from countless molecules colliding with the walls of their container. | Tiny molecules bounce in a box > they strike the walls > the box is squeezed and the hits become more frequent
+- Temperature And Molecular Speed | The average kinetic energy of gas molecules is proportional to the absolute temperature. | A gas is heated > its molecules speed up > they hit the walls harder and more often
+[13]
+- Simple Harmonic Motion | In simple harmonic motion the restoring force is proportional to the displacement and directed toward the mean position. | A mass on a spring is pulled down and released > it oscillates up and down > its trace on moving paper forms a sine wave
+- The Simple Pendulum | A simple pendulum's time period depends on its length and the acceleration due to gravity, not on its mass. | Two pendulums of the same length but different bobs swing together > a longer pendulum swings more slowly > the bobs keep time
+[14]
+- Transverse And Longitudinal Waves | In a transverse wave the medium moves across the direction of travel; in a longitudinal wave it moves along it. | A rope is flicked and a hump travels along it > a slinky is pushed and compressions travel > a sound wave spreads through air
+- Wave Speed And Frequency | Wave speed equals frequency times wavelength. | Ripples spread on a pond > the dipping finger moves faster > the ripples crowd closer together
+- Standing Waves And Beats | Waves reflected back on themselves form standing waves with fixed nodes, and two close frequencies produce beats. | A guitar string vibrates with still points > two tuning forks sound together > the loudness rises and falls

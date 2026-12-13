@@ -8,6 +8,13 @@ Already published as an animated reel: `topic-science6-07-thermometer-kink` (see
 ## What the reel must teach
 A kink in a clinical thermometer stops the mercury falling, so the reading stays until you shake it down.
 
+## Where the book teaches it
+Temperature and its Measurement (fecu1, edition printed 2026): fecu107#7.3.1 Clinical thermometer (pages 3-8); fecu107#7.3.2 Laboratory thermometer (pages 8-12). Match: high.
+
+Book terms to use: scale, degree, kelvin, record, laboratory thermometer.
+
+Depth: Teach at the level of the Class 6 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

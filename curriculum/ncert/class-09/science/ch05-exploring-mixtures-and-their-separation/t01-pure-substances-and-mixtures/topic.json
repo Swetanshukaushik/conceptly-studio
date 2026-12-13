@@ -8,8 +8,8 @@
   "book_code": "iesc1",
   "chapter_no": 5,
   "chapter_title": "Exploring Mixtures and their Separation",
-  "chapter_title_source": "public",
-  "topic_source": "authored from the chapter title and the book's themes; check against the printed chapter before sign-off"
+  "chapter_title_source": "book",
+  "topic_source": "authored in our own words, then matched to the NCERT book section(s) in syllabus_context; the section text is served locally at generation time (src/services/ncert_packs.py syllabus_text)"
  },
  "topic": {
   "title": "Pure Substances And Mixtures",
@@ -276,5 +276,49 @@
   "3. Request the clip length in clip_request_sec and trim to the shot's seconds. Re-roll a shot that drifts from its keyframe rather than editing the prompt.",
   "4. Write the narration with _spec/master_prompt.md (word budget above), render the voice with the studio voice step, then place the shots on the timeline, add overlays and captions, and export 9:16."
  ],
- "existing_reel": null
+ "existing_reel": null,
+ "syllabus_context": {
+  "book": {
+   "code": "iesc1",
+   "file": "iesc105",
+   "chapter_title": "Exploring Mixtures and their Separation",
+   "edition": 2026
+  },
+  "sections": [
+   {
+    "ref": "iesc105#5.3.1",
+    "heading": "Crystallization",
+    "pages": [
+     6,
+     9
+    ]
+   },
+   {
+    "ref": "iesc105#5.5",
+    "heading": "Tyndall Effect",
+    "pages": [
+     16,
+     22
+    ]
+   }
+  ],
+  "key_terms": [
+   "crystal",
+   "crystallization",
+   "effect",
+   "dispersed",
+   "phase"
+  ],
+  "depth": {
+   "class": 9,
+   "age": "14 to 16",
+   "stay_within": "Teach at the level of the Class 9 NCERT book: use its words and examples, and do not bring in ideas from later classes.",
+   "leave_for_later": []
+  },
+  "match": {
+   "score": 79.98,
+   "confidence": "high"
+  },
+  "key_fact": "A pure substance has one kind of particle and a mixture has two or more mixed together."
+ }
 }

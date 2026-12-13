@@ -6,6 +6,13 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-science-ch11-
 ## What the reel must teach
 A ray of light bounces off a mirror with the angle of incidence equal to the angle of reflection.
 
+## Where the book teaches it
+Light: Shadows and Reflections (gecu1, edition printed 2026): gecu111#11.5 Refl ection of Light (pages 7-9); gecu111#11.8.2 Kaleidoscope (pages 12-13). Match: high.
+
+Book terms to use: reflection of light.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes. Leave for later classes: rays (class 8), incident (class 8), reflected ray (class 8), normal (class 8), converge (class 8), diverge (class 8).
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard

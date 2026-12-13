@@ -6,6 +6,11 @@ Reel length 48 s | 6 shots | audience age 11 to 14 | id `ncert-c07-science-ch02-
 ## What the reel must teach
 An antacid tablet calms excess stomach acid, and soil and ant bites also involve acids and bases.
 
+## Where the book teaches it
+Exploring Substances: Acidic, Basic, and Neutral (gecu1, edition printed 2026): gecu102#2.3 Neutralisation in Daily Life (pages 12-13). Match: high.
+
+Depth: Teach at the level of the Class 7 NCERT book: use its words and examples, and do not bring in ideas from later classes.
+
 Narration: about 110 words. clear explanatory sentences, introduce the scientific term with its everyday meaning, Indian English, calm and confident.
 
 ## Storyboard
