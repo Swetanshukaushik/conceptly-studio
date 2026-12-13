@@ -1,0 +1,23 @@
+{
+ "topic": "Lines Cut By A Transversal",
+ "subject": "Mathematics",
+ "class_level": 7,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "dfae4127-b23c-4f25-8031-47714666f653",
+ "created_utc": "2026-12-13T18:32:55.359986",
+ "status": "test render, not published, not reviewed",
+ "layout": "maths",
+ "look": "maths_navy",
+ "qa_notes": [
+  "scene 9 (beat 9): the quiz card \"\" runs past the edge of the 3D window: shorten it, shrink it or use another anchor",
+  "vision QA unavailable (gemini-3.6-flash returned 402: Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. )"
+ ],
+ "narration": [
+  "One road crosses two railway tracks... and the angles at both crossings are identical! Why, though? Let us crack it.",
+  "The two tracks are parallel lines — lines that run side by side, never meeting, always at the same slant. The road cutting across both is called a transversal. Its name comes from transverse, which means lying across.",
+  "Say the road meets the first track at sixty degrees. Because the second track has the same slant, the road meets it at the same tilt... so that angle is also sixty degrees. Angles in matching positions, one at each crossing, are called corresponding angles.",
+  "Pull the tracks farther apart — nothing changes, because the slant decides the angle, not the gap. The angle beside it is one hundred twenty degrees, since sixty plus one hundred twenty makes one hundred eighty.",
+  "When a transversal crosses two parallel lines, corresponding angles are equal — try the quiz!"
+ ]
+}

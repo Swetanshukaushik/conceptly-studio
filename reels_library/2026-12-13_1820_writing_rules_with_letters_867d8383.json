@@ -1,0 +1,24 @@
+{
+ "topic": "Writing Rules With Letters",
+ "subject": "Mathematics",
+ "class_level": 7,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "867d8383-a6a9-40be-b0d4-e49894453817",
+ "created_utc": "2026-12-13T18:20:34.185539",
+ "status": "test render, not published, not reviewed",
+ "layout": "maths",
+ "look": "maths_navy",
+ "qa_notes": [
+  "scene 6 (beat 6): the subject fills only 1% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 11 (beat 11): the quiz card \"\" covers 100% of \"ring\": use another anchor, shrink the card, or move the subject",
+  "vision QA unavailable (gemini-3.6-flash returned 402: Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. )"
+ ],
+ "narration": [
+  "Ten squares of matchsticks in a row... do they need forty sticks? Four sticks per square, ten squares, surely forty! But no — it takes only thirty-one. Why?",
+  "Build one square. That needs four sticks. Now add a second square beside it... it shares one stick with the first, because they touch. So it needs only three new sticks. The third square again shares a side, so again three.",
+  "Check with ten squares. The first needs four. The other nine need three each, because nine times three is twenty-seven. Four plus twenty-seven is thirty-one!",
+  "Now let n stand for any number of squares — a letter-number! Every square brings three sticks, and one stick remains. So the quantity needed is three times n plus one. That expression is the rule for the whole pattern.",
+  "Shared sticks count only once, so it is not four times n. A pattern's rule can be written with a letter — try the quiz!"
+ ]
+}

@@ -65,3 +65,6 @@ scratch/
 # NCERT textbooks (c) NCERT: local only, never committed
 curriculum/ncert/_source/
 curriculum/ncert/_corpus/
+
+# Local export of final reels for YouTube (videos + descriptions; scripts/export_youtube.py)
+For Youtube/

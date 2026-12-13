@@ -1,0 +1,25 @@
+{
+ "topic": "Parallel Lines",
+ "subject": "Mathematics",
+ "class_level": 7,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "85807b12-0703-4704-8cc5-3ace105c0e9e",
+ "created_utc": "2026-12-13T18:26:34.977280",
+ "status": "test render, not published, not reviewed",
+ "layout": "maths",
+ "look": "maths_navy",
+ "qa_notes": [
+  "scene 9 (beat 9): \"g1\" is cropped by the edge of the 3D window (0% visible): move the camera back or re-target it",
+  "scene 10 (beat 10): \"gaps\" is cropped by the edge of the 3D window (0% visible): move the camera back or re-target it",
+  "scene 10 (beat 10): the quiz card \"\" covers 100% of \"gaps\": use another anchor, shrink the card, or move the subject",
+  "vision QA unavailable (gemini-3.6-flash returned 402: Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. )"
+ ],
+ "narration": [
+  "Tracks look like they touch at the horizon... do they? Kabir here! Picture a pair of tracks running side by side. In maths, we call such lines parallel lines.",
+  "Parallel means running alongside, like friends walking together. Every sleeper joins the tracks, and the gap at each sleeper is equal. So the lines stay the same distance apart, because neither track leans towards the other.",
+  "Now observe the reason. To meet, the gap would have to shrink to nothing. But the gap never changes, so it can never shrink... therefore parallel lines never meet, however far they extend.",
+  "Then why do the tracks seem to join at the horizon? Because faraway things look smaller to our eyes, which makes the same gap look tiny. The gap itself has not changed — only our view has.",
+  "Parallel lines never meet however far they extend, because the gap between them stays the same — try the quiz!"
+ ]
+}

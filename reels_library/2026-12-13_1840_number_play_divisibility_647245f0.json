@@ -1,0 +1,33 @@
+{
+ "topic": "Number Play: Divisibility",
+ "subject": "Mathematics",
+ "class_level": 7,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "647245f0-a1af-4f09-8d56-3a7df3d86169",
+ "created_utc": "2026-12-13T18:40:54.583868",
+ "status": "test render, not published, not reviewed",
+ "layout": "maths",
+ "look": "maths_navy",
+ "qa_notes": [
+  "scene 1 (beat 1): the subject fills only 0% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 2 (beat 2): the subject fills only 3% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 2 (beat 2): \"table\" is cropped by the edge of the 3D window (88% visible): move the camera back or re-target it",
+  "scene 3 (beat 3): the subject fills only 4% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 3 (beat 3): \"table\" is cropped by the edge of the 3D window (89% visible): move the camera back or re-target it",
+  "scene 4 (beat 4): the subject fills only 0% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 5 (beat 5): the subject fills only 6% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 7 (beat 7): the subject fills only 5% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 8 (beat 8): the subject fills only 5% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 8 (beat 8): \"table\" is cropped by the edge of the 3D window (89% visible): move the camera back or re-target it",
+  "scene 9 (beat 9): the subject fills only 0% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "vision QA unavailable (gemini-3.6-flash returned 402: Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. )"
+ ],
+ "narration": [
+  "Last digit tells you about two and five... so why not three or nine?",
+  "Divisible means a number of counters splits into equal groups with none left over. Twelve counters make four groups of three. Thirteen counters leave one stranded.",
+  "Observe! Every ten is a multiple of two and five, so only the units digit can leave a remainder. An even last digit means divisible by two; a last digit of zero or five, by five.",
+  "But ten is nine plus one... so every ten and hundred leaves remainder one with nine or three. The last digit alone cannot decide—the digits must be added! Take seven hundred thirty-eight: seven plus three plus eight is eighteen, a multiple of nine, so it divides by nine and three. But one plus two plus four is seven, so one hundred twenty-four fails.",
+  "Last digit decides two and five; digit sum decides three and nine—try the quiz!"
+ ]
+}

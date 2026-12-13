@@ -11,7 +11,7 @@ import os
 import sys
 import time
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from src.database.session import SessionLocal  # noqa: E402
 from src.models.entities import QueuedTask, ReelJob  # noqa: E402
 from src.services import app_publish  # noqa: E402
@@ -36,6 +36,11 @@ def main(argv=None):
             try:
                 r = app_publish.publish_and_mark(db, j); done.add(j.id)
                 print(f"PUBLISHED {j.topic_title} -> {r['where']} (catalog {'ok' if r['catalog_visible'] else 'not yet'})", flush=True)
+                try:   # also into the local "For Youtube" folder (video + description)
+                    import export_youtube
+                    export_youtube.main(["--class", str(a.cls), "--subject", a.subject])
+                except Exception as ex:
+                    print(f"  (For Youtube export skipped: {ex})", flush=True)
             except Exception as e:
                 failed.add(j.id); print(f"PUBLISH FAILED {j.topic_title}: {e}", flush=True)
         ids = [j.id for j in jobs]
