@@ -11,7 +11,25 @@
     try {
       const [s, o] = await Promise.all([fetch('/api/tools/syllabus', { headers: auth() }).then((r) => r.json()), fetch('/api/tools/create-options', { headers: auth() }).then((r) => r.json())]);
       SYL = s; OPTS = o; fillClasses(); drawLooks(); setScope(scope);
+      engineCheck();
     } catch (e) { setMode('free'); }
+  }
+
+  // ---------------- script engine readiness: say so before a batch is attempted
+  async function engineCheck() {
+    try {
+      const c = await fetch('/api/reels/system/config-status', { headers: auth() }).then((r) => r.json());
+      const claudeReady = !!c.anthropic_active;
+      const warn = $('cr_engine_warn');
+      const chosen = () => (document.querySelector('input[name="script_generator"]:checked') || {}).value || 'CLAUDE';
+      const show = () => {
+        const off = !claudeReady && chosen() === 'CLAUDE';
+        warn.classList.toggle('hidden', !off);
+        warn.innerHTML = off ? '<b>Claude is not set up yet</b>, so reels cannot be written. Add <code>ANTHROPIC_API_KEY=…</code> to the Studio\'s <code>.env</code> file (or run <code>ant auth login</code>) and restart the Studio, or choose another script engine under Advanced.' : '';
+      };
+      document.querySelectorAll('input[name="script_generator"]').forEach((r) => r.addEventListener('change', show));
+      show();
+    } catch (e) { /* status unknown: the server still refuses with a clear message */ }
   }
 
   // ---------------- topic source

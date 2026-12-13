@@ -172,7 +172,7 @@ def get_system_config_status(current_user: User = Depends(get_current_user)):
         "free_tier_active": True,
         "gemini_active": bool(settings.GEMINI_API_KEY),
         "openai_active": bool(settings.OPENAI_API_KEY),
-        "anthropic_active": bool(settings.ANTHROPIC_API_KEY),
+        "anthropic_active": LLMFactory.claude_available(),
         "fal_active": bool(settings.FAL_KEY),
         "kling_active": bool(settings.KLING_API_KEY),
         "runway_active": bool(settings.RUNWAY_API_KEY),
