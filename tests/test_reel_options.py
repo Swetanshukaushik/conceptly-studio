@@ -54,3 +54,9 @@ def test_apply_adds_quiz_keywords_and_camera():
     assert not any(sc["camera"].get("handheld") for sc in steady["scenes"])
     assert not any(o["kind"] == "quiz" for sc in steady["scenes"] for o in sc.get("overlays", []))
     assert "keywords" not in steady
+
+
+def test_hyphenated_number_words_are_read_as_one_number():
+    from src.services.math_verifier import numbers_in
+    assert 31.0 in numbers_in("Three times ten is thirty, plus one is thirty-one.")
+    assert numbers_in("sixty-four squares") == [64.0]

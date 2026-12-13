@@ -129,6 +129,7 @@ def _tol(claim: MathClaim) -> Optional[float]:
 def _norm_text(text: str) -> str:
     t = text.lower().replace("−", "-").replace("—", " ").replace("–", " ").replace("…", " ")
     t = re.sub(r"[^a-z0-9.\-/%\s]", " ", t)
+    t = re.sub(r"(?<=[a-z])-(?=[a-z])", " ", t)   # "thirty-one" is spoken as "thirty one" (31), not one unknown word
     t = re.sub(r"\.(?!\d)", " ", t)
     return re.sub(r"\s+", " ", t).strip()
 

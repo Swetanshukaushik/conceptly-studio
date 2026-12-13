@@ -1,0 +1,29 @@
+{
+ "topic": "Order Of Operations",
+ "subject": "Mathematics",
+ "class_level": 7,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "09583d33-160d-41de-9660-7bc98b573dc2",
+ "created_utc": "2026-12-13T14:23:15.729426",
+ "status": "test render, not published, not reviewed",
+ "layout": "maths",
+ "look": "maths_navy",
+ "qa_notes": [
+  "scene 1 (beat 1): the subject fills only 5% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 1 (beat 1): \"ring\" is cropped by the edge of the 3D window (88% visible): move the camera back or re-target it",
+  "scene 4 (beat 4): the subject fills only 5% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 7 (beat 7): the subject fills only 1% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 7 (beat 7): \"b30\" is cropped by the edge of the 3D window (88% visible): move the camera back or re-target it",
+  "scene 8 (beat 8): the subject fills only 2% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 9 (beat 9): the subject fills only 2% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "vision QA unavailable (gemini-3.6-flash returned 402: Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. )"
+ ],
+ "narration": [
+  "Thirty plus five times four... is it fifty, or one hundred forty? Hello, I'm Kabir — and most of us get this wrong!",
+  "The wrong way is reading left to right. Thirty plus five, then times four, gives one hundred forty. That is wrong, because we ignored terms! A term is a chunk joined to others by a plus or minus sign. Here the terms are thirty, and five times four.",
+  "So picture thirty loose blocks and five stacks of four blocks. Each term must become one value first, because a term is a single quantity. Five times four makes twenty blocks. Then addition: thirty plus twenty is fifty.",
+  "Want one hundred forty? Use brackets — they say, do me first! Thirty plus five in brackets, times four, gives one hundred forty.",
+  "Remember: brackets first, then multiplication and division, then addition and subtraction — try the quiz!"
+ ]
+}

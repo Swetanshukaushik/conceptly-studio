@@ -1,0 +1,27 @@
+{
+ "topic": "Adding Decimals",
+ "subject": "Mathematics",
+ "class_level": 7,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "062f255c-a2c0-45ff-8235-7902954181cb",
+ "created_utc": "2026-12-13T18:01:29.283992",
+ "status": "test render, not published, not reviewed",
+ "layout": "maths",
+ "look": "maths_navy",
+ "qa_notes": [
+  "scene 1 (beat 1): the subject fills only 0% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 2 (beat 2): the subject fills only 1% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 4 (beat 4): the subject fills only 1% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 6 (beat 6): the subject fills only 0% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 11 (beat 11): the subject fills only 0% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 11 (beat 11): the quiz card \"\" runs past the edge of the 3D window: shorten it, shrink it or use another anchor",
+  "retry failed (gemini-3.6-flash returned 402: Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. ); weak beats: [2, 4, 8, 9]"
+ ],
+ "narration": [
+  "Two point seven plus three point five... why isn't it five point twelve? Picture two ribbons — one two point seven metres long, the other three point five metres.",
+  "Now join them end to end. A decimal is a number with a point that separates whole units from parts smaller than one. Left of the point sit units, tens, hundreds. Right of it sit tenths, then hundredths. Only same-sized pieces can be counted together, so we line up the point — tenths under tenths.",
+  "Add tenths first. Seven tenths plus five tenths makes twelve tenths. Twelve tenths is one whole unit and two tenths, so we write two tenths and carry one unit. Then the units: two plus three plus the carried one makes six.",
+  "The joined ribbon is six point two metres! Five point twelve fails because twelve tenths cannot fit in the tenths place, which holds one digit. Line up the point, add like places, carry — try the quiz."
+ ]
+}
