@@ -37,3 +37,4 @@ requests>=2.31.0
 # CLI & Utilities
 click>=8.1.7
 rich>=13.7.1
+faster-whisper>=1.2   # measured word timings for narration (MIT); model: Systran/faster-whisper-small in models/whisper/small

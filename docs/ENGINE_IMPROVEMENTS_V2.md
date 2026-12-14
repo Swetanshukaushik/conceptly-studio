@@ -349,3 +349,13 @@ An audit of one still per scene type (anatomy, biology, chemistry, molecules, ph
   - AUTO now tries Claude first, then Gemini, then OpenAI.
   - Credentials: `ANTHROPIC_API_KEY` in `.env`, or `ant auth login`.
 - Tests: `tests/test_batches_and_claude.py` (in-memory database).
+
+## Voice, step 1: measured word timings (2026-12-14)
+- **New `src/services/word_align.py`:**
+  - faster-whisper (MIT, local and offline; model `Systran/faster-whisper-small` in `models/whisper/small`) listens to the finished narration, with the script as a hint;
+  - script words are matched to the words heard, and words it missed are placed between their neighbours, never past the end of the audio;
+  - captions keep the exact script words and only their times change.
+- **Used after** the local Kokoro voice and the Gemini voice, which only estimated timings before. Config: `config/local_voice.json` → `align`.
+- **Measured on "Order Of Operations"** (147 words, 7 s to align, 90% heard exactly): the old estimates were off by 0.53 s on average and 1.34 s at worst.
+- **Hindi check:** Kokoro's Hindi voice `hf_alpha` spoke a test sentence, aligned at 100%. Sample: `docs/voice_samples/hindi_kokoro_hf_alpha.mp3`.
+- **Applies to** reels made from now on. Live reels get it when they are regenerated.

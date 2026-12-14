@@ -1,0 +1,26 @@
+{
+ "topic": "Properties Of Triangles",
+ "subject": "Mathematics",
+ "class_level": 7,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "badff49c-2b61-48f3-ba7e-b2799e9b4f7f",
+ "created_utc": "2026-12-14T04:30:45.291378",
+ "status": "test render, not published, not reviewed",
+ "layout": "maths",
+ "look": "maths_navy",
+ "qa_notes": [
+  "scene 1 (beat 1): the subject fills only 2% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 1 (beat 1): \"ring\" is cropped by the edge of the 3D window (73% visible): move the camera back or re-target it",
+  "scene 8 (beat 8): \"ring\" is cropped by the edge of the 3D window (67% visible): move the camera back or re-target it",
+  "scene 8 (beat 8): the quiz card \"\" runs past the edge of the 3D window: shorten it, shrink it or use another anchor",
+  "vision QA unavailable (gemini-3.6-flash returned 402: Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. )"
+ ],
+ "narration": [
+  "Can one triangle have two names at once? Most students think a triangle gets just one label... but that is a trap!",
+  "Observe carefully! We name triangles by sides first. Equilateral — from 'equal' and 'lateral', meaning sides — has all sides equal. Isosceles has a pair of equal sides. Scalene has no equal sides at all.",
+  "Now measure the corners instead. A right-angled triangle has one square corner of ninety degrees. An acute-angled triangle has every angle smaller than a right angle. An obtuse-angled triangle has one angle wider than ninety degrees.",
+  "Here is the pivot — sides and angles are different measurements, so the two names never compete! Fold a square along its diagonal... and each half has two equal sides and a ninety-degree corner. Therefore it is isosceles and right-angled together.",
+  "So a triangle gets one name from its sides and another from its angles. Try the quiz!"
+ ]
+}

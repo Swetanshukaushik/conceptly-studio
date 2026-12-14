@@ -15,6 +15,14 @@ class WordTimestamp(BaseModel):
     start_sec: float
     end_sec: float
 
+def _measured(words, audio_path: str, language: str = "en"):
+    """Estimated word timings replaced by the times Whisper hears them (src/services/word_align.py); unchanged if unavailable."""
+    from src.services import word_align
+    words, note = word_align.refine(words, audio_path, language)
+    print(f"🎙️ {note}")
+    return words
+
+
 class BaseTTSEngine(ABC):
     @abstractmethod
     def synthesize(
@@ -315,7 +323,7 @@ class GeminiTTSEngine(BaseTTSEngine):
             duration = len(pcm) / 2 / cfg["sample_rate"]
             if token is not None:
                 self.ledger.commit(token, cfg["price_per_10s_usd"] * duration / 10, seconds=round(duration, 1))
-            return self._weighted_timestamps(speech_text, duration)
+            return _measured(self._weighted_timestamps(speech_text, duration), output_audio_path)
         except Exception as e:
             print(f"⚠️ Gemini TTS failed: {e}. Falling back to EdgeTTS...")
             return EdgeTTSEngine().synthesize(text, output_audio_path)
@@ -351,7 +359,8 @@ class KokoroEngine(BaseTTSEngine):
             if run.returncode != 0:
                 raise RuntimeError(run.stderr.strip().splitlines()[-1] if run.stderr.strip() else f"exit {run.returncode}")
             duration = json.loads(run.stdout.strip().splitlines()[-1])["duration"]
-            return GeminiTTSEngine._weighted_timestamps(speech_text, duration)
+            words = GeminiTTSEngine._weighted_timestamps(speech_text, duration)
+            return _measured(words, output_audio_path, "hi" if str(cfg["lang"]).startswith("h") else "en")
         except Exception as e:
             print(f"⚠️ Kokoro failed: {e}. Falling back to EdgeTTS...")
             return EdgeTTSEngine().synthesize(text, output_audio_path)
