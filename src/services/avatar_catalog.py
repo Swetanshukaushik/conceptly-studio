@@ -331,7 +331,8 @@ class AvatarCatalogService:
         try:
             with open(cls._CUSTOM_AVATARS_FILE, "r", encoding="utf-8") as f:
                 return json.load(f)
-        except Exception:
+        except Exception as _e:
+            from src.services.errors import swallowed; swallowed("avatar_catalog._load_custom_avatars", _e)
             return {}
 
     @classmethod

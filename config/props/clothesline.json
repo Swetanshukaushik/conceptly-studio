@@ -1,0 +1,139 @@
+{
+ "about": "Clothesline between two poles with three shirts (ids shirt1..shirt3) that sway in the wind (for drying, evaporation and wind). `wet` makes them glossier while still wet.",
+ "params_doc": {
+  "width": "distance between poles",
+  "wet": "0 dry to 1 soaked (wet shirts look darker and glossier)",
+  "wind": "sway strength in degrees",
+  "shirt1": "left shirt colour",
+  "shirt2": "middle shirt colour",
+  "shirt3": "right shirt colour"
+ },
+ "params": {
+  "width": 3,
+  "wet": 0.5,
+  "wind": 8,
+  "shirt1": "#3b6fb6",
+  "shirt2": "#d94a3a",
+  "shirt3": "#e8c547"
+ },
+ "bounds": {
+  "size": [
+   3.2,
+   2.0
+  ],
+  "center": [
+   0,
+   1.0
+  ]
+ },
+ "objects": [
+  {
+   "type": "cylinder",
+   "repeat": 2,
+   "radius": 0.03,
+   "height": 2,
+   "position": [
+    "(${i}*2-1)*${width}/2",
+    1,
+    0
+   ],
+   "material": {
+    "color": "#6b4a2f",
+    "roughness": 0.6,
+    "metalness": 0.0
+   }
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.008,
+   "height": "${width}",
+   "position": [
+    0,
+    1.85,
+    0
+   ],
+   "material": {
+    "color": "#e8e2d0",
+    "roughness": 0.6,
+    "metalness": 0.0
+   },
+   "rotation": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "type": "box",
+   "size": [
+    0.55,
+    0.65,
+    0.02
+   ],
+   "position": [
+    "-${width}/2+0.5*${width}/3",
+    1.5,
+    0
+   ],
+   "rotation": [
+    "sin(t*2+0)*${wind}",
+    0,
+    0
+   ],
+   "material": {
+    "color": "${shirt1}",
+    "roughness": "0.75-0.4*${wet}",
+    "metalness": 0
+   },
+   "id": "shirt1"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.55,
+    0.65,
+    0.02
+   ],
+   "position": [
+    "-${width}/2+1.5*${width}/3",
+    1.5,
+    0
+   ],
+   "rotation": [
+    "sin(t*2+1)*${wind}",
+    0,
+    0
+   ],
+   "material": {
+    "color": "${shirt2}",
+    "roughness": "0.75-0.4*${wet}",
+    "metalness": 0
+   },
+   "id": "shirt2"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.55,
+    0.65,
+    0.02
+   ],
+   "position": [
+    "-${width}/2+2.5*${width}/3",
+    1.5,
+    0
+   ],
+   "rotation": [
+    "sin(t*2+2)*${wind}",
+    0,
+    0
+   ],
+   "material": {
+    "color": "${shirt3}",
+    "roughness": "0.75-0.4*${wet}",
+    "metalness": 0
+   },
+   "id": "shirt3"
+  }
+ ]
+}

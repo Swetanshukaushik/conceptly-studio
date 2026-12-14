@@ -359,3 +359,49 @@ An audit of one still per scene type (anatomy, biology, chemistry, molecules, ph
 - **Measured on "Order Of Operations"** (147 words, 7 s to align, 90% heard exactly): the old estimates were off by 0.53 s on average and 1.34 s at worst.
 - **Hindi check:** Kokoro's Hindi voice `hf_alpha` spoke a test sentence, aligned at 100%. Sample: `docs/voice_samples/hindi_kokoro_hf_alpha.mp3`.
 - **Applies to** reels made from now on. Live reels get it when they are regenerated.
+
+## Writer v2 and designer upgrade (2026-12-14)
+
+**Writer v2** (`src/agents/writer_v2.py`, prompts in `config/prompts/writer_v2/`; `pipeline.json` `writer_version: 2`, set 1 to go back):
+plan → draft → critique → one revision if any of 8 scores (hook, clarity, reasoning, accuracy, engagement, visual, voice, payoff) is below `writer_v2.min_score`.
+The plan fixes the one idea (one unifying principle, not a list of factors), the trap and why it tempts, an everyday Indian anchor, a story frame,
+three hooks (best chosen), 5–7 beats each with a showable visual, a checked worked example, the payoff line and the **visual world** for the designer.
+The age-calibrated voice replaces the old "Isaac Newton" persona. Same output contract as v1, so maths verification and the quiz are unchanged.
+Calls per reel: 3 (plan, draft, critique) plus 1 revision when needed. The plan, scores and fixes are saved as `writer_report.json` in the job folder.
+Blind comparison (`scripts/eval_writer.py`, results in `docs/writer_eval.md`): v2 won 3 of 3 topics, 50→62, 50→65, 48→57 out of 80.
+
+**Designer** (`scene3d_director.py`, `config/prompts/scene3d_director.md`):
+- Section 2b "Immersion and continuity": one world per reel built in beat 1 and kept, recurring hero objects that change, numbers shown as objects
+  (floating text on a starfield is a failed scene), the visual aha staged hardest, trap vs truth side by side, fill the window, anticipation motion.
+- Every beat carries the writer's planned visual, and every design and redesign call gets the reel's visual world.
+- Prop and model docs are focused on the reel (full docs only for props that match the topic, narration or world, plus `director.core_props`):
+  about 19k characters (≈5k tokens) less per designer call.
+- Frame review now works without Gemini credits: on a Gemini failure (or `qa.json` `vision_engine: "claude_code"`) the signed-in Claude Code
+  looks at ONE contact sheet of all frames (cheaper than one image per frame) and the weak beats are redesigned once. The review also checks
+  immersion (text-only frames score 5 or less) and continuity with the reel's world.
+
+## Weakness fixes (2026-12-14, later the same day)
+
+- **Bigger 3D picture**: `maths` and `explainer_window` windows grew from 44% to about 62% of the screen (1080 x 1200 / 1180) with a compact header.
+  Storyboards made before this keep the old window through `<layout>_v1.json` (Storyboard `layout_version` < 2), so old reels and their Hindi
+  re-renders look exactly as designed. The `_v1` layouts are never offered to the designer.
+- **Framing**: any text or number cut off by the window edge (less than `qa.json` `hard_crop_below_pct`, 75%, visible) is now a blocking problem,
+  fixed by the auto-fix and the redesign loop. Set pieces may still run off the frame on purpose.
+- **Designer rules**: frame the hero objects large (the world is context), long expressions go in a `formula` card, every shown symbol must match the
+  narration exactly, and the last beat never invites the viewer to a quiz.
+- **Writer rule checks**: the free explain gate (cause links) and a quiz-invitation check run on every draft; any problem becomes a "MUST FIX" for the
+  editor and forces the revision. A trailing quiz invitation is dropped as a last resort.
+- **Frame review never silently skipped**: a reel whose review could not run carries `NOT VISUALLY REVIEWED` in its QA notes.
+  `scripts/review_published.py` reviewed what students actually saw in the published reels (frames from the final videos); results in
+  `docs/published_review.md`.
+- **Indian everyday props** (built from shapes, no licence issues): sabzi_stall, rupee_coin, rupee_note, railway_track, kitchen_counter,
+  cricket_pitch, school_desk, chai_glass, clay_matka, steel_bucket, clothesline, steel_tiffin.
+- **Reliability**: a server stop hands running tasks back to the queue without using an attempt (`queue.stop_worker`); spoken numbers parse correctly
+  ("one hundred and forty", "two thousand five hundred", "1,250", "two and a half", lakh and crore); the writer report is saved after the job folder exists.
+- **No silent failures**: `src/services/errors.swallowed()` prints one line and logs to `output/logs/swallowed.log`; applied to 38 fallbacks that
+  used to hide their error.
+- **Smaller files**: the studio page script is in `src/web/tools/studio/*.js` (10 files, loaded in order); the reels API is split into
+  `reels.py`, `reels_system.py`, `reels_premium.py`, `reels_gates.py` and `reels_common.py`; the three pipeline stages moved from
+  `orchestrator.py` (718 → 214 lines) into `stage1_blueprint.py`, `stage2_quiz.py` and `stage3_video.py`.
+- **Bigger writer test**: `scripts/eval_writer.py` compares the published script with v2 on 12 topics over every class and subject, caches each topic
+  (a usage limit only pauses it) and reports model-free rule checks next to the judge's scores.

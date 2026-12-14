@@ -66,7 +66,8 @@ def test_a_non_history_subject_runs_through_premium_with_cards_and_passes_the_re
 
 
 def test_the_orchestrator_has_no_subject_it_hands_to_the_free_engine():
-    src = open("src/pipeline/orchestrator.py", encoding="utf-8").read()
+    import glob
+    src = "".join(open(p, encoding="utf-8").read() for p in glob.glob("src/pipeline/*.py"))   # the stages live in their own modules
     cfg = load_json("premium.json")
     assert "renders on the in-house 3D engine inside Premium" in src            # the guard still exists for a pack nobody has added yet
     assert all(p in cfg["supported_packs"] for p in PACKS)

@@ -21,7 +21,7 @@ def main():
     class_level = int(sys.argv[3]) if len(sys.argv) > 3 else 11
     exam = sys.argv[4] if len(sys.argv) > 4 else "SCHOOL"
     db = SessionLocal()
-    job = ReelJob(subject=subject, topic_title=topic, class_level=class_level, exam_type=exam, generation_tier="FREE", script_generator="AUTO")
+    job = ReelJob(subject=subject, topic_title=topic, class_level=class_level, exam_type=exam, generation_tier="FREE", script_generator=os.environ.get("ENGINE", "AUTO"))   # ENGINE=CLAUDE_CODE for developer mode
     db.add(job); db.commit(); job_id = job.id; db.close()
     PipelineOrchestrator.run_stage1_blueprint(job_id)
 

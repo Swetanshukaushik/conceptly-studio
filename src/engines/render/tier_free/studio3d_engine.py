@@ -68,6 +68,10 @@ class Studio3DEngine:
             spec["narrator"] = narrator
         if getattr(storyboard, "layout", None):
             spec["layout"] = storyboard.layout
+            from src.services.config_loader import CONFIG_DIR as _cd
+            legacy = f"{storyboard.layout}_v1"
+            if (getattr(storyboard, "layout_version", None) or 1) < 2 and os.path.exists(os.path.join(_cd, "layouts", legacy + ".json")):
+                spec["layout"] = legacy   # designed for the old window size: render it in that window
         if getattr(storyboard, "header", None):
             spec["header"] = storyboard.header
         return spec

@@ -1,0 +1,226 @@
+{
+ "about": "Indian vegetable (sabzi) stall, a market shop: wooden counter, striped canopy on four posts, three baskets heaped with vegetables. Front faces +z; the counter top is at y = 0.9.",
+ "params_doc": {
+  "width": "counter width",
+  "canopy": "first canopy stripe colour",
+  "canopy2": "second canopy stripe colour",
+  "veg1": "vegetable colour in the left basket (tomato red)",
+  "veg2": "middle basket (onion purple)",
+  "veg3": "right basket (green chilli / lady finger green)"
+ },
+ "params": {
+  "width": 2.4,
+  "canopy": "#d9472b",
+  "canopy2": "#f2c14e",
+  "veg1": "#d7261e",
+  "veg2": "#8e3b6b",
+  "veg3": "#3f8f2f"
+ },
+ "bounds": {
+  "size": [
+   2.8,
+   2.4
+  ],
+  "center": [
+   0,
+   1.2
+  ]
+ },
+ "objects": [
+  {
+   "type": "box",
+   "size": [
+    "${width}",
+    0.9,
+    0.8
+   ],
+   "position": [
+    0,
+    0.45,
+    0
+   ],
+   "material": {
+    "color": "#7a5230",
+    "roughness": 0.6,
+    "metalness": 0.0,
+    "pattern": {
+     "kind": "planks",
+     "count": 5
+    }
+   },
+   "bevel": 0.02
+  },
+  {
+   "type": "box",
+   "size": [
+    "${width}+0.1",
+    0.06,
+    0.9
+   ],
+   "position": [
+    0,
+    0.93,
+    0
+   ],
+   "material": {
+    "color": "#5e3d22",
+    "roughness": 0.6,
+    "metalness": 0.0
+   },
+   "bevel": 0.01
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.04,
+   "height": 2.3,
+   "repeat": 2,
+   "position": [
+    "-${width}/2+${i}*${width}",
+    1.15,
+    0.42
+   ],
+   "material": {
+    "color": "#4a3420",
+    "roughness": 0.6,
+    "metalness": 0.0
+   }
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.04,
+   "height": 2.3,
+   "repeat": 2,
+   "position": [
+    "-${width}/2+${i}*${width}",
+    1.15,
+    -0.42
+   ],
+   "material": {
+    "color": "#4a3420",
+    "roughness": 0.6,
+    "metalness": 0.0
+   }
+  },
+  {
+   "type": "box",
+   "repeat": 3,
+   "size": [
+    "${width}/6+0.02",
+    0.05,
+    1.1
+   ],
+   "position": [
+    "-${width}/2+${width}/12+${i}*${width}/3",
+    2.3,
+    0.05
+   ],
+   "rotation": [
+    -8,
+    0,
+    0
+   ],
+   "material": {
+    "color": "${canopy}",
+    "roughness": 0.8,
+    "metalness": 0
+   }
+  },
+  {
+   "type": "box",
+   "repeat": 3,
+   "size": [
+    "${width}/6+0.02",
+    0.05,
+    1.1
+   ],
+   "position": [
+    "-${width}/2+${width}/4+${i}*${width}/3",
+    2.3,
+    0.05
+   ],
+   "rotation": [
+    -8,
+    0,
+    0
+   ],
+   "material": {
+    "color": "${canopy2}",
+    "roughness": 0.8,
+    "metalness": 0
+   }
+  },
+  {
+   "type": "cylinder",
+   "repeat": 3,
+   "radiusTop": 0.33,
+   "radiusBottom": 0.25,
+   "height": 0.22,
+   "openEnded": false,
+   "position": [
+    "-${width}/3+${i}*${width}/3",
+    1.07,
+    0.05
+   ],
+   "material": {
+    "color": "#b58a4c",
+    "roughness": 0.9,
+    "metalness": 0.0,
+    "pattern": {
+     "kind": "planks",
+     "count": 12
+    }
+   }
+  },
+  {
+   "type": "sphere",
+   "repeat": 7,
+   "radius": 0.085,
+   "position": [
+    "-${width}/3+cos(${i}*0.9)*0.16*(${i}>0)",
+    1.22,
+    "0.05+sin(${i}*0.9)*0.16*(${i}>0)"
+   ],
+   "material": {
+    "color": "${veg1}",
+    "roughness": 0.35,
+    "metalness": 0.0
+   }
+  },
+  {
+   "type": "sphere",
+   "repeat": 6,
+   "radius": 0.09,
+   "position": [
+    "cos(${i}*1.05)*0.15*(${i}>0)",
+    1.22,
+    "0.05+sin(${i}*1.05)*0.15*(${i}>0)"
+   ],
+   "material": {
+    "color": "${veg2}",
+    "roughness": 0.4,
+    "metalness": 0.0
+   }
+  },
+  {
+   "type": "capsule",
+   "repeat": 9,
+   "radius": 0.025,
+   "length": 0.22,
+   "position": [
+    "${width}/3-0.15+${i}*0.035",
+    1.23,
+    0.05
+   ],
+   "rotation": [
+    0,
+    0,
+    "80+${i}*3"
+   ],
+   "material": {
+    "color": "${veg3}",
+    "roughness": 0.5,
+    "metalness": 0.0
+   }
+  }
+ ]
+}

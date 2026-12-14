@@ -15,5 +15,12 @@
     "model": "models/whisper/small",
     "min_match": 0.6,
     "note": "Measured word timings: faster-whisper (MIT) listens to the finished narration and each script word gets its real time (src/services/word_align.py). Model: Systran/faster-whisper-small in models/whisper/small (git-ignored)."
+  },
+  "hindi": {
+    "engine": "edge",
+    "voice": "hi-IN-SwaraNeural",
+    "rate": "-8%",
+    "pitch": "+0Hz",
+    "note": "Hindi teacher voice chosen by the user (2026-12-14). Microsoft neural voice via edge-tts: for commercial use, move to Azure Speech (same voice, licensed)."
   }
 }

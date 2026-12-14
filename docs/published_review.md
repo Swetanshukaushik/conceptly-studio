@@ -1,0 +1,377 @@
+# Visual review of published reels
+
+37 of 61 published reels reviewed (pass score 7/10). Worst first.
+
+| Reel | Class | Mean /10 | Weak scenes |
+|---|---|---|---|
+| Separating Potato, Salt And Sawdust | 6 | 3.0 | 7 of 7 |
+| Biodiversity And Food Webs | 6 | 3.0 | 7 of 7 |
+| Deficiency Diseases | 6 | 3.1 | 8 of 8 |
+| Natural Waste, Plastic Waste And Recycling | 6 | 3.1 | 7 of 7 |
+| Characteristics Of Living Things | 6 | 3.1 | 7 of 7 |
+| A Broken Magnet Still Has Two Poles | 6 | 3.1 | 7 of 7 |
+| Magnetic And Non-Magnetic Materials | 6 | 3.1 | 7 of 7 |
+| How A Scientist Thinks | 6 | 3.3 | 6 of 6 |
+| Natural Resources: Nature's Free Gifts | 6 | 3.4 | 7 of 7 |
+| The Seven Parts Of Food And Their Jobs | 6 | 3.4 | 7 of 7 |
+| Shoots Grow To Light, Roots Grow Down | 6 | 3.5 | 6 of 6 |
+| Soluble, Insoluble, Floating And Sinking | 6 | 3.5 | 6 of 6 |
+| How Coal And Petroleum Form | 6 | 3.5 | 6 of 6 |
+| Find The Pole Star With The Big Dipper | 6 | 3.6 | 8 of 8 |
+| Getting Salt From Sea Water By Evaporation | 6 | 3.6 | 7 of 7 |
+| Heat And Temperature Are Different | 6 | 3.6 | 7 of 7 |
+| Evaporation: Why Wet Clothes Dry | 6 | 3.6 | 7 of 7 |
+| Measuring A Curved Line With A Thread | 6 | 3.6 | 7 of 7 |
+| How To Read A Thermometer Correctly | 6 | 3.7 | 7 of 7 |
+| The Iodine Test For Starch | 6 | 3.7 | 6 of 6 |
+| Clinical And Laboratory Thermometers | 6 | 3.7 | 9 of 9 |
+| Leaf Venation And Root Types | 6 | 3.8 | 8 of 8 |
+| Stars, Planets And Moons | 6 | 3.9 | 7 of 7 |
+| Balanced Diet And Healthy Eating Habits | 6 | 3.9 | 7 of 7 |
+| Reading A Scale Without Parallax Error | 6 | 3.9 | 8 of 8 |
+| Life Cycle Of A Frog | 6 | 4.0 | 7 of 7 |
+| How A Compass Finds North | 6 | 4.1 | 8 of 8 |
+| The Fair Test | 6 | 4.2 | 6 of 6 |
+| Condensation On A Cold Glass | 6 | 4.2 | 6 of 6 |
+| Renewable And Non-Renewable Resources | 6 | 4.2 | 6 of 6 |
+| North Meets South: Attraction and Repulsion | 6 | 4.2 | 6 of 6 |
+| Ice, Water And Steam: Three States Of Water | 6 | 4.3 | 6 of 6 |
+| The Solar System | 6 | 4.4 | 7 of 7 |
+| Four Kinds of Motion | 6 | 4.4 | 7 of 7 |
+| Adaptations Of Animals To Their Habitats | 6 | 4.5 | 8 of 8 |
+| Herbs, Shrubs, Trees And Climbers | 6 | 4.6 | 8 of 8 |
+| Muddy Water To Clear Water | 6 | 4.6 | 7 of 7 |
+
+## Problems found (reels with weak scenes)
+
+### Separating Potato, Salt And Sawdust (Class 6, `9915cebe`)
+- scene 1: 3/10: The bowl is barely visible. It's a flat, faint smear of potato, salt and sawdust that is too small to read.; The subject fills only a small part of the frame and the rest is empty blue haze.; The 'A Mixed-Up Bowl' heading is dark on a pale background and sits in the top-left corner, off-balance.
+- scene 2: 2/10: The frame is identical to beat 1. No water is shown, and nothing shows the sawdust floating, the potato sinking or the salt dissolving.; The narration is about adding water, but the visual doesn't change.; The bowl is tiny and has no clear outline.
+- scene 3: 3/10: The frame shows a sieve over a pan, but beat 3 is about scooping off the sawdust and then pouring through the sieve. No sawdust, scooping or pouring is shown.; The sieve is a flat black disc with tiny potato pieces on it, which is hard to read as a sieve.; The 'sieve' label overlaps the sieve.
+- scene 4: 4/10: The frame is identical to beat 3, so nothing changes for the new narration.; The sieve and potato are tiny and the 'sieve' label overlaps the sieve.; The labels are small.
+- scene 5: 4/10: The pan is a flat black disc with blue water and a small flame, and the setup looks abstract.; The 'Evaporation leaves the salt' tag sits close to the pan and the flame. It is unrelated to the pan's position and looks out of place.; The salt appears as scattered dots floating above the pan, not left behind in it. This is factually wrong.
+- scene 6: 3/10: The frame is a copy of beat 4. It doesn't show 'each step uses a different property' (floating, size, dissolving, evaporation).; The labels are tiny, the sieve is a flat disc, and the scene is an empty void.; The frame adds no new information.
+- scene 7: 2/10: The frame repeats the sieve image. It does not show the sand and rice challenge or any quiz or call to action.; The 'Try this at home' prompt is missing from the picture.; The labels are tiny, and the scene is empty and abstract.
+
+### Biodiversity And Food Webs (Class 6, `237fcc18`)
+- scene 1: 3/10: The hero is a flat green ellipse with a tiny orange dot. It doesn't read as an insect in a forest.; There is no forest, no trees and no leaves, so it isn't an immersive scene.; The 'Does It Matter?' text and the floating '?' are the main content, and they sit loosely in empty space.
+- scene 2: 4/10: The web is abstract coloured spheres with small labels. It has no real plant, insect, bird or seed illustrations.; The 'seed' node is unlabelled, and the 'Living things are linked' caption box overlaps the bottom of the diagram, close to the seed and the plant and bird labels.; The node labels are tiny.
+- scene 3: 3/10: The insect node has disappeared, but its label is still there, and nothing shows the effect of losing it.; The 'link lost' text is tiny and floats at the top.; The frame is mostly empty space with small spheres and labels.
+- scene 4: 2/10: The 'bird goes hungry' tag is cut off at the right edge, and it overlaps and covers the bird sphere.; The text is struck through or colliding, so it isn't legible.; There are no insects, no hungry bird and no seeds being carried.
+- scene 5: 3/10: The scattered green and yellow dots are abstract and don't show a variety of species. They need different plants, animals and insects.; The 'food', 'medicine' and 'clean air' labels are tiny, and the narration hasn't reached them yet.; The caption box overlaps the bottom of the dot field.
+- scene 6: 3/10: The frame is identical to beat 5, so nothing changes to show food, medicine or clean air.; The labels are tiny and aren't tied to any imagery such as crops, a medicinal plant or trees.; The dots are decorative rather than a healthy ecosystem.
+- scene 7: 3/10: The frame reuses the beat 2 diagram, so it shows no call to protect species and no garden or small creatures.; The caption box overlaps the seed node and the plant and bird labels.; There is no quiz prompt or home activity visual.
+
+### Deficiency Diseases (Class 6, `93ccafee`)
+- scene 1: 3/10: The eye is a small, abstract sphere on an empty pale background, so it doesn't read as an eye struggling in dim light.; The 'dim light' tag overlaps the eye and its text is struck through or hard to read.; The title 'A Missing Nutrient' collides with the 'vitamin A' label, and both are small and low-contrast.
+- scene 2: 3/10: The pale gray bar with a green fill is an abstract meter, and it isn't labelled as a nutrient level.; The 'too little, for too long' text is tiny and the narration says 'right amount', which the picture doesn't show.; The 'Deficiency disease' card doesn't match the narration, which is about needing the right amount.
+- scene 3: 3/10: The meter is abstract and barely different from beat 2.; No person or body shows a deficiency disease.; The 'too little, for too long' text is tiny.
+- scene 4: 3/10: The eye, bone and ball icons are tiny and floating, and they don't show night blindness.; Frame 4 is meant to show only night blindness, but it shows three nutrients at once, and the frame repeats in beat 5.; The labels are very small and hard to read.
+- scene 5: 3/10: This frame is nearly identical to beat 4, so it doesn't show weak bones or tiredness and paleness.; The bone and ball are simple icons with no sign of a weakened bone or a tired, pale person.; The labels are tiny.
+- scene 6: 4/10: The foods are small colored spheres, not recognisable carrots, milk, eggs, greens or pulses.; The labels are tiny and barely legible.; The foods float on an empty background with no plate or table.
+- scene 7: 3/10: This frame is identical to beat 6 and shows nothing about balance.; The spheres are abstract and not recognisable as foods.; The labels are tiny.
+- scene 8: 3/10: This frame is the same as beats 6 and 7, with no 'tick the foods' checklist or home meal.; There is no quiz or call-to-action visual.; The spheres are abstract and the labels are tiny.
+
+### Natural Waste, Plastic Waste And Recycling (Class 6, `7dd92fc8`)
+- scene 1: 4/10: The banana peel is a glowing yellow capsule and the plastic bag is a plain white rectangle. Neither is recognizable as the object it should be.; The scene is a dark starry background with a floating shelf. It is not a real place such as soil or a kitchen.; The 'Two Kinds Of Waste' subtitle doesn't match the narration, and its odd capitalization looks unpolished.
+- scene 2: 3/10: This frame is nearly identical to beat 1. It shows nothing about soil, microbes or decomposition.; The peel doesn't shrink or break down, so nothing illustrates the 'rotting' idea.; There is no distinction between natural materials such as peels and paper and plastic.
+- scene 3: 3/10: The 'hundreds of years' and 'does not rot' labels overlap each other and sit on top of the bag. They are tiny and hard to read.; The banana peel has vanished, so the contrast is lost.; Nothing shows plastic piling up as waste. It is only a single white box.
+- scene 4: 3/10: The frame shows a single glowing green square. It does not show reducing, reusing, repairing or recycling.; The four words float around the square as text. There are no icons or objects.; The 'Cloth bag beats plastic bag' card belongs to beat 5, so it appears too early and doesn't match this narration.
+- scene 5: 3/10: No cloth bag or plastic bag is shown. The visual is the same green square.; The text card carries the whole message and the picture adds nothing.; The frame is almost identical to beat 4.
+- scene 6: 3/10: The frame is unchanged from beats 4 and 5. It does not show natural waste rotting or plastic staying.; The recap is text only, with no scene showing the contrast.; The 'Cloth bag beats plastic bag' card is irrelevant to this narration.
+- scene 7: 3/10: The frame shows nothing about sorting a day of waste into things that rot and things that don't.; The quiz and 'try this at home' prompt are missing. The visual is the same green square.; The cloth-bag card is stale and irrelevant.
+
+### Characteristics Of Living Things (Class 6, `1302c154`)
+- scene 1: 5/10: The stone and cat are small and pushed to the bottom corners, with a large empty area between them.; The scene is a plain gradient with no real place (no ground, grass or room), so it isn't immersive.; The cat is a featureless orange blob with a head, so it doesn't clearly read as a sleeping cat.
+- scene 2: 4/10: The frame is almost identical to beat 1. It shows no checklist, food, air or waste, although the narration is about a checklist.; The visuals don't match the narration, which describes food, air and waste.; The '?' marks are still showing, and the scene has no new content.
+- scene 3: 4/10: The checklist text is tiny and floats on an empty background, so the hero of the frame is text.; The 'alive' tag overlaps the cat's body and covers it.; Nothing in the picture shows the cat eating, breathing or producing waste.
+- scene 4: 3/10: The cat and stone have disappeared, so the scene doesn't continue from the earlier frames.; The plant is only a thin green curved line, so it is barely recognisable.; A yellow sun blob collides with the 'waste out' checklist item.
+- scene 5: 2/10: There are no visuals of reproduction, young ones or death. The frame is only a text checklist.; The text hero is small and tiny.; The 'Reproduce, then die' card crowds the checklist.
+- scene 6: 2/10: The frame is a near-duplicate of beat 5, and it only dims the 'reproduces' item.; It shows no imagery of checking the whole list, such as a cat, stone and plant compared.; The stale 'Reproduce, then die' card doesn't match the narration.
+- scene 7: 2/10: The frame is identical to beat 6. It shows no plant, stone or pet to check against the list.; The 'Reproduce, then die' card is stale and wrong for the narration.; There is no quiz or call-to-action visual.
+
+### A Broken Magnet Still Has Two Poles (Class 6, `27f291e0`)
+- scene 1: 4/10: The scene is a floating magnet on a dark starry background with a glow. There is no real set, table or room.; The magnet is small and the frame has a lot of empty space.; The pink arrow points at the magnet's middle, but the frame doesn't show a cut or a snap.
+- scene 2: 3/10: The frame is almost identical to beat 1. Nothing is snapped or split, and the narration says to snap the magnet and look at the two halves.; There is no hand, action or break line. It is a floating magnet on a starry background with no real setting.; The magnet is small and the layout is mostly empty.
+- scene 3: 3/10: The frame shows two magnets, N S N S, touching end to end. It doesn't show one cut magnet with a gap between the halves.; The big 'NORTH' text is the hero of the frame. It is out of sync with the narration and doesn't label anything. It reads as a stray word.; The caption 'Two Magnets' is misleading. The subject is one magnet cut into two halves.
+- scene 4: 4/10: The tiny blocks are too small to read. They show no N or S labels, so 'two poles each' can't be checked.; The pieces are arranged as a symmetrical grid. It doesn't show repeated cutting from large to small.; The caption box 'Still two poles each' is close to the lower row of pieces and crowds it.
+- scene 5: 3/10: The frame shows two glowing orbs joined by a line. It is abstract and not a magnet or a piece of one.; The 'N' on the left orb is washed out. The right orb has no visible 'S'.; The narration says a single pole has never been found, but the frame shows a pair. It doesn't show an attempt to isolate one pole.
+- scene 6: 3/10: The frame is nearly identical to beat 5. It has the same two glowing orbs with a washed-out N and no visible S.; The frame doesn't show a magnet piece with two poles. It is abstract.; The caption repeats the narration and there is no scene.
+- scene 7: 2/10: The narration describes a home experiment with a magnet dipped in pins. The frame shows the beat 4 grid of tiny blocks instead, and no pins appear.; The caption 'Still two poles each' doesn't match the call to try it at home or take the quiz.; There is no hand, no pins and no real setting. It is a floating-block diagram on a starry background.
+
+### Magnetic And Non-Magnetic Materials (Class 6, `6583f351`)
+- scene 1: 3/10: The title text 'What Does A Magnet Pick Up?' covers the magnet, which is the main subject.; The paper clip is a tiny speck and the spoon is missing. The pink block doesn't read as a plastic spoon.; The grid floor looks like a generic sci-fi set and doesn't match the later frames.
+- scene 2: 4/10: The 'iron nail' label is tiny, and the nail is a thin stick that is hard to see.; The 'Magnetic' text sits in the middle of the scene and floats over the arrows.; No steel object is shown, although the beat is about iron and steel.
+- scene 3: 3/10: The paper clip is a tiny disc and the steel nail is only a thin stick, so neither is recognisable.; Nothing is being picked up. The objects stay on the table while the narration says the magnet picks them up.; The frame is almost identical to beat 2, so it adds no new information.
+- scene 4: 3/10: The 'Not Magnetic' title overlaps the top of the magnet.; The objects are tiny and ambiguous: a box, a pink ball, a faint glass bead and a dark block. They don't clearly read as wood, plastic, glass and rubber.; There are no labels on the objects.
+- scene 5: 4/10: The copper coin and aluminium foil are tiny flat shapes on the table and hard to identify.; The iron nail floats in the air at the right edge, away from the magnet, instead of jumping to it.; The labels 'copper', 'aluminium' and 'iron' are very small.
+- scene 6: 3/10: The scene is a starry void with tiny icons and no table or magnet, so it looks unrelated to the earlier frames.; The 'attracted' and 'ignored' labels are tiny and the objects are small and unidentifiable.; The summary text is the main content, so this is a text-led frame.
+- scene 7: 2/10: The frame is a copy of beat 6 and shows nothing about the home test with coins, a spoon and a pencil.; It is a starry void with tiny icons and no real set.; No quiz prompt or call to action is visible.
+
+### How A Scientist Thinks (Class 6, `1a3c8f1a`)
+- scene 1: 4/10: The subject is a floating magnifying glass and a glowing orb on an empty gradient. It isn't a real scene, and nothing curious is being noticed.; The '?' mark is tiny and floats away from the magnifier.; The title 'How A Scientist Thinks' is dark text on a pale blue-grey background and has low contrast.
+- scene 2: 4/10: The hero is abstract colored blocks (a bar-chart staircase) with tiny labels, not a person observing something real.; The labels 'observe' and 'ask' are very small and hard to read.; The glowing orb overlaps the 'observe' block and has no clear meaning.
+- scene 3: 3/10: No fair experiment is shown. There are no plants, cups, ramps, or beakers with one variable changing.; The same abstract block staircase is reused with a glowing orb on the 'test' block.; The caption card 'Change only one thing' overlaps the bottoms of the blocks and cuts into the main subject.
+- scene 4: 3/10: The frame is almost identical to beat 3, so it adds no new visual for 'know exactly what caused the result'.; There is no cause-and-effect visual, such as two setups compared or one changed variable.; The caption card overlaps the bottoms of the blocks.
+- scene 5: 3/10: Nothing shows recording a result honestly, such as a notebook, pencil, data table, or a surprised face.; The same block staircase is reused, with the orb on the 'record' block.; The caption card 'Be honest, even if surprised' covers the lower blocks.
+- scene 6: 3/10: The four-step summary is only colored blocks with tiny labels, and there is no real scene or objects.; The orb sits on top of the 'record' label and hurts its legibility.; The caption card covers the bottom of the blocks.
+
+### Natural Resources: Nature's Free Gifts (Class 6, `b9ad4a79`)
+- scene 1: 3/10: The hero is a plain blue sphere. It has no continents, clouds or other details, so it doesn't read as Earth.; The scene is an empty gradient with no nature objects such as trees, water or sky. It isn't immersive.; The title text 'Nature's Free Gifts' is small and sits at the top edge of the panel.
+- scene 2: 4/10: The air, water, soil and sunlight are small abstract icons: dots, a pale circle, a brown mound and a yellow circle. They don't look like real things.; The labels are tiny and low-contrast.; The 'Free gifts from nature' tag sits at the top of the panel and crowds the icons.
+- scene 3: 5/10: The trees and mineral blocks are readable, but they sit on a thin green strip with nothing around them.; The 'metal ore' tag overlaps the mineral objects and is tiny.; The 'forests' and 'minerals' labels are tiny, and the green 'forests' label is low-contrast on the green ground.
+- scene 4: 3/10: A balance scale is a vague metaphor and doesn't show natural resources.; The 'Use wisely: some run out' card covers the base of the scale.; The heading 'Natural Resources' is small, and the scene has no resource objects.
+- scene 5: 3/10: Coal isn't shown at all, though the narration is about coal taking millions of years to form.; The scale image is identical to beat 4, so the frame adds nothing new.; The text card overlaps the scale base.
+- scene 6: 3/10: The 'reuse' and 'recycle' labels are cut off and hidden behind the text card.; The arrows are abstract and no real objects such as bottles, bins or paper are shown.; The text card collides with the labels.
+- scene 7: 3/10: The 'reuse' and 'recycle' labels are cut off behind the card.; The frame is almost identical to beat 6, with abstract arrows and no scene.; Nothing shows the 'list things you used today from nature' prompt or a quiz call to action.
+
+### The Seven Parts Of Food And Their Jobs (Class 6, `68dd6e88`)
+- scene 1: 4/10: The plate is small and sits in a large empty area, so the subject doesn't read well.; The food is blobs: a white lump, a green ball and a yellow lump. It doesn't read as dal, rice and vegetables.; The title 'What Is In Your Food?' is dark text on a pale background and sits in the corner with low contrast.
+- scene 2: 3/10: The 'grow and repair' tag overlaps and strikes through the red dot. It is also the wrong content for the carbohydrates and fats narration.; The plate is cropped at the bottom edge of the frame.; The legend text is tiny and hard to read.
+- scene 3: 3/10: The frame is almost identical to beat 2, so nothing changes for proteins.; The 'grow and repair' tag collides with the red dot.; The plate is cropped at the bottom.
+- scene 4: 3/10: The frame shows only three dots with tiny labels floating on an empty background.; There are no pictures of vitamins, minerals or fibre, such as fruit, vegetables or a gut.; The plate has disappeared, so the frame doesn't continue the reel's scene.
+- scene 5: 4/10: A pale blue sphere with yellow dots in an arc is abstract. It doesn't clearly show water, a glass, or a body.; The 'water' label sits very close to the sphere and the caption card.; The caption card says only 'Water carries nutrients' and leaves out waste removal.
+- scene 6: 4/10: The frame is a text list of seven dots with tiny labels. The hero is text only.; There is a lot of empty space, and the list is small and hard to read.; The plate and food from earlier beats are missing.
+- scene 7: 3/10: The frame is identical to beat 6. It shows nothing about the home activity, such as a food packet or its label.; The hero is text and dots only, with tiny labels.; The quiz call to action isn't shown.
+
+### Shoots Grow To Light, Roots Grow Down (Class 6, `2a08b424`)
+- scene 1: 3/10: The 'Up And Down' title text is dark blue on brown soil. It is barely legible and covers the root and soil, which are the main subject.; The plant stands upright in the soil. It doesn't show a plant on its side with the shoot bending up and the root bending down, so the picture contradicts the narration.; The root is almost invisible and the plant is small in the frame.
+- scene 2: 3/10: The frame is almost identical to beat 1 without the text. It shows nothing about how a plant knows which way to grow, such as gravity or light cues.; The plant is upright, not on its side as the 'meant to show' line requires.; There are no labels, arrows or other visual cues, so the frame is static and doesn't illustrate the question.
+- scene 3: 4/10: The 'shoot' label sits on the grass and soil line and covers the stem base. The 'towards light' text is tiny and low contrast.; The shoot is not visibly bent toward the sun. A yellow arrow floats near the leaves instead, and the stem stays mostly vertical.; The narration mentions a window sill, but no window is shown. The sun floats in empty sky.
+- scene 4: 4/10: The soil block is cropped or stretched across the full width, and no plant shoot is visible, so the scene looks unlike the earlier frames.; The root is drawn as a thin pale line, and the 'root' tag sits on top of it.; The red 'gravity pulls down' arrow and the dark shadow shape are confusing. The arrow overlaps the soil, and the shadow looks like a stray blob.
+- scene 5: 4/10: The 'Light above, water below' card overlaps the faint 'light above' text behind it, which makes a text collision.; The 'water below' label is dark blue on brown soil and barely legible.; The sun is partly hidden behind the card, and the card is cut off at the left edge.
+- scene 6: 3/10: The frame doesn't match the narration. It shows no window, no potted plant and no sign of a home experiment or quiz prompt.; The 'Light above, water below' card duplicates beat 5, and the faint 'light above' text collides with it.; The 'water below' text on the soil is illegible, and the sun is partly covered by the card.
+
+### Soluble, Insoluble, Floating And Sinking (Class 6, `23eb1e8e`)
+- scene 1: 3/10: The four glasses are identical and empty of content. There is no sugar, sand, wood or nail, so the frame doesn't show the beat's subject.; The glasses are small and sit in a lot of empty dark space.; The setting is a starry void with no real place, such as a table or kitchen.
+- scene 2: 3/10: The glass holds only plain blue water. There is no visible sugar and no dissolving action such as cubes, granules or a stirring spoon.; The glass is plain and there is no scene around it. The background is a starry void.; The 'Soluble' text is the hero element, but it shows nothing happening.
+- scene 3: 4/10: The sand is a tiny blurry glow at the bottom of the glass. It doesn't read as sand settling.; The 'sand settles' tag overlaps the glass and the sand. Its text is tiny and has a strikethrough-like line through it.; The setting is a starry void, not a real place.
+- scene 4: 4/10: The wooden block is a tiny pale rectangle and the nail is a thin white line. Neither reads as wood or an iron nail.; The wood sits inside the top of the glass instead of clearly floating on the water. The nail is barely visible.; The 'Wood floats, iron sinks' caption box overlaps the bottom of the glasses.
+- scene 5: 4/10: The frame is a diagram of two labeled glasses, not an immersive scene.; The caption box overlaps the bottom of both glasses.; The soluble glass is empty and shows no sugar. The insoluble glass shows white sparkles floating, not clearly sand.
+- scene 6: 3/10: The frame is nearly identical to beat 5 and doesn't show the 'try this at home' activity: no sugar, sand, salt or spoon.; The caption box overlaps the glasses.; There is no call to action or quiz visual.
+
+### How Coal And Petroleum Form (Class 6, `80e0ae53`)
+- scene 1: 4/10: The drum is a plain brown cylinder with no fuel-drum markings, so it doesn't read as a petrol drum.; The 'millions of years old' label overlaps the drum body and is orange on brown, so it is hard to read.; The 'A Million-Year Recipe' heading and the '?' float on an empty pale background. The scene has no setting such as a road, garage or car.
+- scene 2: 4/10: The scene is an abstract stack of slabs. There are no recognisable forests or sea creatures, only a tiny green triangle and a blue blob.; The 'ancient forest' label is tiny, has strike-through-like styling, and points at a small brown stub.; The 'buried' label is small and floats in empty space.
+- scene 3: 4/10: The 'Millions of years' card covers the coal, petroleum and gas labels at the bottom of the layers, which are now unreadable.; The coal, petroleum and gas are shown as black, yellow and grey blobs. They are not recognisable and the change over time is not visible.; The 'heat + pressure' text is small and overlaps the arrows.
+- scene 4: 3/10: The 'oil rig' is a metal cone on a slab. It doesn't look like a rig, and the 'oil rig' label has strike-through styling and sits on top of the cone.; The coal is a small pile of black blobs. There are no people drilling or digging, although the brief says people do this.; The orange bar tilts oddly and its meaning is unclear.
+- scene 5: 3/10: The frame is almost identical to beat 4, with the same cone, slab and coal and a slightly different tilt, so it adds no new visual.; The 'oil rig' label has strike-through styling and covers the cone.; There are no people, and nothing shows that the fuels take millions of years to form.
+- scene 6: 3/10: The frame reuses the beat 3 heat-and-pressure scene, which doesn't match the 'ask your family, use less fuel' call to action.; The 'Millions of years' card again covers the labels below the layers.; There is no family, car or home scene, and no quiz cue.
+
+### Find The Pole Star With The Big Dipper (Class 6, `8d874ed1`)
+- scene 1: 3/10: No travellers, landscape or horizon. It's only a starfield with a glowing blob, so the 'travellers looking at the night sky' idea isn't shown.; The 'Finding North By Night' title overlaps the Pole Star glow and a small hidden label.; The 'BEYOND EARTH' header and title take up the top of the frame, and the subject is small and sits low.
+- scene 2: 4/10: The Big Dipper is drawn as loose blobs. The bowl and handle are not clearly joined, so it doesn't read as a spoon with seven stars.; Some stars look misplaced or duplicated, and the line connections are faint.; There is no ground, no observer and no scene. It's abstract dots on black.
+- scene 3: 4/10: The 'Pole Star' label is crowded against the star and its glow, and it is tiny.; The 'pointer' label sits on top of a star and hides it.; The pointer stars are not clearly marked, and the line to the Pole Star rises from a single star. It doesn't show two stars pointing.
+- scene 4: 4/10: The 'pointer' label covers a star.; The 'about 5 gaps' label is small, and the gap units are not marked, so the 5x distance can't be seen.; The Pole Star has no label here, which breaks continuity with beat 3.
+- scene 5: 4/10: The 'The Still Star' title collides with the concentric rings and the Pole Star.; The 'stays put' label is tiny and overlaps the star and ring lines.; The Big Dipper has changed orientation and position with no explanation, which breaks continuity.
+- scene 6: 4/10: The circling motion is only implied by static rings. There are no trails or arrows showing stars moving around the Pole Star.; The 'stays put' label is tiny and overlaps the star and rings.; The rings are cropped or cluttered at the top by the header.
+- scene 7: 3/10: The 'Star pattern = constellation' banner covers the bottom of the Big Dipper and cuts off the stars.; The Big Dipper is cropped at the bottom edge, and part of the handle is hidden.; The constellation is not outlined or highlighted as a whole, and the text bar is the main focus.
+- scene 8: 3/10: The banner covers and crops the Big Dipper again.; There is no 'try at home' visual, such as a person with an adult looking up at the sky.; There is no quiz prompt or call to action.
+
+### Getting Salt From Sea Water By Evaporation (Class 6, `39ac1660`)
+- scene 1: 4/10: The title 'Salt From The Sea' overlaps the sun and sits awkwardly at the top of the scene.; The pan is a plain disc floating in a blurry void, with no sea, beach or salt-pan setting.; The sun is cropped at the left edge and looks like a faint blob.
+- scene 2: 4/10: Nothing shows that salt is dissolved in the water. The water looks like plain blue and no salt particles or labels are shown.; The scene is the same as beat 1 and adds nothing for the filter and dissolving idea.; The pan floats in an empty blurry background with no real setting.
+- scene 3: 4/10: The 'Sun evaporates the water' card overlaps the pan and covers its rim.; The vapour dots are random white specks and don't read as vapour.; The 'water leaves as vapour' label is tiny and low-contrast.
+- scene 4: 4/10: The card covers the pan's lower part.; The vapour is only scattered dots with no rising motion or wisps, and the label is tiny.; The frame is nearly identical to beat 3, so there is no visible progress such as the water level dropping.
+- scene 5: 3/10: The 'salt crystals' tag overlaps the 'salt stays' text.; The pan is empty, with no white crystals visible, although the narration says crystals are left behind.; The pan is now dark and empty with no water or residue. The blue water has vanished with no transition.
+- scene 6: 3/10: The pan is empty and larger, so it looks inconsistent with earlier frames.; There are no crystals and no sea or salt-works scene to show 'salt made near the sea'.; The tag still collides with the 'salt stays' text.
+- scene 7: 3/10: The tag overlaps the 'salt stays' text.; The crystals are a thin row of tiny cubes on the pan's rim, too small to read.; There is no sign of the take-home idea (a plate in the sun) or a quiz prompt.
+
+### Heat And Temperature Are Different (Class 6, `d4e565ed`)
+- scene 1: 4/10: The scene is a tiny cup and tub floating on a starry black background. It isn't a real set like a bathroom or kitchen.; The objects are small and sit in the middle of a lot of empty space. The subject should be much larger.; The cup is a pink cylinder and the tub is a pale box. Neither reads clearly as tea or a bathtub, and there is no steam, water or faucet.
+- scene 2: 3/10: The frame is almost identical to beat 1 and adds nothing for the line 'the bathtub does'.; There is no visual contrast between temperature and heat energy. Nothing shows that the tub holds more.; The setting is abstract, with stars on black and no real scene.
+- scene 3: 4/10: The frame doesn't show heat moving from a hotter object to a colder one, which is what the narration describes.; The 'a little' label is vague.; The 'more heat energy' tag is tiny and its leader line touches the tub.
+- scene 4: 4/10: The frame is nearly identical to beat 3 and shows no new information.; The tub and cup are small and the labels are tiny.; The tub doesn't read as a bathtub because it has no water, faucet or particles.
+- scene 5: 4/10: The hot and cold objects are plain cubes, not the cup and tub from earlier beats, so the reel's objects don't carry through.; The flow is only a thin dotted line.; The 'Heat flows hot to cold' box sits right against the cubes, almost touching them.
+- scene 6: 3/10: The hero is text and an arrow floating on a starry void, which makes it a text-only frame.; The text is small.; The 'Not the same thing' box is redundant and sits right under the arrow.
+- scene 7: 3/10: The frame is identical to beat 6. It shows no cup or bucket of equally warm water for the 'try this at home' prompt.; It has no quiz or call-to-action visual.; The hero is text on a starry void.
+
+### Evaporation: Why Wet Clothes Dry (Class 6, `088a9bd3`)
+- scene 1: 4/10: The title 'Where Does The Water Go?' overlaps the rising vapour particles at the top of the frame.; The clothes are plain blue and orange rectangles on a line. They don't read as wet clothes, and there are no clothes pegs or visible water.; The background is a dark starry void. It isn't a real outdoor scene with a sun and wind.
+- scene 2: 4/10: The clothes are still abstract rectangles. Nothing shows water turning into vapour at the surface.; There is no label for 'evaporation' or 'vapour'.; The dark starry void isn't a real place.
+- scene 3: 4/10: The giant 'WIND' title is the hero and competes with the scene. It also overlaps the heat column and the particles.; The tiny labels 'heat', 'wind' and 'wide surface' are almost illegible, and 'wind' is covered by particles.; The scene is abstract: particle columns on pedestals over a neon grid. It has no clothes and no real setting.
+- scene 4: 4/10: The scene is abstract particle columns on discs, with no real objects.; The 'wide surface' label is missing, and the 'wind' and 'heat' labels are tiny and unreadable.; The wide disc is cropped at the right edge.
+- scene 5: 3/10: The 'cooler' label is cut off and hidden behind the caption box.; 'heat leaves' overlaps the particles and is hard to read.; The pink arrows crossing the block are confusing and don't clearly show heat leaving.
+- scene 6: 3/10: The frame is just a sun, an arrow and a disc with tiny labels. It is an icon row, not an immersive scene.; The labels 'warmer', 'windier' and 'wider' are tiny and low contrast.; The disc is dark and cropped at the right edge.
+- scene 7: 3/10: The frame is identical to beat 6. It doesn't show the two cloths in shade and sun from the 'try this at home' narration.; There is no quiz prompt or call to action.; The frame is an icon row on a starry void with tiny labels, not a real scene.
+
+### Measuring A Curved Line With A Thread (Class 6, `6e08f2de`)
+- scene 1: 4/10: The scene is abstract: a wavy line and a ruler on a starry black background. It shows no map and no winding road.; The 'Measuring A Curve' subtitle touches the top of the curve.; The curve is a sine wave, not a road.
+- scene 2: 3/10: There is no thread end placed at the start of the curve.; A floating '?' sits in the stars and is irrelevant to the narration.; The picture is nearly identical to frame 1.
+- scene 3: 4/10: The 'thread follows the bends' label covers the ruler and its tick marks.; A stray vertical line and dot sit on the ruler and look unexplained.; The thread is not clearly laid along the curve, and no end mark is visible on it.
+- scene 4: 4/10: The curve has disappeared, so the thread's change from curve to straight is not shown.; The thread is a thin red line floating above the ruler, not aligned with it, and its zero end is not clear.; A stray '0' sits in empty space.
+- scene 5: 3/10: The 'read here' tag is at about 7 on the ruler, but the thread runs the full length to about 14, so it is inconsistent.; The glowing 'length' arrow points at empty space and is not aligned with the thread end.; No number is read out.
+- scene 6: 4/10: The curve and the straight thread are shown together, but the thread is a thin line that is barely visible.; The thread is the same length as the ruler, but the curve looks shorter, which is factually inconsistent.; The text card is the hero of the frame.
+- scene 7: 3/10: This frame is identical to frame 6, with no call to action and no quiz prompt.; It does not show the 'try at home' activity or a real thread.; The scene is abstract, with a text card and a starry background.
+
+### How To Read A Thermometer Correctly (Class 6, `42babef4`)
+- scene 1: 4/10: The thermometer is stuck in a beaker that looks like a pot. The thermometer top is cropped and its shape is odd.; The background is a plain starry void, not a real lab or table setting.; The 'Three Rules' label sits on top of the thermometer's top and looks cluttered.
+- scene 2: 4/10: The 'bulb in liquid' label overlaps the beaker and the thermometer, and its text looks struck through.; The bulb is hard to see inside the opaque liquid, so the viewer can't check that it is off the bottom and sides.; The 'gap: good' label and the green arrow are vague and floating.
+- scene 3: 4/10: The eye is drawn as two glowing white circles, which doesn't read as an eye.; The 'correct' label sits on the sight line and is struck through by it.; The title is missing, so the frame doesn't match the rest of the reel.
+- scene 4: 4/10: The scale strip is a plain ruler with no mercury or thermometer body, so it doesn't look like a thermometer.; The labels '10 parts' and '1 degree' float with no arrows to the marks they describe.; The scale has no numbers, and the gap between marks isn't highlighted.
+- scene 5: 4/10: The frame is almost the same as beat 4, with no new visual for 'one degree split into ten parts'.; The strip isn't zoomed in on one degree and doesn't show the ten parts or highlight 0.1.; The labels float away from the marks.
+- scene 6: 3/10: The frame is a bare thermometer with three small floating words, so it has no scene.; The labels 'upright', 'eye level' and 'small division' point at nothing and are tiny.; The text box repeats the labels.
+- scene 7: 3/10: The frame is identical to beat 6 and shows nothing about the at-home task or the quiz.; There is no adult, no hands and no home setting, and there is no call to action for the quiz.; The labels are tiny and float with no meaning.
+
+### The Iodine Test For Starch (Class 6, `56d2c899`)
+- scene 1: 4/10: The title 'The Iodine Test' overlaps the dropper and its 'iodine' tag, and the tag is tiny and clipped.; The dropper is only a thin line and doesn't read as a dropper.; The narration promises two foods, but only one plate with a pale disc is clearly shown. The second plate is empty and cut off at the edge.
+- scene 2: 4/10: The potato spot is not clearly blue-black. There is only a thin brown arc, so the key colour change is missing.; The 'potato' label sits on top of the potato.; The dropper is tiny and sits far above the potato, behind the title.
+- scene 3: 3/10: The scene is abstract: orange balls on a line don't read as a chain of sugar units.; The 'energy' label is cut off and overlapped by the caption card.; The 'starch' label is tiny.
+- scene 4: 4/10: The 'sugar' label overlaps the sugar and the brown spot.; The sugar cubes are tiny and cluttered.; The brown spot looks like an orange blob rather than iodine on sugar.
+- scene 5: 4/10: The potato and sugar plates are small and far apart, with much empty space.; The potato still shows no blue-black result, so the comparison doesn't show the key contrast.; The 'Blue-black = starch' card is wide and plain, and it crowds the plates.
+- scene 6: 3/10: The frame is identical to beat 5, so nothing shows the at-home activity or an adult.; It has no quiz or call-to-action visual.; The 'Blue-black = starch' card repeats.
+
+### Clinical And Laboratory Thermometers (Class 6, `b5d46882`)
+- scene 1: 4/10: The scene is a glowing thermometer floating on a starry void. It isn't a real place such as a clinic or a mouth.; The title card 'A Thermometer That Remembers' sits very close to the top of the thermometer.; The red glow blob behind the thermometer looks decorative and isn't explained.
+- scene 2: 4/10: The giant 'KINK' text is the hero and crowds the thermometer top.; The kink is only a faint yellow glow band. There is no close-up or zoom showing the glass constriction.; The background is a starry void with no real setting.
+- scene 3: 4/10: The 'mercury rises' tag sits on top of the tube and covers the mercury column and scale.; The thermometer is small, with a lot of empty space around it.; No visible warming source such as a mouth or hand explains why the mercury rises.
+- scene 4: 4/10: The 'clinical' and 'laboratory' labels collide with the 'The Kink Holds It' title and are tiny.; The 'kink' tag covers the tube.; The two thermometers are small and look nearly identical.
+- scene 5: 4/10: The labels are tiny.; The 'kink' tag overlaps the tube.; The laboratory mercury is simply low, and no motion or drop is shown.
+- scene 6: 3/10: The 'Shake it before use' card covers the scale range labels ('35 to 42' and '10 to 110'), which are cut off.; Nothing shows shaking. There is no hand and no motion.; The mercury in the clinical thermometer isn't visible.
+- scene 7: 3/10: The 'Shake it before use' card is still showing and covers the range labels, which are partly hidden and illegible.; The '35 to 42' scale is not highlighted or readable.; The frame is nearly identical to beat 6, and the text doesn't match the narration.
+- scene 8: 3/10: The 'Shake it before use' card is stale and still covers the '-10 to 110' labels.; The laboratory thermometer's range isn't highlighted or readable.; The frame is the same as beats 6 and 7, with no visual change.
+- scene 9: 4/10: The '37 °C' card sits at the top of the thermometer and nearly touches it.; The thermometer's mercury doesn't visibly sit at 37 on the scale, and the scale has no numbers.; There is no adult, home or quiz visual to match the call to action.
+
+### Leaf Venation And Root Types (Class 6, `59c3f01e`)
+- scene 1: 5/10: The scene is two flat green leaf shapes on a plain pale background. It isn't an immersive set.; The 'Leaf Veins Are A Clue' heading is a text-heavy overlay and partly redundant with the big title.; The 'grass' and 'rose' labels are tiny.
+- scene 2: 5/10: The frame is identical to beat 1 except that the heading is missing. It shows no new information.; The narration mentions maize, but no maize is shown.; The leaves are flat vector ovals, not real grass or rose leaves.
+- scene 3: 3/10: The 'grass leaf' tag sits on top of the leaf and covers its veins.; The 'parallel veins' label is tiny and floats unattached.; The 'fibrous roots' label on the soil block is brown on brown and unreadable.
+- scene 4: 3/10: The 'rose leaf' tag covers the leaf's center and veins.; The 'net veins' label is tiny and floats unattached.; The tap root label on the soil is illegible, brown on brown.
+- scene 5: 3/10: The banner is shifted to the left and nearly touches the title.; The 'rose leaf' tag covers the leaf veins.; The 'tap root' label on the soil is illegible.
+- scene 6: 4/10: The two leaves have arrows pointing to nothing. No roots are shown below them.; The banner 'Leaf clue, root answer' is generic and has a faint, ghosted text blur behind it.; The scene is abstract and doesn't show the roots that the narration says can be guessed.
+- scene 7: 4/10: The frame is identical to beat 6. It doesn't show 'parallel goes with fibrous' or 'net goes with tap root'.; The arrows lead nowhere, and there are no root illustrations.; The banner text is generic.
+- scene 8: 3/10: The frame is identical to beats 6 and 7. It has no 'try this at home' or quiz prompt.; It shows no real-world grass or rose leaf for the viewer to look at.; The arrows point to nothing.
+
+### Stars, Planets And Moons (Class 6, `a148e986`)
+- scene 1: 3/10: The hero is a blank glowing white orb. It doesn't read as the Moon: there are no craters or surface detail and no night landscape.; The title 'Who Makes The Light?' collides with the ghosted 'who made this light?' text, so both are illegible.; The scene is abstract. It has no sky, horizon or setting, only a glow and dots.
+- scene 2: 3/10: The same blank white orb is used again, so it doesn't show the Moon and nothing in it differs from beat 1.; The faded 'who made this light?' text is cropped at the top edge of the panel and is barely readable.; Nothing illustrates 'some objects make light, some borrow it'. A light emitter and a reflector should be shown.
+- scene 3: 5/10: The star is a glowing sphere with arrows, which is a diagram and not a scene.; The 'star' tag sits on top of the star and covers part of it.; The tag text is tiny and low-contrast.
+- scene 4: 5/10: The 'planet' and 'moon' labels are tiny, and the 'moon' tag is clipped at the right edge.; The planet is very small, and the 'planet' tag overlaps it.; The 'reflect sunlight' label is low-contrast and small.
+- scene 5: 4/10: The Moon is cropped or tiny at the right edge, and its lit half and dark half are barely visible.; The Earth is missing, so 'Earth's natural satellite' isn't shown.; The 'lit half' and 'dark half' labels are tiny and low-contrast, and 'dark half' sits at the panel edge.
+- scene 6: 4/10: The tiny 'makes light' and 'reflects light' labels are faint and blend into the background stars.; The bar text 'Make light, or reflect it' doesn't match the narration.; The Sun and Moon are plain glowing spheres with no real setting, and there is no Earth.
+- scene 7: 3/10: It's identical to beat 6 and doesn't show the narrated torch-and-ball experiment in a dark room.; The home activity isn't shown at all, and there is no quiz or call to action.; The faint labels and the text bar are the same as in beat 6.
+
+### Balanced Diet And Healthy Eating Habits (Class 6, `8e92a9a7`)
+- scene 1: 5/10: The rice and fruit plates are tiny and sit in a lot of empty space.; The 'A Balanced Plate' title contradicts the 'only rice / only fruit' idea.; The rice is a plain white blob that doesn't read as rice.
+- scene 2: 4/10: The 'protein' tag collides with and covers the 'fruit, vitamins' label.; The plate is small, and the food is abstract blobs that don't clearly show grains, pulses, vegetables and fruit.; The labels are tiny and float far from the items they name.
+- scene 3: 4/10: The narration is about fruits and vegetables, but the frame shows the same abstract plate with no fruit visible.; The 'protein' tag overlaps the plate and food.; The labels are tiny and barely legible.
+- scene 4: 3/10: Two plain bars (blue and orange) are abstract and don't show age, activity or health.; There is no person, child or food, so it's not an immersive scene.; The 'energy needed' label is small, and the bars are unlabeled.
+- scene 5: 3/10: There is no sportsperson or resting person, only two abstract bars.; The caption card covers the bottom of the bars.; The frame is nearly identical to beat 4, so nothing changes visually.
+- scene 6: 4/10: The plate has no clearly fresh food, and nothing shows salt, sugar, oily snacks or waste.; The floating labels 'fresh, clean', 'less salt, sugar' and 'no waste' are tiny and far from the plate.; The scene is text-driven over an empty blurred background.
+- scene 7: 4/10: The 'protein' tag overlaps another label, which is cut off to 'ns'.; The plate is small and the food abstract.; There is no visual for 'draw your own plate' or the quiz.
+
+### Reading A Scale Without Parallax Error (Class 6, `b9d9acf9`)
+- scene 1: 4/10: The scene is a glowing pencil and ruler on a starry black void. It is not a real place or set.; The pencil is a glowing yellow bar that barely reads as a pencil.; The '13' and '12' labels float in space and are not tied to any viewpoint. No eye or side view shows why the readings differ.
+- scene 2: 4/10: The frame is almost identical to beat 1 and shows nothing new for 'place the zero mark at the end'.; The floating 13 and 12 labels are unexplained and have no eyes or viewpoints.; There is no highlight on the ruler's zero mark.
+- scene 3: 5/10: The 'start at 0' arrow points at empty space left of the pencil, not at the ruler's zero mark.; The 'pencil' tag is a floating label and its leader line touches the pencil only weakly.; The pencil end and the zero mark are not clearly aligned.
+- scene 4: 4/10: The eyes are shown as glowing orbs, not recognisable eyes or a person.; The red and green sight lines are unlabeled, so it is unclear which view is right or wrong.; The '12' and '13' ruler labels overlap and are garbled.
+- scene 5: 4/10: The 'parallax error' tag overlaps and collides with the eye orb, and its text looks struck through.; The overlapping '12' and '13?' labels at the ruler are cluttered and illegible.; The red line lands near the pencil tip, but the apparent-mark shift is not shown clearly.
+- scene 6: 4/10: The green glow blob is decorative and hides the pencil tip.; The '12 cm' label collides with the ruler's '13' tick label.; The caption box 'Eye straight above the mark' sits very close to the ruler and nearly touches it.
+- scene 7: 3/10: The hero is mostly text: floating 'start at zero' and 'eye straight above' labels plus a caption box.; The scene is the same as earlier frames, with no new visual.; The caption box repeats the floating labels.
+- scene 8: 3/10: The frame is identical to beat 7. There is no 'try this at home' or quiz prompt.; The hero is text labels on a starry void.; The caption box duplicates the floating labels.
+
+### Life Cycle Of A Frog (Class 6, `0d3cda73`)
+- scene 1: 4/10: The egg mass is a flat grid of identical white spheres. It doesn't look like a frog egg mass in a pond, and it floats in the air above the water slab instead of sitting in it.; The 'From Egg To Frog' title is low-contrast on the pale background and sits close to the egg mass.; The scene is sparse and abstract. It has no pond plants, no jelly around the eggs and no pond setting.
+- scene 2: 4/10: It is almost identical to frame 1, so it adds no new information about the change taking many weeks.; The eggs hover above the water instead of sitting in it, and they look like a grid of balls.; There is no sense of time passing, such as a timeline or a changing egg.
+- scene 3: 4/10: There is only one tiny egg, and the hatching is not shown. The tadpole is a crude green blob with a cone tail.; The tadpole floats in the air above the water instead of swimming in it.; The 'tail' tag and the 'tadpole: gills and tail' caption are tiny, and the tag's leader line overlaps the tail. The caption is hard to read.
+- scene 4: 4/10: The tadpole is a blob with two black sticks for legs. It doesn't look like a tadpole growing legs, and the tail is a small cone.; There are no front legs, even though the narration mentions them.; The tadpole floats well above the water.
+- scene 5: 5/10: The frog is a simple green blob on a lily pad. It has stick legs and is only roughly frog-like.; The 'frog' tag overlaps the frog's body.; The 'lungs, four legs, no tail' caption is tiny.
+- scene 6: 3/10: It is identical to frame 5. It shows no egg laying, and it doesn't show the four stages the narration lists.; The 'frog' tag still covers the frog's body.; The caption 'lungs, four legs, no tail' doesn't match the narration about laying eggs and the life cycle.
+- scene 7: 4/10: The 'frog' label at the right has no frog under it, so the final stage is missing.; The row of four stages is tiny and floats high above the pond.; The 'egg', 'tadpole', 'growing' and 'frog' labels are very small and hard to read.
+
+### How A Compass Finds North (Class 6, `ff215226`)
+- scene 1: 4/10: The title text 'How A Compass Finds North' overlaps the top of the compass and the N label.; The 'N' label is hidden behind the title, so the compass reads as unlabeled at the top.; The scene is a floating compass on a starry void, not a real place or set.
+- scene 2: 3/10: The bar magnet is tiny and its 'free to turn' tag covers part of it.; The thread hangs but the magnet looks flat and unclear, with no hand or stand holding it.; A large glowing yellow arrow sits below the magnet and is unexplained and distracting.
+- scene 3: 3/10: The frame is almost identical to beat 2, so nothing shows the magnet settling north-south.; The 'free to turn' tag covers the magnet.; The glowing arrow is unexplained, and there are no N/S direction cues.
+- scene 4: 5/10: The 'north end' tag sits on top of the needle and its pivot.; The N, E, W and S labels are tilted and uneven, and the E label is clipped by the compass ring.; There is no visible pin, so 'balanced on a pin' is not shown.
+- scene 5: 5/10: The 'north end' tag covers the needle pivot.; The compass labels are rotated oddly and E is clipped.; The frame is nearly identical to beat 4, with no visible change.
+- scene 6: 4/10: Earth is a plain blue ball with a line through it, so it isn't recognizable as Earth and has no continents.; The 'Earth is a giant magnet' caption overlaps the bottom of the globe.; There are no visible field lines and no needle lining up with the field, so the key idea is missing.
+- scene 7: 5/10: The caption bar crowds the bottom of the compass ring.; The frame repeats the compass graphic with no new visual idea.; The scene is a floating compass on a starry void, and the caption is mostly text.
+- scene 8: 4/10: The frame is identical to beat 7 and shows no hang-at-home activity such as a thread and bar magnet.; There is no call to action for the quiz.; The caption crowds the compass.
+
+### The Fair Test (Class 6, `6c96d621`)
+- scene 1: 5/10: The scene is a plain, empty gradient background with two small plants and no real setting such as a window sill or room.; The plants are small and sit in the middle with a lot of empty space around them.; The 'The Fair Test' title is small and floats away from the plants.
+- scene 2: 5/10: The frame is nearly identical to frame 1 and has no new visual information.; The background is empty and the plants are small.; No label or cue shows that the two plants are identical.
+- scene 3: 4/10: The 'same soil/water/pot' labels float over and crowd the plants, and 'same pot' touches the left plant's leaves.; The 'Keep everything else equal' card covers the pots, so the main subject is cropped.; The labels are tiny.
+- scene 4: 3/10: The 'dark cupboard' label is cut off at the right edge and has a strikethrough line running through it.; The plant is placed in front of the cupboard instead of inside it, so it does not look like it is in the dark.; There is no window or sill, just a faint sun blob in the corner.
+- scene 5: 5/10: The 'The difference is because of light' card covers the bottoms of the pots.; The tall and short plants are the right idea, but the labels are tiny.; There is no sun or dark cue to show the cause.
+- scene 6: 3/10: The frame repeats the beat 3 visual and does not match the narration about trying it at home with seeds or the quiz.; The labels crowd the plants and the card covers the pots.; There is no call to action, seeds or quiz cue.
+
+### Condensation On A Cold Glass (Class 6, `05387c47`)
+- scene 1: 5/10: The glass is small and sits on an empty dark, starry background, so it doesn't read as a real place or set.; The glowing dots on the glass look like lights, not condensation droplets, so it doesn't look like a sweating glass.; The 'Why The Glass Sweats' text is large and competes with the glass.
+- scene 2: 5/10: The vapour is shown as glowing dot clusters that look like stars, not invisible vapour in a room.; The 'invisible vapour' label sits on top of the glass body and covers the main subject.; The 'vapour in air' label is small and low-contrast.
+- scene 3: 4/10: Vapour is shown as one small dot cluster at the far left, far from the glass, so it doesn't show vapour touching and cooling on the glass.; Nothing shows the vapour turning into drops, because the glass looks the same as in the other frames.; The text box 'Vapour cools into drops' floats at the top, away from the action, and repeats the narration.
+- scene 4: 4/10: The 'liquid drop' label sits on the glass and hides the main subject.; The drops are only glowing dots, with no visible growing or running down the glass.; The 'condensation' text is small, and the frame doesn't show vapour turning into liquid.
+- scene 5: 4/10: The frame is nearly identical to beat 4, so it adds no new visual information.; The 'liquid drop' label covers the glass, and its leader line is tiny.; The vapour is gone, so the frame doesn't show vapour cooling and condensing as the narration describes.
+- scene 6: 3/10: It doesn't show a home or table setting for the 'try this at home' narration, only the same abstract glass on a slab.; The 'liquid drop' label covers the glass.; There is no quiz or call-to-action visual, and the frame repeats beats 4 and 5.
+
+### Renewable And Non-Renewable Resources (Class 6, `bb922283`)
+- scene 1: 5/10: The wind turbine is thin and its blades look broken or disjointed.; The coal lump and the brown log are tiny and unlabeled. There is no petrol or fuel object, so the coal-and-petrol contrast is weak.; The 'Will It Run Out?' text is dark and overlaps the sky, and it has low contrast.
+- scene 2: 5/10: The scene is nearly identical to frame 1 and adds nothing for 'can they run out'.; There are no labels showing which objects are renewable and which are not.; The turbine is spindly and its blades are misaligned.
+- scene 3: 5/10: The 'plant new trees' tag overlaps the tree trunk and the turbine base.; Labels are tiny and hard to read.; The 'renewable' label floats with no clear link to an object.
+- scene 4: 3/10: The scene changed to a blank background with no ground and no millions-of-years visual such as strata or a timeline.; The grey box with a 'running out' tag is an unclear object. It might be meant as a fuel pump, but it doesn't read as one.; The 'running out' tag is struck through and collides with the box.
+- scene 5: 4/10: The solar panel is a tiny dark smear that overlaps the Sun. It doesn't look like a panel on a roof or in a field.; The bicycle is just two black rings with no frame.; There is no wind turbine, no walking and no ride sharing, although all are in the narration.
+- scene 6: 3/10: The frame has only a sun and a black blob floating on an empty sky. The ground, turbine and tree are gone.; 'replaced' and 'runs out' are tiny text labels, and the visual doesn't show the idea of replacing or running out.; There is no list or 'try at home' visual.
+
+### North Meets South: Attraction and Repulsion (Class 6, `cf8393b5`)
+- scene 1: 4/10: The frame shows two pairs of magnets, but the narration asks about one invisible force and the beat should show a single bar magnet with N and S poles.; The title 'Every Magnet Has Two Poles' is about beat 2, not beat 1. It also wraps to two lines and sits right against the magnets.; The setting is an abstract neon grid with stars, not a real place.
+- scene 2: 4/10: There are still two pairs of small magnets, not one large bar magnet with clearly labelled north and south poles.; The big 'POLES' text is the hero and sits over the grid floor. The frame is text-heavy.; The 'N' and 'S' letters are tiny and the poles are not labelled 'north' and 'south'.
+- scene 3: 5/10: The magnets N-S and N-S are drawn touching as one row of blocks. They don't show two magnets snapping together from a distance, so the attraction is unclear.; The arrows are tiny and sit far above the magnets, away from the poles they refer to.; The magnets are small relative to the frame and there is a lot of empty space.
+- scene 4: 5/10: The magnets are pushed to the far edges, so the repulsion reads as weak. The red glow and arrows float above them.; The arrows are small and pale, and they don't touch the magnets.; The magnets are small, and the facing N-N poles are not emphasised.
+- scene 5: 3/10: The layout is cluttered with four objects scattered around. Which ones repel and which attract is unclear.; The grey iron bar is dull and unlabelled, so it is hard to tell that it is iron.; The labels 'pushes apart = both magnets' and 'only pulls = could be iron' are tiny, low-contrast and placed ambiguously.
+- scene 6: 4/10: The 'unlike: attract' and 'like: repel' labels are tiny and low-contrast.; The glowing white blob in the middle of the top row hides the magnet poles, which makes the attraction pair unclear.; The caption box 'Like repel, unlike attract' duplicates the labels and is small.
+
+### Ice, Water And Steam: Three States Of Water (Class 6, `6404aeca`)
+- scene 1: 5/10: The three boxes are tiny and sit in a mostly empty dark frame. Enlarge them and fill the space.; The labels 'ice', 'water' and 'steam' are very small and hard to read.; The title 'One Substance, Three Forms' wraps awkwardly, with 'Forms' alone on the second line.
+- scene 2: 5/10: The 'packed tight' tag sits on top of the ice particles and hides some of them.; The tag text is tiny and has a strikethrough-like line through it, so it is hard to read.; The subject is an abstract glowing square with dots, not recognizable ice. Show an ice cube or a crystal lattice.
+- scene 3: 4/10: The 'slides past' tag covers some of the particles in the box.; The tag text is tiny and has a line running through it.; The particles are clumped in the lower half of the box. The box doesn't look like liquid, with no water surface or container shape.
+- scene 4: 4/10: The 'far apart' tag overlaps a particle and is hard to read.; The particles are small and sparse. Nothing shows that they are fast, such as motion trails.; The box doesn't look like steam, with no vapor or cloud.
+- scene 5: 5/10: The diagram is small, with a lot of empty black space above and below it.; The '0 °C' and '100 °C' labels are tiny and hard to read.; The arrows only point toward heating, so cooling isn't shown. Add reverse arrows.
+- scene 6: 3/10: The frame is almost identical to beat 5. It doesn't show the 'try at home' task of an ice cube melting.; The text 'Heat it up, ice to steam' doesn't match the call to action or the quiz.; No quiz prompt or call to action is visible.
+
+### The Solar System (Class 6, `2edb20a2`)
+- scene 1: 6/10: The title 'The Solar System' sits close to the 'BEYOND EARTH' header and touches the top of the orbit art, so the text crowds the scene.; The planets are tiny and the orbit diagram is small, so the subject doesn't fill the frame.; Large black bands above and below the scene leave the composition unbalanced.
+- scene 2: 4/10: A text card containing only '8' sits over the top of the orbit diagram and covers the starfield.; The card is mostly empty and the '8' is tiny, so it adds little. The planets are not labelled and the 8 count is not shown.; The only labels are a tiny 'Mercury' on the Sun and 'Neptune' at the bottom, and both are barely legible.
+- scene 3: 4/10: The frame is nearly identical to beat 2, so nothing changes to show the narration that Mercury is closest and Neptune farthest.; The 'Mercury' label sits on the Sun, not on the innermost planet, and is far too small to read.; The empty '8' card is redundant and does not illustrate closest and farthest.
+- scene 4: 4/10: The 'Rocky inside, giants outside' card is pushed to the left edge and almost touches the frame edge.; The 'rocky' label overlaps the Venus planet and is illegible.; The four inner rocky planets are not highlighted or grouped, and the planets are too small to tell apart.
+- scene 5: 4/10: The frame is almost identical to beat 4, with the same card and the same labels.; The narration is about the outer giants, but no giant planets are highlighted or enlarged, and Jupiter and Saturn are not shown as bigger.; The 'rocky' label still overlaps a planet and the 'giants' label is tiny.
+- scene 6: 5/10: The Pluto label is a tiny tag with a line to an empty spot below the orbits, and no visible Pluto body.; The asteroid belt is only faint dots and is hard to see.; There are no comets, though the narration mentions them.
+- scene 7: 4/10: The frame is almost identical to beats 2 and 3, with the empty '8' card over the starfield.; Nothing shows the 'draw the planets in order' prompt or the quiz call to action.; The 'Mercury' label still sits on the Sun and the labels are tiny.
+
+### Four Kinds of Motion (Class 6, `38911c43`)
+- scene 1: 4/10: The card says 'Four Kinds Of Motion', but the narration is a question and the reel covers three or four kinds. The count is inconsistent.; The fan is a floating blade with no stand or body. It looks like an abstract glow.; The scene is a starry void with a glowing orb and no real place.
+- scene 2: 4/10: The frame is almost identical to beat 1. Nothing shows the car moving along a line.; There is no motion cue such as an arrow or trail, and no caption card for 'linear'.; The fan is still the glowing hero, which doesn't match the narration about the car.
+- scene 3: 5/10: The 'straight line' label overlaps the car roof and the vertical tick.; The red glow and yellow arrow are decorative. The arrow floats far above the car instead of tracing its path.; The narration also covers the fan blade, but no fan is shown.
+- scene 4: 4/10: The narration is about a swing, but the frame shows a fan with a circle ring.; The 'circle' tag is tiny and sits on the ring and the hub.; The fan blades are thin and have no clear rotation cue.
+- scene 5: 5/10: The pendulum is a ball on a line with a glowing top bar. There is no clock or swing frame.; The frame is cut off at the top and the title card crowds the bar.; The subject is small inside a big orange glow.
+- scene 6: 5/10: The 'line' and 'to and fro' labels float and are not attached to their objects. 'line' sits over the car roof, and the labels are tiny.; There is no 'circle' label for the fan.; The layout is scattered and the objects are small.
+- scene 7: 4/10: The frame is nearly identical to beat 6. It shows no rolling ball and no call to action or quiz.; The 'Try this at home' idea isn't shown.; The labels are tiny and misplaced, and the 'circle' label is missing.
+
+### Adaptations Of Animals To Their Habitats (Class 6, `9ba27b1e`)
+- scene 1: 4/10: The camel, fish and polar bear are tiny and sit far apart in a mostly empty scene.; The fish is a plain blue oval, so it doesn't read as a fish.; The labels 'desert', 'water' and 'ice' are tiny and hard to read.
+- scene 2: 4/10: The frame is almost identical to beat 1, so it adds no new information.; The fish is a blue oval and the animals are tiny.; No habitats are shown, so 'the place where it lives' isn't illustrated.
+- scene 3: 4/10: The camel is shown alone, but the narration defines adaptation in general terms.; The tag 'Features that suit the habitat' collides with the tiny 'adaptation = survival feature' text beneath it.; The 'adaptation = survival feature' text is too small to read.
+- scene 4: 6/10: The camel is a larger, clear hero on a sand slab, which suits the desert.; The feet are thin stick legs with small disks, so they don't look wide or padded.; The 'wide padded feet' label is small.
+- scene 5: 6/10: The frame is nearly identical to beat 4, so little changes visually.; The 'stores fat' label sits on top of the hump.; The 'wide padded feet' label is small and its leader line crosses the feet.
+- scene 6: 4/10: The fish is a flat blue oval with no visible gills or streamlined detail.; The fish is small inside a pale blue box that doesn't look like water.; The polar bear competes for attention in a beat about the fish.
+- scene 7: 4/10: The frame is identical to beat 6, with no change to focus on the bear's fur and fat.; The fur and fat aren't visualised, and 'thick fur and fat' is tiny text.; The 'polar bear' label overlaps the bear's head.
+- scene 8: 4/10: The frame reuses the beat 1 layout, with tiny animals and a blue oval for the fish.; The call to action ('try at home', 'quiz') has no visual prompt.; The labels are tiny.
+
+### Herbs, Shrubs, Trees And Climbers (Class 6, `81728efa`)
+- scene 1: 6/10: Plants are small and sit in the middle of a large empty pale background.; The title 'Four Kinds Of Plants' is faint dark text on a pale background, and its capitalization is odd.; The ground is a flat green slab floating in a void, so it doesn't read as a real place.
+- scene 2: 5/10: The frame is identical to beat 1 and nothing shows sorting into four groups.; There are no labels or grouping cues for the four groups.; The plants are small and the scene is mostly empty space.
+- scene 3: 5/10: The 'soft green stem' tag has a strikethrough look from the line crossing it, and it sits over the herb's stem.; The herb is tiny and the shrub and tree beside it compete for attention.; The 'Herb' title and the 'herb' label repeat each other.
+- scene 4: 4/10: The 'woody stems' tag overlaps the shrub's stems, and a line strikes through the text.; The tree on the right is cropped by the top and right edges and distracts from the shrub.; The camera and slab position jump between frames.
+- scene 5: 4/10: The shrub on the left is cropped by the frame edge.; The 'one tall trunk' tag has a line through the text and sits over the shrub's base and the ground, not on the trunk.; The tree is small, and the tag is too far from the trunk.
+- scene 6: 4/10: The scene is zoomed out so far that the plants are tiny.; The 'one tall trunk' tag is left over from beat 5 and doesn't match the climber narration.; The climber is a spiral on a pole, with no pea plant, tendrils or pods.
+- scene 7: 5/10: A 'Look at the stem' card covers the ground and the plant bases, and its other text is faded.; There are no names for the four plants, though the narration names them.; The scene is static, with no highlight on the stems.
+- scene 8: 4/10: The frame is the same as beat 7 and shows no 'try this at home' or quiz prompt.; The 'Look at the stem' card hides the plant bases and has faded text.; There is no call to action or real-world find-it-yourself imagery.
+
+### Muddy Water To Clear Water (Class 6, `4e3c7485`)
+- scene 1: 6/10: The scene is a glass on a neon grid in a starry void. It isn't a real place such as a kitchen or table.; The orange glow behind the glass looks decorative, and the water doesn't look muddy brown.; Particles are sparse and pinkish, so the water doesn't read as muddy.
+- scene 2: 6/10: The mud layer is small and pale pink, not brown, so it doesn't clearly read as mud.; The upper water isn't clearly clearer than the muddy water in frame 1, so the change is subtle.; The setting is an abstract grid and void, not a real place.
+- scene 3: 5/10: The tilted glass looks empty or has very little water, and the mud isn't visible inside it.; The 'mud stays' label sits at the frame edge and is tiny, and its arrow points at the glass's rim, not at mud.; The dotted arc is a stream of beads, not a believable water pour.
+- scene 4: 4/10: The funnel and filter paper are tiny and cropped by the top of the grid, so the main subject is hard to read.; The 'filter paper' label is tiny and overlaps the funnel.; There is no visible muddy water being poured in.
+- scene 5: 4/10: The scene is almost identical to frame 4, so it adds nothing new.; The funnel is tiny, and the 'filter paper' label covers it.; The particles held back by the paper aren't shown.
+- scene 6: 4/10: It is a text-and-arrows hero on a starry void, which makes it a text-led frame.; The grid floor and earlier scene are gone, so the frame doesn't continue the reel's world.; The glass is small and cut by the caption bar, and its water is plain.
+- scene 7: 3/10: The hero is text and arrows, not a scene, and it shows no jar of water with mud being stirred.; The glass overlaps and is cut off by the caption bar.; The step labels are mismatched in size and the 'settle' label is dim.

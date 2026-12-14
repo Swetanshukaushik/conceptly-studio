@@ -59,7 +59,8 @@ class SpendLedger:
         if SpendLedger.sink:
             try:
                 SpendLedger.sink(entry)
-            except Exception:
+            except Exception as _e:
+                from src.services.errors import swallowed; swallowed("ledger._emit", _e)
                 pass
 
     @classmethod

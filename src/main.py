@@ -63,6 +63,15 @@ app.include_router(reels_router, prefix=settings.API_V1_STR)
 app.include_router(avatars_router, prefix=settings.API_V1_STR)
 app.include_router(tools_router, prefix=settings.API_V1_STR)
 
+@app.on_event("shutdown")
+def on_shutdown():
+    from src.services.queue import stop_worker
+    try:
+        stop_worker()
+    except Exception as e:
+        print(f"⚠️ could not hand running tasks back to the queue: {e}")
+
+
 @app.on_event("startup")
 def on_startup():
     # 1. Create tables if not existing

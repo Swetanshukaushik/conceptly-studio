@@ -17,7 +17,8 @@ DEFAULTS = {"enabled": True, "whoosh_db": -27, "pop_db": -25, "chime_db": -23, "
 def _cfg() -> Dict[str, Any]:
     try:
         return {**DEFAULTS, **(load_json("audio.json").get("sfx") or {})}
-    except Exception:
+    except Exception as _e:
+        from src.services.errors import swallowed; swallowed("sfx._cfg", _e)
         return dict(DEFAULTS)
 
 
@@ -66,7 +67,8 @@ def tick(sr: int) -> np.ndarray:
 def _quiz_think() -> float:
     try:
         return float(load_json("render.json").get("overlays", {}).get("quizThinkSeconds", 3))
-    except Exception:
+    except Exception as _e:
+        from src.services.errors import swallowed; swallowed("sfx._quiz_think", _e)
         return 3.0
 
 

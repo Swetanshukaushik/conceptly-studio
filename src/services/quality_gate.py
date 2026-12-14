@@ -96,7 +96,8 @@ def quiz_problems(quiz: Dict[str, Any], script: Dict[str, Any], tier: Any = None
             from src.models.schemas import ReelGenerationTier
             tier = ReelGenerationTier.FREE
         verdict = LLMFactory.generate_json(system_prompt="You are a careful exam setter.", user_prompt=prompt, response_model=_QuizVerdict, tier=tier, provider=provider, profile="lite")
-    except Exception:
+    except Exception as _e:
+        from src.services.errors import swallowed; swallowed("quality_gate.quiz_problems", _e)
         return []
     return [f"{v.id}: {v.issue or 'answer key disagrees with the narration'}" for v in verdict.questions if not v.ok]
 
@@ -134,7 +135,8 @@ def review_hook(script: Dict[str, Any], tier: Any = None, provider: str = "AUTO"
                 tier = ReelGenerationTier.FREE
             v = LLMFactory.generate_json(system_prompt="You are a sharp short-form video editor.", user_prompt=prompt, response_model=_HookVerdict, tier=tier, provider=provider, profile="lite")
         return {"line": line, "ok": bool(v.ok), "reason": str(v.reason)[:160]}
-    except Exception:
+    except Exception as _e:
+        from src.services.errors import swallowed; swallowed("quality_gate.review_hook", _e)
         return None
 
 

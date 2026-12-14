@@ -198,7 +198,8 @@ def compile_scene(spec: CompactScene) -> Optional[Dict[str, Any]]:
         return None
     try:
         scene = fn({**spec.params, "intent": spec.intent})
-    except Exception:
+    except Exception as _e:
+        from src.services.errors import swallowed; swallowed("recipes.compile_scene", _e)
         return None
     overlays = []
     for ov in spec.overlays:

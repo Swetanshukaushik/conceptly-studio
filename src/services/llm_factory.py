@@ -100,13 +100,14 @@ class LLMFactory:
             try:
                 r = subprocess.run([path, "auth", "status"], capture_output=True, text=True, timeout=20)
                 out["logged_in"] = bool(json.loads(r.stdout or "{}").get("loggedIn"))
-            except Exception:
+            except Exception as _e:
+                from src.services.errors import swallowed; swallowed("llm_factory.claude_code_status", _e)
                 pass
         cls._cc_status = out
         return out
 
     @classmethod
-    def _claude_code_generate(cls, system: str, user: str, response_model, profile: str):
+    def _claude_code_generate(cls, system: str, user: str, response_model, profile: str, read_dir: str = None):
         """Developer mode: one call through the local Claude Code CLI (`claude -p`, no tools, no saved session), on the
         signed-in claude.ai plan. Same contract as the other providers: the schema is in the system prompt, the reply is
         parsed and validated."""
@@ -122,7 +123,8 @@ class LLMFactory:
             f.write(system); sys_file = f.name
         try:
             env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")}   # always the claude.ai sign-in
-            r = subprocess.run([st["path"], "-p", "--model", cfg.get("model", "sonnet"), "--output-format", "json", "--tools", "",
+            tools = ["--tools", "Read", "--allowedTools", "Read", "--add-dir", read_dir] if read_dir else ["--tools", ""]   # read_dir: images to look at (frame review)
+            r = subprocess.run([st["path"], "-p", "--model", cfg.get("model", "sonnet"), "--output-format", "json", *tools,
                                 "--system-prompt-file", sys_file, "--no-session-persistence"],
                                input=user, capture_output=True, text=True, timeout=float(cfg.get("timeout_seconds", 900)), env=env, cwd=tempfile.gettempdir())
         finally:
@@ -202,7 +204,8 @@ class LLMFactory:
             if hasattr(response_model, "model_json_schema"):
                 schema_str = json.dumps(response_model.model_json_schema(), indent=2)
                 enriched_system_prompt += f"\n\nYou MUST return strictly valid JSON matching this exact JSON Schema:\n{schema_str}\nOutput ONLY the JSON object. Do not include markdown fences."
-        except Exception:
+        except Exception as _e:
+            from src.services.errors import swallowed; swallowed("llm_factory.generate_json", _e)
             pass
 
         target_provider = (provider or "AUTO").upper().strip()

@@ -31,13 +31,15 @@ class Scene3DDirector:
         wps = wps or pace["words_per_second"]
         lo, target, hi = (pace["beat_seconds"][k] * wps for k in ("min", "target", "max"))
         beats: List[Dict[str, Any]] = []
-        cur: List[str] = []; cur_act = 1; cur_title = ""
+        cur: List[str] = []; cur_act = 1; cur_title = ""; cur_acts: List[int] = []
+        planned = {x.act_number: (getattr(x, "visual_direction", "") or "").strip() for x in script.acts}
 
         def flush():
-            nonlocal cur
+            nonlocal cur, cur_acts
             if cur:
-                beats.append({"text": " ".join(cur), "act": cur_act, "act_title": cur_title})
-                cur = []
+                seen = [planned[a] for a in cur_acts if planned.get(a)]   # a beat that spans two acts shows both planned visuals, in order
+                beats.append({"text": " ".join(cur), "act": cur_act, "act_title": cur_title, "acts": list(cur_acts), "visual": " Then: ".join(dict.fromkeys(seen))})
+                cur, cur_acts = [], []
 
         for act in script.acts:
             sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", act.spoken_text.strip()) if s.strip()]
@@ -54,21 +56,28 @@ class Scene3DDirector:
                         if cur and have_now >= lo and have_now + len(part.split()) > hi:   # never cut off a fragment shorter than a beat ("However,")
                             flush(); cur_act, cur_title = act.act_number, act.title
                         cur.append(part)
+                        cur_acts.extend([act.act_number] if act.act_number not in cur_acts else [])
                 else:
                     cur.append(sent)
+                    cur_acts.extend([act.act_number] if act.act_number not in cur_acts else [])
             if sum(len(c.split()) for c in cur) >= lo:
                 flush()
         flush()
         # Merge a too-short trailing beat into its predecessor
         if len(beats) > 1 and len(beats[-1]["text"].split()) < lo and len(beats[-2]["text"].split()) + len(beats[-1]["text"].split()) <= hi * 1.3:
             tail = beats.pop(); beats[-1]["text"] += " " + tail["text"]
+        for b in beats:   # an act told over several beats: each beat shows the next stage of its planned visual, not the same scene again
+            same = [x for x in beats if x["acts"] == b["acts"] and len(b["acts"]) == 1]
+            if len(same) > 1:
+                b["visual_part"] = f"{same.index(b) + 1} of {len(same)}"
         for i, b in enumerate(beats, 1):
             b["beat"] = i
             b["seconds"] = round(len(b["text"].split()) / wps, 1)
         return beats
 
     @classmethod
-    def _system_prompt(cls, pack_name: Optional[str] = None) -> str:
+    def _system_prompt(cls, pack_name: Optional[str] = None, focus: str = "") -> str:
+        """`focus` (topic, narration, visual world): when given, only props and models that fit it are documented in full; the rest are one line each."""
         from src.services.concept_router import get_pack, pack_prompt
         pack = get_pack(pack_name)
         pack_text = pack_prompt(pack_name)
@@ -93,7 +102,7 @@ class Scene3DDirector:
             .replace("{{PACK}}", pack_text)
             .replace("{{PACK_LABEL}}", pack["label"])
             .replace("{{VOCABULARY}}", json.dumps(load_json("scene_vocabulary.json"), indent=1))
-            .replace("{{PROPS}}", cls._prop_library())
+            .replace("{{PROPS}}", cls._prop_library(focus, pack_name or ""))
             .replace("{{LAYOUTS}}", cls._layouts_text(bool((pack.get("persona") or {}).get("status") == "ready")))
             .replace("{{SIM_RECIPES}}", cls._sim_recipes())
             .replace("{{LOOKS}}", look_lines)
@@ -106,7 +115,7 @@ class Scene3DDirector:
         import glob, math, os
         from src.services.config_loader import CONFIG_DIR
         lines = []
-        for path in sorted(glob.glob(os.path.join(CONFIG_DIR, "layouts", "*.json"))):
+        for path in sorted(p for p in glob.glob(os.path.join(CONFIG_DIR, "layouts", "*.json")) if not p.endswith("_v1.json")):
             lay = load_json("layouts", os.path.basename(path))
             w = lay["window"]; aspect = w["width"] / w["height"]
             k = 2 * math.tan(math.radians(20))  # visible height per unit distance at fov 40
@@ -134,8 +143,9 @@ class Scene3DDirector:
         return "\n".join(f"- {name}: {r['about']} Hint: {r['hint']}\n  sim = {json.dumps(r['sim'], separators=(',', ':'))}" for name, r in recipes.items())
 
     @staticmethod
-    def _prop_library() -> str:
-        """Prefab and pose manual, generated from config/props/*.json and config/poses.json."""
+    def _prop_library(focus: str = "", pack: str = "") -> str:
+        """Prefab and pose manual, generated from config/props/*.json and config/poses.json. With a `focus` text, props whose name or
+        description shares a word with it (plus the always-useful set in pipeline.json director.core_props) get full docs; others one line."""
         import glob, math, os
         from src.services.config_loader import CONFIG_DIR
         lines = []
@@ -149,16 +159,33 @@ class Scene3DDirector:
                 k = 2 * math.tan(math.radians(20))
                 rec = ", ".join(
                     f"{lay['name']}: distance >= {max(bh / k, bw / (k * lay['window']['width'] / lay['window']['height'])) * 1.15:.1f}"
-                    for lay in (load_json("layouts", os.path.basename(lp)) for lp in sorted(glob.glob(os.path.join(CONFIG_DIR, "layouts", "*.json"))))
+                    for lay in (load_json("layouts", os.path.basename(lp)) for lp in sorted(glob.glob(os.path.join(CONFIG_DIR, "layouts", "*.json"))) if not lp.endswith("_v1.json"))
                 )
                 framing = f" Extent about {bw} x {bh} units centred at ({cx}, {cy}) relative to its origin; to show it whole at fov 40 keep the camera at {rec} (camera target near its centre)."
+            if focus and not Scene3DDirector._relevant(name, pf["about"], focus, pack):
+                lines.append(f"- {name}: {pf['about'].split('. ')[0].rstrip('.')}. (default params)")
+                continue
             lines.append(f"- {name}: {pf['about']} Params: {docs}{framing}")
         poses = ", ".join(load_json("poses.json").keys())
         return ("\n".join(lines) + f"\nHumanoid poses: {poses}. A pose is animated automatically; combine it with `position` expressions to make the person walk across the scene."
-                + Scene3DDirector._model_library())
+                + Scene3DDirector._model_library(focus, pack))
+
+    _STOP = set("with that this from have each when where which their there them they into onto over under about above below than then also only just very more most some such what your will would could should other these those being been were does used uses using like make makes made show shows shown scene object objects part parts whole full along around between while after before give gives real small large long high left right front back side four five three seven eight nine thirty forty fifty hundred plus times equals because first second next last".split())
 
     @staticmethod
-    def _model_library() -> str:
+    def _relevant(name: str, about: str, focus: str, pack: str = "") -> bool:
+        import re as _re
+        core = set((load_json("pipeline.json").get("director") or {}).get("core_props", []))
+        if name in core:
+            return True
+        stop = Scene3DDirector._STOP
+        words = {w for w in _re.findall(r"[a-z]{4,}", (focus + " " + pack).lower()) if w not in stop}
+        stems = {w[:5] for w in words}
+        mine = [w for w in _re.findall(r"[a-z]{4,}", (name.replace("_", " ") + " " + about.split(". ")[0]).lower()) if w not in stop]
+        return any(w in words or w[:5] in stems for w in mine)
+
+    @staticmethod
+    def _model_library(focus: str = "", pack: str = "") -> str:
         """Installed real 3D models (config/assets/library.json, files fetched into studio3d/library). Only installed ones are offered."""
         import os
         from src.services.config_loader import CONFIG_DIR
@@ -171,19 +198,29 @@ class Scene3DDirector:
         if not rows:
             return ""
         out = ["", "", "Model library (object type `model`, field `asset`; real photo-scanned objects, prefer them to primitives for these things):"]
+        others = []
         for m in rows:
+            if focus and not Scene3DDirector._relevant(m["id"], " ".join(m.get("tags", [])) + " " + m["name"], focus, pack):
+                others.append(m["id"]); continue
             size = f" real size about {' x '.join(f'{v:g}' for v in m['real_size_m'])} m;" if m.get("real_size_m") else ""
             out.append(f"- {m['id']}: {m['name']};{size} tags: {', '.join(m.get('tags', [])[:6])}")
+        if others:
+            out.append("- also installed (use only if the narration needs it): " + ", ".join(others))
         return "\n".join(out)
 
     @staticmethod
     def _user_prompt(script: ReelScript, subject: str, class_level: Optional[int], exam_type: str, beats: List[Dict[str, Any]]) -> str:
-        lines = "\n".join(f"Beat {b['beat']} | act {b['act']} ({b['act_title']}) | ~{b['seconds']}s | \"{b['text']}\"" for b in beats)
+        lines = "\n".join(f"Beat {b['beat']} | act {b['act']} ({b['act_title']}) | ~{b['seconds']}s | \"{b['text']}\""
+                          + (f"\n   The writer planned this visual for the act: {b['visual']}"
+                             + (f" (this beat is part {b['visual_part']} of the act: show the next stage of that visual, continuing from the previous beat)" if b.get("visual_part") else "")
+                             if b.get("visual") else "") for b in beats)
         total = sum(b["seconds"] for b in beats)
         return (
             f"Topic: {script.topic_title}\nSubject: {subject} | Class: {class_level or 'general'} | Exam: {exam_type}\n"
             f"Hook: {script.hook}\nKey takeaway: {script.key_takeaway}\nTotal narration: about {total:.0f} seconds in {len(beats)} beats.\n\n"
-            f"Design one 3D scene per beat:\n{lines}"
+            + (f"VISUAL WORLD for the whole reel (build every scene inside it, with these recurring objects):\n{script.visual_world}\n\n" if getattr(script, "visual_world", None) else "")
+            + f"Design one 3D scene per beat:\n{lines}\n\nWhere the writer planned a visual, build that scene (its objects, motion and the change the viewer should notice) "
+            f"unless it cannot be shown with the vocabulary; it is timed to what the narration says."
         )
 
     # ---------- validation helpers ----------
@@ -206,9 +243,13 @@ class Scene3DDirector:
             problems = Studio3DEngine.lint(spec)
         except Exception as e:
             problems = [f"renderer lint could not run: {e}"]
+        limit = int(load_json("qa.json").get("hard_crop_below_pct", 75))
         for msg in problems:
             m = re.search(r"\(beat (\d+)\)", msg)
             beat = int(m.group(1)) if m else 0
+            c = re.search(r'"([^"]+)" is cropped by the edge of the 3D window \((\d+)% visible\)', msg)
+            if c and beat in designs and int(c.group(2)) < limit and cls._is_text_object(designs[beat], c.group(1)):
+                msg = f"TEXT CUT OFF: {msg}"
             key = cls._norm(msg)
             if key not in [cls._norm(x) for x in out.get(beat, [])]:
                 out.setdefault(beat, []).append(msg)
@@ -299,14 +340,29 @@ class Scene3DDirector:
                     else:
                         params.pop(k, None)
 
+    @staticmethod
+    def _is_text_object(design: Dict[str, Any], oid: str) -> bool:
+        """True when the object with this id shows words or numbers (a label, or any object with text)."""
+        stack = list(design.get("objects") or [])
+        while stack:
+            o = stack.pop()
+            if not isinstance(o, dict):
+                continue
+            if o.get("id") == oid:
+                return o.get("type") == "label" or bool(o.get("text"))
+            stack += list(o.get("children") or []) + list(o.get("objects") or [])
+        return False
+
     @classmethod
     def _is_soft(cls, msg: str) -> bool:
+        if msg.startswith("TEXT CUT OFF"):   # cut-off words or numbers (the half-hidden "30") must be fixed; set pieces may run off the frame
+            return False
         return any(k in msg for k in cls.SOFT_MARKERS)
 
     @classmethod
     def _redesign_beats(
         cls, topic_title: str, jobs: List[Dict[str, Any]], look: str, layout: str, header: Optional[List[str]],
-        tier: ReelGenerationTier, provider: str, pack: Optional[str] = None, profile: str = "director_repair",
+        tier: ReelGenerationTier, provider: str, pack: Optional[str] = None, profile: str = "director_repair", world: Optional[str] = None,
     ) -> Dict[int, Dict[str, Any]]:
         """ONE LLM call that re-designs several beats. jobs: [{beat: {beat, text, seconds}, current, instruction}]. `profile` picks the model chain:
         the cheap repair chain by default, the full designer's when the cheap one could not fix a hard problem."""
@@ -316,9 +372,10 @@ class Scene3DDirector:
         )
         user = (
             f"Topic: {topic_title}\nUse the look \"{look}\" and the layout \"{layout}\"" + (f" with header {header}" if header else "") + ".\n\n"
+            + (f"Keep every scene inside the reel's visual world, with its recurring objects in the same places: {world}\n\n" if world else "") +
             f"Re-design ONLY these {len(jobs)} beat(s). Return `scenes` with exactly one entry per listed beat, and repeat look, layout and header unchanged.\n\n{blocks}"
         )
-        plan = LLMFactory.generate_json(system_prompt=cls._system_prompt(pack), user_prompt=user, response_model=ReelVisualPlan, tier=tier, provider=provider, profile=profile)   # a fix-these-beats call: the cheaper model first, the full one only if it fails
+        plan = LLMFactory.generate_json(system_prompt=cls._system_prompt(pack, focus=topic_title + " " + (world or "") + " " + blocks[:4000]), user_prompt=user, response_model=ReelVisualPlan, tier=tier, provider=provider, profile=profile)   # a fix-these-beats call: the cheaper model first, the full one only if it fails
         got = {sc.beat: sc.model_dump(exclude_none=True) for sc in plan.scenes}
         missing = [j["beat"]["beat"] for j in jobs if j["beat"]["beat"] not in got]
         if missing:
@@ -352,7 +409,8 @@ class Scene3DDirector:
         beats = cls.split_beats(script)
         if not beats:
             raise Scene3DPlanError("Script has no narration to visualise.")
-        system = cls._system_prompt(route["pack"])
+        world = getattr(script, "visual_world", None)
+        system = cls._system_prompt(route["pack"], focus=" ".join([script.topic_title, world or "", script.key_takeaway] + [b["text"] + " " + b.get("visual", "") for b in beats]))
         looks_all = load_looks(); look = look if look in looks_all else None   # the creator's chosen visual world, if any
         extra = (f"\n\nThe creator chose the look \"{look}\" for every scene: {looks_all[look].get('description') or looks_all[look].get('about', '')} Design each scene to suit it."
                  if look else "")
@@ -404,7 +462,7 @@ class Scene3DDirector:
                 break
             jobs = [{"beat": next(x for x in beats if x["beat"] == b), "current": designs[b],
                      "instruction": "Fix these problems found by the renderer: " + "; ".join(report[b])} for b in failing]
-            designs.update(cls._redesign_beats(script.topic_title, jobs, plan.look, plan.layout, plan.header, tier, provider, route["pack"]))
+            designs.update(cls._redesign_beats(script.topic_title, jobs, plan.look, plan.layout, plan.header, tier, provider, route["pack"], world=world))
             cls._unify_labs(designs)
             report = cls._lint_beats(designs, beats, plan.look, plan.layout, plan.header)
         if load_json("qa.json").get("escalate_hard_repairs", True):   # the cheap model could not fix a hard problem: one more try with the full designer, only for those beats
@@ -412,7 +470,7 @@ class Scene3DDirector:
             if hard_beats:
                 jobs = [{"beat": next(x for x in beats if x["beat"] == b), "current": designs[b],
                          "instruction": "Fix these problems found by the renderer: " + "; ".join(m for m in report[b] if not cls._is_soft(m))} for b in hard_beats]
-                designs.update(cls._redesign_beats(script.topic_title, jobs, plan.look, plan.layout, plan.header, tier, provider, route["pack"], profile="director"))
+                designs.update(cls._redesign_beats(script.topic_title, jobs, plan.look, plan.layout, plan.header, tier, provider, route["pack"], profile="director", world=world))
                 cls._unify_labs(designs)
                 report = cls._lint_beats(designs, beats, plan.look, plan.layout, plan.header)
         hard = [m for b, msgs in report.items() for m in msgs if not cls._is_soft(m)]
@@ -421,7 +479,8 @@ class Scene3DDirector:
                 os.makedirs(os.path.join(os.path.dirname(assets_dir), "debug"), exist_ok=True)
                 with open(os.path.join(os.path.dirname(assets_dir), "debug", "failed_plan.json"), "w", encoding="utf-8") as f:
                     json.dump({"look": plan.look, "layout": plan.layout, "header": plan.header, "designs": designs, "problems": hard}, f, indent=1)
-            except Exception:
+            except Exception as _e:
+                from src.services.errors import swallowed; swallowed("scene3d_director.direct_storyboard", _e)
                 pass
             raise Scene3DPlanError("3D scene plan failed validation:\n- " + "\n- ".join(hard[:15]))
         qa_notes += [m for msgs in report.values() for m in msgs if not layout_fix.ignorable(m)]
@@ -441,7 +500,7 @@ class Scene3DDirector:
         if resolve_problems:
             print("⚠️ Image resolution:", "; ".join(resolve_problems))
             qa_notes += resolve_problems
-        return Storyboard(topic_title=script.topic_title, total_scenes=len(scenes), style_bible=plan.look, layout=plan.layout,
+        return Storyboard(topic_title=script.topic_title, total_scenes=len(scenes), style_bible=plan.look, layout=plan.layout, visual_world=world, layout_version=2,
                           header=plan.header, qa=qa_notes or None, route=route, scenes=scenes)
 
     @classmethod
@@ -484,16 +543,17 @@ class Scene3DDirector:
         try:
             verdicts = judge(items(storyboard.scenes, paths), note)
         except Exception as e:
+            from src.services.errors import swallowed; swallowed("scene3d_director.vision_review", e)
             for sc in storyboard.scenes:
                 sc.image_path = paths[sc.scene_number]
-            return [f"vision QA unavailable ({e})"]
+            return [f"NOT VISUALLY REVIEWED: vision QA unavailable ({e})"]
         weak = [sc for sc in storyboard.scenes if verdicts[sc.scene_number]["score"] < qa["pass_score"]]
         if weak and qa.get("max_retries_per_beat", 1) > 0:
             beats_by_no = {sc.scene_number: {"beat": sc.scene_number, "text": sc.spoken_line, "seconds": round(max(2.0, sc.end_sec - sc.start_sec), 1)} for sc in weak}
             jobs = [{"beat": beats_by_no[sc.scene_number], "current": sc.scene3d,
                      "instruction": f"A reviewer scored this frame {verdicts[sc.scene_number]['score']}/10. Fix: " + "; ".join(verdicts[sc.scene_number]["issues"])} for sc in weak]
             try:
-                new = cls._redesign_beats(storyboard.topic_title, jobs, look, layout, header, tier, provider, (storyboard.route or {}).get("pack"))
+                new = cls._redesign_beats(storyboard.topic_title, jobs, look, layout, header, tier, provider, (storyboard.route or {}).get("pack"), world=storyboard.visual_world)
                 all_designs = {s.scene_number: s.scene3d for s in storyboard.scenes}; all_designs.update(new)
                 lint = cls._lint_beats(all_designs, [{"beat": s.scene_number, "text": s.spoken_line, "seconds": round(s.end_sec - s.start_sec, 1)} for s in storyboard.scenes], look, layout, header)
                 changed = []

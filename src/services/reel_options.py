@@ -82,7 +82,8 @@ def grounding_notes(job) -> str:
             text = ncert_packs.retrieve(job.topic_title, cls=int(job.class_level), subject=subj, k=2, limit=1800)["text"] if subj else ""
         else:
             text = ""
-    except Exception:   # no local corpus yet: write without it rather than fail the reel
+    except Exception as _e:   # no local corpus yet: write without it rather than fail the reel
+        from src.services.errors import swallowed; swallowed("reel_options.grounding_notes", _e)
         return ""
     return ("The NCERT syllabus text for this topic (stay within it; use its level, words and examples; do not copy sentences):\n" + text) if text.strip() else ""
 
@@ -102,7 +103,8 @@ def _key_terms(job) -> List[str]:
         if (job.exam_type or "").upper() in ("SCHOOL", "NCERT") and job.class_level and subj:
             secs = ncert_packs.retrieve(job.topic_title, cls=int(job.class_level), subject=subj, k=2, limit=10)["sections"]
             return [t for s in secs for t in (s.get("terms") or [])]
-    except Exception:
+    except Exception as _e:
+        from src.services.errors import swallowed; swallowed("reel_options._key_terms", _e)
         pass
     return []
 

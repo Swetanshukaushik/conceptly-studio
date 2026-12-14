@@ -164,7 +164,8 @@ def probe_seconds(data: bytes) -> Optional[float]:
         try:
             out = subprocess.run([probe, "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", f.name], capture_output=True, text=True, timeout=30).stdout.strip()
             return float(out)
-        except Exception:
+        except Exception as _e:
+            from src.services.errors import swallowed; swallowed("providers.probe_seconds", _e)
             return None
 
 
@@ -187,7 +188,8 @@ def _keep_unreadable(payload: Any) -> None:
         d = os.path.join(settings.LOCAL_STORAGE_DIR, "clip_responses"); os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, f"{int(time.time())}.json"), "w", encoding="utf-8") as f:
             json.dump(payload, f)
-    except Exception:
+    except Exception as _e:
+        from src.services.errors import swallowed; swallowed("providers._keep_unreadable", _e)
         pass
 
 

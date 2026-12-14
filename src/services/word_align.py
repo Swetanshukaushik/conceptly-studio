@@ -92,7 +92,8 @@ def _duration(audio_path: str) -> float:
         import wave
         with wave.open(audio_path, "rb") as w:
             return w.getnframes() / float(w.getframerate())
-    except Exception:
+    except Exception as _e:
+        from src.services.errors import swallowed; swallowed("word_align._duration", _e)
         return 0.0
 
 

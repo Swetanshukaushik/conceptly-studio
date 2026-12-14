@@ -128,6 +128,7 @@ def _tol(claim: MathClaim) -> Optional[float]:
 # ---------------------------------------------------------------- spoken numbers
 def _norm_text(text: str) -> str:
     t = text.lower().replace("−", "-").replace("—", " ").replace("–", " ").replace("…", " ")
+    t = re.sub(r"(?<=\d),(?=\d)", "", t)   # "1,250" and "1,25,000" are one number
     t = re.sub(r"[^a-z0-9.\-/%\s]", " ", t)
     t = re.sub(r"(?<=[a-z])-(?=[a-z])", " ", t)   # "thirty-one" is spoken as "thirty one" (31), not one unknown word
     t = re.sub(r"\.(?!\d)", " ", t)
@@ -144,25 +145,34 @@ def numbers_in(text: str) -> List[float]:
         if m:
             v = float(m.group(1)); out.append(v / float(m.group(2)) if m.group(2) else v); i += 1; continue
         if tok in words or tok in mult:
-            cur = None
-            while i < len(tokens) and (tokens[i] in words or tokens[i] in mult or (tokens[i] == "and" and cur is not None and tokens[i - 1] in mult and i + 1 < len(tokens) and tokens[i + 1] in words)):
+            total, group, prev = 0.0, None, None   # "two thousand five hundred" = 2*1000 + 5*100; "one hundred and forty" = 140
+            while i < len(tokens):
                 t = tokens[i]
-                if t == "and":   # "one hundred and five"
+                if t == "and" and prev in mult and i + 1 < len(tokens) and tokens[i + 1] in words:   # "one hundred and five"
                     i += 1; continue
                 if t in mult:
-                    cur = (cur if cur is not None else 1) * mult[t]
-                else:
-                    if cur is not None and words[t] >= 10 and tokens[i - 1] not in mult:
-                        break   # "twenty thirty" are two numbers
-                    if cur is not None and tokens[i - 1] in words and words[tokens[i - 1]] < 20 and words[tokens[i - 1]] >= 10:
+                    m_ = mult[t]
+                    if m_ >= 1000:
+                        total += (group if group is not None else 1) * m_; group = None
+                    else:
+                        group = (group if group is not None else 1) * m_
+                elif t in words:
+                    if prev is not None and prev not in mult and (words[t] >= 10 or words[prev] < 10):
+                        break   # "twenty thirty" or "five six" are two numbers; "twenty five" is one
+                    if prev is not None and prev in words and 10 <= words[prev] < 20:
                         break
-                    cur = (cur or 0) + words[t]
-                i += 1
-            if i + 1 < len(tokens) and tokens[i] in cfg["decimal_words"] and tokens[i + 1] in words and words[tokens[i + 1]] < 10:
+                    group = (group or 0) + words[t]
+                else:
+                    break
+                prev = t; i += 1
+            cur = total + (group or 0)
+            if i + 1 < len(tokens) and tokens[i] in cfg["decimal_words"] and tokens[i + 1] in words and words[tokens[i + 1]] < 10:   # "zero point five"
                 frac = ""; j = i + 1
                 while j < len(tokens) and tokens[j] in words and words[tokens[j]] < 10:
                     frac += str(words[tokens[j]]); j += 1
                 cur = float(f"{int(cur)}.{frac}"); i = j
+            elif i + 2 < len(tokens) and tokens[i] == "and" and tokens[i + 1] == "a" and tokens[i + 2] in ("half", "quarter"):   # "two and a half"
+                cur += 0.5 if tokens[i + 2] == "half" else 0.25; i += 3
             out.append(float(cur)); continue
         i += 1
     return out

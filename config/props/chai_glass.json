@@ -1,0 +1,64 @@
+{
+ "about": "Cutting-chai glass: a small ribbed glass tumbler of milky tea. Use repeat for a row on a counter.",
+ "params_doc": {
+  "fill": "tea fill fraction 0 to 1 (an expression of t can empty or fill it)",
+  "tea": "tea colour"
+ },
+ "params": {
+  "fill": 0.8,
+  "tea": "#b8865a"
+ },
+ "bounds": {
+  "size": [
+   0.09,
+   0.11
+  ],
+  "center": [
+   0,
+   0.055
+  ]
+ },
+ "objects": [
+  {
+   "type": "cylinder",
+   "radiusTop": 0.045,
+   "radiusBottom": 0.035,
+   "height": 0.11,
+   "openEnded": true,
+   "position": [
+    0,
+    0.055,
+    0
+   ],
+   "material": {
+    "color": "#dfe9ee",
+    "transmission": 0.6,
+    "opacity": 0.45,
+    "roughness": 0.05,
+    "metalness": 0,
+    "doubleSided": true
+   }
+  },
+  {
+   "type": "cylinder",
+   "radiusTop": 0.042,
+   "radiusBottom": 0.034,
+   "height": 0.105,
+   "scale": [
+    1,
+    "max(0.01,${fill})",
+    1
+   ],
+   "position": [
+    0,
+    "0.0525*${fill}",
+    0
+   ],
+   "material": {
+    "color": "${tea}",
+    "roughness": 0.3,
+    "metalness": 0
+   }
+  }
+ ]
+}

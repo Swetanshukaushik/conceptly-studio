@@ -1,0 +1,60 @@
+{
+ "about": "Indian rupee coin (steel or gold coloured) lying flat, with a raised rim. Use repeat to stack: position y = ${i}*thickness.",
+ "params_doc": {
+  "radius": "coin radius (keep about 0.12 so the rim fits)",
+  "thickness": "coin thickness",
+  "metal": "coin colour (steel #c9ccd1, gold #d4a017)"
+ },
+ "params": {
+  "radius": 0.12,
+  "thickness": 0.02,
+  "metal": "#c9ccd1"
+ },
+ "bounds": {
+  "size": [
+   0.24,
+   0.03
+  ],
+  "center": [
+   0,
+   0.01
+  ]
+ },
+ "objects": [
+  {
+   "type": "cylinder",
+   "radius": "${radius}",
+   "height": "${thickness}",
+   "position": [
+    0,
+    "${thickness}/2",
+    0
+   ],
+   "material": {
+    "color": "${metal}",
+    "roughness": 0.3,
+    "metalness": 0.9
+   }
+  },
+  {
+   "type": "torus",
+   "radius": "${radius}*0.92",
+   "tube": 0.007,
+   "position": [
+    0,
+    "${thickness}",
+    0
+   ],
+   "material": {
+    "color": "${metal}",
+    "roughness": 0.25,
+    "metalness": 0.95
+   },
+   "rotation": [
+    90,
+    0,
+    0
+   ]
+  }
+ ]
+}

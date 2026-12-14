@@ -70,7 +70,8 @@ def _candidates(query: str, min_width: int, limit: int) -> List[Dict[str, Any]]:
         for finder in (_commons, _wikipedia_lead):
             try:
                 hits = finder(q, min_width)
-            except Exception:
+            except Exception as _e:
+                from src.services.errors import swallowed; swallowed("image_resolver._candidates", _e)
                 hits = []
             for hit in hits:
                 if hit["url"] not in seen and ".svg" not in hit["url"].lower():

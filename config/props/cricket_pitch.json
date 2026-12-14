@@ -1,0 +1,162 @@
+{
+ "about": "Cricket pitch: 22-yard (20.12 m) light-brown strip on green grass with white creases and three stumps with bails at each end, and a red ball. Runs along the z axis from z = 0 to z = -20.12; scale it down with `scale` for close-ups.",
+ "params_doc": {
+  "grass": "outfield colour",
+  "ball_z": "ball position along the pitch (0 to -20.12)"
+ },
+ "params": {
+  "grass": "#3f8a3a",
+  "ball_z": -10
+ },
+ "bounds": {
+  "size": [
+   6,
+   1
+  ],
+  "center": [
+   0,
+   0.4
+  ]
+ },
+ "objects": [
+  {
+   "type": "box",
+   "size": [
+    6,
+    0.04,
+    26
+   ],
+   "position": [
+    0,
+    0.02,
+    -10.06
+   ],
+   "material": {
+    "color": "${grass}",
+    "roughness": 0.95,
+    "metalness": 0.0
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    3.05,
+    0.05,
+    20.12
+   ],
+   "position": [
+    0,
+    0.035,
+    -10.06
+   ],
+   "material": {
+    "color": "#c9a66b",
+    "roughness": 0.95,
+    "metalness": 0.0
+   }
+  },
+  {
+   "type": "box",
+   "repeat": 2,
+   "size": [
+    3.05,
+    0.052,
+    0.05
+   ],
+   "position": [
+    0,
+    0.04,
+    "-${i}*20.12+(${i}*2-1)*(-1.22)"
+   ],
+   "material": {
+    "color": "#f5f5f0",
+    "roughness": 0.6,
+    "metalness": 0.0
+   }
+  },
+  {
+   "type": "cylinder",
+   "repeat": 3,
+   "radius": 0.018,
+   "height": 0.71,
+   "position": [
+    "(${i}-1)*0.11",
+    0.39,
+    0
+   ],
+   "material": {
+    "color": "#f1ead8",
+    "roughness": 0.5,
+    "metalness": 0.0
+   }
+  },
+  {
+   "type": "cylinder",
+   "repeat": 3,
+   "radius": 0.018,
+   "height": 0.71,
+   "position": [
+    "(${i}-1)*0.11",
+    0.39,
+    -20.12
+   ],
+   "material": {
+    "color": "#f1ead8",
+    "roughness": 0.5,
+    "metalness": 0.0
+   }
+  },
+  {
+   "type": "box",
+   "repeat": 2,
+   "size": [
+    0.11,
+    0.015,
+    0.02
+   ],
+   "position": [
+    "(${i}-0.5)*0.11",
+    0.755,
+    0
+   ],
+   "material": {
+    "color": "#f1ead8",
+    "roughness": 0.6,
+    "metalness": 0.0
+   }
+  },
+  {
+   "type": "box",
+   "repeat": 2,
+   "size": [
+    0.11,
+    0.015,
+    0.02
+   ],
+   "position": [
+    "(${i}-0.5)*0.11",
+    0.755,
+    -20.12
+   ],
+   "material": {
+    "color": "#f1ead8",
+    "roughness": 0.6,
+    "metalness": 0.0
+   }
+  },
+  {
+   "type": "sphere",
+   "radius": 0.036,
+   "position": [
+    0.2,
+    0.08,
+    "${ball_z}"
+   ],
+   "material": {
+    "color": "#b3171d",
+    "roughness": 0.35,
+    "metalness": 0.0
+   }
+  }
+ ]
+}

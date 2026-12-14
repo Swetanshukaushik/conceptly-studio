@@ -1,0 +1,74 @@
+{
+ "about": "Indian rupee banknote lying flat (colour by denomination: 10 brown #a0704a, 20 greenish yellow #b8b04a, 50 cyan #4fb3bf, 100 lavender #9b8fc9, 200 orange #e3913a, 500 stone grey #8d8f86). Use repeat to fan or stack notes.",
+ "params_doc": {
+  "color": "note colour",
+  "width": "note width"
+ },
+ "params": {
+  "color": "#9b8fc9",
+  "width": 0.66
+ },
+ "bounds": {
+  "size": [
+   0.66,
+   0.02
+  ],
+  "center": [
+   0,
+   0.01
+  ]
+ },
+ "objects": [
+  {
+   "type": "box",
+   "size": [
+    "${width}",
+    0.006,
+    "${width}*0.45"
+   ],
+   "position": [
+    0,
+    0.003,
+    0
+   ],
+   "material": {
+    "color": "${color}",
+    "roughness": 0.85,
+    "metalness": 0.0
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.02,
+    0.007,
+    "${width}*0.45"
+   ],
+   "position": [
+    "-${width}*0.1",
+    0.004,
+    0
+   ],
+   "material": {
+    "color": "#e8e2c8",
+    "roughness": 0.5,
+    "metalness": 0.3
+   }
+  },
+  {
+   "type": "cylinder",
+   "radius": "${width}*0.08",
+   "height": 0.007,
+   "position": [
+    "${width}*0.28",
+    0.004,
+    0
+   ],
+   "material": {
+    "color": "#f4f1e6",
+    "roughness": 0.9,
+    "metalness": 0.0
+   }
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "about": "Indian railway track: two steel rails on concrete sleepers over grey ballast, running along the z axis from z = 0 to z = -length. The gap between the rails stays exactly `gauge` everywhere (broad gauge 1.676).",
+ "params_doc": {
+  "length": "track length",
+  "gauge": "distance between the rails",
+  "spacing": "distance between sleepers",
+  "sleepers": "number of sleepers (length / spacing)"
+ },
+ "params": {
+  "length": 20,
+  "gauge": 1.676,
+  "spacing": 0.6,
+  "sleepers": 34
+ },
+ "bounds": {
+  "size": [
+   3.0,
+   0.4
+  ],
+  "center": [
+   0,
+   0.15
+  ]
+ },
+ "objects": [
+  {
+   "type": "box",
+   "size": [
+    3.0,
+    0.12,
+    "${length}"
+   ],
+   "position": [
+    0,
+    0.06,
+    "-${length}/2"
+   ],
+   "material": {
+    "color": "#7d7a74",
+    "roughness": 1.0,
+    "metalness": 0.0
+   }
+  },
+  {
+   "type": "box",
+   "repeat": "${sleepers}",
+   "size": [
+    2.6,
+    0.12,
+    0.24
+   ],
+   "position": [
+    0,
+    0.16,
+    "-${i}*${spacing}-0.2"
+   ],
+   "material": {
+    "color": "#a7a39a",
+    "roughness": 0.9,
+    "metalness": 0.0
+   }
+  },
+  {
+   "type": "box",
+   "repeat": 2,
+   "size": [
+    0.08,
+    0.14,
+    "${length}"
+   ],
+   "position": [
+    "(${i}*2-1)*${gauge}/2",
+    0.29,
+    "-${length}/2"
+   ],
+   "material": {
+    "color": "#8b8f96",
+    "roughness": 0.35,
+    "metalness": 0.85
+   }
+  }
+ ]
+}

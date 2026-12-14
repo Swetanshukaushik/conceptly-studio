@@ -1,7 +1,7 @@
 {
  "version": 1,
  "look": "obsidian_lab",
- "layout": "explainer_window",
+ "layout": "explainer_window_v1",
  "header": [
   "Blood",
   "In A Loop"

@@ -86,7 +86,7 @@ def test_api_full_flow(monkeypatch):
             "direct_synthesis": False
         }
         create_res = client.post("/api/reels/create", json=create_payload, headers=headers)
-        assert create_res.status_code == 200
+        assert create_res.status_code == 200, create_res.text
         job_id = create_res.json()["id"]
         print(f"  [3/7] Reel Job Created (ID: {job_id})")
         

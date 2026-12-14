@@ -38,7 +38,8 @@ class LowMemory(RuntimeError):
 def limits() -> Dict[str, float]:
     try:
         cfg = load_json("render.json").get("limits") or {}
-    except Exception:
+    except Exception as _e:
+        from src.services.errors import swallowed; swallowed("render_guard.limits", _e)
         cfg = {}
     return {**DEFAULTS, **cfg}
 
@@ -73,7 +74,8 @@ def available_mb() -> Optional[float]:
             return parse_vm_stat(subprocess.run(["vm_stat"], stdout=subprocess.PIPE, text=True, timeout=5).stdout)
         if os.path.exists("/proc/meminfo"):
             return parse_meminfo(open("/proc/meminfo").read())
-    except Exception:
+    except Exception as _e:
+        from src.services.errors import swallowed; swallowed("render_guard.available_mb", _e)
         return None
     return None
 

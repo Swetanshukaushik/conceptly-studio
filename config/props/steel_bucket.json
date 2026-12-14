@@ -1,0 +1,103 @@
+{
+ "about": "Steel bucket (balti) with a handle; the water level is a parameter (an expression of t can fill or empty it).",
+ "params_doc": {
+  "level": "water fill 0 to 1",
+  "water": "water colour"
+ },
+ "params": {
+  "level": 0.7,
+  "water": "#4a90c8"
+ },
+ "bounds": {
+  "size": [
+   0.5,
+   0.6
+  ],
+  "center": [
+   0,
+   0.3
+  ]
+ },
+ "objects": [
+  {
+   "type": "cylinder",
+   "radiusTop": 0.22,
+   "radiusBottom": 0.17,
+   "height": 0.4,
+   "openEnded": true,
+   "position": [
+    0,
+    0.2,
+    0
+   ],
+   "material": {
+    "color": "#c9ccd1",
+    "roughness": 0.3,
+    "metalness": 0.9,
+    "doubleSided": true
+   }
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.17,
+   "height": 0.01,
+   "position": [
+    0,
+    0.005,
+    0
+   ],
+   "material": {
+    "color": "#b0b3b8",
+    "roughness": 0.3,
+    "metalness": 0.9
+   }
+  },
+  {
+   "type": "cylinder",
+   "radiusTop": 0.2,
+   "radiusBottom": 0.17,
+   "height": 0.4,
+   "scale": [
+    1,
+    "max(0.01,${level})",
+    1
+   ],
+   "position": [
+    0,
+    "0.2*${level}",
+    0
+   ],
+   "material": {
+    "color": "${water}",
+    "opacity": 0.8,
+    "roughness": 0.1,
+    "metalness": 0
+   }
+  },
+  {
+   "type": "torus",
+   "radius": 0.2,
+   "tube": 0.008,
+   "position": [
+    0,
+    0.4,
+    0
+   ],
+   "material": {
+    "color": "#9ea2a8",
+    "roughness": 0.3,
+    "metalness": 0.9
+   },
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1.1,
+    1
+   ]
+  }
+ ]
+}

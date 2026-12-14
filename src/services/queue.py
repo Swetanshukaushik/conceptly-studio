@@ -197,6 +197,7 @@ class Worker:
             try:
                 fn(job_id, args)
             except Exception as e:   # the orchestrator normally records its own failure; this covers one that escaped
+                from src.services.errors import swallowed; swallowed("queue._run", e)
                 db = self.sf()
                 try:
                     _set_job(db, job_id, JobStatus.FAILED.value, f"{type(e).__name__}: {e}")
@@ -220,3 +221,32 @@ def start_worker(session_factory: Optional[Callable] = None) -> Worker:
         from src.database.session import SessionLocal
         _worker = Worker(session_factory or SessionLocal).start()
     return _worker
+
+
+def release_interrupted(db, worker: str) -> int:
+    """The server is stopping on purpose (restart, reload): this worker's running tasks go back to the queue WITHOUT using up an attempt,
+    so a restart never turns into "worker stopped repeatedly". Only a crash (lease expiry, see recover_expired) counts as an attempt."""
+    from src.models.entities import QueuedTask
+    n = 0
+    for t in db.query(QueuedTask).filter(QueuedTask.state == "running", QueuedTask.worker == worker).all():
+        t.state, t.lease_until, t.worker, t.run_after = "queued", None, None, now()
+        _set_job(db, t.job_id, START_STATUS[t.task]); n += 1
+    db.commit()
+    return n
+
+
+def stop_worker() -> int:
+    """Stops the worker and hands its running tasks back to the queue. Returns how many were handed back."""
+    global _worker
+    if _worker is None:
+        return 0
+    _worker.stop()
+    db = _worker.sf()
+    try:
+        n = release_interrupted(db, _worker.name)
+    finally:
+        db.close()
+    if n:
+        print(f"⏸️ server stopping: {n} running task(s) put back in the queue (no attempt used)")
+    _worker = None
+    return n

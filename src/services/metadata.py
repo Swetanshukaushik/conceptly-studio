@@ -40,5 +40,6 @@ def generate(script: Dict[str, Any], topic: str, class_level: Any, tier: Any = N
             res = LLMFactory.generate_json(system_prompt="You write concise, honest social copy.", user_prompt=prompt, response_model=PublishMeta, tier=tier, provider=provider, profile=cfg.get("profile", "lite"))
         out = clean(res)
         return out if out["title"] else None
-    except Exception:
+    except Exception as _e:
+        from src.services.errors import swallowed; swallowed("metadata.generate", _e)
         return None

@@ -12,5 +12,31 @@
   "publish_metadata": {
     "profile": "lite",
     "prompt": "You write the posting copy for a short educational vertical video. Topic: {topic}. Class: {level}. The narration: {narration}\n\nReply with JSON only: {\"title\": \"<=60 characters, curiosity-led, no clickbait lies\", \"caption\": \"2 short sentences that promise the answer the video gives, no emojis spam\", \"hashtags\": [\"6 to 10 lowercase tags without the # sign, a mix of broad (education, science) and specific (topic, exam)\"]}. Use only facts that are in the narration."
+  },
+  "writer_version": 2,
+  "writer_v2": {
+    "min_score": 8,
+    "revisions": 1,
+    "note": "Writer v2 (src/agents/writer_v2.py): plan -> draft -> critique -> revise once if any of 8 scores is below min_score. Set writer_version to 1 for the one-call writer."
+  },
+  "director": {
+    "core_props": [
+      "base_slab",
+      "workshop_wall",
+      "ceiling_beam",
+      "humanoid",
+      "crowd",
+      "graph",
+      "value_table",
+      "cartesian",
+      "weight_block",
+      "scale",
+      "bench",
+      "book",
+      "lamp",
+      "tree",
+      "building"
+    ],
+    "note": "Props listed here always get full docs in the designer prompt; other props and models get full docs only when they match the reel's topic, narration or visual world."
   }
 }

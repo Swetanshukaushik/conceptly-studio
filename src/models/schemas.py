@@ -97,6 +97,8 @@ class Storyboard(BaseModel):
     layout: Optional[str] = None  # Free tier: layout preset name (config/layouts)
     header: Optional[List[str]] = None  # Free tier: headline lines for header layouts
     qa: Optional[List[str]] = None  # Free tier: unresolved layout / vision QA findings after the auto-retry
+    layout_version: Optional[int] = None  # 2 = designed for the taller 3D window (2026-12-14); older storyboards render with the <layout>_v1 window
+    visual_world: Optional[str] = None  # the reel-wide world every scene is built in (from the writer's plan)
     route: Optional[Dict[str, Any]] = None  # Concept Router decision (domain pack, method, kits); see services/concept_router.py
     scenes: List[SceneBeat]
 
@@ -124,6 +126,7 @@ class ReelScript(BaseModel):
     tts_vocal_direction: Optional[str] = None
     math_claims: Optional[List[Dict[str, Any]]] = None  # checkable statements the writer listed (see services/math_verifier.py)
     math_verification: Optional[Dict[str, Any]] = None  # {status, attempts, notes}: result of the deterministic check
+    visual_world: Optional[str] = None  # writer v2: the one place, recurring objects and visual aha every scene is built in
 
 # ================= Quiz Schemas (Matching CONTRACT.md) =================
 class QuizOption(BaseModel):

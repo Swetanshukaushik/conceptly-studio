@@ -79,6 +79,7 @@ def get_storage_service() -> StorageService:
     if settings.STORAGE_PROVIDER == "r2" and settings.R2_ACCOUNT_ID and settings.R2_ACCESS_KEY_ID:
         try:
             return R2StorageService()
-        except Exception:
+        except Exception as _e:
+            from src.services.errors import swallowed; swallowed("storage_service.get_storage_service", _e)
             return LocalStorageService()
     return LocalStorageService()

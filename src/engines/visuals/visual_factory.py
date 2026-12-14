@@ -389,7 +389,8 @@ class VisualAssetFactory:
                                     break
                 if found_img_url:
                     break
-            except Exception:
+            except Exception as _e:
+                from src.services.errors import swallowed; swallowed("visual_factory._resolve_archive_visual", _e)
                 continue
 
         if not found_img_url:
@@ -421,7 +422,9 @@ class VisualAssetFactory:
             print(f"⚠️ Archive photo composition failed: {e}")
             if os.path.exists(temp_raw):
                 try: os.remove(temp_raw)
-                except Exception: pass
+                except Exception as _e:
+                    from src.services.errors import swallowed; swallowed("visual_factory._resolve_archive_visual", _e)
+                    pass
             return False
 
     @classmethod
@@ -511,6 +514,7 @@ class VisualAssetFactory:
             if os.path.exists(path):
                 try:
                     return ImageFont.truetype(path, size=size)
-                except Exception:
+                except Exception as _e:
+                    from src.services.errors import swallowed; swallowed("visual_factory._get_font", _e)
                     pass
         return ImageFont.load_default()

@@ -1,0 +1,235 @@
+{
+ "about": "Indian kitchen counter: granite slab on cabinets, a two-burner gas stove with a flat iron tawa, a steel pressure cooker and two steel tumblers. Counter top at y = 0.9; front faces +z.",
+ "params_doc": {
+  "width": "counter width",
+  "granite": "counter-top colour",
+  "flame": "1 to show blue flames under the burners, 0 off"
+ },
+ "params": {
+  "width": 2.4,
+  "granite": "#2d2b2e",
+  "flame": 1
+ },
+ "bounds": {
+  "size": [
+   2.4,
+   1.5
+  ],
+  "center": [
+   0,
+   0.75
+  ]
+ },
+ "objects": [
+  {
+   "type": "box",
+   "size": [
+    "${width}",
+    0.86,
+    0.7
+   ],
+   "position": [
+    0,
+    0.43,
+    0
+   ],
+   "material": {
+    "color": "#d9cdb8",
+    "roughness": 0.7,
+    "metalness": 0.0
+   },
+   "bevel": 0.02
+  },
+  {
+   "type": "box",
+   "size": [
+    "${width}+0.05",
+    0.05,
+    0.75
+   ],
+   "position": [
+    0,
+    0.885,
+    0
+   ],
+   "material": {
+    "color": "${granite}",
+    "roughness": 0.25,
+    "metalness": 0.0
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.9,
+    0.09,
+    0.5
+   ],
+   "position": [
+    -0.35,
+    0.955,
+    0
+   ],
+   "material": {
+    "color": "#1c1c1e",
+    "roughness": 0.3,
+    "metalness": 0.6
+   },
+   "bevel": 0.02
+  },
+  {
+   "type": "torus",
+   "repeat": 2,
+   "radius": 0.1,
+   "tube": 0.018,
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "position": [
+    "-0.57+${i}*0.44",
+    1.01,
+    0
+   ],
+   "material": {
+    "color": "#3a3a3c",
+    "roughness": 0.4,
+    "metalness": 0.7
+   }
+  },
+  {
+   "type": "cone",
+   "repeat": 2,
+   "radius": 0.08,
+   "height": 0.06,
+   "position": [
+    "-0.57+${i}*0.44",
+    1.04,
+    0
+   ],
+   "visible": "${flame}",
+   "material": {
+    "color": "#3d7bff",
+    "emissive": "#3d7bff",
+    "emissiveIntensity": 2.5,
+    "opacity": 0.75,
+    "roughness": 0.5,
+    "metalness": 0
+   }
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.2,
+   "height": 0.015,
+   "position": [
+    -0.57,
+    1.08,
+    0
+   ],
+   "material": {
+    "color": "#2b2b2b",
+    "roughness": 0.5,
+    "metalness": 0.7
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.22,
+    0.02,
+    0.035
+   ],
+   "position": [
+    -0.33,
+    1.08,
+    0
+   ],
+   "material": {
+    "color": "#5a3b22",
+    "roughness": 0.6,
+    "metalness": 0.0
+   }
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.15,
+   "height": 0.26,
+   "position": [
+    -0.13,
+    1.14,
+    0
+   ],
+   "material": {
+    "color": "#c9ccd1",
+    "roughness": 0.25,
+    "metalness": 0.95
+   }
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.155,
+   "height": 0.03,
+   "position": [
+    -0.13,
+    1.285,
+    0
+   ],
+   "material": {
+    "color": "#b0b3b8",
+    "roughness": 0.3,
+    "metalness": 0.9
+   }
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.02,
+   "height": 0.08,
+   "position": [
+    -0.13,
+    1.34,
+    0
+   ],
+   "material": {
+    "color": "#1c1c1e",
+    "roughness": 0.6,
+    "metalness": 0.0
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.3,
+    0.03,
+    0.04
+   ],
+   "position": [
+    0.12,
+    1.28,
+    0
+   ],
+   "material": {
+    "color": "#1c1c1e",
+    "roughness": 0.6,
+    "metalness": 0.0
+   }
+  },
+  {
+   "type": "cylinder",
+   "repeat": 2,
+   "radiusTop": 0.045,
+   "radiusBottom": 0.038,
+   "height": 0.13,
+   "position": [
+    "0.55+${i}*0.14",
+    0.975,
+    0.1
+   ],
+   "material": {
+    "color": "#d5d8dc",
+    "roughness": 0.2,
+    "metalness": 0.95
+   }
+  }
+ ]
+}

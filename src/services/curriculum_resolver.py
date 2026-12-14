@@ -165,7 +165,8 @@ class CurriculumResolver:
                     for s in subjects:
                         if s.get("name", "").lower() == subject.lower():
                             pass
-            except Exception:
+            except Exception as _e:
+                from src.services.errors import swallowed; swallowed("curriculum_resolver.resolve_topic", _e)
                 pass  # Fallback to local resolver
 
         # 2. Check local seed dictionary for exact or substring match

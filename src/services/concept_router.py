@@ -74,7 +74,8 @@ def _classify_with_llm(subject: str, topic: str, tier: Any, provider: str) -> Op
             system_prompt=system, user_prompt=f"Subject: {subject}\nTopic: {topic}",
             response_model=_RouteChoice, tier=tier, provider=provider, profile="lite",
         )
-    except Exception:
+    except Exception as _e:
+        from src.services.errors import swallowed; swallowed("concept_router._classify_with_llm", _e)
         return None
     return choice if choice.pack in packs else None
 

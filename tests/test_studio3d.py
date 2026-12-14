@@ -109,13 +109,13 @@ def test_prop_fixture_lints_clean():
 def test_pulley_fixture_lints_clean_and_layout_window_is_used():
     """Pulley prefabs, rope primitive, header block and the explainer window layout render without problems."""
     spec = json.load(open(os.path.join(STUDIO_DIR, "fixtures", "pulley.json")))
-    assert spec["layout"] == "explainer_window" and spec["header"]
+    assert spec["layout"] == "explainer_window_v1" and spec["header"]   # an older storyboard renders in the window it was designed for
     assert Studio3DEngine.lint(spec) == []
 
 
 def test_layout_prompt_reports_window_geometry():
     text = Scene3DDirector._layouts_text()
-    assert "explainer_window" in text and "1080x850" in text and "full" in text
+    assert "explainer_window" in text and "1080x1180" in text and "full" in text
 
 
 def _pulley_spec(distance, card_anchor):
@@ -277,7 +277,7 @@ def test_physics_reel_without_simulator_gets_one_repair(monkeypatch, tmp_path):
 
 def test_sim_scene_is_framed_automatically():
     """A scene with a sim block and no camera hints still shows the whole motion (no cropping, floor of the look hidden)."""
-    spec = {"version": 1, "look": "obsidian_lab", "layout": "explainer_window", "header": ["Projectile", "Motion"], "duration": 5, "scenes": [{
+    spec = {"version": 1, "look": "obsidian_lab", "layout": "explainer_window_v1", "header": ["Projectile", "Motion"], "duration": 5, "scenes": [{
         "id": "a", "start": 0, "end": 5, "camera": {"position": [0, 0, 5], "target": [0, 0, 0]},
         "sim": {"surfaces": [{"p1": [-1, 0], "p2": [9, 0], "mu": 0.8, "e": 0.2}],
                 "bodies": [{"id": "ball", "kind": "ball", "r": 0.25, "pos": [0, 0.3], "vel": [4, 6], "restitution": 0.4}]},
@@ -299,7 +299,7 @@ def test_llm_payload_coercion_repairs_list_and_string_slips():
 
 
 def test_sim_without_surfaces_gets_a_ground_and_stays_in_view():
-    spec = {"version": 1, "look": "obsidian_lab", "layout": "explainer_window", "header": ["A", "B"], "duration": 4, "scenes": [{
+    spec = {"version": 1, "look": "obsidian_lab", "layout": "explainer_window_v1", "header": ["A", "B"], "duration": 4, "scenes": [{
         "id": "a", "start": 0, "end": 4, "camera": {"position": [0, 0, 5], "target": [0, 0, 0]},
         "sim": {"bodies": [{"id": "ball", "kind": "ball", "r": 0.25, "pos": [0, 3], "vel": [2, 0]}]}, "objects": []}]}
     problems = Studio3DEngine.lint(spec)
@@ -307,7 +307,7 @@ def test_sim_without_surfaces_gets_a_ground_and_stays_in_view():
 
 
 def test_a_floor_that_is_too_short_is_extended_automatically():
-    spec = {"version": 1, "look": "obsidian_lab", "layout": "explainer_window", "header": ["A", "B"], "duration": 6, "scenes": [{
+    spec = {"version": 1, "look": "obsidian_lab", "layout": "explainer_window_v1", "header": ["A", "B"], "duration": 6, "scenes": [{
         "id": "a", "start": 0, "end": 6, "camera": {"position": [0, 0, 5], "target": [0, 0, 0]},
         "sim": {"surfaces": [{"p1": [0, 0], "p2": [3, 0], "mu": 0.2, "e": 0.3}],
                 "bodies": [{"id": "ball", "kind": "ball", "r": 0.2, "pos": [1, 2], "vel": [4, 0]}]}, "objects": []}]}
@@ -360,7 +360,7 @@ def test_kit_kinds_are_in_the_vocabulary_the_director_sees():
 
 def test_maths_parabola_fixture_lints_clean_and_uses_the_maths_kit():
     spec = json.load(open(os.path.join(STUDIO_DIR, "fixtures", "maths_parabola.json")))
-    assert spec["look"] == "maths_navy" and spec["layout"] == "maths" and len(spec["header"]) == 3
+    assert spec["look"] == "maths_navy" and spec["layout"] == "maths_v1" and len(spec["header"]) == 3
     assert Studio3DEngine.lint(spec) == []
     prefabs = {o.get("prefab") for sc in spec["scenes"] for o in sc["objects"]}
     assert {"cartesian", "value_table", "mascot_m"} <= prefabs
@@ -437,7 +437,7 @@ def test_character_configs_only_set_parameters_the_narrator_prefab_has():
 def test_narrator_demo_lints_clean_and_layouts_without_a_slot_get_no_narrator():
     spec = json.load(open(os.path.join(STUDIO_DIR, "fixtures", "narrator_demo.json")))
     assert Studio3DEngine.lint(spec) == []
-    spec["layout"] = "maths"   # no narrator slot in this layout: the character is simply not drawn
+    spec["layout"] = "maths_v1"   # no narrator slot in this layout: the character is simply not drawn
     assert Studio3DEngine.lint(spec) == []
 
 
@@ -501,7 +501,7 @@ def test_subject_must_fill_the_picture_and_stay_clear_of_the_narrator_corner():
 
 
 def _lab_spec(params):
-    return {"version": 1, "look": "daylight_studio", "layout": "explainer_window", "header": ["Chem", "Lab"], "duration": 8, "fps": 30, "captions": [],
+    return {"version": 1, "look": "daylight_studio", "layout": "explainer_window_v1", "header": ["Chem", "Lab"], "duration": 8, "fps": 30, "captions": [],
             "scenes": [{"id": "a", "start": 0, "end": 8, "floor": False, "camera": {"position": [0.3, 1.8, 7.6], "target": [0.3, 2.0, 0]},
                         "objects": [{"type": "prop", "prefab": "particle_lab", "params": params, "position": [-0.4, 0, 0]}], "overlays": []}]}
 

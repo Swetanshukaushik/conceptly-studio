@@ -102,8 +102,9 @@ class AudioMixer:
                 s_rate = s_wav.getframerate()
                 s_frames = s_wav.getnframes()
                 speech_data = s_wav.readframes(s_frames)
-        except Exception:
+        except Exception as _e:
             # If not a standard PCM wave, copy directly
+            from src.services.errors import swallowed; swallowed("audio_mixer.mix_speech_and_bgm", _e)
             shutil.copyfile(speech_wav_path, output_mixed_path)
             return output_mixed_path
 

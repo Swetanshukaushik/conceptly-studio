@@ -4,13 +4,13 @@
   "background": "#000000",
   "window": {
     "x": 0,
-    "y": 540,
+    "y": 380,
     "width": 1080,
-    "height": 850
+    "height": 1180
   },
   "header": {
-    "centerY": 400,
-    "size": 88,
+    "centerY": 210,
+    "size": 80,
     "lineGap": 12,
     "weight": 800,
     "uppercase": true,

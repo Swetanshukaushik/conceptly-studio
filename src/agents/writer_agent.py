@@ -150,7 +150,8 @@ class WriterAgent:
             if quality_gate.explain_problems({"acts": [{"spoken_text": a.spoken_text} for a in fixed.script.acts]}) and len(quality_gate.explain_problems({"acts": [{"spoken_text": a.spoken_text} for a in fixed.script.acts]})) >= len(problems):
                 return out   # no better than before
             return fixed
-        except Exception:
+        except Exception as _e:
+            from src.services.errors import swallowed; swallowed("writer_agent._explain_more", _e)
             return out
 
     @classmethod

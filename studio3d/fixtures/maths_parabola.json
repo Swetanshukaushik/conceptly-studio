@@ -1,7 +1,7 @@
 {
  "version": 1,
  "look": "maths_navy",
- "layout": "maths",
+ "layout": "maths_v1",
  "header": [
   "01 / Parabolas",
   "Why a U-shaped curve?",

@@ -1,0 +1,71 @@
+{
+ "about": "Stacked steel tiffin box (dabba) with three tiers and a carry handle.",
+ "params_doc": {
+  "tiers": "number of tiers"
+ },
+ "params": {
+  "tiers": 3
+ },
+ "bounds": {
+  "size": [
+   0.25,
+   0.45
+  ],
+  "center": [
+   0,
+   0.22
+  ]
+ },
+ "objects": [
+  {
+   "type": "cylinder",
+   "repeat": "${tiers}",
+   "radius": 0.1,
+   "height": 0.1,
+   "position": [
+    0,
+    "0.05+${i}*0.105",
+    0
+   ],
+   "material": {
+    "color": "#cfd2d6",
+    "roughness": 0.25,
+    "metalness": 0.95
+   }
+  },
+  {
+   "type": "cylinder",
+   "repeat": 2,
+   "radius": 0.006,
+   "height": "0.105*${tiers}+0.12",
+   "position": [
+    "(${i}*2-1)*0.105",
+    "0.0525*${tiers}+0.06",
+    0
+   ],
+   "material": {
+    "color": "#9ea2a8",
+    "roughness": 0.6,
+    "metalness": 0.9
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.22,
+    0.015,
+    0.02
+   ],
+   "position": [
+    0,
+    "0.105*${tiers}+0.12",
+    0
+   ],
+   "material": {
+    "color": "#9ea2a8",
+    "roughness": 0.6,
+    "metalness": 0.9
+   }
+  }
+ ]
+}

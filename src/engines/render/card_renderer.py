@@ -60,7 +60,8 @@ class CardRenderer:
             if os.path.exists(path):
                 try:
                     return ImageFont.truetype(path, size=size)
-                except Exception:
+                except Exception as _e:
+                    from src.services.errors import swallowed; swallowed("card_renderer._get_font", _e)
                     pass
         return ImageFont.load_default()
 

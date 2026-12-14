@@ -100,7 +100,8 @@ def write_log(entry: Dict[str, Any]) -> None:
         path = log_path(); os.makedirs(os.path.dirname(path), exist_ok=True)
         with _lock, open(path, "a", encoding="utf-8") as f:
             f.write(json.dumps({k: v for k, v in row.items() if v is not None}) + "\n")
-    except Exception:
+    except Exception as _e:
+        from src.services.errors import swallowed; swallowed("usage.write_log", _e)
         pass   # accounting must never break a render
 
 
@@ -159,7 +160,8 @@ def genai_module():
                 response = original(self, *args, **kwargs)
                 try:
                     record_gemini_response(str(getattr(self, "model_name", "")).replace("models/", ""), response)
-                except Exception:
+                except Exception as _e:
+                    from src.services.errors import swallowed; swallowed("usage.genai_module", _e)
                     pass
                 return response
             genai.GenerativeModel.generate_content = generate_content
@@ -180,7 +182,8 @@ def _rest_module():
                 response = original(self, *args, **kwargs)
                 try:
                     record_gemini_response(self.model_name, response)
-                except Exception:
+                except Exception as _e:
+                    from src.services.errors import swallowed; swallowed("usage._rest_module", _e)
                     pass
                 return response
             rest.GenerativeModel.generate_content = generate_content
