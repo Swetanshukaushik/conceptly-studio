@@ -14,7 +14,7 @@ from src.models.scene3d import ReelVisualPlan
 from src.services.config_loader import load_json, load_looks, load_text
 from src.services.image_resolver import resolve_images
 from src.services.llm_factory import LLMFactory
-from src.services import framing, layout_fix
+from src.services import framing, layout_fix, teach
 from src.engines.render.tier_free.studio3d_engine import Studio3DEngine
 
 
@@ -327,6 +327,9 @@ class Scene3DDirector:
     def _prepare(cls, designs: Dict[int, Dict[str, Any]]) -> None:
         """Code-side composition before any check: one lab per reel, labels pinned to their objects, cameras fitted to the subjects."""
         cls._unify_labs(designs)
+        for b, d in designs.items():   # teaching templates become real staged objects before anything is checked
+            for p in teach.expand(d):
+                print(f"⚠️ beat {b}: {p}")
         if load_json("pipeline.json").get("director", {}).get("auto_framing", True):
             for d in designs.values():
                 framing.normalize(d)
@@ -562,6 +565,7 @@ class Scene3DDirector:
                      "instruction": f"A reviewer scored this frame {verdicts[sc.scene_number]['score']}/10. Fix: " + "; ".join(verdicts[sc.scene_number]["issues"])} for sc in weak]
             try:
                 new = cls._redesign_beats(storyboard.topic_title, jobs, look, layout, header, tier, provider, (storyboard.route or {}).get("pack"), world=storyboard.visual_world)
+                cls._prepare(new)   # the same code-side composition as the first design: templates, pinned labels, fitted cameras
                 all_designs = {s.scene_number: s.scene3d for s in storyboard.scenes}; all_designs.update(new)
                 lint = cls._lint_beats(all_designs, [{"beat": s.scene_number, "text": s.spoken_line, "seconds": round(s.end_sec - s.start_sec, 1)} for s in storyboard.scenes], look, layout, header)
                 changed = []

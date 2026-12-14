@@ -417,3 +417,13 @@ The published-reel review showed the designer's typed camera coordinates were th
 - **layout_fix** widens a fitted frame (margin) when a subject, word or person is cut, and ignores set pieces running off the edge.
 
 Measured on proof run 2's own scenes (no new design): renderer problems 113 → 91, no cut-off labels. Subjects only get bigger when the designer picks a tight `focus`; code cannot make a close-up of a beat whose subjects span the whole set.
+
+## Concrete scenes: tags, motions, sounds, templates, a visual test set (2026-12-14)
+
+- **Label tags.** Named 3D labels are drawn as filled tags in their colour (white or dark text by brightness), readable over any background (`render.json` `labelPlate`). Card captions are at least 28 px.
+- **Real money.** The designer shows amounts as a few `rupee_note`/`rupee_coin` props of real denominations and counts with the things themselves, never pillars or tall stacks.
+- **Teaching motions (`do`).** `move`, `onto` (land on another object), `hop`, `pulse`, `spin`, `shake`, `scaleTo`, timed with `at`/`dur` (expressions allowed for `repeat` copies). Props keep `do` and `path` through prefab expansion.
+- **Sounds on events.** Appearing objects pop (money clinks); moves swish and land with a thud or clink; pulses pop; shakes tick. At most 4 object sounds per beat (`audio.json` `sfx`).
+- **Teaching templates (`teach`).** `combine`, `groups`, `share`, `compare` expand in code (`src/services/teach.py`) into real items with spacing, ids, pinned labels and motions.
+- **Fixes.** A fitted camera's first frame showed the end-of-beat state (the lazy solve left the sampled state in place); vision-retry redesigns now get the same code-side composition (templates, pins, fitted camera).
+- **Visual test set.** `scripts/eval_visual.py --label <name>`: 10 fixed topics (`config/visual_eval.json`), scripts cached once, designer + one review per topic, results in `docs/visual_eval.md`.

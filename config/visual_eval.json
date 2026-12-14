@@ -1,0 +1,16 @@
+{
+  "note": "Fixed topics for scripts/eval_visual.py: one per family of picture the studio must draw (money and counting, fractions, geometry, a mechanism, a cycle, a body system, a chemical change, a place, history, an everyday-life science). Keep this list fixed so runs compare.",
+  "duration_sec": 45,
+  "topics": [
+    {"subject": "Mathematics", "topic": "Order Of Operations", "class": 7},
+    {"subject": "Mathematics", "topic": "Equivalent Fractions", "class": 6},
+    {"subject": "Mathematics", "topic": "Area of a Triangle", "class": 7},
+    {"subject": "Science", "topic": "Simple Machines: The Lever", "class": 6},
+    {"subject": "Science", "topic": "The Water Cycle", "class": 6},
+    {"subject": "Science", "topic": "How the Heart Pumps Blood", "class": 7},
+    {"subject": "Science", "topic": "Acids and Bases in the Kitchen", "class": 7},
+    {"subject": "Social Science", "topic": "Latitudes and Longitudes", "class": 6},
+    {"subject": "Social Science", "topic": "The Harappan Cities", "class": 6},
+    {"subject": "Science", "topic": "Separation of Substances", "class": 6}
+  ]
+}

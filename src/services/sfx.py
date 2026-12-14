@@ -5,13 +5,15 @@ loudness normalisation then levels the whole track. Settings: config/audio.json 
 import math
 import os
 import wave
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 
 from src.services.config_loader import load_json
 
-DEFAULTS = {"enabled": True, "whoosh_db": -27, "pop_db": -25, "chime_db": -23, "tick_db": -30, "min_gap": 0.35}
+DEFAULTS = {"enabled": True, "whoosh_db": -27, "pop_db": -25, "chime_db": -23, "tick_db": -30, "clink_db": -27, "thud_db": -26, "swish_db": -31,
+            "min_gap": 0.35, "object_sounds_per_beat": 4}
+MONEY = ("rupee_coin", "rupee_note")
 
 
 def _cfg() -> Dict[str, Any]:
@@ -64,6 +66,73 @@ def tick(sr: int) -> np.ndarray:
     return out / (np.max(np.abs(out)) + 1e-9)
 
 
+def clink(sr: int) -> np.ndarray:
+    """A coin: a few bright inharmonic partials with a fast metallic decay."""
+    n = int(sr * 0.35); t = np.arange(n) / sr
+    out = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * d) for f, a, d in [(3150, 1.0, 14), (4720, 0.7, 18), (6180, 0.45, 24), (2240, 0.3, 11)])
+    out *= (1 - np.exp(-t * 3000))
+    return out / (np.max(np.abs(out)) + 1e-9)
+
+
+def thud(sr: int) -> np.ndarray:
+    """Something set down on a table: a low knock with a short body."""
+    n = int(sr * 0.16); t = np.arange(n) / sr
+    f = 150 * (1 + 0.8 * np.exp(-t * 60)); out = np.sin(2 * np.pi * np.cumsum(f) / sr) * np.exp(-t * 28) * (1 - np.exp(-t * 1500))
+    return out / (np.max(np.abs(out)) + 1e-9)
+
+
+def swish(sr: int) -> np.ndarray:
+    """A short, light whoosh for an object sliding across the scene."""
+    return whoosh(sr, dur=0.28, seed=7)
+
+
+def _when(v: Any, i: int = 0) -> Optional[float]:
+    """A time that is a number, or simple arithmetic (a `repeat` copy's "3.0+${i}*0.25"); else None."""
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        return float(v)
+    if isinstance(v, str):
+        e = v.replace("${i}", str(i))
+        if e and all(ch in "0123456789.+-*/() " for ch in e):
+            try:
+                return float(eval(e, {"__builtins__": {}}, {}))   # digits and operators only
+            except Exception:
+                return None
+    return None
+
+
+def object_events(sc: Dict[str, Any]) -> List[Tuple[float, str]]:
+    """Sounds for what objects do in one scene: a pop (a clink for money) as they appear, a swish when they move,
+    a thud (or clink) as they land, a soft pop for a pulse, a tick for a 'no' shake. Scene-relative times."""
+    out: List[Tuple[float, str]] = []
+    stack = list(sc.get("objects") or [])
+    while stack:
+        o = stack.pop()
+        if not isinstance(o, dict):
+            continue
+        stack += list(o.get("children") or [])
+        if o.get("type") in ("label", "light", "particles", "atmosphere", "glow"):
+            continue
+        money = o.get("prefab") in MONEY
+        for i in range(min(int(o.get("repeat") or 1), 3)):   # a row of copies sounds once or a few times, not 30
+            ap = o.get("appear") or {}
+            t = _when(ap.get("at"), i) if ap else None
+            if t is not None and t > 0.15:
+                out.append((t, "clink" if money else "pop"))
+            for a in o.get("do") or []:
+                if not isinstance(a, dict):
+                    continue
+                at, dur = _when(a.get("at", 0), i), _when(a.get("dur", 0.8), i) or 0.8
+                if at is None:
+                    continue
+                if "move" in a or "onto" in a:
+                    out += [(at, "swish"), (at + dur, "clink" if money else "thud")]
+                elif "pulse" in a:
+                    out.append((at, "pop"))
+                elif "shake" in a:
+                    out.append((at, "tick"))
+    return out
+
+
 def _quiz_think() -> float:
     try:
         return float(load_json("render.json").get("overlays", {}).get("quizThinkSeconds", 3))
@@ -94,6 +163,8 @@ def events(spec: Dict[str, Any]) -> List[Tuple[float, str]]:
                 while at + k < reveal - 0.3:
                     out.append((s0 + at + k, "tick")); k += 1.0
                 out.append((s0 + reveal, "chime"))
+        objs = sorted(object_events(sc))[: int(_cfg()["object_sounds_per_beat"])]
+        out += [(float(sc["start"]) + t, k) for t, k in objs if t < float(sc["end"]) - float(sc["start"])]
     out.sort()
     gap, kept, last = _cfg()["min_gap"], [], -9.0
     for t, k in out:   # never stack sounds: a cluttered track sounds cheap
@@ -113,7 +184,8 @@ def mix_into(audio_path: str, spec: Dict[str, Any], out_path: str) -> str:
     if sw != 2:
         return audio_path
     x = np.frombuffer(raw, dtype=np.int16).astype(np.float32).reshape(-1, ch) / 32768.0
-    bank = {"whoosh": (whoosh(sr), cfg["whoosh_db"]), "pop": (pop(sr), cfg["pop_db"]), "chime": (chime(sr), cfg["chime_db"]), "tick": (tick(sr), cfg["tick_db"])}
+    bank = {"whoosh": (whoosh(sr), cfg["whoosh_db"]), "pop": (pop(sr), cfg["pop_db"]), "chime": (chime(sr), cfg["chime_db"]), "tick": (tick(sr), cfg["tick_db"]),
+            "clink": (clink(sr), cfg["clink_db"]), "thud": (thud(sr), cfg["thud_db"]), "swish": (swish(sr), cfg["swish_db"])}
     for t, kind in events(spec):
         snd, db = bank[kind]; start = int(max(0.0, t) * sr)
         if start >= len(x):

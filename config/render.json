@@ -73,6 +73,7 @@
     "msaaSamples": 4,
     "shadowMapSize": 4096,
     "labelResolution": 2,
+    "labelPlate": true,
     "motionBlur": {
       "samples": 4,
       "adaptive": true,

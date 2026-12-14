@@ -37,7 +37,9 @@
       "book",
       "lamp",
       "tree",
-      "building"
+      "building",
+      "rupee_note",
+      "rupee_coin"
     ],
     "note": "Props listed here always get full docs in the designer prompt; other props and models get full docs only when they match the reel's topic, narration or visual world.",
     "auto_framing": true

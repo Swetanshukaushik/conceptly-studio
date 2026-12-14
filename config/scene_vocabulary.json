@@ -74,7 +74,8 @@
   "path": "walk/fly along waypoints: {points: [[x,y,z],...] (2+), start, end (scene seconds) or speed (units/s), ease: inout|linear|in|out, face (default true: turns to face the way it moves; use rotation[1] if the model's front is not +z), closed}. Added to `position`. Pair with a walking clip on animals.",
   "noGrass": "true: no 3D grass grows under this object (water never has grass)",
   "notToScale": "true: this object is deliberately not at real size (a diagram); exempt from the size checks. Say \"not to scale\" on screen.",
-  "real_height_m": "for a library model: this individual's real height when it differs from the species default (e.g. a kitten 0.14), so the size check stays accurate"
+  "real_height_m": "for a library model: this individual's real height when it differs from the species default (e.g. a kitten 0.14), so the size check stays accurate",
+  "do": "ready-made teaching motions, a list; each has at and dur (scene seconds; expressions allowed, e.g. \"2+${i}*0.3\" for repeat copies): {move:[x,y,z]} slide there and stay; {onto:\"<id>\", offset:[x,y,z]} land on top of that object (notes into a pile, lemons into a group, a coin into a hand); {hop:0.3} small jump to draw the eye; {pulse:0.25} swell and settle (the one being talked about); {spin:360}; {shake:0.06} a 'no' wobble for a wrong answer; {scaleTo:0.5} grow or shrink and stay. Each plays a matching sound (swish, landing thud or coin clink, pop, tick). Prefer these to hand-written position expressions."
  },
  "object_types": {
   "group": {
@@ -345,6 +346,19 @@
     "opacity": "0..1",
     "speed": "motion speed multiplier",
     "spread": "steam: how wide it spreads"
+   }
+  },
+  "teach": {
+   "about": "A teaching template: code stages a common move with real objects, spacing, pinned labels, motions and sounds. Use it whenever the beat adds, multiplies, shares/divides or compares quantities. Parts get ids <id>_... ; frame the template with focus/camera.fit on its id. item = any model or prop spec plus optional width (spacing, default 0.28), e.g. {\"type\":\"model\",\"asset\":\"lemon\",\"height\":0.2} or {\"type\":\"prop\",\"prefab\":\"rupee_coin\"}.",
+   "fields": {
+    "move": "combine | groups | share | compare",
+    "position": "where it stands (usually on the table top)",
+    "at": "start second",
+    "step": "seconds between stages",
+    "combine": "groups: [{count, item, label}] slide one group at a time onto a tray; total: label for the sum",
+    "groups": "rows, per, item: rows of `per` items appear one row at a time; label e.g. \"3 × 4 = 12\"",
+    "share": "count, plates, item: a heap dealt one by one onto plates; each: label per plate (\"2 each\")",
+    "compare": "left/right: {count, item, label}; winner: left|right; verdict_at: second when the winner pulses and the other shakes"
    }
   }
  },

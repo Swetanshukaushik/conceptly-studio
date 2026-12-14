@@ -1,0 +1,120 @@
+"""Visual test set: the scene designer on fixed topics, scored by the vision reviewer, so every change to the designer or the
+renderer shows a number before and after.
+  venv/bin/python scripts/eval_visual.py --label baseline [--engine CLAUDE_CODE] [--n 10]
+  venv/bin/python scripts/eval_visual.py --report            (rewrite docs/visual_eval.md from saved runs)
+
+Topics: config/visual_eval.json. Each topic's script is written once (writer v2 + fact check) and cached in
+output/visual_eval/scripts/, so later runs spend calls only on the designer and one review per topic. A run designs every beat
+(the designer's own renderer checks and fixes included, without the vision retry, so the number measures the designer itself),
+renders one frame per beat, and scores all frames of the topic in one review call. Results: output/visual_eval/runs/<label>/.
+A run stopped by a usage limit continues where it stopped.
+"""
+import argparse
+import glob
+import json
+import os
+import re
+import statistics
+import sys
+from typing import Dict, List
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from src.agents.factcheck_agent import FactCheckAgent  # noqa: E402
+from src.agents.scene3d_director import Scene3DDirector  # noqa: E402
+from src.agents.writer_v2 import WriterV2  # noqa: E402
+from src.engines.render.tier_free.studio3d_engine import Studio3DEngine  # noqa: E402
+from src.models.schemas import ReelGenerationTier, ReelScript  # noqa: E402
+from src.services import frame_qa  # noqa: E402
+from src.services.config_loader import load_json  # noqa: E402
+
+OUT = os.path.join(ROOT, "output", "visual_eval")
+TIER = ReelGenerationTier.FREE
+
+
+def slug(t: Dict) -> str:
+    return re.sub(r"[^a-z0-9]+", "_", f"{t['class']}_{t['topic']}".lower()).strip("_")
+
+
+def script_for(t: Dict, engine: str, duration: int) -> ReelScript:
+    path = os.path.join(OUT, "scripts", slug(t) + ".json")
+    if os.path.exists(path):
+        return ReelScript.model_validate(json.load(open(path)))
+    _, script, _ = WriterV2.write(topic_title=t["topic"], exam_type="NCERT", class_level=t["class"], subject=t["subject"], tier=TIER,
+                                  provider=engine, target_duration_sec=duration)
+    _, _, script = FactCheckAgent.verify_and_clean_script(script)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    json.dump(script.model_dump(), open(path, "w"), ensure_ascii=False, indent=1)
+    return script
+
+
+def run_topic(t: Dict, label: str, engine: str, duration: int) -> Dict:
+    folder = os.path.join(OUT, "runs", label, slug(t))
+    path = folder + ".json"
+    if os.path.exists(path):
+        return json.load(open(path))
+    script = script_for(t, engine, duration)
+    os.makedirs(folder, exist_ok=True)
+    sb = Scene3DDirector.direct_storyboard(script=script, subject=t["subject"], class_level=t["class"], exam_type="NCERT",
+                                           assets_dir=folder, tier=TIER, provider=engine)
+    mids = [sc.start_sec + 0.55 * (sc.end_sec - sc.start_sec) for sc in sb.scenes]
+    stills = Studio3DEngine.render_stills(Studio3DEngine.build_spec(sb, look=sb.style_bible), mids, folder, assets_dir=folder)
+    items = [{"beat": sc.scene_number, "path": p, "narration": sc.spoken_line, "intent": (sc.scene3d or {}).get("intent", "")} for sc, p in zip(sb.scenes, stills)]
+    verdict = frame_qa.judge_frames(items, "")
+    scores = {int(b): v["score"] for b, v in verdict.items()}
+    rec = {"topic": t["topic"], "class": t["class"], "subject": t["subject"], "label": label, "scores": scores,
+           "mean": round(statistics.mean(scores.values()), 2) if scores else 0, "issues": {int(b): v["issues"][:3] for b, v in verdict.items()},
+           "design_notes": (sb.qa or [])[:6]}
+    json.dump({"storyboard": sb.model_dump()}, open(os.path.join(folder, "storyboard.json"), "w"), ensure_ascii=False)
+    json.dump(rec, open(path, "w"), ensure_ascii=False, indent=1)
+    return rec
+
+
+def report() -> None:
+    pass_score = int(load_json("qa.json")["pass_score"])
+    runs: Dict[str, Dict[str, Dict]] = {}
+    for p in sorted(glob.glob(os.path.join(OUT, "runs", "*", "*.json"))):
+        r = json.load(open(p)); runs.setdefault(r["label"], {})[r["topic"]] = r
+    if not runs:
+        return
+    labels = sorted(runs, key=lambda lb: min(os.path.getmtime(p) for p in glob.glob(os.path.join(OUT, "runs", lb, "*.json"))))
+    topics = [t["topic"] for t in load_json("visual_eval.json")["topics"]]
+    md = ["# Visual test set", "", f"Scene designer on fixed topics (config/visual_eval.json), one frame per beat scored out of 10 by the vision reviewer "
+          f"(pass score {pass_score}). Runs in the order they were made; written by scripts/eval_visual.py.", "",
+          "| Run | Topics | Mean | Scenes passing |", "|---|---|---|---|"]
+    for lb in labels:
+        rs = list(runs[lb].values()); allsc = [s for r in rs for s in r["scores"].values()]
+        if allsc:
+            md.append(f"| {lb} | {len(rs)} | {statistics.mean(allsc):.2f} | {sum(s >= pass_score for s in allsc)} of {len(allsc)} |")
+    md += ["", "| Topic | " + " | ".join(labels) + " |", "|---|" + "---|" * len(labels)]
+    for tp in topics:
+        md.append(f"| {tp} | " + " | ".join(str(runs[lb][tp]["mean"]) if tp in runs[lb] else "" for lb in labels) + " |")
+    last = runs[labels[-1]]
+    md += ["", f"## Weakest scenes in `{labels[-1]}`", ""]
+    weak = sorted(((s, r["topic"], b, r["issues"].get(str(b)) or r["issues"].get(b) or []) for r in last.values() for b, s in r["scores"].items()), key=lambda x: x[0])[:12]
+    md += [f"- {tp}, beat {b}: {s}/10: " + "; ".join(iss) for s, tp, b, iss in weak]
+    open(os.path.join(ROOT, "docs", "visual_eval.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--label", default="run")
+    ap.add_argument("--engine", default=os.environ.get("ENGINE", "CLAUDE_CODE"))
+    ap.add_argument("--n", type=int, default=10)
+    ap.add_argument("--report", action="store_true")
+    a = ap.parse_args(argv)
+    if not a.report:
+        cfg = load_json("visual_eval.json")
+        for t in cfg["topics"][: a.n]:
+            try:
+                r = run_topic(t, a.label, a.engine, int(cfg.get("duration_sec", 45)))
+                print(f"{r['mean']:>5}  {t['topic']}", flush=True)
+            except Exception as e:   # one topic failing (a usage limit, a bad plan) must not lose the others
+                print(f"FAILED {t['topic']}: {type(e).__name__}: {str(e)[:160]}", flush=True)
+            report()
+    report()
+    print("wrote docs/visual_eval.md")
+
+
+if __name__ == "__main__":
+    main()

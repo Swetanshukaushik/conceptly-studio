@@ -382,7 +382,7 @@ export class Engine {
     for (const [k, v] of Object.entries(merged)) params[k] = typeof v === 'string' && !v.startsWith('#') && /[-+*/^(),<>!&|%]/.test(v) ? `(${v})` : v;
     for (let pass = 0; pass < 6; pass++) params = this.subst(params, params); // parameters may reference one another (poses use ${speed})
     const tree = this.subst(JSON.parse(JSON.stringify(pf.objects)), params);
-    return [{ type: 'group', id: o.id || o.prefab, background: pf.background || o.background, helper: pf.helper || o.helper, position: o.position, rotation: o.rotation, scale: o.scale, appear: o.appear, vanish: o.vanish, visible: o.visible, parent: o.parent, children: this.expandProps(tree, depth + 1) }];
+    return [{ type: 'group', id: o.id || o.prefab, background: pf.background || o.background, helper: pf.helper || o.helper, position: o.position, rotation: o.rotation, scale: o.scale, appear: o.appear, vanish: o.vanish, visible: o.visible, parent: o.parent, do: o.do, path: o.path, vars: o.vars, noGrass: o.noGrass, children: this.expandProps(tree, depth + 1) }];   // motions travel with the prop
   }
 
   // Reads the sun from a photographed sky (equirectangular HDR): the brightest patch of the upper half gives its direction and
@@ -674,6 +674,49 @@ export class Engine {
     at.peakSpeed = (len / Math.max(1e-3, t1 - t0)) * (cfg.closed || cfg.ease === 'linear' ? 1 : 1.5);   // eased motion peaks at about 1.5x its average speed
     at.dist = (t) => { const raw = (t - t0) / Math.max(1e-3, t1 - t0); return len * (cfg.closed ? Math.max(0, raw) : easeFn(Math.min(1, Math.max(0, raw)))); };
     return at;
+  }
+
+  // Ready-made teaching motions (`do`: a list, each with `at` and `dur` in scene seconds, eased in and out):
+  //   {move: [x,y,z]}            slide to that place (absolute, the object's own parent space) and stay
+  //   {onto: "<id>", offset}     land on top of that object (follows it if it moves), e.g. notes into a pile, lemons into a group
+  //   {hop: 0.3}                 a small jump to draw the eye      {pulse: 0.25}  swell and settle (scale +25%)
+  //   {spin: 360}                turn about the vertical axis      {shake: 0.06}  a quick 'no' wobble (wrong answer)
+  //   {scaleTo: 0.5}             grow or shrink and stay
+  // Numbers may be expressions (so `repeat` copies can stagger with ${i}).
+  makeActions(list, pos, index, warn, name) {
+    const N = (v, d) => numeric(v ?? d, warn);
+    const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
+    const acts = [].concat(list || []).filter((a) => a && typeof a === 'object').map((a) => ({
+      a, at: N(a.at, 0), dur: N(a.dur, a.shake || a.pulse || a.hop ? 0.5 : 0.8),
+      to: Array.isArray(a.move) ? a.move.map((v) => N(v, 0)) : null, off: (a.offset || [0, 0, 0]).map((v) => N(v, 0)),
+      amt: N(a.hop ?? a.pulse ?? a.spin ?? a.shake ?? a.scaleTo ?? 0, 0),
+    }));
+    for (const x of acts) if (!['move', 'onto', 'hop', 'pulse', 'spin', 'shake', 'scaleTo'].some((k) => k in x.a)) warn(`"${name}": unknown action in do: ${JSON.stringify(x.a).slice(0, 60)}`);
+    const b = new THREE.Box3(), v = new THREE.Vector3(); let warned = false;
+    return (node, c) => {
+      let kS = 1;
+      for (const x of acts) {
+        const at = x.at(c), dur = Math.max(0.05, x.dur(c)), u = (c.t - at) / dur;
+        if (u <= 0) continue;
+        const k = ease(u), bell = u < 1 ? Math.sin(Math.PI * u) : 0, a = x.a;
+        if (x.to) {
+          const c0 = { ...c, t: at, p: c.dur ? at / c.dur : 0 };
+          node.position.x += (x.to[0](c) - pos[0](c0)) * k; node.position.y += (x.to[1](c) - pos[1](c0)) * k; node.position.z += (x.to[2](c) - pos[2](c0)) * k;
+        } else if (a.onto) {
+          const t = index[a.onto];
+          if (!t) { if (!warned) { warned = true; warn(`"${name}": do.onto "${a.onto}" is not an object id`); } continue; }
+          t.updateMatrixWorld(true); b.setFromObject(t); if (b.isEmpty()) continue;
+          v.set((b.min.x + b.max.x) / 2 + x.off[0](c), b.max.y + x.off[1](c), (b.min.z + b.max.z) / 2 + x.off[2](c));
+          if (node.parent) { node.parent.updateMatrixWorld(true); node.parent.worldToLocal(v); }
+          node.position.lerp(v, k);
+        } else if ('hop' in a) node.position.y += (x.amt(c) || 0.3) * bell;
+        else if ('pulse' in a) kS *= 1 + (x.amt(c) || 0.25) * bell;
+        else if ('spin' in a) node.rotation.y += (x.amt(c) || 360) * DEG * k;
+        else if ('shake' in a) node.position.x += (x.amt(c) || 0.06) * Math.sin(u * 6 * Math.PI) * (1 - Math.min(1, u)) * (u < 1 ? 1 : 0);
+        else if ('scaleTo' in a) kS *= 1 + ((x.amt(c) || 1) - 1) * k;
+      }
+      return kS;
+    };
   }
 
   // Wind sway: vertices move sideways in proportion to the square of their height in the mesh, so the base stays planted and
@@ -1102,7 +1145,13 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       return st.solved;
     };
     const at = (ctx) => {
-      const s = st.solved || solve(); const p = Math.min(1, Math.max(0, ctx.p ?? 0)); const e = p * p * (3 - 2 * p);
+      let s = st.solved;
+      if (!s) {   // solving samples the motion over the beat; put this frame's own state back before it is drawn
+        s = solve();
+        for (const r of scope.dyn) { try { r.update(ctx); } catch { /* reported by the frame loop */ } }
+        self.applyPins(scope); root.updateMatrixWorld(true);
+      }
+      const p = Math.min(1, Math.max(0, ctx.p ?? 0)); const e = p * p * (3 - 2 * p);
       const az = az0 + orbit * (e - 0.5), dist = s.d * (1 - push * e);
       const pos = s.c.clone().add(dirAt(az).multiplyScalar(dist));
       const tgt = s.c.clone().add(new THREE.Vector3(0, -s.aimDrop * (dist / (s.d * (1 - push))), 0));
@@ -1343,6 +1392,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     const appear = o.appear ? { t0: numeric(o.appear.at ?? 0, warn), dur: o.appear.duration ?? 0.5, style: o.appear.style || 'pop' } : null;
     const vanish = o.vanish ? { t0: numeric(o.vanish.at, warn), dur: o.vanish.duration ?? 0.3 } : null;
     const visible = o.visible !== undefined ? numeric(o.visible, warn) : null;
+    const acts = o.do ? this.makeActions(o.do, pos, index, warn, o.id || o.type) : null;   // ready-made teaching motions
     const route = o.path ? this.makeRoute(o.path) : null;   // walking/flying along waypoints, turning to face the way it goes
     if (route) node.userData.route = route;   // a walking clip reads the distance travelled from here
 
@@ -1355,8 +1405,9 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
         node.position.set(pos[0](c), pos[1](c), pos[2](c));
         node.rotation.set(rot[0](c) * DEG, rot[1](c) * DEG, rot[2](c) * DEG);
         if (route) { const r = route(c.t); node.position.add(r.p); if (r.yaw !== null) node.rotation.y += r.yaw - (node.userData.frontYaw || 0); }
-        let k = 1, alpha = 1, show = true;
-        if (appear) { const a = appear.t0(c); const x = (c.t - a) / appear.dur; if (x <= 0) show = false; else { const xx = Math.min(1, x); k = appear.style === 'fade' ? 1 : popEase(xx); alpha = Math.min(1, xx * 1.6); } }
+        const kAct = acts ? acts(node, c) : 1;
+        let k = kAct, alpha = 1, show = true;
+        if (appear) { const a = appear.t0(c); const x = (c.t - a) / appear.dur; if (x <= 0) show = false; else { const xx = Math.min(1, x); k = kAct * (appear.style === 'fade' ? 1 : popEase(xx)); alpha = Math.min(1, xx * 1.6); } }
         if (vanish) { const v = vanish.t0(c); const x = (c.t - v) / vanish.dur; if (x >= 1) show = false; else if (x > 0) { k *= 1 - x * 0.35; alpha *= 1 - x; } }
         if (visible && visible(c) <= 0) show = false;
         node.visible = show && !node.userData.noImage;
@@ -1397,12 +1448,24 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     const o = { ...o0, text: String(o0.text ?? '').replace(/^\((-?\d+(?:\.\d+)?)\)$/, '$1') };   // prefab params that contain an operator arrive parenthesised: show plain numbers as numbers
     const res = this.cfg.renderer.labelResolution; const fam = this.cfg.typography.family;
     const size = 96; const c = document.createElement('canvas'); const x = c.getContext('2d');
-    x.font = `800 ${size}px "${fam}"`; const w = Math.ceil(x.measureText(o.text).width) + 40;
+    x.font = `800 ${size}px "${fam}"`; const w = Math.ceil(x.measureText(o.text).width) + 72;   // room for the plate's rounded ends
     c.width = w * res / 2 * 2; c.height = (size + 40) * res; const s = res;
     const x2 = c.getContext('2d'); x2.scale(s, s); x2.font = `800 ${size}px "${fam}"`; x2.textBaseline = 'middle'; x2.textAlign = 'center';
-    const col = this.color(o.color ?? 'ink', look).getStyle();
+    const colC = this.color(o.color ?? 'ink', look), col = colC.getStyle();
+    if (o.plate ?? (o.id ? this.cfg.renderer.labelPlate ?? true : false)) {   // (named labels only: prefab parts such as axis ticks stay bare) a rounded plate behind the words keeps them readable over any background or clutter
+      const lum = 0.2126 * colC.r + 0.7152 * colC.g + 0.0722 * colC.b;   // linear luminance of the label colour
+      const pw = c.width / s, ph = c.height / s, r = (ph - 16) / 2;
+      x2.fillStyle = col; x2.beginPath(); x2.roundRect(6, 8, pw - 12, ph - 16, r); x2.fill();   // a filled tag in the label's colour
+      x2.fillStyle = lum > 0.3 ? '#0b1020' : '#ffffff'; x2.fillText(o.text, pw / 2, ph / 2);
+      const tex0 = new THREE.CanvasTexture(c); tex0.colorSpace = THREE.SRGBColorSpace; tex0.anisotropy = 8;
+      return this.labelMesh(o, tex0, c);
+    }
     x2.shadowColor = col; x2.shadowBlur = o.glow ? 24 : 0; x2.fillStyle = col; x2.fillText(o.text, (c.width / s) / 2, (c.height / s) / 2);
     const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+    return this.labelMesh(o, tex, c);
+  }
+
+  labelMesh(o, tex, c) {
     const h = this.staticNum(o.size, 0.5, 'size', o, { ctxExtra: {} }); const aspect = c.width / c.height;
     const m = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(h * aspect, h), m);

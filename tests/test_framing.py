@@ -71,3 +71,29 @@ def test_renderer_keeps_a_pinned_label_and_its_object_in_a_fitted_frame():
     good = Studio3DEngine.lint(spec)
     assert any("crate" in p or "t1" in p for p in bad)
     assert not any("cropped" in p or "too small" in p or "pin target" in p for p in good), good
+
+
+def test_teaching_templates_expand_into_staged_real_objects():
+    from src.services import teach
+    lemon = {"type": "model", "asset": "lemon", "height": 0.2}
+    d = {"objects": [{"type": "teach", "id": "div", "move": "share", "count": 6, "plates": 3, "item": lemon, "each": "2 each"},
+                     {"type": "teach", "id": "add", "move": "combine", "groups": [{"count": 2, "item": lemon, "label": "2"}, {"count": 3, "item": lemon}], "total": "5"},
+                     {"type": "teach", "id": "x", "move": "juggle"}]}
+    problems = teach.expand(d)
+    assert len(problems) == 1 and "juggle" in problems[0]
+    div, add = d["objects"][0], d["objects"][1]
+    assert div["type"] == "group" and div["id"] == "div"
+    dealt = [c for c in div["children"] if c["id"].startswith("div_i")]
+    assert len(dealt) == 6 and dealt[4]["do"][0]["onto"] == "div_p1"              # item 4 goes to plate 1 (4 % 3)
+    each = [c for c in div["children"] if c["type"] == "label"]
+    assert len(each) == 3 and all(lb["pin"].startswith("div_i") for lb in each)   # above the items, not hiding them
+    total = next(c for c in add["children"] if c["id"] == "add_total")
+    assert total["pin"].startswith("add_g") and any(c.get("vanish") for c in add["children"] if c["type"] == "label")
+    assert framing.subjects({"objects": d["objects"][:2]}) == ["div", "add"]   # a template counts as the beat's subject
+
+
+def test_object_motions_make_matching_sounds():
+    from src.services import sfx
+    spec = {"scenes": [{"start": 0, "end": 5, "overlays": [], "objects": [
+        {"type": "prop", "prefab": "rupee_note", "id": "n", "appear": {"at": 1}, "do": [{"onto": "pile", "at": 2, "dur": 0.6}]}]}]}
+    assert sfx.events(spec) == [(1.0, "clink"), (2.0, "swish"), (2.6, "clink")]

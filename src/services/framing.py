@@ -49,7 +49,9 @@ def oid(o: Dict[str, Any]) -> Optional[str]:
 
 
 def _moves(o: Dict[str, Any]) -> bool:
-    return bool(o.get("appear") or o.get("path")) or any(isinstance(x, str) and ("t" in x or "p" in x)
+    if any(_moves(c) for c in o.get("children") or [] if isinstance(c, dict)):   # a group whose parts move (a teaching template)
+        return True
+    return bool(o.get("appear") or o.get("path") or o.get("do")) or any(isinstance(x, str) and ("t" in x or "p" in x)
                                                           for k in ("position", "rotation", "scale") for x in (o.get(k) if isinstance(o.get(k), list) else [o.get(k)]))
 
 
