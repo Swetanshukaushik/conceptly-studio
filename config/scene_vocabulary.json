@@ -284,7 +284,7 @@
    }
   },
   "model": {
-   "about": "A real, photo-scanned 3D model from the model library (lab apparatus, instruments, plants, fruit, rocks, household objects). Prefer it over building the same thing from primitives. Its base sits on y = 0 at `position`. For science, set the scene's `units_per_metre` (e.g. 10: 1 unit = 10 cm) and give no height or size, so every model keeps its true real-world proportions.",
+   "about": "A real 3D model from the model library (lab apparatus, instruments, plants, fruit and vegetables, kitchen utensils, furniture, rocks, household objects; photo-scanned or clean low-poly). Prefer it over building the same thing from primitives. Its base sits on y = 0 at `position`. For science, set the scene's `units_per_metre` (e.g. 10: 1 unit = 10 cm) and give no height or size, so every model keeps its true real-world proportions.",
    "fields": {
     "asset": "model id from the Model library list (exact spelling)",
     "height": "height in scene units (or use size)",

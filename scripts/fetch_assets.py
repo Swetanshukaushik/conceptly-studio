@@ -82,6 +82,8 @@ def fetch_member(e):
     import zipfile
     a = e["archive"]; zpath = os.path.join(LIBRARY, "_archives", a["md5"] + ".zip"); os.makedirs(os.path.dirname(zpath), exist_ok=True)
     if not (os.path.exists(zpath) and md5(zpath) == a["md5"]):
+        if not a.get("url"):   # hosts that only give signed, expiring links (e.g. Kenney): download by hand from the pack page
+            raise RuntimeError(f"{e['id']}: download the pack from {a.get('page')} and save it as {zpath} (md5 {a['md5']})")
         fetch({"id": e["id"] + " (archive)", "file": os.path.relpath(zpath, LIBRARY), "url": a["url"], "md5": a["md5"]})
     p = os.path.join(LIBRARY, e["file"]); os.makedirs(os.path.dirname(p), exist_ok=True)
     with zipfile.ZipFile(zpath) as z, open(p, "wb") as out:
@@ -144,7 +146,7 @@ def main(argv=None):
     if a.check or not missing:
         return 1 if (a.check and missing) else 0
     for e in missing:
-        print(f"fetching {e['id']} from {e.get('url') or (e['archive']['url'] + ' -> ' + e['member'] if 'archive' in e else 'build: ' + e['build'])}")
+        print(f"fetching {e['id']} from {e.get('url') or ((e['archive']['url'] or e['archive'].get('page')) + ' -> ' + e['member'] if 'archive' in e else 'build: ' + e['build'])}")
         fetch(e)
     print("all assets present and verified")
     return 0

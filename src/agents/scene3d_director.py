@@ -197,13 +197,14 @@ class Scene3DDirector:
         rows = [m for m in lib.get("models", []) if os.path.exists(os.path.join(root, m["entry"]))]
         if not rows:
             return ""
-        out = ["", "", "Model library (object type `model`, field `asset`; real photo-scanned objects, prefer them to primitives for these things):"]
+        out = ["", "", "Model library (object type `model`, field `asset`; real 3D objects, prefer them to primitives for these things; ones marked stylised are clean low-poly models: in one scene keep the same kind of thing in one style):"]
         others = []
         for m in rows:
             if focus and not Scene3DDirector._relevant(m["id"], " ".join(m.get("tags", [])) + " " + m["name"], focus, pack):
                 others.append(m["id"]); continue
-            size = f" real size about {' x '.join(f'{v:g}' for v in m['real_size_m'])} m;" if m.get("real_size_m") else ""
-            out.append(f"- {m['id']}: {m['name']};{size} tags: {', '.join(m.get('tags', [])[:6])}")
+            size = f" real size about {' x '.join(f'{v:g}' for v in m['real_size_m'])} m;" if m.get("real_size_m") else "" if not m.get("real_height_m") else f" about {m['real_height_m']:g} m tall;"
+            style = " stylised;" if "stylised" in (m.get("style") or "") else ""
+            out.append(f"- {m['id']}: {m['name']};{style}{size} tags: {', '.join(m.get('tags', [])[:6])}")
         if others:
             out.append("- also installed (use only if the narration needs it): " + ", ".join(others))
         return "\n".join(out)
