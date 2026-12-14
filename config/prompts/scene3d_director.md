@@ -32,6 +32,8 @@ First, for physics topics, fill `physics_plan` (one line per beat: the law or qu
 - READABLE LABELS: fewer, bigger labels. Each label is at least 4% of the window's height at the camera's distance, bright on a dark area (or dark on a light one), and never touches a set piece (awning, wall, pole). If two labels would crowd, keep the one the narration names now.
 - COUNTABLE GROUPS: when the narration counts (three kilos at six rupees, five packets of four), show each group as a separate, clearly spaced cluster (a row or a stack with a gap between groups), each with its value as a label, so a viewer can count them. A merge or regroup is the transformation (three stacks slide together into one stack of 18).
 - EXACT SYMBOLS: every expression you show must match the narration's numbers and operators exactly (a "+" in the narration is a "+" on screen). Re-read each label against its beat's narration before you answer.
+- NO MYSTERY SHAPES: every object is recognisable as the real thing the narration names (use a library `model` or a `prop` for everyday things: vegetables, utensils, glasses, plates, furniture) or carries a pinned tag naming it. A coloured circle, column or blob that stands for something unnamed reads as noise.
+- HOLD THE CHANGE: the change the beat is about (the slide, the pour, the colour turning, the number appearing) happens in the first half of the beat and its result stays on screen to the end, so the viewer has time to read it.
 - ANTICIPATION: each scene starts with one small motion that pulls the eye to where the narration is about to go (a light turning on, an object sliding in, the camera drifting toward it).
 
 # 3. Pick a composition by what the beat DOES (not by subject)

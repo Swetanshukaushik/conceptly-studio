@@ -1,0 +1,100 @@
+{
+ "about": "Kitchen sieve (chhalni): a steel ring with a wire mesh and a handle, about 25 cm across. Small grains fall through, bigger ones stay on the mesh. Lift it with `do`/position to sieve.",
+ "params_doc": {
+  "holes": "how many mesh holes across (more = finer mesh)",
+  "mesh": "mesh colour"
+ },
+ "params": {
+  "holes": 28,
+  "mesh": "#c3c8cf"
+ },
+ "bounds": {
+  "size": [
+   0.4,
+   0.06
+  ],
+  "center": [
+   0.07,
+   0.03
+  ]
+ },
+ "objects": [
+  {
+   "type": "torus",
+   "radius": 0.125,
+   "tube": 0.008,
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "position": [
+    0,
+    0.05,
+    0
+   ],
+   "material": {
+    "color": "#c9ccd1",
+    "roughness": 0.3,
+    "metalness": 0.9
+   }
+  },
+  {
+   "type": "cylinder",
+   "radiusTop": 0.125,
+   "radiusBottom": 0.115,
+   "height": 0.045,
+   "openEnded": true,
+   "position": [
+    0,
+    0.0275,
+    0
+   ],
+   "material": {
+    "color": "#c9ccd1",
+    "roughness": 0.3,
+    "metalness": 0.9,
+    "doubleSided": true
+   }
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.115,
+   "height": 0.003,
+   "position": [
+    0,
+    0.006,
+    0
+   ],
+   "material": {
+    "color": "${mesh}",
+    "roughness": 0.5,
+    "metalness": 0.7,
+    "opacity": 0.85,
+    "pattern": {
+     "kind": "grid",
+     "count": "${holes}",
+     "color2": "#6d737b"
+    }
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.15,
+    0.012,
+    0.022
+   ],
+   "position": [
+    0.2,
+    0.05,
+    0
+   ],
+   "material": {
+    "color": "#3b2a1e",
+    "roughness": 0.6,
+    "metalness": 0
+   }
+  }
+ ]
+}
