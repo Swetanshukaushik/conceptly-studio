@@ -28,7 +28,7 @@
     {
       "type": "ambient",
       "color": "#ffffff",
-      "intensity": 0.45
+      "intensity": 0.3
     },
     {
       "type": "directional",
@@ -55,7 +55,7 @@
   "floor": {
     "enabled": true,
     "y": 0,
-    "color": "#e7eef7",
+    "color": "#c6d3e3",
     "roughness": 0.55,
     "metalness": 0,
     "grid": {
@@ -72,7 +72,7 @@
       "radius": 0.4,
       "threshold": 0.98
     },
-    "vignette": 0.28,
+    "vignette": 0.18,
     "grain": 0.012,
     "chromatic": 0.0003,
     "contrast": 1.12,

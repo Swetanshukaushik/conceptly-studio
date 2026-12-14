@@ -153,6 +153,9 @@ export class Engine {
       const tex = await new THREE.TextureLoader().loadAsync(this.narrator.photo.image); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; this.photoTexture = tex;
     }
     this.scenes = this.spec.scenes.slice().sort((a, b) => a.start - b.start);
+    for (const sc of this.scenes) for (const it of sc.overlays || []) {   // a big pop word in the middle of the picture covers what the beat shows: it goes to the upper band, which the framing keeps free
+      if (it && it.kind === 'pop' && (!it.anchor || ['center', 'middle'].includes(it.anchor))) it.anchor = 'upper';
+    }
     for (const sc of this.scenes) this.resolveWordTimes(sc);   // {"word": "tadpole"} anywhere a time is expected -> the moment it is spoken
     this.lookCache = {};
   }
@@ -458,6 +461,7 @@ export class Engine {
       color: this.color(f.color, look), roughness: f.roughness, metalness: f.metalness, envMapIntensity: f.reflectMix ?? 0.6,
       emissive: new THREE.Color('#ffffff'), emissiveMap: gridTex, emissiveIntensity: (f.grid?.opacity ?? 0.1) * 5,
       alphaMap: new THREE.CanvasTexture(fade), transparent: true, depthWrite: true,
+      polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 8,   // a scene's own ground laid at floor height wins instead of flickering through it
     });
     const geo = new THREE.PlaneGeometry(size, size); geo.rotateX(-Math.PI / 2);
     const floor = new THREE.Mesh(geo, mat); floor.position.y = f.y ?? 0; floor.receiveShadow = true;
@@ -1106,42 +1110,68 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
         const missing = ids.filter((id) => !seen.has(id)); if (missing.length) self.warn(`camera.fit: unknown object id ${JSON.stringify(missing)}`);
       } else nodes = root.children.filter((n) => n.userData.kind && !skipKinds.has(n.userData.kind) && !n.userData.background);
       const fitted = new Set(nodes);
-      const pinned = (scope.pins || []).filter((p) => fitted.has(p.index[p.o.pin])).map((p) => p.node);   // labels on the subjects are framed with them
+      const pinned = (scope.pins || []).filter((p) => fitted.has(p.index[p.o.pin])).map((p) => [p.node, p.index[p.o.pin]]);   // labels on the subjects are framed with them
       const box = new THREE.Box3(), b = new THREE.Box3(), pts = [];
       const addBox = (bb) => { box.union(bb); for (const x of [bb.min.x, bb.max.x]) for (const y of [bb.min.y, bb.max.y]) for (const z of [bb.min.z, bb.max.z]) pts.push(new THREE.Vector3(x, y, z)); };
       const addNode = (n) => {   // the corners of each mesh's own box hug the real shape far better than one box around everything
         const before = pts.length;
-        n.traverse((m) => { if (!m.isMesh || !m.geometry || m.userData.helper) return; if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); b.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld); if (!b.isEmpty() && b.getSize(new THREE.Vector3()).length() < 200 && pts.length < 24000) addBox(b); });
+        n.traverse((m) => {
+          if (!(m.isMesh || m.isPoints) || !m.geometry || m.userData.helper || !shown(m)) return;
+          if (m.isInstancedMesh) { if (!m.count) return; m.computeBoundingBox(); b.copy(m.boundingBox).applyMatrix4(m.matrixWorld); }   // where the copies are, not the template at the origin
+          else { if (!m.geometry.boundingBox || m.isPoints) m.geometry.computeBoundingBox(); b.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld); }   // particles move: measure them now
+          if (!b.isEmpty() && b.getSize(new THREE.Vector3()).length() < 200 && pts.length < 24000) addBox(b); });
         if (pts.length === before) { b.setFromObject(n); if (!b.isEmpty() && b.getSize(new THREE.Vector3()).length() < 200) addBox(b); }
       };
-      for (const p of [0, 0.5, 1]) {   // sample the subjects' motion over the beat
+      const shown = (n) => { for (let q = n; q && q !== root; q = q.parent) if (!q.visible) return false; return true; };   // hidden (not yet appeared, vanished) parts are not framed
+      for (const p of [0, 0.25, 0.5, 0.75, 1]) {   // sample the subjects' motion over the beat
         const ctx = { ...scope.ctxExtra, t: p * dur, p, T: 0, dur, ts: 0 };
         for (const r of scope.dyn) { try { r.update(ctx); } catch { /* the frame loop reports expression errors */ } }
         self.applyPins(scope); root.updateMatrixWorld(true);
-        for (const n of pinned) { const s = n.scale.clone(); n.scale.set(1, 1, 1); n.updateMatrixWorld(true); b.setFromObject(n); n.scale.copy(s); if (!b.isEmpty()) addBox(b); }   // at full size, even before it pops in
-        for (const n of nodes) addNode(n);
+        for (const [n, tg] of pinned) { if (!shown(tg)) continue; const s = n.scale.clone(); n.scale.set(1, 1, 1); n.updateMatrixWorld(true); b.setFromObject(n); n.scale.copy(s); if (!b.isEmpty()) addBox(b); }   // at full size, even before it pops in
+        for (const n of nodes) if (shown(n)) addNode(n);
       }
       if (box.isEmpty()) addBox(new THREE.Box3(new THREE.Vector3(-1, 0, -1), new THREE.Vector3(1, 2, 1)));
       const c = box.getCenter(new THREE.Vector3()), corners = pts.map((q) => q.sub(c));
       const tanV = Math.tan(fov * DEG / 2), tanH = tanV * (self.W / self.H);
       const top = 1 - 2 * topSafe, bottom = -1 + 2 * capSafe, band = (top - bottom) / margin;
       const basis = (az) => { const f = dirAt(az).negate(); const r = new THREE.Vector3().crossVectors(f, new THREE.Vector3(0, 1, 0)).normalize(); const u = new THREE.Vector3().crossVectors(r, f); return { f, r, u }; };
-      const fits = (d) => {
+      // Free rectangles (NDC) the subjects may use. A 3D narrator standing in the picture blocks its corner: the subjects go
+      // either above its head (full width) or beside it (full height), whichever lets them be bigger.
+      const rects = [{ x0: -1, x1: 1, y0: bottom, y1: top }];
+      const slot = self.layout.narrator, nr = self.narrator;
+      if (nr && nr.kind !== 'photo' && slot) {
+        const headNdc = -1 + 2 * (slot.bottomFrac + slot.heightFrac) + 0.04;   // top of the head plus a little air
+        const bodyW = 1.1 * slot.heightFrac / 1.25 * 2 * (self.win.height / self.win.width);   // NDC width of the body and arms
+        const inner = 1 - 2 * slot.marginFrac - bodyW - 0.04;
+        const right = (nr.side || slot.side) !== 'left';
+        if (headNdc < top - 0.2) rects[0] = { x0: -1, x1: 1, y0: Math.max(bottom, headNdc), y1: top };
+        if (inner > -0.6) rects.push(right ? { x0: -1, x1: inner, y0: bottom, y1: top } : { x0: -inner, x1: 1, y0: bottom, y1: top });
+      }
+      const spans = (d, az) => {
+        const { f, r, u } = basis(az); let xmin = 1e9, xmax = -1e9, ymin = 1e9, ymax = -1e9;
+        for (const p of corners) { const z = d + p.dot(f); if (z <= 0.05) return null; const x = p.dot(r) / (z * tanH), y = p.dot(u) / (z * tanV); xmin = Math.min(xmin, x); xmax = Math.max(xmax, x); ymin = Math.min(ymin, y); ymax = Math.max(ymax, y); }
+        return { xmin, xmax, ymin, ymax };
+      };
+      const fitsIn = (R) => (d) => {
         for (const az of [az0 - orbit / 2, az0, az0 + orbit / 2]) {   // the frame must hold for the whole orbit
-          const { f, r, u } = basis(az); let ymin = 1e9, ymax = -1e9;
-          for (const p of corners) { const z = d + p.dot(f); if (z <= 0.05) return false; const x = p.dot(r) / (z * tanH), y = p.dot(u) / (z * tanV); if (Math.abs(x) > 1 / margin) return false; ymin = Math.min(ymin, y); ymax = Math.max(ymax, y); }
-          if (ymax - ymin > band) return false;
+          const q = spans(d, az); if (!q) return false;
+          if (q.xmax - q.xmin > (R.x1 - R.x0) / margin || q.ymax - q.ymin > (R.y1 - R.y0) / margin) return false;
         }
         return true;
       };
-      let lo = 0.05, hi = 1; while (!fits(hi) && hi < 2000) hi *= 2;
-      for (let k = 0; k < 40; k++) { const mid = (lo + hi) / 2; if (fits(mid)) hi = mid; else lo = mid; }
+      let best = null;
+      for (const R of rects) {
+        const fits = fitsIn(R);
+        let lo = 0.05, hi = 1; while (!fits(hi) && hi < 2000) hi *= 2;
+        for (let k = 0; k < 40; k++) { const mid = (lo + hi) / 2; if (fits(mid)) hi = mid; else lo = mid; }
+        if (!best || hi < best.hi * 0.97) best = { hi, R };   // the first (centred) rectangle wins near-ties
+      }
+      const { hi, R } = best;
       const d = hi / (1 - push);   // the push-in ends exactly at the fitted distance
-      // place the subjects' vertical centre in the middle of the free band
-      const { f, u } = basis(az0); let ymin = 1e9, ymax = -1e9;
-      for (const p of corners) { const z = hi + p.dot(f); const y = p.dot(u) / (z * tanV); ymin = Math.min(ymin, y); ymax = Math.max(ymax, y); }
-      const shiftNdc = (top + bottom) / 2 - (ymin + ymax) / 2;
-      st.solved = { c, d, aimDrop: shiftNdc * tanV * hi };
+      // place the subjects' centre in the middle of the free rectangle
+      const q = spans(hi, az0);
+      const shiftNdc = (R.y0 + R.y1) / 2 - (q.ymin + q.ymax) / 2, shiftX = (R.x0 + R.x1) / 2 - (q.xmin + q.xmax) / 2;
+      st.solved = { c, d, aimDrop: shiftNdc * tanV * hi, aimSide: shiftX * tanH * hi };
       return st.solved;
     };
     const at = (ctx) => {
@@ -1154,7 +1184,8 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       const p = Math.min(1, Math.max(0, ctx.p ?? 0)); const e = p * p * (3 - 2 * p);
       const az = az0 + orbit * (e - 0.5), dist = s.d * (1 - push * e);
       const pos = s.c.clone().add(dirAt(az).multiplyScalar(dist));
-      const tgt = s.c.clone().add(new THREE.Vector3(0, -s.aimDrop * (dist / (s.d * (1 - push))), 0));
+      const kd = dist / (s.d * (1 - push)), side = new THREE.Vector3().crossVectors(dirAt(az).negate(), new THREE.Vector3(0, 1, 0)).normalize();
+      const tgt = s.c.clone().add(new THREE.Vector3(0, -s.aimDrop * kd, 0)).addScaledVector(side, -(s.aimSide || 0) * kd);
       return { pos, tgt };
     };
     return { pos: [0, 1, 2].map((k) => (ctx) => at(ctx).pos.getComponent(k)), tgt: [0, 1, 2].map((k) => (ctx) => at(ctx).tgt.getComponent(k)), fov };
@@ -1378,7 +1409,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       default: warn(`Unknown object type "${o.type}"`); node = new THREE.Group();
     }
 
-    node.name = o.id || o.type; node.userData.kind = o.type; node.userData.noGrass = !!o.noGrass; node.userData.background = !!o.background; node.userData.helper = !!o.helper;
+    node.name = o.id || o.type; node.userData.kind = o.type; node.userData.autosize = o.type === 'label' && !!o.id && o.autosize !== false; node.userData.noGrass = !!o.noGrass; node.userData.background = !!o.background; node.userData.helper = !!o.helper;
     if (o.id) index[o.id] = node;
     node.traverse((n) => { if (n.isMesh) { n.castShadow = castShadow; n.receiveShadow = o.receiveShadow !== false; } });
 
@@ -1470,6 +1501,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     const m = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(h * aspect, h), m);
     mesh.userData.billboard = o.billboard !== false;
+    if (o.id && o.onTop !== false) { m.depthTest = false; mesh.renderOrder = 20; }   // a named tag is read like screen text: never hidden behind a person or a prop
     return mesh;
   }
 
@@ -1639,6 +1671,47 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
 
   // Narrator layer: keeps the character at a fixed place on screen whatever the camera does. The layout's `narrator` slot gives the
   // side, the share of the window height the visible part (hips up) fills, and where the hips sit relative to the bottom edge.
+  // Named labels stay readable and in the picture whatever the camera does: one too small on screen is scaled up (it grows
+  // upwards, so it stays on what it names) and one running off an edge of the window is slid back inside. Applied every
+  // frame after the camera is placed; positions and scales are rebuilt every frame, so nothing accumulates.
+  fitLabels(S, cam) {
+    const minShare = this.cfg.renderer.labelMinShare ?? 0.032, maxGrow = 2.6;
+    const full = !(this.layout.overlayAnchors && this.win.height < this.cfg.canvas.height);
+    const xLim = 0.94, yTop = full ? 0.76 : 0.92, yBot = full ? -0.6 : -0.92;   // the full-screen layout keeps its header and caption bands
+    const box = new THREE.Box3(), v = new THREE.Vector3(), right = new THREE.Vector3(), up = new THREE.Vector3();
+    right.setFromMatrixColumn(cam.matrixWorld, 0); up.setFromMatrixColumn(cam.matrixWorld, 1);
+    const tanV = Math.tan(cam.fov * DEG / 2), tanH = tanV * cam.aspect;
+    const ndc = () => {
+      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, zc = 0;
+      for (let i = 0; i < 8; i++) {
+        v.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z);
+        const zv = -v.clone().applyMatrix4(cam.matrixWorldInverse).z; if (zv <= 0.05) return null; zc += zv / 8;
+        v.project(cam); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y);
+      }
+      return { x0, x1, y0, y1, z: zc };
+    };
+    S.root.traverse((n) => {
+      if (!n.userData.autosize || !n.visible) return;
+      for (let q = n.parent; q && q !== S.root; q = q.parent) if (!q.visible) return;
+      n.updateMatrixWorld(true); box.setFromObject(n); if (box.isEmpty()) return;
+      let r = ndc(); if (!r) return;
+      const share = (r.y1 - r.y0) / 2 * 0.72;   // the words are about 72% of the tag's height
+      if (share > 1e-4 && share < minShare) {
+        const k = Math.min(maxGrow, minShare / share), hW = box.max.y - box.min.y;
+        n.scale.multiplyScalar(k); n.position.y += (k - 1) * hW / 2;
+        n.updateMatrixWorld(true); box.setFromObject(n); r = ndc(); if (!r) return;
+      }
+      let dx = 0, dy = 0;
+      if (r.x1 - r.x0 < 2 * xLim) { if (r.x0 < -xLim) dx = -xLim - r.x0; else if (r.x1 > xLim) dx = xLim - r.x1; }
+      if (r.y1 - r.y0 < yTop - yBot) { if (r.y1 > yTop) dy = yTop - r.y1; else if (r.y0 < yBot) dy = yBot - r.y0; }
+      if (dx || dy) {   // slide in the camera's own plane at the label's depth
+        const world = n.parent ? n.parent.matrixWorld.clone().invert() : null;
+        const shift = right.clone().multiplyScalar(dx * r.z * tanH).add(up.clone().multiplyScalar(dy * r.z * tanV));
+        const p = n.getWorldPosition(new THREE.Vector3()).add(shift); if (world) p.applyMatrix4(world); n.position.copy(p);
+      }
+    });
+  }
+
   placeNarrator(node, cam) {
     const slot = this.layout.narrator, nr = this.narrator, d = nr.distance ?? 2.4, bust = 1.25 /* hips to top of head at scale 1 */;
     const visH = 2 * d * Math.tan(cam.fov * DEG / 2), visW = visH * (this.win.width / this.win.height);
@@ -1862,6 +1935,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     cam.up.set(Math.sin(pose.roll * DEG), Math.cos(pose.roll * DEG), 0);
     cam.lookAt(pose.tgt); cam.updateMatrixWorld(true);
     S.root.traverse((n) => { if (n.userData.billboard) n.quaternion.copy(cam.quaternion); });
+    this.fitLabels(S, cam);
     if (S.photo) { this.placePhoto(S.photo, cam); S.photo.update(T, t, this.voiceFn, S.nods); }
     const nrNode = this.narrator && S.objIndex.__narrator;
     if (nrNode) this.placeNarrator(nrNode, cam);

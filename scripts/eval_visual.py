@@ -24,8 +24,8 @@ from src.agents.factcheck_agent import FactCheckAgent  # noqa: E402
 from src.agents.scene3d_director import Scene3DDirector  # noqa: E402
 from src.agents.writer_v2 import WriterV2  # noqa: E402
 from src.engines.render.tier_free.studio3d_engine import Studio3DEngine  # noqa: E402
-from src.models.schemas import ReelGenerationTier, ReelScript  # noqa: E402
-from src.services import frame_qa  # noqa: E402
+from src.models.schemas import ReelGenerationTier, ReelScript, Storyboard  # noqa: E402
+from src.services import frame_qa, framing  # noqa: E402
 from src.services.config_loader import load_json  # noqa: E402
 
 OUT = os.path.join(ROOT, "output", "visual_eval")
@@ -48,15 +48,22 @@ def script_for(t: Dict, engine: str, duration: int) -> ReelScript:
     return script
 
 
-def run_topic(t: Dict, label: str, engine: str, duration: int) -> Dict:
+def run_topic(t: Dict, label: str, engine: str, duration: int, reuse: str = "") -> Dict:
     folder = os.path.join(OUT, "runs", label, slug(t))
     path = folder + ".json"
     if os.path.exists(path):
         return json.load(open(path))
-    script = script_for(t, engine, duration)
     os.makedirs(folder, exist_ok=True)
-    sb = Scene3DDirector.direct_storyboard(script=script, subject=t["subject"], class_level=t["class"], exam_type="NCERT",
-                                           assets_dir=folder, tier=TIER, provider=engine)
+    if reuse:   # engine-only check: the scene designs of an earlier run, re-prepared by today's code and re-rendered (no designer calls)
+        raw = json.load(open(os.path.join(OUT, "runs", reuse, slug(t), "storyboard.json")))["storyboard"]
+        for sc in raw["scenes"]:
+            if sc.get("scene3d"):
+                framing.normalize(sc["scene3d"])
+        sb = Storyboard.model_validate(raw)
+    else:
+        script = script_for(t, engine, duration)
+        sb = Scene3DDirector.direct_storyboard(script=script, subject=t["subject"], class_level=t["class"], exam_type="NCERT",
+                                               assets_dir=folder, tier=TIER, provider=engine)
     mids = [sc.start_sec + 0.55 * (sc.end_sec - sc.start_sec) for sc in sb.scenes]
     stills = Studio3DEngine.render_stills(Studio3DEngine.build_spec(sb, look=sb.style_bible), mids, folder, assets_dir=folder)
     items = [{"beat": sc.scene_number, "path": p, "narration": sc.spoken_line, "intent": (sc.scene3d or {}).get("intent", "")} for sc, p in zip(sb.scenes, stills)]
@@ -102,12 +109,13 @@ def main(argv=None):
     ap.add_argument("--engine", default=os.environ.get("ENGINE", "CLAUDE_CODE"))
     ap.add_argument("--n", type=int, default=10)
     ap.add_argument("--report", action="store_true")
+    ap.add_argument("--reuse", default="", help="re-render and re-score the scene designs of this earlier run (tests engine changes only)")
     a = ap.parse_args(argv)
     if not a.report:
         cfg = load_json("visual_eval.json")
         for t in cfg["topics"][: a.n]:
             try:
-                r = run_topic(t, a.label, a.engine, int(cfg.get("duration_sec", 45)))
+                r = run_topic(t, a.label, a.engine, int(cfg.get("duration_sec", 45)), a.reuse)
                 print(f"{r['mean']:>5}  {t['topic']}", flush=True)
             except Exception as e:   # one topic failing (a usage limit, a bad plan) must not lose the others
                 print(f"FAILED {t['topic']}: {type(e).__name__}: {str(e)[:160]}", flush=True)

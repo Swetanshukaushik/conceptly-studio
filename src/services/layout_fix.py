@@ -82,7 +82,8 @@ def apply_fixes(design: Dict[str, Any], messages: List[str]) -> Tuple[Dict[str, 
         if isinstance(cam.get("fit"), list):   # fitted camera: set pieces may run off the frame; a cut subject, word or person widens the frame
             objs = {o.get("id"): o for o in d.get("objects") or [] if isinstance(o, dict) and o.get("id")}
             pins = {o.get("pin") for o in objs.values() if o.get("type") == "label"}
-            matters = lambda i: i in cam["fit"] or (i in objs and (objs[i].get("type") == "label" or objs[i].get("text") or objs[i].get("prefab") in ("humanoid", "narrator", "mascot_m")))
+            focus = set(d.get("focus") or [])   # with a focus, people outside it are bystanders: a cut bystander must not shrink the subjects
+            matters = lambda i: i in cam["fit"] or (i in objs and (objs[i].get("type") == "label" or objs[i].get("text") or (objs[i].get("prefab") in ("humanoid", "narrator", "mascot_m") and (not focus or i in focus))))
             hit = [i for i in re.findall(r'"([^"]+)" is cropped by the edge', text) if matters(i)]
             add = [i for i in hit if i in objs and i not in cam["fit"] and objs[i].get("type") != "label" and i not in pins]
             if add:

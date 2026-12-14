@@ -11,8 +11,8 @@
   "qa_note": "The whole frame is the 3D picture; captions are added later at the bottom, so leave the lowest fifth free of important content.",
   "narrator": {
     "side": "right",
-    "heightFrac": 0.28,
-    "bottomFrac": 0.2,
+    "heightFrac": 0.22,
+    "bottomFrac": 0.17,
     "marginFrac": 0.05
   },
   "captions": {

@@ -120,8 +120,23 @@ def fit_camera(design: Dict[str, Any]) -> bool:
     return True
 
 
+def fit_to_focus(design: Dict[str, Any]) -> bool:
+    """With a `focus`, a fitted camera frames the focus and the people the designer framed: set pieces added to `fit` (the
+    counter, the stall, a wall) only push the camera back and shrink what the beat is about. True when changed."""
+    cam = design.get("camera") or {}
+    objs = {oid(o): o for o in design.get("objects") or [] if isinstance(o, dict) and oid(o)}
+    fit, focus = cam.get("fit"), [i for i in (design.get("focus") or []) if i in objs]
+    if not isinstance(fit, list) or not focus:
+        return False
+    keep = list(dict.fromkeys(focus + [i for i in fit if i in objs and objs[i].get("prefab") in PEOPLE]))
+    if keep == fit:
+        return False
+    cam["fit"] = keep
+    return True
+
+
 def normalize(design: Dict[str, Any]) -> Dict[str, Any]:
-    """Pins free labels, then fits the camera. Changes the design in place and returns it."""
+    """Pins free labels, then fits the camera (on the focus when there is one). Changes the design in place and returns it."""
     pin_labels(design)
-    fit_camera(design)
+    fit_camera(design) or fit_to_focus(design)
     return design

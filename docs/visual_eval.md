@@ -5,31 +5,32 @@ Scene designer on fixed topics (config/visual_eval.json), one frame per beat sco
 | Run | Topics | Mean | Scenes passing |
 |---|---|---|---|
 | templates_v1 | 10 | 4.11 | 0 of 76 |
+| engine_v2 | 3 | 4.17 | 0 of 23 |
 
-| Topic | templates_v1 |
-|---|---|
-| Order Of Operations | 4.62 |
-| Equivalent Fractions | 4.14 |
-| Area of a Triangle | 4.5 |
-| Simple Machines: The Lever | 4 |
-| The Water Cycle | 4.56 |
-| How the Heart Pumps Blood | 4 |
-| Acids and Bases in the Kitchen | 3.25 |
-| Latitudes and Longitudes | 4.43 |
-| The Harappan Cities | 3.86 |
-| Separation of Substances | 3.57 |
+| Topic | templates_v1 | engine_v2 |
+|---|---|---|
+| Order Of Operations | 4.62 | 5 |
+| Equivalent Fractions | 4.14 | 3.57 |
+| Area of a Triangle | 4.5 | 3.88 |
+| Simple Machines: The Lever | 4 |  |
+| The Water Cycle | 4.56 |  |
+| How the Heart Pumps Blood | 4 |  |
+| Acids and Bases in the Kitchen | 3.25 |  |
+| Latitudes and Longitudes | 4.43 |  |
+| The Harappan Cities | 3.86 |  |
+| Separation of Substances | 3.57 |  |
 
-## Weakest scenes in `templates_v1`
+## Weakest scenes in `engine_v2`
 
-- Equivalent Fractions, beat 3: 2/10: The whole scene is shrunk to a tiny strip at the top, leaving about 80% of the frame empty white; The sliding of two quarters onto the half is not visible; Labels are unreadable at this size
-- Separation of Substances, beat 2: 3/10: The pour of salt water through the sieve or cloth isn't visible. The sieve is tiny and covered by a red X, which contradicts 'passes straight through'.; No cloth is visible. The glass and pot are minuscule.; Amma tasting the water isn't shown. The green figure is an unrelated, stiff character.
-- Separation of Substances, beat 4: 3/10: Winnowing is hard to read: there is a yellow column, scattered dots and a small blue arrow, with no clear winnow tray or husk.; The salt-water glass is tiny at the edge, and nothing shows that no hole can catch the salt.; The heavy dal and light husk separation is unclear.
-- Separation of Substances, beat 6: 3/10: No white salt ring is visible on the plate, which is the main point of the beat.; The plate and vapour are tiny and nearly identical to frame 5, so nothing visibly changes.; The scene is washed out and the character is faded and unrelated to the action.
-- Separation of Substances, beat 7: 3/10: The tags 'size', 'weight' and 'dissolves' are tiny and float without linking to three clear mixtures (dal, husk, salt water).; The 'dissolves' tag floats on the floor, away from any object. The tags crowd the counter objects.; The three mixtures aren't shown as large props, so the summary is mostly small text.
-- Simple Machines: The Lever, beat 5: 3/10: The chart in the background has tiny, illegible text and axes, and it looks like decoration.; The 'Before' and 'Now' tags sit on top of the scale and stand and clutter it.; There is no visible '4x smaller' push comparison.
-- Simple Machines: The Lever, beat 6: 3/10: The giant 'EASIER' text covers the rod, the pivot and the 'Short' and 'Long' tags, so those tags can't be read.; The text is the hero of the frame, which caps the score.; The faint chart in the background is illegible.
-- The Harappan Cities, beat 1: 3/10: The frame doesn't show the flooded modern school street against the dry ancient street. It shows a tiny figure on a blue disc beside a cropped slab.; There is no rain, no water and no flooding, so the monsoon contrast is missing.; The slab on the right is cropped by the frame edge.
-- Acids and Bases in the Kitchen, beat 1: 3/10: The cloth shows a tiny red/white ring, not a yellow turmeric patch blooming red under rubbing soap.; No soap or rubbing action is visible, and the shirt is not shown.; The question card is clipped at the top and cut off at the left and right edges.
-- Acids and Bases in the Kitchen, beat 2: 3/10: A big pink circle on a white cloth is unexplained and has nothing to do with acids or bases.; The tiny 'LAB STUFF' tag and flask are too small to read.; The kitchen items (lemon, pot) are tiny and nothing clearly says 'kitchen has them too'.
-- Acids and Bases in the Kitchen, beat 3: 3/10: There are no distinct acid and base trays. Lemon and curd are not sorted, and the soap is hard to find.; The big pink circle in a frame dominates and has no meaning here.; The 'ACID' tag is small and sits on top of the lemon and counter clutter.
-- Acids and Bases in the Kitchen, beat 5: 3/10: The 'SOAP WATER' and 'LEMON...?' labels are cut off and collide with the glasses and the character.; The turmeric strip is not clearly visible; a big pink circle floats above instead.; The yellow column above the glass is ambiguous.
+- Equivalent Fractions, beat 3: 3/10: The scene doesn't show quarters sliding onto the half. The two rotis just sit side by side.; A '>' sign still appears, which contradicts the 'equal' message. There should be an '=' or a crossed-out '>'.; A green blob covers the 1/2 roti and the pot is missing.
+- Equivalent Fractions, beat 4: 3/10: The roti is cropped by the counter edge and shows only a wedge. You can't see the halves being cut in two.; The tiny '2/4' label is barely legible.; The 1-of-2 to 2-of-4 change isn't visible, and there's no ×2 marker.
+- Equivalent Fractions, beat 6: 3/10: The roti is almost fully hidden behind the '1/2 = ?/12' card, so the twelve wedges can't be seen.; The 'bottom ×6' arrow floats unattached, and there is no 'top ×6'.; The twelve pieces and the six shaded wedges aren't shown.
+- Area of a Triangle, beat 4: 3/10: The green translucent triangle is a different shape from the tarp and extends past it, so it doesn't show a corner-to-corner cut.; There are no '12' labels and no identical halves are shown.; The green shape overlaps the stall's side and the tarp edge, which makes it messy.
+- Area of a Triangle, beat 5: 3/10: The tarp, triangle and stall are tiny, and the subject doesn't fill the frame.; The copied triangle is a faint pale shape with no visible half-turn, so the parallelogram is unclear.; There are no 6, 4 or 24 labels, and no height line.
+- Equivalent Fractions, beat 1: 4/10: The scene is tiny in the frame, with a lot of empty space around it, so the rotis are too small to read.; Neither roti shows a cut. You can't see halves or quarters, or any eaten part.; There are no labels for Rohan and Meera, and no 1/2 or 2/4 marks.
+- Equivalent Fractions, beat 2: 4/10: The pot hides part of the counter and sits between the two rotis.; The '>' and '2/4' bubbles float in the air and aren't tied to the rotis.; Both characters have disappeared, so the 'his half / her quarters' framing is lost.
+- Equivalent Fractions, beat 5: 4/10: The rotis are plain yellow discs. You can't see six slices or three shaded pieces.; The large labels cover the rotis.; There's no ×3 marker to match the narration.
+- Equivalent Fractions, beat 7: 4/10: The rotis are tiny and are covered by their labels, so their cuts can't be seen.; The 'glowing half' isn't visible.; The characters' raised arms cut off at the top, and the table is small in a big empty frame.
+- Area of a Triangle, beat 1: 4/10: The tarp is shown whole with a triangle outlined on it. No triangular piece is cut out, so the hook about a piece costing more than the whole is lost.; No '30 m²' figure or bill is shown, so the viewer can't see why the piece would cost more.; The 'A piece costing more?' tag sits over the stall roof and clips the stall.
+- Area of a Triangle, beat 2: 4/10: The 6 m label sits on the tarp's base edge, but the 5 m slanted rope is not labelled.; There is no 6×5=30 calculation or Ramesh figure.; The stall is cropped at the top and the tarp is cropped at the right edge.
+- Area of a Triangle, beat 6: 4/10: The 5 m rope is labelled in red, but there is no 4 m height line or right-angle marker.; '12' and the half-of-parallelogram idea are not shown.; The rope is shown as though it were the height, which risks reinforcing the misconception.
