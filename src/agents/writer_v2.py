@@ -133,11 +133,21 @@ class WriterV2(WriterAgent):
     CTA = r"\b(quiz|checkpoint|test (yourself|your)|button|like and subscribe|comment below|try it below)\b"
 
     @classmethod
-    def rule_problems(cls, out: WriterOutput) -> List[str]:
+    def rule_problems(cls, out: WriterOutput, min_words: int = 0) -> List[str]:
         """Free checks the editor must not miss: the reel's own quality gate (enough cause-and-effect links, specifics, no filler) and no quiz invitation."""
         import re
         from src.services import quality_gate
         probs = list(quality_gate.explain_problems({"acts": [{"spoken_text": a.spoken_text} for a in out.script.acts]}))
+        text = " ".join(a.spoken_text for a in out.script.acts)
+        lens = [len(x.split()) for x in re.split(r"(?<=[.!?])\s+", text) if x.strip()]
+        cfg = cls._cfg()
+        if lens and sum(lens) / len(lens) < float(cfg.get("min_avg_sentence_words", 8)):
+            probs.append(f"sentences average {sum(lens) / len(lens):.1f} words: it reads like notes; join them into flowing, connected spoken sentences of about 10–12 words")
+        frags = sum(1 for n in lens if n <= 3)
+        if frags > int(cfg.get("max_fragments", 2)):
+            probs.append(f"{frags} fragments of three words or fewer: keep at most two punch lines and turn the rest into full sentences")
+        if min_words and len(text.split()) < min_words:
+            probs.append(f"only {len(text.split())} words: the reel needs at least {min_words}; deepen the explanation (a reason, an example), never padding")
         if out.script.acts and re.search(cls.CTA, out.script.acts[-1].spoken_text, re.I):
             probs.append("the last beat invites the viewer to a quiz or button: end on the payoff line itself (the app shows the quiz on its own)")
         return probs
@@ -180,7 +190,7 @@ class WriterV2(WriterAgent):
         out = LLMFactory.generate_json(system_prompt=cls.system_prompt(), user_prompt=user, response_model=WriterOutput, tier=tier, provider=provider, profile=profile)
         history = []
         crit = cls.critique(out, plan, class_level, subject, tier, provider)
-        rules = cls.rule_problems(out)
+        rules = cls.rule_problems(out, min_words)
         if rules:   # the deterministic gate would block the reel later: make it the editor's first fixes and force the revision
             crit.fixes = [f"MUST FIX: {p}" for p in rules] + crit.fixes
         history.append(crit.model_dump())

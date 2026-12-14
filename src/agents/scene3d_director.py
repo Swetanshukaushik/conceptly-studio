@@ -249,7 +249,7 @@ class Scene3DDirector:
             beat = int(m.group(1)) if m else 0
             c = re.search(r'"([^"]+)" is cropped by the edge of the 3D window \((\d+)% visible\)', msg)
             if c and beat in designs and int(c.group(2)) < limit and cls._is_text_object(designs[beat], c.group(1)):
-                msg = f"TEXT CUT OFF: {msg}"
+                msg = f"TEXT CUT OFF (or a person): {msg}"
             key = cls._norm(msg)
             if key not in [cls._norm(x) for x in out.get(beat, [])]:
                 out.setdefault(beat, []).append(msg)
@@ -342,14 +342,14 @@ class Scene3DDirector:
 
     @staticmethod
     def _is_text_object(design: Dict[str, Any], oid: str) -> bool:
-        """True when the object with this id shows words or numbers (a label, or any object with text)."""
+        """True when the object with this id must be fully visible: words or numbers (a label, any object with text) or a person."""
         stack = list(design.get("objects") or [])
         while stack:
             o = stack.pop()
             if not isinstance(o, dict):
                 continue
-            if o.get("id") == oid:
-                return o.get("type") == "label" or bool(o.get("text"))
+            if o.get("id") == oid:   # words, numbers and people must be fully in frame; set pieces may run off it
+                return o.get("type") == "label" or bool(o.get("text")) or (o.get("type") == "prop" and o.get("prefab") in ("humanoid", "narrator", "mascot_m"))
             stack += list(o.get("children") or []) + list(o.get("objects") or [])
         return False
 

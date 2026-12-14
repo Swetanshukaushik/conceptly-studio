@@ -25,13 +25,7 @@ class FactCheckAgent:
         elif actual_word_count < 75:
             issues.append(f"Spoken word count ({actual_word_count}) is too brief (min 75 words)")
 
-        # 3. Ensure concluding act has Call to Quiz
-        act_last = script.acts[-1]
-        cta_keywords = ["quiz", "test", "tap", "below", "check", "mastery"]
-        if not any(kw in act_last.spoken_text.lower() for kw in cta_keywords):
-            # Auto-append quiz CTA if omitted
-            act_last.spoken_text += " Tap the quiz button below to test your mastery!"
-            script.total_word_count = sum(len(act.spoken_text.split()) for act in script.acts)
+        # 3. No spoken quiz invitation is added: the reel ends on its payoff line and the app shows the quiz itself (writer v2 craft rule 9).
 
         # 4. Ensure Summary Notes are present (at least 2 points)
         if len(script.summary_notes) < 2:

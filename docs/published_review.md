@@ -1,9 +1,10 @@
 # Visual review of published reels
 
-37 of 61 published reels reviewed (pass score 7/10). Worst first.
+61 of 61 published reels reviewed (pass score 7/10). Worst first.
 
 | Reel | Class | Mean /10 | Weak scenes |
 |---|---|---|---|
+| Reading Large Numbers | 7 | 1.8 | 9 of 9 |
 | Separating Potato, Salt And Sawdust | 6 | 3.0 | 7 of 7 |
 | Biodiversity And Food Webs | 6 | 3.0 | 7 of 7 |
 | Deficiency Diseases | 6 | 3.1 | 8 of 8 |
@@ -11,6 +12,9 @@
 | Characteristics Of Living Things | 6 | 3.1 | 7 of 7 |
 | A Broken Magnet Still Has Two Poles | 6 | 3.1 | 7 of 7 |
 | Magnetic And Non-Magnetic Materials | 6 | 3.1 | 7 of 7 |
+| Number Play: Divisibility | 7 | 3.2 | 9 of 9 |
+| Why A Handspan Is Not A Measurement | 6 | 3.3 | 6 of 6 |
+| Why Stars Are Not Seen In The Daytime | 6 | 3.3 | 7 of 7 |
 | How A Scientist Thinks | 6 | 3.3 | 6 of 6 |
 | Natural Resources: Nature's Free Gifts | 6 | 3.4 | 7 of 7 |
 | The Seven Parts Of Food And Their Jobs | 6 | 3.4 | 7 of 7 |
@@ -18,6 +22,7 @@
 | Soluble, Insoluble, Floating And Sinking | 6 | 3.5 | 6 of 6 |
 | How Coal And Petroleum Form | 6 | 3.5 | 6 of 6 |
 | Find The Pole Star With The Big Dipper | 6 | 3.6 | 8 of 8 |
+| Unexpected Results And Discovery | 6 | 3.6 | 7 of 7 |
 | Getting Salt From Sea Water By Evaporation | 6 | 3.6 | 7 of 7 |
 | Heat And Temperature Are Different | 6 | 3.6 | 7 of 7 |
 | Evaporation: Why Wet Clothes Dry | 6 | 3.6 | 7 of 7 |
@@ -29,20 +34,50 @@
 | Stars, Planets And Moons | 6 | 3.9 | 7 of 7 |
 | Balanced Diet And Healthy Eating Habits | 6 | 3.9 | 7 of 7 |
 | Reading A Scale Without Parallax Error | 6 | 3.9 | 8 of 8 |
+| What A Seed Needs To Germinate | 6 | 3.9 | 7 of 7 |
+| Adding Decimals | 7 | 4.0 | 11 of 11 |
 | Life Cycle Of A Frog | 6 | 4.0 | 7 of 7 |
+| Threshing And Winnowing | 6 | 4.0 | 8 of 8 |
+| Lines Cut By A Transversal | 7 | 4.0 | 9 of 9 |
 | How A Compass Finds North | 6 | 4.1 | 8 of 8 |
+| Order Of Operations | 7 | 4.1 | 10 of 10 |
+| Decimals As Parts Of A Whole | 7 | 4.2 | 11 of 11 |
+| Trees, Soil And The Cost Of Cutting Forests | 6 | 4.2 | 5 of 5 |
 | The Fair Test | 6 | 4.2 | 6 of 6 |
 | Condensation On A Cold Glass | 6 | 4.2 | 6 of 6 |
+| Writing Rules With Letters | 7 | 4.2 | 11 of 11 |
 | Renewable And Non-Renewable Resources | 6 | 4.2 | 6 of 6 |
 | North Meets South: Attraction and Repulsion | 6 | 4.2 | 6 of 6 |
 | Ice, Water And Steam: Three States Of Water | 6 | 4.3 | 6 of 6 |
+| Estimating Large Quantities | 7 | 4.3 | 9 of 9 |
+| Why Touch Is Not A Reliable Thermometer | 6 | 4.3 | 7 of 7 |
+| Square And Triangular Numbers | 7 | 4.4 | 10 of 10 |
 | The Solar System | 6 | 4.4 | 7 of 7 |
 | Four Kinds of Motion | 6 | 4.4 | 7 of 7 |
+| Transparent, Translucent And Opaque Materials | 6 | 4.5 | 6 of 6 |
+| Angle Sum Of A Triangle | 7 | 4.5 | 10 of 10 |
 | Adaptations Of Animals To Their Habitats | 6 | 4.5 | 8 of 8 |
+| Why A Pan Is Metal But Its Handle Is Wood | 6 | 4.6 | 5 of 5 |
 | Herbs, Shrubs, Trees And Climbers | 6 | 4.6 | 8 of 8 |
 | Muddy Water To Clear Water | 6 | 4.6 | 7 of 7 |
+| Writing Expressions | 7 | 4.7 | 10 of 10 |
+| Using The Scientific Method On A Boiling Pot | 6 | 4.7 | 6 of 6 |
+| Parallel Lines | 7 | 4.8 | 10 of 10 |
+| The Water Cycle | 6 | 4.8 | 6 of 6 |
+| Letters Stand For Numbers | 7 | 5.5 | 10 of 10 |
 
 ## Problems found (reels with weak scenes)
+
+### Reading Large Numbers (Class 7, `ea6b6fb3`)
+- scene 1: 2/10: The frame shows a balance scale with 1,00,000 = 100,000. It has no crowd of one lakh dots and no crates.; The quiz card '100,000 equals?' appears too early and doesn't match the narration. It also overlaps the caption text 'wrong? Neither!'.; The main subject is a small scale on an empty starry background, so the scene isn't immersive.
+- scene 2: 2/10: No bundle of the last three digits (hundreds, tens, ones) is shown. The frame repeats the same scale image.; The picture is identical to beat 1 and doesn't change with the narration.; The scene is a starry void and the hero is only text and a scale.
+- scene 3: 2/10: No two-digit bundles or thousands, lakhs and crores labels are shown.; The frame is the same static scale image, so nothing illustrates the narration.; The background is empty and starry.
+- scene 4: 2/10: The frame doesn't show ten groups of ten thousand making one lakh, or any multiplication by ten.; The scale and the 1,00,000 / 100,000 header repeat unchanged from earlier frames.; The scene is abstract and not immersive.
+- scene 5: 2/10: The frame doesn't explain why 1,00,000 has commas after 1 and then after 2 more digits. It shows no digit groups of 1, 2 and 3.; The picture is unchanged from earlier beats.; The scene is abstract, with a decorative scale and sparkles.
+- scene 6: 2/10: The frame doesn't show the digits regrouped as 3 and 3, so the American system isn't illustrated.; The scale image is unchanged and the header is tiny.; The background is empty and starry.
+- scene 7: 1/10: The frame has no content. It shows only a blank glowing circle with sparkles.; 9,87,65,01,234 is never displayed or read bundle by bundle.; The five zeros of 1,00,000 and 100,000 are not shown.
+- scene 8: 1/10: The frame is blank, with only a glowing orb and sparkles. The place-commas-then-read routine isn't shown.; The caption area is empty.; Nothing changes from the previous frame.
+- scene 9: 2/10: The scale image is reused. The quiz is not shown and no call to action appears.; The caption 'every bundle at three' doesn't match the beat 9 narration.; The scene is abstract and the header is tiny and unchanged.
 
 ### Separating Potato, Salt And Sawdust (Class 6, `9915cebe`)
 - scene 1: 3/10: The bowl is barely visible. It's a flat, faint smear of potato, salt and sawdust that is too small to read.; The subject fills only a small part of the frame and the rest is empty blue haze.; The 'A Mixed-Up Bowl' heading is dark on a pale background and sits in the top-left corner, off-balance.
@@ -108,6 +143,34 @@
 - scene 6: 3/10: The scene is a starry void with tiny icons and no table or magnet, so it looks unrelated to the earlier frames.; The 'attracted' and 'ignored' labels are tiny and the objects are small and unidentifiable.; The summary text is the main content, so this is a text-led frame.
 - scene 7: 2/10: The frame is a copy of beat 6 and shows nothing about the home test with coins, a spoon and a pencil.; It is a starry void with tiny icons and no real set.; No quiz prompt or call to action is visible.
 
+### Number Play: Divisibility (Class 7, `647245f0`)
+- scene 1: 3/10: Only a lone '2' tile and a headline on a starry void; there is no 5, 3 or 9 tile to show the contrast; Text is the hero and there is no real scene; Empty composition: the tile is small and pushed to the left edge, and the right side is blank
+- scene 2: 4/10: Twelve counters sit in one line, so there are no four groups of three; Nothing shows equal groups with none left over; The '12 counters' label floats in the dark and the scene is just counters on a shelf
+- scene 3: 4/10: The 13 counters are not clearly grouped into tens and units; The '1 left over' label is small and sits close to the shelf edge; The tens-always-split idea is not visible
+- scene 4: 3/10: The digits 0 2 4 6 8 on the glass slab are washed out and almost illegible; The 'divisible by 2' caption is tiny and faint; Digits 0 and 5 for divisibility by five are not shown
+- scene 5: 3/10: The counters are blurred and hidden behind the equation box, which overlaps them; '9 counters' is small; The extra counter for 'ten is nine plus one' is unclear
+- scene 6: 3/10: The tiles are labelled a, b, c with no real digits; The 'last digit alone' tag is tiny and sits against the tile; The scene is mostly empty starry space
+- scene 7: 3/10: The blurred '738' is hidden behind the equation panel; The tiny caption text is illegible; The counters are jumbled and not split into piles of 7, 3 and 8
+- scene 8: 3/10: The '124' is hidden and blurred behind the panel; The small 'not a multiple of 3 or 9' caption is illegible; The counter rows are not grouped into threes or nines to show the failure
+- scene 9: 3/10: The tile labels 'Last digit' and 'Digit sum' are washed out; The yellow tile is empty, with no digit-sum content; The bottom panel text is small
+
+### Why A Handspan Is Not A Measurement (Class 6, `7905ba69`)
+- scene 1: 4/10: The scene is a tiny desk with spans on a starry, empty background. It has no room, no friends and no hands, so it doesn't show two friends measuring.; The desk and handspan blocks are small and abstract. The '7 spans' and '6 spans' labels are tiny.; The title 'LENGTH AND MOTION' and the heading take up more space than the subject.
+- scene 2: 3/10: The frame is almost identical to frame 1, so it adds nothing for 'a handspan changes from person to person'.; There are no people or hands, and nothing shows that handspans differ in size.; The background is starry and empty, and the desk is small.
+- scene 3: 3/10: The '7 spa' and '6 spa' labels are cut off at the right edge.; The 'Different hands, different answers' card overlaps the bottom blue spans and the '6 spans' label.; 'NOT FAIR' floats in empty space, and nothing in the picture shows a unit that is the same for everyone.
+- scene 4: 4/10: The metre stick is a flat beige bar with a ruler scale labelled 0 to 14. That doesn't fit a metre stick, and the scale is unreadable.; The desk is a small orange slab under the stick, so the stick doesn't look like it is measuring anything.; The 'cm: small things' and 'km: long distances' labels are tiny, and nothing shows centimetres or kilometres.
+- scene 5: 3/10: The frame is mostly text cards ('1 m = 100 cm', '1 km = 1000 m'), so the hero is text and the score is capped.; The ruler scale reads 0 to 14, which contradicts 100 cm.; The ruler is cut off at both edges.
+- scene 6: 3/10: The green glow blob is decorative and covers the ruler.; 'same answer for all' floats over the glow, and the frame doesn't show a table, a handspan or a ruler measurement.; The frame has no people, and the starry background is empty.
+
+### Why Stars Are Not Seen In The Daytime (Class 6, `43b64abe`)
+- scene 1: 3/10: The sky is a flat blue gradient with dots. It has no horizon, landscape or rising Sun, so it isn't an immersive scene.; The stars show no fading and the Sun is missing, so the dawn transition from the narration isn't shown.; The title text is the hero of the frame.
+- scene 2: 3/10: The glowing rings look abstract and don't read as stars.; The blue daytime sky has no ground or Sun for context.; The 'still there' label is tiny and low-contrast.
+- scene 3: 4/10: The Sun is a blurry blob with no visible light scattering through the air.; The 'bright light hides them' label is tiny and hard to read against the sky.; The caption about a candle doesn't match this beat's narration about scattering.
+- scene 4: 3/10: The frame is identical to beat 3, so nothing changes.; The narration mentions a candle in a sunlit room, but no candle or room appears.; The caption overlaps the tiny label.
+- scene 5: 3/10: The sky is still bright blue, with no sunset or darkening.; The 'never look at the Sun' label appears too early and doesn't match the sunset narration.; The 'Safety' card is a meaningless filler that covers the lower scene.
+- scene 6: 3/10: There is no person, Sun or eye-safety visual, so the warning is only text.; The 'Safety' card is generic with unreadable small text underneath.; The orange label is tiny and overlaps the stars.
+- scene 7: 4/10: The scene is a night sky of dots with a few glowing orbs, with no dusk or horizon.; The caption 'Stars are always there' doesn't show daylight hiding the stars.; The frame doesn't suggest the 'try this at home' dusk activity.
+
 ### How A Scientist Thinks (Class 6, `1a3c8f1a`)
 - scene 1: 4/10: The subject is a floating magnifying glass and a glowing orb on an empty gradient. It isn't a real scene, and nothing curious is being noticed.; The '?' mark is tiny and floats away from the magnifier.; The title 'How A Scientist Thinks' is dark text on a pale blue-grey background and has low contrast.
 - scene 2: 4/10: The hero is abstract colored blocks (a bar-chart staircase) with tiny labels, not a person observing something real.; The labels 'observe' and 'ask' are very small and hard to read.; The glowing orb overlaps the 'observe' block and has no clear meaning.
@@ -167,6 +230,15 @@
 - scene 6: 4/10: The circling motion is only implied by static rings. There are no trails or arrows showing stars moving around the Pole Star.; The 'stays put' label is tiny and overlaps the star and rings.; The rings are cropped or cluttered at the top by the header.
 - scene 7: 3/10: The 'Star pattern = constellation' banner covers the bottom of the Big Dipper and cuts off the stars.; The Big Dipper is cropped at the bottom edge, and part of the handle is hidden.; The constellation is not outlined or highlighted as a whole, and the text bar is the main focus.
 - scene 8: 3/10: The banner covers and crops the Big Dipper again.; There is no 'try at home' visual, such as a person with an adult looking up at the sky.; There is no quiz prompt or call to action.
+
+### Unexpected Results And Discovery (Class 6, `afc90795`)
+- scene 1: 4/10: The hero is an abstract arrow and ball diagram. It doesn't show an experiment or a scientist.; The 'A Surprise!' title collides with the question mark and is partly covered by it.; The labels are tiny. The 'expected' label is barely legible.
+- scene 2: 4/10: The frame is almost identical to beat 1 and doesn't show 'hiding a result' versus doing the right thing.; The diagram is abstract, with no scientist, bench or equipment.; The labels are tiny. The 'expected' label is hard to read.
+- scene 3: 4/10: The hero is a blank paper card, not a real lab scene showing a repeated test.; The blue ring is unexplained and abstract.; The 'check and repeat' label is tiny and floats away from any object.
+- scene 4: 4/10: The petri dish is small and sits in the middle of an empty gradient, so it is hard to read.; The 'Fleming, 1928' tag covers the mould, which is the main subject.; The clear ring around the mould is not visible. The 'clear ring' label points at nothing.
+- scene 5: 3/10: The 'clear ring' label is cropped at the right edge and reads 'clear rin'.; The 'Fleming, 1928' tag covers the mould.; The frame barely differs from beat 4. It shows no penicillin or antibiotic.
+- scene 6: 3/10: A grey block and a glowing circle are abstract and don't clearly show an old idea being incomplete.; The labels are tiny.; The text banner dominates the frame.
+- scene 7: 3/10: The frame is nearly identical to beat 6 and has no visual for the call to action, the at-home activity or the quiz.; The 'Surprises make science grow' banner doesn't match the narration about recording surprises and writing down a result.; The shapes are abstract and there is no real scene.
 
 ### Getting Salt From Sea Water By Evaporation (Class 6, `39ac1660`)
 - scene 1: 4/10: The title 'Salt From The Sea' overlaps the sun and sits awkwardly at the top of the scene.; The pan is a plain disc floating in a blurry void, with no sea, beach or salt-pan setting.; The sun is cropped at the left edge and looks like a faint blob.
@@ -270,6 +342,28 @@
 - scene 7: 3/10: The hero is mostly text: floating 'start at zero' and 'eye straight above' labels plus a caption box.; The scene is the same as earlier frames, with no new visual.; The caption box repeats the floating labels.
 - scene 8: 3/10: The frame is identical to beat 7. There is no 'try this at home' or quiz prompt.; The hero is text labels on a starry void.; The caption box duplicates the floating labels.
 
+### What A Seed Needs To Germinate (Class 6, `fb468926`)
+- scene 1: 5/10: The scene is sparse: one seed on a plain brown block with a pale blue backdrop and nothing else, so it doesn't read as dark soil.; The title 'What Wakes A Seed?' is dark navy on a pale background and sits at the top edge, crowded against the header band.; The 'zzz' is small and floats away from the seed.
+- scene 2: 4/10: The 'Water' text on the soil block is dark brown on brown and almost unreadable.; The 'swells' tag sits on top of the seed and covers the main subject.; The water drops are tiny, faint dots and don't clearly show water being absorbed.
+- scene 3: 4/10: The 'air' and 'warmth' labels float in empty space and are tiny.; The 'warmth' label is orange on a pale sky next to the yellow sun and has low contrast.; The dotted line across the seed is meaningless and looks like decoration.
+- scene 4: 3/10: The frame is almost identical to frame 3 and shows no freezing cold, such as ice, snow or a blue tint.; The caption 'Air and the right warmth' contradicts the narration about freezing cold.; The 'warmth' label is faded, nearly invisible, and still overlaps the sun.
+- scene 5: 4/10: The 'root down' and 'shoot up' tags collide with each other and sit on the seed.; The shoot and leaf already appear above the seed, ahead of the narration, which is about the root.; The root is a thin white line, barely visible and mostly hidden in the soil.
+- scene 6: 3/10: The shoot and its leaves are missing, even though the narration is about the shoot growing up. The thin stem has no leaves.; The 'root down' tag is faded and overlaps the soil edge.; The frame is almost the same as frame 5 and shows no progress.
+- scene 7: 4/10: The seed is gone, replaced by a seedling floating above the soil.; The 'Water, air, warmth' caption bar covers the soil and the base of the plant.; The 'water', 'air' and 'warmth' labels are small and float on a blank background.
+
+### Adding Decimals (Class 7, `062f255c`)
+- scene 1: 4/10: The question text sits right on top of the ribbon labels 2.7 and 3.5.; The ribbons are plain blocks floating on a starry void, with no real scene.; The ruler is small and unrelated to the ribbons.
+- scene 2: 4/10: Only the 2.7 m ribbon is shown. The 3.5 m ribbon is missing.; The ruler is far from the ribbon and is not used to measure it.; The setting is a starry void with no real place.
+- scene 3: 4/10: The ribbons are tiny and the joined ribbon has odd orange end pieces.; The labels 2.7 m and 3.5 m are tiny and float away from their ribbons.; The decimal point idea is not shown.
+- scene 4: 3/10: Only three columns are shown, with no tenths or hundredths columns and no decimal point.; The column labels are tiny and illegible, especially 'Hundreds'.; The columns do not show the left and right of the point.
+- scene 5: 4/10: The digits 3 and 5 overlap the column edges and look misaligned.; The decimal points are not visible.; The numbers are not clearly stacked as 2.7 over 3.5.
+- scene 6: 5/10: The 7 tenths bars and 5 tenths bars are shown, but they do not combine into a row of 12.; The labels are small.; The scene is a starry void with no setting.
+- scene 7: 4/10: Only two tenths bars are visible. The ten that should merge are not shown.; The '1' unit block is faint inside the blue panel.; The carry motion to the left is unclear.
+- scene 8: 4/10: Five blocks are shown, not six units.; The 2, 3 and carried 1 are not distinguished.; The orange block in the corner is unexplained.
+- scene 9: 5/10: The ribbon is not clearly measured against the ruler, and the '6 units' tag does not match the 6.2 m result.; The ribbon looks like a bar with no ribbon texture.; The green glow and starry void are generic.
+- scene 10: 3/10: The pink '12' is a blurry cluster that is hard to read.; The struck-through 5.12 is faint and partly cut off.; The tenths place is not shown as a box that holds one digit.
+- scene 11: 4/10: The quiz card overlaps the caption text 'carry — try the'.; The quiz text is tiny.; The equation floats on an empty background.
+
 ### Life Cycle Of A Frog (Class 6, `0d3cda73`)
 - scene 1: 4/10: The egg mass is a flat grid of identical white spheres. It doesn't look like a frog egg mass in a pond, and it floats in the air above the water slab instead of sitting in it.; The 'From Egg To Frog' title is low-contrast on the pale background and sits close to the egg mass.; The scene is sparse and abstract. It has no pond plants, no jelly around the eggs and no pond setting.
 - scene 2: 4/10: It is almost identical to frame 1, so it adds no new information about the change taking many weeks.; The eggs hover above the water instead of sitting in it, and they look like a grid of balls.; There is no sense of time passing, such as a timeline or a changing egg.
@@ -278,6 +372,27 @@
 - scene 5: 5/10: The frog is a simple green blob on a lily pad. It has stick legs and is only roughly frog-like.; The 'frog' tag overlaps the frog's body.; The 'lungs, four legs, no tail' caption is tiny.
 - scene 6: 3/10: It is identical to frame 5. It shows no egg laying, and it doesn't show the four stages the narration lists.; The 'frog' tag still covers the frog's body.; The caption 'lungs, four legs, no tail' doesn't match the narration about laying eggs and the life cycle.
 - scene 7: 4/10: The 'frog' label at the right has no frog under it, so the final stage is missing.; The row of four stages is tiny and floats high above the pond.; The 'egg', 'tadpole', 'growing' and 'frog' labels are very small and hard to read.
+
+### Threshing And Winnowing (Class 6, `5429bdb5`)
+- scene 1: 4/10: The frame already shows the winnowing pour instead of the farmer's problem. No farmer, crop or mixed grain and husk is visible.; The 'Grain And Husk' subtitle overlaps the wooden tray at the top of the pour.; The scene is abstract glowing dots on a black, starry background with a floating plank. There is no real farm setting.
+- scene 2: 4/10: Threshing is shown as a bundle of sticks with a floating stick. There is no farmer, flail or crop, and the beating is unclear.; The bundle is small and the stick is detached, so the action doesn't read as grains falling out.; The black starry void doesn't look like a threshing floor or a farm.
+- scene 3: 3/10: The frame is almost identical to beat 2. No beating motion is visible and no grains fall out.; The stick floats in the air, far from the bundle.; The scene is abstract on a black background, with no farmer or real setting.
+- scene 4: 5/10: The wind arrows and the pour from a tray are roughly right. There is no farmer, and the tray floats.; The 'grain' label is overlapped by the 'heavy grain' tag, and the two are unreadable together.; The 'Winnowing' title overlaps the top of the tray.
+- scene 5: 5/10: The wind blowing husk away while grain falls straight is shown, but only as abstract dots.; The 'grain' label collides with the 'heavy grain' tag.; The tiny 'husk' label is hard to read.
+- scene 6: 4/10: The 'heavy: lands near' label is overlapped by falling dots and is illegible.; The 'Lighter things travel further' banner covers the ground and the landing area, which hides the landing points that matter most here.; The labels are tiny.
+- scene 7: 4/10: The frame repeats the beat 4/5 visual, with no recap or visual summary of threshing plus winnowing.; The 'Winnowing' title overlaps the tray, and the 'grain' label collides with the 'heavy grain' tag.; There are no threshing elements, so the narration about threshing freeing grain isn't shown.
+- scene 8: 3/10: The frame shows the same grain-and-husk animation. There is no rice, paper scraps or fan, so the home experiment isn't shown.; No quiz prompt or call to action is visible.; The 'grain' label collides with the 'heavy grain' tag.
+
+### Lines Cut By A Transversal (Class 7, `dfae4127`)
+- scene 1: 4/10: The scene is abstract: lines on a starry void, with no real road or railway tracks, sleepers or landscape.; The 'Same angles. Why?' text card is the main message and crowds the top of the diagram.; No angles are marked at either crossing, so the viewer can't see that they match.
+- scene 2: 4/10: The tracks are plain lines on a starry background, with no rails or sleepers.; The small arrows are tiny and low in contrast, so they barely convey direction.; The 'never meet' idea is not shown, and the transversal is missing.
+- scene 3: 4/10: The 'the road' label is tiny and sits in the bottom-left corner at the glowing end of the line.; The word 'transversal' never appears on screen as a label.; The road is a plain yellow line, not a road.
+- scene 4: 4/10: The 60° label is missing. Only a small arc is shown at the first crossing, with no number.; The scene is abstract, with no real road or tracks.; The angle arc is tiny and faint, and a glow smudge sits behind it.
+- scene 5: 3/10: The huge 'SLANT' text covers the second-track line and the angle marks, so it collides with the main subject.; The 'slide down and fit' action is not shown. There is no copy of the angle moving to the second track.; The text dominates the frame, which makes the hero text rather than a scene.
+- scene 6: 5/10: Both 60° angles are shown in matching positions, which is good.; The labels are small.; The 'corresponding angles' term is not on screen. Only a caption saying 'Same position, one per crossing' is shown.
+- scene 7: 4/10: The faded '60° at both crossings' card at the top is nearly illegible and looks like a ghosted element.; The gap arrow is drawn on the left, but the tracks do not visibly move apart.; The 'gap' label is tiny.
+- scene 8: 5/10: The 120° and 60° labels are small.; The 120° arc is pink and overlaps the road and the track, so it is ambiguous.; The straight-line 180° idea is not shown.
+- scene 9: 3/10: The caption 'corresponding angles are equal' overlaps quiz option C (180°), so the text is garbled and illegible.; The diagram is shrunk to a small area at the top, and a lot of space is wasted at the bottom.; The quiz card is cramped and its text is small.
 
 ### How A Compass Finds North (Class 6, `ff215226`)
 - scene 1: 4/10: The title text 'How A Compass Finds North' overlaps the top of the compass and the N label.; The 'N' label is hidden behind the title, so the compass reads as unlabeled at the top.; The scene is a floating compass on a starry void, not a real place or set.
@@ -288,6 +403,38 @@
 - scene 6: 4/10: Earth is a plain blue ball with a line through it, so it isn't recognizable as Earth and has no continents.; The 'Earth is a giant magnet' caption overlaps the bottom of the globe.; There are no visible field lines and no needle lining up with the field, so the key idea is missing.
 - scene 7: 5/10: The caption bar crowds the bottom of the compass ring.; The frame repeats the compass graphic with no new visual idea.; The scene is a floating compass on a starry void, and the caption is mostly text.
 - scene 8: 4/10: The frame is identical to beat 7 and shows no hang-at-home activity such as a thread and bar magnet.; There is no call to action for the quiz.; The caption crowds the compass.
+
+### Order Of Operations (Class 7, `09583d33`)
+- scene 1: 4/10: The hero is just glowing text on a starry background, with no scene or objects.; The ellipse cuts through the '30 + 5×4' expression and the '3' is hard to read.; There is no visual of the clash between 50 and 140.
+- scene 2: 5/10: Kabir is small and sits on a plain grey slab in empty space.; The expression floats in a glow that looks decorative and is unrelated to him.; The 'Kabir' label is tiny.
+- scene 3: 3/10: Only floating digits are shown, with no left-to-right steps.; There is no intermediate result of 35 and no 140 result.; A stray glowing orb is unexplained.
+- scene 4: 3/10: The hero is text only.; A pink X covers the '140', so it is illegible.; Nothing shows what a term is, such as chunks grouped or bracketed.
+- scene 5: 4/10: The '30' is cropped at the left edge.; The 'Term 1' tag is tiny and clipped, and there is no 'Term 2' label.; The terms are only floating text, with no objects.
+- scene 6: 5/10: The blocks are pale and low-contrast, and the stack is cropped at the left edge.; The '30 loose' label is small and sits against the blocks.; The 30 blocks look like one wall, not loose blocks.
+- scene 7: 6/10: The five stacks of four are clear, but they have not collapsed into 20 blocks.; The '30' is cropped on the left, sits in a dark box and is not matched by blocks.; The stacks show no change or merging into one value, and there is no '=20'.
+- scene 8: 3/10: The frame is mostly floating text.; There are no blocks showing 30 + 20.; A faint stray '30' is leftover clutter.
+- scene 9: 4/10: The '3' under the '+' overlaps it and is illegible.; The expression is shown as '30 + 5' only, with no '× 4' and no 140.; The caption bar is faint and the text is tiny.
+- scene 10: 4/10: It is a UI quiz card, not a scene.; Blurry orange blocks overlap the options C and D.; The three-level order is shown only as a tiny line of text.
+
+### Decimals As Parts Of A Whole (Class 7, `edd00a01`)
+- scene 1: 4/10: The 0.5 and 0.25 labels on the bars are tiny and low-contrast, and the 0.25 label is nearly unreadable.; The scene is flat bars on a starry void, with no real set or objects.; The bars are small and the lower half of the frame is empty.
+- scene 2: 4/10: The strip is a single plain bar with no cut or division, so it does not show the cutting into ten parts.; The 'one whole' label is tiny.; The background is a glow with stars, not a real scene.
+- scene 3: 4/10: The strip is not aligned with the 1/10 card, and the detached tenth piece sits oddly to the left.; The 1/10 card is mostly empty and floats over the strip.; The strip is split into 9 visible parts plus the separate piece, which does not clearly show ten equal parts making a whole.
+- scene 4: 4/10: The glowing '0 1' digits are blurry and have no visible decimal point, which the narration asks for.; The 'one tenth' label is tiny and illegible.; The 0.1 card overlaps the top of the strip.
+- scene 5: 5/10: The 'zoom in' and 'one tenth' labels are tiny.; The magnified tenth is a plain bar and is not visibly cut into ten pieces.; The composition is small and sits in the middle of an empty dark area.
+- scene 6: 4/10: The 'one hundredth' label is tiny and sits close to the strip.; It is unclear which piece is the hundredth, since the pieces are all similar and the white block floats at the left end.; The '10 pieces = 1 tenth' text is tiny.
+- scene 7: 3/10: The frame shows only a 1/10 card, a '1st' label and a dot, so it is mostly text on a void.; The second place, hundredths, is not shown.; The 'tenths' label is tiny.
+- scene 8: 5/10: The equation card overlaps the top of the strip and has a smudged line of text inside.; The lower strip of fifty hundredths is a blurry, striped texture that does not read as pieces.; There is no label for five tenths or fifty hundredths on the bars.
+- scene 9: 4/10: The '2 tenths' label is hidden behind the card.; The strip is confusing: a small hatched piece and a dashed line to nowhere.; It does not clearly show 5 hundredths added to the 2 tenths.
+- scene 10: 5/10: The 0.5>0.25 card overlaps the top bar.; The bar labels 0.5 and 0.25 are tiny and low-contrast.; The 'bigger' label is tiny.
+- scene 11: 4/10: The labels (whole, tenths, hundredths, +10) are tiny and hard to read.; The arrows show '÷10' as '+10', which could be wrong or misleading.; The objects are small and spread out, with a lot of empty space.
+
+### Trees, Soil And The Cost Of Cutting Forests (Class 6, `bbeb79d2`)
+- scene 1: 6/10: The hill is small and simple, with only 4 to 5 identical trees. It doesn't look like a forest.; The 'Why Forests Matter' title sits low-contrast on the sky and is close to the hilltop.; The hill is small in the frame, with lots of empty space and black bars above and below.
+- scene 2: 4/10: A single tree on a brown block, with no leaves visible on the ground rotting or feeding the soil. The green dots are unclear.; The roots are thin straight lines that look like sticks, not roots gripping soil.; The 'tree' label is tiny and sits on the trunk base. It collides with the roots and trunk.
+- scene 3: 4/10: The hill is a bare orange cone. There is no visible rain and no soil washing away, only a few tiny dots and a small brown clump.; The 'bare hill' label has a strike-through look, is tiny, and covers the hill.; The 'soil erosion' text is small and sits on an empty sky.
+- scene 4: 3/10: Four tiny text labels float in an empty sky. The hero is mostly text, with no shade, air, rain or animals shown.; The hill is an empty orange cone, with no animals and no lost homes.; The 'A bare hill loses much' card covers the hill base and doesn't match the narration.
+- scene 5: 4/10: It repeats the beat 1 hill without any planting action, such as a sapling, a seed, hands or a watering can.; The 'Plant trees, protect forests' card covers the hill base.; The trees are the same as in beat 1, so nothing shows replanting or new growth.
 
 ### The Fair Test (Class 6, `6c96d621`)
 - scene 1: 5/10: The scene is a plain, empty gradient background with two small plants and no real setting such as a window sill or room.; The plants are small and sit in the middle with a lot of empty space around them.; The 'The Fair Test' title is small and floats away from the plants.
@@ -304,6 +451,19 @@
 - scene 4: 4/10: The 'liquid drop' label sits on the glass and hides the main subject.; The drops are only glowing dots, with no visible growing or running down the glass.; The 'condensation' text is small, and the frame doesn't show vapour turning into liquid.
 - scene 5: 4/10: The frame is nearly identical to beat 4, so it adds no new visual information.; The 'liquid drop' label covers the glass, and its leader line is tiny.; The vapour is gone, so the frame doesn't show vapour cooling and condensing as the narration describes.
 - scene 6: 3/10: It doesn't show a home or table setting for the 'try this at home' narration, only the same abstract glass on a slab.; The 'liquid drop' label covers the glass.; There is no quiz or call-to-action visual, and the frame repeats beats 4 and 5.
+
+### Writing Rules With Letters (Class 7, `867d8383`)
+- scene 1: 4/10: The hero is the huge 'FORTY' text on a starry void, not a real scene; The matchstick row is thin and small, and it looks like boxes rather than matchsticks; The 'M' mascot is cropped at the corner and collides with the FORTY area
+- scene 2: 4/10: The '21 sticks only' card shows 21, not the thirty-one in the narration; The row is not clearly 10 squares and is only partly highlighted; The picture never shows 31
+- scene 3: 5/10: The single square is fine, but the '4' inside it is a floating number; The second square is only a dashed line, so it is not clearly about to be placed; The square is off-centre and the right side is empty
+- scene 4: 4/10: Only one square is shown, so the second square and its three new sticks are not visible; The 'shared stick' tag is tiny and sits on top of the stick it labels; The glow blows out the shared stick
+- scene 5: 4/10: Only two squares are shown, but the third square is the one being described; The 'shared again' label overlaps the square; The '3' added sticks are not shown
+- scene 6: 3/10: Only a tiny square with '4' sits in the left corner; The nine other squares and the 3-each counts are not shown; The frame is mostly empty
+- scene 7: 4/10: The 31 is a tiny floating number; '4 + 27' is not shown; The letter n is missing even though the narration introduces it
+- scene 8: 4/10: The tiny '3' labels above the squares are unreadable; The '1 left over' tag is tiny and sits on the end stick; 3n + 1 is not shown
+- scene 9: 5/10: The '3n + 1' card text is small and low contrast; The huge 'RULE' text dominates the frame, so text is the hero; The glow hides part of the row
+- scene 10: 4/10: The pink X floats above the row and is not tied to any shared stick; '4n' is not shown; The shared sticks are not visibly highlighted
+- scene 11: 5/10: The quiz text is tiny, and the options have blurry or smudged areas; The row is cropped at the edges and not calm; The quiz card has no clear question about n squares, and the option letters are unreadable
 
 ### Renewable And Non-Renewable Resources (Class 6, `bb922283`)
 - scene 1: 5/10: The wind turbine is thin and its blades look broken or disjointed.; The coal lump and the brown log are tiny and unlabeled. There is no petrol or fuel object, so the coal-and-petrol contrast is weak.; The 'Will It Run Out?' text is dark and overlaps the sky, and it has low contrast.
@@ -329,6 +489,38 @@
 - scene 5: 5/10: The diagram is small, with a lot of empty black space above and below it.; The '0 °C' and '100 °C' labels are tiny and hard to read.; The arrows only point toward heating, so cooling isn't shown. Add reverse arrows.
 - scene 6: 3/10: The frame is almost identical to beat 5. It doesn't show the 'try at home' task of an ice cube melting.; The text 'Heat it up, ice to steam' doesn't match the call to action or the quiz.; No quiz prompt or call to action is visible.
 
+### Estimating Large Quantities (Class 7, `1f4f4ccd`)
+- scene 1: 5/10: The stadium is a small dot-grid on a flat green slab with two lamp poles. It doesn't read as a huge stand of seats.; The 'Count every single seat?' text sits at the top edge and crowds the header.; The scene is abstract and small in the frame, with a lot of empty dark space.
+- scene 2: 4/10: Nothing shows 'close, not exact'. The only visual is a dot grid with a cyan ring.; An unreadable orange blob sits inside the ring.; There is no label or number showing an estimate versus an exact count.
+- scene 3: 4/10: The three rows are plain bars with no seats. Only one has a tiny '118' label, and 120 and 122 are missing.; The dot grid is separated from the bars, so it's unclear which rows are being counted.; The stadium stand and base from beat 1 are gone, so the scene feels unrelated.
+- scene 5: 5/10: The '50 × 120' box is very dim and low-contrast.; The stack of bars is small and has no seats. The '50 rows' label is tiny.; The scene is mostly empty dark space with a floating card.
+- scene 4: 4/10: The three rows have merged into one glowing bar. The merge isn't shown and '120' doesn't appear.; The 'typical row' tag is tiny.; The bar is abstract with no seats, and the stadium stand is gone.
+- scene 6: 4/10: '6000' doesn't appear anywhere. The result is missing.; Nothing explains why multiplying works.; The stack is a bare set of bars with a cyan ring and no labels.
+- scene 7: 4/10: The real-count bar is tall and the estimate bar is a tiny orange sliver. They should be two almost equal bars.; The '6000' estimate value is missing. Only '6040' is shown.; The 'Estimate' label is tiny, and an unlabeled bar sits at the base.
+- scene 8: 5/10: The equation card is clear, but the bar labels ('Estimate', 'Real count') are tiny.; A pink arrow and a small label are clipped at the top right of the orange bar, and the label is illegible.; The bars differ visibly in height even though the gap is only 40 seats.
+- scene 9: 4/10: The caption 'we estimate large numbers,' overlaps and hides quiz option C.; The quiz card sits in the lower part of the frame, partly faded, and its text is tiny.; 'Whole stand' is a tiny label and the arrow is unclear.
+
+### Why Touch Is Not A Reliable Thermometer (Class 6, `18d05b8d`)
+- scene 1: 5/10: The objects are tiny and sit on an empty starry dark background, so it doesn't read as a real place or set.; The hands are blocky and abstract, and they sit inside the bowls instead of hovering over them.; The subtitle 'The Two-Hand Test' crowds the title and adds clutter.
+- scene 2: 5/10: The right hand hovers above the cold bowl, but the left hand is still in the hot bowl. The narration says to dip one hand in each, so the action is unclear.; No hand goes into the lukewarm bowl, so the step 'put both in lukewarm water' is missing.; The scene is small and sits on an empty starry background with no table or room.
+- scene 3: 5/10: The two hands are identical blocks, so nothing shows which one came from hot water and which from cold.; The 'feels cold!' and 'feels warm!' labels float far from the hands, with no pointers to them.; The bowl and hands are small, and the background is empty and starry.
+- scene 4: 4/10: The frame is almost identical to beat 3, so it adds nothing new.; It doesn't show the idea of comparing with what the skin was used to.; The small 'same water' tag is hard to read.
+- scene 5: 4/10: The 'Touch is relative' caption box overlaps the bottom of the bowl.; The bowl is tiny, and the arrows are abstract.; No hands or thermometer appear, although the narration mentions a thermometer.
+- scene 6: 4/10: The thermometer is tiny and looks like a tube stuck in the bowl.; The caption box overlaps the bowl base.; There is no contrast between touch and thermometer.
+- scene 7: 3/10: The frame repeats beat 6 and doesn't show the at-home activity of cool, warm and lukewarm water.; There is no quiz prompt or call to action.; The caption box overlaps the bowl.
+
+### Square And Triangular Numbers (Class 7, `e77cc2cb`)
+- scene 1: 4/10: The hero is mostly text. The headline 'Why more dots each time?' sits tight against the top of the dot cluster, and the '?' floats loose.; The dot grid is small and shows a 3x3 grid, but the narration only says 'arrange dots'. It doesn't show a square being built border by border.; The background is a starry void with no real place or set.
+- scene 2: 3/10: The giant 'BORDER' word is the hero, and it dominates the frame.; Only one dot and two thin lines are visible. There is no clear border of three dots made of a new row and column.; The border and the dot are too small and unclear to read.
+- scene 3: 3/10: A large flat blue rectangle covers the middle of the frame and looks like a stray panel.; The '4 dots' label is faint and mostly hidden behind the panel.; The 2x2 square is small.
+- scene 4: 5/10: The 4x4 grid is good, but it doesn't show a border of seven being added to make sixteen. The new row and column are not clearly distinct.; The label 'Borders: 3, 5, 7 — up by two each time' sits very close to the bottom of the grid and the pink markers.; The label is text rather than a visual of one more dot in the new row and column.
+- scene 5: 3/10: The frame shows one large blurry dot and a faint line, and little else.; There is no triangle yet and no row of two.; The dot is blurred and the scene is nearly empty.
+- scene 6: 5/10: The triangle has only three rows (six dots). It does not show the row of four making ten.; The 'row of 3' tag is tiny and sits at the edge of the triangle.; The '6 dots' box is at the bottom and feels disconnected from the triangle.
+- scene 7: 6/10: The frame shows a clear triangle of 10 dots with an outline, which is the best match so far.; The outline is thin and cuts off to the right of the triangle, so it looks lopsided.; There is no label saying 'triangular number'.
+- scene 8: 3/10: The frame is made of text only: a 'Squares' bar with digits.; The second bar, for triangles, is empty. The sequence 1, 3, 6, 10 is missing.; The 'Squares' title is small and low-contrast.
+- scene 9: 6/10: The 4x4 grid is clear and consistent with the earlier frames.; The sticker 'SQUARES ADD ROW + COLUMN' sits close to the top-left dots.; The frame doesn't clearly highlight the new row and column.
+- scene 10: 6/10: The triangle with a highlighted bottom row and the 'one row' arrow reads well.; The 'one row' label under the arrow is tiny and in low-contrast pink.; The banner at the top repeats the narration as text.
+
 ### The Solar System (Class 6, `2edb20a2`)
 - scene 1: 6/10: The title 'The Solar System' sits close to the 'BEYOND EARTH' header and touches the top of the orbit art, so the text crowds the scene.; The planets are tiny and the orbit diagram is small, so the subject doesn't fill the frame.; Large black bands above and below the scene leave the composition unbalanced.
 - scene 2: 4/10: A text card containing only '8' sits over the top of the orbit diagram and covers the starfield.; The card is mostly empty and the '8' is tiny, so it adds little. The planets are not labelled and the 8 count is not shown.; The only labels are a tiny 'Mercury' on the Sun and 'Neptune' at the bottom, and both are barely legible.
@@ -347,6 +539,26 @@
 - scene 6: 5/10: The 'line' and 'to and fro' labels float and are not attached to their objects. 'line' sits over the car roof, and the labels are tiny.; There is no 'circle' label for the fan.; The layout is scattered and the objects are small.
 - scene 7: 4/10: The frame is nearly identical to beat 6. It shows no rolling ball and no call to action or quiz.; The 'Try this at home' idea isn't shown.; The labels are tiny and misplaced, and the 'circle' label is missing.
 
+### Transparent, Translucent And Opaque Materials (Class 6, `82b6c0c3`)
+- scene 1: 4/10: The hook is about looking through a window, but the frame shows three flat panels. Nothing looks like a window or a viewer's view.; The frosted panel is a blown-out white glow. It doesn't look like frosted glass, and the ball behind it isn't visible as a blurry shape.; The red ball is visible only behind the clear panel. It should be shown behind all three materials for the comparison.
+- scene 2: 4/10: The frame is identical to beat 1, so nothing changes to show transparency.; The narration is about clear glass, but the frosted panel's glow dominates and draws attention away from it.; The viewer can't see light passing through the clear glass. No light source or rays are shown.
+- scene 3: 6/10: The scene is a clear setup: lamp, frosted pane, scattered rays and ball. This matches the narration.; The rays fan out after the pane, which shows scattering well.; The 'frosted glass' tag sits on top of the pane and rays, so it is cramped.
+- scene 4: 6/10: The scene shows lamp, rays, board and ball, and the idea of blocking comes across.; The wood is drawn as a thin orange line, and a separate dark block sits behind it. It is unclear which one is the wooden board.; No visible shadow is cast. The 'shadow' label is tiny and floats over a dark box.
+- scene 5: 4/10: The frame reuses the beat 1 panel image. It is a recap made of text labels over abstract panels.; The labels 'clear', 'blurry' and 'blocked' are tiny.; The caption box repeats the same words as the labels. It is redundant and sits very close to the panels.
+- scene 6: 3/10: The frame is nearly identical to beat 5. It doesn't show the 'try at home' activity of a lamp seen through a glass, a paper and a book.; The caption box repeats 'Clear, blurry, blocked' and doesn't match the narration.; No quiz or call-to-action visual appears.
+
+### Angle Sum Of A Triangle (Class 7, `9a6a2a65`)
+- scene 1: 5/10: The scene is floating shapes on a starry void, not a real set.; The title 'Bigger triangle, bigger total?' sits tight against the top of the frame and the header.; The 'small' and 'big' labels are tiny.
+- scene 2: 4/10: The paper triangle looks like a blob or pentagon, not a triangle with its corners torn off.; The torn corners are scattered, and the purple corner floats above the shape.; The 'paper triangle' label is tiny.
+- scene 3: 4/10: The corners are not arranged at one point to form a straight line; they look like a jumbled cluster.; There is no straight line and no label.; The purple piece overlaps the green one.
+- scene 4: 5/10: The pieces form a dome shape on the line, not a clear half-turn with a shared vertex.; The 'straight angle' label is tiny.; No 180° is shown and no half-turn arc is drawn.
+- scene 5: 4/10: The formula box is the hero, so this is text-heavy.; Label 'C' is partly hidden behind the formula box's border.; Only A and B are labelled in the corners, with no vertex labels for the angles, and the angle arcs are tiny.
+- scene 6: 4/10: A single triangle is shown with no smaller or larger comparison, so it doesn't show that size doesn't change the angle.; The pink arrow is unexplained.; There is no label or text.
+- scene 7: 5/10: The 50° and 60° labels are tiny, dim and overlap the triangle edges.; The unknown label '?' is barely visible against the purple arc.; The dashed bar for the unknown angle is empty, and the 110 sum is not shown.
+- scene 8: 5/10: The 70° label is nearly invisible against the triangle.; The 50° and 60° labels are small and clash with the triangle edges.; The equation box is half empty and shows only 'x = 180 − 110', with no result of 70.
+- scene 9: 5/10: The wide flat triangle is small, with tiny labels ('opens wider', 'others close').; No before-and-after comparison shows the corners changing.; The bar segments don't reflect the change.
+- scene 10: 4/10: The quiz card overlaps the bottom caption text 'one hundred eighty degrees'.; The quiz text is tiny.; The quiz card covers part of the bar area.
+
 ### Adaptations Of Animals To Their Habitats (Class 6, `9ba27b1e`)
 - scene 1: 4/10: The camel, fish and polar bear are tiny and sit far apart in a mostly empty scene.; The fish is a plain blue oval, so it doesn't read as a fish.; The labels 'desert', 'water' and 'ice' are tiny and hard to read.
 - scene 2: 4/10: The frame is almost identical to beat 1, so it adds no new information.; The fish is a blue oval and the animals are tiny.; No habitats are shown, so 'the place where it lives' isn't illustrated.
@@ -356,6 +568,13 @@
 - scene 6: 4/10: The fish is a flat blue oval with no visible gills or streamlined detail.; The fish is small inside a pale blue box that doesn't look like water.; The polar bear competes for attention in a beat about the fish.
 - scene 7: 4/10: The frame is identical to beat 6, with no change to focus on the bear's fur and fat.; The fur and fat aren't visualised, and 'thick fur and fat' is tiny text.; The 'polar bear' label overlaps the bear's head.
 - scene 8: 4/10: The frame reuses the beat 1 layout, with tiny animals and a blue oval for the fish.; The call to action ('try at home', 'quiz') has no visual prompt.; The labels are tiny.
+
+### Why A Pan Is Metal But Its Handle Is Wood (Class 6, `39a34cc0`)
+- scene 1: 5/10: The scene floats on a dark starry void with no kitchen or stove, so it isn't immersive.; The pan is small and thin. The handle is a flat stick that doesn't look like wood.; The flame is a cone under the pan with no stove or burner.
+- scene 2: 4/10: The frame is almost identical to beat 1 and doesn't show heat travelling through the metal.; There is no visual cue such as a colour gradient, arrows or food cooking in the pan.; The background is a starry void.
+- scene 3: 5/10: The 'stays cool' label and the 'wood: heat passes slowly' tag are redundant and cluttered.; The tag overlaps the connector line and the blue glow.; The handle is shown as a tiny block at the end, so the wooden handle is not clearly shown.
+- scene 4: 5/10: The glass is a plain flat rectangle and doesn't read as a window.; The tyre is a plain torus with no tread, and it sits on a slab with no road.; The labels are tiny and low-contrast.
+- scene 5: 4/10: The 'wood handle: stays cool' label is cropped at the right edge and overlaps the pan handle area.; The 'Choose by properties' bar collides with the label and sits on the pan.; There are no kitchen objects to match the 'find things in your kitchen' prompt.
 
 ### Herbs, Shrubs, Trees And Climbers (Class 6, `81728efa`)
 - scene 1: 6/10: Plants are small and sit in the middle of a large empty pale background.; The title 'Four Kinds Of Plants' is faint dark text on a pale background, and its capitalization is odd.; The ground is a flat green slab floating in a void, so it doesn't read as a real place.
@@ -375,3 +594,55 @@
 - scene 5: 4/10: The scene is almost identical to frame 4, so it adds nothing new.; The funnel is tiny, and the 'filter paper' label covers it.; The particles held back by the paper aren't shown.
 - scene 6: 4/10: It is a text-and-arrows hero on a starry void, which makes it a text-led frame.; The grid floor and earlier scene are gone, so the frame doesn't continue the reel's world.; The glass is small and cut by the caption bar, and its water is plain.
 - scene 7: 3/10: The hero is text and arrows, not a scene, and it shows no jar of water with mud being stirred.; The glass overlaps and is cut off by the caption bar.; The step labels are mismatched in size and the 'settle' label is dim.
+
+### Writing Expressions (Class 7, `3eb66812`)
+- scene 1: 6/10: The headline text 'Whole shop story, one line?' sits close to the top of the shelf and crowds it.; The line drawn underneath is faint and thin, so it barely reads as a line of maths.; The scene is a floating shelf on a starry void with no shop setting.
+- scene 2: 6/10: The shopkeeper figure is tiny and stiff, and stands apart from the shelf.; The 5 single pencils are missing, so the story is incomplete.; The label '23 bundles of 4' is small.
+- scene 3: 5/10: The 'Group 1' label is tiny, and there is no visible Group 2 label.; The bundles are dark red and brown, which is inconsistent with the other frames.; The shelf looks like a dark grid and the single pencils sit apart from it, so the two groups are not clearly separated or highlighted.
+- scene 4: 5/10: The shelf is a plain grid with no highlight, and the '4 × 23 = 92' equation never appears.; The label '23 bundles' is tiny.; One lone bundle sits oddly at the top left.
+- scene 5: 6/10: Only 4 large pencils are shown, not 5.; The neon ellipse around them looks decorative.; The pencils are a different style and scale from the bundles, so they don't match the rest of the reel.
+- scene 6: 3/10: A huge yellow and purple slab covers the top of the frame and hides the subject.; No 'expression' or 'term' label appears.; The bundles are cropped by the slab.
+- scene 7: 5/10: The bundles and single pencils are small and sit low in the frame.; The glowing plus sign overlaps the single pencils.; The 'both' label is tiny.
+- scene 8: 4/10: The equation card is the hero, so the frame is mostly text.; The small '4×23' and '5' labels overlap a thin curve and are hard to read.; There are no pencils or shop objects, and the scene is empty.
+- scene 9: 4/10: A large glowing X covers and obscures the bar and the '4 × 23 + 5' text.; The bar is abstract, with no pencils.; The 97 result is never shown.
+- scene 10: 3/10: The quiz card overlaps the caption, and the text 'Two signs' collides with 'the terms into an'.; The option C row is cut off by the caption.; The hero is only text ('4×23 + 5') inside a neon ring, with no shop scene.
+
+### Using The Scientific Method On A Boiling Pot (Class 6, `928a1a2c`)
+- scene 1: 6/10: The pot is small and sits in a mostly empty pale-blue space with no kitchen or stove setting.; The 'The Dancing Lid' title is low-contrast and sits close to the steam.; The lid does not look like it is jumping or rattling. It sits flat on the pot.
+- scene 2: 5/10: The 'lid lifts' tag is tiny and overlaps the lid edge, so it partly covers the subject.; The 'steam pushes?' label is tiny and floats far from the steam.; The lid is not visibly lifted. The red arrow floats off to the side and points at nothing.
+- scene 3: 5/10: The 'light lid' and 'heavy lid' labels are tiny and hard to read.; The caption card 'Heavier lid, smaller jump' covers the base of both pots and the burner flame.; The narration says to put a heavier lid on the same pot, but the frame shows two pots side by side.
+- scene 4: 5/10: This frame is almost identical to frame 3, so it adds nothing new.; The caption card covers the pot bases and flames.; The jump heights of the two lids are not shown. Both lids sit flat, so the claim that the heavy lid jumps less is not visible.
+- scene 5: 4/10: The frame repeats the beat 1 single-pot picture and has no new visual for 'evidence agrees'.; The caption card 'Evidence agrees, so keep the idea' is the main message. It butts against the top of the scene and is cut off from the pot.; There is no comparison, check mark or other visual of the evidence.
+- scene 6: 3/10: The frame is identical to beat 5. It shows nothing about trying this at home, an adult or the quiz.; The 'Evidence agrees' card does not match the closing narration about observe, guess, test and follow the evidence.; There is no call-to-action visual, and no recap of the steps.
+
+### Parallel Lines (Class 7, `85807b12`)
+- scene 1: 5/10: The tracks are two bare lines that don't converge convincingly. They run off the frame edges and look unlike real rails.; The 'Do tracks really touch?' text card sits in the top-left corner and is cramped against the title block.; The background is a starry void with no real place, so it doesn't read as a landscape with tracks.
+- scene 2: 5/10: The track is tiny in a large dark frame, so the subject is too small to read.; The words 'parallel lines' never appear on screen. The caption reads 'we call such lines', which is cut off.; There is nothing that labels or highlights the two lines as parallel.
+- scene 3: 6/10: The two figures are blocky and floating, and they don't stand on or walk beside the tracks.; The 'walking side by side' label is tiny, has a strikethrough-like line through it, and sits on top of the figure.; The figures stand on opposite sides of the track, which doesn't show 'friends walking together'.
+- scene 4: 4/10: The tracks are reduced to two thin vertical lines with no sleepers, so the scene is abstract and no longer looks like a railway.; The 'same gap' label is small, and the arrow floats over empty space.; The starry void background doesn't continue the track scene from beat 3.
+- scene 5: 4/10: The dotted red triangle is abstract and the 'gap' label is almost unreadable.; The gap and the converging lines are small in a big empty frame.; The tracks and sleepers from the earlier frames are gone.
+- scene 6: 4/10: The 'same gap' label is overlapped by the arrow and by the rails, so it is hard to read.; The scene is just two lines on a starry void with no rails or sleepers.; It does not show that the lines extend forever or never meet.
+- scene 7: 6/10: The tracks do look like rails here, and the scene fits the horizon puzzle.; The 'Why do they seem to join?' text sits at the top-left edge, crowds the title block and is not centred.; The vanishing-point glow and question mark are small.
+- scene 8: 5/10: The arrows on the track are small and faint, so the idea of the same gap looking smaller is hard to see.; There is no label or comparison showing near versus far gaps.; The subject is small and the sky is empty and starry.
+- scene 9: 5/10: The 'Same gap. Different view.' card is flush against the left edge and looks cramped.; The track is two bare lines again, with a stray arrow fragment cropped at the bottom right.; The arrows are too small and don't clearly show the gap staying equal.
+- scene 10: 4/10: The quiz card covers the track, which is the main subject.; The quiz text is tiny and partly blurred or garbled, with a smudge at the top right of the question.; The 'Yes, far away' and 'At the horizon' options are cramped, and the badge is unclear.
+
+### The Water Cycle (Class 6, `36b206c5`)
+- scene 1: 5/10: The title 'The Water Cycle' overlaps the sun and cloud, and the sun is partly covered by it.; The header says 'STATES OF WATER', but the topic is the water cycle.; The scene is sparse. It shows a cone-shaped hill, a flat blue slab and a starry black sky, so it does not read as a real landscape.
+- scene 2: 5/10: The 'evaporation' label is tiny and sits on top of the vapour particles, so it is hard to read.; The 'heat' tag is small and has no clear link to the water.; The vapour is a column of white dots that looks like sparkles, not rising invisible vapour.
+- scene 3: 5/10: The 'condensation' label is almost invisible white text on the white cloud.; The vapour column does not visibly connect to the cloud, and no cooling or condensing is shown.; The cloud tag is small and the cloud looks like a plain blob.
+- scene 4: 5/10: The rain is a thin stream of dots that falls onto the cone-shaped hill, with no clear drops and no snow.; The 'rain' and 'river to sea' labels are tiny and low-contrast.; The river is only a thin line of dots with no visible channel. The water does not clearly flow back to the sea.
+- scene 5: 5/10: Frame 5 is almost identical to frame 4, so nothing new shows the cycle going round again.; There is no loop or arrow to show repetition, and the caption card says only 'The water cycle repeats'.; The dots are sparse and the hill is plain.
+- scene 6: 4/10: Frame 6 is identical to frame 5. Nothing shows drawing, labelling arrows or a quiz.; The call to action has no visual support, such as a drawing, labelled arrows or a quiz prompt.; The caption card repeats frame 5, and the header does not match the topic.
+
+### Letters Stand For Numbers (Class 7, `afb6235d`)
+- scene 1: 6/10: The 'Can a letter be a number?' text overlaps the top of the scene and crowds the title block.; The box is small and sits on a starry dark background, so it feels like a floating-object demo and not a real place.; The mystery box shows no 'n' and has no sweets nearby, so it is weakly tied to the sweets idea.
+- scene 2: 6/10: The sweets inside the glass box are tiny and hard to read, and the box looks cluttered.; The unknown 'n' is never shown or named visually. There is no n label, and the sweets are visible, which contradicts 'we do not know how many'.; Starry void background with a glowing pedestal, not an immersive set.
+- scene 3: 6/10: The box and the three sweets are visible, but the doubt that n+3 is unfinished is not shown. There is no question mark or thought cue.; The small '+' sign is faint and sits in the glow.; The platform is cropped at the left and right frame edges.
+- scene 4: 5/10: Nearly identical to frame 3, so nothing visually shows that 'n is a real number'.; There is no label or cue such as a number-line or a 'real number' tag, so the key idea is not conveyed.; The platform is cropped at both edges.
+- scene 5: 6/10: The 'letter-number' tag is tiny and overlaps the left edge of the box and the platform.; The expression n + 3 is not shown, so the total is not visualised.; The curved arrow is faint and its meaning is unclear.
+- scene 6: 5/10: The balance is poorly composed: the left pan holds the box and three sweets, but the right pan has only about one sweet, not ten.; The scene does not show a balance at 10, so it contradicts 'n + 3 = 10'.; The left pan is cropped at the frame edge.
+- scene 7: 6/10: The right pan holds ten sweets and the left holds the box plus three, which fits, but the balance beam is tilted and tiny.; The question box 'Which n makes both pans balance?' sits close to the scale base and is crowded.; The '?' marker is small and the red glow behind the box is murky.
+- scene 8: 5/10: The box is gone and there is just a row of sweets with no clear grouping, so 'taking three from ten' is hard to read.; The 'Subtract 3 to undo adding 3' card crowds the top of the frame and is cut off at the edges.; The '-3' and '10' labels are small and sit awkwardly on the platform.
+- scene 9: 5/10: The lid is cropped at the top-left, and the opened box is dark and hard to see.; Only about three sweets are visible in the box, not seven, which contradicts 'seven sweets inside'.; The three pink sweets beside it are not explained.
+- scene 10: 5/10: The 'LETTER = UNKNOWN NUMBER' card is cropped at the top and overlaps the title block.; The quiz panel overlaps the caption text, and the answer option text is tiny.; Only two sweets float beside the box, so the scene feels sparse.

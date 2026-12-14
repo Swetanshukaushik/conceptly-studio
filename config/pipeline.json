@@ -17,7 +17,9 @@
   "writer_v2": {
     "min_score": 8,
     "revisions": 1,
-    "note": "Writer v2 (src/agents/writer_v2.py): plan -> draft -> critique -> revise once if any of 8 scores is below min_score. Set writer_version to 1 for the one-call writer."
+    "note": "Writer v2 (src/agents/writer_v2.py): plan -> draft -> critique -> revise once if any of 8 scores is below min_score. Set writer_version to 1 for the one-call writer.",
+    "min_avg_sentence_words": 8,
+    "max_fragments": 2
   },
   "director": {
     "core_props": [

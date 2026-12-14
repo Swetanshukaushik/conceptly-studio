@@ -20,7 +20,7 @@ def _plan(**kw):
 
 
 def _out():
-    acts = [{"act_number": i, "title": f"A{i}", "start_sec": 0, "end_sec": 1, "spoken_text": "Thirty marbles sit in a tin, so we count them.", "visual_direction": "tin"} for i in range(1, 5)]
+    acts = [{"act_number": i, "title": f"A{i}", "start_sec": 0, "end_sec": 1, "spoken_text": "Thirty marbles sit in a steel tin on the school desk today. Because five packets hold four marbles each, they make twenty more marbles. So the tin ends with fifty marbles in all, which means packets come first.", "visual_direction": "tin"} for i in range(1, 5)]
     return WriterOutput.model_validate({
         "dossier": {"canonical_topic": "t", "domain_field": "m", "exam_track": "N", "target_class_level": "7", "core_misconception": "c", "root_flaw": "r",
                     "counter_intuitive_hook": "h", "curiosity_gap": "g", "must_include_concept": "m", "concrete_visual_metaphor": "v",
