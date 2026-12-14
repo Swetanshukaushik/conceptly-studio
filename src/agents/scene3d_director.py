@@ -14,7 +14,7 @@ from src.models.scene3d import ReelVisualPlan
 from src.services.config_loader import load_json, load_looks, load_text
 from src.services.image_resolver import resolve_images
 from src.services.llm_factory import LLMFactory
-from src.services import layout_fix
+from src.services import framing, layout_fix
 from src.engines.render.tier_free.studio3d_engine import Studio3DEngine
 
 
@@ -224,7 +224,7 @@ class Scene3DDirector:
         )
 
     # ---------- validation helpers ----------
-    SOFT_MARKERS = ("the subject fills only", "behind the narrator's portrait", "should be a plain number or expression, not a list", "Unknown material preset", "Unknown pose", "pop word", "cropped by the edge", "card", "sits on a bright area", "washed out", "overlap each other", "tiny on screen", "faster than its", "accuracy (check)")
+    SOFT_MARKERS = ("the subject fills only", "behind the narrator's portrait", "should be a plain number or expression, not a list", "Unknown material preset", "Unknown pose", "pop word", "cropped by the edge", "card", "sits on a bright area", "washed out", "overlap each other", "tiny on screen", "too small to read", "faster than its", "accuracy (check)")
 
     @staticmethod
     def _norm(msg: str) -> str:
@@ -322,6 +322,14 @@ class Scene3DDirector:
         return report
 
     LAB_FIXED = ("a", "b", "c", "d", "nA", "nB", "nC", "nD", "cA", "cB", "cC", "cD", "lA", "lB", "lC", "lD", "rA", "rB", "rC", "rD", "maxN", "rc", "h0")
+
+    @classmethod
+    def _prepare(cls, designs: Dict[int, Dict[str, Any]]) -> None:
+        """Code-side composition before any check: one lab per reel, labels pinned to their objects, cameras fitted to the subjects."""
+        cls._unify_labs(designs)
+        if load_json("pipeline.json").get("director", {}).get("auto_framing", True):
+            for d in designs.values():
+                framing.normalize(d)
 
     @classmethod
     def _unify_labs(cls, designs: Dict[int, Dict[str, Any]]) -> None:
@@ -450,7 +458,7 @@ class Scene3DDirector:
                 qa_pre.append("physics reel without the motion simulator after one repair: " + soft[0][:120])
 
         designs = {s.beat: s.model_dump(exclude_none=True) for s in plan.scenes}
-        cls._unify_labs(designs)
+        cls._prepare(designs)
         qa_notes: List[str] = list(qa_pre)
         # Per-beat renderer checks, one auto-retry per failing beat
         report = cls._lint_beats(designs, beats, plan.look, plan.layout, plan.header)
@@ -463,7 +471,7 @@ class Scene3DDirector:
             jobs = [{"beat": next(x for x in beats if x["beat"] == b), "current": designs[b],
                      "instruction": "Fix these problems found by the renderer: " + "; ".join(report[b])} for b in failing]
             designs.update(cls._redesign_beats(script.topic_title, jobs, plan.look, plan.layout, plan.header, tier, provider, route["pack"], world=world))
-            cls._unify_labs(designs)
+            cls._prepare(designs)
             report = cls._lint_beats(designs, beats, plan.look, plan.layout, plan.header)
         if load_json("qa.json").get("escalate_hard_repairs", True):   # the cheap model could not fix a hard problem: one more try with the full designer, only for those beats
             hard_beats = sorted(b for b, msgs in report.items() if b != 0 and any(not cls._is_soft(m) for m in msgs))
@@ -471,7 +479,7 @@ class Scene3DDirector:
                 jobs = [{"beat": next(x for x in beats if x["beat"] == b), "current": designs[b],
                          "instruction": "Fix these problems found by the renderer: " + "; ".join(m for m in report[b] if not cls._is_soft(m))} for b in hard_beats]
                 designs.update(cls._redesign_beats(script.topic_title, jobs, plan.look, plan.layout, plan.header, tier, provider, route["pack"], profile="director", world=world))
-                cls._unify_labs(designs)
+                cls._prepare(designs)
                 report = cls._lint_beats(designs, beats, plan.look, plan.layout, plan.header)
         hard = [m for b, msgs in report.items() for m in msgs if not cls._is_soft(m)]
         if hard:

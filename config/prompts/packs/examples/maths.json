@@ -13,17 +13,12 @@
    "intent": "The viewer sees the curve being built and wants to know why it has this shape.",
    "staging": "The axes appear, the curve draws itself from left to right with an amber point travelling along it and thin lines dropping to both axes; the mascot waits in the corner; the key word pops when it is spoken.",
    "camera": {
-    "position": [
-     0,
-     0,
-     8.4
+    "fit": [
+     "cartesian",
+     "mascot_m"
     ],
-    "target": [
-     0,
-     0.1,
-     0
-    ],
-    "fov": 40
+    "azimuth": 0.0,
+    "elevation": -0.7
    },
    "objects": [
     {
@@ -69,6 +64,10 @@
      "word": "squaring",
      "at": 0
     }
+   ],
+   "focus": [
+    "cartesian",
+    "mascot_m"
    ]
   },
   {
@@ -76,17 +75,13 @@
    "intent": "The viewer sees that each chosen x gives exactly one y, and that the points lie on the curve.",
    "staging": "The value table fills column by column as each x is spoken, with a permanent highlighted point and its coordinates labelled; the y values are computed from the function.",
    "camera": {
-    "position": [
-     0,
-     0,
-     8.4
+    "fit": [
+     "cartesian",
+     "value_table",
+     "mascot_m"
     ],
-    "target": [
-     0,
-     0.1,
-     0
-    ],
-    "fov": 40
+    "azimuth": 0.0,
+    "elevation": -0.7
    },
    "objects": [
     {
@@ -152,24 +147,24 @@
      ]
     }
    ],
-   "overlays": []
+   "overlays": [],
+   "focus": [
+    "cartesian",
+    "value_table",
+    "mascot_m"
+   ]
   },
   {
    "beat": 5,
    "intent": "The viewer sees what the sign of the coefficient does to the whole curve.",
    "staging": "The coefficient is animated with an expression of t inside the curve, so the parabola flips smoothly while the card shows the new value; the axis range covers both orientations.",
    "camera": {
-    "position": [
-     0,
-     0.9,
-     8.6
+    "fit": [
+     "cartesian",
+     "mascot_m"
     ],
-    "target": [
-     0,
-     0.9,
-     0
-    ],
-    "fov": 40
+    "azimuth": 0.0,
+    "elevation": 0.0
    },
    "objects": [
     {
@@ -217,6 +212,10 @@
      "anchor": "top",
      "at": 3.87
     }
+   ],
+   "focus": [
+    "cartesian",
+    "mascot_m"
    ]
   }
  ]

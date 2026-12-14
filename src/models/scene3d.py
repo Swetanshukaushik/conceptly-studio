@@ -41,9 +41,10 @@ class Overlay3D(BaseModel):
 
 class Camera3D(BaseModel):
     model_config = ConfigDict(extra="allow")
-    position: List[Num]
-    target: List[Num]
-    fov: Optional[Num] = 40
+    fit: Optional[Union[List[str], bool, str]] = Field(None, description="Ids of the beat's subjects (or \"all\"; false = use position/target): the renderer measures them and places the camera so they fill the frame. Preferred over position/target.")
+    position: Optional[List[Num]] = None
+    target: Optional[List[Num]] = None
+    fov: Optional[Num] = None
 
 
 class SceneDirection(BaseModel):
@@ -53,6 +54,7 @@ class SceneDirection(BaseModel):
     intent: str = Field(..., description="One sentence: what the viewer should understand from this scene")
     staging: str = Field(..., description="One or two sentences: what is where, what moves, how the camera travels. Write this BEFORE the objects.")
     params: Dict[str, Num] = Field(default_factory=dict)
+    focus: Optional[List[str]] = Field(None, description="Ids of the 1 to 4 objects this beat is about (the camera frames them).")
     camera: Camera3D
     objects: List[Object3D]
     overlays: List[Overlay3D] = Field(default_factory=list)

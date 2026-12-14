@@ -405,3 +405,15 @@ Blind comparison (`scripts/eval_writer.py`, results in `docs/writer_eval.md`): v
   `orchestrator.py` (718 → 214 lines) into `stage1_blueprint.py`, `stage2_quiz.py` and `stage3_video.py`.
 - **Bigger writer test**: `scripts/eval_writer.py` compares the published script with v2 on 12 topics over every class and subject, caches each topic
   (a usage limit only pauses it) and reports model-free rule checks next to the judge's scores.
+
+## Framing by code (2026-12-14)
+
+The published-reel review showed the designer's typed camera coordinates were the main cause of tiny subjects, cut-off words and floating labels: it never sees its frames.
+
+- **Pinned labels.** A 3D `label` with `"pin": "<object id>"` sits just above that object's real bounds every frame (several stack upwards; `pinOffset`, `pinGap`). Code pins a free label to the object directly below it (`src/services/framing.py`); lone operators and `repeat` copies keep their positions.
+- **Fitted cameras by default.** Each scene names its `focus` (1 to 4 ids) and uses `camera.fit`. A hand-typed camera is converted to a fit on the focus (else on what moves, appears, is labelled or is a person), keeping its viewing direction. `fit: false`, `tour`, `follow` and `sim` are left alone. Switch: `pipeline.json` `director.auto_framing`.
+- **The fit is tighter.** It frames each mesh's own box (not one box around everything), includes the labels pinned to the subjects, and in window layouts reserves room only for the scene's own cards (captions and the header are outside the window).
+- **Labels are checked.** The renderer's frame check now covers 3D labels: cut off at the window edge (feeds the TEXT CUT OFF rule) or under 2.5% of the window height.
+- **layout_fix** widens a fitted frame (margin) when a subject, word or person is cut, and ignores set pieces running off the edge.
+
+Measured on proof run 2's own scenes (no new design): renderer problems 113 → 91, no cut-off labels. Subjects only get bigger when the designer picks a tight `focus`; code cannot make a close-up of a beat whose subjects span the whole set.

@@ -12,17 +12,11 @@
     "k": 0.55
    },
    "camera": {
-    "position": [
-     "mix(5.5,1.2,smooth(0,1,p))",
-     2.4,
-     "mix(12,10,smooth(0,1,p))"
+    "fit": [
+     "ball"
     ],
-    "target": [
-     1.4,
-     1.7,
-     0
-    ],
-    "fov": 42
+    "azimuth": 10.1,
+    "elevation": 3.6
    },
    "objects": [
     {
@@ -127,6 +121,9 @@
      "at": 0.2,
      "until": 4.2
     }
+   ],
+   "focus": [
+    "ball"
    ]
   },
   {
@@ -138,17 +135,12 @@
     "k": 0.5
    },
    "camera": {
-    "position": [
-     "mix(5,3,smooth(0,1,p))",
-     3.2,
-     "mix(9.5,8,smooth(0,1,p))"
+    "fit": [
+     "ball",
+     "gvec"
     ],
-    "target": [
-     0,
-     2.4,
-     0
-    ],
-    "fov": 42
+    "azimuth": 24.6,
+    "elevation": 4.8
    },
    "objects": [
     {
@@ -241,6 +233,10 @@
      "until": 4.0,
      "color": "primary"
     }
+   ],
+   "focus": [
+    "ball",
+    "gvec"
    ]
   }
  ]

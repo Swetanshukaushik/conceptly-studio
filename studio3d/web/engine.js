@@ -326,7 +326,7 @@ export class Engine {
         fit = { pos: [() => cx, () => cy, () => d], tgt: [() => cx, () => cy, () => 0] };
       }
     }
-    if (!fit && cam.fit && cam.fit !== false && !sim) fit = this.subjectFit(cam, objIndex, ctxScope, root, spec.end - spec.start);
+    if (!fit && cam.fit && cam.fit !== false && !sim) fit = this.subjectFit(cam, objIndex, ctxScope, root, spec.end - spec.start, spec.overlays || []);
     const tour = cam.tour ? makeTour(cam.tour, this.warn) : null;   // explainer kit: waypoints flown with eased spline motion
     const cexp = {
       pos: tour ? tour.pos : fit ? fit.pos : (cam.position || [0, 2.5, 7]).map((v) => numeric(v, this.warn)),
@@ -1015,30 +1015,71 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     });
   }
 
+  // Pinned labels: a `label` with `pin: "<object id>"` sits just above that object's real bounds (centred, at its front face) every
+  // frame, so it stays on what it names whatever the camera or the object does. Several labels on one object stack upwards.
+  // `pinOffset` [x, y, z] nudges it; `pinGap` is the space between the object's top and the label.
+  applyPins(scope) {
+    const P = scope.pins; if (!P) return;
+    const b = new THREE.Box3(), v = new THREE.Vector3(), stack = new Map();
+    for (const p of P) {
+      const t = p.index[p.o.pin];
+      if (!t) { if (!p.warned) { p.warned = true; this.warn(`label "${p.o.id || p.o.text}": pin target "${p.o.pin}" is not an object id`); } continue; }
+      t.updateMatrixWorld(true); b.setFromObject(t); if (b.isEmpty()) continue;
+      const h = (p.node.geometry?.parameters?.height ?? 0.3) * Math.abs(p.node.scale.y || 1), n = stack.get(t) || 0; stack.set(t, n + 1);
+      v.set((b.min.x + b.max.x) / 2 + p.off[0], b.max.y + p.gap + h / 2 + n * h * 1.15 + p.off[1], b.max.z + p.off[2]);
+      if (p.node.parent) { p.node.parent.updateMatrixWorld(true); p.node.parent.worldToLocal(v); }
+      p.node.position.copy(v);
+    }
+  }
+
   // Auto-framing: `camera.fit` = list of object ids (or "all"). The subjects' real bounds are measured over the beat (start, middle,
   // end, after models load), then the distance is solved so every corner lands inside the portrait frame with `margin`, between the
   // card band at the top (`topSafe`) and the caption band at the bottom (`captionSafe`). `azimuth`/`elevation` set the view direction,
   // `push` dollies in over the beat and `orbit` swings the view, so a fitted shot still moves. Solved lazily on the first frame.
-  subjectFit(cam, objIndex, scope, root, dur) {
+  subjectFit(cam, objIndex, scope, root, dur, overlays = []) {
     const st = { solved: null }, self = this;
     const ids = cam.fit === 'all' || cam.fit === true ? null : [].concat(cam.fit);
     const skipKinds = new Set(['particles', 'light', 'glow', 'curve', 'flow', 'vectorfield', 'label']);
     const az0 = (cam.azimuth ?? 0) * DEG, el = (cam.elevation ?? 14) * DEG, orbit = (cam.orbit ?? 0) * DEG, push = cam.push ?? 0.06;
-    const margin = cam.margin ?? 1.12, topSafe = cam.topSafe ?? 0.2, capSafe = cam.captionSafe ?? 0.22, fov = cam.fov ?? 34;
+    // Free band: in a window layout (captions and header outside the window) only the scene's own cards take room: a card's top
+    // sits at its anchor and it hangs about 0.14 of the window below that. The full-screen layout keeps its fixed UI bands.
+    let topDef = 0.2, capDef = 0.22;
+    const A = this.layout.overlayAnchors;
+    if (A && this.win.height < this.cfg.canvas.height) {
+      topDef = 0.04; capDef = 0.04;
+      for (const it of overlays) {
+        if (!it || ['tag', 'spotlight'].includes(it.kind)) continue;
+        const a = A[it.anchor || 'upper'] ?? A.upper;
+        if (a < 0.3) topDef = Math.max(topDef, a + 0.14); else if (a > 0.55) capDef = Math.max(capDef, 1 - a + 0.02);
+      }
+    }
+    const margin = cam.margin ?? 1.12, topSafe = cam.topSafe ?? topDef, capSafe = cam.captionSafe ?? capDef, fov = cam.fov ?? 34;
     const dirAt = (az) => new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
     const solve = () => {
-      const nodes = ids ? ids.map((id) => objIndex[id]).filter(Boolean) : root.children.filter((n) => n.userData.kind && !skipKinds.has(n.userData.kind) && !n.userData.background);
-      if (ids && nodes.length < ids.length) self.warn(`camera.fit: unknown object id in ${JSON.stringify(ids)}`);
-      const box = new THREE.Box3(), b = new THREE.Box3();
+      let nodes;
+      if (ids) {   // every node with a listed id (copies made by `repeat` share their id)
+        const want = new Set(ids), seen = new Set(); nodes = [];
+        root.traverse((n) => { if (want.has(n.name) && n.userData.kind && !nodes.some((m) => { for (let q = n.parent; q; q = q.parent) if (q === m) return true; return false; })) { nodes.push(n); seen.add(n.name); } });
+        const missing = ids.filter((id) => !seen.has(id)); if (missing.length) self.warn(`camera.fit: unknown object id ${JSON.stringify(missing)}`);
+      } else nodes = root.children.filter((n) => n.userData.kind && !skipKinds.has(n.userData.kind) && !n.userData.background);
+      const fitted = new Set(nodes);
+      const pinned = (scope.pins || []).filter((p) => fitted.has(p.index[p.o.pin])).map((p) => p.node);   // labels on the subjects are framed with them
+      const box = new THREE.Box3(), b = new THREE.Box3(), pts = [];
+      const addBox = (bb) => { box.union(bb); for (const x of [bb.min.x, bb.max.x]) for (const y of [bb.min.y, bb.max.y]) for (const z of [bb.min.z, bb.max.z]) pts.push(new THREE.Vector3(x, y, z)); };
+      const addNode = (n) => {   // the corners of each mesh's own box hug the real shape far better than one box around everything
+        const before = pts.length;
+        n.traverse((m) => { if (!m.isMesh || !m.geometry || m.userData.helper) return; if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); b.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld); if (!b.isEmpty() && b.getSize(new THREE.Vector3()).length() < 200 && pts.length < 24000) addBox(b); });
+        if (pts.length === before) { b.setFromObject(n); if (!b.isEmpty() && b.getSize(new THREE.Vector3()).length() < 200) addBox(b); }
+      };
       for (const p of [0, 0.5, 1]) {   // sample the subjects' motion over the beat
         const ctx = { ...scope.ctxExtra, t: p * dur, p, T: 0, dur, ts: 0 };
         for (const r of scope.dyn) { try { r.update(ctx); } catch { /* the frame loop reports expression errors */ } }
-        root.updateMatrixWorld(true);
-        for (const n of nodes) { b.setFromObject(n); if (!b.isEmpty() && b.getSize(new THREE.Vector3()).length() < 200) box.union(b); }
+        self.applyPins(scope); root.updateMatrixWorld(true);
+        for (const n of pinned) { const s = n.scale.clone(); n.scale.set(1, 1, 1); n.updateMatrixWorld(true); b.setFromObject(n); n.scale.copy(s); if (!b.isEmpty()) addBox(b); }   // at full size, even before it pops in
+        for (const n of nodes) addNode(n);
       }
-      if (box.isEmpty()) box.set(new THREE.Vector3(-1, 0, -1), new THREE.Vector3(1, 2, 1));
-      const c = box.getCenter(new THREE.Vector3()), corners = [];
-      for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) corners.push(new THREE.Vector3(x, y, z).sub(c));
+      if (box.isEmpty()) addBox(new THREE.Box3(new THREE.Vector3(-1, 0, -1), new THREE.Vector3(1, 2, 1)));
+      const c = box.getCenter(new THREE.Vector3()), corners = pts.map((q) => q.sub(c));
       const tanV = Math.tan(fov * DEG / 2), tanH = tanV * (self.W / self.H);
       const top = 1 - 2 * topSafe, bottom = -1 + 2 * capSafe, band = (top - bottom) / margin;
       const basis = (az) => { const f = dirAt(az).negate(); const r = new THREE.Vector3().crossVectors(f, new THREE.Vector3(0, 1, 0)).normalize(); const u = new THREE.Vector3().crossVectors(r, f); return { f, r, u }; };
@@ -1330,6 +1371,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       materials: [],
     };
     scope.dyn.push(rec);
+    if (o.pin && o.type === 'label') (scope.pins ||= []).push({ node, o, index, gap: o.pinGap ?? 0.1, off: o.pinOffset || [0, 0, 0] });   // `pin`: the label rides on top of that object
     // propagate fade to materials of this node (only when appear/vanish present)
     if (appear || vanish) rec.fadeMats = true;
 
@@ -1666,7 +1708,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     const cam = this.motionCam || (this.motionCam = new THREE.PerspectiveCamera());
     const nodes = S.root.children.filter((n) => !n.userData.background && !n.userData.helper);
     const sample = (T) => {
-      const ctx = mk(T); for (const r of S.ctxScope.dyn) r.update(ctx);
+      const ctx = mk(T); for (const r of S.ctxScope.dyn) r.update(ctx); this.applyPins(S.ctxScope);
       const pose = this.cameraPose(S, ctx); cam.fov = pose.fov; cam.aspect = W / H; cam.near = 0.05; cam.far = 1e5; cam.position.copy(pose.pos);
       cam.up.set(Math.sin(pose.roll * DEG), Math.cos(pose.roll * DEG), 0); cam.lookAt(pose.tgt); cam.updateMatrixWorld(true); cam.updateProjectionMatrix();
       const pts = [];
@@ -1729,6 +1771,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     const frameJobs = S.ctxScope.dyn.map((r) => r.node.userData.prepareFrame && r.node.userData.prepareFrame(ctx)).filter(Boolean);
     if (frameJobs.length) await Promise.all(frameJobs);
     for (const r of S.ctxScope.dyn) r.update(ctx);
+    this.applyPins(S.ctxScope);
     for (const f of S.ctxScope.timeHooks) f(ctx.t);
     if (S.ctxScope.contact) this.updateContactShadows(S);
     if (S.ctxScope.grass && !S.ctxScope.grass.built) this.buildGrass(S);   // shader-driven motion: wind sway, water waves
@@ -1948,6 +1991,18 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       if ((iw * ih) / (o.area * Math.max(o.visibleShare, 0.05)) > (this.cfg.layoutChecks?.narratorOverlap ?? 0.3)) out.push(`"${o.id || 'an object'}" sits behind the narrator's portrait in the lower ${nr.side} corner: move it or re-frame so the narrator does not cover it`);
     }
     for (const o of objs) if (o.visibleShare < 0.9) out.push(`"${o.id}" is cropped by the edge of the 3D window (${Math.round(o.visibleShare * 100)}% visible): move the camera back or re-target it`);
+    // 3D labels (words and numbers in the scene): every letter must be inside the window and big enough to read
+    const minLabel = this.cfg.layoutChecks?.minLabelShare ?? 0.025;   // ~30 px in a 1180 px window
+    S.root.traverse((n) => {
+      if (n.userData.kind !== 'label' || !n.visible || (n.userData.alpha ?? 1) < 0.5) return;
+      for (let q = n.parent; q; q = q.parent) if (!q.visible) return;
+      box.setFromObject(n); if (box.isEmpty()) return;
+      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) { v.set(x, y, z).project(cam); if (v.z > 1) return; const sx = (v.x * 0.5 + 0.5) * W, sy = (-v.y * 0.5 + 0.5) * H; x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy); }
+      const area = Math.max(1, (x1 - x0) * (y1 - y0)), share = Math.max(0, Math.min(x1, W) - Math.max(x0, 0)) * Math.max(0, Math.min(y1, H) - Math.max(y0, 0)) / area;
+      if (share < 0.97) out.push(`"${n.name}" is cropped by the edge of the 3D window (${Math.round(share * 100)}% visible): pin the label to its object and frame them with camera.fit`);
+      else if (n.name !== 'label' && (y1 - y0) < minLabel * H) out.push(`label "${n.name}" is too small to read (${Math.round(y1 - y0)} px tall): raise its size or bring the camera closer`);
+    });
     const probe = document.createElement('canvas'); probe.width = 108; probe.height = Math.round(108 * H / W); const px = probe.getContext('2d', { willReadFrequently: true });
     px.drawImage(this.renderer.domElement, 0, 0, probe.width, probe.height);
     for (const { it, node, tag } of this.overlays.items) {

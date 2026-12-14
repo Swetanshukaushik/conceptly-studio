@@ -251,7 +251,10 @@
     "text": "string",
     "size": "world height",
     "color": "palette or hex",
-    "glow": "bool"
+    "glow": "bool",
+    "pin": "id of the object this label names: it sits just above that object every frame (then leave out position). Several labels on one object stack upwards.",
+    "pinOffset": "[x,y,z] nudge from the pinned spot",
+    "pinGap": "space between the object's top and the label (0.1 default)"
    }
   },
   "image": {
@@ -440,7 +443,7 @@
   "target": "[x,y,z] expressions: the world point shown at the centre of the screen",
   "fov": "vertical field of view in degrees, 30-50 typical (40 default)",
   "roll": "degrees, small values (<6) for energy",
-  "framing": "The portrait frame is NARROW. With vertical fov F and camera distance d from the target: visible height = 2*d*tan(F/2); visible width = 0.5625 * visible height. Examples at fov 40: d=5 -> 2.0 wide x 3.6 tall; d=8 -> 2.9 x 5.8; d=12 -> 4.4 x 8.7; d=16 -> 5.8 x 11.7. Pick d so the hero subject occupies 60-80% of the visible width. Anything with |x - target.x| greater than half the visible width is off screen. Anything closer to the camera than ~1.5 units is clipped.",
+  "framing": "Prefer `camera.fit` (see camera_fields): the renderer solves the distance from the subjects' real size. Only `tour` waypoints need hand distances: with vertical fov F and distance d, visible height = 2*d*tan(F/2) and visible width = window width/height x that height. Anything closer than ~1.5 units is clipped.",
   "vertical_layout": "Screen rows (fraction of height from the top): 0-8% app UI, 8-30% 'top' text zone, 30-62% main subject zone, 55-70% 'lower' card zone, 70-100% captions and app UI. Aim the camera so the hero sits at 35-55% from the top: put target.y slightly BELOW the hero's centre (about 0.2 x visible height lower).",
   "fit": "In scenes with a `sim` block the camera frames the whole simulated motion automatically (side view, all bodies and their paths visible with a margin). Set fit:false to use position and target yourself; margin (default 0.18) adds room.",
   "tour": "Explainer kit: a camera flight through waypoints instead of position/target expressions: [{\"at\": seconds, \"position\":[x,y,z], \"target\":[x,y,z], \"fov\": optional}, ...], at least 2, sorted by time, at least 0.2 s apart, plain numbers. The camera eases to rest at the first and last waypoint and flows smoothly through the others. Use for tours of a machine, organ or diagram (move at most ~6 units between waypoints so the motion stays readable)."
@@ -456,7 +459,8 @@
   "dof": "lens blur: {enabled, aperture, maxblur, focus, rack}. focus: an object id, or a rack-focus list [{\"at\": 0, \"target\": \"seed\"}, {\"at\": {\"word\": \"root\"}, \"target\": \"root\"}] that pulls focus from one subject to the next over `rack` seconds (default 0.7).",
   "grass": "false to turn off the 3D grass of a photographed field, or {radius_m, density, height_m: [min,max], wind} to tune it. On by default in field looks; blades take their colour from the photo.",
   "notToScaleNote": "false to hide the automatic \"Not to scale\" note that appears when planets/stars in the scene are drawn at sizes that do not match each other",
-  "sim_accuracy": "sim.gravity must be Earth's (9.8) unless sim.world names another body (moon, mars, jupiter, ...); restitution e must be 0..1; a sim.timeScale far from 1 should be called slow motion / sped up on screen"
+  "sim_accuracy": "sim.gravity must be Earth's (9.8) unless sim.world names another body (moon, mars, jupiter, ...); restitution e must be 0..1; a sim.timeScale far from 1 should be called slow motion / sped up on screen",
+  "focus": "ids of the 1-4 objects this beat is about; the camera frames them when camera.fit is not given"
  },
  "camera_fields": {
   "fit": "list of object ids (or \"all\") to frame automatically: the engine measures them over the beat and places the camera so they fill the frame between the card band and the captions. With fit, position/target are not needed. Options: azimuth, elevation (degrees), orbit (degrees swung over the beat), push (0..0.3 dolly-in), margin (1.1 default), fov.",

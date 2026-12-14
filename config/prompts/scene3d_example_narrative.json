@@ -7,17 +7,11 @@
    "staging": "Framed archival photo hangs centre between two stone columns; dust drifts through a warm light; camera pushes in slowly",
    "params": {},
    "camera": {
-    "position": [
-     "mix(0.5,-0.2,smooth(0,1,p))",
-     1.6,
-     "mix(10,7.6,smooth(0,1,p))"
+    "fit": [
+     "frame"
     ],
-    "target": [
-     0,
-     1.5,
-     0
-    ],
-    "fov": 38
+    "azimuth": 1.0,
+    "elevation": 0.7
    },
    "objects": [
     {
@@ -142,6 +136,9 @@
      "at": 0.3,
      "until": 3.2
     }
+   ],
+   "focus": [
+    "frame"
    ]
   },
   {
@@ -150,17 +147,16 @@
    "staging": "A luminous line draws left to right; a sphere pops at each step with a floating label; camera tracks along the line",
    "params": {},
    "camera": {
-    "position": [
-     "mix(-0.6,0.6,smooth(0,1,p))",
-     1.5,
-     "mix(8.2,7.2,smooth(0,1,p))"
+    "fit": [
+     "n1",
+     "n2",
+     "n3",
+     "r1",
+     "r2",
+     "r3"
     ],
-    "target": [
-     "mix(-0.4,0.4,smooth(0,1,p))",
-     1.0,
-     0
-    ],
-    "fov": 40
+    "azimuth": 0.0,
+    "elevation": 3.7
    },
    "objects": [
     {
@@ -221,14 +217,10 @@
      "text": "Before",
      "size": 0.22,
      "color": "ink",
-     "position": [
-      -1.1,
-      1.6,
-      0
-     ],
      "appear": {
       "at": 0.5
-     }
+     },
+     "pin": "n1"
     },
     {
      "id": "l2",
@@ -236,14 +228,10 @@
      "text": "Event",
      "size": 0.22,
      "color": "accent",
-     "position": [
-      0,
-      1.65,
-      0
-     ],
      "appear": {
       "at": 1.7
-     }
+     },
+     "pin": "n2"
     },
     {
      "id": "l3",
@@ -251,14 +239,10 @@
      "text": "After",
      "size": 0.22,
      "color": "ink",
-     "position": [
-      1.1,
-      1.52,
-      0
-     ],
      "appear": {
       "at": 2.9
-     }
+     },
+     "pin": "n3"
     },
     {
      "id": "r1",
@@ -364,6 +348,12 @@
      "until": 4.5,
      "color": "primary"
     }
+   ],
+   "focus": [
+    "n1",
+    "n2",
+    "n3",
+    "r1"
    ]
   }
  ]

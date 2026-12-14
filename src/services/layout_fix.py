@@ -24,6 +24,12 @@ def _scale_camera(design: Dict[str, Any], factor: float) -> bool:
     """Moves the camera along its line to the target: factor > 1 backs away, < 1 comes closer. Works for numbers and for expressions (the move is wrapped around them).
     Scenes with a simulator frame themselves, and a camera tour has its own waypoints, so both are left alone."""
     cam = design.get("camera") or {}
+    if cam.get("fit"):   # a fitted camera: widen or tighten the margin around the subjects instead of moving it
+        m = float(cam.get("margin", 1.12)); new = round(min(1.8, max(1.0, m * factor)), 3)
+        if new == m:
+            return False
+        cam["margin"] = new
+        return True
     if "sim" in design or cam.get("tour") or not cam.get("position") or not cam.get("target") or len(cam["position"]) != 3 or len(cam["target"]) != 3:
         return False
     if not all(_is_num(t) for t in cam["target"]):
@@ -72,7 +78,18 @@ def apply_fixes(design: Dict[str, Any], messages: List[str]) -> Tuple[Dict[str, 
     if cropped:
         worst = min(int(x) for x in cropped)
         factor = min(1.6, max(1.12, (100.0 / max(worst, 35)) ** 0.5))
-        if _scale_camera(d, factor):
+        cam = d.get("camera") or {}
+        if isinstance(cam.get("fit"), list):   # fitted camera: set pieces may run off the frame; a cut subject, word or person widens the frame
+            objs = {o.get("id"): o for o in d.get("objects") or [] if isinstance(o, dict) and o.get("id")}
+            pins = {o.get("pin") for o in objs.values() if o.get("type") == "label"}
+            matters = lambda i: i in cam["fit"] or (i in objs and (objs[i].get("type") == "label" or objs[i].get("text") or objs[i].get("prefab") in ("humanoid", "narrator", "mascot_m")))
+            hit = [i for i in re.findall(r'"([^"]+)" is cropped by the edge', text) if matters(i)]
+            add = [i for i in hit if i in objs and i not in cam["fit"] and objs[i].get("type") != "label" and i not in pins]
+            if add:
+                cam["fit"] = cam["fit"] + add; done.append(f"camera now also frames {', '.join(add)}")
+            elif hit and _scale_camera(d, factor):
+                done.append(f"fitted frame widened x{factor:.2f} ({hit[0]} was cut)")
+        elif _scale_camera(d, factor):
             done.append(f"camera moved back x{factor:.2f} (something was {worst}% visible)")
     elif "the subject fills only" in text or "tiny on screen" in text:
         if _scale_camera(d, 0.82):

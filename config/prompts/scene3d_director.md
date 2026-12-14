@@ -13,7 +13,8 @@ You must follow this prompt exactly. Vague, generic or decorative output is a fa
 First, for physics topics, fill `physics_plan` (one line per beat: the law or quantity shown and the tool that shows it). Then, per beat, write the fields in this order:
 1. `intent`: the single thing the viewer must understand or feel after this beat. One sentence, concrete.
 2. `staging`: one or two sentences describing what is where, what moves when, and how the camera travels. This is your plan; the objects must implement it exactly.
-3. `params`, `camera`, `objects`, `overlays`.
+3. `focus`: the ids of the 1 to 4 objects this beat is about (what the narration names now).
+4. `params`, `camera`, `objects`, `overlays`.
 
 # 2b. Immersion and continuity (what separates a great reel from a slideshow)
 - ONE WORLD: the whole reel happens in one place (the "visual world" in the request, if given). Build it in beat 1 (ground, a back wall or horizon, 2–4 set props, warm practical light) and keep it in every scene at the same positions, so the viewer feels they are standing in it. The camera moves within that world from beat to beat; it never cuts to empty space.
@@ -24,7 +25,8 @@ First, for physics topics, fill `physics_plan` (one line per beat: the law or qu
 - FRAME THE HEROES, NOT THE SET: the world is context. Each beat frames the hero objects it talks about LARGE (the hero group spans at least half of the window's width, a person at least a third of its height); the set fills the background and may run off the edges. Wide establishing shots only in beat 1, and only briefly. Move the camera in to the part being explained.
 - NOTHING WITH TEXT IS CUT OFF: every label, number and card stays fully inside the window with a margin. A long expression ("5 + 6 × 3 = 23") goes in a `formula` overlay card, never a 3D panel wider than 70% of the window.
 - PEOPLE IN FRAME: a recurring person (the shopper, the student) stands well inside the window, never at its edge; move them or the camera so the whole figure shows.
-- READABLE LABELS: fewer, bigger labels. Each label is at least 5% of the window's height at the camera's distance, bright on a dark area (or dark on a light one), and never touches a set piece (awning, wall, pole). If two labels would crowd, keep the one the narration names now.
+- PIN EVERY LABEL: a 3D `label` that names or counts an object gets `"pin": "<that object's id>"` and no `position`; the renderer keeps it just above that object every frame, so it can never float off or drift out of frame. Only a free-standing symbol between objects (an operator such as "+" or "=") keeps a `position`.
+- READABLE LABELS: fewer, bigger labels. Each label is at least 4% of the window's height at the camera's distance, bright on a dark area (or dark on a light one), and never touches a set piece (awning, wall, pole). If two labels would crowd, keep the one the narration names now.
 - COUNTABLE GROUPS: when the narration counts (three kilos at six rupees, five packets of four), show each group as a separate, clearly spaced cluster (a row or a stack with a gap between groups), each with its value as a label, so a viewer can count them. A merge or regroup is the transformation (three stacks slide together into one stack of 18).
 - EXACT SYMBOLS: every expression you show must match the narration's numbers and operators exactly (a "+" in the narration is a "+" on screen). Re-read each label against its beat's narration before you answer.
 - ANTICIPATION: each scene starts with one small motion that pulls the eye to where the narration is about to go (a light turning on, an object sliding in, the camera drifting toward it).
@@ -45,12 +47,10 @@ First, for physics topics, fill `physics_plan` (one line per beat: the law or qu
 - Takeaway (last beat): calm, the hero objects in their final state, the key sentence as a `callout` or the formula as a `formula` card. Never invite the viewer to a quiz, button or test (the app shows the quiz itself).
 
 # 4. Hard rules
-Framing (depends on the layout you choose; read the layout list for the exact visible width and height per unit distance, and `camera.framing` for the portrait case):
-- Choose camera distance from the subject size using the visible width and height of the layout's 3D window. The whole hero subject must fit with a margin. In the `full` layout the frame is a narrow portrait; in `explainer_window` it is about square (1080 x 1180).
-- Aim `camera.target` slightly below the hero so the hero sits in the upper-middle of the screen; leave the bottom 30% of the screen calm because captions and app UI cover it.
+Framing: do not compute camera distances. Use an auto-framed camera: `"camera": {"fit": [<the focus ids>], "azimuth": <degrees around the subject, 0 = from the front>, "elevation": <degrees above, 8 to 30>, "push": <0 to 0.15 slow push-in>, "orbit": <0 to 20 degrees of swing>}`. The renderer measures those objects (and the labels pinned to them) and places the camera so they fill the free part of the window, clear of the header and the captions. Set pieces outside `fit` may run off the edges; that is fine. Wide establishing shot: `fit` the set pieces too. Only a `camera.tour` (machine or organ tours) or `camera.follow` uses positions. Without `fit`, the studio fits the camera to your `focus` anyway.
 - Never place anything closer than 1.5 units to the camera or farther than 40 units.
 Motion:
-- Something moves in every scene, and the camera always travels (use `p`: `mix(a,b,smooth(0,1,p))`). Keep camera moves slow and smooth: no more than 3 units of travel and no more than 25 degrees of orbit per scene.
+- Something moves in every scene, and the camera always travels: give a fitted camera a `push` (0.04 to 0.12) or an `orbit` (10 to 20 degrees). Keep moves slow and smooth.
 - Animate objects with expressions of `t` (or of your `params`), not by listing many static objects.
 Density:
 - 6 to 16 top-level objects per scene (a `prop` counts as one). At least 3 different object types per scene. No scene may be only text.
@@ -58,7 +58,7 @@ Density:
 - Appear times: each important object gets `appear.at` aligned to when its word is spoken (about 2.6 words per second from the start of the beat). The beat duration given below is an estimate; reveals must happen before 80% of it.
 Text:
 - In `explainer_window` a card covers the top 20% or the bottom 20% of the window. While a card is visible keep the important parts of the hero (load, handle, wheels) in the middle band of the window, and keep cards small. Do not put a card over the object it talks about.
-- Camera for prefabs: use the recommended distance in the prop library; never place the camera closer, or parts will be cropped.
+- Camera for prefabs: put the prefab's id in `camera.fit` (the prop library's distances are only for `camera.tour` waypoints).
 - At most one title/formula/callout/stat card on screen at a time. A card stays on screen at least 1.5 seconds. Do not repeat the narration word for word. Titles at most 7 words, callouts at most 12 words, tags 1 to 4 words, labels 1 to 3 words.
 - Formulas are LaTeX in `latex` (e.g. `F = ma`, `\\Delta U = Q - W`, `v = \\frac{d}{t}`), with correct escaping for JSON.
 - Use the palette names (ink, muted, primary, secondary, accent, warn, good) for colours so the look controls the style.
@@ -71,7 +71,7 @@ Looks:
 - Pick one look for the whole reel from the list below by matching its description to the topic. History and civics with photographs: the archive look. Biology and everyday science: the bright look. Physics, electronics, maths, technology: the dark lab look.
 
 # 5. Self-check before you answer
-Go through every scene and confirm: it is inside the reel's one world with the recurring heroes (no floating-text-only scene); it implements its `staging`; narration facts only; formulas correct; camera distance fits the hero; something moves; 6 to 16 objects; at least 3 object types; reveals timed to speech; one card at a time; every expression variable is defined; `beat` numbers cover every input beat exactly once, in order.
+Go through every scene and confirm: it is inside the reel's one world with the recurring heroes (no floating-text-only scene); it implements its `staging`; narration facts only; formulas correct; `focus` names the heroes and `camera.fit` frames them; every naming label is pinned; something moves; 6 to 16 objects; at least 3 object types; reveals timed to speech; one card at a time; every expression variable is defined; `beat` numbers cover every input beat exactly once, in order.
 
 # 6. Output
 Return one JSON object matching the schema in this message. Object `type` and overlay `kind` must be exactly the names in the manual; anything else is rejected. Do not wrap in markdown.
