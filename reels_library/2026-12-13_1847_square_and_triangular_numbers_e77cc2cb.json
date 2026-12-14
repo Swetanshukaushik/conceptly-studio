@@ -1,0 +1,25 @@
+{
+ "topic": "Square And Triangular Numbers",
+ "subject": "Mathematics",
+ "class_level": 7,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "e77cc2cb-3897-4b9b-8f57-edb71d147ba6",
+ "created_utc": "2026-12-13T18:47:17.398751",
+ "status": "test render, not published, not reviewed",
+ "layout": "maths",
+ "look": "maths_navy",
+ "qa_notes": [
+  "scene 5 (beat 5): the subject fills only 1% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 6 (beat 6): the subject fills only 0% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 10 (beat 10): the subject fills only 2% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "vision QA unavailable (gemini-3.6-flash returned 402: Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. )"
+ ],
+ "narration": [
+  "Why does each new square need more dots than the last? Let us arrange dots... and find out!",
+  "One dot is the first square. Add a border of three dots, one row and one column... and we get two rows of two, which is four. The next border has five dots, making nine. Then seven, making sixteen. Each border grows by two, because the new row and the new column each need one more dot than before.",
+  "Now triangles — start again with one dot. Add a row of two, so three dots. Add a row of three, so six. Then a row of four, so ten. A triangular number counts dots that fill a triangle.",
+  "Compare the counts... Squares: one, four, nine, sixteen. Triangles: one, three, six, ten.",
+  "So squares gain more dots each time, because they add a row and a column, while triangles add just one row — try the quiz!"
+ ]
+}

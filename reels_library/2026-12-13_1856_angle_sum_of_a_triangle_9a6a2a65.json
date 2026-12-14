@@ -1,0 +1,25 @@
+{
+ "topic": "Angle Sum Of A Triangle",
+ "subject": "Mathematics",
+ "class_level": 7,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "9a6a2a65-88fc-46b0-8cf0-bad0a8136565",
+ "created_utc": "2026-12-13T18:56:40.442075",
+ "status": "test render, not published, not reviewed",
+ "layout": "maths",
+ "look": "maths_navy",
+ "qa_notes": [
+  "scene 1 (beat 1): the subject fills only 2% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "scene 1 (beat 1): \"smallTri\" is cropped by the edge of the 3D window (90% visible): move the camera back or re-target it",
+  "scene 10 (beat 10): the quiz card \"\" runs past the edge of the 3D window: shorten it, shrink it or use another anchor",
+  "vision QA unavailable (gemini-3.6-flash returned 402: Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. )"
+ ],
+ "narration": [
+  "Does a bigger triangle have a bigger angle total? Most say yes... let us test it. Tear the three corners off a paper triangle.",
+  "Now place the three torn corners side by side. They fit together... and make a straight line! A straight line is a straight angle — half a full turn, one hundred eighty degrees.",
+  "This is the angle sum property: the three angles of any triangle add up to one hundred eighty degrees. Size does not matter, because an angle measures how wide a corner opens, not side length.",
+  "Take an acute-angled triangle with corners of fifty and sixty degrees. Together, that is one hundred ten. So the third must be seventy, because one hundred eighty minus one hundred ten leaves seventy. If one corner opens wider, the others must close, because the total stays one hundred eighty.",
+  "Every triangle's three angles always add up to one hundred eighty degrees — try the quiz!"
+ ]
+}

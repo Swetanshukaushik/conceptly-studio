@@ -17,3 +17,15 @@ The product's limit is content, not code: one class, one subject is live. The pa
 ## Not now
 - Classes 1 to 2 science (no NCERT book).
 - More app features: nothing is blocking users except missing content.
+
+## Paused: Class 7 Mathematics whole-book batch (2026-12-14, 09:10 IST)
+- **Batch** `f122e0512f0e`: 30 topics of Ganita Prakash (Part I and Part II), Free tier, developer-mode engine (Claude Code, Sonnet), default options.
+- **Live in the app: 13 of 30** (chapters 1–7 partly). They are also in `For Youtube/Class 7 Mathematics/`.
+- **Finishing on its own:** "Multiplying Fractions" was running at pause time; it finishes and publishes.
+- **Held: 17 reels** ("Multiplying Fractions" failed at pause time on a wrong-shaped design reply; fixed with one retry, and re-added).** Their queue tasks are in state `held`, so the worker never picks them up. This includes "Properties Of Triangles", re-added after Studio restarts stopped it mid-run.
+- **To resume:**
+  - set the batch's `held` tasks back to `queued`, with `run_after` = now;
+  - restart the publisher: `venv/bin/python scripts/publish_ready.py --class 7 --subject Mathematics --apply --watch`;
+  - it publishes each reel and adds it to `For Youtube`.
+- **Expect** the claude.ai plan's 5-hour limit to pause the queue roughly every 3 hours. Resume with the Studio's Resume button (breaker reset).
+- **Fixed during the run:** the maths checker now reads hyphenated numbers ("thirty-one" = 31).

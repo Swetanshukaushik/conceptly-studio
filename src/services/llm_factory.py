@@ -209,7 +209,14 @@ class LLMFactory:
 
         # Developer mode: the local Claude Code CLI on the claude.ai plan (never part of AUTO)
         if target_provider == "CLAUDE_CODE":
-            return cls._claude_code_generate(enriched_system_prompt, user_prompt, response_model, profile)
+            try:
+                return cls._claude_code_generate(enriched_system_prompt, user_prompt, response_model, profile)
+            except (ValidationError, ValueError) as e:   # a reply of the wrong shape (e.g. one scene instead of the whole plan): ask once more
+                if "Credits Finished" in str(e) or "not signed in" in str(e) or "not installed" in str(e):
+                    raise
+                retry = (user_prompt + "\n\nYour previous reply did not match the required JSON schema:\n" + str(e)[:1500]
+                         + "\n\nReturn the COMPLETE JSON object for the whole request (every required top-level field), nothing else.")
+                return cls._claude_code_generate(enriched_system_prompt, retry, response_model, profile)
 
         # Specific route: CLAUDE explicitly chosen (the default script engine)
         if target_provider in ("CLAUDE", "ANTHROPIC"):
