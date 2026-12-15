@@ -27,6 +27,7 @@ import { Sim, expandSim, simValue } from './physics.js';
 import { Overlays } from './overlay.js';
 import { makeTour, makeVoice, shutterTimes, smooth01 } from './kit.js';
 import { PhotoNarrator } from './photo_narrator.js';
+import { VRMNarrator } from './vrm_narrator.js';
 import { parsePDB, parseSDF, buildMolecule } from './molecule.js';
 
 const DEG = Math.PI / 180;
@@ -149,6 +150,7 @@ export class Engine {
     this.overlays.setCaptions(this.captions);
     this.narrator = this.spec.narrator && this.layout.narrator ? this.spec.narrator : null;   // character layer: needs a layout with a narrator slot
     this.voiceFn = makeVoice(this.captions, (this.spec.narrator && this.spec.narrator.voice) || {}); setVoiceProvider(this.voiceFn);
+    if (this.narrator && this.narrator.kind === 'vrm') this.vrmNarrator = await VRMNarrator.load(`/library/${this.narrator.file}`);   // a VRM character (vrm_narrator.js)
     if (this.narrator && this.narrator.kind === 'photo') {   // a real photograph animated as a puppet (photo_narrator.js)
       const tex = await new THREE.TextureLoader().loadAsync(this.narrator.photo.image); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; this.photoTexture = tex;
     }
@@ -266,6 +268,8 @@ export class Engine {
     if (this.narrator && this.narrator.kind === 'photo') {
       photo = new PhotoNarrator(THREE, this.narrator.photo, this.photoTexture); root.add(photo.group);
       nods = (spec.overlays || []).filter((o) => (this.narrator.pose_by_overlay || {})[o.kind] && typeof o.at === 'number').map((o) => spec.start + o.at);
+    } else if (this.narrator && this.narrator.kind === 'vrm') {
+      nods = VRMNarrator.windows(this.narrator, spec, this.scenes[this.scenes.length - 1] === spec);   // gesture windows, used every frame
     } else if (this.narrator) {   // the narrator is part of every scene: same place, same size; it gestures while the scene shows something to point at
       const nr = this.narrator, dur = spec.end - spec.start, base = nr.default_pose || 'speak';
       const isLast = this.scenes[this.scenes.length - 1] === spec;
@@ -336,7 +340,8 @@ export class Engine {
       tgt: tour ? tour.tgt : fit ? fit.tgt : (cam.target || [0, 1, 0]).map((v) => numeric(v, this.warn)),
       fov: tour ? tour.fov : (fit && fit.fov) ? () => fit.fov : numeric(cam.fov ?? 40, this.warn), roll: numeric(cam.roll ?? 0, this.warn),
     };
-    const dispose = () => { scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach((m) => { Object.values(m).forEach((v) => v && v.isTexture && v.dispose()); m.dispose(); }); }); bgTex.dispose(); };
+    const dispose = () => { if (this.vrmNarrator && this.vrmNarrator.node.parent === scene) scene.remove(this.vrmNarrator.node);   // the shared VRM outlives the scene
+      scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach((m) => { Object.values(m).forEach((v) => v && v.isTexture && v.dispose()); m.dispose(); }); }); bgTex.dispose(); };
     return { spec, look, scene, root, objIndex, ctxScope, cexp, dispose, photo, nods, sun };
   }
 
@@ -1939,6 +1944,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     if (S.photo) { this.placePhoto(S.photo, cam); S.photo.update(T, t, this.voiceFn, S.nods); }
     const nrNode = this.narrator && S.objIndex.__narrator;
     if (nrNode) this.placeNarrator(nrNode, cam);
+    if (this.vrmNarrator) this.vrmNarrator.frame({ cam, scene: S.scene, T, t: ctx.t, spec: S.spec, slot: this.layout.narrator, nr: this.narrator, wins: S.nods || [], voiceFn: this.voiceFn, talking: this.voiceFn(T) > 0.01 || this.voiceFn(T - 0.15) > 0.01 });
 
     if (this.post.dof.enabled) {   // autofocus: the distance from the lens to what the camera looks at (or to a named object)
       // `dof.focus`: an object id, or a rack-focus list [{at, target}, ...] (at may be a spoken word): the focus pulls from one

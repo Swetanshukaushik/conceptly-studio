@@ -1,0 +1,10 @@
+{
+ "name": "presenter_shino",
+ "label": "Shino, young woman presenter (VRoid)",
+ "kind": "vrm",
+ "asset": "vrm_shino",
+ "subjects": [
+  "any"
+ ],
+ "voice_hint": "warm, clear, friendly"
+}

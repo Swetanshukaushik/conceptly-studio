@@ -139,6 +139,10 @@ def run(cls, job_id: str):
             from src.engines.render.tier_free.studio3d_engine import Studio3DEngine
             cls._update_stage(db, job_id, "VIDEO_COMPOSITING", "IN_PROGRESS", 80, f"Rendering {len(script.storyboard.scenes)} real-time 3D scenes ({tier_cfg['label']} tier)...")
             render_spec = Studio3DEngine.build_spec(script.storyboard, look=script.storyboard.style_bible, word_timestamps=word_timestamps)
+            from src.services import lipsync
+            n_cues = lipsync.apply(render_spec, raw_audio_path, " ".join(sc.spoken_line for sc in script.storyboard.scenes))
+            if n_cues:
+                print(f"[{job_id}] lip sync: {n_cues} mouth shapes from the speech")
             try:   # the creator's choices: quiz moment, keyword captions, camera feel
                 for note in reel_options.apply(render_spec, job, json.loads(job.quiz_data) if job.quiz_data else None):
                     print(f"[{job_id}] options: {note}")

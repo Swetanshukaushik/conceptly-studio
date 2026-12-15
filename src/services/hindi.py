@@ -159,6 +159,8 @@ def make_hindi(job_id: str, force: bool = False) -> Dict[str, Any]:
     mixed = os.path.join(out_dir, "audio_mixed_hi.wav")
     AudioMixer.mix_speech_and_bgm(raw, mixed, storyboard=sb)
     spec = Studio3DEngine.build_spec(sb, look=sb.style_bible, word_timestamps=words)
+    from src.services import lipsync
+    lipsync.apply(spec, raw, language="hi")
     hquiz = {"questions": [{"id": q0["id"], "text": hq.text, "options": [{"id": o["id"], "text": ho} for o, ho in zip(q0["options"], hq.options)],
                             "correctOptionId": q0["correctOptionId"], "explanation": hq.explanation}
                            for q0, hq in zip(quiz.get("questions", []), hv.quiz)]} if quiz.get("questions") and hv.quiz else None

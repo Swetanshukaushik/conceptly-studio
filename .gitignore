@@ -68,3 +68,6 @@ curriculum/ncert/_corpus/
 
 # Local export of final reels for YouTube (videos + descriptions; scripts/export_youtube.py)
 For Youtube/
+
+# Lip-sync tool (Rhubarb, MIT), installed locally
+tools/rhubarb/

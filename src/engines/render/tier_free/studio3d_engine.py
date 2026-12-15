@@ -101,6 +101,12 @@ class Studio3DEngine:
                 if not os.path.exists(os.path.join(CONFIG_DIR, char["image"].replace("/config/", "", 1))):
                     continue   # photo missing on this machine: fall back to the rig character
                 return {**base, "name": char["name"], "kind": "photo", "photo": char}
+            if char.get("kind") == "vrm":   # a VRM character from the avatar library (config/assets/library.json "avatars")
+                lib = {a["id"]: a for a in load_json("assets", "library.json").get("avatars", [])}
+                a = lib.get(char.get("asset"))
+                if not a or not os.path.exists(os.path.join(STUDIO_DIR, "library", a["file"])):
+                    continue   # not installed here (scripts/fetch_assets.py): fall back
+                return {**base, **char.get("narrator", {}), "name": char["name"], "kind": "vrm", "file": a["file"]}
             return {**base, "name": char["name"], "kind": "rig", "params": char["params"]}
         return None
 

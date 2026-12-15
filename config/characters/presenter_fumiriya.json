@@ -1,0 +1,10 @@
+{
+ "name": "presenter_fumiriya",
+ "label": "Fumiriya, young man presenter (VRoid)",
+ "kind": "vrm",
+ "asset": "vrm_fumiriya",
+ "subjects": [
+  "any"
+ ],
+ "voice_hint": "warm, clear, friendly"
+}

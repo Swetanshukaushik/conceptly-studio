@@ -427,6 +427,10 @@ def test_character_configs_only_set_parameters_the_narrator_prefab_has():
         if char.get("kind") == "photo":
             assert {"image", "crop", "landmarks", "motion", "frame", "voice"} <= set(char), f
             continue
+        if char.get("kind") == "vrm":   # a VRM character: its asset must be in the avatar library
+            lib = json.load(open(os.path.join(os.path.dirname(STUDIO_DIR), "config", "assets", "library.json")))
+            assert char["asset"] in {a["id"] for a in lib.get("avatars", [])}, f
+            continue
         assert set(char["params"]) <= set(prefab["params"]), f
     poses = json.load(open(os.path.join(os.path.dirname(STUDIO_DIR), "config", "poses.json")))
     nar = json.load(open(os.path.join(os.path.dirname(STUDIO_DIR), "config", "narrator.json")))
@@ -798,3 +802,12 @@ def test_dna_renders_as_a_ribbon_with_base_pairs(tmp_path):
     spec = _model_spec("bunsen_burner"); spec["scenes"][0]["objects"] = [{"id": "dna", "type": "molecule", "molecule": "dna_1bna", "style": "ribbon", "size": 2, "position": [0, 1, 0]}]
     assert not [p for p in Studio3DEngine.lint(spec) if "molecule" in p.lower()]
     assert os.path.getsize(Studio3DEngine.render_stills(spec, [1.0], str(tmp_path))[0]) > 50_000
+
+
+def test_lipsync_adds_visemes_only_for_vrm_narrators(monkeypatch):
+    from src.services import lipsync
+    monkeypatch.setattr(lipsync, "visemes", lambda *a, **k: [{"t0": 0.0, "t1": 0.2, "v": "D"}])
+    rig = {"narrator": {"kind": "rig"}}
+    assert lipsync.apply(rig, "x.wav") == 0 and "visemes" not in rig["narrator"]
+    vrm = {"narrator": {"kind": "vrm"}}
+    assert lipsync.apply(vrm, "x.wav") == 1 and vrm["narrator"]["visemes"][0]["v"] == "D"
