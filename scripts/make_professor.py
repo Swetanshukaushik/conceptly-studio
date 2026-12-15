@@ -27,7 +27,7 @@ rng = random.Random(7)
 
 BODY = "GEO-body_male_stylized"
 HEX = {  # sRGB
-    "skin": "E9B08F", "hair": "F3F3F0", "shirt": "F4F4F0", "cardigan": "7B4A2A",
+    "skin": "E9B08F", "fluff": "E2E2DE", "shirt": "F4F4F0", "cardigan": "7B4A2A",
     "trousers": "4B505C", "shoes": "3A2416", "sclera": "FAFAF7", "iris": "6B4423", "pupil": "080808", "mouth": "3A1414", "teeth": "F2EEE4",
 }
 
@@ -212,9 +212,9 @@ for co, n in rng.sample(scalp, min(170, len(scalp))):
     items.append((co + n * out, rng.uniform(0.05, 0.062), sc, q))
 for co, n in rng.sample(scalp, min(70, len(scalp))):  # wispy tufts at the rim
     side = max(smooth(0.06, 0.11, abs(co.x)), smooth(0.03, 0.09, co.y))
-    if side < 0.5 or co.z > EYE_Z + 0.16:
+    if side < 0.5 or co.z > EYE_Z + 0.09:
         continue
-    d = (n + Vector((0, 0.3, 0.15)) + Vector((rng.uniform(-.4, .4), rng.uniform(-.3, .3), rng.uniform(-.1, .3)))).normalized()
+    d = (n + Vector((0, 0.3, 0.0)) + Vector((rng.uniform(-.3, .3), rng.uniform(-.3, .3), rng.uniform(-.2, .15)))).normalized()
     sc, q = along(d, rng.uniform(2.0, 2.8), 0.55)
     items.append((co + n * 0.05 + d * 0.02, rng.uniform(0.034, 0.042), sc, q))
 hair = blobs("hair", items, smooth_it=8)
@@ -253,7 +253,7 @@ for i in range(17):
     mo.append((surf(x, z, 0.010), 0.024 - 0.007 * abs(t), sc, q))
 moust = blobs("moustache", mo, res=0.004, smooth_it=4)
 for m in (hair, brows, moust):
-    m.data.materials.append(mat("hair", 0.7, sheen=0.4))
+    m.data.materials.append(mat("fluff", 0.85))
     bpy.ops.object.select_all(action="DESELECT")
     m.select_set(True)
     bpy.context.view_layer.objects.active = m
@@ -316,17 +316,24 @@ def in_hand(c):
     return t is not None and t > 0.80
 
 
+body.data.update()
+for v, c in zip(V, rest):
+    t = arm_t(c)
+    if t is not None and t > 0.80:
+        v.co += v.normal * 0.0045 * smooth(0.80, 0.86, t)
+
+
 def is_torso(c):
-    return 0.93 < c.z < 1.49 and not in_hand(c)
+    return 0.885 < c.z < 1.49 and not in_hand(c)
 
 
 def vneck(c):
     return c.y < -0.03 and c.z > 1.22 and abs(c.x) < (c.z - 1.22) * 0.45
 
 
-garment("shirt", lambda c: 0.96 < c.z < 1.475 and arm_t(c) is None, 0.004, 0.004, 0.5)
-garment("cardigan", lambda c: is_torso(c) and not vneck(c) and c.z < 1.46, 0.024, 0.007, 0.9, sheen=0.6, soften=12)
-garment("trousers", lambda c: 0.07 < c.z < 1.0 and arm_t(c) is None, lambda c: 0.02 + 0.02 * smooth(0.75, 0.2, c.z), 0.005, 0.7, soften=14)
+garment("shirt", lambda c: 0.96 < c.z < (1.452 if c.y < -0.03 else 1.475) and arm_t(c) is None, 0.004, 0.004, 0.5)
+garment("cardigan", lambda c: is_torso(c) and not vneck(c) and c.z < 1.46, 0.024, 0.007, 0.9, soften=12)
+garment("trousers", lambda c: 0.07 < c.z < 1.0 and arm_t(c) is None, lambda c: 0.028 + 0.022 * smooth(0.75, 0.2, c.z), 0.005, 0.7, soften=30)
 garment("shoes", lambda c: c.z < 0.11, 0.02, 0.03, 0.35, soften=10, remesh=0.008)
 
 # buttons down the cardigan front
@@ -440,7 +447,8 @@ JAW_SIGN = 1.0   # rotating about +x by a positive angle swings the chin down (f
 def add_keys(ob, rest_pts, to_world, jaw=True):
     """Shape keys for ob: rest_pts are its points in rest-face space, to_world maps them to ob's mesh space."""
     ob.shape_key_add(name="Basis")
-    base = [to_world(c) for c in rest_pts]
+    base = [v.co.copy() for v in ob.data.vertices]
+    ref = [to_world(c) for c in rest_pts]
     for name, kw in VIS.items():
         kw = dict(kw)
         if "jaw" in kw:
@@ -449,7 +457,7 @@ def add_keys(ob, rest_pts, to_world, jaw=True):
             kw = {}
         kb = ob.shape_key_add(name=name, from_mix=False)
         for i, c in enumerate(rest_pts):
-            kb.data[i].co = to_world(deform(c, **kw)) if kw else base[i]
+            kb.data[i].co = base[i] + (to_world(deform(c, **kw)) - ref[i]) if kw else base[i]
     for name, lift, inner in (("browInnerUp", 0.012, True), ("browOuterUpLeft", 0.010, 1), ("browOuterUpRight", 0.010, -1)):
         kb = ob.shape_key_add(name=name, from_mix=False)
         for i, c in enumerate(rest_pts):
@@ -458,7 +466,7 @@ def add_keys(ob, rest_pts, to_world, jaw=True):
             else:
                 w = g(Vector((c.x - inner * 0.065, 0, c.z - (EYE_Z0 + 0.03))).length, 0.025)
             w *= 1.0 if c.y < -0.05 else 0.0
-            kb.data[i].co = to_world(c + Vector((0, 0, lift * w)))
+            kb.data[i].co = base[i] + (to_world(c + Vector((0, 0, lift * w))) - ref[i])
 
 
 add_keys(body, rest, shape)
@@ -482,7 +490,7 @@ _bvh = BVHTree.FromPolygons(rest, [tuple(p.vertices) for p in body.data.polygons
 
 
 def _hidden(c):
-    if not (abs(c.x) < 0.06 and 1.47 < c.z < 1.60):
+    if not (abs(c.x) < 0.06 and 1.47 < c.z < 1.60 and c.y < -0.008):  # front half only: not the back of the neck
         return False
     hit = _bvh.ray_cast(c + Vector((0, -0.002, 0)), Vector((0, -1, 0)), 0.2)
     return hit[0] is not None
