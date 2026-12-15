@@ -814,3 +814,26 @@ def test_lipsync_adds_visemes_only_for_vrm_narrators(monkeypatch):
     assert lipsync.apply(rig, "x.wav") == 0 and "visemes" not in rig["narrator"]
     vrm = {"narrator": {"kind": "vrm"}}
     assert lipsync.apply(vrm, "x.wav") == 1 and vrm["narrator"]["visemes"][0]["v"] == "D"
+
+
+def test_presenter_walks_across_the_scene(tmp_path):
+    """A `presenter` block puts the walking narrator (Professor Albie) inside the scene: he is somewhere else later in the beat."""
+    glb = os.path.join(STUDIO_DIR, "library", "avatars", "professor_albie.glb")
+    if not os.path.exists(glb):
+        pytest.skip("Professor Albie is not built here (scripts/build_professor.py)")
+    from PIL import Image
+    from src.services.config_loader import load_json
+    nr = {k: v for k, v in load_json("narrator.json").items() if k != "enabled"}
+    nr.update({"name": "presenter_albie", "kind": "vrm", "file": "avatars/professor_albie.glb"})
+    spec = {"version": 1, "look": "daylight_studio", "layout": "full", "duration": 6, "captions": [], "narrator": nr,
+            "scenes": [{"id": "a", "start": 0, "end": 6, "camera": {"position": [0, 1.2, 8], "target": [0, 0.9, 0], "fov": 40},
+                        "presenter": {"at": [0.9, 0], "moves": [{"at": 0.5, "walk_to": [-0.8, 0]}, {"at": 4.5, "point_at": "box"}]},
+                        "objects": [{"type": "box", "id": "box", "position": [-1.4, 0.2, 0], "size": [0.4, 0.4, 0.4], "color": "#3366cc"}]}]}
+    files = Studio3DEngine.render_stills(spec, [0.2, 5.5], str(tmp_path))
+
+    def dark_x(f):   # mean x of the dark trousers and shoes, as a share of the width
+        im = Image.open(f).convert("L"); w, h = im.size; px = im.load()
+        xs = [x for y in range(int(h * 0.3), int(h * 0.85), 4) for x in range(0, w, 4) if px[x, y] < 70]
+        assert len(xs) > 40, f   # he is in the picture
+        return sum(xs) / len(xs) / w
+    assert dark_x(files[0]) > 0.6 and dark_x(files[1]) < 0.4

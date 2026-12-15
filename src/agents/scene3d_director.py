@@ -134,7 +134,14 @@ class Scene3DDirector:
         slot = lay["narrator"]; width = min(0.5, slot["heightFrac"] * w["height"] / 1.25 / w["width"] + slot["marginFrac"])
         height = max(0.1, slot["heightFrac"] + slot["bottomFrac"])
         return (f" A narrator character stands in the lower {slot['side']} corner of the window, about {round(width * 100)}% of its width and "
-                f"{round(height * 100)}% of its height. Keep the hero subject, formulas' targets and tags out of that corner.")
+                f"{round(height * 100)}% of its height. Keep the hero subject, formulas' targets and tags out of that corner."
+                " For a beat where walking up to something or pointing at it teaches better than a corner gesture, the narrator can step"
+                " into the 3D world instead: add `presenter` to that scene, {\"at\": [x, z] (where he stands on the floor y = 0; he is"
+                " 1.7 units tall, so use it only in scenes built at human scale in metres), \"face\": \"camera\" or an object id,"
+                " \"moves\": [{\"at\": seconds or {\"word\": ...}, \"walk_to\": [x, z] or an object id},"
+                " {\"at\": ..., \"point_at\": an object id, \"until\": ...}, {\"at\": ..., \"face\": \"camera\"}]}."
+                " He then leaves the corner, is the object id \"presenter\" for camera.fit, and should stand beside (not in front of)"
+                " what he shows. Most beats do not need it.")
 
     @staticmethod
     def _sim_recipes() -> str:

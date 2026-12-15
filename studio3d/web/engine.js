@@ -27,7 +27,7 @@ import { Sim, expandSim, simValue } from './physics.js';
 import { Overlays } from './overlay.js';
 import { makeTour, makeVoice, shutterTimes, smooth01 } from './kit.js';
 import { PhotoNarrator } from './photo_narrator.js';
-import { VRMNarrator, loadNarrator } from './vrm_narrator.js';
+import { VRMNarrator, loadNarrator, presenterTrack } from './vrm_narrator.js';
 import { parsePDB, parseSDF, buildMolecule } from './molecule.js';
 
 const DEG = Math.PI / 180;
@@ -314,6 +314,18 @@ export class Engine {
     }
     ctxScope.sim = sim;
     for (const o of objects) this.buildObject(o, root, look, ctxScope, objIndex);
+    if (spec.presenter) {   // the presenter walks and points inside this scene (vrm_narrator.js presenterTrack)
+      if (this.vrmNarrator && this.vrmNarrator.supportsWorld) {
+        const id = spec.presenter.id || 'presenter', units = ctxScope.unitsPerMetre ?? 1, P = spec.presenter;
+        const find = (oid) => { const n = objIndex[oid]; if (!n || oid === id) return null; const bb = new THREE.Box3().setFromObject(n); return bb.isEmpty() ? n.getWorldPosition(new THREE.Vector3()) : bb.getCenter(new THREE.Vector3()); };
+        // a stand-in the size of the character: camera.fit, labels and pins can name it like any object
+        const proxy = new THREE.Group(); proxy.name = id; proxy.userData.kind = 'presenter';
+        const h = 1.72 * (P.scale ?? 1) * units, box = new THREE.Mesh(new THREE.BoxGeometry(0.55 * h / 1.72, h, 0.4 * h / 1.72), new THREE.MeshBasicMaterial({ visible: false }));
+        box.position.y = h / 2; proxy.add(box); root.add(proxy); objIndex[id] = proxy;
+        ctxScope.dyn.push({ node: proxy, materials: [], update: (c) => { const tr = presenterTrack(P, c.t, find, this.camera ? this.camera.position : null); proxy.position.copy(tr.pos); proxy.rotation.y = tr.yaw; } });
+        ctxScope.presenter = { P, find, units };
+      } else this.warn('presenter: this narrator cannot walk in the scene (it needs a character with legs, such as presenter_albie); it stays in its corner');
+    }
     {   // bodies drawn at sizes that do not match each other (a typical solar-system diagram): the picture says "Not to scale"
       const rel = []; root.traverse((n) => { if (n.userData.kind === 'planet' && n.userData.body && !n.userData.notToScale) rel.push(n.userData.radius * (n.scale.x || 1) / n.userData.body.radius_km); });
       ctxScope.notToScale = spec.notToScaleNote !== false && rel.length > 1 && Math.max(...rel) / Math.min(...rel) > 2;
@@ -1144,7 +1156,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       // either above its head (full width) or beside it (full height), whichever lets them be bigger.
       const rects = [{ x0: -1, x1: 1, y0: bottom, y1: top }];
       const slot = self.layout.narrator, nr = self.narrator;
-      if (nr && nr.kind !== 'photo' && slot) {
+      if (nr && nr.kind !== 'photo' && slot && !scope.presenter) {   // (a presenter inside the scene leaves the corner free)
         const headNdc = -1 + 2 * (slot.bottomFrac + slot.heightFrac) + 0.04;   // top of the head plus a little air
         const bodyW = 1.1 * slot.heightFrac / 1.25 * 2 * (self.win.height / self.win.width);   // NDC width of the body and arms
         const inner = 1 - 2 * slot.marginFrac - bodyW - 0.04;
@@ -1944,7 +1956,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     if (S.photo) { this.placePhoto(S.photo, cam); S.photo.update(T, t, this.voiceFn, S.nods); }
     const nrNode = this.narrator && S.objIndex.__narrator;
     if (nrNode) this.placeNarrator(nrNode, cam);
-    if (this.vrmNarrator) this.vrmNarrator.frame({ cam, scene: S.scene, T, t: ctx.t, spec: S.spec, slot: this.layout.narrator, nr: this.narrator, wins: S.nods || [], voiceFn: this.voiceFn, talking: this.voiceFn(T) > 0.01 || this.voiceFn(T - 0.15) > 0.01 });
+    if (this.vrmNarrator) this.vrmNarrator.frame({ cam, scene: S.scene, T, t: ctx.t, spec: S.spec, slot: this.layout.narrator, nr: this.narrator, wins: S.nods || [], voiceFn: this.voiceFn, talking: this.voiceFn(T) > 0.01 || this.voiceFn(T - 0.15) > 0.01, world: S.ctxScope.presenter || null });
 
     if (this.post.dof.enabled) {   // autofocus: the distance from the lens to what the camera looks at (or to a named object)
       // `dof.focus`: an object id, or a rack-focus list [{at, target}, ...] (at may be a spoken word): the focus pulls from one
