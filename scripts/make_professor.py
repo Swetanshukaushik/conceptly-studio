@@ -27,8 +27,8 @@ rng = random.Random(7)
 
 BODY = "GEO-body_male_stylized"
 HEX = {  # sRGB
-    "skin": "E9B08F", "fluff": "E2E2DE", "shirt": "F4F4F0", "cardigan": "7B4A2A",
-    "trousers": "4B505C", "shoes": "3A2416", "sclera": "FAFAF7", "iris": "6B4423", "pupil": "080808", "mouth": "3A1414", "teeth": "F2EEE4",
+    "skin": "E8B096", "fluff": "E6E5E1", "brow": "B4AFA8", "tash": "C4C0B8", "shirt": "F4F4F0",
+    "cardigan": "8A857D", "trousers": "57504A", "shoes": "3A2416", "sclera": "FAFAF7", "iris": "6B4423", "pupil": "080808", "mouth": "3A1414", "teeth": "F2EEE4",
 }
 
 
@@ -85,6 +85,7 @@ eye_r = eyes[0].dimensions.x / 2
 EYE_Z = eye_c[0].z
 eye_rest, eye_r0, EYE_Z0 = [c.copy() for c in eye_c], eye_r, eye_c[0].z
 nose = min((v.co for v in V if abs(v.co.x) < 0.01 and EYE_Z - 0.07 < v.co.z < EYE_Z), key=lambda c: c.y).copy()
+NOSE0 = nose.copy()
 print("eye", eye_c, "r", round(eye_r, 3), "nose", nose)
 
 # ---------------------------------------------------------------- shaping
@@ -97,20 +98,55 @@ def head_xform(c, w):
     return HEAD_PIV + (c - HEAD_PIV) * (1 + (HEAD_S - 1) * w)
 
 
-def shape(c):
+def gauss(p, centre, r):
+    return math.exp(-((p - centre).length / r) ** 2)
+
+
+def rotx(p, piv, a):
+    q = p - piv
+    return piv + Vector((q.x, q.y * math.cos(a) - q.z * math.sin(a), q.y * math.sin(a) + q.z * math.cos(a)))
+
+
+def elder(c):
+    """The old professor's face, on the rest mesh: big soft nose, heavy lids, bags, jowls, forehead lines."""
     p = c.copy()
-    # round nose: inflate around the tip
-    d = (p - nose).length
-    if d < 0.04:
-        g = (1 - d / 0.04) ** 2
-        p += (p - (nose + Vector((0, 0.02, 0)))) * 0.55 * g
+    if c.y > -0.02 or c.z < 1.44:
+        return p
+    d = (p - NOSE0).length  # large, broad, bulbous nose
+    if d < 0.05:
+        g = (1 - d / 0.05) ** 2
+        p += (p - (NOSE0 + Vector((0, 0.022, 0.004)))) * 0.75 * g
+        p.x *= 1 + 0.3 * g
+    for ec in eye_rest:
+        d = (c - ec).length
+        w = 1 - smooth(eye_r0 * 1.12, eye_r0 * 1.5, d)
+        if w > 0 and c.y < ec.y + 0.01 and c.z >= ec.z - 0.004:
+            p = rotx(p, ec, 0.24 * w)  # heavy, kind upper lids
+            p.z -= 0.004 * w * smooth(0.0, 0.03, abs(c.x - ec.x) * (1 if (c.x - ec.x) * ec.x > 0 else 0))  # drooping outer corners
+        bag = gauss(c, ec + Vector((0.003 * (1 if ec.x > 0 else -1), -eye_r0 * 0.55, -eye_r0 * 0.95)), 0.013)
+        p.y -= 0.0035 * bag  # bags under the eyes
+    for sd in (1, -1):  # soft jowls beside the mouth
+        j = gauss(c, Vector((sd * 0.055, -0.12, 1.515)), 0.03)
+        p += Vector((sd * 0.006, -0.003, -0.005)) * j
+    fz = c.z - (EYE_Z0 + 0.04)  # three forehead lines
+    if 0 < fz < 0.05 and c.y < -0.06:
+        ripple = max(0.0, math.cos(2 * math.pi * fz / 0.016)) ** 3
+        p.y += 0.0018 * ripple * (1 - smooth(0.035, 0.065, abs(c.x))) * smooth(0, 0.006, fz) * (1 - smooth(0.04, 0.05, fz))
+    return p
+
+
+def shape(c):
+    p = elder(c)
     # soft belly
     if p.y < 0.02:
         g = math.exp(-(((p.z - 1.0) / 0.13) ** 2 + (p.x / 0.17) ** 2))
         p.y -= 0.045 * g
-    # slightly rounder shoulders
+    # slightly rounder shoulders, a gentle stoop: rounded upper back, head forward
     g = math.exp(-(((p.z - 1.43) / 0.05) ** 2)) * smooth(0.08, 0.16, abs(p.x))
     p.z -= 0.015 * g
+    if p.y > 0:
+        p.y += 0.016 * math.exp(-(((p.z - 1.33) / 0.07) ** 2 + (p.x / 0.14) ** 2))
+    p.y -= 0.022 * smooth(1.36, 1.5, c.z)
     p = head_xform(p, smooth(1.45, 1.53, c.z))
     p.z = p.z * LEG_K if p.z < HIP else p.z - HIP * (1 - LEG_K)
     return p
@@ -201,22 +237,24 @@ def along(n, length, width):
 
 head_vs = [(v.co.copy(), v.normal.copy()) for v, c in zip(V, rest) if c.z > 1.52]
 scalp = [(co, n) for co, n in head_vs
-         if (co.z > EYE_Z + 0.09 and co.y > nose.y + 0.07) or (co.y > eye_c[0].y + 0.06 and co.z > EYE_Z - 0.03)]
+         if (co.z > EYE_Z + 0.13 and co.y > nose.y + 0.10) or (co.y > eye_c[0].y + 0.07 and co.z > EYE_Z - 0.03)]
 items = []
-for co, n in rng.sample(scalp, min(170, len(scalp))):
+for co, n in rng.sample(scalp, min(280, len(scalp))):
     side = smooth(0.03, 0.10, abs(co.x))  # wilder at the sides and back
     back = smooth(-0.02, 0.06, co.y)
-    d = (n + Vector((0, 0.25, 0.2)) + Vector((rng.uniform(-.25, .25), rng.uniform(-.2, .2), rng.uniform(-.1, .25)))).normalized()
-    out = 0.018 + 0.03 * max(side, back) * rng.uniform(0.6, 1.2)
+    d = (n + Vector((0, 0.35, 0.3)) + Vector((rng.uniform(-.3, .3), rng.uniform(-.2, .2), rng.uniform(-.1, .3)))).normalized()
+    out = 0.02 + 0.045 * max(side, back) * rng.uniform(0.6, 1.2)
     sc, q = along(d, rng.uniform(1.1, 1.5), rng.uniform(0.85, 1.0))
     items.append((co + n * out, rng.uniform(0.05, 0.062), sc, q))
-for co, n in rng.sample(scalp, min(70, len(scalp))):  # wispy tufts at the rim
+for co, n in rng.sample(scalp, min(140, len(scalp))):  # wild tufts: out at the sides, up and back on top
     side = max(smooth(0.06, 0.11, abs(co.x)), smooth(0.03, 0.09, co.y))
-    if side < 0.5 or co.z > EYE_Z + 0.09:
+    up = co.z > EYE_Z + 0.09
+    if side < 0.4 and not up:
         continue
-    d = (n + Vector((0, 0.3, 0.0)) + Vector((rng.uniform(-.3, .3), rng.uniform(-.3, .3), rng.uniform(-.2, .15)))).normalized()
-    sc, q = along(d, rng.uniform(2.0, 2.8), 0.55)
-    items.append((co + n * 0.05 + d * 0.02, rng.uniform(0.034, 0.042), sc, q))
+    lift = Vector((0, 0.45, 0.5)) if up else Vector((0, 0.3, 0.05))
+    d = (n + lift + Vector((rng.uniform(-.35, .35), rng.uniform(-.3, .3), rng.uniform(-.2, .2)))).normalized()
+    sc, q = along(d, rng.uniform(2.2, 3.2), 0.5)
+    items.append((co + n * (0.035 if up else 0.06) + d * 0.025, rng.uniform(0.03, 0.04), sc, q))
 hair = blobs("hair", items, smooth_it=8)
 
 # brows and moustache sit on the face surface
@@ -236,24 +274,30 @@ def surf(x, z, lift):
 
 bro = []
 for s, c in zip((1, -1), eye_c):
-    for i in range(9):
-        t = i / 8
-        x = c.x + s * (-0.3 + 1.25 * t) * eye_r * 1.3
-        z = c.z + eye_r * (1.0 + 0.25 * math.sin(t * math.pi)) - 0.012 * t
-        sc, q = along(Vector((s * 0.9, -0.2, 0.6 - t)).normalized(), 1.7, 0.8)
-        bro.append((surf(x, z, 0.004), 0.026, sc, q))
+    for i in range(11):
+        t = i / 10
+        x = c.x + s * (-0.3 + 1.3 * t) * eye_r * 1.3
+        z = c.z + eye_r * (1.05 + 0.2 * math.sin(t * math.pi)) - 0.03 * t * t
+        sc, q = along(Vector((s * 0.9, -0.25, 0.7 - 1.3 * t)).normalized(), 1.9, 0.85)
+        bro.append((surf(x, z, 0.005), 0.026, sc, q))
+        if i % 3 == 1:  # wiry strays
+            sc, q = along(Vector((s * rng.uniform(-.3, .6), -0.5, rng.uniform(.3, .9))).normalized(), 2.6, 0.45)
+            bro.append((surf(x, z + 0.006, 0.008), 0.016, sc, q))
 brows = blobs("brows", bro, res=0.004, smooth_it=3, crumbs=False)
 mo = []
 lip_z = shape(Vector((0, -0.16, 1.540))).z  # the moustache sits on the upper lip, leaving the mouth visible
-for i in range(17):
-    t = i / 16 * 2 - 1  # -1..1 across the lip
-    x = t * 0.072
-    z = lip_z + 0.026 - 0.032 * t * t
-    sc, q = along(Vector((t * 0.8, -0.3, -1)).normalized(), 1.25, 0.85)
-    mo.append((surf(x, z, 0.010), 0.024 - 0.007 * abs(t), sc, q))
+for i in range(21):
+    t = i / 20 * 2 - 1  # -1..1 across the lip
+    x = t * 0.088
+    z = lip_z + 0.027 - 0.045 * t * t
+    sc, q = along(Vector((t * 0.8, -0.35, -1)).normalized(), 1.35, 0.9)
+    mo.append((surf(x, z, 0.012), 0.03 - 0.009 * abs(t), sc, q))
+    if i % 2 == 0:  # bristly lower edge
+        sc, q = along(Vector((t * 0.6 + rng.uniform(-.2, .2), -0.3, -1)).normalized(), 2.2, 0.5)
+        mo.append((surf(x, z - 0.012, 0.014), 0.016, sc, q))
 moust = blobs("moustache", mo, res=0.004, smooth_it=4)
-for m in (hair, brows, moust):
-    m.data.materials.append(mat("fluff", 0.85))
+for m, mname in ((hair, "fluff"), (brows, "brow"), (moust, "tash")):
+    m.data.materials.append(mat(mname, 0.85))
     bpy.ops.object.select_all(action="DESELECT")
     m.select_set(True)
     bpy.context.view_layer.objects.active = m
@@ -333,7 +377,7 @@ def vneck(c):
 
 garment("shirt", lambda c: 0.96 < c.z < (1.452 if c.y < -0.03 else 1.475) and arm_t(c) is None, 0.004, 0.004, 0.5)
 garment("cardigan", lambda c: is_torso(c) and not vneck(c) and c.z < 1.46, 0.024, 0.007, 0.9, soften=12)
-garment("trousers", lambda c: 0.07 < c.z < 1.0 and arm_t(c) is None, lambda c: 0.028 + 0.022 * smooth(0.75, 0.2, c.z), 0.005, 0.7, soften=30)
+garment("trousers", lambda c: 0.07 < c.z < 1.0 and arm_t(c) is None, lambda c: 0.034 + 0.026 * smooth(0.75, 0.2, c.z), 0.005, 0.8, soften=34)
 garment("shoes", lambda c: c.z < 0.11, 0.02, 0.03, 0.35, soften=10, remesh=0.008)
 
 # buttons down the cardigan front

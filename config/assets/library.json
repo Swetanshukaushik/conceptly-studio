@@ -7173,7 +7173,7 @@
    "build": "scripts/build_professor.py",
    "format": "glb",
    "sex": "male",
-   "about": "our one presenter: a friendly cartoon professor with a cloud of white hair, big moustache, brown cardigan; skeleton with the MakeHuman game_engine bone names, Oculus viseme mouth shapes, blinks, smiles and brow raises",
+   "about": "our one presenter: a friendly cartoon professor in the classic wild-haired physicist style (receding forehead, cloud of white hair, walrus moustache, bushy brows, big nose, grey cardigan); an original character, not a likeness; skeleton with the MakeHuman game_engine bone names, Oculus viseme mouth shapes, blinks, smiles and brow raises",
    "source": "original character built by scripts/make_professor.py from Blender Studio's Human Base Meshes v1.4.1 (stylised male body and eyes)",
    "licence": "CC0 1.0 (Blender Studio Human Base Meshes); the character design is our own"
   }
