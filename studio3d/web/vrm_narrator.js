@@ -141,3 +141,135 @@ export class VRMNarrator {
     this.node.scale.setScalar(sc);
   }
 }
+
+// ---------- A MakeHuman character (GLB, game-engine rig, Oculus visemes + ARKit face units) ----------
+// Arms are posed by aiming each bone at a direction in the character's own space (+x its left, +y up, +z towards the
+// viewer), so the poses work on any rig; the trunk and head turn by small angles about the character's axes.
+const AIM = {   // [upper arm dir, forearm dir] for the LEFT arm; the right arm mirrors x unless it has its own entry
+  rest:     { l: [[0.2, -1, 0.04], [0.12, -1, 0.22]] },
+  speak:    { l: [[0.26, -1, 0.2], [0.18, -0.35, 1]] },
+  point:    { l: [[0.22, -1, 0.08], [0.15, -1, 0.3]], r: [[-1, -0.2, 0.5], [-1, 0.02, 0.55]] },
+  point_up: { l: [[0.22, -1, 0.08], [0.15, -1, 0.3]], r: [[-0.45, 0.85, 0.25], [-0.2, 1, 0.15]] },
+  cheer:    { l: [[0.6, 0.8, 0.12], [0.3, 1, 0.05]] },
+  think:    { l: [[0.25, -1, 0.25], [-0.2, -0.1, 1]], r: [[-0.12, -1, 0.42], [0.35, 0.85, 0.55]] },
+  wave:     { l: [[0.22, -1, 0.08], [0.15, -1, 0.3]], r: [[-0.75, 0.55, 0.2], [-0.15, 1, 0.12]] },
+};
+AIM.idle = AIM.rest; AIM.hold = AIM.speak; AIM.raise_fist = AIM.point_up; AIM.bow = AIM.rest;
+const TURN = { point: { head: [0, -12, 0], spine: [0, -5, 0] }, point_up: { head: [-6, -6, 0] }, cheer: { head: [-6, 0, 0] }, think: { head: [5, 6, 7] } };
+const RHUBARB_TO_OCULUS = { A: { viseme_PP: 1 }, B: { viseme_kk: 0.7, viseme_DD: 0.3 }, C: { viseme_E: 0.85 }, D: { viseme_aa: 1 }, E: { viseme_O: 0.95 },
+  F: { viseme_U: 0.95 }, G: { viseme_FF: 1 }, H: { viseme_nn: 0.8 }, X: { viseme_sil: 1 } };
+const MAP = { hips: 'pelvis', spine: 'spine_01', chest: 'spine_02', upperChest: 'spine_03', neck: 'neck_01', head: 'head',
+  lu: 'upperarm_l', ll: 'lowerarm_l', lh: 'hand_l', ru: 'upperarm_r', rl: 'lowerarm_r', rh: 'hand_r' };
+
+export class HumanNarrator {
+  static async load(url, nr = {}) {
+    const gltf = await new GLTFLoader().loadAsync(url);
+    gltf.scene.traverse((n) => {
+      if (!n.isMesh) return; n.frustumCulled = false; n.castShadow = false; n.renderOrder = 10;
+      for (const m of [].concat(n.material)) {   // MakeHuman exports everything as see-through: only hair, brows and lashes need cut-outs
+        const name = m.name || n.name;
+        if (/high-poly|low-poly|eye(?!brow|lash)/i.test(name)) { m.transparent = true; m.depthWrite = false; n.renderOrder = 11; continue; }   // eyes: the cornea is see-through
+        const cut = /hair|eyebrow|eyelash|lash|brow/i.test(name);
+        m.transparent = false; m.depthWrite = true; if (!cut) m.opacity = 1;
+        if (cut) { m.alphaTest = 0.35; m.alphaToCoverage = true; m.side = THREE.DoubleSide; m.roughness = 0.55; }   // soft hair edges with MSAA
+        if (/body|skin/i.test(name)) {   // skin: soft sheen instead of plastic, optional tone
+          m.roughness = 0.62; m.metalness = 0; if (nr.skin_tint) m.color.multiply(new THREE.Color(...nr.skin_tint));
+        }
+        if (cut && nr.hair_tint && /hair/i.test(name)) m.color.multiply(new THREE.Color(...nr.hair_tint));
+        if (/teeth|tongue/i.test(name)) m.roughness = 0.4;
+        m.needsUpdate = true;
+      }
+    });
+    return new HumanNarrator(gltf.scene, nr);
+  }
+
+  constructor(root, nr = {}) {
+    this.root = root; this.node = new THREE.Group(); this.node.add(root); this.lastT = null;
+    // Portrait lighting for the presenter alone: short-reach lights hug the character and fade before the scene behind it
+    const L = nr.lights || {};
+    this.key = new THREE.PointLight(L.key ?? '#fff1e0', L.keyI ?? 1.6, 0, 2); this.fill = new THREE.PointLight(L.fill ?? '#dfe8ff', L.fillI ?? 0.6, 0, 2);
+    this.rim = new THREE.PointLight(L.rim ?? '#ffffff', L.rimI ?? 2.4, 0, 2);
+    for (const l of [this.key, this.fill, this.rim]) this.node.add(l);
+    const byName = {}; root.traverse((n) => { if (n.isBone) byName[n.name] = n; });
+    this.b = {}; for (const [k, v] of Object.entries(MAP)) this.b[k] = byName[v];
+    this.rest = new Map(); for (const n of Object.values(this.b)) if (n) this.rest.set(n, n.quaternion.clone());
+    this.face = []; root.traverse((n) => { if (n.isMesh && n.morphTargetDictionary && 'viseme_aa' in n.morphTargetDictionary) this.face.push(n); });
+    root.updateMatrixWorld(true);
+    const hips = this.b.hips.getWorldPosition(new THREE.Vector3()), top = new THREE.Box3().setFromObject(root).max.y;
+    this.bust = Math.max(0.3, top - hips.y); this.hipsY = hips.y;
+    const headY = top - this.bust * 0.12, r = this.bust;   // lights in the character's own space (it faces +z)
+    this.key.position.set(0.55 * r, headY + 0.35 * r, 0.9 * r); this.fill.position.set(-0.8 * r, headY - 0.1 * r, 0.7 * r); this.rim.position.set(-0.35 * r, headY + 0.45 * r, -0.7 * r);
+    for (const l of [this.key, this.fill, this.rim]) l.userData.base = l.intensity;
+    this.axis = {};   // each arm bone's direction towards its child, in its own rest space
+    for (const [k, c] of [['lu', 'll'], ['ll', 'lh'], ['ru', 'rl'], ['rl', 'rh']]) this.axis[k] = this.b[c].position.clone().normalize();
+  }
+
+  morph(name, v) { for (const m of this.face) { const i = m.morphTargetDictionary[name]; if (i !== undefined) m.morphTargetInfluences[i] = v; } }
+
+  aim(key, dir) {   // turn the bone (from its rest) so its axis points along `dir` (character space)
+    const n = this.b[key], restQ = this.rest.get(n); n.quaternion.copy(restQ); n.parent.updateMatrixWorld(true);
+    const rootQ = this.root.getWorldQuaternion(new THREE.Quaternion());
+    const want = new THREE.Vector3(...dir).normalize().applyQuaternion(rootQ);   // world
+    const pq = n.parent.getWorldQuaternion(new THREE.Quaternion()).invert(); want.applyQuaternion(pq);   // parent space
+    const now = this.axis[key].clone().applyQuaternion(restQ);
+    n.quaternion.premultiply(new THREE.Quaternion().setFromUnitVectors(now.normalize(), want.normalize())); n.updateMatrixWorld(true);
+  }
+
+  turn(key, deg) {   // small rotation about the character's own axes, on top of the rest pose
+    const n = this.b[key]; if (!n) return; n.quaternion.copy(this.rest.get(n));
+    const rootQ = this.root.getWorldQuaternion(new THREE.Quaternion()), pq = n.parent.getWorldQuaternion(new THREE.Quaternion());
+    const d = new THREE.Quaternion().setFromEuler(new THREE.Euler(deg[0] * DEG, deg[1] * DEG, deg[2] * DEG, 'YXZ'));
+    const local = pq.clone().invert().multiply(rootQ).multiply(d).multiply(rootQ.clone().invert()).multiply(pq);
+    n.quaternion.premultiply(local); n.updateMatrixWorld(true);
+  }
+
+  frame({ cam, scene, T, t, slot, nr, wins, voiceFn, talking }) {
+    if (this.node.parent !== scene) scene.add(this.node);
+    this.node.position.set(0, 0, 0); this.node.quaternion.identity(); this.node.scale.setScalar(1); this.node.updateMatrixWorld(true);
+    const base = nr.default_pose || 'speak', open = wins.slice().sort((x, y) => x.a - y.a)
+      .map((w) => [w, ease((t - w.a + 0.45) / 0.45) * (1 - ease((t - w.b) / 0.45))]).filter(([w, k]) => k > 0 && AIM[w.pose]);
+    const amp = voiceFn ? voiceFn(T) : 0, beat = talking ? amp : 0, breath = Math.sin(T * 2 * Math.PI / 4.2);
+    const sway = Math.sin(T * 0.53) * 0.6 + Math.sin(T * 0.91 + 1.3) * 0.4;
+    const mix = (pose) => { const P = AIM[pose] || AIM.speak, mir = (v) => [-v[0], v[1], v[2]]; return { l: P.l, r: P.r || P.l.map(mir) }; };
+    let arms = mix(base); const lerp3 = (a, b, k) => a.map((x, i) => x + (b[i] - x) * k);
+    let turns = { head: [0, 0, 0], spine: [0, 0, 0] };
+    for (const [w, k] of open) {
+      const P = mix(w.pose); arms = { l: arms.l.map((v, i) => lerp3(v, P.l[i], k)), r: arms.r.map((v, i) => lerp3(v, P.r[i], k)) };
+      const tr = TURN[w.pose] || {}; for (const b of ['head', 'spine']) turns[b] = lerp3(turns[b], tr[b] || [0, 0, 0], k);
+    }
+    const waving = open.reduce((m, [w, k]) => (w.pose === 'wave' ? Math.max(m, k) : m), 0);
+    // trunk and head first (the arms hang from them), then the arms
+    this.turn('spine', [breath * 0.6 + turns.spine[0], sway * 1.2 + turns.spine[1], sway * 0.5 + turns.spine[2]]);
+    this.turn('chest', [breath * 1.0, 0, 0]);
+    this.turn('neck', [Math.sin(T * 1.7) * 1.0 + beat * 2, Math.sin(T * 0.77) * 2.2, 0]);
+    this.turn('head', [Math.sin(T * 1.13 + 0.4) * 1.5 + beat * 2 + turns.head[0], Math.sin(T * 0.61 + 2) * 3 + turns.head[1], Math.sin(T * 0.47) * 1.4 + turns.head[2]]);
+    const gest = (v, s) => [v[0] + s * beat * 0.12 * Math.sin(T * 5.3 + s), v[1] + beat * 0.1 * Math.sin(T * 4.1 + s), v[2]];
+    this.aim('lu', arms.l[0]); this.aim('ll', gest(arms.l[1], 1));
+    this.aim('ru', arms.r[0]); this.aim('rl', [arms.r[1][0] + waving * 0.35 * Math.sin(T * 9), ...gest(arms.r[1], -1).slice(1)]);
+    // face
+    const vis = nr.visemes; let shapes = {};
+    if (vis && vis.length) {
+      let lo = 0, hi = vis.length - 1, i = -1;
+      while (lo <= hi) { const m = (lo + hi) >> 1; if (T < vis[m].t0) hi = m - 1; else if (T >= vis[m].t1) lo = m + 1; else { i = m; break; } }
+      if (i >= 0) {
+        const cur = RHUBARB_TO_OCULUS[vis[i].v] || {}, prev = i > 0 ? RHUBARB_TO_OCULUS[vis[i - 1].v] || {} : {}, k = ease((T - vis[i].t0) / 0.07);
+        for (const n of new Set([...Object.keys(cur), ...Object.keys(prev)])) shapes[n] = (cur[n] || 0) * k + (prev[n] || 0) * (1 - k);
+      }
+    } else if (amp > 0) shapes = { viseme_aa: 0.7 * amp, viseme_O: 0.25 * amp * (0.5 + 0.5 * Math.sin(T * 9.1)) };
+    for (const v of ['viseme_sil', 'viseme_PP', 'viseme_FF', 'viseme_TH', 'viseme_DD', 'viseme_kk', 'viseme_CH', 'viseme_SS', 'viseme_nn', 'viseme_RR', 'viseme_aa', 'viseme_E', 'viseme_I', 'viseme_O', 'viseme_U']) this.morph(v, shapes[v] || 0);
+    const bl = VRMNarrator.blink(T); this.morph('eyeBlinkLeft', bl); this.morph('eyeBlinkRight', bl);
+    const cheering = open.some(([w]) => w.pose === 'cheer'), smile = cheering ? 0.7 : talking ? 0.28 : 0.15;
+    this.morph('mouthSmileLeft', smile); this.morph('mouthSmileRight', smile);
+    this.morph('browInnerUp', 0.15 + beat * 0.35); this.morph('browOuterUpLeft', beat * 0.2); this.morph('browOuterUpRight', beat * 0.2);
+    // place in the slot facing the camera
+    const d = nr.distance ?? 2.4, visH = 2 * d * Math.tan(cam.fov * DEG / 2), visW = visH * cam.aspect;
+    const sc = (slot.heightFrac * visH) / this.bust, sign = (nr.side || slot.side) === 'left' ? -1 : 1;
+    const halfW = 0.28 * sc, x = sign * (visW / 2 - slot.marginFrac * visW - halfW), hipsY = -visH / 2 + slot.bottomFrac * visH;
+    this.node.position.copy(cam.position).add(new THREE.Vector3(x, hipsY - this.hipsY * sc, -d).applyQuaternion(cam.quaternion));
+    this.node.quaternion.copy(cam.quaternion).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, (nr.yaw_degrees ?? -14) * DEG * -sign, 0)));
+    this.node.scale.setScalar(sc);
+    for (const l of [this.key, this.fill, this.rim]) { l.distance = 2.2 * this.bust * sc; l.intensity = l.userData.base * sc * sc; }   // world-unit falloff
+  }
+}
+
+export async function loadNarrator(url, nr = {}) { return /\.vrm$/i.test(url) ? VRMNarrator.load(url) : HumanNarrator.load(url, nr); }

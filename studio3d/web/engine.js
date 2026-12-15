@@ -27,7 +27,7 @@ import { Sim, expandSim, simValue } from './physics.js';
 import { Overlays } from './overlay.js';
 import { makeTour, makeVoice, shutterTimes, smooth01 } from './kit.js';
 import { PhotoNarrator } from './photo_narrator.js';
-import { VRMNarrator } from './vrm_narrator.js';
+import { VRMNarrator, loadNarrator } from './vrm_narrator.js';
 import { parsePDB, parseSDF, buildMolecule } from './molecule.js';
 
 const DEG = Math.PI / 180;
@@ -150,7 +150,7 @@ export class Engine {
     this.overlays.setCaptions(this.captions);
     this.narrator = this.spec.narrator && this.layout.narrator ? this.spec.narrator : null;   // character layer: needs a layout with a narrator slot
     this.voiceFn = makeVoice(this.captions, (this.spec.narrator && this.spec.narrator.voice) || {}); setVoiceProvider(this.voiceFn);
-    if (this.narrator && this.narrator.kind === 'vrm') this.vrmNarrator = await VRMNarrator.load(`/library/${this.narrator.file}`);   // a VRM character (vrm_narrator.js)
+    if (this.narrator && this.narrator.kind === 'vrm') this.vrmNarrator = await loadNarrator(`/library/${this.narrator.file}`, this.narrator);   // a VRM character (vrm_narrator.js)
     if (this.narrator && this.narrator.kind === 'photo') {   // a real photograph animated as a puppet (photo_narrator.js)
       const tex = await new THREE.TextureLoader().loadAsync(this.narrator.photo.image); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; this.photoTexture = tex;
     }
