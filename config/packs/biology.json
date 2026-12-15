@@ -20,7 +20,10 @@
   "verification": [
     "source_check"
   ],
-  "persona": null,
+  "persona": {
+    "archetype": "presenter_albie",
+    "status": "ready"
+  },
   "tiers": {
     "free": "partial",
     "premium": "ready"

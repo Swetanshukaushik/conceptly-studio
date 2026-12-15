@@ -24,8 +24,9 @@
     "narrated_numbers"
   ],
   "persona": {
-    "archetype": "rutherford_like",
-    "status": "ready"
+    "archetype": "presenter_albie",
+    "status": "ready",
+    "fallback": "rutherford_like"
   },
   "tiers": {
     "free": "partial",

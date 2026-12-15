@@ -1,0 +1,16 @@
+{
+ "name": "presenter_albie",
+ "label": "Professor Albie, our cartoon professor presenter",
+ "kind": "vrm",
+ "asset": "professor_albie",
+ "subjects": [
+  "any"
+ ],
+ "voice_hint": "warm, curious, gently playful older man",
+ "narrator": {
+  "lights": {
+   "keyI": 1.3,
+   "rimI": 1.6
+  }
+ }
+}

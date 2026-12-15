@@ -21,10 +21,9 @@
     "narrated_numbers"
   ],
   "persona": {
-    "archetype": "einstein_photo",
-    "status": "paused",
-    "fallback": "einstein_like",
-    "note": "Paused: the photo narrator is off until a real 3D Einstein who goes into space exists. Set status back to \"ready\" to bring it back; the code, character files and photo are kept."
+    "archetype": "presenter_albie",
+    "status": "ready",
+    "fallback": "einstein_like"
   },
   "tiers": {
     "free": "ready",

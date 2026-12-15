@@ -407,13 +407,17 @@ def test_narrator_follows_the_routed_pack_persona():
     from src.services.concept_router import route
     physics = Studio3DEngine.narrator_spec(route("Physics", "x", use_llm=False))
     chem = Studio3DEngine.narrator_spec(route("Chemistry", "x", use_llm=False))
-    assert physics is None   # the Einstein photo narrator is paused (config/packs/physics.json) until the 3D Einstein exists
+    albie = os.path.exists(os.path.join(STUDIO_DIR, "library", "avatars", "professor_albie.glb"))   # built by scripts/build_professor.py
+    if albie:   # one presenter everywhere: Professor Albie
+        assert physics["name"] == chem["name"] == "presenter_albie" and physics["file"].endswith(".glb")
+    else:   # not built on this machine: each pack falls back to its earlier character
+        assert physics["name"] == "einstein_like" and chem["name"] == "rutherford_like" and chem["kind"] == "rig"
     ready = Studio3DEngine.narrator_spec({"persona": {"archetype": "einstein_photo", "status": "ready", "fallback": "einstein_like"}})   # the code and the character files are kept and still work
     assert ready["name"] == "einstein_photo" and ready["kind"] == "photo" and ready["photo"]["voice"]["id"]
-    assert chem["name"] == "rutherford_like" and chem["kind"] == "rig"
-    assert Studio3DEngine.narrator_spec(route("Mathematics", "x", use_llm=False)) is None
+    maths = Studio3DEngine.narrator_spec(route("Mathematics", "x", use_llm=False))
+    assert (maths or {}).get("name") == ("presenter_albie" if albie else None)
     assert Studio3DEngine.narrator_spec(None) is None
-    assert {"distance", "pose_by_overlay", "default_pose", "voice", "photo"} <= set(ready) and "params" in chem
+    assert {"distance", "pose_by_overlay", "default_pose", "voice", "photo"} <= set(ready)
 
 
 def test_character_configs_only_set_parameters_the_narrator_prefab_has():
@@ -453,12 +457,11 @@ def test_build_spec_embeds_the_narrator_and_the_director_is_told_to_keep_the_cor
     sb = SimpleNamespace(scenes=[scene], layout="explainer_window", header=["A", "B"], route={"persona": {"archetype": "einstein_photo", "status": "ready", "fallback": "einstein_like"}})
     assert Studio3DEngine.build_spec(sb, look="obsidian_lab")["narrator"]["name"] == "einstein_photo"   # the code works when the persona is switched back on
     sb.route = route("Physics", "x", use_llm=False)
-    assert "narrator" not in Studio3DEngine.build_spec(sb, look="obsidian_lab")   # and it is paused in the config for now
-    sb.route = route("Mathematics", "x", use_llm=False)
-    assert "narrator" not in Studio3DEngine.build_spec(sb, look="maths_navy")
-    assert "narrator character stands" in Scene3DDirector._system_prompt("chemistry")   # a ready persona keeps the corner free
-    assert "narrator character stands" not in Scene3DDirector._system_prompt("physics")   # the paused Einstein does not
-    assert "narrator character stands" not in Scene3DDirector._system_prompt("maths")
+    assert "narrator" in Studio3DEngine.build_spec(sb, look="obsidian_lab")   # every pack has the presenter (or its fallback)
+    sb.route = {"persona": {"archetype": "einstein_photo", "status": "paused"}}
+    assert "narrator" not in Studio3DEngine.build_spec(sb, look="maths_navy")   # a paused persona shows nobody
+    for pack in ("chemistry", "physics", "maths"):
+        assert "narrator character stands" in Scene3DDirector._system_prompt(pack)   # a ready persona keeps the corner free
 
 
 def test_photo_narrator_has_its_source_and_licence_recorded_and_falls_back_to_the_rig_without_it(monkeypatch):
