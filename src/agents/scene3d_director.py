@@ -457,6 +457,9 @@ class Scene3DDirector:
                 out.append(f"Unknown look '{p.look}'. Available: {', '.join(looks)}")
             if sorted(s.beat for s in p.scenes) != want:
                 out.append(f"scenes must cover beats {want} exactly once each; got {sorted(s.beat for s in p.scenes)}")
+            bare = [s.beat for s in p.scenes if not s.must_show]
+            if bare:
+                out.append(f"must_show is empty for beats {bare}: for every beat list the 1 to 4 things its narration promises the viewer will see, with the ids of the objects that show them, and build them")
             if physics and not any(("sim" in (sc.model_extra or {})) or any(getattr(o, "model_extra", {}).get("prefab") in physics_prefabs for o in sc.objects) for sc in p.scenes):
                 out.append("This is a physics reel but no scene uses the motion simulator (`sim`), a mechanism prefab or the graph prefab. Show motion, forces, energy and fields with the simulator and graphs (see the physics section and recipes) instead of decorative shapes, and fill `physics_plan` first.")
             return out
@@ -466,12 +469,12 @@ class Scene3DDirector:
             repair = user + "\n\nYour previous plan had these problems. Return the corrected full plan.\n- " + "\n- ".join(problems) + "\n\nPrevious plan:\n" + plan.model_dump_json()
             plan = LLMFactory.generate_json(system_prompt=system, user_prompt=repair, response_model=ReelVisualPlan, tier=tier, provider=provider, profile="director")
             problems = structure(plan)
-            soft = [m for m in problems if m.startswith("This is a physics reel")]
+            soft = [m for m in problems if m.startswith("This is a physics reel") or m.startswith("must_show is empty")]
             problems = [m for m in problems if m not in soft]
             if problems:
                 raise Scene3DPlanError("3D scene plan failed validation:\n- " + "\n- ".join(problems))
             if soft:
-                qa_pre.append("physics reel without the motion simulator after one repair: " + soft[0][:120])
+                qa_pre.append("after one repair: " + soft[0][:160])
 
         designs = {s.beat: s.model_dump(exclude_none=True) for s in plan.scenes}
         cls._prepare(designs)
@@ -561,7 +564,8 @@ class Scene3DDirector:
 
         def items(scenes: List[SceneBeat], paths: Dict[int, str]) -> List[Dict[str, Any]]:
             return [{"beat": sc.scene_number, "path": paths[sc.scene_number], "narration": sc.spoken_line,
-                     "intent": (sc.scene3d or {}).get("intent", "")} for sc in scenes]
+                     "intent": (sc.scene3d or {}).get("intent", ""),
+                     "must_show": [str(m.get("what", "")) for m in (sc.scene3d or {}).get("must_show", []) if isinstance(m, dict)]} for sc in scenes]
 
         paths = render(storyboard.scenes)
         try:

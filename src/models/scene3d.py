@@ -54,6 +54,10 @@ class SceneDirection(BaseModel):
     intent: str = Field(..., description="One sentence: what the viewer should understand from this scene")
     staging: str = Field(..., description="One or two sentences: what is where, what moves, how the camera travels. Write this BEFORE the objects.")
     params: Dict[str, Num] = Field(default_factory=dict)
+    must_show: List[Dict[str, Any]] = Field(default_factory=list, description=(
+        "Write this BEFORE the objects: the 1 to 4 things the narration of this beat promises the viewer will SEE, each "
+        "{\"what\": \"roti cut into 6 equal parts, 3 shaded\", \"ids\": [ids of the objects that show it], \"at\": seconds or {\"word\": ...} when it must be on screen}. "
+        "Then build every item. The renderer checks each one is there, on screen, big enough and not covered, and sends the beat back if not."))
     focus: Optional[List[str]] = Field(None, description="Ids of the 1 to 4 objects this beat is about (the camera frames them).")
     camera: Camera3D
     objects: List[Object3D]

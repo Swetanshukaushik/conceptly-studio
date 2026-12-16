@@ -84,6 +84,11 @@ window.__studio = {
         const bgl = e.current.look.background; const brightBackdrop = lumHex(bgl.top) > 0.6 && lumHex(bgl.bottom) > 0.6; // a white studio backdrop is not an exposure fault
         if (st.clipped > (brightBackdrop ? 0.85 : 0.25)) { problems.push(`scene ${i + 1} (beat ${sc.beat ?? '?'}) at ${T.toFixed(2)}s is blown out (${Math.round(st.clipped * 100)}% pure white): reduce emissive or bright materials, or move them away from the lights`); break; }
       }
+      for (const item of (sc.must_show || []).slice(0, 6)) {   // every promised visual, at its own moment (default: just past the middle)
+        const dur = sc.end - sc.start, at = typeof item.at === 'number' ? item.at : 0.6 * dur, T = sc.start + Math.max(0.05, Math.min(dur - 0.05, at));
+        try { await e.renderAt(T); } catch { continue; }
+        for (const m of e.mustShowReport(item, at)) { const msg = `scene ${i + 1} (beat ${sc.beat ?? '?'}): ${m}`; if (!problems.includes(msg)) problems.push(msg); }
+      }
       for (const w of e.warnings) problems.push(`scene ${i + 1} (beat ${sc.beat ?? '?'}): ${w}`);
       before.forEach((w) => e.warnings.add(w));
     }

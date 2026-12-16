@@ -2111,6 +2111,36 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
   }
 
   // Screen-space layout checks (free, deterministic): cropped subjects, cards covering subjects, titles on bright areas.
+  // Must-show check: each item a beat promises ({what, ids, at}) must exist, be on screen at its moment, big enough to read and
+  // not hidden under an overlay. Messages start "MISSING KEY VISUAL" (a hard problem: the beat is re-designed).
+  mustShowReport(item, T) {
+    const S = this.current, cam = this.camera, W = this.win.width, H = this.win.height, out = [], v = new THREE.Vector3(), box = new THREE.Box3();
+    const what = String(item.what || '').slice(0, 70), ids = [].concat(item.ids ?? item.id ?? []);
+    if (!ids.length) return [`MISSING KEY VISUAL "${what}": the item names no object ids; list the ids that show it`];
+    for (const id of ids) {
+      const n = S.objIndex[id];
+      if (!n) { out.push(`MISSING KEY VISUAL "${what}": no object has id "${id}"; build it`); continue; }
+      let shown = (n.userData.alpha ?? 1) >= 0.5; for (let q = n; q && shown; q = q.parent) if (!q.visible) shown = false;
+      if (!shown) { out.push(`MISSING KEY VISUAL "${what}": "${id}" is not showing at ${T.toFixed(1)}s of the beat (not appeared yet or already gone)`); continue; }
+      n.updateMatrixWorld(true); box.setFromObject(n); if (box.isEmpty()) { out.push(`MISSING KEY VISUAL "${what}": "${id}" has nothing to draw`); continue; }
+      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, behind = 0;
+      for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) {
+        v.set(x, y, z).project(cam); if (v.z > 1) { behind++; continue; } const sx = (v.x * 0.5 + 0.5) * W, sy = (-v.y * 0.5 + 0.5) * H;
+        x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy); }
+      const iw = Math.max(0, Math.min(x1, W) - Math.max(x0, 0)), ih = Math.max(0, Math.min(y1, H) - Math.max(y0, 0)), area = Math.max(1, (x1 - x0) * (y1 - y0));
+      if (behind === 8 || iw * ih <= 0) { out.push(`MISSING KEY VISUAL "${what}": "${id}" is outside the picture; frame it (camera.fit or focus)`); continue; }
+      if (iw * ih / area < 0.6) out.push(`MISSING KEY VISUAL "${what}": only ${Math.round(100 * iw * ih / area)}% of "${id}" is inside the picture; frame it`);
+      const minH = this.cfg.layoutChecks?.mustShowMinHeight ?? 0.045;
+      if (ih < minH * H && iw * ih < 0.012 * W * H) out.push(`MISSING KEY VISUAL "${what}": "${id}" is too small to see (${Math.round(100 * ih / H)}% of the picture height); bring the camera closer or make it bigger`);
+      for (const { it, node, tag } of this.overlays.items) {
+        if (tag || it.kind === 'spotlight' || parseFloat(node.style.opacity || '0') < 0.5) continue;
+        const r = node.getBoundingClientRect(), ox = Math.max(0, Math.min(r.right - this.win.x, x1) - Math.max(r.left - this.win.x, x0)), oy = Math.max(0, Math.min(r.bottom - this.win.y, y1) - Math.max(r.top - this.win.y, y0));
+        if (ox * oy / Math.max(1, iw * ih) > 0.45) out.push(`MISSING KEY VISUAL "${what}": "${id}" is hidden under the ${it.kind} overlay; move one of them`);
+      }
+    }
+    return out;
+  }
+
   layoutReport() {
     const S = this.current, cam = this.camera, W = this.win.width, H = this.win.height, out = [];
     const skip = new Set(['particles', 'atmosphere', 'water', 'flow', 'glow', 'light', 'plane', 'curve', 'vectorfield', 'surface', 'label', 'image']);

@@ -859,3 +859,23 @@ def test_presenter_sits_down(tmp_path):
         assert len(ys) > 40, f
         return min(ys) / h
     assert dark_top(files[1]) > dark_top(files[0]) + 0.03
+
+
+def test_must_show_items_are_checked_by_the_renderer():
+    """Each promised visual must exist, be showing at its moment, and be big enough; otherwise lint says MISSING KEY VISUAL."""
+    spec = {"version": 1, "look": "daylight_studio", "layout": "full", "duration": 4, "captions": [],
+            "scenes": [{"id": "a", "beat": 1, "start": 0, "end": 4,
+                        "camera": {"position": [0, 1, 6], "target": [0, 0.6, 0], "fov": 40},
+                        "must_show": [{"what": "a big red ball", "ids": ["ball"], "at": 2},
+                                      {"what": "three glasses", "ids": ["glasses"]},
+                                      {"what": "a blue strip", "ids": ["strip"], "at": 1},
+                                      {"what": "a speck", "ids": ["speck"], "at": 2}],
+                        "objects": [{"type": "sphere", "id": "ball", "radius": 0.6, "position": [0, 0.6, 0], "material": {"color": "#cc2222"}},
+                                    {"type": "box", "id": "strip", "size": [0.3, 0.8, 0.05], "position": [1, 0.5, 0], "appear": {"at": 3}},
+                                    {"type": "sphere", "id": "speck", "radius": 0.01, "position": [-1, 0.5, 0]}]}]}
+    msgs = [m for m in Studio3DEngine.lint(spec) if "MISSING KEY VISUAL" in m]
+    assert not any('"a big red ball"' in m for m in msgs), msgs
+    assert any('"three glasses"' in m and 'no object has id "glasses"' in m for m in msgs), msgs
+    assert any('"a blue strip"' in m and "not showing" in m for m in msgs), msgs
+    assert any('"a speck"' in m and "too small" in m for m in msgs), msgs
+    assert not any(Scene3DDirector._is_soft(m) for m in msgs)

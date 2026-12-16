@@ -77,7 +77,7 @@ def judge_frames(items: list, layout_note: str) -> Dict[int, Dict[str, Any]]:
     Uses Gemini when it has a key; otherwise (or if Gemini fails) the signed-in Claude Code, looking at one contact sheet of all frames."""
     check_budget('judge_frames')   # refused when the reel's budget is used up
     cfg = load_json("qa.json")
-    header = "\n".join(f"- Frame {i + 1} = beat {it['beat']}. Narration: \"{it['narration']}\". Meant to show: \"{it.get('intent') or ''}\"" for i, it in enumerate(items))
+    header = "\n".join(f"- Frame {i + 1} = beat {it['beat']}. Narration: \"{it['narration']}\". Meant to show: \"{it.get('intent') or ''}\"" + (f" Must clearly show: {'; '.join(it['must_show'])}." if it.get('must_show') else "") for i, it in enumerate(items))
     if settings.GEMINI_API_KEY and cfg.get("vision_engine") != "claude_code":
         try:
             return _judge_with_gemini(items, layout_note, cfg)
@@ -99,7 +99,7 @@ def _judge_with_gemini(items: list, layout_note: str, cfg: dict) -> Dict[int, Di
     from PIL import Image
     genai.configure(api_key=settings.GEMINI_API_KEY)
     profile = load_json("llm_models.json")["gemini"][cfg["vision_profile"]]
-    header = "\n".join(f"- Frame {i + 1} = beat {it['beat']}. Narration: \"{it['narration']}\". Meant to show: \"{it.get('intent') or ''}\"" for i, it in enumerate(items))
+    header = "\n".join(f"- Frame {i + 1} = beat {it['beat']}. Narration: \"{it['narration']}\". Meant to show: \"{it.get('intent') or ''}\"" + (f" Must clearly show: {'; '.join(it['must_show'])}." if it.get('must_show') else "") for i, it in enumerate(items))
     prompt = cfg["batch_prompt"].replace("{count}", str(len(items))).replace("{frames}", header).replace("{layout_note}", layout_note or "")
     parts: list = [prompt]
     for i, it in enumerate(items):
