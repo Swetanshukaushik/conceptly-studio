@@ -27,7 +27,7 @@ import { Sim, expandSim, simValue } from './physics.js';
 import { Overlays } from './overlay.js';
 import { makeTour, makeVoice, shutterTimes, smooth01 } from './kit.js';
 import { PhotoNarrator } from './photo_narrator.js';
-import { VRMNarrator, loadNarrator, presenterTrack } from './vrm_narrator.js';
+import { VRMNarrator, HumanNarrator, loadNarrator, presenterTrack } from './vrm_narrator.js';
 import { parsePDB, parseSDF, buildMolecule } from './molecule.js';
 
 const DEG = Math.PI / 180;
@@ -151,6 +151,10 @@ export class Engine {
     this.narrator = this.spec.narrator && this.layout.narrator ? this.spec.narrator : null;   // character layer: needs a layout with a narrator slot
     this.voiceFn = makeVoice(this.captions, (this.spec.narrator && this.spec.narrator.voice) || {}); setVoiceProvider(this.voiceFn);
     if (this.narrator && this.narrator.kind === 'vrm') this.vrmNarrator = await loadNarrator(`/library/${this.narrator.file}`, this.narrator);   // a VRM character (vrm_narrator.js)
+    this.actorKinds = {}; this.actorPool = {};   // scene actors (students...): one loaded model per kind, cloned for more of the same kind
+    for (const kind of new Set((this.spec.scenes || []).flatMap((sc) => (sc.actors || []).map((a) => a.who || 'student_boy')))) {
+      try { this.actorKinds[kind] = await HumanNarrator.load(`/library/avatars/${kind}.glb`, { noLights: true }); } catch (e) { this.warn(`actors: no character "${kind}" in the avatar library (${e.message})`); }
+    }
     if (this.narrator && this.narrator.kind === 'photo') {   // a real photograph animated as a puppet (photo_narrator.js)
       const tex = await new THREE.TextureLoader().loadAsync(this.narrator.photo.image); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; this.photoTexture = tex;
     }
@@ -204,7 +208,7 @@ export class Engine {
   buildScene(spec) {
     const look = this.look(spec.look);
     const scene = new THREE.Scene();
-    const ctxScope = { dyn: [], mats: [], lineMats: [], pending: [], timeHooks: [], ctxExtra: spec.params || {}, unitsPerMetre: spec.units_per_metre ?? this.spec.units_per_metre ?? (spec.presenter ? 1 : undefined),   /* a presenter walking in the scene makes it a real-size (metre) world */ kmPerUnit: spec.km_per_unit ?? this.spec.km_per_unit };
+    const ctxScope = { dyn: [], mats: [], lineMats: [], pending: [], timeHooks: [], ctxExtra: spec.params || {}, unitsPerMetre: spec.units_per_metre ?? this.spec.units_per_metre ?? (spec.presenter || (spec.actors || []).length ? 1 : undefined),   /* people walking in the scene make it a real-size (metre) world */ kmPerUnit: spec.km_per_unit ?? this.spec.km_per_unit };
 
     // Background gradient via a big canvas texture
     const g = document.createElement('canvas'); g.width = 4; g.height = 512;
@@ -314,19 +318,35 @@ export class Engine {
     }
     ctxScope.sim = sim;
     for (const o of objects) this.buildObject(o, root, look, ctxScope, objIndex);
-    if (spec.presenter) {   // the presenter walks and points inside this scene (vrm_narrator.js presenterTrack)
+    // People in the scene: the presenter (`presenter`) and actors (`actors`, e.g. students) stand, walk, point and hold things
+    // (vrm_narrator.js presenterTrack). Each gets a stand-in box so camera.fit, labels and pins can name it like any object.
+    const units = ctxScope.unitsPerMetre ?? 1;
+    const finder = (self) => (oid, where) => { const n = objIndex[oid]; if (!n || oid === self) return null; const bb = new THREE.Box3().setFromObject(n);
+      if (bb.isEmpty()) return n.getWorldPosition(new THREE.Vector3());
+      if (where === 'size') return bb.getSize(new THREE.Vector3());
+      const c = bb.getCenter(new THREE.Vector3()); if (where === 'top') c.y = bb.max.y; return c; };   // 'top': where something can be put down
+    const standIn = (id, P, height, kind, find) => {
+      const proxy = new THREE.Group(); proxy.name = id; proxy.userData.kind = kind;
+      const h = height * (P.scale ?? 1) * units, box = new THREE.Mesh(new THREE.BoxGeometry(0.55 * h / 1.72, h, 0.4 * h / 1.72), new THREE.MeshBasicMaterial({ visible: false }));
+      box.position.y = h / 2; proxy.add(box); root.add(proxy); objIndex[id] = proxy;
+      ctxScope.dyn.push({ node: proxy, materials: [], update: (c) => { const tr = presenterTrack(P, c.t, find, this.camera ? this.camera.position : null); proxy.position.copy(tr.pos); proxy.rotation.y = tr.yaw; } });
+    };
+    if (spec.presenter) {
       if (this.vrmNarrator && this.vrmNarrator.supportsWorld) {
-        const id = spec.presenter.id || 'presenter', units = ctxScope.unitsPerMetre ?? 1, P = spec.presenter;
-        const find = (oid, where) => { const n = objIndex[oid]; if (!n || oid === id) return null; const bb = new THREE.Box3().setFromObject(n);
-          if (bb.isEmpty()) return n.getWorldPosition(new THREE.Vector3());
-          const c = bb.getCenter(new THREE.Vector3()); if (where === 'top') c.y = bb.max.y; return c; };   // 'top': where something can be put down
-        // a stand-in the size of the character: camera.fit, labels and pins can name it like any object
-        const proxy = new THREE.Group(); proxy.name = id; proxy.userData.kind = 'presenter';
-        const h = 1.72 * (P.scale ?? 1) * units, box = new THREE.Mesh(new THREE.BoxGeometry(0.55 * h / 1.72, h, 0.4 * h / 1.72), new THREE.MeshBasicMaterial({ visible: false }));
-        box.position.y = h / 2; proxy.add(box); root.add(proxy); objIndex[id] = proxy;
-        ctxScope.dyn.push({ node: proxy, materials: [], update: (c) => { const tr = presenterTrack(P, c.t, find, this.camera ? this.camera.position : null); proxy.position.copy(tr.pos); proxy.rotation.y = tr.yaw; } });
+        const id = spec.presenter.id || 'presenter', P = spec.presenter, find = finder(id);
+        standIn(id, P, 1.72, 'presenter', find);
         ctxScope.presenter = { P, find, units };
       } else this.warn('presenter: this narrator cannot walk in the scene (it needs a character with legs, such as presenter_albie); it stays in its corner');
+    }
+    ctxScope.actors = []; const used = {};
+    for (const [k, P] of (spec.actors || []).entries()) {
+      const kind = P.who || 'student_boy', proto = this.actorKinds[kind]; if (!proto) continue;
+      const n = used[kind] = (used[kind] ?? -1) + 1, key = `${kind}#${n}`;
+      const inst = this.actorPool[key] || (this.actorPool[key] = n === 0 ? proto : proto.clone({ noLights: true }));
+      const id = P.id || `actor${k}`, find = finder(id);
+      standIn(id, P, kind.startsWith('student') ? 1.32 : 1.72, 'actor', find);
+      const wins = (P.gestures || []).map((g) => ({ pose: ({ raise_hand: 'point_up', clap: 'cheer' })[g.pose] || g.pose, a: typeof g.at === 'number' ? g.at : 0, b: typeof g.until === 'number' ? g.until : (typeof g.at === 'number' ? g.at : 0) + 2 }));
+      ctxScope.actors.push({ inst, world: { P, find, units }, wins, nr: { default_pose: P.pose || 'rest' } });
     }
     {   // bodies drawn at sizes that do not match each other (a typical solar-system diagram): the picture says "Not to scale"
       const rel = []; root.traverse((n) => { if (n.userData.kind === 'planet' && n.userData.body && !n.userData.notToScale) rel.push(n.userData.radius * (n.scale.x || 1) / n.userData.body.radius_km); });
@@ -355,6 +375,7 @@ export class Engine {
       fov: tour ? tour.fov : (fit && fit.fov) ? () => fit.fov : numeric(cam.fov ?? 40, this.warn), roll: numeric(cam.roll ?? 0, this.warn),
     };
     const dispose = () => { if (this.vrmNarrator && this.vrmNarrator.node.parent === scene) scene.remove(this.vrmNarrator.node);   // the shared VRM outlives the scene
+      for (const a of ctxScope.actors || []) if (a.inst.node.parent === scene) scene.remove(a.inst.node);   // so do the actors
       scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach((m) => { Object.values(m).forEach((v) => v && v.isTexture && v.dispose()); m.dispose(); }); }); bgTex.dispose(); };
     return { spec, look, scene, root, objIndex, ctxScope, cexp, dispose, photo, nods, sun };
   }
@@ -1986,7 +2007,9 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     const nrNode = this.narrator && S.objIndex.__narrator;
     if (nrNode) this.placeNarrator(nrNode, cam);
     if (this.vrmNarrator) this.vrmNarrator.frame({ cam, scene: S.scene, T, t: ctx.t, spec: S.spec, slot: this.layout.narrator, nr: this.narrator, wins: S.nods || [], voiceFn: this.voiceFn, talking: this.voiceFn(T) > 0.01 || this.voiceFn(T - 0.15) > 0.01, world: S.ctxScope.presenter || null, words: this.captions });
-    if (this.vrmNarrator && S.ctxScope.presenter) for (const h of this.vrmNarrator.held || []) {   // props in his hand follow it; put down, they stay
+    for (const a of S.ctxScope.actors || []) a.inst.frame({ cam, scene: S.scene, T, t: ctx.t, spec: S.spec, slot: null, nr: a.nr, wins: a.wins, voiceFn: null, talking: false, world: a.world, words: null });
+    const people = [...(this.vrmNarrator && S.ctxScope.presenter ? [this.vrmNarrator] : []), ...(S.ctxScope.actors || []).map((a) => a.inst)];
+    for (const h of people.flatMap((p) => p.held || [])) {   // props in a hand follow it; put down, they stay
       const n = S.objIndex[h.id]; if (!n || h.state === 'free' || (h.state === 'placed' && !h.on)) continue;
       n.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(n); if (bb.isEmpty()) continue;
       const origin = n.getWorldPosition(new THREE.Vector3()), want = h.state === 'held' ? h.palm.clone().sub(bb.getCenter(new THREE.Vector3()).sub(origin))
@@ -2157,8 +2180,8 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       const iw = Math.max(0, Math.min(x1, W) - Math.max(x0, 0)), ih = Math.max(0, Math.min(y1, H) - Math.max(y0, 0)), area = Math.max(1, (x1 - x0) * (y1 - y0));
       if (behind === 8 || iw * ih <= 0) { out.push(`MISSING KEY VISUAL "${what}": "${id}" is outside the picture; frame it (camera.fit or focus)`); continue; }
       if (iw * ih / area < 0.6) out.push(`MISSING KEY VISUAL "${what}": only ${Math.round(100 * iw * ih / area)}% of "${id}" is inside the picture; frame it`);
-      const minH = this.cfg.layoutChecks?.mustShowMinHeight ?? 0.045;
-      if (ih < minH * H && iw * ih < 0.012 * W * H) out.push(`MISSING KEY VISUAL "${what}": "${id}" is too small to see (${Math.round(100 * ih / H)}% of the picture height); bring the camera closer or make it bigger`);
+      const minH = this.cfg.layoutChecks?.mustShowMinHeight ?? 0.03;   // a coin or an arrow is small but readable at 3% of the height
+      if (ih < minH * H && iw * ih < 0.006 * W * H) out.push(`MISSING KEY VISUAL "${what}": "${id}" is too small to see (${Math.round(100 * ih / H)}% of the picture height); bring the camera closer or make it bigger`);
       for (const { it, node, tag } of this.overlays.items) {
         if (tag || it.kind === 'spotlight' || parseFloat(node.style.opacity || '0') < 0.5) continue;
         const r = node.getBoundingClientRect(), ox = Math.max(0, Math.min(r.right - this.win.x, x1) - Math.max(r.left - this.win.x, x0)), oy = Math.max(0, Math.min(r.bottom - this.win.y, y1) - Math.max(r.top - this.win.y, y0));

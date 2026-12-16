@@ -5,6 +5,7 @@
 //   mouth  - visemes from Rhubarb Lip Sync cues (spec.narrator.visemes), else shaped from the word timings
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { VRMLoaderPlugin, VRMUtils } from '@pixiv/three-vrm';
 
 const DEG = Math.PI / 180;
@@ -200,7 +201,9 @@ export function presenterTrack(P, t, find, camPos) {
       let to;
       if (Array.isArray(m.walk_to)) to = V(m.walk_to[0], m.walk_to[1]);
       else { const o = find(m.walk_to); if (!o) continue; const away = pos.clone().sub(V(o.x, o.z)); away.y = 0; if (away.lengthSq() < 1e-6) away.set(1, 0, 0);
-        to = V(o.x, o.z).add(away.normalize().multiplyScalar(m.gap ?? 0.75)); }   // stop beside the object, on the side he comes from
+        away.normalize(); const sz = find(m.walk_to, 'size'), hx = sz ? sz.x / 2 : 0, hz = sz ? sz.z / 2 : 0;   // from the object's edge, not its centre
+        const edge = Math.min(Math.abs(away.x) > 1e-6 ? hx / Math.abs(away.x) : Infinity, Math.abs(away.z) > 1e-6 ? hz / Math.abs(away.z) : Infinity);
+        to = V(o.x, o.z).add(away.multiplyScalar((Number.isFinite(edge) ? edge : 0) + (m.gap ?? 0.35))); }   // stop beside it, on the side they come from
       const L = pos.distanceTo(to), dur = L / speed + 0.4;
       if (t < t0) break;
       if (t < t0 + dur) { const u = (t - t0) / dur, k = ease(u); const s = L * k; walk = { from: pos.clone(), to, u, dur, s: dist + s, dir: to.clone().sub(pos).normalize() }; pos = pos.clone().lerp(to, k); dist += s; free = t0 + dur; break; }
@@ -247,6 +250,8 @@ export function presenterTrack(P, t, find, camPos) {
 }
 
 export class HumanNarrator {
+  clone(nr = {}) { return new HumanNarrator(SkeletonUtils.clone(this.root), nr); }   // another actor of the same kind
+
   static async load(url, nr = {}) {
     const gltf = await new GLTFLoader().loadAsync(url);
     gltf.scene.traverse((n) => {
@@ -274,7 +279,7 @@ export class HumanNarrator {
     const L = nr.lights || {};
     this.key = new THREE.PointLight(L.key ?? '#fff1e0', L.keyI ?? 1.6, 0, 2); this.fill = new THREE.PointLight(L.fill ?? '#dfe8ff', L.fillI ?? 0.6, 0, 2);
     this.rim = new THREE.PointLight(L.rim ?? '#ffffff', L.rimI ?? 2.4, 0, 2);
-    for (const l of [this.key, this.fill, this.rim]) this.node.add(l);
+    if (!nr.noLights) for (const l of [this.key, this.fill, this.rim]) this.node.add(l);   // scene actors share the scene's light
     const byName = {}; root.traverse((n) => { if (n.isBone) byName[n.name] = n; });
     this.b = {}; for (const [k, v] of Object.entries(MAP)) this.b[k] = byName[v];
     this.rest = new Map(); for (const n of Object.values(this.b)) if (n) this.rest.set(n, n.quaternion.clone());

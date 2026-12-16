@@ -879,3 +879,22 @@ def test_must_show_items_are_checked_by_the_renderer():
     assert any('"a blue strip"' in m and "not showing" in m for m in msgs), msgs
     assert any('"a speck"' in m and "too small" in m for m in msgs), msgs
     assert not any(Scene3DDirector._is_soft(m) for m in msgs)
+
+
+def test_actors_are_children_who_walk_and_gesture_in_the_scene(tmp_path):
+    """`actors` put cartoon students into the scene: a student walks from one side to the other."""
+    if not os.path.exists(os.path.join(STUDIO_DIR, "library", "avatars", "student_girl.glb")):
+        pytest.skip("the students are not built here (scripts/build_professor.py)")
+    from PIL import Image
+    spec = {"version": 1, "look": "daylight_studio", "layout": "full", "duration": 6, "captions": [],
+            "scenes": [{"id": "a", "start": 0, "end": 6, "camera": {"position": [0, 1.0, 7], "target": [0, 0.7, 0], "fov": 40},
+                        "actors": [{"id": "meera", "who": "student_girl", "at": [0.8, 0], "moves": [{"at": 0.5, "walk_to": [-0.8, 0]}],
+                                    "gestures": [{"pose": "raise_hand", "at": 4.5, "until": 6}]}], "objects": []}]}
+    files = Studio3DEngine.render_stills(spec, [0.2, 5.5], str(tmp_path))
+
+    def dark_x(f):   # mean x of the navy skirt and black shoes, as a share of the width
+        im = Image.open(f).convert("L"); w, h = im.size; px = im.load()
+        xs = [x for y in range(int(h * 0.3), int(h * 0.9), 4) for x in range(0, w, 4) if px[x, y] < 70]
+        assert len(xs) > 30, f
+        return sum(xs) / len(xs) / w
+    assert dark_x(files[0]) > 0.58 and dark_x(files[1]) < 0.42

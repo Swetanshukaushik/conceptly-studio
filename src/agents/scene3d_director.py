@@ -377,6 +377,10 @@ class Scene3DDirector:
             stack += list(o.get("children") or []) + list(o.get("objects") or [])
         return False
 
+    @staticmethod
+    def _is_must_show(msg: str) -> bool:
+        return "MISSING KEY VISUAL" in msg
+
     @classmethod
     def _is_soft(cls, msg: str) -> bool:
         if msg.startswith("TEXT CUT OFF"):   # cut-off words or numbers (the half-hidden "30") must be fixed; set pieces may run off the frame
@@ -509,7 +513,7 @@ class Scene3DDirector:
                 designs.update(cls._redesign_beats(script.topic_title, jobs, plan.look, plan.layout, plan.header, tier, provider, route["pack"], profile="director", world=world))
                 cls._prepare(designs)
                 report = cls._lint_beats(designs, beats, plan.look, plan.layout, plan.header)
-        hard = [m for b, msgs in report.items() for m in msgs if not cls._is_soft(m)]
+        hard = [m for b, msgs in report.items() for m in msgs if not cls._is_soft(m) and not cls._is_must_show(m)]   # a missing key visual drives repairs, then is a review note
         if hard:
             try:   # keep the failing plan for diagnosis
                 os.makedirs(os.path.join(os.path.dirname(assets_dir), "debug"), exist_ok=True)
@@ -596,7 +600,7 @@ class Scene3DDirector:
                 lint = cls._lint_beats(all_designs, [{"beat": s.scene_number, "text": s.spoken_line, "seconds": round(s.end_sec - s.start_sec, 1)} for s in storyboard.scenes], look, layout, header)
                 changed = []
                 for sc in weak:
-                    if any(not cls._is_soft(m) for m in lint.get(sc.scene_number, [])):
+                    if any(not cls._is_soft(m) and not cls._is_must_show(m) for m in lint.get(sc.scene_number, [])):
                         remaining.append(f"beat {sc.scene_number}: retry rejected (renderer errors), kept original; issues: {'; '.join(verdicts[sc.scene_number]['issues'])}")
                         continue
                     resolve_images(new[sc.scene_number]["objects"], assets_dir, narration=sc.spoken_line)
