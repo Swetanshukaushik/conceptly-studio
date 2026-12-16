@@ -1730,6 +1730,32 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
         const p = n.getWorldPosition(new THREE.Vector3()).add(shift); if (world) p.applyMatrix4(world); n.position.copy(p);
       }
     });
+    // Labels never sit on each other: a label that collides with one already placed slides the short way out (sideways when
+    // they barely touch, else above it, or below when above would leave the picture).
+    const labs = [];
+    S.root.traverse((n) => {
+      if (n.userData.kind !== 'label' || !n.visible || (n.userData.alpha ?? 1) < 0.3) return;
+      for (let q = n.parent; q && q !== S.root; q = q.parent) if (!q.visible) return;
+      n.updateMatrixWorld(true); box.setFromObject(n); if (box.isEmpty()) return; const r = ndc(); if (r) labs.push({ n, r });
+    });
+    labs.sort((a, b) => a.r.y0 - b.r.y0);   // from the bottom up: labels usually sit above what they name, so the stack grows upwards
+    const slide = (L, dx, dy) => {
+      const n = L.n, world = n.parent ? n.parent.matrixWorld.clone().invert() : null;
+      const p = n.getWorldPosition(new THREE.Vector3()).add(right.clone().multiplyScalar(dx * L.r.z * tanH)).add(up.clone().multiplyScalar(dy * L.r.z * tanV));
+      if (world) p.applyMatrix4(world); n.position.copy(p); n.updateMatrixWorld(true);
+      L.r = { ...L.r, x0: L.r.x0 + dx, x1: L.r.x1 + dx, y0: L.r.y0 + dy, y1: L.r.y1 + dy };
+    };
+    const placed = [], pad = 0.012;
+    for (const L of labs) {
+      for (let guard = 0; guard < 8; guard++) {
+        const P = placed.find((Q) => Math.min(L.r.x1, Q.r.x1) - Math.max(L.r.x0, Q.r.x0) > 0 && Math.min(L.r.y1, Q.r.y1) - Math.max(L.r.y0, Q.r.y0) > 0);
+        if (!P) break;
+        const ox = Math.min(L.r.x1, P.r.x1) - Math.max(L.r.x0, P.r.x0), oy = Math.min(L.r.y1, P.r.y1) - Math.max(L.r.y0, P.r.y0);
+        if (ox < 0.35 * (L.r.x1 - L.r.x0) && ox < oy) slide(L, (L.r.x0 + L.r.x1 < P.r.x0 + P.r.x1 ? -1 : 1) * (ox + pad), 0);
+        else { let dy = P.r.y1 - L.r.y0 + pad; if (L.r.y1 + dy > yTop) dy = -(L.r.y1 - P.r.y0 + pad); slide(L, 0, dy); }
+      }
+      placed.push(L);
+    }
   }
 
   placeNarrator(node, cam) {

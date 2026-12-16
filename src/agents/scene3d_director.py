@@ -457,6 +457,15 @@ class Scene3DDirector:
                 out.append(f"Unknown look '{p.look}'. Available: {', '.join(looks)}")
             if sorted(s.beat for s in p.scenes) != want:
                 out.append(f"scenes must cover beats {want} exactly once each; got {sorted(s.beat for s in p.scenes)}")
+            order = sorted(p.scenes, key=lambda s: s.beat)
+            whats = lambda s: sorted(str(m.get("what", "")).strip().lower() for m in (s.must_show or []) if isinstance(m, dict))
+            same = [b.beat for a, b in zip(order, order[1:]) if whats(a) and whats(a) == whats(b)]
+            if same:
+                out.append(f"continuity: beats {same} promise exactly the same visuals as the beat before them: every beat must show a new state of the heroes (a new cut, colour, count, position or reading)")
+            if len(order) >= 4:
+                kinds = lambda s: {str(o.model_extra.get("asset") or o.model_extra.get("prefab") or o.model_extra.get("move") or "") for o in s.objects} - {""}
+                if kinds(order[0]) and not (kinds(order[0]) & kinds(order[-1])):
+                    out.append(f"continuity: the last beat ({order[-1].beat}) keeps none of the opening's people or objects; bring the opening's heroes back for the payoff")
             bare = [s.beat for s in p.scenes if not s.must_show]
             if bare:
                 out.append(f"must_show is empty for beats {bare}: for every beat list the 1 to 4 things its narration promises the viewer will see, with the ids of the objects that show them, and build them")
@@ -469,7 +478,7 @@ class Scene3DDirector:
             repair = user + "\n\nYour previous plan had these problems. Return the corrected full plan.\n- " + "\n- ".join(problems) + "\n\nPrevious plan:\n" + plan.model_dump_json()
             plan = LLMFactory.generate_json(system_prompt=system, user_prompt=repair, response_model=ReelVisualPlan, tier=tier, provider=provider, profile="director")
             problems = structure(plan)
-            soft = [m for m in problems if m.startswith("This is a physics reel") or m.startswith("must_show is empty")]
+            soft = [m for m in problems if m.startswith("This is a physics reel") or m.startswith("must_show is empty") or m.startswith("continuity:")]
             problems = [m for m in problems if m not in soft]
             if problems:
                 raise Scene3DPlanError("3D scene plan failed validation:\n- " + "\n- ".join(problems))
