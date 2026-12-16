@@ -160,7 +160,19 @@ const RHUBARB_TO_OCULUS = { A: { viseme_PP: 1 }, B: { viseme_kk: 0.7, viseme_DD:
   F: { viseme_U: 0.95 }, G: { viseme_FF: 1 }, H: { viseme_nn: 0.8 }, X: { viseme_sil: 1 } };
 const MAP = { hips: 'pelvis', spine: 'spine_01', chest: 'spine_02', upperChest: 'spine_03', neck: 'neck_01', head: 'head',
   lu: 'upperarm_l', ll: 'lowerarm_l', lh: 'hand_l', ru: 'upperarm_r', rl: 'lowerarm_r', rh: 'hand_r',
-  lt: 'thigh_l', lc: 'calf_l', lf: 'foot_l', rt: 'thigh_r', rc: 'calf_r', rf: 'foot_r' };
+  lt: 'thigh_l', lc: 'calf_l', lf: 'foot_l', rt: 'thigh_r', rc: 'calf_r', rf: 'foot_r', el: 'eye_l', er: 'eye_r' };
+
+// Stress in the narration: a soft bump just after each content word starts (longer words weigh more), for nods, brows and hand beats.
+function accent(words, T) {
+  let a = 0;
+  for (const w of words || []) {
+    if (w.t0 > T + 0.4) break;
+    if (w.t0 < T - 0.6) continue;
+    const n = String(w.w || '').replace(/[^\p{L}\p{N}]/gu, '').length; if (n < 4) continue;
+    a += Math.min(1, n / 7) * Math.exp(-(((T - w.t0 - 0.08) / 0.14) ** 2));
+  }
+  return Math.min(1, a);
+}
 
 // ---------------------------------------------------------------------------------------------------------------
 // A presenter inside the scene (scene key `presenter`), as a pure function of the scene time t:
@@ -276,6 +288,7 @@ export class HumanNarrator {
     this.supportsWorld = !!(this.b.lt && this.b.rt);   // legs to walk on
     this.axis = {};   // each arm bone's direction towards its child, in its own rest space
     for (const [k, c] of [['lu', 'll'], ['ll', 'lh'], ['ru', 'rl'], ['rl', 'rh']]) this.axis[k] = this.b[c].position.clone().normalize();
+    for (const k of ['el', 'er']) if (this.b[k]) this.axis[k] = new THREE.Vector3(0, 0, 1).applyQuaternion(this.b[k].getWorldQuaternion(new THREE.Quaternion()).invert());   // eyes look along +z at rest
   }
 
   morph(name, v) { for (const m of this.face) { const i = m.morphTargetDictionary[name]; if (i !== undefined) m.morphTargetInfluences[i] = v; } }
@@ -297,7 +310,18 @@ export class HumanNarrator {
     n.quaternion.premultiply(local); n.updateMatrixWorld(true);
   }
 
-  frame({ cam, scene, T, t, slot, nr, wins, voiceFn, talking, world }) {
+  gaze(target, T) {   // both eyes on the target, with small quick darts every second or so, within what eyes can turn
+    if (!this.b.el || !target) return;
+    const inv = this.node.quaternion.clone().invert(), k = Math.floor(T * 1.15 + 0.3 * Math.sin(T * 0.7)), dart = [(hash(k) - 0.5) * 0.07, (hash(k + 41) - 0.5) * 0.05];
+    for (const e of ['el', 'er']) {
+      const p = this.b[e].getWorldPosition(new THREE.Vector3()), d = target.clone().sub(p).applyQuaternion(inv).normalize();
+      let yaw = Math.atan2(d.x, d.z) + dart[0], pit = Math.asin(Math.max(-1, Math.min(1, d.y))) + dart[1];
+      yaw = Math.max(-1.0, Math.min(1.0, yaw)); pit = Math.max(-0.5, Math.min(0.5, pit));
+      this.aim(e, [Math.sin(yaw) * Math.cos(pit), Math.sin(pit), Math.cos(yaw) * Math.cos(pit)]);
+    }
+  }
+
+  frame({ cam, scene, T, t, slot, nr, wins, voiceFn, talking, world, words }) {
     if (this.node.parent !== scene) scene.add(this.node);
     const W = world && this.supportsWorld ? presenterTrack(world.P, t, world.find, cam.position) : null, wsc = W ? (world.P.scale ?? 1) * (world.units ?? 1) : 1;
     if (W) {   // in the scene: stand where the track says, at real size
@@ -308,6 +332,7 @@ export class HumanNarrator {
     const busy = W ? Math.max(W.walkW, W.point ? W.point.w : 0) : 0;   // walking or pointing: no other gesture
     const base = nr.default_pose || 'speak', open = wins.slice().sort((x, y) => x.a - y.a)
       .map((w) => [w, ease((t - w.a + 0.45) / 0.45) * (1 - ease((t - w.b) / 0.45)) * (1 - busy)]).filter(([w, k]) => k > 0 && AIM[w.pose]);
+    const acc = talking ? accent(words, T) : 0;
     const amp = voiceFn ? voiceFn(T) : 0, beat = talking ? amp : 0, breath = Math.sin(T * 2 * Math.PI / 4.2);
     const sway = Math.sin(T * 0.53) * 0.6 + Math.sin(T * 0.91 + 1.3) * 0.4;
     const mix = (pose) => { const P = AIM[pose] || AIM.speak, mir = (v) => [-v[0], v[1], v[2]]; return { l: P.l, r: P.r || P.l.map(mir) }; };
@@ -358,11 +383,13 @@ export class HumanNarrator {
       }
     }
     // trunk and head first (the arms hang from them), then the arms
-    this.turn('spine', [breath * 0.6 + turns.spine[0], sway * 1.2 + turns.spine[1], sway * 0.5 + turns.spine[2]]);
+    const ws = Math.sin(T * 2 * Math.PI / 7.3 + 0.8) * (W ? 1 - Math.max(W.walkW, W.sit ? W.sit.w : 0) : 1);   // weight from hip to hip
+    if (!W || (!W.walkW && !W.sit)) this.turn('hips', [0, 0, 1.3 * ws]);
+    this.turn('spine', [breath * 0.6 + turns.spine[0] + acc * 1.2, sway * 1.2 + turns.spine[1], sway * 0.5 + turns.spine[2] - 2.0 * ws]);
     this.turn('chest', [breath * 1.0, 0, 0]);
     this.turn('neck', [Math.sin(T * 1.7) * 1.0 + beat * 2 + look[0] * 0.4, Math.sin(T * 0.77) * 2.2 + look[1] * 0.4, 0]);
-    this.turn('head', [Math.sin(T * 1.13 + 0.4) * 1.5 + beat * 2 + turns.head[0] + look[0] * 0.6, Math.sin(T * 0.61 + 2) * 3 + turns.head[1] + look[1] * 0.6, Math.sin(T * 0.47) * 1.4 + turns.head[2]]);
-    const gest = (v, s) => [v[0] + s * beat * 0.12 * Math.sin(T * 5.3 + s), v[1] + beat * 0.1 * Math.sin(T * 4.1 + s), v[2]];
+    this.turn('head', [Math.sin(T * 1.13 + 0.4) * 1.5 + beat * 2 + acc * 4.5 + turns.head[0] + look[0] * 0.6, Math.sin(T * 0.61 + 2) * 3 + turns.head[1] + look[1] * 0.6, Math.sin(T * 0.47) * 1.4 + turns.head[2]]);
+    const free = 1 - busy, gest = (v, s) => [v[0] + s * beat * 0.1 * Math.sin(T * 5.3 + s), v[1] + beat * 0.06 * Math.sin(T * 4.1 + s) + acc * free * (s < 0 ? 0.32 : 0.14), v[2] + acc * free * 0.12];   // hand beats on stressed words
     this.aim('lu', arms.l[0]); this.aim('ll', gest(arms.l[1], 1));
     this.aim('ru', arms.r[0]); this.aim('rl', [arms.r[1][0] + waving * 0.35 * Math.sin(T * 9), ...gest(arms.r[1], -1).slice(1)]);
     // face
@@ -379,7 +406,7 @@ export class HumanNarrator {
     const bl = VRMNarrator.blink(T); this.morph('eyeBlinkLeft', bl); this.morph('eyeBlinkRight', bl);
     const cheering = open.some(([w]) => w.pose === 'cheer'), smile = cheering ? 0.7 : talking ? 0.28 : 0.15;
     this.morph('mouthSmileLeft', smile); this.morph('mouthSmileRight', smile);
-    this.morph('browInnerUp', 0.15 + beat * 0.35); this.morph('browOuterUpLeft', beat * 0.2); this.morph('browOuterUpRight', beat * 0.2);
+    this.morph('browInnerUp', 0.12 + beat * 0.2 + acc * 0.55); this.morph('browOuterUpLeft', beat * 0.1 + acc * 0.35); this.morph('browOuterUpRight', beat * 0.1 + acc * 0.35);
     if (W) {
       for (const l of [this.key, this.fill, this.rim]) { l.distance = 2.2 * this.bust * wsc; l.intensity = l.userData.base * wsc * wsc; }
       this.held = W.holds.map((h) => {   // where each prop goes this frame: in the palm, or where it was put down
@@ -387,6 +414,7 @@ export class HumanNarrator {
         palm.add(palm.clone().sub(fa.getWorldPosition(new THREE.Vector3())).normalize().multiplyScalar(0.085 * wsc));
         return { id: h.id, state: h.state, palm, on: h.on };
       });
+      this.gaze(W.look || cam.position, T);
       return;
     }
     this.held = [];
@@ -398,6 +426,7 @@ export class HumanNarrator {
     this.node.quaternion.copy(cam.quaternion).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, (nr.yaw_degrees ?? -14) * DEG * -sign, 0)));
     this.node.scale.setScalar(sc);
     for (const l of [this.key, this.fill, this.rim]) { l.distance = 2.2 * this.bust * sc; l.intensity = l.userData.base * sc * sc; }   // world-unit falloff
+    this.node.updateMatrixWorld(true); this.gaze(cam.position, T);
   }
 }
 

@@ -1958,7 +1958,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     if (S.photo) { this.placePhoto(S.photo, cam); S.photo.update(T, t, this.voiceFn, S.nods); }
     const nrNode = this.narrator && S.objIndex.__narrator;
     if (nrNode) this.placeNarrator(nrNode, cam);
-    if (this.vrmNarrator) this.vrmNarrator.frame({ cam, scene: S.scene, T, t: ctx.t, spec: S.spec, slot: this.layout.narrator, nr: this.narrator, wins: S.nods || [], voiceFn: this.voiceFn, talking: this.voiceFn(T) > 0.01 || this.voiceFn(T - 0.15) > 0.01, world: S.ctxScope.presenter || null });
+    if (this.vrmNarrator) this.vrmNarrator.frame({ cam, scene: S.scene, T, t: ctx.t, spec: S.spec, slot: this.layout.narrator, nr: this.narrator, wins: S.nods || [], voiceFn: this.voiceFn, talking: this.voiceFn(T) > 0.01 || this.voiceFn(T - 0.15) > 0.01, world: S.ctxScope.presenter || null, words: this.captions });
     if (this.vrmNarrator && S.ctxScope.presenter) for (const h of this.vrmNarrator.held || []) {   // props in his hand follow it; put down, they stay
       const n = S.objIndex[h.id]; if (!n || h.state === 'free' || (h.state === 'placed' && !h.on)) continue;
       n.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(n); if (bb.isEmpty()) continue;

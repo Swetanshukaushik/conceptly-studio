@@ -629,6 +629,11 @@ for name, parent, tail in CHAIN:
         b.use_connect = (b.head - eb[parent].tail).length < 1e-4
 for b in eb:   # roll: keep every bone's local z facing forward
     b.align_roll(Vector((0, -1, 0)))
+for sfx, ec in (("l", eye_c[0]), ("r", eye_c[1])):   # eye bones: the eyes can look around
+    b = eb.new(f"eye_{sfx}")
+    b.head, b.tail = ec * s, (ec + Vector((0, -0.03, 0))) * s
+    b.parent = eb["head"]
+    b.align_roll(Vector((0, 0, 1)))
 bpy.ops.object.mode_set(mode="OBJECT")
 
 # body: automatic (bone heat) weights; everything else copies them or rides on the head
@@ -655,7 +660,7 @@ for o in list(bpy.context.scene.objects):
     if o.modifiers and not o.data.shape_keys:
         bpy.ops.object.convert(target="MESH")
     if o.name in HEADS:
-        g = o.vertex_groups.new(name="head")
+        g = o.vertex_groups.new(name="eye_l" if ".eye.L" in o.name else "eye_r" if ".eye.R" in o.name else "head")
         g.add(range(len(o.data.vertices)), 1.0, "REPLACE")
     else:   # clothes: average the weights of the nearest body points
         vg = {}
