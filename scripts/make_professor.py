@@ -1,4 +1,4 @@
-"""Build "Professor Albie", our one stylised presenter, in Blender.
+"""Build our cast in Blender: "Professor Albie", the presenter, and the classroom's students (student_boy, student_girl).
 
 Starts from Blender Studio's CC0 Human Base Meshes (stylised male body and
 eyes) and shapes an original, friendly, Einstein-inspired professor: a larger
@@ -7,7 +7,7 @@ brows, a white shirt under a knitted cardigan, trousers and shoes.
 
 Run (Blender 4.2+):
   BLENDER_USER_RESOURCES=tools/blender/user tools/blender/Blender.app/Contents/MacOS/Blender \
-    -b --python scripts/make_professor.py -- <bundle.blend> <out_dir> [--turnaround]
+    -b --python scripts/make_professor.py -- <bundle.blend> <out_dir> [professor|student_boy|student_girl] [--turnaround]
 """
 import math
 import os
@@ -16,7 +16,7 @@ import sys
 
 import bmesh
 import bpy
-from mathutils import Matrix, Vector, kdtree
+from mathutils import Matrix, Quaternion, Vector, kdtree
 from mathutils.bvhtree import BVHTree
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
@@ -25,11 +25,22 @@ TURN = "--turnaround" in argv
 os.makedirs(OUT, exist_ok=True)
 rng = random.Random(7)
 
-BODY = "GEO-body_male_stylized"
-HEX = {  # sRGB
-    "skin": "E8B096", "fluff": "E6E5E1", "brow": "B4AFA8", "tash": "C4C0B8", "shirt": "F4F4F0",
-    "cardigan": "8A857D", "trousers": "57504A", "shoes": "3A2416", "sclera": "FAFAF7", "iris": "6B4423", "pupil": "080808", "mouth": "3A1414", "teeth": "F2EEE4",
+# One build script, a small cast: the presenter and the classroom's students. Same skeleton, face shapes and rules for all.
+COMMON = {"sclera": "FAFAF7", "iris": "4A2E16", "pupil": "080808", "mouth": "3A1414", "teeth": "F2EEE4", "socks": "F4F4F0", "tie": "E0483D"}
+UNIFORM = {"skin": "C68E6A", "fluff": "1F1A17", "brow": "2B221D", "tash": "2B221D", "shirt": "F4F4F0", "cardigan": "26375E", "trousers": "26375E", "shoes": "151515"}
+PRESETS = {
+    "professor": {"body": "GEO-body_male_stylized", "out": "professor_albie", "height": 1.72, "head": 1.42, "leg_k": 0.86, "elder": True, "belly": 0.045,
+                  "stoop": 1.0, "hair": "einstein", "brows": "bushy", "moustache": True, "outfit": "cardigan",
+                  "hex": {"skin": "E8B096", "fluff": "E6E5E1", "brow": "B4AFA8", "tash": "C4C0B8", "shirt": "F4F4F0", "cardigan": "8A857D", "trousers": "57504A", "shoes": "3A2416", "iris": "6B4423"}},
+    "student_boy": {"body": "GEO-body_male_stylized", "out": "student_boy", "height": 1.34, "head": 1.6, "leg_k": 0.9, "elder": False, "belly": 0.0,
+                    "stoop": 0.0, "hair": "short", "brows": "thin", "moustache": False, "outfit": "shorts", "hex": dict(UNIFORM)},
+    "student_girl": {"body": "GEO-body_female_stylized", "out": "student_girl", "height": 1.3, "head": 1.6, "leg_k": 0.9, "elder": False, "belly": 0.0,
+                     "stoop": 0.0, "hair": "ponytail", "brows": "thin", "moustache": False, "outfit": "skirt", "hex": {**UNIFORM, "skin": "C98F6C"}},
 }
+CHAR = next((a for a in argv[2:] if not a.startswith("--")), "professor")
+P = PRESETS[CHAR]
+BODY = P["body"]
+HEX = {**COMMON, **P["hex"]}  # sRGB
 
 
 def lin(h):
@@ -77,6 +88,10 @@ for o in [body] + eyes:
     o.data = o.data.copy()
     o.data.transform(o.matrix_world)
     o.matrix_world = Matrix()
+_ztop = max(v.co.z for v in body.data.vertices)
+if abs(_ztop - 1.7942) > 0.01:   # another body (the female one shares the topology): scale it to the male's height, so every landmark below fits
+    for o in [body] + eyes:
+        o.data.transform(Matrix.Scale(1.7942 / _ztop, 4))
 
 V = body.data.vertices
 rest = [v.co.copy() for v in V]  # masks are defined on the untouched mesh
@@ -90,8 +105,8 @@ print("eye", eye_c, "r", round(eye_r, 3), "nose", nose)
 
 # ---------------------------------------------------------------- shaping
 HEAD_PIV = Vector((0, -0.01, 1.47))
-HEAD_S = 1.42
-HIP, LEG_K = 0.95, 0.86  # shorter legs
+HEAD_S = P["head"]
+HIP, LEG_K = 0.95, P["leg_k"]  # shorter legs
 
 
 def head_xform(c, w):
@@ -136,17 +151,17 @@ def elder(c):
 
 
 def shape(c):
-    p = elder(c)
+    p = elder(c) if P["elder"] else c.copy()
     # soft belly
-    if p.y < 0.02:
+    if p.y < 0.02 and P["belly"]:
         g = math.exp(-(((p.z - 1.0) / 0.13) ** 2 + (p.x / 0.17) ** 2))
-        p.y -= 0.045 * g
+        p.y -= P["belly"] * g
     # slightly rounder shoulders, a gentle stoop: rounded upper back, head forward
     g = math.exp(-(((p.z - 1.43) / 0.05) ** 2)) * smooth(0.08, 0.16, abs(p.x))
     p.z -= 0.015 * g
     if p.y > 0:
-        p.y += 0.016 * math.exp(-(((p.z - 1.33) / 0.07) ** 2 + (p.x / 0.14) ** 2))
-    p.y -= 0.022 * smooth(1.36, 1.5, c.z)
+        p.y += 0.016 * P["stoop"] * math.exp(-(((p.z - 1.33) / 0.07) ** 2 + (p.x / 0.14) ** 2))
+    p.y -= 0.022 * P["stoop"] * smooth(1.36, 1.5, c.z)
     p = head_xform(p, smooth(1.45, 1.53, c.z))
     p.z = p.z * LEG_K if p.z < HIP else p.z - HIP * (1 - LEG_K)
     return p
@@ -255,7 +270,26 @@ for co, n in rng.sample(scalp, min(140, len(scalp))):  # wild tufts: out at the 
     d = (n + lift + Vector((rng.uniform(-.35, .35), rng.uniform(-.3, .3), rng.uniform(-.2, .2)))).normalized()
     sc, q = along(d, rng.uniform(2.2, 3.2), 0.5)
     items.append((co + n * (0.035 if up else 0.06) + d * 0.025, rng.uniform(0.03, 0.04), sc, q))
-hair = blobs("hair", items, smooth_it=8)
+if P["hair"] != "einstein":   # a neat child's cut: a smooth cap close to the scalp, a fringe, optionally a ponytail
+    ez, ey = eye_c[0].z, eye_c[0].y
+    short = P["hair"] == "short"   # a boy's short cut stays above the ears; the girl's hair covers them
+    cap = [(co, n) for co, n in head_vs if co.z > ez + 0.12 * HEAD_S or (co.z > ez + 0.075 * HEAD_S and co.y > ey - 0.02)
+           or (co.y > ey + 0.07 and co.z > ez + (0.02 if short else -0.03 * HEAD_S)) or (co.y > 0.0 and co.z > ez - (0.06 if short else 0.1) * HEAD_S)]
+    hx = max(abs(co.x) for co, n in head_vs if abs(co.z - ez) < 0.04)   # the ears stick out furthest: hair must not wrap them
+    cap = [(co, n) for co, n in cap if not (abs(co.x) > 0.8 * hx and co.z < ez + 0.08 * HEAD_S)]
+    items = [(co + n * (0.002 if short else 0.006), 0.038 if short else 0.045, (1, 1, 0.7), Vector((0, 0, 1)).rotation_difference(n)) for co, n in cap]   # every scalp point: one smooth cap, no bald spots
+    for co, n in rng.sample([(co, n) for co, n in cap if co.y < ey + 0.03 and co.z > ez + 0.08 * HEAD_S], 10):   # fringe tufts
+        sc, q = along((n + Vector((rng.uniform(-.2, .2), -0.4, -0.5))).normalized(), 1.8, 0.6)
+        items.append((co + n * 0.015, 0.024, sc, q))
+    if P["hair"] == "ponytail":
+        back = max((co for co, n in cap if abs(co.x) < 0.02 and co.z > ez), key=lambda c: c.y)
+        for k in range(9):   # starts inside the cap so it stays one piece, then falls behind the neck
+            items.append((back + Vector((0, 0.012 + 0.03 * k - 0.0022 * k * k, 0.03 - 0.05 * k)), 0.075 - 0.004 * k, (0.9, 0.9, 1.3), Quaternion((1, 0, 0, 0))))
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.03, minor_radius=0.011, location=back + Vector((0, 0.05, -0.01)), rotation=(math.radians(60), 0, 0))
+        bow = bpy.context.object
+        bow.name = "hairtie"
+        bow.data.materials.append(mat("tie", 0.5))
+hair = blobs("hair", items, smooth_it=8 if P["hair"] == "einstein" else 12)
 
 # brows and moustache sit on the face surface
 _front = [v.co.copy() for v in V if v.co.y < -0.02 and v.co.z > 1.3]
@@ -274,6 +308,14 @@ def surf(x, z, lift):
 
 bro = []
 for s, c in zip((1, -1), eye_c):
+    if P["brows"] == "thin":   # a child's neat brows: a gentle arch
+        for i in range(9):
+            t = i / 8
+            x = c.x + s * (-0.25 + 1.15 * t) * eye_r * 1.25
+            z = c.z + eye_r * (1.0 + 0.22 * math.sin(t * math.pi))
+            sc, q = along(Vector((s, -0.2, 0.3 - 0.6 * t)).normalized(), 1.8, 0.7)
+            bro.append((surf(x, z, 0.004), 0.014, sc, q))
+        continue
     for i in range(11):
         t = i / 10
         x = c.x + s * (-0.3 + 1.3 * t) * eye_r * 1.3
@@ -295,8 +337,8 @@ for i in range(21):
     if i % 2 == 0:  # bristly lower edge
         sc, q = along(Vector((t * 0.6 + rng.uniform(-.2, .2), -0.3, -1)).normalized(), 2.2, 0.5)
         mo.append((surf(x, z - 0.012, 0.014), 0.016, sc, q))
-moust = blobs("moustache", mo, res=0.004, smooth_it=4)
-for m, mname in ((hair, "fluff"), (brows, "brow"), (moust, "tash")):
+moust = blobs("moustache", mo, res=0.004, smooth_it=4) if P["moustache"] else None
+for m, mname in [(m, n) for m, n in ((hair, "fluff"), (brows, "brow"), (moust, "tash")) if m]:
     m.data.materials.append(mat(mname, 0.85))
     bpy.ops.object.select_all(action="DESELECT")
     m.select_set(True)
@@ -347,12 +389,16 @@ def garment(name, keep, push, thick, rough, sheen=0.0, soften=0, remesh=0.0):
 SHOULDER = 1.40
 
 
+SH_X = 0.17 * max(abs(c.x) for c in rest) / 0.4396   # shoulder line and arm length follow the body (the male body: 0.17 and 0.72)
+ARM_L = max((c - Vector((math.copysign(SH_X, c.x), 0, SHOULDER))).length for c in rest if abs(c.x) >= SH_X and c.z >= 0.6)
+
+
 def arm_t(c):
     """0 at the shoulder, 1 at the fingertip (A-pose), None for the trunk."""
-    if abs(c.x) < 0.17 or c.z < 0.6:
+    if abs(c.x) < SH_X or c.z < 0.6:
         return None
-    sh = Vector((math.copysign(0.17, c.x), 0, SHOULDER))
-    return (c - sh).length / 0.72
+    sh = Vector((math.copysign(SH_X, c.x), 0, SHOULDER))
+    return (c - sh).length / ARM_L
 
 
 def in_hand(c):
@@ -375,9 +421,26 @@ def vneck(c):
     return c.y < -0.03 and c.z > 1.22 and abs(c.x) < (c.z - 1.22) * 0.45
 
 
-garment("shirt", lambda c: 0.96 < c.z < (1.452 if c.y < -0.03 else 1.475) and arm_t(c) is None, 0.004, 0.004, 0.5)
-garment("cardigan", lambda c: is_torso(c) and not vneck(c) and c.z < 1.46, 0.024, 0.007, 0.9, soften=12)
-garment("trousers", lambda c: 0.07 < c.z < 1.0 and arm_t(c) is None, lambda c: 0.034 + 0.026 * smooth(0.75, 0.2, c.z), 0.005, 0.8, soften=34)
+if P["outfit"] == "cardigan":
+    garment("shirt", lambda c: 0.96 < c.z < (1.452 if c.y < -0.03 else 1.475) and arm_t(c) is None, 0.004, 0.004, 0.5)
+    garment("cardigan", lambda c: is_torso(c) and not vneck(c) and c.z < 1.46, 0.024, 0.007, 0.9, soften=12)
+    garment("trousers", lambda c: 0.07 < c.z < 1.0 and arm_t(c) is None, lambda c: 0.034 + 0.026 * smooth(0.75, 0.2, c.z), 0.005, 0.8, soften=34)
+else:   # school uniform: white half-sleeve shirt, navy shorts or skirt, white socks, black shoes
+    garment("shirt", lambda c: 0.84 < c.z < (1.452 if c.y < -0.03 else 1.475) and (arm_t(c) is None or arm_t(c) < 0.32), 0.014, 0.005, 0.6, soften=14)
+    garment("socks", lambda c: 0.09 < c.z < 0.3, 0.006, 0.003, 0.8, soften=4)
+    if P["outfit"] == "shorts":
+        garment("trousers", lambda c: 0.52 < c.z < 0.97 and arm_t(c) is None, lambda c: 0.03 + 0.02 * smooth(0.8, 0.55, c.z), 0.005, 0.8, soften=24)
+    else:   # a pleated-looking skirt: a flared cone round the hips, ending at the knee
+        hip = [v.co for v, c in zip(V, rest) if 0.88 < c.z < 0.97 and arm_t(c) is None]
+        cx = sum((h for h in hip), Vector()) / len(hip); rx = max(abs(h.x - cx.x) for h in hip) + 0.02; ry = max(abs(h.y - cx.y) for h in hip) + 0.02
+        z1, z0 = max(h.z for h in hip) + 0.06, 0.56 * LEG_K
+        bpy.ops.mesh.primitive_cone_add(vertices=40, radius1=rx * 1.45, radius2=rx, depth=z1 - z0, end_fill_type="NOTHING", location=(cx.x, cx.y, (z0 + z1) / 2))
+        sk = bpy.context.object
+        sk.name = "trousers"
+        sk.scale.y = ry / rx
+        sk.data.materials.append(mat("trousers", 0.8))
+        sk.modifiers.new("thick", "SOLIDIFY").thickness = 0.008
+        bpy.ops.object.shade_smooth()
 garment("shoes", lambda c: c.z < 0.11, 0.02, 0.03, 0.35, soften=10, remesh=0.008)
 
 # buttons down the cardigan front
@@ -387,7 +450,7 @@ for v, c in zip(V, rest):
         k = round(c.z, 2)
         if k not in front or v.co.y < front[k].y:
             front[k] = v.co.copy()
-for zb in (1.0, 1.08, 1.16):
+for zb in ((1.0, 1.08, 1.16) if P["outfit"] == "cardigan" else ()):
     k = min(front, key=lambda z: abs(z - zb))
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.011, location=front[k] + Vector((0, -0.026, 0)), segments=16, ring_count=8)
     b = bpy.context.object
@@ -522,7 +585,7 @@ def inv_shape_pts(ob):
     return [HEAD_PIV + (v.co + up - HEAD_PIV) / HEAD_S for v in ob.data.vertices]
 
 
-for ob in (moust, brows):
+for ob in [o for o in (moust, brows) if o]:
     for mod in list(ob.modifiers):
         bpy.context.view_layer.objects.active = ob
         bpy.ops.object.modifier_apply(modifier=mod.name)
@@ -550,13 +613,13 @@ for poly in body.data.polygons:
 bpy.ops.mesh.primitive_cube_add(size=1, location=shape(MOUTH + Vector((0, 0.013, 0.006))))
 teeth = bpy.context.object
 teeth.name = "teeth"
-teeth.scale = (0.042 * HEAD_S, 0.012 * HEAD_S, 0.010 * HEAD_S)
+teeth.scale = (0.042 * 1.42, 0.012 * HEAD_S, 0.010 * HEAD_S)   # as wide as the professor's mouth: a child's bigger head has the same mouth
 bev = teeth.modifiers.new("round", "BEVEL")
 bev.width, bev.segments = 0.004, 3
 teeth.data.materials.append(mat("teeth", 0.35))
 
 # ---------------------------------------------------------------- final scale
-H = 1.72
+H = P["height"]
 s = H / max(top, max(v.co.z for v in hair.data.vertices))
 bpy.context.view_layer.update()  # object scales set above must reach matrix_world
 for o in bpy.context.scene.objects:
@@ -650,7 +713,7 @@ bkd.balance()
 groups = {g.index: g.name for g in body.vertex_groups}
 bw = [{groups[x.group]: x.weight for x in v.groups} for v in V]
 
-HEADS = ("hair", "brows", "moustache", "teeth") + tuple(o.name for o in bpy.context.scene.objects if ".eye." in o.name or o.name.endswith((".eye.L", ".eye.R")))
+HEADS = ("hair", "brows", "moustache", "teeth", "hairtie") + tuple(o.name for o in bpy.context.scene.objects if ".eye." in o.name or o.name.endswith((".eye.L", ".eye.R")))
 for o in list(bpy.context.scene.objects):
     if o.type != "MESH" or o is body:
         continue
@@ -680,9 +743,9 @@ for o in list(bpy.context.scene.objects):
     md = o.modifiers.new("rig", "ARMATURE")
     md.object = rig
 
-bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "professor.blend"))
+bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, P["out"] + ".blend"))
 bpy.ops.object.select_all(action="SELECT")
-bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, "professor_albie.glb"), export_format="GLB", use_selection=True,
+bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, P["out"] + ".glb"), export_format="GLB", use_selection=True,
                           export_apply=True, export_skins=True, export_morph=True, export_morph_normal=False,
                           export_animations=False, export_yup=True)
 

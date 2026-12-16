@@ -1,4 +1,4 @@
-"""Build Professor Albie (studio3d/library/avatars/professor_albie.glb) from source.
+"""Build the cast (studio3d/library/avatars/<name>.glb: professor_albie, student_boy, student_girl) from source.
 
 Downloads Blender Studio's Human Base Meshes bundle (CC0, checked by md5, kept in
 studio3d/library/_archives), then runs scripts/make_professor.py in Blender.
@@ -19,7 +19,7 @@ from fetch_assets import LIBRARY, fetch, md5  # noqa: E402
 BUNDLE = {"url": "https://mirror.freedif.org/blender/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip",
           "md5": "19e7538cdc176a2a02795f282a3cecf0",
           "member": "human-base-meshes-bundle-v1.4.1/human_base_meshes_bundle.blend"}
-OUT = os.path.join(LIBRARY, "avatars", "professor_albie.glb")
+CAST = {"professor": "professor_albie", "student_boy": "student_boy", "student_girl": "student_girl"}
 
 
 def blender():
@@ -29,7 +29,8 @@ def blender():
     return exe
 
 
-def main():
+def main(argv=None):
+    who = [a for a in (sys.argv[1:] if argv is None else argv)] or list(CAST)
     zpath = os.path.join(LIBRARY, "_archives", BUNDLE["md5"] + ".zip")
     os.makedirs(os.path.dirname(zpath), exist_ok=True)
     if not (os.path.exists(zpath) and md5(zpath) == BUNDLE["md5"]):
@@ -41,11 +42,13 @@ def main():
         prof = os.path.join(ROOT, "tools", "blender", "user")
         if os.path.isdir(prof):
             env.setdefault("BLENDER_USER_RESOURCES", prof)
-        subprocess.run([blender(), "-b", "--python", os.path.join(ROOT, "scripts", "make_professor.py"), "--",
-                        os.path.join(tmp, BUNDLE["member"]), tmp], check=True, env=env)
-        os.makedirs(os.path.dirname(OUT), exist_ok=True)
-        shutil.copy(os.path.join(tmp, "professor_albie.glb"), OUT)
-    print("built", OUT)
+        for c in who:
+            subprocess.run([blender(), "-b", "--python", os.path.join(ROOT, "scripts", "make_professor.py"), "--",
+                            os.path.join(tmp, BUNDLE["member"]), tmp, c], check=True, env=env)
+            out = os.path.join(LIBRARY, "avatars", CAST[c] + ".glb")
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            shutil.copy(os.path.join(tmp, CAST[c] + ".glb"), out)
+            print("built", out)
 
 
 if __name__ == "__main__":
