@@ -11,5 +11,6 @@
   "escalate_hard_repairs": true,
   "sheet_frame_px": 300,
   "vision_engine": "auto",
-  "hard_crop_below_pct": 75
+  "hard_crop_below_pct": 75,
+  "accuracy_prompt": "You are a subject expert checking a short educational video for CORRECTNESS, not looks. Below are {count} frames, one from each beat, each with its beat number, the narration spoken during it and what it is meant to show.\n{frames}\n{layout_note}\n\nScore EACH frame from 0 to 10 for accuracy only: (1) every number, count, fraction, unit and label on screen is correct and matches the narration (count the parts, objects and shaded pieces); (2) the science shown is right (the real colour change, a real reaction, correct anatomy and parts, correct direction of forces, current and flows, rays meeting where optics says, a sensible scale); (3) nothing on screen contradicts the narration or teaches a misconception; (4) the key thing the narration describes is actually shown (an idea that is only spoken and not shown scores 6 at most). A frame with no factual content to check (a title, a person) scores 8 if nothing is wrong. Be strict: one wrong number or label caps the frame at 4. Reply with JSON only: {\"beats\": [{\"beat\": integer, \"score\": integer, \"issues\": [\"the specific error, and what it should be\"]}, ...]} with exactly one entry per frame."
 }

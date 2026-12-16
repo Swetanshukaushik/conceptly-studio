@@ -2,15 +2,158 @@
   "note": "Fixed topics for scripts/eval_visual.py: one per family of picture the studio must draw (money and counting, fractions, geometry, a mechanism, a cycle, a body system, a chemical change, a place, history, an everyday-life science). Keep this list fixed so runs compare.",
   "duration_sec": 45,
   "topics": [
-    {"subject": "Mathematics", "topic": "Order Of Operations", "class": 7},
-    {"subject": "Mathematics", "topic": "Equivalent Fractions", "class": 6},
-    {"subject": "Mathematics", "topic": "Area of a Triangle", "class": 7},
-    {"subject": "Science", "topic": "Simple Machines: The Lever", "class": 6},
-    {"subject": "Science", "topic": "The Water Cycle", "class": 6},
-    {"subject": "Science", "topic": "How the Heart Pumps Blood", "class": 7},
-    {"subject": "Science", "topic": "Acids and Bases in the Kitchen", "class": 7},
-    {"subject": "Social Science", "topic": "Latitudes and Longitudes", "class": 6},
-    {"subject": "Social Science", "topic": "The Harappan Cities", "class": 6},
-    {"subject": "Science", "topic": "Separation of Substances", "class": 6}
+    {
+      "subject": "Mathematics",
+      "topic": "Order Of Operations",
+      "class": 7
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Equivalent Fractions",
+      "class": 6
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Area of a Triangle",
+      "class": 7
+    },
+    {
+      "subject": "Science",
+      "topic": "Simple Machines: The Lever",
+      "class": 6
+    },
+    {
+      "subject": "Science",
+      "topic": "The Water Cycle",
+      "class": 6
+    },
+    {
+      "subject": "Science",
+      "topic": "How the Heart Pumps Blood",
+      "class": 7
+    },
+    {
+      "subject": "Science",
+      "topic": "Acids and Bases in the Kitchen",
+      "class": 7
+    },
+    {
+      "subject": "Social Science",
+      "topic": "Latitudes and Longitudes",
+      "class": 6
+    },
+    {
+      "subject": "Social Science",
+      "topic": "The Harappan Cities",
+      "class": 6
+    },
+    {
+      "subject": "Science",
+      "topic": "Separation of Substances",
+      "class": 6
+    }
+  ],
+  "subject_set_note": "Second fixed set (--set subjects): five topics per subject, chosen to need the teaching kit (fractions, number lines, angles, graphs, rays, circuits, indicators, particles, cells, flows, life cycles). Scored for looks and for accuracy.",
+  "subject_topics": [
+    {
+      "subject": "Mathematics",
+      "topic": "Integers on a Number Line",
+      "class": 6
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Adding Fractions with Unlike Denominators",
+      "class": 7
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Types of Angles",
+      "class": 6
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Plotting Points on a Graph",
+      "class": 8
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Perimeter and Area of a Rectangle",
+      "class": 7
+    },
+    {
+      "subject": "Physics",
+      "topic": "Image Formed by a Convex Lens",
+      "class": 10
+    },
+    {
+      "subject": "Physics",
+      "topic": "Reflection in a Plane Mirror",
+      "class": 7
+    },
+    {
+      "subject": "Physics",
+      "topic": "Electric Circuits and Switches",
+      "class": 6
+    },
+    {
+      "subject": "Physics",
+      "topic": "Distance-Time Graph of Uniform Motion",
+      "class": 7
+    },
+    {
+      "subject": "Physics",
+      "topic": "Balanced and Unbalanced Forces",
+      "class": 8
+    },
+    {
+      "subject": "Chemistry",
+      "topic": "Acids, Bases and Indicators",
+      "class": 7
+    },
+    {
+      "subject": "Chemistry",
+      "topic": "States of Matter and the Effect of Heating",
+      "class": 9
+    },
+    {
+      "subject": "Chemistry",
+      "topic": "Physical and Chemical Changes",
+      "class": 7
+    },
+    {
+      "subject": "Chemistry",
+      "topic": "The pH Scale in Daily Life",
+      "class": 10
+    },
+    {
+      "subject": "Chemistry",
+      "topic": "Precipitation Reactions",
+      "class": 10
+    },
+    {
+      "subject": "Biology",
+      "topic": "Plant and Animal Cells",
+      "class": 8
+    },
+    {
+      "subject": "Biology",
+      "topic": "Life Cycle of a Frog",
+      "class": 8
+    },
+    {
+      "subject": "Biology",
+      "topic": "Transport of Water in Plants",
+      "class": 7
+    },
+    {
+      "subject": "Biology",
+      "topic": "The Human Circulatory System",
+      "class": 7
+    },
+    {
+      "subject": "Biology",
+      "topic": "Photosynthesis",
+      "class": 7
+    }
   ]
 }

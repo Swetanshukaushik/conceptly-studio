@@ -72,7 +72,7 @@ def _judge_with_claude_code(items: list, prompt: str, cfg: dict) -> Dict[int, Di
     return {b.beat: {"score": b.score, "issues": [str(x) for x in b.issues]} for b in res.beats}
 
 
-def judge_frames(items: list, layout_note: str) -> Dict[int, Dict[str, Any]]:
+def judge_frames(items: list, layout_note: str, prompt_key: str = "batch_prompt") -> Dict[int, Dict[str, Any]]:
     """One request for many frames. items: [{beat, path, narration, intent}]. Returns {beat: {"score", "issues"}}.
     Uses Gemini when it has a key; otherwise (or if Gemini fails) the signed-in Claude Code, looking at one contact sheet of all frames."""
     check_budget('judge_frames')   # refused when the reel's budget is used up
@@ -80,27 +80,27 @@ def judge_frames(items: list, layout_note: str) -> Dict[int, Dict[str, Any]]:
     header = "\n".join(f"- Frame {i + 1} = beat {it['beat']}. Narration: \"{it['narration']}\". Meant to show: \"{it.get('intent') or ''}\"" + (f" Must clearly show: {'; '.join(it['must_show'])}." if it.get('must_show') else "") for i, it in enumerate(items))
     if settings.GEMINI_API_KEY and cfg.get("vision_engine") != "claude_code":
         try:
-            return _judge_with_gemini(items, layout_note, cfg)
+            return _judge_with_gemini(items, layout_note, cfg, prompt_key)
         except Exception as e:
             from src.services.llm_factory import LLMFactory
             if not LLMFactory.claude_code_status().get("logged_in"):
                 raise
             print(f"👁️ Gemini frame review failed ({str(e)[:80]}); using Claude Code")
-    prompt = cfg["batch_prompt"].replace("{count}", str(len(items))).replace("{frames}", header).replace("{layout_note}", layout_note or "")
+    prompt = cfg[prompt_key].replace("{count}", str(len(items))).replace("{frames}", header).replace("{layout_note}", layout_note or "")
     from src.services.llm_factory import LLMFactory
     if not LLMFactory.claude_code_status().get("logged_in"):
         raise RuntimeError("Vision QA needs GEMINI_API_KEY or a signed-in Claude Code (or set qa.json enabled=false).")
     return _judge_with_claude_code(items, prompt, cfg)
 
 
-def _judge_with_gemini(items: list, layout_note: str, cfg: dict) -> Dict[int, Dict[str, Any]]:
+def _judge_with_gemini(items: list, layout_note: str, cfg: dict, prompt_key: str = "batch_prompt") -> Dict[int, Dict[str, Any]]:
     from src.services.media.usage import genai_module
     genai = genai_module()
     from PIL import Image
     genai.configure(api_key=settings.GEMINI_API_KEY)
     profile = load_json("llm_models.json")["gemini"][cfg["vision_profile"]]
     header = "\n".join(f"- Frame {i + 1} = beat {it['beat']}. Narration: \"{it['narration']}\". Meant to show: \"{it.get('intent') or ''}\"" + (f" Must clearly show: {'; '.join(it['must_show'])}." if it.get('must_show') else "") for i, it in enumerate(items))
-    prompt = cfg["batch_prompt"].replace("{count}", str(len(items))).replace("{frames}", header).replace("{layout_note}", layout_note or "")
+    prompt = cfg[prompt_key].replace("{count}", str(len(items))).replace("{frames}", header).replace("{layout_note}", layout_note or "")
     parts: list = [prompt]
     for i, it in enumerate(items):
         with Image.open(it["path"]) as im:

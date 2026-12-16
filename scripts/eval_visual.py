@@ -67,11 +67,18 @@ def run_topic(t: Dict, label: str, engine: str, duration: int, reuse: str = "") 
     mids = [sc.start_sec + 0.55 * (sc.end_sec - sc.start_sec) for sc in sb.scenes]
     stills = Studio3DEngine.render_stills(Studio3DEngine.build_spec(sb, look=sb.style_bible), mids, folder, assets_dir=folder)
     items = [{"beat": sc.scene_number, "path": p, "narration": sc.spoken_line, "intent": (sc.scene3d or {}).get("intent", "")} for sc, p in zip(sb.scenes, stills)]
+    items = [{**it, "must_show": [str(m.get("what", "")) for m in (sc.scene3d or {}).get("must_show", []) if isinstance(m, dict)]} for it, sc in zip(items, sb.scenes)]
     verdict = frame_qa.judge_frames(items, "")
     scores = {int(b): v["score"] for b, v in verdict.items()}
+    try:   # correctness, scored separately from looks
+        acc = frame_qa.judge_frames(items, "", prompt_key="accuracy_prompt")
+    except Exception as e:
+        acc = {}; print(f"  accuracy review failed: {e}")
     rec = {"topic": t["topic"], "class": t["class"], "subject": t["subject"], "label": label, "scores": scores,
            "mean": round(statistics.mean(scores.values()), 2) if scores else 0, "issues": {int(b): v["issues"][:3] for b, v in verdict.items()},
-           "design_notes": (sb.qa or [])[:6]}
+           "design_notes": (sb.qa or [])[:6],
+           "accuracy": {int(b): v["score"] for b, v in acc.items()}, "accuracy_issues": {int(b): v["issues"][:3] for b, v in acc.items()}}
+    rec["accuracy_mean"] = round(statistics.mean(rec["accuracy"].values()), 2) if rec["accuracy"] else None
     json.dump({"storyboard": sb.model_dump()}, open(os.path.join(folder, "storyboard.json"), "w"), ensure_ascii=False)
     json.dump(rec, open(path, "w"), ensure_ascii=False, indent=1)
     return rec
@@ -85,16 +92,20 @@ def report() -> None:
     if not runs:
         return
     labels = sorted(runs, key=lambda lb: min(os.path.getmtime(p) for p in glob.glob(os.path.join(OUT, "runs", lb, "*.json"))))
-    topics = [t["topic"] for t in load_json("visual_eval.json")["topics"]]
+    cfg = load_json("visual_eval.json")
+    topics = [t["topic"] for t in cfg["topics"] + cfg.get("subject_topics", [])]
     md = ["# Visual test set", "", f"Scene designer on fixed topics (config/visual_eval.json), one frame per beat scored out of 10 by the vision reviewer "
           f"(pass score {pass_score}). Runs in the order they were made; written by scripts/eval_visual.py.", "",
-          "| Run | Topics | Mean | Scenes passing |", "|---|---|---|---|"]
+          "| Run | Topics | Mean | Scenes passing | Accuracy |", "|---|---|---|---|---|"]
     for lb in labels:
         rs = list(runs[lb].values()); allsc = [s for r in rs for s in r["scores"].values()]
         if allsc:
-            md.append(f"| {lb} | {len(rs)} | {statistics.mean(allsc):.2f} | {sum(s >= pass_score for s in allsc)} of {len(allsc)} |")
+            acc = [s for r in rs for s in (r.get("accuracy") or {}).values()]
+            md.append(f"| {lb} | {len(rs)} | {statistics.mean(allsc):.2f} | {sum(s >= pass_score for s in allsc)} of {len(allsc)} | {f'{statistics.mean(acc):.2f}' if acc else ''} |")
     md += ["", "| Topic | " + " | ".join(labels) + " |", "|---|" + "---|" * len(labels)]
     for tp in topics:
+        if not any(tp in runs[lb] for lb in labels):
+            continue
         md.append(f"| {tp} | " + " | ".join(str(runs[lb][tp]["mean"]) if tp in runs[lb] else "" for lb in labels) + " |")
     last = runs[labels[-1]]
     md += ["", f"## Weakest scenes in `{labels[-1]}`", ""]
@@ -107,13 +118,14 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--label", default="run")
     ap.add_argument("--engine", default=os.environ.get("ENGINE", "CLAUDE_CODE"))
-    ap.add_argument("--n", type=int, default=10)
+    ap.add_argument("--n", type=int, default=20)
     ap.add_argument("--report", action="store_true")
+    ap.add_argument("--set", default="core", choices=["core", "subjects"], help="core: the fixed 10 topics; subjects: 5 per subject")
     ap.add_argument("--reuse", default="", help="re-render and re-score the scene designs of this earlier run (tests engine changes only)")
     a = ap.parse_args(argv)
     if not a.report:
         cfg = load_json("visual_eval.json")
-        for t in cfg["topics"][: a.n]:
+        for t in (cfg["topics"] if a.set == "core" else cfg["subject_topics"])[: a.n]:
             try:
                 r = run_topic(t, a.label, a.engine, int(cfg.get("duration_sec", 45)), a.reuse)
                 print(f"{r['mean']:>5}  {t['topic']}", flush=True)
