@@ -129,8 +129,11 @@ def main(argv=None):
             try:
                 r = run_topic(t, a.label, a.engine, int(cfg.get("duration_sec", 45)), a.reuse)
                 print(f"{r['mean']:>5}  {t['topic']}", flush=True)
-            except Exception as e:   # one topic failing (a usage limit, a bad plan) must not lose the others
+            except Exception as e:   # one topic failing (a bad plan) must not lose the others
                 print(f"FAILED {t['topic']}: {type(e).__name__}: {str(e)[:160]}", flush=True)
+                if "usage limit" in str(e) or "Credits Finished" in str(e):   # nothing more can run until the limit resets
+                    print("stopping: usage limit reached; rerun with the same --label to continue", flush=True)
+                    break
             report()
     report()
     print("wrote docs/visual_eval.md")
