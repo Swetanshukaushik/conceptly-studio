@@ -717,14 +717,15 @@ export class Engine {
     for (const x of acts) if (!['move', 'onto', 'hop', 'pulse', 'spin', 'shake', 'scaleTo'].some((k) => k in x.a)) warn(`"${name}": unknown action in do: ${JSON.stringify(x.a).slice(0, 60)}`);
     const b = new THREE.Box3(), v = new THREE.Vector3(); let warned = false;
     return (node, c) => {
-      let kS = 1;
+      let kS = 1, prevTo = null;   // chained moves: each slide starts where the one before it ended
       for (const x of acts) {
         const at = x.at(c), dur = Math.max(0.05, x.dur(c)), u = (c.t - at) / dur;
-        if (u <= 0) continue;
+        if (u <= 0) { if (x.to) prevTo = null; continue; }
         const k = ease(u), bell = u < 1 ? Math.sin(Math.PI * u) : 0, a = x.a;
         if (x.to) {
-          const c0 = { ...c, t: at, p: c.dur ? at / c.dur : 0 };
-          node.position.x += (x.to[0](c) - pos[0](c0)) * k; node.position.y += (x.to[1](c) - pos[1](c0)) * k; node.position.z += (x.to[2](c) - pos[2](c0)) * k;
+          const c0 = { ...c, t: at, p: c.dur ? at / c.dur : 0 }, from = prevTo || [pos[0](c0), pos[1](c0), pos[2](c0)], to = [x.to[0](c), x.to[1](c), x.to[2](c)];
+          node.position.x += (to[0] - from[0]) * k; node.position.y += (to[1] - from[1]) * k; node.position.z += (to[2] - from[2]) * k;
+          prevTo = to;
         } else if (a.onto) {
           const t = index[a.onto];
           if (!t) { if (!warned) { warned = true; warn(`"${name}": do.onto "${a.onto}" is not an object id`); } continue; }

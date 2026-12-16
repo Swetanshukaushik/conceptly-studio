@@ -1,0 +1,82 @@
+import copy
+
+import pytest
+
+from src.engines.render.tier_free.studio3d_engine import Studio3DEngine
+from src.services import teach, teach_kit
+
+CASES = {
+ "fraction_shape": {"shape": "circle", "base": "#e3b778", "color": "#b5651d", "stages": [{"parts": 2, "shaded": 1, "at": 0.3}, {"parts": 4, "shaded": 2, "at": 1.5, "note": "×2"}, {"parts": 6, "shaded": 3, "at": 2.7, "note": "×3"}]},
+ "number_line": {"from": 0, "to": 10, "step": 1, "marks": [{"value": 3, "label": "start", "at": 0.5}], "jumps": [{"from": 3, "to": 7, "label": "+4", "at": 1.0}]},
+ "area_grid": {"cols": 6, "rows": 4, "fill": [{"count": 24, "color": "primary", "at": 0.3, "label": "24 squares"}], "triangle": {"at": 2.5, "label": "half = 12"}},
+ "working": {"lines": [{"text": "3/4 + 1/8", "at": 0.2}, {"text": "= 6/8 + 1/8", "at": 0.8}, {"text": "= 7/8", "at": 1.4}]},
+ "angle": {"degrees": 60, "at": 0.3, "name": "acute angle"},
+ "coordinate_plane": {"x": [-3, 3], "y": [-1, 5], "points": [{"x": 2, "y": 4, "at": 0.5}], "plot": {"y": "X^2", "at": 0.5, "dur": 1.5, "label": "y = x²"}},
+ "beakers": {"beakers": [{"label": "lemon water", "liquid": "#fff7c2", "strip": {"at": 0.4, "color": "#f2d34a", "to": "#f2d34a"}},
+                         {"label": "soap water", "liquid": "#e8f1ff", "strip": {"at": 0.4, "color": "#f2d34a", "to": "#c0392b", "label": "turns red"}},
+                         {"label": "soda", "liquid": "#f0e6d8", "bubbles": {"at": 0.2}, "changes": [{"at": 1.2, "color": "#cfa36b"}]}]},
+ "particle_box": {"state": "gas", "heat_at": 1.0, "label": "gas"},
+ "ph_scale": {"marks": [{"value": 2, "label": "lemon"}, {"value": 7, "label": "water"}, {"value": 12, "label": "soap"}]},
+ "rays": {"kind": "convex_lens", "f": 0.8, "distance": 2.0, "height": 0.45, "at": 0.2, "step": 0.4},
+ "circuit": {"close_at": 0.8, "resistor": True},
+ "graph_live": {"x": [0, 4], "y": [0, 16], "expr": "X^2", "at": 0.2, "dur": 2.0, "ylabel": "distance (m)", "label": "s = t²"},
+ "cell": {"kind": "plant", "at": 0.2, "step": 0.3},
+ "flow_path": {"nodes": [{"key": "heart", "label": "heart", "pos": [0, 0]}, {"key": "lungs", "label": "lungs", "pos": [0, 1.0]}, {"key": "body", "label": "body", "pos": [0, -1.0]}],
+               "links": [{"from": "heart", "to": "lungs", "color": "#2f7bff", "at": 0.2}, {"from": "lungs", "to": "heart", "color": "#ff4d4d", "at": 0.5}, {"from": "heart", "to": "body", "color": "#ff4d4d", "at": 0.8}]},
+ "life_cycle": {"stages": [{"label": "egg"}, {"label": "caterpillar"}, {"label": "pupa"}, {"label": "butterfly"}], "at": 0.2, "step": 0.5},
+ "cross_section": {"layers": [{"label": "crust", "color": "#8d6e4f"}, {"label": "mantle", "color": "#d9752b"}, {"label": "outer core", "color": "#f2b134"}, {"label": "inner core", "color": "#ffe08a"}], "at": 0.2, "step": 0.4},
+}
+
+
+def _expand(move, extra):
+    d = {"objects": [{"type": "teach", "move": move, "id": "kit", "position": [0, 1, 0], **copy.deepcopy(extra)}]}
+    return teach.expand(d), d["objects"][0]
+
+
+@pytest.mark.parametrize("move", sorted(CASES))
+def test_every_piece_expands_with_unique_ids(move):
+    problems, group = _expand(move, CASES[move])
+    assert not problems and group["type"] == "group" and group["children"]
+    ids = []
+    def walk(objs):
+        for o in objs:
+            ids.append(o["id"]); walk(o.get("children", []))
+    walk(group["children"])
+    assert len(ids) == len(set(ids)), [i for i in ids if ids.count(i) > 1]
+    assert all(i.startswith("kit_") for i in ids)
+
+
+def test_ray_diagram_puts_the_image_where_optics_says():
+    for kind, f, do, want_x, want_h in (("convex_lens", 0.6, 1.5, 1.0, -0.3), ("convex_lens", 0.6, 0.4, -1.2, 1.35),
+                                        ("concave_mirror", 0.6, 1.5, -1.0, -0.3), ("plane_mirror", 0.6, 1.0, 1.0, 0.45)):
+        _, g = _expand("rays", {"kind": kind, "f": f, "distance": do, "height": 0.45})
+        img = next(o for o in g["children"] if o["id"] == "kit_image")
+        assert img["from"][0] == pytest.approx(want_x, abs=1e-3) and img["to"][1] == pytest.approx(want_h, abs=1e-3), (kind, img)
+        desc = next(o for o in g["children"] if o["id"] == "kit_imgl")["text"]
+        assert ("virtual" in desc) == (kind == "plane_mirror" or do < f)
+
+
+def test_fraction_stages_label_and_shade_the_right_parts():
+    _, g = _expand("fraction_shape", {"stages": [{"parts": 6, "shaded": 3, "at": 0.5}]})
+    kids = {o["id"]: o for o in g["children"]}
+    assert sum(1 for i in kids if i.startswith("kit_s0_p")) == 6 and sum(1 for i in kids if i.startswith("kit_s0_sh")) == 3
+    assert kids["kit_s0_label"]["text"] == "3/6"
+
+
+def test_forces_ride_on_the_named_sim_body():
+    d = {"sim": {"bodies": [{"id": "cart"}, {"id": "box"}]},
+         "objects": [{"type": "teach", "move": "forces", "id": "f", "on": "box", "arrows": [{"dir": [0, -1], "size": 0.5, "label": "weight"}]}]}
+    assert teach.expand(d) == []
+    arrow = d["objects"][0]["children"][0]
+    assert arrow["from"][0] == "sim(0,1,ts)" and d["objects"][0]["position"] == [0, 0, 0]
+
+
+def test_the_renderer_builds_every_piece_without_problems():
+    scenes = []
+    for k, move in enumerate(sorted(CASES)):
+        d = {"objects": [{"type": "teach", "move": move, "id": "kit", "position": [0, 1, 0], **copy.deepcopy(CASES[move])}],
+             "camera": {"fit": ["kit"], "elevation": 4}, "floor": False}
+        teach.expand(d); d.update({"id": move, "beat": k + 1, "start": 4.0 * k, "end": 4.0 * k + 4}); scenes.append(d)
+    spec = {"version": 1, "look": "daylight_studio", "layout": "full", "duration": 4.0 * len(scenes), "captions": [], "scenes": scenes}
+    hard = [m for m in Studio3DEngine.lint(spec) if not any(s in m for s in ("too small to read", "overlap each other", "cropped by the edge"))]
+    assert not hard, hard

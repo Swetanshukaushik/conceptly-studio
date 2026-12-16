@@ -349,16 +349,35 @@
    }
   },
   "teach": {
-   "about": "A teaching template: code stages a common move with real objects, spacing, pinned labels, motions and sounds. Use it whenever the beat adds, multiplies, shares/divides or compares quantities. Parts get ids <id>_... ; frame the template with focus/camera.fit on its id. item = any model or prop spec plus optional width (spacing, default 0.28), e.g. {\"type\":\"model\",\"asset\":\"lemon\",\"height\":0.2} or {\"type\":\"prop\",\"prefab\":\"rupee_coin\"}.",
+   "about": "A teaching template: code stages a common teaching piece with real objects, exact geometry, spacing, labels, motions and sounds. USE ONE WHENEVER IT FITS the beat: counting moves (combine, groups, share, compare); maths (fraction_shape, number_line, area_grid, working, angle, measure, coordinate_plane); chemistry (beakers, particle_box, ph_scale); physics (forces, rays, circuit, graph_live); biology (cell, flow_path, life_cycle, cross_section, labelled). Diagram pieces stand upright facing the camera, about 2 units wide, centred on `position`; `scale` resizes. Parts get ids <id>_... ; frame the template with focus/camera.fit on its id. item = any model or prop spec plus optional width (spacing, default 0.28), e.g. {\"type\":\"model\",\"asset\":\"lemon\",\"height\":0.2} or {\"type\":\"prop\",\"prefab\":\"rupee_coin\"}.",
    "fields": {
-    "move": "combine | groups | share | compare",
+    "move": "combine | groups | share | compare | fraction_shape | number_line | area_grid | working | angle | measure | coordinate_plane | beakers | particle_box | ph_scale | forces | rays | circuit | graph_live | cell | flow_path | life_cycle | cross_section | labelled",
     "position": "where it stands (usually on the table top)",
     "at": "start second",
     "step": "seconds between stages",
     "combine": "groups: [{count, item, label}] slide one group at a time onto a tray; total: label for the sum",
     "groups": "rows, per, item: rows of `per` items appear one row at a time; label e.g. \"3 × 4 = 12\"",
     "share": "count, plates, item: a heap dealt one by one onto plates; each: label per plate (\"2 each\")",
-    "compare": "left/right: {count, item, label}; winner: left|right; verdict_at: second when the winner pulses and the other shakes"
+    "compare": "left/right: {count, item, label}; winner: left|right; verdict_at: second when the winner pulses and the other shakes",
+    "fraction_shape": "shape circle|rect|bar, stages [{parts, shaded, at, label, note}] e.g. 1/2 -> 2/4 (note \"×2\") -> 3/6; color, base (unshaded colour, e.g. roti \"#e3b778\"), radius/width/height",
+    "number_line": "from, to, step, label_every, fractions (denominator for k/n labels), marks [{value, label, at, color}], jumps [{from, to, at, label}] drawn as arcs",
+    "area_grid": "cols, rows, fill [{count, color, at, label}] squares filled one by one, triangle {at, color, label} shades half (area of a triangle), width_label, height_label, label",
+    "working": "lines [{text, at}] a worked sum written line by line on a small board (last line green); step, size",
+    "angle": "degrees, arm, at, dur: the angle opens to its size with arc and measure; name (\"acute angle\")",
+    "measure": "from [x,y,z], to [x,y,z], label: a length marking between two points (relative to the teach position)",
+    "coordinate_plane": "x [min,max], y [min,max], step, points [{x, y, label, at}], segments [{from:[x,y], to:[x,y], at}], plot {y: expression of X, at, dur, label}",
+    "beakers": "beakers [{label, liquid colour, level 0..1, changes [{at, color, label}], bubbles {at, until}, precipitate {at, color, label}, strip {at, color, to, label}}]: glasses side by side; colour changes, fizzing, a solid settling, an indicator strip dipped and turning colour",
+    "particle_box": "state solid|liquid|gas, heat_at (flame on, particles speed up), speed, hot_speed, label: particles in a closed box",
+    "ph_scale": "marks [{value, label, at}]: the 0-14 pH scale in indicator colours with acid/neutral/base and pointers",
+    "forces": "on: id of a sim body; arrows [{dir [x,y], size (number or expression such as \"sim(12,0,ts)/20\"), label, color, at}]: force arrows riding on the body",
+    "rays": "kind convex_lens|concave_lens|concave_mirror|convex_mirror|plane_mirror, f, distance, height, at, step: exact ray diagram with the image and its description",
+    "circuit": "cells, close_at, resistor (true or a name), electrons (true: show electron flow instead of current), labels: series circuit; current flows and the bulb lights when the switch closes",
+    "graph_live": "x [min,max], y [min,max], expr (in X; may use sim(k,body,X)), at, dur, xlabel, ylabel, label: a graph traced as time passes",
+    "cell": "kind animal|plant, reveal [{part, at, text}] (parts: cell wall, cell membrane, nucleus, nucleolus, mitochondrion, ribosomes, endoplasmic reticulum, chloroplast, vacuole)",
+    "flow_path": "nodes [{key, label, pos [x,y], item (optional model/prop), at}], links [{from, to, color, label, at}]: substances moving between places",
+    "life_cycle": "stages [{label, item (optional model/prop), at}], close_at: stages round a circle joined by arrows",
+    "cross_section": "layers [{label, color, r, at}] outermost first: concentric layers named from the outside in",
+    "labelled": "item (model/prop/image spec), callouts [{point [x,y,z], text, at}]: a labelled diagram with leader lines"
    }
   }
  },

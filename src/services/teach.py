@@ -116,6 +116,8 @@ def compare(t: Dict[str, Any]) -> List[Dict[str, Any]]:
 
 
 MOVES = {"combine": combine, "groups": groups, "share": share, "compare": compare}
+from src.services import teach_kit  # noqa: E402  (maths, chemistry, physics and biology pieces)
+MOVES.update(teach_kit.MOVES)
 
 
 def expand(design: Dict[str, Any]) -> List[str]:
@@ -130,12 +132,19 @@ def expand(design: Dict[str, Any]) -> List[str]:
             problems.append(f"teach object needs an id and a move from {sorted(MOVES)}; got {o.get('move')!r}")
             objs[objs.index(o)] = {"type": "group", "id": o.get("id") or f"teach{i}", "children": []}
             continue
+        if o["move"] in teach_kit.WORLD_ANCHORED and o.get("on"):
+            bodies = [b.get("id") for b in ((design.get("sim") or {}).get("bodies") or [])]
+            if o["on"] not in bodies:
+                problems.append(f"teach '{o['id']}' (forces): on must be the id of a sim body {bodies}; got {o['on']!r}")
+            o_in = {**o, "_body_index": bodies.index(o["on"]) if o["on"] in bodies else 0}
+        else:
+            o_in = o
         try:
-            children = fn(o)
+            children = fn(o_in)
         except (KeyError, TypeError, ValueError) as e:
             problems.append(f"teach '{o['id']}' ({o['move']}): missing or bad field {e}")
             children = []
-        group = {"type": "group", "id": o["id"], "position": o.get("position", [0, 0.9, 0.6]), "children": children}
+        group = {"type": "group", "id": o["id"], "position": [0, 0, 0] if o["move"] in teach_kit.WORLD_ANCHORED else o.get("position", [0, 0.9, 0.6]), "children": children}
         for k in ("rotation", "scale", "appear"):
             if k in o:
                 group[k] = o[k]
