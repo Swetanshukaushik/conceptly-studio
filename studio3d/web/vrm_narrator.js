@@ -165,7 +165,9 @@ const MAP = { hips: 'pelvis', spine: 'spine_01', chest: 'spine_02', upperChest: 
 // ---------------------------------------------------------------------------------------------------------------
 // A presenter inside the scene (scene key `presenter`), as a pure function of the scene time t:
 //   { "at": [x, z], "face": "camera" | "<object id>" | degrees, "speed": 0.9, "y": 0, "scale": 1,
-//     "moves": [ {"at": 1.0, "walk_to": [x, z] | "<object id>"}, {"at": 3, "point_at": "<id>", "until": 5}, {"at": 6, "face": "camera"} ] }
+//     "moves": [ {"at": 1.0, "walk_to": [x, z] | "<object id>"}, {"at": 3, "point_at": "<id>", "until": 5}, {"at": 6, "face": "camera"},
+//                {"at": 2, "pick_up": "<id>", "hand": "right"}, {"at": 5, "put_down": "<id>", "on": [x, y, z] | "<object id>"},
+//                {"at": 7, "sit_on": "<object id>" | [x, z], "height": 0.46, "until": 10} ] }
 // `at`/`until` may be spoken words ({"word": "..."}), resolved by the engine before this runs.
 const angLerp = (a, b, k) => { let d = ((b - a + Math.PI) % (2 * Math.PI)); if (d < 0) d += 2 * Math.PI; return a + (d - Math.PI) * k; };
 export function presenterTrack(P, t, find, camPos) {
@@ -194,6 +196,29 @@ export function presenterTrack(P, t, find, camPos) {
     } else if (m.face !== undefined) { if (t >= at) { prevFace = face; face = m.face; faceAt = at; } }
     if (m.point_at !== undefined) { const until = m.until ?? at + 2.5; if (t > at - 0.45 && t < until + 0.45) point = { id: m.point_at, w: ease((t - at + 0.45) / 0.45) * (1 - ease((t - until) / 0.45)) }; }
   }
+  // props: reach for it, hold it up for the camera, reach to where it goes and let go
+  const holds = [];
+  for (const m of moves) {
+    if (m.pick_up === undefined) continue;
+    const pick = m.at ?? 0, drop = moves.find((d) => d.put_down === m.pick_up && (d.at ?? 0) > pick), dt = drop ? drop.at ?? 0 : Infinity;
+    const side = (m.hand || 'right') === 'left' ? 'l' : 'r', R = 0.55;
+    let reach = null, reachW = 0, holdW = 0, state = t < pick ? 'free' : t < dt ? 'held' : 'placed';
+    let on = null;
+    if (drop) { const o = drop.on; on = Array.isArray(o) ? new THREE.Vector3(o[0], o[1], o[2]) : o ? find(o, 'top') : null; }
+    if (t > pick - R && t < pick + 0.35) { reach = find(m.pick_up); reachW = t < pick ? ease((t - pick + R) / R) : 1 - ease((t - pick) / 0.35); }
+    if (state === 'held') holdW = Math.min(ease((t - pick) / 0.5), dt === Infinity ? 1 : 1 - ease((t - dt + R) / R));
+    if (drop && on && t > dt - R && t < dt + 0.45) { reach = on.clone().add(new THREE.Vector3(0, 0.08, 0)); reachW = t < dt ? ease((t - dt + R) / R) : 1 - ease((t - dt) / 0.45); }
+    holds.push({ id: m.pick_up, side, state, reach, reachW, holdW, on });
+  }
+  // sitting: lower onto a seat and get up again
+  let sit = null;
+  for (const m of moves) {
+    if (m.sit_on === undefined) continue;
+    const a = m.at ?? 0, u = m.until ?? Infinity, w = ease((t - a) / 0.9) * (u === Infinity ? 1 : 1 - ease((t - u) / 0.9));
+    if (w <= 0) continue;
+    const seat = Array.isArray(m.sit_on) ? V(m.sit_on[0], m.sit_on[1]) : (() => { const o = find(m.sit_on); return o ? V(o.x, o.z) : pos.clone(); })();
+    sit = { w, height: m.height ?? 0.46 }; pos = pos.clone().lerp(seat, w);
+  }
   const tgt = point && find(point.id);
   let stand = yawTo(pos, face);
   if (faceAt > -1e9) stand = angLerp(yawTo(pos, prevFace), stand, ease((t - faceAt) / 0.6));
@@ -204,7 +229,9 @@ export function presenterTrack(P, t, find, camPos) {
     yaw = angLerp(stand, Math.atan2(walk.dir.x, walk.dir.z), Math.min(1, walkW * 1.6));
     phase = (walk.s / STRIDE) * 2 * Math.PI;
   }
-  return { pos, yaw, walkW, phase, point: tgt ? { target: tgt, w: point.w } : null, look: tgt && point.w > 0.3 ? tgt : camPos };
+  const shown = holds.find((h) => h.reachW > 0.3 && h.reach);
+  return { pos, yaw, walkW, phase, point: tgt ? { target: tgt, w: point.w } : null, holds, sit,
+    look: tgt && point.w > 0.3 ? tgt : shown ? shown.reach : camPos };
 }
 
 export class HumanNarrator {
@@ -298,6 +325,19 @@ export class HumanNarrator {
         const wa = { l: A(1, sw), r: A(-1, -sw) };
         arms = { l: arms.l.map((v, i) => lerp3(v, wa.l[i], W.walkW)), r: arms.r.map((v, i) => lerp3(v, wa.r[i], W.walkW)) };
       }
+      if (W.sit) {   // hands rest on the lap
+        const L = (sd) => [[0.12 * sd, -0.9, 0.45], [-0.12 * sd, -0.35, 1]];
+        arms = { l: arms.l.map((v, i) => lerp3(v, L(1)[i], W.sit.w)), r: arms.r.map((v, i) => lerp3(v, L(-1)[i], W.sit.w)) };
+      }
+      for (const h of W.holds) {   // a held prop is shown at chest height, in front; reaching goes straight for the object or the spot
+        const sd = h.side === 'l' ? 1 : -1, H = [[0.2 * sd, -0.72, 0.55], [-0.08 * sd, 0.6, 1]];
+        if (h.holdW > 0) arms[h.side] = arms[h.side].map((v, i) => lerp3(v, H[i], h.holdW));
+        if (h.reach && h.reachW > 0) {
+          const sh = new THREE.Vector3(0.18 * sd * wsc, 1.4 * wsc, 0).applyQuaternion(this.node.quaternion).add(this.node.position);
+          const d = h.reach.clone().sub(sh).applyQuaternion(this.node.quaternion.clone().invert()).normalize(), dir = [d.x, d.y, d.z];
+          arms[h.side] = arms[h.side].map((v) => lerp3(v, dir, h.reachW));
+        }
+      }
       if (W.point && W.point.w > 0) {   // the arm on the object's side reaches for it
         const sh = new THREE.Vector3(0, 1.4 * wsc, 0).applyQuaternion(this.node.quaternion).add(this.node.position);
         const d = W.point.target.clone().sub(sh).applyQuaternion(this.node.quaternion.clone().invert()).normalize(), dir = [d.x, d.y, d.z];
@@ -308,10 +348,12 @@ export class HumanNarrator {
       if (this.b.lt) {   // the walk cycle: thighs swing, knees fold on the swing, feet stay flat
         this.turn('hips', [0, 5 * Math.sin(W.phase) * W.walkW, 0]);
         for (const [sd, ph] of [['l', W.phase], ['r', W.phase + Math.PI]]) {
-          const th = -24 * Math.sin(ph) * W.walkW, kn = (6 + 44 * Math.max(0, Math.cos(ph)) ** 1.4) * W.walkW;
+          const sw = W.sit ? W.sit.w : 0;
+          const th = -24 * Math.sin(ph) * W.walkW - 86 * sw, kn = (6 + 44 * Math.max(0, Math.cos(ph)) ** 1.4) * W.walkW + 86 * sw;
           this.turn(sd + 't', [th, 0, 0]); this.turn(sd + 'c', [kn, 0, 0]); this.turn(sd + 'f', [-(th + kn) * 0.55, 0, 0]);
         }
         this.node.position.y += -0.022 * wsc * W.walkW * Math.abs(Math.sin(W.phase));   // the body dips between steps
+        if (W.sit) this.node.position.y += (W.sit.height + 0.09 - this.hipsY) * wsc * W.sit.w;   // hips down onto the seat
         this.node.updateMatrixWorld(true);
       }
     }
@@ -338,7 +380,16 @@ export class HumanNarrator {
     const cheering = open.some(([w]) => w.pose === 'cheer'), smile = cheering ? 0.7 : talking ? 0.28 : 0.15;
     this.morph('mouthSmileLeft', smile); this.morph('mouthSmileRight', smile);
     this.morph('browInnerUp', 0.15 + beat * 0.35); this.morph('browOuterUpLeft', beat * 0.2); this.morph('browOuterUpRight', beat * 0.2);
-    if (W) { for (const l of [this.key, this.fill, this.rim]) { l.distance = 2.2 * this.bust * wsc; l.intensity = l.userData.base * wsc * wsc; } return; }
+    if (W) {
+      for (const l of [this.key, this.fill, this.rim]) { l.distance = 2.2 * this.bust * wsc; l.intensity = l.userData.base * wsc * wsc; }
+      this.held = W.holds.map((h) => {   // where each prop goes this frame: in the palm, or where it was put down
+        const hb = this.b[h.side + 'h'], fa = this.b[h.side + 'l'], palm = hb.getWorldPosition(new THREE.Vector3());
+        palm.add(palm.clone().sub(fa.getWorldPosition(new THREE.Vector3())).normalize().multiplyScalar(0.085 * wsc));
+        return { id: h.id, state: h.state, palm, on: h.on };
+      });
+      return;
+    }
+    this.held = [];
     // place in the slot facing the camera
     const d = nr.distance ?? 2.4, visH = 2 * d * Math.tan(cam.fov * DEG / 2), visW = visH * cam.aspect;
     const sc = (slot.heightFrac * visH) / this.bust, sign = (nr.side || slot.side) === 'left' ? -1 : 1;

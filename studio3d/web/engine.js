@@ -204,7 +204,7 @@ export class Engine {
   buildScene(spec) {
     const look = this.look(spec.look);
     const scene = new THREE.Scene();
-    const ctxScope = { dyn: [], mats: [], lineMats: [], pending: [], timeHooks: [], ctxExtra: spec.params || {}, unitsPerMetre: spec.units_per_metre ?? this.spec.units_per_metre, kmPerUnit: spec.km_per_unit ?? this.spec.km_per_unit };
+    const ctxScope = { dyn: [], mats: [], lineMats: [], pending: [], timeHooks: [], ctxExtra: spec.params || {}, unitsPerMetre: spec.units_per_metre ?? this.spec.units_per_metre ?? (spec.presenter ? 1 : undefined),   /* a presenter walking in the scene makes it a real-size (metre) world */ kmPerUnit: spec.km_per_unit ?? this.spec.km_per_unit };
 
     // Background gradient via a big canvas texture
     const g = document.createElement('canvas'); g.width = 4; g.height = 512;
@@ -317,7 +317,9 @@ export class Engine {
     if (spec.presenter) {   // the presenter walks and points inside this scene (vrm_narrator.js presenterTrack)
       if (this.vrmNarrator && this.vrmNarrator.supportsWorld) {
         const id = spec.presenter.id || 'presenter', units = ctxScope.unitsPerMetre ?? 1, P = spec.presenter;
-        const find = (oid) => { const n = objIndex[oid]; if (!n || oid === id) return null; const bb = new THREE.Box3().setFromObject(n); return bb.isEmpty() ? n.getWorldPosition(new THREE.Vector3()) : bb.getCenter(new THREE.Vector3()); };
+        const find = (oid, where) => { const n = objIndex[oid]; if (!n || oid === id) return null; const bb = new THREE.Box3().setFromObject(n);
+          if (bb.isEmpty()) return n.getWorldPosition(new THREE.Vector3());
+          const c = bb.getCenter(new THREE.Vector3()); if (where === 'top') c.y = bb.max.y; return c; };   // 'top': where something can be put down
         // a stand-in the size of the character: camera.fit, labels and pins can name it like any object
         const proxy = new THREE.Group(); proxy.name = id; proxy.userData.kind = 'presenter';
         const h = 1.72 * (P.scale ?? 1) * units, box = new THREE.Mesh(new THREE.BoxGeometry(0.55 * h / 1.72, h, 0.4 * h / 1.72), new THREE.MeshBasicMaterial({ visible: false }));
@@ -1957,6 +1959,13 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     const nrNode = this.narrator && S.objIndex.__narrator;
     if (nrNode) this.placeNarrator(nrNode, cam);
     if (this.vrmNarrator) this.vrmNarrator.frame({ cam, scene: S.scene, T, t: ctx.t, spec: S.spec, slot: this.layout.narrator, nr: this.narrator, wins: S.nods || [], voiceFn: this.voiceFn, talking: this.voiceFn(T) > 0.01 || this.voiceFn(T - 0.15) > 0.01, world: S.ctxScope.presenter || null });
+    if (this.vrmNarrator && S.ctxScope.presenter) for (const h of this.vrmNarrator.held || []) {   // props in his hand follow it; put down, they stay
+      const n = S.objIndex[h.id]; if (!n || h.state === 'free' || (h.state === 'placed' && !h.on)) continue;
+      n.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(n); if (bb.isEmpty()) continue;
+      const origin = n.getWorldPosition(new THREE.Vector3()), want = h.state === 'held' ? h.palm.clone().sub(bb.getCenter(new THREE.Vector3()).sub(origin))
+        : h.on.clone().sub(new THREE.Vector3((bb.min.x + bb.max.x) / 2, bb.min.y, (bb.min.z + bb.max.z) / 2).sub(origin));
+      n.position.copy(n.parent.worldToLocal(want)); n.updateMatrixWorld(true);
+    }
 
     if (this.post.dof.enabled) {   // autofocus: the distance from the lens to what the camera looks at (or to a named object)
       // `dof.focus`: an object id, or a rack-focus list [{at, target}, ...] (at may be a spoken word): the focus pulls from one

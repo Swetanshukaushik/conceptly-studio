@@ -139,7 +139,12 @@ class Scene3DDirector:
                 " into the 3D world instead: add `presenter` to that scene, {\"at\": [x, z] (where he stands on the floor y = 0; he is"
                 " 1.7 units tall, so use it only in scenes built at human scale in metres), \"face\": \"camera\" or an object id,"
                 " \"moves\": [{\"at\": seconds or {\"word\": ...}, \"walk_to\": [x, z] or an object id},"
-                " {\"at\": ..., \"point_at\": an object id, \"until\": ...}, {\"at\": ..., \"face\": \"camera\"}]}."
+                " {\"at\": ..., \"point_at\": an object id, \"until\": ...}, {\"at\": ..., \"face\": \"camera\"},"
+                " {\"at\": ..., \"pick_up\": a small object id within arm's reach, \"hand\": \"right\"|\"left\"} (he holds it up to show it and carries it as he walks),"
+                " {\"at\": ..., \"put_down\": that id, \"on\": an object id (its top) or [x, y, z]},"
+                " {\"at\": ..., \"sit_on\": a chair or bench id, \"height\": seat height in metres (default 0.46), \"until\": ...}]}."
+                " Walk him next to an object before picking it up or sitting on it. A scene with a presenter is built at real size:"
+                " library models keep their true sizes."
                 " He then leaves the corner, is the object id \"presenter\" for camera.fit, and should stand beside (not in front of)"
                 " what he shows. Most beats do not need it.")
 

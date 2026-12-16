@@ -837,3 +837,25 @@ def test_presenter_walks_across_the_scene(tmp_path):
         assert len(xs) > 40, f   # he is in the picture
         return sum(xs) / len(xs) / w
     assert dark_x(files[0]) > 0.6 and dark_x(files[1]) < 0.4
+
+
+def test_presenter_sits_down(tmp_path):
+    """`sit_on` lowers the presenter onto a seat: his legs fold, so the dark trousers sit lower in the picture."""
+    glb = os.path.join(STUDIO_DIR, "library", "avatars", "professor_albie.glb")
+    if not os.path.exists(glb):
+        pytest.skip("Professor Albie is not built here (scripts/build_professor.py)")
+    from PIL import Image
+    from src.services.config_loader import load_json
+    nr = {k: v for k, v in load_json("narrator.json").items() if k != "enabled"}
+    nr.update({"name": "presenter_albie", "kind": "vrm", "file": "avatars/professor_albie.glb"})
+    spec = {"version": 1, "look": "daylight_studio", "layout": "full", "duration": 4, "captions": [], "narrator": nr,
+            "scenes": [{"id": "a", "start": 0, "end": 4, "camera": {"position": [2.5, 1.0, 5], "target": [0, 0.8, 0], "fov": 40},
+                        "presenter": {"at": [0, 0], "moves": [{"at": 1.0, "sit_on": [0, 0], "height": 0.46}]}, "objects": []}]}
+    files = Studio3DEngine.render_stills(spec, [0.3, 3.5], str(tmp_path))
+
+    def dark_top(f):   # highest dark (trousers) pixel, as a share of the height
+        im = Image.open(f).convert("L"); w, h = im.size; px = im.load()
+        ys = [y for y in range(0, h, 3) for x in range(0, w, 3) if px[x, y] < 70]
+        assert len(ys) > 40, f
+        return min(ys) / h
+    assert dark_top(files[1]) > dark_top(files[0]) + 0.03
