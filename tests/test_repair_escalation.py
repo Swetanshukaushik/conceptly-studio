@@ -7,6 +7,7 @@ from tests.test_studio3d import _script
 
 def good(beat):
     s = R.compile_scene(R.CompactScene(beat=beat, recipe="mapping", params={"n_in": 2, "n_out": 1, "links": [0, 0]}))
+    s["must_show"] = [{"what": f"the mapping of beat {beat}", "ids": [next(o["id"] for o in s["objects"] if o.get("id"))]}]
     return s
 
 
