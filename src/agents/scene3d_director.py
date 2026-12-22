@@ -258,11 +258,21 @@ class Scene3DDirector:
         return "\n".join(out)
 
     @staticmethod
+    def _hero_line(b: Dict[str, Any]) -> str:
+        """A beat whose act names a teaching piece gets a plain order to build it with that piece, not by hand."""
+        from src.services.teach import MOVES
+        m = re.search(r"Hero piece:\s*([a-z_]+)", b.get("visual") or "")
+        if not m or m.group(1) not in MOVES:
+            return ""
+        return (f"\n   REQUIRED: build the hero as a `teach` object with move \"{m.group(1)}\" and the numbers above in its own fields "
+                f"(the kit draws it correctly); do not draw it by hand from boxes, surfaces or groups. Set the world around it.")
+
+    @staticmethod
     def _user_prompt(script: ReelScript, subject: str, class_level: Optional[int], exam_type: str, beats: List[Dict[str, Any]]) -> str:
         lines = "\n".join(f"Beat {b['beat']} | act {b['act']} ({b['act_title']}) | ~{b['seconds']}s | \"{b['text']}\""
                           + (f"\n   The writer planned this visual for the act: {b['visual']}"
                              + (f" (this beat is part {b['visual_part']} of the act: show the next stage of that visual, continuing from the previous beat)" if b.get("visual_part") else "")
-                             if b.get("visual") else "") for b in beats)
+                             if b.get("visual") else "") + Scene3DDirector._hero_line(b) for b in beats)
         total = sum(b["seconds"] for b in beats)
         return (
             f"Topic: {script.topic_title}\nSubject: {subject} | Class: {class_level or 'general'} | Exam: {exam_type}\n"

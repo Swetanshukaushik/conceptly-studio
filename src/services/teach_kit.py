@@ -225,19 +225,49 @@ def working(t: Dict[str, Any]) -> List[Obj]:
 
 
 def angle(t: Dict[str, Any]) -> List[Obj]:
-    """An angle that opens from 0 to its size, with its arc and its measure (and the name of the kind of angle if given)."""
-    gid, deg, L = t["id"], _f(t, "degrees", 60), _f(t, "arm", 1.2)
+    """An angle that opens from `start` (default 0) to its size, with a filled wedge, its arc and its measure (and the name of the
+    kind of angle if given). `clock`: drawn on a clock dial (numbers, ticks), the fixed hand at 12 and the moving hand turning
+    clockwise; `hours` sets the size as hours past 12 (30 degrees each). `reference`: a faint wedge of that size to compare with."""
+    gid, L = t["id"], _f(t, "arm", 1.2)
+    clock = bool(t.get("clock"))
+    deg = _f(t, "hours", 0) * 30 if t.get("hours") is not None else _f(t, "degrees", 60)
+    d0 = _f(t, "start", 0)
     at, dur = _f(t, "at", 0.5), _f(t, "dur", 1.2)
-    th = f"(mix(0,{_r(deg)},smooth({_r(at)},{_r(at + dur)},t)))"
-    rad = 0.35
-    out: List[Obj] = [_box(f"{gid}_arm0", [L, 0.04, 0.03], [L / 2, 0, 0], "#16213a"),
-                      {"type": "sphere", "id": f"{gid}_vertex", "radius": 0.045, "position": [0, 0, 0], "material": _mat("#16213a")},
-                      {"type": "group", "id": f"{gid}_arm1g", "rotation": [0, 0, th], "children": [_box(f"{gid}_arm1", [L, 0.04, 0.03], [L / 2, 0, 0], t.get("color", "primary"))]},
-                      {"type": "curve", "id": f"{gid}_arc", "x": f"{rad}*cos(u*{th}*pi/180)", "y": f"{rad}*sin(u*{th}*pi/180)", "z": "0.02", "color": "warn", "width": 4}]
+    th = f"(mix({_r(d0)},{_r(deg)},smooth({_r(at)},{_r(at + dur)},t)))"
+    R = L * 1.12          # clock dial radius; its hands stop short of the numbers
+    if clock:
+        L = R * 0.66
+    rad, W = (0.36 if clock else 0.35), L * (0.9 if clock else 0.62)
+    # angle a measured counterclockwise from +x, or clockwise from 12 on a clock
+    P = (lambda r, a: [r * math.sin(a), r * math.cos(a)]) if clock else (lambda r, a: [r * math.cos(a), r * math.sin(a)])
+    ex = (lambda r, a: (f"{r}*sin({a})", f"{r}*cos({a})")) if clock else (lambda r, a: (f"{r}*cos({a})", f"{r}*sin({a})"))
+    arm = (lambda oid, c: _box(oid, [0.08, L, 0.04], [0, L / 2, 0.02], c)) if clock else (lambda oid, c: _box(oid, [L, 0.04, 0.03], [L / 2, 0, 0.02], c))
+    out: List[Obj] = []
+    if clock:
+        out.append({"type": "cylinder", "id": f"{gid}_dial", "radius": _r(R), "height": 0.04, "rotation": [90, 0, 0], "position": [0, 0, -0.04], "material": _mat("#fbf7ec")})
+        out.append({"type": "curve", "id": f"{gid}_rim", "x": f"{_r(R)}*cos(2*pi*u)", "y": f"{_r(R)}*sin(2*pi*u)", "z": "0", "color": "ink", "width": 5})
+        for h in range(12):
+            a = math.radians(h * 30)
+            out.append(_seg(f"{gid}_tk{h}", P(R * 0.9, a) + [0.0], P(R * 0.98, a) + [0.0], color="ink", width=4 if h % 3 == 0 else 2))
+            out.append(_label(f"{gid}_n{h}", str(h or 12), P(R * 0.78, a) + [0.01], None, size=0.15, color="ink"))
+    if t.get("reference"):
+        rx, ry = ex(_r(W), f"u*{_r(float(t['reference']))}*pi/180")
+        out.append({"type": "surface", "id": f"{gid}_ref", "x": rx.replace(f"{_r(W)}*", f"v*{_r(W)}*", 1), "y": ry.replace(f"{_r(W)}*", f"v*{_r(W)}*", 1), "z": "0.005",
+                    "uRange": [0, 1], "vRange": [0, 1], "resolution": [32, 2], "material": {"preset": "glow", "color": "#ffd34d", "opacity": 0.3, "doubleSided": True}})
+    if t.get("fill", True):
+        fx, fy = ex(_r(W), f"u*{th}*pi/180")
+        out.append({"type": "surface", "id": f"{gid}_fill", "x": fx.replace(f"{_r(W)}*", f"v*{_r(W)}*", 1), "y": fy.replace(f"{_r(W)}*", f"v*{_r(W)}*", 1), "z": "0.01",
+                    "uRange": [0, 1], "vRange": [0, 1], "resolution": [48, 2], "material": {"preset": "glow", "color": t.get("fill_color", "warn"), "opacity": 0.6 if clock else 0.45, "doubleSided": True}})
+    ax, ay = ex(rad, f"u*{th}*pi/180")
+    out += [arm(f"{gid}_arm0", "#16213a"),
+            {"type": "sphere", "id": f"{gid}_vertex", "radius": 0.05, "position": [0, 0, 0.03], "material": _mat("#16213a")},
+            {"type": "group", "id": f"{gid}_arm1g", "rotation": [0, 0, f"(-{th})" if clock else th], "children": [arm(f"{gid}_arm1", t.get("color", "#e0303a" if clock else "primary"))]},
+            {"type": "curve", "id": f"{gid}_arc", "x": ax, "y": ay, "z": "0.025", "color": "warn", "width": 4}]
     mid = math.radians(deg / 2)
-    out.append(_label(f"{gid}_deg", t.get("label", f"{_num(deg)}°"), [(rad + 0.25) * math.cos(mid), (rad + 0.2) * math.sin(mid), 0.03], at + dur, size=0.2, color="warn"))
+    lp = P(rad + 0.28, mid)
+    out.append(_label(f"{gid}_deg", t.get("label", f"{_num(deg)}°"), [lp[0], lp[1], 0.04], at + dur, size=_f(t, "size", 0.22), color="warn"))
     if t.get("name"):
-        out.append(_label(f"{gid}_name", t["name"], [L * 0.45, -0.3, 0.03], at + dur + 0.3, size=0.2, color="ink"))
+        out.append(_label(f"{gid}_name", t["name"], [0, -R - 0.25, 0.04] if clock else [L * 0.45, -0.3, 0.03], at + dur + 0.3, size=0.22, color="ink"))
     return out
 
 
@@ -699,7 +729,7 @@ DOCS = {
     "number_line": "from, to, step, label_every, fractions (denominator for k/n labels), marks [{value, label, at, color}], jumps [{from, to, at, label}] drawn as arcs",
     "area_grid": "cols, rows, fill [{count, color, at, label}] squares filled one by one, triangle {at, color, label} shades half (area of a triangle), width_label, height_label, label",
     "working": "lines [{text, at}] a worked sum written line by line on a small board (last line green); step, size",
-    "angle": "degrees, arm, at, dur: the angle opens to its size with arc and measure; name (\"acute angle\")",
+    "angle": "degrees (or hours on a clock), start (opens from this size, to carry on from the last beat), arm, at, dur: the angle opens with filled wedge, arc and measure; name (\"acute angle\"); clock: true draws a clock dial, hands from 12 turning clockwise; reference: 90 shows a faint 90-degree wedge to compare; fill: false for arms only",
     "measure": "from [x,y,z], to [x,y,z], label: a length marking between two points (relative to the teach position)",
     "coordinate_plane": "x [min,max], y [min,max], step, points [{x, y, label, at}], segments [{from:[x,y], to:[x,y], at}], plot {y: expression of X, at, dur, label}",
     "beakers": "beakers [{label, liquid colour, level 0..1, changes [{at, color, label}], bubbles {at, until}, precipitate {at, color, label}, strip {at, color, to, label}}]: glasses side by side; colour changes, fizzing, a solid settling, an indicator strip dipped and turning colour",
@@ -723,7 +753,7 @@ WRITER_MENU = {
     "number_line": "a number line with marked points and hops between them (adding, counting on, negatives, fractions)",
     "area_grid": "unit squares filled one by one (area by counting), optionally half shaded as a triangle",
     "working": "a sum worked line by line on a small board",
-    "angle": "an angle opening to its size with its arc and measure",
+    "angle": "an angle opening to its size with its arc and measure, also on a clock face (hands at any time)",
     "measure": "a length marked between two points",
     "coordinate_plane": "axes with points plotted (with guide lines), segments and a curve y = f(x)",
     "beakers": "glasses side by side whose liquids change colour, fizz, form a settling solid, or take an indicator strip that turns colour",
