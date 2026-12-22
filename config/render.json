@@ -52,7 +52,7 @@
       "center": 0.38,
       "lower": 0.62
     },
-    "popSize": 170,
+    "popSize": 120,
     "popHold": 0.9,
     "stickerSize": 54,
     "pinDistance": 150,

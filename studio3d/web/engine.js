@@ -1145,8 +1145,9 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     const dirAt = (az) => new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
     const solve = () => {
       let nodes;
-      if (ids) {   // every node with a listed id (copies made by `repeat` share their id)
+      if (ids) {   // every node with a listed id (copies made by `repeat` share their id); people in the scene are always framed
         const want = new Set(ids), seen = new Set(); nodes = [];
+        for (const n of root.children) if (['actor', 'presenter'].includes(n.userData.kind) && !want.has(n.name)) { want.add(n.name); ids.push(n.name); }
         root.traverse((n) => { if (want.has(n.name) && n.userData.kind && !nodes.some((m) => { for (let q = n.parent; q; q = q.parent) if (q === m) return true; return false; })) { nodes.push(n); seen.add(n.name); } });
         const missing = ids.filter((id) => !seen.has(id)); if (missing.length) self.warn(`camera.fit: unknown object id ${JSON.stringify(missing)}`);
       } else nodes = root.children.filter((n) => n.userData.kind && !skipKinds.has(n.userData.kind) && !n.userData.background);

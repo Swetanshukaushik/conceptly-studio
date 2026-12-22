@@ -132,6 +132,11 @@ class Scene3DDirector:
                             and not Scene3DDirector._relevant(k, text, focus, pack):
                         out.append(f"- {k}: {text.split('. ')[0].rstrip('.')}. (details on request: use it only if the topic needs it)")
                         continue
+                    if k == "teach" and isinstance(v, dict):   # the teaching kit: this subject's pieces in full, the rest by name (in `about`)
+                        from src.services.teach_kit import MOVES as _KM, PIECE_PACKS
+                        keep = PIECE_PACKS.get(pack)
+                        if keep:
+                            v = {**v, "fields": {f: x for f, x in v.get("fields", {}).items() if f not in _KM or f in keep}}
                     if isinstance(v, dict) and "about" in v:   # an object or overlay type: what it is, then its fields
                         out.append(f"- {k}: {v['about']}" + (f" Fields: {flat(v.get('fields', {}))}" if v.get("fields") else ""))
                     else:

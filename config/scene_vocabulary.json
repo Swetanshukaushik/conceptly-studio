@@ -349,9 +349,9 @@
    }
   },
   "teach": {
-   "about": "A teaching template: code stages a common teaching piece with real objects, exact geometry, spacing, labels, motions and sounds. USE ONE WHENEVER IT FITS the beat: counting moves (combine, groups, share, compare); maths (fraction_shape, number_line, area_grid, working, angle, measure, coordinate_plane); chemistry (beakers, particle_box, ph_scale); physics (forces, rays, circuit, graph_live); biology (cell, flow_path, life_cycle, cross_section, labelled). Put a move's fields DIRECTLY on the teach object, e.g. {\"type\":\"teach\",\"move\":\"fraction_shape\",\"id\":\"roti\",\"position\":[0,1,0],\"shape\":\"circle\",\"stages\":[{\"parts\":6,\"shaded\":3,\"at\":0.5}]} (the fields listed under each move name below). Diagram pieces stand upright facing the camera, about 2 units wide, centred on `position`; `scale` resizes. Parts get ids <id>_... ; frame the template with focus/camera.fit on its id. item = any model or prop spec plus optional width (spacing, default 0.28), e.g. {\"type\":\"model\",\"asset\":\"lemon\",\"height\":0.2} or {\"type\":\"prop\",\"prefab\":\"rupee_coin\"}.",
+   "about": "A teaching template: code builds a teaching piece with real objects, exact geometry and correct numbers, labels, motions and sounds. USE ONE WHENEVER IT FITS the beat. Counting: combine, groups, share, compare. Maths: fraction_shape, number_line, area_grid, working, angle, measure, coordinate_plane, shape_2d, rearrange, symmetry, circle_parts, unit_circle, solid, place_value, decimal_grid, pattern, balance, algebra_tiles, bar_model, double_number_line, factor_tree, chart, chance. Chemistry: beakers, particle_box, ph_scale, atom_model, reaction. Physics: forces, rays, circuit, graph_live, wave, magnet_field, orbit. Biology: cell, flow_path, life_cycle, cross_section, labelled. Put a move's fields DIRECTLY on the teach object, e.g. {\"type\":\"teach\",\"move\":\"fraction_shape\",\"id\":\"roti\",\"position\":[0,1,0],\"shape\":\"circle\",\"stages\":[{\"parts\":6,\"shaded\":3,\"at\":0.5}]}. Flat pieces stand upright facing the camera, about 2 units wide, centred on `position`; solids sit on the floor; `scale` resizes. Parts get ids <id>_... ; frame the piece with focus/camera.fit on its id. item = any model or prop spec plus optional width (spacing, default 0.28).",
    "fields": {
-    "move": "combine | groups | share | compare | fraction_shape | number_line | area_grid | working | angle | measure | coordinate_plane | beakers | particle_box | ph_scale | forces | rays | circuit | graph_live | cell | flow_path | life_cycle | cross_section | labelled",
+    "move": "combine | groups | share | compare | fraction_shape | number_line | area_grid | working | angle | measure | coordinate_plane | beakers | particle_box | ph_scale | forces | rays | circuit | graph_live | cell | flow_path | life_cycle | cross_section | labelled | shape_2d | rearrange | symmetry | circle_parts | unit_circle | solid | place_value | decimal_grid | pattern | balance | algebra_tiles | bar_model | double_number_line | factor_tree | chart | chance | atom_model | reaction | wave | magnet_field | orbit",
     "position": "where it stands (usually on the table top)",
     "at": "start second",
     "step": "seconds between stages",
@@ -377,7 +377,28 @@
     "flow_path": "nodes [{key, label, pos [x,y], item (optional model/prop), at}], links [{from, to, color, label, at}]: substances moving between places",
     "life_cycle": "stages [{label, item (optional model/prop), at}], close_at: stages round a circle joined by arrows",
     "cross_section": "layers [{label, color, r, at}] outermost first: concentric layers named from the outside in",
-    "labelled": "item (model/prop/image spec), callouts [{point [x,y,z], text, at}]: a labelled diagram with leader lines"
+    "labelled": "item (model/prop/image spec), callouts [{point [x,y,z], text, at}]: a labelled diagram with leader lines",
+    "shape_2d": "kind triangle|right_triangle|rectangle|square|parallelogram|rhombus|trapezium|regular (sides_count) or points [[x,y],...]; width, height; names (vertex letters); sides [labels] or unit (true lengths, unit_name); angles true (arcs, degrees, triangle sum); altitude (vertex index) with base; diagonals [[i,k]]; highlight [{side|angle: i, at, until}]; label",
+    "rearrange": "kind triangle_half_rectangle | parallelogram_to_rectangle | circle_to_rectangle (sectors) | pythagoras (3-4-5 unit squares); base, height, radius; at, dur; label: cut-and-move proofs of area formulas and Pythagoras",
+    "symmetry": "kind (regular with sides_count, rectangle, rhombus, ...), at, dur, label: one half folds over the mirror line onto the other",
+    "circle_parts": "parts [centre, radius, diameter, chord, arc, sector, tangent] drawn and named in order; radius, at, step",
+    "unit_circle": "degrees, at, dur: the angle sweeps; cos (horizontal) and sin (vertical) legs with their true values",
+    "solid": "kind cube|cuboid|cylinder|cone|sphere; length, breadth, height, radius (units), unit_name; unfold_at (cube/cuboid net opens, surface area), fill_at (unit cubes fill, volume), unroll_at (cylinder curved surface as a rectangle)",
+    "place_value": "number (whole), at, step: base-ten blocks by column (thousands cubes, hundreds flats, tens rods, ones) with each column's value",
+    "decimal_grid": "value (0.01..1), at: a 10x10 grid with tenths as columns and hundredths as squares",
+    "pattern": "kind square|triangular|odd_sum|cube|ap (first, diff), stages, at, step, label: a growing pattern stage by stage with each term",
+    "balance": "x (how many x), units, total (a·x + units = total, whole numbers), at, step: the same is done to both pans until x = value; the equation is written at each step",
+    "algebra_tiles": "kind square_sum|diff_squares|distributive, a, b, c: identities as areas",
+    "bar_model": "bars [{label, units}], total (or unit_value): ratio and parts-of-a-whole bars, the unit's value and each bar's amount",
+    "double_number_line": "pairs [[top, bottom], ...], top, bottom (names): two lines in step (proportion, rates, unit price)",
+    "factor_tree": "number: split into factors until primes (ringed), ending with the prime factorisation",
+    "chart": "kind bar|pictograph (per, key)|pie|line, data [{label, value}], title, ylabel: builds up item by item; pie shows percentages",
+    "chance": "kind coin|die, trials [10, 100, 1000], seed: bars of outcome counts settle towards the true probability (dashed line)",
+    "atom_model": "element (symbol or name, Z 1-20), at, step: nucleus with protons and neutrons, electrons filling shells (2, 8, 8, 2), configuration label",
+    "reaction": "equation e.g. \"2H2 + O2 -> 2H2O\" (must balance: refused otherwise), at, dur: atoms leave the reactant molecules and regroup into the products; atoms counted both sides",
+    "wave": "kind transverse|longitudinal, wavelength, amplitude, frequency, label: a moving particle wave with wavelength and amplitude marked (or compressions and rarefactions)",
+    "magnet_field": "lines, compasses [[x,y]], at, label: a bar magnet's real dipole field lines (N to S) drawn in turn, with compass needles along them",
+    "orbit": "kind day_night|phases|eclipse (which solar|lunar)|seasons, at, step: Sun, Earth and Moon geometry (not to scale, said on screen)"
    }
   }
  },

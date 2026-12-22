@@ -751,3 +751,14 @@ from src.services import teach_numbers as _num_kit  # noqa: E402  (numbers, alge
 MOVES.update(_num_kit.MOVES); DOCS.update(_num_kit.DOCS); WRITER_MENU.update(_num_kit.WRITER_MENU)
 from src.services import teach_science as _sci_kit  # noqa: E402  (science pieces)
 MOVES.update(_sci_kit.MOVES); DOCS.update(_sci_kit.DOCS); WRITER_MENU.update(_sci_kit.WRITER_MENU)
+
+# Which pieces each subject pack is shown in full (the designer's manual lists the rest by name only).
+_ALL = set(MOVES)
+PIECE_PACKS = {
+    "maths": {"fraction_shape", "number_line", "area_grid", "working", "angle", "measure", "coordinate_plane", "graph_live", "shape_2d", "rearrange", "symmetry",
+              "circle_parts", "unit_circle", "solid", "place_value", "decimal_grid", "pattern", "balance", "algebra_tiles", "bar_model", "double_number_line",
+              "factor_tree", "chart", "chance", "labelled"},
+    "physics": {"forces", "rays", "circuit", "graph_live", "wave", "magnet_field", "orbit", "measure", "labelled", "flow_path", "particle_box", "chart", "working", "coordinate_plane"},
+    "chemistry": {"beakers", "particle_box", "ph_scale", "atom_model", "reaction", "labelled", "flow_path", "chart", "working"},
+    "biology": {"cell", "flow_path", "life_cycle", "cross_section", "labelled", "chart", "beakers", "particle_box"},
+}

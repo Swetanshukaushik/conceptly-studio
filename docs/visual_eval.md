@@ -7,31 +7,39 @@ Scene designer on fixed topics (config/visual_eval.json), one frame per beat sco
 | templates_v1 | 10 | 4.11 | 0 of 76 |  |
 | engine_v2 | 10 | 4.20 | 0 of 76 |  |
 | designer_v3 | 8 | 4.15 | 0 of 61 |  |
+| designer_v4 | 8 | 3.82 | 0 of 62 | 4.39 |
+| dev_v1 | 1 | 3.25 | 0 of 8 | 3.12 |
+| dev_v2 | 4 | 4.47 | 0 of 30 | 5.93 |
+| dev_v3 | 4 | 4.57 | 0 of 30 | 5.60 |
 
-| Topic | templates_v1 | engine_v2 | designer_v3 |
-|---|---|---|---|
-| Order Of Operations | 4.62 | 4.5 | 4.38 |
-| Equivalent Fractions | 4.14 | 3.71 | 3.57 |
-| Area of a Triangle | 4.5 | 4 |  |
-| Simple Machines: The Lever | 4 | 4.62 | 4.75 |
-| The Water Cycle | 4.56 | 4.44 | 4.33 |
-| How the Heart Pumps Blood | 4 | 4.14 | 4.43 |
-| Acids and Bases in the Kitchen | 3.25 | 3.75 | 3.88 |
-| Latitudes and Longitudes | 4.43 | 4.14 | 3.86 |
-| The Harappan Cities | 3.86 | 4.14 |  |
-| Separation of Substances | 3.57 | 4.43 | 3.86 |
+| Topic | templates_v1 | engine_v2 | designer_v3 | designer_v4 | dev_v1 | dev_v2 | dev_v3 |
+|---|---|---|---|---|---|---|---|
+| Order Of Operations | 4.62 | 4.5 | 4.38 | 4.12 |  |  |  |
+| Equivalent Fractions | 4.14 | 3.71 | 3.57 | 3.14 |  |  |  |
+| Area of a Triangle | 4.5 | 4 |  | 3.62 |  |  |  |
+| Simple Machines: The Lever | 4 | 4.62 | 4.75 | 4.62 |  |  |  |
+| The Water Cycle | 4.56 | 4.44 | 4.33 | 4.11 |  |  |  |
+| How the Heart Pumps Blood | 4 | 4.14 | 4.43 | 3.43 |  |  |  |
+| Acids and Bases in the Kitchen | 3.25 | 3.75 | 3.88 | 3.38 |  |  |  |
+| Latitudes and Longitudes | 4.43 | 4.14 | 3.86 | 4 |  |  |  |
+| The Harappan Cities | 3.86 | 4.14 |  |  |  |  |  |
+| Separation of Substances | 3.57 | 4.43 | 3.86 |  |  |  |  |
+| Adding Fractions with Unlike Denominators |  |  |  |  | 3.25 | 4.5 | 4.88 |
+| Image Formed by a Convex Lens |  |  |  |  |  | 3.86 | 4.71 |
+| Acids, Bases and Indicators |  |  |  |  |  | 4.29 | 3.86 |
+| Plant and Animal Cells |  |  |  |  |  | 5.12 | 4.75 |
 
-## Weakest scenes in `designer_v3`
+## Weakest scenes in `dev_v3`
 
-- Acids and Bases in the Kitchen, beat 4: 2/10: There are no three glasses, so the beat's main idea is missing.; A large red prohibition sign is cropped at the left edge and dominates the frame, but nothing is shown being tasted.; There is no indicator and no kitchen set. The scene is empty apart from the character.
-- Equivalent Fractions, beat 4: 3/10: The roti isn't visibly cut into quarters, and there is no before/after showing 1 of 2 becoming 2 of 4.; The 2/4 tag covers the roti's center.; There is no '×2' cue for the top and bottom numbers.
-- Equivalent Fractions, beat 5: 3/10: The roti shows no sixths or cut lines, so '3 of 6' isn't visible.; There is no 3/6 label and no '×3' cue.; It looks almost the same as the beat 4 frame.
-- Equivalent Fractions, beat 6: 3/10: The roti has no twelve wedges, so six of twelve can't be seen.; The 'bottom ×6' tag overlaps the '1/2' tag and the pot, so the text collides and is hard to read.; The tag says 'bottom ×6', but the narration is about finding the top number. There is no 2×6=12 or 1×6=6 shown.
-- Latitudes and Longitudes, beat 1: 3/10: Only one student is fully visible, and he is a stick figure with his arm stretched out. The narration describes eight students standing in row three.; A second student is cropped at the right edge. There is no row or classroom, and the background is a brick wall with a black void below.; The label 'Row three: eight students' is small and doesn't show the scene. The viewer can't tell which student is 'you'.
-- Latitudes and Longitudes, beat 7: 3/10: The globe is bare, with no rings, meridians or marker. Nothing shows 'one number draws a ring, two pin a place'.; The students and the row and seat from beat 1 are missing, so the payoff doesn't connect back to the opening.; The globe is small and sits in the upper-middle of the frame. The caption overlaps the table and the dark floor.
-- Separation of Substances, beat 6: 3/10: The 'salt stays' label is a green blob overlapping the plate and vapour. It is illegible and covers the subject.; The white ring of salt is hard to tell apart from the vapour balls.; The plate fills the frame but is blurry and washed out.
-- Separation of Substances, beat 7: 3/10: The three mixtures are tiny and sit in a distant strip. The 'dissolving' label is faded and barely legible.; The labels are small and float above the objects. They are not clearly tied to each mixture.; Most of the frame is empty. Amma is large with arms raised, but she is the wrong focus.
-- The Water Cycle, beat 7: 3/10: Only a thin row of tiny blue dots is visible, with no cloud and no growing drops.; No rain falls onto the road.; The scene is almost empty and the subject is too small.
-- Acids and Bases in the Kitchen, beat 5: 3/10: The turmeric strip is not shown dipping into soap water, and nothing turns red.; The 'Soap water' and 'Lemon water' labels overlap each other and sit on the counter edge, so they are hard to read.; The glasses are cropped at the bottom and left, and the counter is cut off.
-- Equivalent Fractions, beat 1: 4/10: Rohan's half and Meera's two quarters don't read as two equal rotis. The left roti is mostly hidden behind the 1/2 tag, and the right roti is plain with no quarter lines.; The 1/2 tag covers Rohan's roti.; The pot sits on the counter and clutters the subject.
-- Equivalent Fractions, beat 2: 4/10: The 2/4 tag and the red '<' badge overlap the roti and the pot, so the subject is crowded.; The rotis are tiny, and Rohan's half doesn't look big while Meera's quarters look small.; The '<' badge is confusing, because it appears to say 1/2 is less than 2/4. That reinforces the wrong idea without showing the trap.
+- Acids, Bases and Indicators, beat 7: 3/10: Glass B is not highlighted green or pointed at.; The strips show no clear A red, B blue, C unchanged, D red pattern. They all look alike and float above the glasses.; The scene is tiny, and the name tags overlap each other and the glasses.
+- Image Formed by a Convex Lens, beat 1: 4/10: The tiny inverted tree on the white screen isn't recognisable. It shows only a glowing white rectangle.; The newspaper is a small, unreadable 'NEWS' block, and no upright letters are visibly swelling.; The big 'SHRINK' text is the hero of the START frame. It reads as text on a dark scene.
+- Image Formed by a Convex Lens, beat 7: 4/10: The formula card is garbled at START (stray symbols), and the equation is tiny.; The real-small image and the virtual-upright image are tiny and hard to read side by side.; The 'real, smaller' and 'virtual, upright' tags collide with the bottom edge of the formula card.
+- Acids, Bases and Indicators, beat 1: 4/10: Meera is not visible in the START or END frame, so the 'puzzled' requirement is missing.; Glass D is cut off or hidden in the START frame, and the glasses are cropped at the left edge.; The professor fills the bottom right and takes attention from the glasses.
+- Acids, Bases and Indicators, beat 2: 4/10: The red cross is faint, pale yellow and small. It needs to be a bold red cross with a red glow over glass A.; The NO TASTE label is tiny and pale, and it sits far from the glass. Make it large, red and legible.; The cross and label float above the shelf, not over glass A.
+- Acids, Bases and Indicators, beat 3: 4/10: The giant INDICATOR text is the hero at the start, which makes it a text card.; The scene shrinks, and the glasses and strips are tiny.; The blue strip does not clearly hover over glass A. It is placed off to the left in the END frame.
+- Acids, Bases and Indicators, beat 4: 4/10: The blue strip is never dipped in glass A. It floats above the shelf, and only a sliver of it looks red.; Glass A is hidden behind Meera and its yellow tint barely shows.; The ACID label is small and sits above the strip, not on glass A.
+- Acids, Bases and Indicators, beat 5: 4/10: The red strip does not clearly dip in B or turn blue. Only a faint part of the strip looks blue.; The BASE label floats high above the shelf and is tiny.; The red strip in A is not clearly shown still in the glass, and it sits apart from the A ACID tag.
+- Acids, Bases and Indicators, beat 6: 4/10: No strip is dipped in C, and the NEUTRAL label floats at the top, not on C.; The blue strip over D is only partly red, and the ACID label is tiny and not near D.; The labels are far from their glasses.
+- Adding Fractions with Unlike Denominators, beat 2: 4/10: The 2/5 roti shows a red wedge with no visible 5-part cut. It does not show 2 of 5 parts shaded.; The 2/5 roti is not visibly smaller than the 1/2 roti, so the comparison does not make the point.; The red cross sits above the roti rather than on it.
+- Adding Fractions with Unlike Denominators, beat 6: 4/10: The START frame shows shapeless saffron and blue fragments, not clean sixth pieces. They are not clearly sliding onto a single roti.; The final roti is small and green, not saffron and blue. It has 5/6 shaded, but its parts are hard to count.; The working lines are not all visible at the START. The 'more than 1/2' tag crowds the board.
+- Adding Fractions with Unlike Denominators, beat 7: 4/10: The strips are faint and low-contrast. At the START the 4-part and 6-part strips are almost washed out.; At the END the strips are hidden behind the equation card, and the ×3 and ×2 tags are partly covered.; The 12-part strips are tiny and hard to read, and the shaded counts of 3 and 2 are unclear. The result strip is green and the 5/12 label overlaps the table and glass.
