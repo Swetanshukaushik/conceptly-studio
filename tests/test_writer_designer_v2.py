@@ -46,6 +46,7 @@ def test_writer_v2_revises_once_when_a_score_is_low_and_keeps_the_visual_world(m
 
     monkeypatch.setattr(writer_v2.LLMFactory, "generate_json", staticmethod(fake))
     monkeypatch.setattr(writer_v2.WriterV2, "_verified", classmethod(lambda cls, out, *a: (out, {"status": "no_numbers"})))
+    monkeypatch.setattr(writer_v2.WriterV2, "fact_check", classmethod(lambda cls, *a, **k: {"status": "off"}))   # covered in test_writer_fact_check
     _, script, _ = writer_v2.WriterV2.write("Order", "NCERT", 7, "Mathematics", ReelGenerationTier.FREE, provider="CLAUDE_CODE")
     assert calls == ["TeachingPlan", "WriterOutput", "Critique", "WriterOutput"]   # plan, draft, critique, one revision (not re-scored)
     assert script.visual_world.startswith("A tin of 30 marbles")
@@ -61,6 +62,7 @@ def test_writer_v2_skips_the_revision_when_the_draft_is_good(monkeypatch):
 
     monkeypatch.setattr(writer_v2.LLMFactory, "generate_json", staticmethod(fake))
     monkeypatch.setattr(writer_v2.WriterV2, "_verified", classmethod(lambda cls, out, *a: (out, {"status": "no_numbers"})))
+    monkeypatch.setattr(writer_v2.WriterV2, "fact_check", classmethod(lambda cls, *a, **k: {"status": "off"}))   # covered in test_writer_fact_check
     writer_v2.WriterV2.write("Order", "NCERT", 7, "Mathematics", ReelGenerationTier.FREE, provider="CLAUDE_CODE")
     assert calls == ["TeachingPlan", "WriterOutput", "Critique"]
 

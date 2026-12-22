@@ -81,6 +81,26 @@ class Critique(BaseModel):
         return sum(getattr(self, k) for k in SCORES)
 
 
+class FactIssue(BaseModel):
+    quote: str = Field(description="the narration's words, exactly as written")
+    problem: str = Field(description="what is wrong: contradicts the textbook, scientifically wrong, or beyond the class")
+    fix: str = Field(description="a corrected statement at the class's level")
+
+
+class FactReview(BaseModel):
+    issues: List[FactIssue] = Field(default_factory=list)
+
+
+FACT_PROMPT = (
+    "You are a strict subject teacher checking a short narrated lesson for school students against the NCERT textbook text given. "
+    "List only real problems: a statement that contradicts the textbook, a statement that is scientifically or mathematically wrong, "
+    "or a term or idea well beyond the class (only if it would confuse a student). Simplifications the textbook itself makes are fine, "
+    "and so is an everyday example the textbook does not use, as long as it is correct. Quote the narration exactly. "
+    "Do not flag a correct term only because the textbook words it differently (for example 'first quarter'), wording you would merely "
+    "polish, or anything you yourself judge to be fine. Each item must be something a teacher would correct in class. "
+    "If there is nothing wrong, return an empty list. Reply with the JSON only.")
+
+
 class WriterV2(WriterAgent):
     last_report: Dict[str, Any] = {}
 
@@ -178,6 +198,32 @@ class WriterV2(WriterAgent):
         return LLMFactory.generate_json(system_prompt=_prompt("critic"), user_prompt=user, response_model=Critique, tier=tier, provider=provider, profile="writer")
 
     @classmethod
+    def fact_check(cls, out: WriterOutput, topic_title: str, class_level, subject: str, tier, provider) -> Dict[str, Any]:
+        """The narration checked against the NCERT sections for the topic (local corpus). Returns {status, refs, issues}; never blocks the reel:
+        no corpus, no matching section or a failed call is recorded and the script goes on unchanged."""
+        try:
+            from src.services import ncert_packs
+            from src.services.reel_options import SUBJECT_KEY
+            subj = SUBJECT_KEY.get((subject or "").strip().lower())
+            hit = ncert_packs.retrieve(topic_title, cls=int(class_level), subject=subj, k=3, limit=3500) if subj and str(class_level).isdigit() else {"text": ""}
+        except Exception as e:
+            return {"status": "no_text", "error": str(e)[:200]}
+        if not (hit.get("text") or "").strip():
+            return {"status": "no_text"}
+        refs = [x.get("ref") for x in hit.get("sections", [])]
+        narration = "\n".join(f"Beat {a.act_number}: {a.spoken_text}" for a in out.script.acts)
+        user = json.dumps({"class": class_level, "subject": subject, "topic": topic_title, "ncert_text": hit["text"], "narration": narration}, ensure_ascii=False)
+        try:
+            rev = LLMFactory.generate_json(system_prompt=FACT_PROMPT, user_prompt=user, response_model=FactReview, tier=tier, provider=provider, profile="writer")
+        except Exception as e:
+            from src.services.errors import swallowed; swallowed("writer_v2.fact_check", e)
+            return {"status": "failed", "refs": refs, "error": str(e)[:200]}
+        if not isinstance(rev, FactReview):   # an answer of the wrong shape counts as no check, never as a crash
+            return {"status": "failed", "refs": refs, "error": f"unexpected answer {type(rev).__name__}"}
+        issues = [i.model_dump() for i in rev.issues if i.quote.strip()]
+        return {"status": "issues" if issues else "clean", "refs": refs, "issues": issues}
+
+    @classmethod
     def write(cls, topic_title: str, exam_type: str, class_level: Optional[int], subject: str, tier: ReelGenerationTier, avatar_name: Optional[str] = None,
               provider: Optional[str] = "AUTO", target_duration_sec: int = 60, topic_id: Optional[str] = None,
               notes: Optional[str] = None) -> Tuple[DomainPedagogyDossier, ReelScript, QuizPayload]:
@@ -213,6 +259,15 @@ class WriterV2(WriterAgent):
                 crit = cls.critique(out, plan, class_level, subject, tier, provider); history.append(crit.model_dump())
         cls._drop_cta(out)
         out, verification = cls._verified(out, subject, user, tier, provider, profile)
+        facts = cls.fact_check(out, topic_title, class_level, subject, tier, provider) if cfg.get("fact_check", True) else {"status": "off"}
+        if facts.get("issues"):   # one rewrite with the teacher's corrections, then the numbers are checked again
+            fix = (user + "\n\nYOUR ANSWER:\n" + out.model_dump_json() + "\n\nA teacher checked the narration against the NCERT textbook and found these "
+                   "problems. MUST FIX every one (use the given fix or an equally correct wording at the class's level), keep everything else, "
+                   "and return the full corrected answer:\n" + "\n".join(f"- \"{i['quote']}\": {i['problem']} -> {i['fix']}" for i in facts["issues"]))
+            out = LLMFactory.generate_json(system_prompt=cls.system_prompt(), user_prompt=fix, response_model=WriterOutput, tier=tier, provider=provider, profile=profile)
+            cls._drop_cta(out)
+            out, verification = cls._verified(out, subject, user, tier, provider, profile)
+            facts["status"] = "fixed"
         dossier, script, quiz = out.dossier, out.script, out.quiz
         script.math_claims = [c.model_dump(exclude_none=True) for c in out.claims] or None
         script.math_verification = verification
@@ -228,7 +283,7 @@ class WriterV2(WriterAgent):
         for act, beat in zip(script.acts, plan.beats):   # the plan's hero visual travels with the act to the 3D designer
             if beat.hero and beat.hero.strip().lower() not in ("scene", "none") and "hero piece:" not in act.visual_direction.lower():
                 act.visual_direction = f"{act.visual_direction.rstrip()} Hero piece: {beat.hero.strip()}."
-        cls.last_report = {"version": 2, "plan": plan.model_dump(), "critiques": history,
+        cls.last_report = {"version": 2, "plan": plan.model_dump(), "critiques": history, "fact_check": facts,
                            "draft_scores": {k: history[0][k] for k in SCORES},
                            "revised": int(history[0] and min(history[0][k] for k in SCORES) < int(cfg["min_score"]))}
         return dossier, script, quiz
