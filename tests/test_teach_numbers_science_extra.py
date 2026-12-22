@@ -48,3 +48,15 @@ def test_clock_model_gives_way_to_angle_clock():
          "camera": {"fit": ["wclock"]}, "must_show": [{"what": "clock at 3", "ids": ["wclock"]}]}
     D._drop_clashing_props(d)
     assert [o["id"] for o in d["objects"]] == ["ang"] and d["camera"]["fit"] == ["ang"] and d["must_show"][0]["ids"] == ["ang"]
+
+
+def test_angles_side_by_side_and_slide():
+    g = _one("angle", angles=[{"degrees": 90, "arm": 1.4}, {"degrees": 90, "arm": 0.6}], slide_at=2.0)
+    kids = {c["id"]: c for c in g["children"]}
+    assert "T_g0" in kids and kids["T_g1"]["do"][0]["move"][:2] == kids["T_g0"]["position"][:2]
+    assert "same angle: they fit exactly" in _labels(g)
+
+
+def test_reaction_names_its_molecules():
+    labs = _labels(_one("reaction", equation="2H2 + O2 -> 2H2O"))
+    assert labs.count("H₂") == 2 and "O₂" in labs and labs.count("H₂O") == 2 and "2H₂ + O₂ → 2H₂O" in labs

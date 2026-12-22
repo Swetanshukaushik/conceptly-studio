@@ -1456,7 +1456,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       default: warn(`Unknown object type "${o.type}"`); node = new THREE.Group();
     }
 
-    node.name = o.id || o.type; node.userData.kind = o.type; node.userData.autosize = o.type === 'label' && !!o.id && o.autosize !== false; node.userData.noGrass = !!o.noGrass; node.userData.background = !!o.background; node.userData.helper = !!o.helper;
+    node.name = o.id || o.type; node.userData.kind = o.type; node.userData.autosize = o.type === 'label' && !!o.id && o.autosize !== false; node.userData.fixed = o.type === 'label' && o.autosize === false; node.userData.noGrass = !!o.noGrass; node.userData.background = !!o.background; node.userData.helper = !!o.helper;
     if (o.id) index[o.id] = node;
     node.traverse((n) => { if (n.isMesh) { n.castShadow = castShadow; n.receiveShadow = o.receiveShadow !== false; } });
 
@@ -1772,8 +1772,9 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       if (world) p.applyMatrix4(world); n.position.copy(p); n.updateMatrixWorld(true);
       L.r = { ...L.r, x0: L.r.x0 + dx, x1: L.r.x1 + dx, y0: L.r.y0 + dy, y1: L.r.y1 + dy };
     };
-    const placed = [], pad = 0.012;
+    const pad = 0.012, placed = labs.filter((L) => L.n.userData.fixed);   // fixed labels (a dial's numbers) stay put; the others move around them
     for (const L of labs) {
+      if (L.n.userData.fixed) continue;
       for (let guard = 0; guard < 8; guard++) {
         const P = placed.find((Q) => Math.min(L.r.x1, Q.r.x1) - Math.max(L.r.x0, Q.r.x0) > 0 && Math.min(L.r.y1, Q.r.y1) - Math.max(L.r.y0, Q.r.y0) > 0);
         if (!P) break;

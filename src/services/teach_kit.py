@@ -230,6 +230,30 @@ def angle(t: Dict[str, Any]) -> List[Obj]:
     clockwise; `hours` sets the size as hours past 12 (30 degrees each). `reference`: a faint wedge of that size to compare with."""
     gid, L = t["id"], _f(t, "arm", 1.2)
     clock = bool(t.get("clock"))
+    if isinstance(t.get("angles"), list) and t["angles"]:   # several angles side by side, opening one after another
+        subs, out = t["angles"], []
+        base = {k: v for k, v in t.items() if k not in ("angles", "slide_at", "id", "label", "name", "fit_label", "stagger")}
+        widths = [(_f({**base, **a}, "arm", L) * (2.6 if (a.get("clock", clock)) else 1.7)) for a in subs]
+        x, xs = -sum(widths) / 2, []
+        for w in widths:
+            xs.append(x + w / 2); x += w
+        slide = t.get("slide_at")
+        for k, a in enumerate(subs):
+            sub = {**base, **({"color": "#e0303a", "fill_color": "#ff6aa2"} if slide is not None and k else {}), **a, "id": f"{gid}_{k}"}
+            sub.setdefault("at", _f(t, "at", 0.5) + _f(t, "stagger", 0.6) * k)
+            arm = _f(sub, "arm", L); ox = 0 if sub.get("clock") else -arm / 2   # a plain angle's vertex sits left of its middle
+            kids = angle(sub)
+            if slide is not None and k:   # once on top of the first, its own measure would sit on the first one's
+                for c in kids:
+                    if c.get("id") == f"{gid}_{k}_deg":
+                        c.update(_vanish(float(slide)))
+            g: Obj = {"type": "group", "id": f"{gid}_g{k}", "position": _p(xs[k] + ox, 0, 0.0), "children": kids}
+            if slide is not None and k:   # slide this angle onto the first: vertex on vertex, arm on arm
+                g["do"] = [{"move": _p(xs[0] + (0 if subs[0].get("clock", clock) else -_f({**base, **subs[0]}, "arm", L) / 2), 0, 0.05 * k), "at": _r(float(slide)), "dur": 1.0}]
+            out.append(g)
+        if slide is not None and t.get("fit_label", "same angle: they fit exactly"):
+            out.append(_label(f"{gid}_fit", t.get("fit_label", "same angle: they fit exactly"), [0, -0.55, 0.06], float(slide) + 1.1, size=0.2, color="good"))
+        return out
     deg = _f(t, "hours", 0) * 30 if t.get("hours") is not None else _f(t, "degrees", 60)
     d0 = _f(t, "start", 0)
     at, dur = _f(t, "at", 0.5), _f(t, "dur", 1.2)
@@ -249,7 +273,7 @@ def angle(t: Dict[str, Any]) -> List[Obj]:
         for h in range(12):
             a = math.radians(h * 30)
             out.append(_seg(f"{gid}_tk{h}", P(R * 0.9, a) + [0.0], P(R * 0.98, a) + [0.0], color="ink", width=4 if h % 3 == 0 else 2))
-            out.append(_label(f"{gid}_n{h}", str(h or 12), P(R * 0.78, a) + [0.01], None, size=0.15, color="ink"))
+            out.append(_label(f"{gid}_n{h}", str(h or 12), P(R * 0.78, a) + [0.01], None, size=_r(0.15 * min(1.0, R / 1.34)), color="ink", autosize=False))   # dial numbers scale with the dial
     if t.get("reference"):
         rx, ry = ex(_r(W), f"u*{_r(float(t['reference']))}*pi/180")
         out.append({"type": "surface", "id": f"{gid}_ref", "x": rx.replace(f"{_r(W)}*", f"v*{_r(W)}*", 1), "y": ry.replace(f"{_r(W)}*", f"v*{_r(W)}*", 1), "z": "0.005",
@@ -729,7 +753,7 @@ DOCS = {
     "number_line": "from, to, step, label_every, fractions (denominator for k/n labels), marks [{value, label, at, color}], jumps [{from, to, at, label}] drawn as arcs",
     "area_grid": "cols, rows, fill [{count, color, at, label}] squares filled one by one, triangle {at, color, label} shades half (area of a triangle), width_label, height_label, label",
     "working": "lines [{text, at}] a worked sum written line by line on a small board (last line green); step, size",
-    "angle": "degrees (or hours on a clock), start (opens from this size, to carry on from the last beat), arm, at, dur: the angle opens with filled wedge, arc and measure; name (\"acute angle\"); clock: true draws a clock dial, hands from 12 turning clockwise; reference: 90 shows a faint 90-degree wedge to compare; fill: false for arms only",
+    "angle": "degrees (or hours on a clock), start (opens from this size, to carry on from the last beat), arm, at, dur: the angle opens with filled wedge, arc and measure; name (\"acute angle\"); clock: true draws a clock dial, hands from 12 turning clockwise; reference: 90 shows a faint 90-degree wedge to compare; fill: false for arms only; angles: [{degrees, arm, name, color}, ...] draws several side by side (compare acute, obtuse, reflex together; stagger s between them); slide_at: the later angles slide onto the first to show they are equal (fit_label)",
     "measure": "from [x,y,z], to [x,y,z], label: a length marking between two points (relative to the teach position)",
     "coordinate_plane": "x [min,max], y [min,max], step, points [{x, y, label, at}], segments [{from:[x,y], to:[x,y], at}], plot {y: expression of X, at, dur, label}",
     "beakers": "beakers [{label, liquid colour, level 0..1, changes [{at, color, label}], bubbles {at, until}, precipitate {at, color, label}, strip {at, color, to, label}}]: glasses side by side; colour changes, fizzing, a solid settling, an indicator strip dipped and turning colour",
