@@ -30,6 +30,8 @@ def apply(spec, design):
         out.pop("header", None) if design["layout"] == "full" else None
     if design.get("narrator") is False:   # redesigned scenes use the whole frame; an on-screen narrator character would cover them
         out.pop("narrator", None)
+    elif isinstance(design.get("narrator"), dict):   # scenes that bring the presenter into the set need his character
+        out["narrator"] = design["narrator"]
     missing = [s.get("beat") for s in out["scenes"] if str(s.get("beat")) not in design["scenes"]]
     if missing:
         raise SystemExit(f"scenes.json has no scene for beat(s) {missing}")

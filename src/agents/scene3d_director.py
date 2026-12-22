@@ -508,11 +508,13 @@ class Scene3DDirector:
         provider: str = "AUTO",
         route: Optional[Dict[str, Any]] = None,
         look: Optional[str] = None,
+        beats: Optional[List[Dict[str, Any]]] = None,
     ) -> Storyboard:
+        """`beats`: design these beats instead of splitting the script (a live reel's own beats, so new scenes fit its recorded voice)."""
         if route is None:
             from src.services.concept_router import route as route_topic
             route = route_topic(subject, script.topic_title, tier=tier, provider=provider)
-        beats = cls.split_beats(script)
+        beats = beats or cls.split_beats(script)
         if not beats:
             raise Scene3DPlanError("Script has no narration to visualise.")
         world = getattr(script, "visual_world", None)
