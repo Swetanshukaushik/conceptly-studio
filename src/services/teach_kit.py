@@ -211,7 +211,7 @@ def area_grid(t: Dict[str, Any]) -> List[Obj]:
 
 def working(t: Dict[str, Any]) -> List[Obj]:
     """A small chalkboard on which a worked sum appears line by line (the last line, the answer, in green)."""
-    gid, lines = t["id"], t.get("lines") or []
+    gid, lines = t["id"], t.get("lines") or t.get("steps") or []
     at0, step, sz = _f(t, "at", 0.4), _f(t, "step", 1.0), _f(t, "size", 0.2)
     W = _f(t, "width", max(1.6, 0.13 * sz / 0.2 * max([len(str(l.get("text", l)) if isinstance(l, dict) else len(str(l))) for l in lines] or [8]) + 0.5))
     H = 0.35 + len(lines) * sz * 1.7

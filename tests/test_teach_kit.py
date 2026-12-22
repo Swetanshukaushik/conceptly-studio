@@ -80,3 +80,11 @@ def test_the_renderer_builds_every_piece_without_problems():
     spec = {"version": 1, "look": "daylight_studio", "layout": "full", "duration": 4.0 * len(scenes), "captions": [], "scenes": scenes}
     hard = [m for m in Studio3DEngine.lint(spec) if not any(s in m for s in ("too small to read", "overlap each other", "cropped by the edge"))]
     assert not hard, hard
+
+
+def test_fields_nested_under_params_or_the_move_name_are_used():
+    for obj in ({"params": {"stages": [{"parts": 6, "shaded": 3}]}}, {"fraction_shape": {"stages": [{"parts": 6, "shaded": 3}]}}):
+        problems, g = _expand("fraction_shape", obj)
+        assert not problems and next(o for o in g["children"] if o["id"] == "kit_s0_label")["text"] == "3/6"
+    problems, _ = _expand("fraction_shape", {})
+    assert problems and "defaults" in problems[0]

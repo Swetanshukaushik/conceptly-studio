@@ -127,6 +127,14 @@ def expand(design: Dict[str, Any]) -> List[str]:
     for i, o in enumerate(list(objs)):
         if not isinstance(o, dict) or o.get("type") != "teach":
             continue
+        flat = dict(o)   # fields may come flat, under "params", or under the move's own name: all mean the same
+        for k in ("params", o.get("move")):
+            if isinstance(o.get(k), dict):
+                flat = {**o[k], **{kk: vv for kk, vv in flat.items() if kk != k}}
+        if flat is not o:
+            objs[objs.index(o)] = flat; o = flat
+        if not set(o) - {"type", "move", "id", "position", "rotation", "scale", "appear", "vanish", "at", "step"}:
+            problems.append(f"teach '{o.get('id')}' ({o.get('move')}) has none of its own fields, so it draws only defaults: put them on the object, e.g. stages, parts, lines, beakers")
         fn = MOVES.get(o.get("move"))
         if not fn or not o.get("id"):
             problems.append(f"teach object needs an id and a move from {sorted(MOVES)}; got {o.get('move')!r}")
