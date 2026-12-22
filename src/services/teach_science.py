@@ -100,14 +100,14 @@ def reaction(t: Dict[str, Any]) -> List[Obj]:
             cr[el] += n * c
     if cl != cr:
         raise ValueError("reaction is not balanced: " + ", ".join(f"{el} {cl[el]} vs {cr[el]}" for el in sorted(set(cl) | set(cr)) if cl[el] != cr[el]))
-    s = 0.09
+    s = _f(t, "atom", 0.17)
 
     def layout(side, x0, x1):
         """Atom slots per molecule: each molecule a small cluster, molecules spread over [x0, x1] in rows."""
         mols = [f for n, f in side for _ in range(n)]
         slots = []; cols = max(1, min(3, len(mols))); w = (x1 - x0) / cols
         for m, f in enumerate(mols):
-            cx = x0 + w * (m % cols + 0.5); cy = 0.35 - 0.55 * (m // cols)
+            cx = x0 + w * (m % cols + 0.5); cy = 0.3 - 0.85 * (m // cols)
             atoms = [el for el, c in sorted(_atoms(f).items(), key=lambda e: -len(e[0]) - (e[0] != "H") * 2) for _ in range(c)]
             heavy = [a for a in atoms if a != "H"] or atoms[:1]; centre = heavy[0]; rest = list(atoms); rest.remove(centre)
             slots.append((centre, cx, cy, f))
@@ -115,19 +115,23 @@ def reaction(t: Dict[str, Any]) -> List[Obj]:
                 ang = math.pi / 2 + 2 * math.pi * i / max(1, len(rest)) + (math.pi / 6 if len(rest) == 2 else 0)
                 slots.append((el, cx + 2.0 * s * math.cos(ang), cy + 2.0 * s * math.sin(ang), f))
         return slots, mols
-    ls, lm = layout(L, -1.5, -0.25); rs, rm = layout(R, 0.25, 1.5)
-    out: List[Obj] = [{"type": "arrow", "id": f"{gid}_arrow", "from": [-0.15, 0.1, 0], "to": [0.15, 0.1, 0], "color": "ink", "thickness": 0.015}]
+    ls, lm = layout(L, -1.9, -0.35); rs, rm = layout(R, 0.35, 1.9)
+    out: List[Obj] = [{"type": "arrow", "id": f"{gid}_arrow", "from": [-0.22, 0.1, 0], "to": [0.22, 0.1, 0], "color": "ink", "thickness": 0.03}]
     free = list(range(len(rs)))
     for k, (el, x, y, _) in enumerate(ls):   # every reactant atom moves to a product slot of the same element
         j = next(q for q in free if rs[q][0] == el); free.remove(j); _, tx, ty, _ = rs[j]
         out.append({"type": "sphere", "id": f"{gid}_a{k}", "radius": _r(s * (1.25 if el != "H" else 0.85)), "position": _p(x, y, 0), "material": _mat(CPK.get(el, "#c9b38a")),
                     "do": [{"move": _p(tx, ty, 0), "at": _r(at + 0.03 * k), "dur": _r(dur)}]})
-    out.append(_label(f"{gid}_eq", eq.replace("->", "→"), [0, 0.95, 0], None, size=0.18, color="ink"))
+    out.append(_label(f"{gid}_eq", eq.replace("->", "→"), [0, 1.15, 0], None, size=_f(t, "size", 0.26), color="ink"))
     count = "   ".join(f"{el}: {cl[el]} = {cr[el]}" for el in sorted(cl))
-    out.append(_label(f"{gid}_count0", t.get("label", "atoms before = atoms after"), [0, -0.85, 0], at + dur + 0.4, size=0.14, color="good"))
-    out.append(_label(f"{gid}_count", count, [0, -1.1, 0], at + dur + 0.6, size=0.14, color="good"))
-    out.append(_label(f"{gid}_lr", "reactants", [-0.9, 0.7, 0], None, size=0.12, color="muted"))
-    out.append(_label(f"{gid}_lp", "products", [0.9, 0.7, 0], at + dur, size=0.12, color="muted"))
+    out.append(_label(f"{gid}_count0", t.get("label", "atoms before = atoms after"), [0, -1.0, 0], at + dur + 0.4, size=0.19, color="good"))
+    out.append(_label(f"{gid}_count", count, [0, -1.32, 0], at + dur + 0.6, size=0.19, color="good"))
+    out.append(_label(f"{gid}_lr", "reactants", [-1.1, 0.85, 0], None, size=0.16, color="muted"))
+    out.append(_label(f"{gid}_lp", "products", [1.1, 0.85, 0], at + dur, size=0.16, color="muted"))
+    for i, el in enumerate(sorted(cl)):   # colour key: which ball is which element
+        x = (i - (len(cl) - 1) / 2) * 0.9
+        out.append({"type": "sphere", "id": f"{gid}_key{el}", "radius": 0.1, "position": _p(x - 0.2, -1.7, 0), "material": _mat(CPK.get(el, "#c9b38a"))})
+        out.append(_label(f"{gid}_keyl{el}", el, [x + 0.12, -1.7, 0], None, size=0.16, color="ink"))
     return out
 
 
