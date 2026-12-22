@@ -784,6 +784,12 @@ MOVES.update(_sci_kit.MOVES); DOCS.update(_sci_kit.DOCS); WRITER_MENU.update(_sc
 
 # Which pieces each subject pack is shown in full (the designer's manual lists the rest by name only).
 _ALL = set(MOVES)
+HERO_HINTS = {   # what the designer most often gets wrong when it draws these heroes by hand
+    "angle": "for an angle on a clock use clock: true with hours (or degrees): the piece draws the dial and hands that turn; a clock model's hands are fixed at one time and cannot show an angle",
+    "balance": "use stage (start | remove | share | solve) so each beat plays only its own step, and wrong: \"left_only\" for the mistake beat",
+    "orbit": "for the phases use kind phases with positions (the one or two Moon places this beat talks about), not a hand-built Earth and Moon",
+}
+
 PIECE_PACKS = {
     "maths": {"fraction_shape", "number_line", "area_grid", "working", "angle", "measure", "coordinate_plane", "graph_live", "shape_2d", "rearrange", "symmetry",
               "circle_parts", "unit_circle", "solid", "place_value", "decimal_grid", "pattern", "balance", "algebra_tiles", "bar_model", "double_number_line",

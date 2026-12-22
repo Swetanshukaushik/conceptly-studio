@@ -264,8 +264,11 @@ class Scene3DDirector:
         m = re.search(r"Hero piece:\s*([a-z_]+)", b.get("visual") or "")
         if not m or m.group(1) not in MOVES:
             return ""
+        from src.services.teach_kit import HERO_HINTS
+        hint = HERO_HINTS.get(m.group(1))
         return (f"\n   REQUIRED: build the hero as a `teach` object with move \"{m.group(1)}\" and the numbers above in its own fields "
-                f"(the kit draws it correctly); do not draw it by hand from boxes, surfaces or groups. Set the world around it.")
+                f"(the kit draws it correctly); do not draw it by hand from boxes, surfaces or groups. Set the world around it."
+                + (f" Tip: {hint}." if hint else ""))
 
     @staticmethod
     def _user_prompt(script: ReelScript, subject: str, class_level: Optional[int], exam_type: str, beats: List[Dict[str, Any]]) -> str:
@@ -525,7 +528,8 @@ class Scene3DDirector:
                     continue
                 seen_acts.add(bt["act"]); sc = by_beat.get(bt["beat"])
                 if sc and not any(o.type == "teach" and (o.model_extra or {}).get("move") == m.group(1) for o in sc.objects):
-                    missing.append(f"beat {bt['beat']} needs teach move {m.group(1)}")
+                    from src.services.teach_kit import HERO_HINTS
+                    missing.append(f"beat {bt['beat']} needs teach move {m.group(1)}" + (f" ({HERO_HINTS[m.group(1)]})" if m.group(1) in HERO_HINTS else ""))
             if missing:
                 out.append("hero piece: the script names a teaching piece these beats are built on, but the design does not use it: " + "; ".join(missing)
                            + ". Build it as a `teach` object with that move and the numbers in the beat's visual (the kit draws it exactly).")
@@ -541,6 +545,15 @@ class Scene3DDirector:
             repair = user + "\n\nYour previous plan had these problems. Return the corrected full plan.\n- " + "\n- ".join(problems) + "\n\nPrevious plan:\n" + plan.model_dump_json()
             plan = LLMFactory.generate_json(system_prompt=system, user_prompt=repair, response_model=ReelVisualPlan, tier=tier, provider=provider, profile="director")
             problems = structure(plan)
+            hero = [m for m in problems if m.startswith("hero piece:")]
+            if hero:   # the one problem the designer most often leaves: one more round on it alone
+                retry = LLMFactory.generate_json(system_prompt=system, user_prompt=user + "\n\nYour plan is good except for this one problem. Fix only this, keep "
+                                                 "everything else, and return the corrected full plan.\n- " + hero[0] + "\n\nPrevious plan:\n" + plan.model_dump_json(),
+                                                 response_model=ReelVisualPlan, tier=tier, provider=provider, profile="director")
+                again = structure(retry)
+                hard = lambda ps: [m for m in ps if not (m.startswith("This is a physics reel") or m.startswith("must_show is empty") or m.startswith("continuity:") or m.startswith("hero piece:"))]
+                if len(hard(again)) <= len(hard(problems)):
+                    plan, problems = retry, again
             soft = [m for m in problems if m.startswith("This is a physics reel") or m.startswith("must_show is empty") or m.startswith("continuity:") or m.startswith("hero piece:")]
             problems = [m for m in problems if m not in soft]
             if problems:
