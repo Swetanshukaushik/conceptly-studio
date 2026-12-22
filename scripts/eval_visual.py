@@ -142,7 +142,7 @@ def main(argv=None):
     ap.add_argument("--engine", default=os.environ.get("ENGINE", "CLAUDE_CODE"))
     ap.add_argument("--n", type=int, default=20)
     ap.add_argument("--report", action="store_true")
-    ap.add_argument("--set", default="core", choices=["core", "subjects", "dev"], help="core: the fixed 10 topics; subjects: 5 per subject; dev: 4 quick topics")
+    ap.add_argument("--set", default="core", choices=["core", "subjects", "dev", "dev2"], help="core: the fixed 10 topics; subjects: 5 per subject; dev: 4 quick topics")
     ap.add_argument("--rescore", default="", help="re-judge the saved frames of this run (no design, no render) to measure how much the reviewer's scores vary")
     ap.add_argument("--reuse", default="", help="re-render and re-score the scene designs of this earlier run (tests engine changes only)")
     a = ap.parse_args(argv)
@@ -150,7 +150,7 @@ def main(argv=None):
         cfg = load_json("visual_eval.json")
         if a.rescore:
             rescore(a.rescore); return
-        for t in {"core": cfg["topics"], "subjects": cfg["subject_topics"], "dev": cfg["dev_topics"]}[a.set][: a.n]:
+        for t in {"core": cfg["topics"], "subjects": cfg["subject_topics"], "dev": cfg["dev_topics"], "dev2": cfg["dev2_topics"]}[a.set][: a.n]:
             try:
                 r = run_topic(t, a.label, a.engine, int(cfg.get("duration_sec", 45)), a.reuse)
                 print(f"{r['mean']:>5}  {t['topic']}", flush=True)

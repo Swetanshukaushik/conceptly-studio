@@ -178,5 +178,28 @@
       "topic": "Plant and Animal Cells",
       "class": 8
     }
+  ],
+  "dev2_note": "Second dev set (--set dev2): one topic per family of new teaching pieces (geometry, algebra, atoms and reactions, Sun-Earth-Moon).",
+  "dev2_topics": [
+    {
+      "subject": "Mathematics",
+      "topic": "Types of Angles",
+      "class": 6
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Solving Simple Equations",
+      "class": 7
+    },
+    {
+      "subject": "Chemistry",
+      "topic": "Balancing Chemical Equations",
+      "class": 10
+    },
+    {
+      "subject": "Physics",
+      "topic": "Phases of the Moon",
+      "class": 8
+    }
   ]
 }
