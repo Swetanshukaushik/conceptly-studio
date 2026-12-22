@@ -85,11 +85,12 @@ def main(argv=None):
     gain = round((new["looks"] + new["accuracy"]) - (old["looks"] + old["accuracy"]), 2)
     wins = gain >= a.margin and new["accuracy"] >= old["accuracy"]
     verdict = {"job": job.id[:8], "title": script.topic_title, "old": old, "new": new, "gain": gain, "wins": wins}
-    if wins and a.apply:
-        import publish_revisual
+    if wins:   # the design publish_revisual.py takes, kept so a winner can be published later (scripts/redesign_live_batch.py --publish-winners)
         d = json.load(open(design_path, encoding="utf-8"))
         file_design = {k: v for k, v in {"look": d["look"], "layout": d["layout"], "scenes": d["scenes"], "narrator": d.get("narrator")}.items() if v is not None}
         pub = os.path.join(work, "publish_design.json"); json.dump(file_design, open(pub, "w", encoding="utf-8"), ensure_ascii=False)
+    if wins and a.apply:
+        import publish_revisual
         verdict["publish_exit"] = publish_revisual.main([job.id[:8], "--design", pub, "--apply"])
     verdict["result"] = ("published" if verdict.get("publish_exit") == 0 else "publish refused") if "publish_exit" in verdict else ("better (not published)" if wins else "kept the live version")
     json.dump(verdict, open(os.path.join(work, "verdict.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
