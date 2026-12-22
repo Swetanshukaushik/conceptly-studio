@@ -6,6 +6,11 @@ from src.engines.render.tier_free.studio3d_engine import Studio3DEngine
 from src.services import teach, teach_kit
 
 CASES = {
+ "atom_model": {"element": "Na"},
+ "reaction": {"equation": "CH4 + 2O2 -> CO2 + 2H2O"},
+ "wave": {"kind": "transverse"},
+ "magnet_field": {"lines": 6},
+ "orbit": {"kind": "phases"},
  "place_value": {"number": 1345},
  "decimal_grid": {"value": 0.37},
  "pattern": {"kind": "odd_sum", "stages": 4},
@@ -131,3 +136,16 @@ def test_number_pieces_compute_their_numbers():
     assert [o["text"] for o in g["children"] if o["id"] in ("kit_a0", "kit_a1")] == ["10", "15"]
     _, g = _expand("place_value", {"number": 1345})
     assert next(o for o in g["children"] if o["id"] == "kit_total")["text"] == "1000 + 300 + 40 + 5 = 1345"
+
+
+def test_science_pieces_are_correct():
+    problems, _ = _expand("reaction", {"equation": "H2 + O2 -> H2O"})   # unbalanced: refused with the counts
+    assert problems and "not balanced" in problems[0] and "O 2 vs 1" in problems[0]
+    _, g = _expand("reaction", {"equation": "Ca(OH)2 + 2HCl -> CaCl2 + 2H2O"})
+    assert next(o for o in g["children"] if o["id"] == "kit_count")["text"] == "Ca: 1 = 1   Cl: 2 = 2   H: 4 = 4   O: 2 = 2"
+    for el, cfg in (("Na", "2, 8, 1"), ("chlorine", "2, 8, 7"), ("Ca", "2, 8, 8, 2"), ("H", "1")):
+        _, g = _expand("atom_model", {"element": el})
+        assert next(o for o in g["children"] if o["id"] == "kit_cfg")["text"].endswith(cfg)
+    _, g = _expand("orbit", {"kind": "seasons"})   # June is where the north pole leans towards the Sun (Earth on the -x side)
+    june = next(o for o in g["children"] if o.get("text", "").startswith("June"))
+    assert june["position"][0] < 0
