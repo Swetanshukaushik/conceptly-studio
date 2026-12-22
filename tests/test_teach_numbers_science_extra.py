@@ -1,0 +1,42 @@
+from src.services import teach
+
+
+def _labels(o):
+    out = []
+    for c in o.get("children", []):
+        if c.get("type") == "label":
+            out.append(c.get("text"))
+        out += _labels(c)
+    return out
+
+
+def _one(move, **kw):
+    d = {"objects": [{"type": "teach", "id": "T", "move": move, **kw}]}
+    assert teach.expand(d) == []
+    return d["objects"][0]
+
+
+def test_balance_stages_show_only_their_step():
+    assert _labels(_one("balance", x=2, units=3, total=11, stage="start")) == ["x", "x", "2x + 3 = 11"]
+    share = _labels(_one("balance", x=2, units=3, total=11, stage="share"))
+    assert "2x = 8" in share and "x = 4" in share and not any("take" in s for s in share)
+    assert not any("take 0" in s for s in _labels(_one("balance", x=2, units=0, total=8)))
+
+
+def test_balance_wrong_move_tips_the_beam():
+    g = _one("balance", x=2, units=3, total=11, wrong="left_only")
+    assert "not balanced!" in _labels(g) and "2x = 11" in _labels(g)
+    tilt = [c for c in g["children"] if c["id"] == "T_tilt"][0]
+    assert "smooth" in str(tilt["rotation"][2])
+
+
+def test_orbit_positions_shows_only_named_places():
+    g = _one("orbit", kind="phases", positions=["waxing crescent", 4])
+    ids = {c["id"] for c in g["children"]}
+    assert {"T_m1", "T_m4"} <= ids and "T_m0" not in ids
+    assert {"waxing crescent", "full moon"} <= set(_labels(g))
+
+
+def test_angle_on_clock():
+    g = _one("angle", clock=True, hours=3, name="right angle")
+    assert "90°" in _labels(g) and "12" in _labels(g)

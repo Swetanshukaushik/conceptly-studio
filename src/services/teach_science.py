@@ -217,28 +217,32 @@ def orbit(t: Dict[str, Any]) -> List[Obj]:
                 _label(f"{gid}_day", "day", [-0.85, 0, 0.3], at0, size=0.15, color="accent"), _label(f"{gid}_night", "night", [0.85, 0, 0.3], at0, size=0.15, color="primary")]
         return out
     if kind == "phases":   # sun far to the left; Moon at 8 places; each lit on its left (sunward) half
-        out += [{"type": "planet", "id": f"{gid}_earth", "body": "earth", "radius": 0.22, "spin": 8, "position": [0, 0, 0]},
-                _label(f"{gid}_sun", "← sunlight", [-1.25, 1.25, 0], None, size=0.13, color="accent")]
         names = ["new moon", "waxing crescent", "first quarter", "waxing gibbous", "full moon", "waning gibbous", "last quarter", "waning crescent"]
-        R = 0.85
-        for i in range(8):   # the moon goes anticlockwise starting between Earth and Sun (at the left)
-            a = math.pi + 2 * math.pi * i / 8; x, y = R * math.cos(a), R * math.sin(a); at = at0 + step * i
-            out.append({"type": "sphere", "id": f"{gid}_m{i}", "radius": 0.08, "position": _p(x, y, 0), "material": _mat("#30343c"), **_appear(at, "pop", 0.2)})
-            out.append({"type": "extrude", "id": f"{gid}_lit{i}", "shape": _arc(0, 0.081, math.pi / 2, 3 * math.pi / 2), "depth": 0.01, "bevel": 0, "position": _p(x, y, 0.08),
+        R, mr, vr = 1.0, 0.12, 0.16
+        out[0]["position"] = [1.5, -1.9, 0]   # "not to scale" out of the way of the bottom insets
+        out += [{"type": "planet", "id": f"{gid}_earth", "body": "earth", "radius": 0.26, "spin": 8, "position": [0, 0, 0]},
+                {"type": "curve", "id": f"{gid}_ring", "x": f"{R}*cos(2*pi*u)", "y": f"{R}*sin(2*pi*u)", "z": "-0.02", "color": "#8a97ad", "width": 2, "dashed": True},
+                _label(f"{gid}_sun", "← sunlight", [-1.6, 1.55, 0], None, size=0.16, color="accent")]
+        want = t.get("positions")   # which of the 8 places to show (numbers 0-7 or names), in the order given; default all
+        order = list(range(8)) if not want else [names.index(str(w).strip().lower()) if not str(w).strip().isdigit() else int(w) % 8 for w in want]
+        for n, i in enumerate(order):   # the moon goes anticlockwise starting between Earth and Sun (at the left)
+            a = math.pi + 2 * math.pi * i / 8; x, y = R * math.cos(a), R * math.sin(a); at = at0 + step * n
+            out.append({"type": "sphere", "id": f"{gid}_m{i}", "radius": mr, "position": _p(x, y, 0), "material": _mat("#30343c"), **_appear(at, "pop", 0.2)})
+            out.append({"type": "extrude", "id": f"{gid}_lit{i}", "shape": _arc(0, mr + 0.002, math.pi / 2, 3 * math.pi / 2), "depth": 0.01, "bevel": 0, "position": _p(x, y, mr),
                         "material": _mat("#f4f1e6"), **_appear(at, "pop", 0.2)})   # the sunward (left) half is always lit
             # how it looks from Earth: the lit fraction (1 - cos(phase)) / 2 seen as a disc with a terminator
-            ph = 2 * math.pi * i / 8; frac = (1 - math.cos(ph)) / 2; cx, cy = x * 1.55, y * 1.45
-            out.append({"type": "cylinder", "id": f"{gid}_v{i}", "radius": 0.09, "height": 0.01, "rotation": [90, 0, 0], "position": _p(cx, cy, 0), "material": _mat("#30343c"), **_appear(at + 0.2, "pop", 0.2)})
+            ph = 2 * math.pi * i / 8; frac = (1 - math.cos(ph)) / 2; cx, cy = x * 1.6, y * 1.5
+            out.append({"type": "cylinder", "id": f"{gid}_v{i}", "radius": vr, "height": 0.01, "rotation": [90, 0, 0], "position": _p(cx, cy, 0), "material": _mat("#30343c"), **_appear(at + 0.2, "pop", 0.2)})
             if frac > 0.01:
                 side = 1 if i <= 4 else -1   # waxing: lit on the right as seen from India's northern hemisphere
                 pts = []
                 for q in range(21):
-                    th = -math.pi / 2 + math.pi * q / 20; pts.append([side * 0.09 * math.cos(th), 0.09 * math.sin(th)])
+                    th = -math.pi / 2 + math.pi * q / 20; pts.append([side * vr * math.cos(th), vr * math.sin(th)])
                 for q in range(21):
-                    th = math.pi / 2 - math.pi * q / 20; pts.append([side * 0.09 * (1 - 2 * frac) * math.cos(th), 0.09 * math.sin(th)])
+                    th = math.pi / 2 - math.pi * q / 20; pts.append([side * vr * (1 - 2 * frac) * math.cos(th), vr * math.sin(th)])
                 out.append({"type": "extrude", "id": f"{gid}_vl{i}", "shape": [_p(*p) for p in pts], "depth": 0.01, "bevel": 0, "position": _p(cx, cy, 0.01), "material": _mat("#f4f1e6"), **_appear(at + 0.2, "pop", 0.2)})
-            if i % 2 == 0:
-                out.append(_label(f"{gid}_n{i}", names[i], [cx, cy - 0.17, 0.02], at + 0.3, size=0.1, color="ink"))
+            if want or i % 2 == 0:
+                out.append(_label(f"{gid}_n{i}", names[i], [cx, cy + (vr + 0.24) * (1 if y > 0.01 else -1), 0.02], at + 0.3, size=0.13, color="ink"))
         return out
     if kind == "eclipse":
         lunar = t.get("which", "solar") == "lunar"
@@ -272,7 +276,7 @@ DOCS = {
     "reaction": "equation e.g. \"2H2 + O2 -> 2H2O\" (must balance: refused otherwise), at, dur: atoms leave the reactant molecules and regroup into the products; atoms counted both sides",
     "wave": "kind transverse|longitudinal, wavelength, amplitude, frequency, label: a moving particle wave with wavelength and amplitude marked (or compressions and rarefactions)",
     "magnet_field": "lines, compasses [[x,y]], at, label: a bar magnet's real dipole field lines (N to S) drawn in turn, with compass needles along them",
-    "orbit": "kind day_night|phases|eclipse (which solar|lunar)|seasons, at, step: Sun, Earth and Moon geometry (not to scale, said on screen)",
+    "orbit": "kind day_night|phases|eclipse (which solar|lunar)|seasons, at, step: Sun, Earth and Moon geometry (not to scale, said on screen); phases: positions [\"new moon\", \"waxing crescent\", ...] or numbers 0-7 shows only those places, in that order (one per beat to follow the Moon), each with the inset of how it looks from Earth",
 }
 WRITER_MENU = {
     "atom_model": "an atom (elements 1-20) with its nucleus and electrons filling shells, and its electronic configuration",

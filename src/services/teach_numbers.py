@@ -111,41 +111,65 @@ def _eq(a: Fraction, b: Fraction, c: Fraction, var: str = "x") -> str:
 
 def balance(t: Dict[str, Any]) -> List[Obj]:
     """A pan balance holding an equation a·x + b = c (x-boxes and unit weights). Each step does the same to both sides,
-    so the beam stays level: remove b units, then share into a equal groups, ending at x = value. Checked in code."""
+    so the beam stays level: remove b units, then share into a equal groups, ending at x = value. Checked in code.
+    `stage` plays one part, so each beat shows its own step: start (the equation only), remove, share (starts at a·x = c − b), solve (all).
+    `wrong: "left_only"`: the b units come off the left pan only and the beam tips toward the heavier pan (the classic mistake)."""
     gid = t["id"]; a, b, c = int(t.get("x", 2)), int(t.get("units", 3)), int(t.get("total", 11)); at0, step = _f(t, "at", 0.6), _f(t, "step", 1.6)
     if a <= 0 or b < 0 or c < b or (c - b) % a:
         raise ValueError(f"balance needs whole numbers with (total - units) divisible by x: {a}x + {b} = {c}")
-    xv = (c - b) // a; s = 0.1
-    out: List[Obj] = [_box(f"{gid}_post", [0.06, 0.9, 0.06], [0, 0.45, 0], "#3d5a80"), {"type": "cone", "id": f"{gid}_pivot", "radius": 0.09, "height": 0.14, "position": [0, 0.97, 0], "material": _mat("#3d5a80")},
-                      _box(f"{gid}_beam", [2.2, 0.05, 0.06], [0, 1.06, 0], "#3d5a80")]
+    stage, wrong = str(t.get("stage", "solve")), t.get("wrong")
+    if stage not in ("start", "remove", "share", "solve"):
+        raise ValueError(f"balance stage must be start, remove, share or solve; got {stage!r}")
+    if stage == "share" and b:   # the beat begins after the units are gone
+        c, b = c - b, 0
+    xv = (c - b) // a; s = 0.1; Y = 1.06   # Y: the pivot; everything that tips hangs from it
+    never = 1e9
+    remove_at = at0 + step if (b and stage in ("remove", "solve")) or wrong else never
+    share_at = (at0 + (2 if b and stage == "solve" else 1) * step) if stage in ("share", "solve") and a > 1 and not wrong else never
+    if remove_at == never and stage == "solve":
+        share_at = at0 + step if a > 1 else never
+    van = lambda when: _vanish(when) if when < never else {}
+    beam: List[Obj] = [_box(f"{gid}_beam", [2.2, 0.05, 0.06], [0, 0, 0], "#3d5a80")]
     for side, sx in (("l", -0.85), ("r", 0.85)):
-        out.append(_seg(f"{gid}_{side}s1", [sx - 0.25, 1.05, 0], [sx - 0.3, 0.55, 0], color="#8a97ad", width=2))
-        out.append(_seg(f"{gid}_{side}s2", [sx + 0.25, 1.05, 0], [sx + 0.3, 0.55, 0], color="#8a97ad", width=2))
-        out.append({"type": "cylinder", "id": f"{gid}_{side}pan", "radius": 0.36, "height": 0.03, "position": _p(sx, 0.54, 0), "material": _mat("#c9ccd1", preset="metal")})
-    remove_at = at0 + step; share_at = at0 + 2 * step
+        beam.append(_seg(f"{gid}_{side}s1", [sx - 0.25, -0.01, 0], [sx - 0.3, 0.55 - Y, 0], color="#8a97ad", width=2))
+        beam.append(_seg(f"{gid}_{side}s2", [sx + 0.25, -0.01, 0], [sx + 0.3, 0.55 - Y, 0], color="#8a97ad", width=2))
+        beam.append({"type": "cylinder", "id": f"{gid}_{side}pan", "radius": 0.36, "height": 0.03, "position": _p(sx, 0.54 - Y, 0), "material": _mat("#c9ccd1", preset="metal")})
     for i in range(a):   # x boxes on the left; after sharing only the first stays
-        o = _box(f"{gid}_x{i}", [0.13, 0.13, 0.13], [-0.85 - 0.16 * (a - 1) / 2 + 0.16 * i, 0.63, 0.05], "#ff6aa2", **_appear(at0, "pop", 0.2))
+        px = -0.85 - 0.2 * (a - 1) / 2 + 0.2 * i
+        o = _box(f"{gid}_x{i}", [0.17, 0.17, 0.17], [px, 0.63 - Y, 0.05], "#ff6aa2", **_appear(at0, "pop", 0.2))
         if i:
-            o.update(_vanish(share_at))
-        out.append(o)
-        out.append(_label(f"{gid}_xl{i}", "x", [-0.85 - 0.16 * (a - 1) / 2 + 0.16 * i, 0.63, 0.13], at0, size=0.09, color="ink", **({} if not i else _vanish(share_at))))
+            o.update(van(share_at))
+        beam.append(o)
+        beam.append(_label(f"{gid}_xl{i}", "x", [px, 0.65 - Y, 0.15], at0, size=0.1, color="ink", **({} if not i else van(share_at))))
     for side, sx, count in (("l", -0.85, b), ("r", 0.85, c)):
-        keep = 0 if side == "l" else (c - b) // a
+        keep = (c - b) // a
         for i in range(count):
-            row, colm = divmod(i, 6); x = sx - 0.25 + 0.1 * colm; y = 0.6 + 0.1 * row + (0.2 if side == "l" else 0)
+            row, colm = divmod(i, 6); x = sx - 0.25 + 0.1 * colm; y = 0.6 + 0.1 * row + (0.2 if side == "l" else 0) - Y
             o = _box(f"{gid}_{side}u{i}", [s * 0.85] * 3, [x, y, -0.05], "#ffb02e", **_appear(at0, "pop", 0.2))
-            if side == "l" or i >= c - b:
-                o.update(_vanish(remove_at))          # the same b units come off both sides
-            elif i >= keep:
-                o.update(_vanish(share_at))           # one of a equal shares stays
-            out.append(o)
-    eqs = [_eq(Fraction(a), Fraction(b), Fraction(c)), _eq(Fraction(a), Fraction(0), Fraction(c - b)), _eq(Fraction(1), Fraction(0), Fraction(xv))]
-    notes = ["", f"take {b} from both sides", f"share both sides into {a} equal groups"]
-    for k, (e, note) in enumerate(zip(eqs, notes)):
-        at = at0 + step * k
-        out.append(_label(f"{gid}_eq{k}", e, [0, 1.55, 0], at + 0.2, size=0.2, color="good" if k == 2 else "ink", until=at0 + step * (k + 1) if k < 2 else None))
+            if side == "l" or (i >= c - b and not wrong):
+                o.update(van(remove_at))          # the same b units come off both sides (only the left one if wrong)
+            elif i >= keep and not wrong:
+                o.update(van(share_at))           # one of a equal shares stays
+            beam.append(o)
+    tilt = {"type": "group", "id": f"{gid}_tilt", "position": [0, Y, 0], "children": beam}
+    if wrong:   # the right pan is now heavier: the beam tips down on the right
+        tilt["rotation"] = [0, 0, f"(-9*smooth({_r(remove_at)},{_r(remove_at + 0.7)},t))"]
+    out: List[Obj] = [_box(f"{gid}_post", [0.06, 0.9, 0.06], [0, 0.45, 0], "#3d5a80"), {"type": "cone", "id": f"{gid}_pivot", "radius": 0.09, "height": 0.14, "position": [0, 0.97, 0], "material": _mat("#3d5a80")}, tilt]
+    E = lambda aa, bb, cc: _eq(Fraction(aa), Fraction(bb), Fraction(cc))
+    if wrong:
+        steps = [(E(a, b, c), ""), (E(a, 0, c), f"took {b} from the left pan only"), ]
+        out.append(_label(f"{gid}_bad", "not balanced!", [0, 1.85, 0], remove_at + 0.6, size=0.2, color="#e0303a"))
+    else:
+        steps = [(E(a, b, c), "")]
+        if remove_at < never:
+            steps.append((E(a, 0, c - b), f"take {b} from both sides"))
+        if share_at < never:
+            steps.append((E(1, 0, xv), f"divide both sides by {a}"))
+    for k, (e, note) in enumerate(steps):
+        at = at0 + step * k; last = k == len(steps) - 1
+        out.append(_label(f"{gid}_eq{k}", e, [0, 1.55, 0], at + 0.2, size=0.2, color="#e0303a" if wrong and last else ("good" if last and k else "ink"), until=None if last else at0 + step * (k + 1)))
         if note:
-            out.append(_label(f"{gid}_n{k}", note, [0, 1.3, 0], at, size=0.13, color="warn", until=at0 + step * (k + 1) if k < 2 else None))
+            out.append(_label(f"{gid}_n{k}", note, [0, 1.3, 0], at, size=0.13, color="warn", until=None if last else at0 + step * (k + 1)))
     return out
 
 
@@ -324,7 +348,7 @@ DOCS = {
     "place_value": "number (whole), at, step: base-ten blocks by column (thousands cubes, hundreds flats, tens rods, ones) with each column's value",
     "decimal_grid": "value (0.01..1), at: a 10x10 grid with tenths as columns and hundredths as squares",
     "pattern": "kind square|triangular|odd_sum|cube|ap (first, diff), stages, at, step, label: a growing pattern stage by stage with each term",
-    "balance": "x (how many x), units, total (a·x + units = total, whole numbers), at, step: the same is done to both pans until x = value; the equation is written at each step",
+    "balance": "x (how many x), units, total (a·x + units = total, whole numbers), at, step: the same is done to both pans until x = value; the equation is written at each step. stage: start (equation only) | remove | share | solve (default), so each beat shows just its own step; wrong: \"left_only\" takes the units off the left pan only and the beam tips (the mistake)",
     "algebra_tiles": "kind square_sum|diff_squares|distributive, a, b, c: identities as areas",
     "bar_model": "bars [{label, units}], total (or unit_value): ratio and parts-of-a-whole bars, the unit's value and each bar's amount",
     "double_number_line": "pairs [[top, bottom], ...], top, bottom (names): two lines in step (proportion, rates, unit price)",
