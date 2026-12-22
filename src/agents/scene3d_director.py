@@ -237,7 +237,7 @@ class Scene3DDirector:
         )
 
     # ---------- validation helpers ----------
-    SOFT_MARKERS = ("the subject fills only", "behind the narrator's portrait", "should be a plain number or expression, not a list", "Unknown material preset", "Unknown pose", "pop word", "cropped by the edge", "card", "sits on a bright area", "washed out", "overlap each other", "tiny on screen", "too small to read", "faster than its", "accuracy (check)")
+    SOFT_MARKERS = ("the subject fills only", "behind the narrator's portrait", "should be a plain number or expression, not a list", "Unknown material preset", "Unknown pose", "pop word", "cropped by the edge", "card", "sits on a bright area", "washed out", "entirely out of shot", "overlap each other", "tiny on screen", "too small to read", "faster than its", "accuracy (check)")
 
     @staticmethod
     def _norm(msg: str) -> str:
@@ -470,6 +470,19 @@ class Scene3DDirector:
                 kinds = lambda s: {str(o.model_extra.get("asset") or o.model_extra.get("prefab") or o.model_extra.get("move") or "") for o in s.objects} - {""}
                 if kinds(order[0]) and not (kinds(order[0]) & kinds(order[-1])):
                     out.append(f"continuity: the last beat ({order[-1].beat}) keeps none of the opening's people or objects; bring the opening's heroes back for the payoff")
+            from src.services.teach import MOVES as _MOVES
+            seen_acts, missing = set(), []
+            by_beat = {s.beat: s for s in p.scenes}
+            for bt in beats:   # the script's hero piece (writer v2 "Hero piece: <move>: ...") must be built, with the teaching kit, in the act's first beat
+                m = re.search(r"Hero piece:\s*([a-z_]+)", bt.get("visual") or "")
+                if not m or m.group(1) not in _MOVES or bt["act"] in seen_acts:
+                    continue
+                seen_acts.add(bt["act"]); sc = by_beat.get(bt["beat"])
+                if sc and not any(o.type == "teach" and (o.model_extra or {}).get("move") == m.group(1) for o in sc.objects):
+                    missing.append(f"beat {bt['beat']} needs teach move {m.group(1)}")
+            if missing:
+                out.append("hero piece: the script names a teaching piece these beats are built on, but the design does not use it: " + "; ".join(missing)
+                           + ". Build it as a `teach` object with that move and the numbers in the beat's visual (the kit draws it exactly).")
             bare = [s.beat for s in p.scenes if not s.must_show]
             if bare:
                 out.append(f"must_show is empty for beats {bare}: for every beat list the 1 to 4 things its narration promises the viewer will see, with the ids of the objects that show them, and build them")
@@ -482,7 +495,7 @@ class Scene3DDirector:
             repair = user + "\n\nYour previous plan had these problems. Return the corrected full plan.\n- " + "\n- ".join(problems) + "\n\nPrevious plan:\n" + plan.model_dump_json()
             plan = LLMFactory.generate_json(system_prompt=system, user_prompt=repair, response_model=ReelVisualPlan, tier=tier, provider=provider, profile="director")
             problems = structure(plan)
-            soft = [m for m in problems if m.startswith("This is a physics reel") or m.startswith("must_show is empty") or m.startswith("continuity:")]
+            soft = [m for m in problems if m.startswith("This is a physics reel") or m.startswith("must_show is empty") or m.startswith("continuity:") or m.startswith("hero piece:")]
             problems = [m for m in problems if m not in soft]
             if problems:
                 raise Scene3DPlanError("3D scene plan failed validation:\n- " + "\n- ".join(problems))

@@ -2234,6 +2234,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       const iw = Math.max(0, Math.min(o.x1, nr.x1) - Math.max(o.x0, nr.x0)), ih = Math.max(0, Math.min(o.y1, nr.y1) - Math.max(o.y0, nr.y0));
       if ((iw * ih) / (o.area * Math.max(o.visibleShare, 0.05)) > (this.cfg.layoutChecks?.narratorOverlap ?? 0.3)) out.push(`"${o.id || 'an object'}" sits behind the narrator's portrait in the lower ${nr.side} corner: move it or re-frame so the narrator does not cover it`);
     }
+    for (const o of objs) if (o.visibleShare <= 0.05) out.push(`"${o.id}" is entirely out of shot: re-aim the camera if it belongs in this beat`);   // not a crop (nothing is cut in half), but maybe a mis-aimed camera
     for (const o of objs) if (o.visibleShare < 0.9 && o.visibleShare > 0.05) out.push(`"${o.id}" is cropped by the edge of the 3D window (${Math.round(o.visibleShare * 100)}% visible): move the camera back or re-target it`);
     // 3D labels (words and numbers in the scene): every letter must be inside the window and big enough to read
     const minLabel = this.cfg.layoutChecks?.minLabelShare ?? 0.025;   // ~30 px in a 1180 px window

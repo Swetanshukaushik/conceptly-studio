@@ -715,3 +715,31 @@ DOCS = {
     "cross_section": "layers [{label, color, r, at}] outermost first: concentric layers named from the outside in",
     "labelled": "item (model/prop/image spec), callouts [{point [x,y,z], text, at}]: a labelled diagram with leader lines",
 }
+
+
+# The writer's menu: what each piece shows, in a phrase, so a planned beat can name its hero visual and its numbers.
+WRITER_MENU = {
+    "fraction_shape": "a roti, pizza, chocolate bar or strip cut into equal parts with some shaded, re-cut in stages (1/2 -> 2/4 -> 3/6) with its fraction label",
+    "number_line": "a number line with marked points and hops between them (adding, counting on, negatives, fractions)",
+    "area_grid": "unit squares filled one by one (area by counting), optionally half shaded as a triangle",
+    "working": "a sum worked line by line on a small board",
+    "angle": "an angle opening to its size with its arc and measure",
+    "measure": "a length marked between two points",
+    "coordinate_plane": "axes with points plotted (with guide lines), segments and a curve y = f(x)",
+    "beakers": "glasses side by side whose liquids change colour, fizz, form a settling solid, or take an indicator strip that turns colour",
+    "particle_box": "particles in a box as a solid, liquid or gas, speeding up when heated",
+    "ph_scale": "the 0-14 pH scale in indicator colours with substances marked",
+    "forces": "force arrows riding on a moving object in the motion simulator",
+    "rays": "an exact ray diagram for a lens or mirror, with the image and whether it is real/virtual, upright/inverted, bigger/smaller",
+    "circuit": "a cell, switch and bulb: the switch closes, current flows, the bulb lights",
+    "graph_live": "a graph traced as time passes (distance-time, speed-time, any y = f(x))",
+    "cell": "an animal or plant cell with its parts named one by one",
+    "flow_path": "something flowing between labelled places (blood heart-lungs-body, water roots-stem-leaves)",
+    "life_cycle": "the stages of a life cycle round a circle joined by arrows",
+    "cross_section": "layers seen in a cut, named from the outside in (Earth, a stem, a fruit)",
+    "labelled": "any object with labels and pointer lines to its parts",
+    "combine": "groups of real objects sliding together onto a tray (adding)",
+    "groups": "equal rows of real objects appearing (multiplying)",
+    "share": "a heap of objects dealt onto plates (dividing, fraction of a set)",
+    "compare": "two sets side by side, one wins (comparing)",
+}

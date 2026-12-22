@@ -36,6 +36,9 @@ class PlanBeat(BaseModel):
     purpose: str
     idea: str
     visual: str
+    hero: str = Field("", description="The beat's hero visual from the studio menu, with its numbers: a teaching piece "
+                      "('fraction_shape: roti, 6 parts, 3 shaded, label 3/6'), a people move ('actors: Meera dips the strip'), "
+                      "'sim: ...' for simulated motion, or 'scene' when the set and its objects carry the beat")
     seconds: float
 
 
@@ -115,7 +118,12 @@ class WriterV2(WriterAgent):
             models = sorted(m["id"] for m in lib if os.path.exists(os.path.join(root, m["entry"])))
         except FileNotFoundError:
             models = []
+        from src.services.teach_kit import WRITER_MENU
         return ("WHAT OUR 3D STUDIO CAN SHOW (plan visuals from this; anything else must be built from simple shapes):\n"
+                "- TEACHING PIECES (drawn by code, exact and correct; build each beat's key idea on one of these whenever it fits, and give its numbers in the beat's `hero`):\n"
+                + "".join(f"  - {k}: {v}\n" for k, v in WRITER_MENU.items())
+                + "- PEOPLE: Professor Albie (the presenter) and the students Rohan and Meera (student_boy, student_girl) can walk to things, point, "
+                "raise a hand, pick up, carry and put down small objects, sit, and look at what they handle.\n"
                 "- Always: simple 3D shapes (boxes, spheres, cylinders, cones, rings, tubes) in any colour and size, countable sets of them "
                 "(marbles, coins, blocks), arrows, self-drawing lines and curves, graphs and number lines, particles (vapour, dust, sparks, molecules), "
                 "flows along a path, glowing highlights, short labels and one formula card, people (stylised figures that walk, point, cheer), "
@@ -217,6 +225,9 @@ class WriterV2(WriterAgent):
         script.tts_vocal_direction = ScriptAgent.TTS_VOCAL_DIRECTION
         quiz.topicId = topic_id; quiz.topicTitle = script.topic_title
         script.visual_world = plan.visual_world or None
+        for act, beat in zip(script.acts, plan.beats):   # the plan's hero visual travels with the act to the 3D designer
+            if beat.hero and beat.hero.strip().lower() not in ("scene", "none") and "hero piece:" not in act.visual_direction.lower():
+                act.visual_direction = f"{act.visual_direction.rstrip()} Hero piece: {beat.hero.strip()}."
         cls.last_report = {"version": 2, "plan": plan.model_dump(), "critiques": history,
                            "draft_scores": {k: history[0][k] for k in SCORES},
                            "revised": int(history[0] and min(history[0][k] for k in SCORES) < int(cfg["min_score"]))}
