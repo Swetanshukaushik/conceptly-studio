@@ -18,6 +18,10 @@ from src.services import framing, layout_fix, teach
 from src.engines.render.tier_free.studio3d_engine import Studio3DEngine
 
 
+import contextvars  # noqa: E402
+_ROUTE: contextvars.ContextVar = contextvars.ContextVar("scene3d_route", default=None)   # the reel being designed (per thread)
+
+
 class Scene3DPlanError(RuntimeError):
     pass
 
@@ -300,6 +304,9 @@ class Scene3DDirector:
             d = dict(designs[b["beat"]]); d.update({"id": f"beat_{b['beat']}", "start": t, "end": t + b["seconds"]}); lines.append((b.get("text", ""), t, t + b["seconds"])); t += b["seconds"]
             scenes.append(d)
         spec = {"version": 1, "look": look, "layout": layout, "header": header or [], "duration": t, "scenes": scenes, "captions": Studio3DEngine.estimate_captions(lines)}
+        narrator = Studio3DEngine.narrator_spec(_ROUTE.get())   # the same character the real render gets, so a presenter who walks in is checked as he will be
+        if narrator:
+            spec["narrator"] = narrator
         out: Dict[int, List[str]] = {}
         try:
             problems = Studio3DEngine.lint(spec)
@@ -514,6 +521,7 @@ class Scene3DDirector:
         if route is None:
             from src.services.concept_router import route as route_topic
             route = route_topic(subject, script.topic_title, tier=tier, provider=provider)
+        _ROUTE.set(route)
         beats = beats or cls.split_beats(script)
         if not beats:
             raise Scene3DPlanError("Script has no narration to visualise.")
@@ -661,6 +669,7 @@ class Scene3DDirector:
         and returns the findings that remain after the single retry.
         """
         qa = load_json("qa.json")
+        _ROUTE.set(storyboard.route)
         if judge is None:
             from src.services.frame_qa import judge_frames as judge
         note = load_json("layouts", f"{storyboard.layout or 'full'}.json").get("qa_note", "")

@@ -58,7 +58,7 @@ def probe(path):
 
 def hard_problems(problems):
     from src.agents.scene3d_director import Scene3DDirector
-    return [p for p in problems if not Scene3DDirector._is_soft(p)]
+    return [p for p in problems if not Scene3DDirector._is_soft(p) and not Scene3DDirector._is_must_show(p)]   # a missing key visual is a note, as in the designer
 
 
 def repoint(reel_id, url):

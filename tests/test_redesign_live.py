@@ -19,3 +19,14 @@ def test_design_can_bring_the_presenter():
     spec = {"scenes": [{"beat": 1, "start": 0, "end": 2}], "narrator": {"name": "old"}}
     out = revisualize_job.apply(spec, {"scenes": {"1": {"objects": []}}, "narrator": {"name": "presenter_albie"}, "autosync": False})
     assert out["narrator"]["name"] == "presenter_albie" and out["scenes"][0]["start"] == 0
+
+
+def test_design_check_uses_the_reels_narrator(monkeypatch):
+    from src.agents import scene3d_director as sd
+    from src.engines.render.tier_free.studio3d_engine import Studio3DEngine
+    seen = {}
+    monkeypatch.setattr(Studio3DEngine, "lint", classmethod(lambda cls, spec, **k: seen.setdefault("spec", spec) and []))
+    monkeypatch.setattr(Studio3DEngine, "narrator_spec", staticmethod(lambda route: {"name": "presenter_albie"} if route else None))
+    sd._ROUTE.set({"pack": "biology"})
+    sd.Scene3DDirector._lint_beats({1: {"objects": []}}, [{"beat": 1, "seconds": 2.0, "text": "x"}], "daylight_studio", "explainer_window", None)
+    assert seen["spec"]["narrator"]["name"] == "presenter_albie"
