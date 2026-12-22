@@ -54,6 +54,8 @@ def run_topic(t: Dict, label: str, engine: str, duration: int, reuse: str = "") 
     if os.path.exists(path):
         return json.load(open(path))
     os.makedirs(folder, exist_ok=True)
+    import time
+    t0 = time.time()
     if reuse:   # engine-only check: the scene designs of an earlier run, re-prepared by today's code and re-rendered (no designer calls)
         raw = json.load(open(os.path.join(OUT, "runs", reuse, slug(t), "storyboard.json")))["storyboard"]
         for sc in raw["scenes"]:
@@ -64,19 +66,26 @@ def run_topic(t: Dict, label: str, engine: str, duration: int, reuse: str = "") 
         script = script_for(t, engine, duration)
         sb = Scene3DDirector.direct_storyboard(script=script, subject=t["subject"], class_level=t["class"], exam_type="NCERT",
                                                assets_dir=folder, tier=TIER, provider=engine)
+    t_design = time.time() - t0
     stills = frame_qa.render_beat_pairs(Studio3DEngine.build_spec(sb, look=sb.style_bible), sb.scenes, folder, assets_dir=folder)   # start beside end
+    t_render = time.time() - t0 - t_design
     items = [{"beat": sc.scene_number, "path": p, "narration": sc.spoken_line, "intent": (sc.scene3d or {}).get("intent", "")} for sc, p in zip(sb.scenes, stills)]
     items = [{**it, "must_show": [str(m.get("what", "")) for m in (sc.scene3d or {}).get("must_show", []) if isinstance(m, dict)]} for it, sc in zip(items, sb.scenes)]
-    verdict = frame_qa.judge_frames(items, "")
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(2) as ex:   # looks and correctness are judged at the same time (each on its own contact sheet)
+        f_look = ex.submit(frame_qa.judge_frames, items, "")
+        f_acc = ex.submit(frame_qa.judge_frames, items, "", prompt_key="accuracy_prompt")
+        verdict = f_look.result()
+        try:
+            acc = f_acc.result()
+        except Exception as e:
+            acc = {}; print(f"  accuracy review failed: {e}")
     scores = {int(b): v["score"] for b, v in verdict.items()}
-    try:   # correctness, scored separately from looks
-        acc = frame_qa.judge_frames(items, "", prompt_key="accuracy_prompt")
-    except Exception as e:
-        acc = {}; print(f"  accuracy review failed: {e}")
     rec = {"topic": t["topic"], "class": t["class"], "subject": t["subject"], "label": label, "scores": scores,
            "mean": round(statistics.mean(scores.values()), 2) if scores else 0, "issues": {int(b): v["issues"][:3] for b, v in verdict.items()},
            "design_notes": (sb.qa or [])[:6],
            "accuracy": {int(b): v["score"] for b, v in acc.items()}, "accuracy_issues": {int(b): v["issues"][:3] for b, v in acc.items()}}
+    rec["minutes"] = {"design": round(t_design / 60, 1), "render": round(t_render / 60, 1), "review": round((time.time() - t0 - t_design - t_render) / 60, 1)}
     rec["accuracy_mean"] = round(statistics.mean(rec["accuracy"].values()), 2) if rec["accuracy"] else None
     json.dump({"storyboard": sb.model_dump()}, open(os.path.join(folder, "storyboard.json"), "w"), ensure_ascii=False)
     json.dump(rec, open(path, "w"), ensure_ascii=False, indent=1)
@@ -141,6 +150,7 @@ def main(argv=None):
     ap.add_argument("--label", default="run")
     ap.add_argument("--engine", default=os.environ.get("ENGINE", "CLAUDE_CODE"))
     ap.add_argument("--n", type=int, default=20)
+    ap.add_argument("--jobs", type=int, default=4, help="topics designed, rendered and reviewed at the same time")
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--set", default="core", choices=["core", "subjects", "dev", "dev2"], help="core: the fixed 10 topics; subjects: 5 per subject; dev: 4 quick topics")
     ap.add_argument("--rescore", default="", help="re-judge the saved frames of this run (no design, no render) to measure how much the reviewer's scores vary")
@@ -150,7 +160,14 @@ def main(argv=None):
         cfg = load_json("visual_eval.json")
         if a.rescore:
             rescore(a.rescore); return
-        for t in {"core": cfg["topics"], "subjects": cfg["subject_topics"], "dev": cfg["dev_topics"], "dev2": cfg["dev2_topics"]}[a.set][: a.n]:
+        import threading
+        from concurrent.futures import ThreadPoolExecutor
+        topics = {"core": cfg["topics"], "subjects": cfg["subject_topics"], "dev": cfg["dev_topics"], "dev2": cfg["dev2_topics"]}[a.set][: a.n]
+        stop, lock = threading.Event(), threading.Lock()
+
+        def one(t: Dict) -> None:
+            if stop.is_set():
+                return
             try:
                 r = run_topic(t, a.label, a.engine, int(cfg.get("duration_sec", 45)), a.reuse)
                 print(f"{r['mean']:>5}  {t['topic']}", flush=True)
@@ -158,8 +175,12 @@ def main(argv=None):
                 print(f"FAILED {t['topic']}: {type(e).__name__}: {str(e)[:160]}", flush=True)
                 if "usage limit" in str(e) or "Credits Finished" in str(e):   # nothing more can run until the limit resets
                     print("stopping: usage limit reached; rerun with the same --label to continue", flush=True)
-                    break
-            report()
+                    stop.set()
+            with lock:
+                report()
+
+        with ThreadPoolExecutor(max(1, a.jobs)) as ex:   # topics are independent: several run at once
+            list(ex.map(one, topics))
     report()
     print("wrote docs/visual_eval.md")
 

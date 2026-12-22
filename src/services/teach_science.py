@@ -127,13 +127,13 @@ def reaction(t: Dict[str, Any]) -> List[Obj]:
         out.append(_label(f"{gid}_lm{k}", sub(f), [x, y - 2.9 * s, 0.25], None, size=0.16, color="primary", until=at + 0.2))
     for k, (f, x, y) in enumerate(rc):
         out.append(_label(f"{gid}_rm{k}", sub(f), [x, y - 2.9 * s, 0.25], at + dur + 0.1, size=0.16, color="good"))
-    out.append(_label(f"{gid}_eq", sub(eq.replace("->", "→")), [0, 1.15, 0], None, size=_f(t, "size", 0.26), color="ink"))
+    out.append(_label(f"{gid}_eq", sub(eq.replace("->", "→")), [0, 1.6, 0], None, size=_f(t, "size", 0.26), color="ink"))
     count = "   ".join(f"{el}: {cl[el]} = {cr[el]}" for el in sorted(cl))
     yb = min([y for _, _, y in lc + rc] + [0.3]) - 0.75   # the tallies and the key go below the lowest molecule
     out.append(_label(f"{gid}_count0", t.get("label", "atoms in = atoms out"), [0, yb, 0], at + dur + 0.4, size=0.19, color="good"))
     out.append(_label(f"{gid}_count", count, [0, yb - 0.32, 0], at + dur + 0.6, size=0.19, color="good"))
-    out.append(_label(f"{gid}_lr", "reactants", [-1.1, 0.85, 0], None, size=0.16, color="muted"))
-    out.append(_label(f"{gid}_lp", "products", [1.1, 0.85, 0], at + dur, size=0.16, color="muted"))
+    out.append(_label(f"{gid}_lr", "reactants", [-1.1, 1.05, 0], None, size=0.16, color="muted"))
+    out.append(_label(f"{gid}_lp", "products", [1.1, 1.05, 0], at + dur, size=0.16, color="muted"))
     for i, el in enumerate(sorted(cl)):   # colour key: which ball is which element
         x = (i - (len(cl) - 1) / 2) * 0.9
         out.append({"type": "sphere", "id": f"{gid}_key{el}", "radius": 0.1, "position": _p(x - 0.32, yb - 0.7, 0), "material": _mat(CPK.get(el, "#c9b38a"))})

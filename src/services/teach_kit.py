@@ -809,7 +809,7 @@ MOVES.update(_sci_kit.MOVES); DOCS.update(_sci_kit.DOCS); WRITER_MENU.update(_sc
 # Which pieces each subject pack is shown in full (the designer's manual lists the rest by name only).
 _ALL = set(MOVES)
 HERO_HINTS = {   # what the designer most often gets wrong when it draws these heroes by hand
-    "angle": "for an angle on a clock use clock: true with hours (or degrees): the piece draws the dial and hands that turn; a clock model's hands are fixed at one time and cannot show an angle",
+    "angle": "for an angle on a clock use clock: true with hours (or degrees): the piece draws the dial and hands that turn; a clock model's hands are fixed at one time and cannot show an angle. To compare angles use angles: [{...}, {...}] (side by side, e.g. acute, obtuse, reflex together); to show two angles are equal whatever their arm lengths, add slide_at (the later ones slide onto the first)",
     "balance": "use stage (start | remove | share | solve) so each beat plays only its own step, and wrong: \"left_only\" for the mistake beat",
     "orbit": "for the phases use kind phases with positions (the one or two Moon places this beat talks about), not a hand-built Earth and Moon",
 }

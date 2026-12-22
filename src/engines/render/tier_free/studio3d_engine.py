@@ -138,7 +138,7 @@ class Studio3DEngine:
             if assets_dir:
                 args += ["--assets", assets_dir]
             return cls._run(args, timeout=180)
-        return cls._with_spec(spec, run).get("problems", [])
+        return render_guard.run_guarded(lambda: cls._with_spec(spec, run), "lint").get("problems", [])   # each check starts its own Chrome too
 
     @classmethod
     def render_stills(cls, spec: Dict[str, Any], times: List[float], out_dir: str, assets_dir: Optional[str] = None) -> List[str]:
