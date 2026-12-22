@@ -155,5 +155,28 @@
       "topic": "Photosynthesis",
       "class": 7
     }
+  ],
+  "dev_note": "Quick development set (--set dev): one subject_topics topic per subject, for fast iterations; the full sets are for milestones.",
+  "dev_topics": [
+    {
+      "subject": "Mathematics",
+      "topic": "Adding Fractions with Unlike Denominators",
+      "class": 7
+    },
+    {
+      "subject": "Physics",
+      "topic": "Image Formed by a Convex Lens",
+      "class": 10
+    },
+    {
+      "subject": "Chemistry",
+      "topic": "Acids, Bases and Indicators",
+      "class": 7
+    },
+    {
+      "subject": "Biology",
+      "topic": "Plant and Animal Cells",
+      "class": 8
+    }
   ]
 }

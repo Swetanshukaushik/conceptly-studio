@@ -567,8 +567,8 @@ class Scene3DDirector:
         def render(scenes: List[SceneBeat]) -> Dict[int, str]:
             sb = storyboard.model_copy(update={"scenes": scenes})
             spec = Studio3DEngine.build_spec(sb, look=look)
-            mids = [sc.start_sec + 0.55 * (sc.end_sec - sc.start_sec) for sc in scenes]
-            stills = Studio3DEngine.render_stills(spec, mids, frames_dir, assets_dir=assets_dir)
+            from src.services.frame_qa import render_beat_pairs
+            stills = render_beat_pairs(spec, scenes, frames_dir, assets_dir=assets_dir)   # each beat's start beside its end
             out = {}
             for sc, st in zip(scenes, stills):
                 target = os.path.join(frames_dir, f"scene_{sc.scene_number:02d}.png")

@@ -35,6 +35,27 @@ def judge_frame(image_path: str, beat: int, narration: str, intent: str, layout_
     raise last
 
 
+def render_beat_pairs(spec: dict, scenes: list, folder: str, assets_dir=None) -> list:
+    """One review image per beat: an early frame (left) beside the last moment (right), so a reviewer sees the change the
+    beat makes, not one arbitrary instant before it happens. scenes: objects with start_sec/end_sec. Returns the image paths."""
+    import os
+    from PIL import Image, ImageDraw
+    from src.engines.render.tier_free.studio3d_engine import Studio3DEngine
+    times = [t for sc in scenes for t in (sc.start_sec + 0.3 * (sc.end_sec - sc.start_sec), sc.start_sec + 0.92 * (sc.end_sec - sc.start_sec))]
+    stills = Studio3DEngine.render_stills(spec, times, folder, assets_dir=assets_dir)
+    out = []
+    for k, sc in enumerate(scenes):
+        a, b = Image.open(stills[2 * k]).convert("RGB"), Image.open(stills[2 * k + 1]).convert("RGB")
+        gap = 16; im = Image.new("RGB", (a.width + b.width + gap, a.height + 60), "white"); d = ImageDraw.Draw(im)
+        im.paste(a, (0, 60)); im.paste(b, (a.width + gap, 60))
+        d.text((20, 18), "START of beat", fill="black"); d.text((a.width + gap + 20, 18), "END of beat", fill="black")
+        path = os.path.join(folder, f"beat_{getattr(sc, 'scene_number', k + 1):02d}.png"); im.save(path)
+        out.append(path)
+        for p in (stills[2 * k], stills[2 * k + 1]):
+            os.remove(p)
+    return out
+
+
 def _contact_sheet(items: list, out_dir: str, width: int) -> str:
     """All frames in one labelled image (one image costs far fewer tokens than one per frame)."""
     import math, os
@@ -42,8 +63,9 @@ def _contact_sheet(items: list, out_dir: str, width: int) -> str:
     ims = []
     for it in items:
         with Image.open(it["path"]) as im:
-            im = im.convert("RGB"); im.thumbnail((width, width * 2)); ims.append(im.copy())
-    cols = min(4, len(ims)); rows = math.ceil(len(ims) / cols); w, h = ims[0].size
+            im = im.convert("RGB"); pair = im.width > im.height * 0.9   # a start/end pair is twice as wide
+            im.thumbnail((width * 2 if pair else width, width * 2)); ims.append(im.copy())
+    cols = min(2 if ims and ims[0].width > ims[0].height * 0.9 else 4, len(ims)); rows = math.ceil(len(ims) / cols); w, h = ims[0].size
     sheet = Image.new("RGB", (cols * w, rows * (h + 28)), "white"); d = ImageDraw.Draw(sheet)
     for i, (it, im) in enumerate(zip(items, ims)):
         x, y = (i % cols) * w, (i // cols) * (h + 28)

@@ -64,8 +64,7 @@ def run_topic(t: Dict, label: str, engine: str, duration: int, reuse: str = "") 
         script = script_for(t, engine, duration)
         sb = Scene3DDirector.direct_storyboard(script=script, subject=t["subject"], class_level=t["class"], exam_type="NCERT",
                                                assets_dir=folder, tier=TIER, provider=engine)
-    mids = [sc.start_sec + 0.55 * (sc.end_sec - sc.start_sec) for sc in sb.scenes]
-    stills = Studio3DEngine.render_stills(Studio3DEngine.build_spec(sb, look=sb.style_bible), mids, folder, assets_dir=folder)
+    stills = frame_qa.render_beat_pairs(Studio3DEngine.build_spec(sb, look=sb.style_bible), sb.scenes, folder, assets_dir=folder)   # start beside end
     items = [{"beat": sc.scene_number, "path": p, "narration": sc.spoken_line, "intent": (sc.scene3d or {}).get("intent", "")} for sc, p in zip(sb.scenes, stills)]
     items = [{**it, "must_show": [str(m.get("what", "")) for m in (sc.scene3d or {}).get("must_show", []) if isinstance(m, dict)]} for it, sc in zip(items, sb.scenes)]
     verdict = frame_qa.judge_frames(items, "")
@@ -114,18 +113,44 @@ def report() -> None:
     open(os.path.join(ROOT, "docs", "visual_eval.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
 
 
+def rescore(label: str) -> None:
+    """Score the same saved frames again and compare: the typical per-beat difference is the reviewer's noise, so a change
+    between runs smaller than that is not a real improvement."""
+    diffs, means = [], []
+    for path in sorted(glob.glob(os.path.join(OUT, "runs", label, "*.json"))):
+        r = json.load(open(path)); folder = path[:-5]
+        sb = json.load(open(os.path.join(folder, "storyboard.json")))["storyboard"]
+        imgs = sorted(glob.glob(os.path.join(folder, "beat_*.png"))) or sorted(glob.glob(os.path.join(folder, "still_*.png")))
+        if len(imgs) != len(sb["scenes"]):
+            continue
+        items = [{"beat": sc["scene_number"], "path": p, "narration": sc["spoken_line"], "intent": (sc.get("scene3d") or {}).get("intent", "")} for sc, p in zip(sb["scenes"], imgs)]
+        again = frame_qa.judge_frames(items, "")
+        for b, v in again.items():
+            old = r["scores"].get(str(b), r["scores"].get(b))
+            if old is not None:
+                diffs.append(abs(v["score"] - old))
+        means.append((r["topic"], r["mean"], round(statistics.mean(v["score"] for v in again.values()), 2)))
+        print(f"{r['topic']}: {means[-1][1]} then {means[-1][2]}", flush=True)
+    if diffs:
+        print(f"per-beat difference: mean {statistics.mean(diffs):.2f}, {sum(d >= 2 for d in diffs)} of {len(diffs)} beats moved by 2 or more")
+        print(f"run mean: {statistics.mean(m[1] for m in means):.2f} then {statistics.mean(m[2] for m in means):.2f}")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--label", default="run")
     ap.add_argument("--engine", default=os.environ.get("ENGINE", "CLAUDE_CODE"))
     ap.add_argument("--n", type=int, default=20)
     ap.add_argument("--report", action="store_true")
-    ap.add_argument("--set", default="core", choices=["core", "subjects"], help="core: the fixed 10 topics; subjects: 5 per subject")
+    ap.add_argument("--set", default="core", choices=["core", "subjects", "dev"], help="core: the fixed 10 topics; subjects: 5 per subject; dev: 4 quick topics")
+    ap.add_argument("--rescore", default="", help="re-judge the saved frames of this run (no design, no render) to measure how much the reviewer's scores vary")
     ap.add_argument("--reuse", default="", help="re-render and re-score the scene designs of this earlier run (tests engine changes only)")
     a = ap.parse_args(argv)
     if not a.report:
         cfg = load_json("visual_eval.json")
-        for t in (cfg["topics"] if a.set == "core" else cfg["subject_topics"])[: a.n]:
+        if a.rescore:
+            rescore(a.rescore); return
+        for t in {"core": cfg["topics"], "subjects": cfg["subject_topics"], "dev": cfg["dev_topics"]}[a.set][: a.n]:
             try:
                 r = run_topic(t, a.label, a.engine, int(cfg.get("duration_sec", 45)), a.reuse)
                 print(f"{r['mean']:>5}  {t['topic']}", flush=True)
