@@ -743,3 +743,9 @@ WRITER_MENU = {
     "share": "a heap of objects dealt onto plates (dividing, fraction of a set)",
     "compare": "two sets side by side, one wins (comparing)",
 }
+
+
+from src.services import teach_geometry as _geo  # noqa: E402  (geometry pieces)
+MOVES.update(_geo.MOVES); DOCS.update(_geo.DOCS); WRITER_MENU.update(_geo.WRITER_MENU)
+from src.services import teach_numbers as _num_kit  # noqa: E402  (numbers, algebra, data and chance pieces)
+MOVES.update(_num_kit.MOVES); DOCS.update(_num_kit.DOCS); WRITER_MENU.update(_num_kit.WRITER_MENU)

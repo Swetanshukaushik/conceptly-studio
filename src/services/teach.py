@@ -133,7 +133,7 @@ def expand(design: Dict[str, Any]) -> List[str]:
                 flat = {**o[k], **{kk: vv for kk, vv in flat.items() if kk != k}}
         if flat is not o:
             objs[objs.index(o)] = flat; o = flat
-        if o.get("move") in MOVES and not set(o) - {"type", "move", "id", "position", "rotation", "scale", "appear", "vanish", "at", "step"}:
+        if o.get("move") in MOVES and o.get("move") not in ("circle_parts", "symmetry", "circuit", "cell", "ph_scale", "unit_circle") and not set(o) - {"type", "move", "id", "position", "rotation", "scale", "appear", "vanish", "at", "step"}:
             problems.append(f"teach '{o.get('id')}' ({o.get('move')}) has none of its own fields, so it draws only defaults: put them on the object, e.g. stages, parts, lines, beakers")
         fn = MOVES.get(o.get("move"))
         if not fn or not o.get("id"):

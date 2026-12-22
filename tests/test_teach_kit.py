@@ -6,6 +6,22 @@ from src.engines.render.tier_free.studio3d_engine import Studio3DEngine
 from src.services import teach, teach_kit
 
 CASES = {
+ "place_value": {"number": 1345},
+ "decimal_grid": {"value": 0.37},
+ "pattern": {"kind": "odd_sum", "stages": 4},
+ "balance": {"x": 2, "units": 3, "total": 11},
+ "algebra_tiles": {"kind": "diff_squares"},
+ "bar_model": {"bars": [{"label": "Rohan", "units": 2}, {"label": "Meera", "units": 3}], "total": 25},
+ "double_number_line": {"pairs": [[1, 40], [2, 80]], "top": "kg", "bottom": "₹"},
+ "factor_tree": {"number": 60},
+ "chart": {"kind": "pie", "data": [{"label": "rice", "value": 50}, {"label": "dal", "value": 50}]},
+ "chance": {"kind": "die"},
+ "shape_2d": {"kind": "triangle", "angles": True, "unit": 5, "altitude": 2},
+ "rearrange": {"kind": "circle_to_rectangle", "at": 0.4, "dur": 1.2},
+ "symmetry": {"kind": "regular", "sides_count": 6},
+ "circle_parts": {"at": 0.2, "step": 0.45},
+ "unit_circle": {"degrees": 30},
+ "solid": {"kind": "cuboid", "length": 3, "breadth": 2, "height": 2, "unfold_at": 0.5},
  "fraction_shape": {"shape": "circle", "base": "#e3b778", "color": "#b5651d", "stages": [{"parts": 2, "shaded": 1, "at": 0.3}, {"parts": 4, "shaded": 2, "at": 1.5, "note": "×2"}, {"parts": 6, "shaded": 3, "at": 2.7, "note": "×3"}]},
  "number_line": {"from": 0, "to": 10, "step": 1, "marks": [{"value": 3, "label": "start", "at": 0.5}], "jumps": [{"from": 3, "to": 7, "label": "+4", "at": 1.0}]},
  "area_grid": {"cols": 6, "rows": 4, "fill": [{"count": 24, "color": "primary", "at": 0.3, "label": "24 squares"}], "triangle": {"at": 2.5, "label": "half = 12"}},
@@ -88,3 +104,30 @@ def test_fields_nested_under_params_or_the_move_name_are_used():
         assert not problems and next(o for o in g["children"] if o["id"] == "kit_s0_label")["text"] == "3/6"
     problems, _ = _expand("fraction_shape", {})
     assert problems and "defaults" in problems[0]
+
+
+def test_geometry_shows_true_measures():
+    _, g = _expand("shape_2d", {"kind": "right_triangle", "width": 0.8, "height": 0.6, "angles": True, "unit": 10})
+    kids = {o["id"]: o for o in g["children"]}
+    assert sorted(kids[f"kit_s{i}"]["text"] for i in range(3)) == ["10 cm", "6 cm", "8 cm"]   # 6-8-10
+    assert kids["kit_sum"]["text"].endswith("= 180°") and "90°" in kids["kit_sum"]["text"]
+    _, g = _expand("solid", {"kind": "cuboid", "length": 3, "breadth": 2, "height": 2, "unfold_at": 0.5})
+    assert "= 32 cm²" in next(o for o in g["children"] if o["id"] == "kit_tsa")["text"]
+    _, g = _expand("solid", {"kind": "cuboid", "length": 3, "breadth": 2, "height": 2, "fill_at": 0.5})
+    assert sum(1 for o in g["children"] if o["id"].startswith("kit_u")) == 12
+    _, g = _expand("unit_circle", {"degrees": 30})
+    assert next(o for o in g["children"] if o["id"] == "kit_sinl")["text"] == "sin 30° = 0.5"
+
+
+def test_number_pieces_compute_their_numbers():
+    _, g = _expand("balance", {"x": 2, "units": 3, "total": 11})
+    eq = [o["text"] for o in g["children"] if o["id"].startswith("kit_eq")]
+    assert eq == ["2x + 3 = 11", "2x = 8", "x = 4"]
+    problems, _ = _expand("balance", {"x": 2, "units": 3, "total": 10})   # no whole-number answer: reported, not drawn wrong
+    assert problems and "divisible" in problems[0]
+    _, g = _expand("factor_tree", {"number": 60})
+    assert next(o for o in g["children"] if o["id"] == "kit_f")["text"] == "60 = 2 × 2 × 3 × 5"
+    _, g = _expand("bar_model", {"bars": [{"label": "A", "units": 2}, {"label": "B", "units": 3}], "total": 25})
+    assert [o["text"] for o in g["children"] if o["id"] in ("kit_a0", "kit_a1")] == ["10", "15"]
+    _, g = _expand("place_value", {"number": 1345})
+    assert next(o for o in g["children"] if o["id"] == "kit_total")["text"] == "1000 + 300 + 40 + 5 = 1345"
