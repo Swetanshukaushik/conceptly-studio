@@ -40,3 +40,11 @@ def test_orbit_positions_shows_only_named_places():
 def test_angle_on_clock():
     g = _one("angle", clock=True, hours=3, name="right angle")
     assert "90°" in _labels(g) and "12" in _labels(g)
+
+
+def test_clock_model_gives_way_to_angle_clock():
+    from src.agents.scene3d_director import Scene3DDirector as D
+    d = {"objects": [{"type": "model", "asset": "wall_clock", "id": "wclock"}, {"type": "teach", "move": "angle", "id": "ang", "clock": True, "hours": 3}],
+         "camera": {"fit": ["wclock"]}, "must_show": [{"what": "clock at 3", "ids": ["wclock"]}]}
+    D._drop_clashing_props(d)
+    assert [o["id"] for o in d["objects"]] == ["ang"] and d["camera"]["fit"] == ["ang"] and d["must_show"][0]["ids"] == ["ang"]

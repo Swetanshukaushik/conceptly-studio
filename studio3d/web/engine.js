@@ -329,6 +329,11 @@ export class Engine {
       const proxy = new THREE.Group(); proxy.name = id; proxy.userData.kind = kind;
       const h = height * (P.scale ?? 1) * units, box = new THREE.Mesh(new THREE.BoxGeometry(0.55 * h / 1.72, h, 0.4 * h / 1.72), new THREE.MeshBasicMaterial({ visible: false }));
       box.position.y = h / 2; proxy.add(box); root.add(proxy); objIndex[id] = proxy;
+      // someone who only stands and talks is framed by head and shoulders: the body may leave the frame, the subject keeps it
+      proxy.userData.acting = (P.moves || []).length > 0 || (P.gestures || []).length > 0;
+      const head = new THREE.Group(); head.name = `${id}__head`; head.userData.kind = 'person_head';
+      const hb = new THREE.Mesh(new THREE.BoxGeometry(0.55 * h / 1.72, h * 0.3, 0.4 * h / 1.72), new THREE.MeshBasicMaterial({ visible: false }));
+      hb.position.y = h * 0.85; head.add(hb); proxy.add(head);
       ctxScope.dyn.push({ node: proxy, materials: [], update: (c) => { const tr = presenterTrack(P, c.t, find, this.camera ? this.camera.position : null); proxy.position.copy(tr.pos); proxy.rotation.y = tr.yaw; } });
     };
     if (spec.presenter) {
@@ -1147,7 +1152,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       let nodes;
       if (ids) {   // every node with a listed id (copies made by `repeat` share their id); people in the scene are always framed
         const want = new Set(ids), seen = new Set(); nodes = [];
-        for (const n of root.children) if (['actor', 'presenter'].includes(n.userData.kind) && !want.has(n.name)) { want.add(n.name); ids.push(n.name); }
+        for (const n of root.children) if (['actor', 'presenter'].includes(n.userData.kind) && !want.has(n.name)) { const k = n.userData.acting ? n.name : `${n.name}__head`; want.add(k); ids.push(k); }
         root.traverse((n) => { if (want.has(n.name) && n.userData.kind && !nodes.some((m) => { for (let q = n.parent; q; q = q.parent) if (q === m) return true; return false; })) { nodes.push(n); seen.add(n.name); } });
         const missing = ids.filter((id) => !seen.has(id)); if (missing.length) self.warn(`camera.fit: unknown object id ${JSON.stringify(missing)}`);
       } else nodes = root.children.filter((n) => n.userData.kind && !skipKinds.has(n.userData.kind) && !n.userData.background);
@@ -1717,7 +1722,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
   // upwards, so it stays on what it names) and one running off an edge of the window is slid back inside. Applied every
   // frame after the camera is placed; positions and scales are rebuilt every frame, so nothing accumulates.
   fitLabels(S, cam) {
-    const minShare = this.cfg.renderer.labelMinShare ?? 0.032, maxGrow = 2.6;
+    const minShare = this.cfg.renderer.labelMinShare ?? 0.046, maxGrow = 3.2;   // words at least ~2.3% of the frame height: readable on a phone
     const full = !(this.layout.overlayAnchors && this.win.height < this.cfg.canvas.height);
     const xLim = 0.94, yTop = full ? 0.76 : 0.92, yBot = full ? -0.6 : -0.92;   // the full-screen layout keeps its header and caption bands
     const box = new THREE.Box3(), v = new THREE.Vector3(), right = new THREE.Vector3(), up = new THREE.Vector3();

@@ -130,7 +130,7 @@ def reaction(t: Dict[str, Any]) -> List[Obj]:
     out.append(_label(f"{gid}_lp", "products", [1.1, 0.85, 0], at + dur, size=0.16, color="muted"))
     for i, el in enumerate(sorted(cl)):   # colour key: which ball is which element
         x = (i - (len(cl) - 1) / 2) * 0.9
-        out.append({"type": "sphere", "id": f"{gid}_key{el}", "radius": 0.1, "position": _p(x - 0.2, -1.7, 0), "material": _mat(CPK.get(el, "#c9b38a"))})
+        out.append({"type": "sphere", "id": f"{gid}_key{el}", "radius": 0.1, "position": _p(x - 0.32, -1.7, 0), "material": _mat(CPK.get(el, "#c9b38a"))})
         out.append(_label(f"{gid}_keyl{el}", el, [x + 0.12, -1.7, 0], None, size=0.16, color="ink"))
     return out
 

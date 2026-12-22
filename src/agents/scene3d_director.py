@@ -390,11 +390,40 @@ class Scene3DDirector:
         """Code-side composition before any check: one lab per reel, labels pinned to their objects, cameras fitted to the subjects."""
         cls._unify_labs(designs)
         for b, d in designs.items():   # teaching templates become real staged objects before anything is checked
+            cls._drop_clashing_props(d)
             for p in teach.expand(d):
                 print(f"⚠️ beat {b}: {p}")
         if load_json("pipeline.json").get("director", {}).get("auto_framing", True):
             for d in designs.values():
                 framing.normalize(d)
+
+    @staticmethod
+    def _drop_clashing_props(d: Dict[str, Any]) -> None:
+        """An angle piece that draws its own clock replaces any clock model in the beat (a model's hands are fixed at one time,
+        so two faces would show two different times); everything that named the model now names the piece."""
+        objs = d.get("objects") or []
+        clocks = [o for o in objs if isinstance(o, dict) and o.get("type") == "teach" and o.get("move") == "angle"
+                  and (o.get("clock") or (o.get("params") or {}).get("clock") or (o.get("angle") or {}).get("clock"))]
+        if not clocks:
+            return
+        gone = {o.get("id") for o in objs if isinstance(o, dict) and o.get("type") in ("model", "prop")
+                and "clock" in str(o.get("asset") or o.get("prefab") or o.get("id") or "").lower()} - {None}
+        if not gone:
+            return
+        to = clocks[0]["id"]
+        d["objects"] = [o for o in objs if not (isinstance(o, dict) and o.get("id") in gone)
+                        and not (isinstance(o, dict) and o.get("type") == "label" and o.get("pin") in gone and not o.get("text"))]
+        for o in d["objects"]:
+            if isinstance(o, dict) and o.get("pin") in gone:
+                o["pin"] = to
+        swap = lambda ids: list(dict.fromkeys(to if i in gone else i for i in ids))
+        if isinstance(d.get("focus"), list):
+            d["focus"] = swap(d["focus"])
+        if isinstance((d.get("camera") or {}).get("fit"), list):
+            d["camera"]["fit"] = swap(d["camera"]["fit"])
+        for m in d.get("must_show") or []:
+            if isinstance(m, dict) and isinstance(m.get("ids"), list):
+                m["ids"] = swap(m["ids"])
 
     @classmethod
     def _unify_labs(cls, designs: Dict[int, Dict[str, Any]]) -> None:
