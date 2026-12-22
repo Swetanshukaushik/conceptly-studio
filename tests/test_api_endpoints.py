@@ -48,6 +48,8 @@ def test_api_full_flow(monkeypatch):
     monkeypatch.setattr("src.pipeline.orchestrator.PipelineOrchestrator._archive_reel", staticmethod(lambda *a, **k: None))
     for key in ("GEMINI_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY"):
         monkeypatch.setattr(settings, key, None)
+    # an installed Claude Code CLI also counts as a configured model; the test must take the offline writer chain
+    monkeypatch.setattr("src.services.llm_factory.LLMFactory.is_llm_configured", classmethod(lambda cls: False))
     from src.services.llm_factory import LLMFactory as _F
     original = _F.generate_json
     fake = _canned_visual_plan(monkeypatch)
@@ -83,7 +85,8 @@ def test_api_full_flow(monkeypatch):
             "class_level": 9,
             "subject": "Physics",
             "generation_tier": "DEFAULT",
-            "direct_synthesis": False
+            "direct_synthesis": False,
+            "script_generator": "AUTO"  # no keys in tests: AUTO uses the offline stand-ins, CLAUDE (the default) refuses without credentials
         }
         create_res = client.post("/api/reels/create", json=create_payload, headers=headers)
         assert create_res.status_code == 200, create_res.text
