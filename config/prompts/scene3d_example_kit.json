@@ -1,0 +1,292 @@
+{
+ "look": "daylight_studio",
+ "layout": "full",
+ "header": [],
+ "scenes": [
+  {
+   "beat": 1,
+   "intent": "Meera's half roti and Rohan's two quarters look different but are the same amount.",
+   "staging": "At the kitchen counter two rotis sit side by side: one cut in halves with one half shaded, one cut in quarters with two shaded. Meera points at hers, Rohan raises his hand.",
+   "must_show": [
+    {
+     "what": "roti cut into 2 equal parts, 1 shaded, label 1/2",
+     "ids": [
+      "rotiA"
+     ],
+     "at": 1.5
+    },
+    {
+     "what": "roti cut into 4 equal parts, 2 shaded, label 2/4",
+     "ids": [
+      "rotiB"
+     ],
+     "at": 2.5
+    }
+   ],
+   "focus": [
+    "rotiA",
+    "rotiB"
+   ],
+   "camera": {
+    "fit": [
+     "rotiA",
+     "rotiB",
+     "meera",
+     "rohan"
+    ],
+    "elevation": 8
+   },
+   "objects": [
+    {
+     "type": "prop",
+     "prefab": "kitchen_counter",
+     "id": "counter",
+     "position": [
+      0,
+      0,
+      -0.4
+     ],
+     "params": {
+      "width": 2.6,
+      "flame": 0
+     }
+    },
+    {
+     "type": "teach",
+     "move": "fraction_shape",
+     "id": "rotiA",
+     "position": [
+      -0.6,
+      1.35,
+      0
+     ],
+     "scale": 0.5,
+     "shape": "circle",
+     "base": "#e3b778",
+     "color": "#b5651d",
+     "stages": [
+      {
+       "parts": 2,
+       "shaded": 1,
+       "at": 0.5
+      }
+     ]
+    },
+    {
+     "type": "teach",
+     "move": "fraction_shape",
+     "id": "rotiB",
+     "position": [
+      0.6,
+      1.35,
+      0
+     ],
+     "scale": 0.5,
+     "shape": "circle",
+     "base": "#e3b778",
+     "color": "#b5651d",
+     "stages": [
+      {
+       "parts": 4,
+       "shaded": 2,
+       "at": 1.4
+      }
+     ]
+    }
+   ],
+   "actors": [
+    {
+     "id": "meera",
+     "who": "student_girl",
+     "at": [
+      -1.5,
+      0.5
+     ],
+     "face": "camera",
+     "moves": [
+      {
+       "at": 1.0,
+       "point_at": "rotiA",
+       "until": 2.6
+      }
+     ]
+    },
+    {
+     "id": "rohan",
+     "who": "student_boy",
+     "at": [
+      1.5,
+      0.5
+     ],
+     "face": "camera",
+     "gestures": [
+      {
+       "pose": "raise_hand",
+       "at": 2.6,
+       "until": 4.0
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "pop",
+     "word": "same",
+     "at": {
+      "word": "same"
+     }
+    }
+   ]
+  },
+  {
+   "beat": 2,
+   "intent": "Cutting every piece in two doubles top and bottom: 1/2 becomes 2/4 becomes 4/8.",
+   "staging": "Meera's roti is re-cut in stages while the ×2 notes appear; the shaded amount never changes.",
+   "must_show": [
+    {
+     "what": "the same roti re-cut 2 -> 4 -> 8 parts with half always shaded, labels 1/2, 2/4, 4/8",
+     "ids": [
+      "rotiA"
+     ],
+     "at": 4.5
+    }
+   ],
+   "focus": [
+    "rotiA"
+   ],
+   "camera": {
+    "fit": [
+     "rotiA"
+    ],
+    "elevation": 4,
+    "push": 0.08
+   },
+   "objects": [
+    {
+     "type": "prop",
+     "prefab": "kitchen_counter",
+     "id": "counter",
+     "position": [
+      0,
+      0,
+      -0.4
+     ],
+     "params": {
+      "width": 2.6,
+      "flame": 0
+     }
+    },
+    {
+     "type": "teach",
+     "move": "fraction_shape",
+     "id": "rotiA",
+     "position": [
+      0,
+      1.4,
+      0
+     ],
+     "scale": 0.7,
+     "shape": "circle",
+     "base": "#e3b778",
+     "color": "#b5651d",
+     "stages": [
+      {
+       "parts": 2,
+       "shaded": 1,
+       "at": 0.3
+      },
+      {
+       "parts": 4,
+       "shaded": 2,
+       "at": 1.8,
+       "note": "×2"
+      },
+      {
+       "parts": 8,
+       "shaded": 4,
+       "at": 3.3,
+       "note": "×2"
+      }
+     ]
+    }
+   ],
+   "overlays": []
+  },
+  {
+   "beat": 3,
+   "intent": "On a number line 1/2, 2/4 and 4/8 land on the very same point.",
+   "staging": "Albie stands beside a number line from 0 to 1 in eighths; the three fractions hop to the same mark and he points at it.",
+   "must_show": [
+    {
+     "what": "number line 0 to 1 in eighths with one mark at 1/2",
+     "ids": [
+      "line"
+     ],
+     "at": 2.0
+    }
+   ],
+   "focus": [
+    "line"
+   ],
+   "camera": {
+    "fit": [
+     "line",
+     "presenter"
+    ],
+    "elevation": 6
+   },
+   "objects": [
+    {
+     "type": "teach",
+     "move": "number_line",
+     "id": "line",
+     "position": [
+      0,
+      1.2,
+      0
+     ],
+     "from": 0,
+     "to": 1,
+     "step": 0.125,
+     "fractions": 8,
+     "marks": [
+      {
+       "value": 0.5,
+       "label": "1/2 = 2/4 = 4/8",
+       "at": 1.2
+      }
+     ],
+     "jumps": [
+      {
+       "from": 0,
+       "to": 0.5,
+       "at": 0.4,
+       "label": "half way"
+      }
+     ]
+    }
+   ],
+   "presenter": {
+    "at": [
+     1.7,
+     0.3
+    ],
+    "face": "camera",
+    "moves": [
+     {
+      "at": 1.6,
+      "point_at": "line",
+      "until": 3.5
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "sticker",
+     "text": "SAME AMOUNT, NEW NAME",
+     "at": 2.4
+    }
+   ]
+  }
+ ]
+}

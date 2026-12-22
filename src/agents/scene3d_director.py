@@ -91,7 +91,7 @@ class Scene3DDirector:
         import glob, os
         from src.services.config_loader import CONFIG_DIR
         examples = []
-        for path in sorted(glob.glob(os.path.join(CONFIG_DIR, "prompts", "scene3d_example*.json"))):
+        for path in [os.path.join(CONFIG_DIR, "prompts", "scene3d_example_kit.json")]:   # the kit-first example; the older scene3d_example*.json files are test fixtures
             examples.append(f"Example {len(examples) + 1}:\n" + open(path, encoding="utf-8").read())
         pack_example = os.path.join(CONFIG_DIR, "prompts", "packs", "examples", f"{pack_name}.json") if pack_name else ""
         if pack_example and os.path.exists(pack_example):
@@ -101,13 +101,44 @@ class Scene3DDirector:
             load_text("prompts", "scene3d_director.md")
             .replace("{{PACK}}", pack_text)
             .replace("{{PACK_LABEL}}", pack["label"])
-            .replace("{{VOCABULARY}}", json.dumps(load_json("scene_vocabulary.json"), indent=1))
+            .replace("{{VOCABULARY}}", cls._manual_text(focus, pack_name or ""))
             .replace("{{PROPS}}", cls._prop_library(focus, pack_name or ""))
             .replace("{{LAYOUTS}}", cls._layouts_text(bool((pack.get("persona") or {}).get("status") == "ready")))
             .replace("{{SIM_RECIPES}}", cls._sim_recipes())
             .replace("{{LOOKS}}", look_lines)
             .replace("{{EXAMPLES}}", example)
         )
+
+    # Specialist object types and scene fields: documented in full only when the topic needs them (one line otherwise).
+    _SPECIALIST = {"molecule", "planet", "water", "atmosphere", "vectorfield", "surface", "image", "light", "sim", "sim_accuracy", "shafts", "grass", "dof", "fog", "notToScaleNote"}
+
+    @staticmethod
+    def _manual_text(focus: str = "", pack: str = "") -> str:
+        """The renderer manual (config/scene_vocabulary.json) as plain lines. With a `focus`, specialist entries the topic does
+        not need shrink to their first sentence (the simulator stays in full for physics)."""
+        def flat(v: Any) -> str:
+            if isinstance(v, dict):
+                return "; ".join(f"{k}: {flat(x)}" for k, x in v.items())
+            if isinstance(v, list):
+                return ", ".join(flat(x) for x in v)
+            return str(v)
+        out = []
+        for sec, body in load_json("scene_vocabulary.json").items():
+            out.append(f"[{sec}]")
+            if isinstance(body, dict):
+                for k, v in body.items():
+                    text = v.get("about", "") if isinstance(v, dict) else str(v)
+                    if focus and k in Scene3DDirector._SPECIALIST and not (k.startswith("sim") and pack == "physics") \
+                            and not Scene3DDirector._relevant(k, text, focus, pack):
+                        out.append(f"- {k}: {text.split('. ')[0].rstrip('.')}. (details on request: use it only if the topic needs it)")
+                        continue
+                    if isinstance(v, dict) and "about" in v:   # an object or overlay type: what it is, then its fields
+                        out.append(f"- {k}: {v['about']}" + (f" Fields: {flat(v.get('fields', {}))}" if v.get("fields") else ""))
+                    else:
+                        out.append(f"- {k}: {flat(v)}")
+            else:
+                out.append(flat(body))
+        return "\n".join(out)
 
     @classmethod
     def _layouts_text(cls, narrator: bool = False) -> str:
@@ -173,7 +204,7 @@ class Scene3DDirector:
                     f"{lay['name']}: distance >= {max(bh / k, bw / (k * lay['window']['width'] / lay['window']['height'])) * 1.15:.1f}"
                     for lay in (load_json("layouts", os.path.basename(lp)) for lp in sorted(glob.glob(os.path.join(CONFIG_DIR, "layouts", "*.json"))) if not lp.endswith("_v1.json"))
                 )
-                framing = f" Extent about {bw} x {bh} units centred at ({cx}, {cy}) relative to its origin; to show it whole at fov 40 keep the camera at {rec} (camera target near its centre)."
+                framing = f" Extent about {bw} x {bh} units (frame it with camera.fit)."   # camera.fit solves the distance: per-layout distances only cost tokens
             if focus and not Scene3DDirector._relevant(name, pf["about"], focus, pack):
                 lines.append(f"- {name}: {pf['about'].split('. ')[0].rstrip('.')}. (default params)")
                 continue
@@ -216,7 +247,7 @@ class Scene3DDirector:
                 others.append(m["id"]); continue
             size = f" real size about {' x '.join(f'{v:g}' for v in m['real_size_m'])} m;" if m.get("real_size_m") else "" if not m.get("real_height_m") else f" about {m['real_height_m']:g} m tall;"
             style = " stylised;" if "stylised" in (m.get("style") or "") else ""
-            out.append(f"- {m['id']}: {m['name']};{style}{size} tags: {', '.join(m.get('tags', [])[:6])}")
+            out.append(f"- {m['id']}: {m['name']};{style}{size} tags: {', '.join(m.get('tags', [])[:3])}")
         if others:
             out.append("- also installed (use only if the narration needs it): " + ", ".join(others))
         return "\n".join(out)
