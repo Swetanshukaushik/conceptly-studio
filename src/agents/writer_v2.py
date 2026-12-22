@@ -37,7 +37,7 @@ class PlanBeat(BaseModel):
     idea: str
     visual: str
     hero: str = Field("", description="The beat's hero visual from the studio menu, with its numbers: a teaching piece "
-                      "('fraction_shape: roti, 6 parts, 3 shaded, label 3/6'), a people move ('actors: Meera dips the strip'), "
+                      "('fraction_shape: roti, 6 parts, 3 shaded, label 3/6'), a presenter move ('presenter: Albie dips the strip'), "
                       "'sim: ...' for simulated motion, or 'scene' when the set and its objects carry the beat")
     seconds: float
 
@@ -122,11 +122,11 @@ class WriterV2(WriterAgent):
         return ("WHAT OUR 3D STUDIO CAN SHOW (plan visuals from this; anything else must be built from simple shapes):\n"
                 "- TEACHING PIECES (drawn by code, exact and correct; build each beat's key idea on one of these whenever it fits, and give its numbers in the beat's `hero`):\n"
                 + "".join(f"  - {k}: {v}\n" for k, v in WRITER_MENU.items())
-                + "- PEOPLE: Professor Albie (the presenter) and the students Rohan and Meera (student_boy, student_girl) can walk to things, point, "
-                "raise a hand, pick up, carry and put down small objects, sit, and look at what they handle.\n"
+                + "- THE ONE CHARACTER: Professor Albie (the presenter) can step into the scene, walk to things, point, pick up, carry and put down "
+                "small objects, sit, and look at what he handles. There are no other characters: no students or other people.\n"
                 "- Always: simple 3D shapes (boxes, spheres, cylinders, cones, rings, tubes) in any colour and size, countable sets of them "
                 "(marbles, coins, blocks), arrows, self-drawing lines and curves, graphs and number lines, particles (vapour, dust, sparks, molecules), "
-                "flows along a path, glowing highlights, short labels and one formula card, people (stylised figures that walk, point, cheer), "
+                "flows along a path, glowing highlights, short labels and one formula card, "
                 "a moving camera that can tour from part to part.\n"
                 "- Ready-made props: " + ", ".join(props) + "\n"
                 + ("- Real 3D models: " + ", ".join(models) + "\n" if models else "")

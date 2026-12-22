@@ -5,8 +5,8 @@
  "scenes": [
   {
    "beat": 1,
-   "intent": "Meera's half roti and Rohan's two quarters look different but are the same amount.",
-   "staging": "At the kitchen counter two rotis sit side by side: one cut in halves with one half shaded, one cut in quarters with two shaded. Meera points at hers, Rohan raises his hand.",
+   "intent": "A half roti and two quarters look different but are the same amount.",
+   "staging": "At the kitchen counter two rotis sit side by side: one cut in halves with one half shaded, one cut in quarters with two shaded. Albie stands beside them and points at the half, then the two quarters.",
    "must_show": [
     {
      "what": "roti cut into 2 equal parts, 1 shaded, label 1/2",
@@ -31,8 +31,7 @@
     "fit": [
      "rotiA",
      "rotiB",
-     "meera",
-     "rohan"
+     "presenter"
     ],
     "elevation": 8
    },
@@ -94,40 +93,6 @@
      ]
     }
    ],
-   "actors": [
-    {
-     "id": "meera",
-     "who": "student_girl",
-     "at": [
-      -1.5,
-      0.5
-     ],
-     "face": "camera",
-     "moves": [
-      {
-       "at": 1.0,
-       "point_at": "rotiA",
-       "until": 2.6
-      }
-     ]
-    },
-    {
-     "id": "rohan",
-     "who": "student_boy",
-     "at": [
-      1.5,
-      0.5
-     ],
-     "face": "camera",
-     "gestures": [
-      {
-       "pose": "raise_hand",
-       "at": 2.6,
-       "until": 4.0
-      }
-     ]
-    }
-   ],
    "overlays": [
     {
      "kind": "pop",
@@ -136,12 +101,31 @@
       "word": "same"
      }
     }
-   ]
+   ],
+   "presenter": {
+    "at": [
+     1.6,
+     0.5
+    ],
+    "face": "camera",
+    "moves": [
+     {
+      "at": 1.0,
+      "point_at": "rotiA",
+      "until": 2.2
+     },
+     {
+      "at": 2.4,
+      "point_at": "rotiB",
+      "until": 3.8
+     }
+    ]
+   }
   },
   {
    "beat": 2,
    "intent": "Cutting every piece in two doubles top and bottom: 1/2 becomes 2/4 becomes 4/8.",
-   "staging": "Meera's roti is re-cut in stages while the ×2 notes appear; the shaded amount never changes.",
+   "staging": "The half roti is re-cut in stages while the ×2 notes appear; the shaded amount never changes.",
    "must_show": [
     {
      "what": "the same roti re-cut 2 -> 4 -> 8 parts with half always shaded, labels 1/2, 2/4, 4/8",

@@ -7176,28 +7176,6 @@
    "about": "our one presenter: a friendly cartoon professor in the classic wild-haired physicist style (receding forehead, cloud of white hair, walrus moustache, bushy brows, big nose, grey cardigan); an original character, not a likeness; skeleton with the MakeHuman game_engine bone names, Oculus viseme mouth shapes, blinks, smiles and brow raises",
    "source": "original character built by scripts/make_professor.py from Blender Studio's Human Base Meshes v1.4.1 (stylised male body and eyes)",
    "licence": "CC0 1.0 (Blender Studio Human Base Meshes); the character design is our own"
-  },
-  {
-   "format": "glb",
-   "build": "scripts/build_professor.py student_boy",
-   "source": "original character built by scripts/make_professor.py from Blender Studio's Human Base Meshes v1.4.1",
-   "licence": "CC0 1.0 (Blender Studio Human Base Meshes); the character design is our own",
-   "id": "student_boy",
-   "name": "Student (boy)",
-   "file": "avatars/student_boy.glb",
-   "sex": "male",
-   "about": "a cartoon Indian schoolboy about 1.34 m tall: short black hair, white half-sleeve shirt, navy shorts, white socks, black shoes; same skeleton, face shapes and moves as the presenter"
-  },
-  {
-   "format": "glb",
-   "build": "scripts/build_professor.py student_girl",
-   "source": "original character built by scripts/make_professor.py from Blender Studio's Human Base Meshes v1.4.1",
-   "licence": "CC0 1.0 (Blender Studio Human Base Meshes); the character design is our own",
-   "id": "student_girl",
-   "name": "Student (girl)",
-   "file": "avatars/student_girl.glb",
-   "sex": "female",
-   "about": "a cartoon Indian schoolgirl about 1.30 m tall: black hair in a ponytail with a red tie, white half-sleeve shirt, navy skirt, white socks, black shoes; same skeleton, face shapes and moves as the presenter"
   }
  ]
 }

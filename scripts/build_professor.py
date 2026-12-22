@@ -1,4 +1,4 @@
-"""Build the cast (studio3d/library/avatars/<name>.glb: professor_albie, student_boy, student_girl) from source.
+"""Build Professor Albie (studio3d/library/avatars/professor_albie.glb) from source.
 
 Downloads Blender Studio's Human Base Meshes bundle (CC0, checked by md5, kept in
 studio3d/library/_archives), then runs scripts/make_professor.py in Blender.
@@ -19,7 +19,7 @@ from fetch_assets import LIBRARY, fetch, md5  # noqa: E402
 BUNDLE = {"url": "https://mirror.freedif.org/blender/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip",
           "md5": "19e7538cdc176a2a02795f282a3cecf0",
           "member": "human-base-meshes-bundle-v1.4.1/human_base_meshes_bundle.blend"}
-CAST = {"professor": "professor_albie", "student_boy": "student_boy", "student_girl": "student_girl"}
+CAST = {"professor": "professor_albie"}
 
 
 def blender():
