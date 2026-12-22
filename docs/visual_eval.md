@@ -17,36 +17,52 @@ Scene designer on fixed topics (config/visual_eval.json), one frame per beat sco
 | dev2_v4 | 4 | 4.69 | 0 of 29 | 5.62 |
 | dev2_v5 | 4 | 4.55 | 0 of 29 | 6.69 |
 | dev2_v6 | 4 | 4.86 | 0 of 29 | 6.62 |
+| subjects_v1 | 19 | 4.51 | 1 of 146 | 5.90 |
+| subjects_v1r | 19 | 4.49 | 0 of 146 | 5.77 |
 
-| Topic | templates_v1 | engine_v2 | designer_v3 | designer_v4 | dev_v1 | dev_v2 | dev_v3 | dev2_v1 | dev2_v2 | dev2_v3 | dev2_v4 | dev2_v5 | dev2_v6 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Order Of Operations | 4.62 | 4.5 | 4.38 | 4.12 |  |  |  |  |  |  |  |  |  |
-| Equivalent Fractions | 4.14 | 3.71 | 3.57 | 3.14 |  |  |  |  |  |  |  |  |  |
-| Area of a Triangle | 4.5 | 4 |  | 3.62 |  |  |  |  |  |  |  |  |  |
-| Simple Machines: The Lever | 4 | 4.62 | 4.75 | 4.62 |  |  |  |  |  |  |  |  |  |
-| The Water Cycle | 4.56 | 4.44 | 4.33 | 4.11 |  |  |  |  |  |  |  |  |  |
-| How the Heart Pumps Blood | 4 | 4.14 | 4.43 | 3.43 |  |  |  |  |  |  |  |  |  |
-| Acids and Bases in the Kitchen | 3.25 | 3.75 | 3.88 | 3.38 |  |  |  |  |  |  |  |  |  |
-| Latitudes and Longitudes | 4.43 | 4.14 | 3.86 | 4 |  |  |  |  |  |  |  |  |  |
-| The Harappan Cities | 3.86 | 4.14 |  |  |  |  |  |  |  |  |  |  |  |
-| Separation of Substances | 3.57 | 4.43 | 3.86 |  |  |  |  |  |  |  |  |  |  |
-| Adding Fractions with Unlike Denominators |  |  |  |  | 3.25 | 4.5 | 4.88 |  |  |  |  |  |  |
-| Types of Angles |  |  |  |  |  |  |  | 3.71 | 4.71 | 4.43 | 4.43 | 4.29 | 4 |
-| Image Formed by a Convex Lens |  |  |  |  |  | 3.86 | 4.71 |  |  |  |  |  |  |
-| Acids, Bases and Indicators |  |  |  |  |  | 4.29 | 3.86 |  |  |  |  |  |  |
-| Plant and Animal Cells |  |  |  |  |  | 5.12 | 4.75 |  |  |  |  |  |  |
+| Topic | templates_v1 | engine_v2 | designer_v3 | designer_v4 | dev_v1 | dev_v2 | dev_v3 | dev2_v1 | dev2_v2 | dev2_v3 | dev2_v4 | dev2_v5 | dev2_v6 | subjects_v1 | subjects_v1r |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Order Of Operations | 4.62 | 4.5 | 4.38 | 4.12 |  |  |  |  |  |  |  |  |  |  |  |
+| Equivalent Fractions | 4.14 | 3.71 | 3.57 | 3.14 |  |  |  |  |  |  |  |  |  |  |  |
+| Area of a Triangle | 4.5 | 4 |  | 3.62 |  |  |  |  |  |  |  |  |  |  |  |
+| Simple Machines: The Lever | 4 | 4.62 | 4.75 | 4.62 |  |  |  |  |  |  |  |  |  |  |  |
+| The Water Cycle | 4.56 | 4.44 | 4.33 | 4.11 |  |  |  |  |  |  |  |  |  |  |  |
+| How the Heart Pumps Blood | 4 | 4.14 | 4.43 | 3.43 |  |  |  |  |  |  |  |  |  |  |  |
+| Acids and Bases in the Kitchen | 3.25 | 3.75 | 3.88 | 3.38 |  |  |  |  |  |  |  |  |  |  |  |
+| Latitudes and Longitudes | 4.43 | 4.14 | 3.86 | 4 |  |  |  |  |  |  |  |  |  |  |  |
+| The Harappan Cities | 3.86 | 4.14 |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Separation of Substances | 3.57 | 4.43 | 3.86 |  |  |  |  |  |  |  |  |  |  |  |  |
+| Integers on a Number Line |  |  |  |  |  |  |  |  |  |  |  |  |  | 5.12 | 5 |
+| Adding Fractions with Unlike Denominators |  |  |  |  | 3.25 | 4.5 | 4.88 |  |  |  |  |  |  | 4.12 | 4.5 |
+| Types of Angles |  |  |  |  |  |  |  | 3.71 | 4.71 | 4.43 | 4.43 | 4.29 | 4 | 3.57 | 4 |
+| Plotting Points on a Graph |  |  |  |  |  |  |  |  |  |  |  |  |  | 4.12 | 4 |
+| Perimeter and Area of a Rectangle |  |  |  |  |  |  |  |  |  |  |  |  |  | 4.14 | 4.43 |
+| Image Formed by a Convex Lens |  |  |  |  |  | 3.86 | 4.71 |  |  |  |  |  |  | 3.43 | 3.43 |
+| Reflection in a Plane Mirror |  |  |  |  |  |  |  |  |  |  |  |  |  | 5.62 | 5.5 |
+| Electric Circuits and Switches |  |  |  |  |  |  |  |  |  |  |  |  |  | 4.75 | 5.38 |
+| Distance-Time Graph of Uniform Motion |  |  |  |  |  |  |  |  |  |  |  |  |  | 4.62 | 4 |
+| Acids, Bases and Indicators |  |  |  |  |  | 4.29 | 3.86 |  |  |  |  |  |  | 5.71 | 5.43 |
+| States of Matter and the Effect of Heating |  |  |  |  |  |  |  |  |  |  |  |  |  | 4.75 | 5.38 |
+| Physical and Chemical Changes |  |  |  |  |  |  |  |  |  |  |  |  |  | 4.29 | 3.57 |
+| The pH Scale in Daily Life |  |  |  |  |  |  |  |  |  |  |  |  |  | 4.12 | 4.5 |
+| Precipitation Reactions |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 | 3.5 |
+| Plant and Animal Cells |  |  |  |  |  | 5.12 | 4.75 |  |  |  |  |  |  | 4.88 | 4.75 |
+| Life Cycle of a Frog |  |  |  |  |  |  |  |  |  |  |  |  |  | 4.71 | 4 |
+| Transport of Water in Plants |  |  |  |  |  |  |  |  |  |  |  |  |  | 4.22 | 4.67 |
+| The Human Circulatory System |  |  |  |  |  |  |  |  |  |  |  |  |  | 4.5 | 4 |
+| Photosynthesis |  |  |  |  |  |  |  |  |  |  |  |  |  | 4.86 | 5 |
 
-## Weakest scenes in `dev2_v6`
+## Weakest scenes in `subjects_v1r`
 
-- Types of Angles, beat 1: 3/10: The big wall clock is missing. The wall is a blank white panel and only a tiny dark disc floats at the top left.; The pocket watch on the desk is tiny and its tag is detached. The '3 o'clock' tag near the disc has no clock face.; Neither clock visibly shows three o'clock.
-- Types of Angles, beat 2: 3/10: The long 90° angle and the short 90° angle are drawn as thin lines with tiny arcs. They are hard to read.; The short angle does not clearly slide onto the long one. At the END they sit side by side, not overlapping.; The 'Longer = bigger' tag floats mid-air and collides with the angle lines.
-- Balancing Chemical Equations, beat 5: 4/10: The END frame is cluttered: the equation text '2H2 + O2 → 2H2O' overlaps the 'products' label and the H2O chips.; 'reactants' and 'products' collide with the equation.; The atoms are not shown regrouping into two waters.
-- Types of Angles, beat 4: 4/10: There is no distinct green 30° acute wedge inside the yellow wedge, and no 'acute' label. The START frame shows only a thin green hand.; The 120° hand is shown, but the orange part past the yellow wedge is barely visible.; The 'obtuse 120°' label is far from the hand.
-- Types of Angles, beat 6: 4/10: The 60° acute and 150° obtuse wedges are never shown. Only the complete circle and the reflex 240° appear.; The 'COMPLETE' wedge is not clearly a full-circle fill. The clock looks the same as before.; The labels are small, and the clock is cropped at the left edge.
-- Types of Angles, beat 7: 4/10: The hand arm shortening is not clear. The hand looks the same length at START and END.; The wall clock is small and not clearly the same big clock as before.; The green ticks are tiny. The one on the wall clock is a disc with a tick, not on a visible clock face.
-- Solving Simple Equations, beat 6: 4/10: There is no scale or other physical object. The hero is just text on a green board against an empty pale background.; The 17 ≠ 11 failure is not shown on a tipping scale, though the narration says 'it crashes'.; The frame doesn't continue the stall scene, so it feels unrelated to the other beats.
-- Phases of the Moon, beat 6: 4/10: The frame needs both first quarter and full moon. First quarter is shown at the START and full moon at the END, but each is tiny.; The 'first quarter' tag covers the Earth.; The 'full moon' tag overlaps the inset.
-- Balancing Chemical Equations, beat 2: 5/10: The formula card is a blank white box. The H2O/H2O2 text is tiny and sits above the card, not on it.; The START frame shows 'H O' with the subscript missing or garbled.; The 'water' and 'NOT water' labels overlap the atoms.
-- Balancing Chemical Equations, beat 3: 5/10: The tallies are tiny, and the atoms on the plates are very small and hard to read.; The START frame is mostly empty, with two blank plates.; The 'Atoms regroup, never vanish' banner is small and sits near the top edge.
-- Balancing Chemical Equations, beat 4: 5/10: The START frame shows only the tallies, with no atoms visible and no big 2.; At the END, the two water molecules are tiny icons at the right edge in a green glow.; The 'coefficient' label is small, and the 2 is not placed in front of a formula.
-- Types of Angles, beat 3: 5/10: The 'QUARTER' title is faint, with low contrast against the background.; The book corner is a blue square sitting on the wedge. It does not read as a book corner fitting the angle.; The clock is small, and the left side is cropped at the frame edge.
+- Image Formed by a Convex Lens, beat 7: 2/10: The frame is mostly black with only a character, so the hero is empty space.; The worked lens formula is missing, including v=+15 cm and v=-10 cm.; The u=-30 and u=-5 values are missing.
+- Image Formed by a Convex Lens, beat 1: 3/10: The tree is not clearly a tiny inverted tree on a white screen. It is upright and sits at the side.; The tree is not shown through the lens, and there is no white screen.; The newspaper and lens are missing. A small ball with a floating 'ABC' tag stands in for them.
+- Image Formed by a Convex Lens, beat 4: 3/10: Only one state is shown at a time. The 30/15/0.5x, 20/20/1x and 15/30/2x sequence is not visible.; The object and image distances (30, 15, 20 and so on) are not labelled.; The candle does not visibly slide closer.
+- Precipitation Reactions, beat 2: 3/10: The sugar water and salt water glasses are tiny, and no pouring is shown.; The beaker is a tiny brown jar, and nothing shows it staying clear.; There is no red glow marking the belief. The 'clear + clear = clear' tag only appears at the end.
+- Precipitation Reactions, beat 5: 3/10: The 'DISSOLVE' headline is faded and wrong for this beat. It should say the solid doesn't dissolve.; The beaker never turns milky. No white specks sink and no white BaSO4 layer forms at the bottom.; There is no green glow on the new solid, only a small BaSO4 tag.
+- Precipitation Reactions, beat 7: 3/10: Both jars are opaque dark brown. No white BaSO4 layer sits at the bottom and no clear liquid sits above it.; The 'Sugar + salt' jar is not clearly set apart as a clear comparison.; The 'NaCl dissolved' tag floats over the jar without pointing at any liquid.
+- Precipitation Reactions, beat 8: 3/10: The equation card is cropped on the right ('BaS...'). The arrow and products are cut off, and the equation never shows in full.; The beaker is a dark jar with no visible white layer at the bottom.; The small figure points but isn't Albie as shown earlier. It is a different character from the foreground professor.
+- Types of Angles, beat 2: 3/10: The two 90° angles are faint and pale.; The long and short arms (6 and 2 units) are not clearly shown, and I can't see the short angle sliding onto the long one.; The 90° arc labels are tiny and bunched together at the bottom left.
+- Types of Angles, beat 7: 3/10: The long-arm and short-arm angles are tiny and faint, and the two 90° angles don't visibly match.; The labels 'long arms' and 'short arms' are faded and overlap the wall clock.; The 'same 90°' label overlaps the wall clock.
+- Distance-Time Graph of Uniform Motion, beat 2: 3/10: The red hill outline is a few tangled red strokes. It doesn't read as a hill, and the 'Hill?' label is unreadable.; There is no clear red cross over the hill.; The green level line on the road is thin and faint.
+- Physical and Chemical Changes, beat 3: 3/10: Fizzing bubbles are not visible. The glass looks like a small jar of powder.; The baking soda is not clearly being added to the vinegar.; The CO2 molecule is tiny, and it floats far from the glass instead of above it.
+- Physical and Chemical Changes, beat 5: 3/10: The soot is not clearly building on the underside of the saucer. A brown blob hangs below a small saucer beside the candle.; In the first half the saucer is off to the side and not over the flame.; The saucer is not clearly sitting over the ice. The ice bowl is plain white with no visible ice.

@@ -135,8 +135,63 @@ def fit_to_focus(design: Dict[str, Any]) -> bool:
     return True
 
 
+def _all_ids(objs: List[Any], out: Optional[set] = None) -> set:
+    out = set() if out is None else out
+    for o in objs or []:
+        if isinstance(o, dict):
+            if oid(o):
+                out.add(oid(o))
+            _all_ids(o.get("children") or [], out)
+    return out
+
+
+def fit_to_must_show(design: Dict[str, Any]) -> bool:
+    """A fitted camera always includes what the narration promises (`must_show`): any promised object missing from `fit` is added,
+    so it is never left out of shot. (Fitting on the promised objects alone cut the rest of a diagram out of the picture.) True when changed."""
+    cam = design.get("camera") or {}
+    fit = cam.get("fit")
+    if not isinstance(fit, list) or "sim" in design or cam.get("tour") or cam.get("follow"):
+        return False
+    have = _all_ids(design.get("objects") or [])
+    want = [i for m in design.get("must_show") or [] if isinstance(m, dict) for i in (m.get("ids") or []) if i in have]
+    if not want:
+        return False
+    keep = list(dict.fromkeys(fit + want))
+    if keep == fit:
+        return False
+    cam["fit"] = keep
+    return True
+
+
+THIN_LINE, MIN_OPACITY, MIN_PARTICLE = 3.5, 0.35, 0.025
+
+
+def visible_enough(objs: List[Any]) -> int:
+    """Raises what viewers called faint to a floor: hairline curves, nearly clear materials (glow excepted), dust-sized particles,
+    grey 'muted' labels. Returns how many things were changed."""
+    n = 0
+    for o in objs or []:
+        if not isinstance(o, dict):
+            continue
+        t = o.get("type")
+        if t in ("curve", "line", "path") and isinstance(o.get("width"), (int, float)) and o["width"] < THIN_LINE:
+            o["width"] = THIN_LINE; n += 1
+        if t == "particles" and isinstance(o.get("radius"), (int, float)) and o["radius"] < MIN_PARTICLE:
+            o["radius"] = MIN_PARTICLE; n += 1
+        if t == "label" and o.get("color") == "muted":
+            o["color"] = "ink"; n += 1
+        m = o.get("material")
+        if isinstance(m, dict) and m.get("preset") != "glow" and isinstance(m.get("opacity"), (int, float)) and m["opacity"] < MIN_OPACITY:
+            m["opacity"] = MIN_OPACITY; n += 1
+        n += visible_enough(o.get("children") or [])
+    return n
+
+
 def normalize(design: Dict[str, Any]) -> Dict[str, Any]:
-    """Pins free labels, then fits the camera (on the focus when there is one). Changes the design in place and returns it."""
+    """Pins free labels, lifts faint things to a visible floor, then fits the camera (on what the beat must show, else its focus).
+    Changes the design in place and returns it."""
     pin_labels(design)
+    visible_enough(design.get("objects") or [])
     fit_camera(design) or fit_to_focus(design)
+    fit_to_must_show(design)
     return design

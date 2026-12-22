@@ -56,8 +56,8 @@ def render_beat_pairs(spec: dict, scenes: list, folder: str, assets_dir=None) ->
     return out
 
 
-def _contact_sheet(items: list, out_dir: str, width: int) -> str:
-    """All frames in one labelled image (one image costs far fewer tokens than one per frame)."""
+def _contact_sheet(items: list, out_dir: str, width: int, first: int = 0, name: str = "review_sheet.jpg") -> str:
+    """Frames in one labelled image (one image costs far fewer tokens than one per frame). `first`: the number of frames before these."""
     import math, os
     from PIL import Image, ImageDraw
     ims = []
@@ -69,8 +69,8 @@ def _contact_sheet(items: list, out_dir: str, width: int) -> str:
     sheet = Image.new("RGB", (cols * w, rows * (h + 28)), "white"); d = ImageDraw.Draw(sheet)
     for i, (it, im) in enumerate(zip(items, ims)):
         x, y = (i % cols) * w, (i // cols) * (h + 28)
-        d.text((x + 8, y + 6), f"Frame {i + 1} (beat {it['beat']})", fill="black"); sheet.paste(im, (x, y + 28))
-    os.makedirs(out_dir, exist_ok=True); path = os.path.join(out_dir, "review_sheet.jpg"); sheet.save(path, quality=85)
+        d.text((x + 8, y + 6), f"Frame {first + i + 1} (beat {it['beat']})", fill="black"); sheet.paste(im, (x, y + 28))
+    os.makedirs(out_dir, exist_ok=True); path = os.path.join(out_dir, name); sheet.save(path, quality=85)
     return path
 
 
@@ -88,8 +88,11 @@ def _judge_with_claude_code(items: list, prompt: str, cfg: dict) -> Dict[int, Di
         beats: list[_B]
 
     folder = tempfile.mkdtemp(prefix="frame_review_")
-    sheet = _contact_sheet(items, folder, int(cfg.get("sheet_frame_px", 300)))
-    user = f"Open and look at the image {sheet} (use the Read tool), then answer.\n\n" + prompt
+    per = max(1, int(cfg.get("sheet_beats", 4)))   # a few beats per image, so no image is shrunk below what a phone shows
+    sheets = [_contact_sheet(items[k:k + per], folder, int(cfg.get("sheet_frame_px", 300)), first=k, name=f"review_sheet_{k // per + 1}.jpg")
+              for k in range(0, len(items), per)]
+    user = (f"Open and look at {'the image' if len(sheets) == 1 else 'all ' + str(len(sheets)) + ' images, in order'} "
+            f"{', '.join(sheets)} (use the Read tool), then answer.\n\n" + prompt)
     res = LLMFactory._claude_code_generate("You review frames of educational videos. Reply with the JSON only.", user, _V, "vision_qa", read_dir=folder)
     return {b.beat: {"score": b.score, "issues": [str(x) for x in b.issues]} for b in res.beats}
 

@@ -102,7 +102,7 @@ def test_frame_review_falls_back_to_claude_code_with_one_contact_sheet(monkeypat
     monkeypatch.setattr(frame_qa, "check_budget", lambda *_: None)
     out = frame_qa.judge_frames([{"beat": i + 1, "path": p, "narration": "n", "intent": ""} for i, p in enumerate(paths)], "")
     assert out[2]["score"] == 6
-    assert os.path.exists(os.path.join(seen["dir"], "review_sheet.jpg")) and "review_sheet.jpg" in seen["user"]
+    assert os.path.exists(os.path.join(seen["dir"], "review_sheet_1.jpg")) and "review_sheet_1.jpg" in seen["user"]
 
 
 def test_a_long_act_spread_over_beats_shows_stages_of_its_visual_and_the_plan_knows_the_studio():
