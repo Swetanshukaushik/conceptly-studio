@@ -1148,7 +1148,11 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     }
     const margin = cam.margin ?? 1.12, topSafe = cam.topSafe ?? topDef, capSafe = cam.captionSafe ?? capDef, fov = cam.fov ?? 34;
     const dirAt = (az) => new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
-    const solve = () => {
+    const solve = () => {   // a first framing shows where the camera will stand; objects hiding behind others there are spread apart, then the real framing
+      if (cam.spread !== false && !st.spread) { st.spread = true; const s0 = solveOnce(); self.spreadApart(scope, root, dur, s0.c.clone().add(dirAt(az0).multiplyScalar(s0.d * (1 - push))), dirAt(az0).negate(), fov); }
+      return solveOnce();
+    };
+    const solveOnce = () => {
       let nodes;
       if (ids) {   // every node with a listed id (copies made by `repeat` share their id); people in the scene are always framed
         const want = new Set(ids), seen = new Set(); nodes = [];
@@ -1237,6 +1241,67 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       return { pos, tgt };
     };
     return { pos: [0, 1, 2].map((k) => (ctx) => at(ctx).pos.getComponent(k)), tgt: [0, 1, 2].map((k) => (ctx) => at(ctx).tgt.getComponent(k)), fov };
+  }
+
+  // Objects that stand apart in 3D but line up along the camera's view hide one behind the other on a phone screen (the
+  // reviewer's most common layout complaint after "too small"). Before framing, each still object that the one in front of it
+  // covers by more than 30% slides sideways, just far enough to come clear. Things that touch or stack (a ball on a table, a
+  // beaker on a stand), anything that moves during the beat, people and what they hold keep their place. `camera.spread: false`
+  // turns this off (an eclipse seen from Earth wants the overlap).
+  spreadApart(scope, root, dur, eye, f, fov) {
+    const skip = new Set(['particles', 'light', 'glow', 'curve', 'flow', 'vectorfield', 'label', 'atmosphere', 'water', 'plane', 'surface', 'image', 'actor', 'presenter']);
+    const peopleJson = JSON.stringify([scope.presenter?.P || null, ...(scope.actors || []).map((a) => a.world?.P || null)]);
+    const cand = root.children.filter((n) => n.userData.kind && !skip.has(n.userData.kind) && !n.userData.background && !n.userData.helper && !(n.name && peopleJson.includes(`"${n.name}"`)));
+    if (cand.length < 2) return;
+    const r = new THREE.Vector3().crossVectors(f, new THREE.Vector3(0, 1, 0)).normalize(), u = new THREE.Vector3().crossVectors(r, f);
+    const tanV = Math.tan(fov * DEG / 2), tanH = tanV * (this.W / this.H);
+    const shown = (n) => { for (let q = n; q && q !== root; q = q.parent) if (!q.visible) return false; return true; };
+    const info = new Map(), b = new THREE.Box3();
+    for (const p of [0, 0.5, 1]) {   // where each object is over the beat, and the room it takes while shown
+      const ctx = { ...scope.ctxExtra, t: p * dur, p, T: 0, dur, ts: 0 };
+      for (const rec of scope.dyn) { try { rec.update(ctx); } catch { /* reported by the frame loop */ } }
+      root.updateMatrixWorld(true);
+      for (const n of cand) {
+        const I = info.get(n) || { box: new THREE.Box3(), pos: n.getWorldPosition(new THREE.Vector3()), moves: false };
+        if (n.getWorldPosition(new THREE.Vector3()).distanceTo(I.pos) > 1e-4) I.moves = true;
+        n.traverse((m) => { if ((m.isMesh || m.isPoints) && m.geometry && !m.userData.helper && shown(m)) { b.setFromObject(m); if (!b.isEmpty()) I.box.union(b); } });
+        info.set(n, I);
+      }
+    }
+    const items = [...info.entries()].filter(([, I]) => !I.box.isEmpty() && I.box.getSize(new THREE.Vector3()).length() < 200).map(([n, I]) => ({ n, ...I }));
+    const rect = (bx) => {   // the box on screen (NDC) from where the camera will stand, plus its depth
+      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; const q = new THREE.Vector3();
+      for (let i = 0; i < 8; i++) {
+        q.set(i & 1 ? bx.max.x : bx.min.x, i & 2 ? bx.max.y : bx.min.y, i & 4 ? bx.max.z : bx.min.z).sub(eye); const z = q.dot(f); if (z <= 0.05) return null;
+        const x = q.dot(r) / (z * tanH), y = q.dot(u) / (z * tanV); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+      }
+      return { x0, x1, y0, y1, a: Math.max(1e-6, (x1 - x0) * (y1 - y0)), z: bx.getCenter(q).sub(eye).dot(f) };
+    };
+    let allX0 = 1e9, allX1 = -1e9; for (const it of items) { const R = rect(it.box); if (R) { allX0 = Math.min(allX0, R.x0); allX1 = Math.max(allX1, R.x1); } }
+    for (let pass = 0; pass < 3; pass++) {
+      let moved = false;
+      for (let i = 0; i < items.length; i++) for (let j = 0; j < items.length; j++) {
+        if (i === j) continue;
+        const B = items[i], F = items[j];   // B behind, F in front
+        const pad = 0.03 * Math.max(B.box.getSize(b.min).length(), F.box.getSize(b.max).length());
+        if (B.box.clone().expandByScalar(pad).intersectsBox(F.box)) continue;   // touching or stacked: meant to be together
+        const RB = rect(B.box), RF = rect(F.box); if (!RB || !RF || RB.z <= RF.z) continue;
+        const iw = Math.min(RB.x1, RF.x1) - Math.max(RB.x0, RF.x0), ih = Math.min(RB.y1, RF.y1) - Math.max(RB.y0, RF.y0);
+        if (iw <= 0 || ih <= 0 || iw * ih / RB.a <= 0.3) continue;
+        if (B.moves || RB.a > 0.35 * 4 || RB.a > 3 * RF.a) continue;   // a moving thing, or a backdrop (a wall, a table) that small things stand in front of
+        const gap = 0.08 * Math.min(RB.x1 - RB.x0, RF.x1 - RF.x0);
+        const cB = (RB.x0 + RB.x1) / 2, cF = (RF.x0 + RF.x1) / 2, mid = (allX0 + allX1) / 2;
+        const dir = Math.abs(cB - cF) > 1e-3 ? Math.sign(cB - cF) : (cF >= mid ? -1 : 1);
+        const amt = dir > 0 ? RF.x1 - RB.x0 + gap : RB.x1 - RF.x0 + gap;
+        if (amt <= 0 || amt > 2.5 * Math.max(RB.x1 - RB.x0, RF.x1 - RF.x0)) continue;
+        const dW = r.clone().multiplyScalar(dir * amt * RB.z * tanH), p0 = B.n.getWorldPosition(new THREE.Vector3());
+        const dL = B.n.parent.worldToLocal(p0.clone().add(dW)).sub(B.n.parent.worldToLocal(p0.clone()));
+        B.n.userData.nudge = (B.n.userData.nudge || new THREE.Vector3()).add(dL); B.n.position.add(dL);
+        B.box.translate(dW); B.pos.add(dW); moved = true;
+        (scope.spread ||= []).push(`${B.n.name || B.n.userData.kind} clear of ${F.n.name || F.n.userData.kind}`);
+      }
+      if (!moved) break;
+    }
   }
 
   // A real molecule from the library (PDB or SDF, CC0 from the Protein Data Bank), in true atomic geometry, sized to `size` units.
@@ -1484,6 +1549,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
         node.position.set(pos[0](c), pos[1](c), pos[2](c));
         node.rotation.set(rot[0](c) * DEG, rot[1](c) * DEG, rot[2](c) * DEG);
         if (route) { const r = route(c.t); node.position.add(r.p); if (r.yaw !== null) node.rotation.y += r.yaw - (node.userData.frontYaw || 0); }
+        if (node.userData.nudge) node.position.add(node.userData.nudge);   // set by the camera fit when this object hid behind another
         const kAct = acts ? acts(node, c) : 1;
         let k = kAct, alpha = 1, show = true;
         if (appear) { const a = appear.t0(c); const x = (c.t - a) / appear.dur; if (x <= 0) show = false; else { const xx = Math.min(1, x); k = kAct * (appear.style === 'fade' ? 1 : popEase(xx)); alpha = Math.min(1, xx * 1.6); } }
@@ -1550,6 +1616,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     const m = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(h * aspect, h), m);
     mesh.userData.billboard = o.billboard !== false;
+    mesh.userData.sharp = true;   // words stay in focus when the lens blurs the scene (see the sharp pass)
     if (o.id && o.onTop !== false) { m.depthTest = false; mesh.renderOrder = 20; }   // a named tag is read like screen text: never hidden behind a person or a prop
     return mesh;
   }
@@ -1864,7 +1931,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     if (!line) {
       const mat = new LineMaterial({ color: this.color('ink', S.look), linewidth: 3, worldUnits: false, transparent: true, opacity: 0.9, depthTest: false });
       mat.resolution.set(this.W, this.H);
-      line = new Line2(new LineGeometry(), mat); line.renderOrder = 19; line.userData.helper = true; line.frustumCulled = false;
+      line = new Line2(new LineGeometry(), mat); line.renderOrder = 19; line.userData.helper = true; line.frustumCulled = false; line.userData.sharp = true;
       S.root.add(line); n.userData.leaderLine = line;
     }
     const b = new THREE.Box3().setFromObject(target), a = new THREE.Box3().setFromObject(n);
@@ -1920,13 +1987,28 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       'vec4 texel = texture2D( tDiffuse, vUv ); if (any(isnan(texel.rgb)) || any(isinf(texel.rgb))) texel.rgb = vec3(1.0); texel.rgb = clamp(texel.rgb, 0.0, 1.0);');
     ao.blendMaterial.needsUpdate = true;   // ground-truth ambient occlusion: contact darkening where things meet
     const dof = new BokehPass(new THREE.Scene(), this.camera, { focus: 5, aperture: 0.0004, maxblur: 0.006 }); dof.enabled = false; comp.addPass(dof);   // depth of field: real-lens focus on the subject
+    // With depth of field on, labels and their leader lines are left out of the scene render (so the lens does not blur the
+    // words) and drawn afterwards on top of the blurred picture, as screen text would be. They never hid behind anything anyway.
+    const sharp = new RenderPass(null, this.camera); sharp.clear = false; sharp.clearDepth = true; sharp.enabled = false; sharp.needsSwap = false;
+    {
+      const leaves = (scene, keep) => { const hidden = []; scene.traverse((n) => { if ((n.isMesh || n.isLine || n.isPoints || n.isSprite) && n.visible && !!n.userData.sharp !== keep) { n.visible = false; hidden.push(n); } }); return hidden; };
+      const rpRender = rp.render.bind(rp), shRender = sharp.render.bind(sharp);
+      const dofRender = dof.render.bind(dof);   // (and out of the lens's depth map, so the scene behind a label blurs normally)
+      dof.render = (...args) => { const h = leaves(dof.scene, false); try { dofRender(...args); } finally { for (const n of h) n.visible = true; } };
+      rp.render = (...args) => { if (!dof.enabled || !rp.scene) return rpRender(...args); const h = leaves(rp.scene, false); try { rpRender(...args); } finally { for (const n of h) n.visible = true; } };
+      sharp.render = (...args) => {
+        const sc = sharp.scene; if (!sc) return; const h = leaves(sc, true), bg = sc.background; sc.background = null;
+        try { shRender(...args); } finally { sc.background = bg; for (const n of h) n.visible = true; }
+      };
+    }
+    comp.addPass(sharp);
     comp.addPass(new ShaderPass(SanitizeShader));
     const shafts = new ShaderPass(ShaftsShader); shafts.enabled = false; comp.addPass(shafts);   // light shafts (god rays) from the sun's screen position
     const b = look.post.bloom; const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), b.strength, b.radius, b.threshold); comp.addPass(bloom);
     comp.addPass(new OutputPass());
     const smaa = new SMAAPass(W * this.renderer.getPixelRatio(), H * this.renderer.getPixelRatio()); comp.addPass(smaa);   // clean edges on shader-made detail (fur strands, thin curves) that MSAA cannot reach
     const fin = new ShaderPass(FinishShader); comp.addPass(fin);
-    return { comp, rp, ao, dof, bloom, fin, shafts };
+    return { comp, rp, ao, dof, sharp, bloom, fin, shafts };
   }
 
   applyPost(look) {
@@ -2139,6 +2221,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       } else focusD = distTo(dcfg.focus);
       this.post.dof.scene = S.scene; this.post.dof.uniforms.focus.value = focusD;
     }
+    this.post.sharp.enabled = this.post.dof.enabled; this.post.sharp.scene = S.scene;
     if (!S.shadowFitted) this.fitShadows(S);
     const aoBox = S.aoBox || null; if (this.post.aoBox !== aoBox) { this.post.ao.setSceneClipBox(aoBox); this.post.aoBox = aoBox; }
     {   // AO reaches just past the farthest subject (or 60% of the far plane when there is no subject box)
@@ -2352,6 +2435,15 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       if (share < 0.97) out.push(`"${n.name}" is cropped by the edge of the 3D window (${Math.round(share * 100)}% visible): pin the label to its object and frame them with camera.fit`);
       else if (n.name !== 'label' && (y1 - y0) < minLabel * H) out.push(`label "${n.name}" is too small to read (${Math.round(y1 - y0)} px tall): raise its size or bring the camera closer`);
     });
+    for (const { it, node, tag } of this.overlays.items) {   // a tag must point at its object, not at the air beside it
+      if (!tag || !it.offset || parseFloat(node.style.opacity || '0') < 0.5) continue;
+      const tn = S.objIndex[it.target]; if (!tn || !tn.visible) continue;
+      box.makeEmpty(); const mb = new THREE.Box3();
+      tn.traverse((q) => { if ((q.isMesh || q.isPoints) && q.geometry && !q.userData.helper && q.visible) { mb.setFromObject(q); if (!mb.isEmpty()) box.union(mb); } });
+      if (box.isEmpty()) continue;
+      const pt = tn.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(...it.offset));
+      if (!box.clone().expandByScalar(0.12 * box.getSize(v).length()).containsPoint(pt)) out.push(`the "${(it.text || '').toString().slice(0, 30)}" tag points at empty space beside "${it.target}" (its offset leaves the object): drop the offset, or give the part its own object and point at that`);
+    }
     const probe = document.createElement('canvas'); probe.width = 108; probe.height = Math.round(108 * H / W); const px = probe.getContext('2d', { willReadFrequently: true });
     px.drawImage(this.renderer.domElement, 0, 0, probe.width, probe.height);
     for (const { it, node, tag } of this.overlays.items) {

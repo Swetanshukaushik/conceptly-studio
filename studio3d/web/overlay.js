@@ -149,8 +149,13 @@ export class Overlays {
       if (node.lines) node.lines.forEach((row, i) => { row.style.opacity = ease((t - (t0 + 0.2 + i * (it.step ?? 1.2))) / 0.4); });
       if (tag) {
         const target = S.objIndex[it.target]; if (!target) { this.warn(`Tag target "${it.target}" not found`); node.style.opacity = 0; continue; }
-        target.updateWorldMatrix(true, false); this.tmp.setFromMatrixPosition(target.matrixWorld);
+        target.updateWorldMatrix(true, true); this.tmp.setFromMatrixPosition(target.matrixWorld);
         if (it.offset) this.tmp.add(new THREE.Vector3(...it.offset));
+        else {   // a group's origin can sit in empty air (a kit piece, a model standing on its feet far from the part): point at the shape
+          const bb = this.tagBox || (this.tagBox = new THREE.Box3()), m = this.tagBox2 || (this.tagBox2 = new THREE.Box3()); bb.makeEmpty();
+          target.traverse((q) => { if ((q.isMesh || q.isPoints) && q.geometry && !q.userData.helper && q.visible) { m.setFromObject(q); if (!m.isEmpty()) bb.union(m); } });
+          if (!bb.isEmpty() && !bb.clone().expandByScalar(0.02 * bb.getSize(new THREE.Vector3()).length()).containsPoint(this.tmp)) bb.getCenter(this.tmp);
+        }
         this.tmp.project(camera); this.lensNdc(this.tmp);
         const x = this.win.x + (this.tmp.x * 0.5 + 0.5) * this.win.width, y = this.win.y + (-this.tmp.y * 0.5 + 0.5) * this.win.height;
         if (node.pin) {

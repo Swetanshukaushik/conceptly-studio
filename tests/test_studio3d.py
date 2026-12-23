@@ -880,3 +880,18 @@ def test_must_show_items_are_checked_by_the_renderer():
     assert any('"a speck"' in m and "too small" in m for m in msgs), msgs
     assert not any(Scene3DDirector._is_soft(m) for m in msgs)
 
+
+
+def test_objects_hiding_behind_others_are_spread_apart_and_tags_must_point_at_their_object():
+    base = json.load(open(os.path.join(STUDIO_DIR, "fixtures", "garden_demo.json")))
+    objs = [{"id": "beaker", "type": "cylinder", "radius": 0.35, "height": 1.0, "position": [0, 0.5, 1]},
+            {"id": "flask", "type": "sphere", "radius": 0.45, "position": [0.1, 0.45, -1]},
+            {"id": "burner", "type": "box", "size": [0.6, 1.2, 0.6], "position": [-0.1, 0.6, -3]}]
+    def lint(spread, overlays=()):
+        cam = {"fit": [o["id"] for o in objs], "elevation": 18, **({} if spread else {"spread": False})}
+        scene = {"beat": 1, "start": 0, "end": 4, "camera": cam, "objects": objs, "overlays": list(overlays)}
+        return Studio3DEngine.lint({**base, "scenes": [scene], "duration": 4, "captions": []})
+    assert any("overlap each other" in p for p in lint(False))   # lined up along the view: hidden
+    probs = lint(True, [{"kind": "tag", "text": "Air", "target": "flask", "offset": [3, 0, 0], "at": 0}])
+    assert not any("overlap each other" in p for p in probs)   # spread apart before framing
+    assert any("points at empty space" in p for p in probs)
