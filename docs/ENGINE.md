@@ -62,9 +62,13 @@ Agreed order, with status (2026-12-23):
 8. Lighting: photographed looks bloom only real light sources (threshold 1.5); grass ignores photo glints; tone mapping per look (ACES default; AgX scored the same, so it stays opt-in).
 9. Flames and smoke: done (`flame` candle / burner / fire with flickering light, `smoke` atmosphere; vessel heating uses them).
 10. Water: ponds in photographed looks are stone-edged ovals.
-11. Next: more photographed environments with matching ground; camera (handheld drift, lens lengths); animals (low-poly and cartoon frog are the reviewer's top giveaways); plants and nature scatter; a tripod and gauze for heated vessels.
+11. Places: six more photographed looks (forest_real, river_real, lake_real, beach_real, farm_real, mountain_real), turned so the water or landscape is behind the subjects.
+12. Night sky: deep_space shows the real NASA star map; constellation stars are sharp points over a dark horizon.
+13. Animals: furry animals get fur by default in photographed places. Grass: blades thinner than a few pixels take the ground's tone, so lawns no longer speckle.
+14. Camera: a gentle hand-held drift by default in photographed looks. The archive look has a stone floor instead of a grid.
+15. Next: realistic animal models (no good CC0 source yet), plants and nature scatter, designers using photoscans instead of the stylised kitchen set, camera framing that keeps real objects in shot beside diagrams.
 
-Realism scorecard: 2.88 baseline, 3.12 wear, 3.75 surfaces, 4.00 rooms. The reviewer varies by about 1 point per scene between runs, so judge changes by the images as well as the numbers.
+Realism scorecard: 2.88 baseline, 3.12 wear, 3.75 surfaces, 4.00 rooms, 4.25 places, sky, fur and grass. The reviewer varies by about 1 point per scene between runs, so judge changes by the images as well as the numbers.
 
 All reels are regenerated once the engine work is complete; until then, check changes with a few targeted stills, not re-renders.
 
