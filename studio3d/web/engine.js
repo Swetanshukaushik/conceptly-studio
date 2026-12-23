@@ -254,9 +254,10 @@ export class Engine {
       scene.background = E.raw; scene.backgroundBlurriness = look.environment.background.blur ?? 0.6; scene.backgroundIntensity = look.environment.background.intensity ?? 0.35;
       if (look.environment.rotation) scene.backgroundRotation.set(0, look.environment.rotation * DEG, 0);
     }
-    if (spec.sky) {   // a real sky photograph (e.g. the NASA Tycho star map) behind everything
-      const sky = this.libraryTexture(spec.sky, ctxScope);
-      if (sky) { sky.mapping = THREE.EquirectangularReflectionMapping; scene.background = sky; scene.backgroundIntensity = spec.skyIntensity ?? 0.55; scene.backgroundBlurriness = 0; }
+    const skyId = spec.sky === false ? null : spec.sky || look.sky;
+    if (skyId) {   // a real sky photograph (e.g. the NASA Tycho star map) behind everything; a look may make it its default
+      const sky = this.libraryTexture(skyId, ctxScope);
+      if (sky) { sky.mapping = THREE.EquirectangularReflectionMapping; scene.background = sky; scene.backgroundIntensity = spec.skyIntensity ?? look.skyIntensity ?? 0.55; scene.backgroundBlurriness = 0; }
     }
     const fogCfg = { ...look.fog, ...(spec.fog || {}) };
     if (fogCfg && fogCfg.density) scene.fog = new THREE.FogExp2(new THREE.Color(fogCfg.color), fogCfg.density);   // physical haze: light thins exponentially with distance

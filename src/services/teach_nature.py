@@ -3,6 +3,8 @@ settling, pouring off, filtering, evaporating), star patterns with their joining
 Star), small animals built recognisably (insects, frog and tadpole, fish, bird, snail, earthworm) and cloth that dries."""
 from __future__ import annotations
 
+import math
+
 from typing import Any, Dict, List, Sequence
 
 from src.services.teach_kit import GLASS, Obj, _appear, _draw, _f, _label, _mat, _p, _r, _seg
@@ -136,14 +138,14 @@ def constellation(t: Dict[str, Any]) -> List[Obj]:
         pivot = (px, py)
     body: List[Obj] = []
     for i, (nm, x, y, m) in enumerate(pts):
-        r = _r(0.035 + 0.022 * max(0.0, 3.0 - m)); at = a + 0.08 * i
+        r = _r(0.02 + 0.014 * max(0.0, 3.0 - m)); at = a + 0.08 * i   # real stars are points: small bright cores, brighter for lower magnitude
         body.append({"type": "sphere", "id": f"{gid}_s{i}", "radius": r, "position": _p(x - pivot[0], y - pivot[1], 0),
-                     "material": {"color": "#fff6dc", "emissive": "#fff2c8", "emissiveIntensity": 1.1}, **_appear(at, "pop", 0.25)})
+                     "material": {"color": "#fff6dc", "emissive": "#fff2c8", "emissiveIntensity": _r(1.4 + 0.25 * max(0.0, 3.0 - m))}, **_appear(at, "pop", 0.25)})
         if t.get("star_names"):
             body.append(_label(f"{gid}_n{i}", nm, [x - pivot[0], y - pivot[1] - 0.16, 0], at + 0.3, size=0.08, color="muted"))
     for j, (p, q) in enumerate(pat["lines"]):
         at = a + 0.6 + step * j
-        body.append(_seg(f"{gid}_ln{j}", [pts[p][1] - pivot[0], pts[p][2] - pivot[1], -0.01], [pts[q][1] - pivot[0], pts[q][2] - pivot[1], -0.01], color="#8fb4ff", width=4,
+        body.append(_seg(f"{gid}_ln{j}", [pts[p][1] - pivot[0], pts[p][2] - pivot[1], -0.01], [pts[q][1] - pivot[0], pts[q][2] - pivot[1], -0.01], color="#7f9fd8", width=2.5,
                          draw=_draw(at, step * 0.9)))
     cx = sum(p[1] for p in pts) / len(pts) - pivot[0]; cy = min(p[2] for p in pts) - pivot[1] - 0.3
     t_name = a + 0.6 + step * len(pat["lines"])
@@ -151,6 +153,16 @@ def constellation(t: Dict[str, Any]) -> List[Obj]:
         body.append(_label(f"{gid}_name", t.get("label", pat["name"]), [cx, cy, 0], t_name, size=0.14, color="accent"))
     rot = [0, 0, f"{_r(turn)}*smooth({_r(t_name + 0.4)},{_r(t_name + 0.4 + _f(t, 'turn_dur', 3.0))},t)"] if turn else [0, 0, 0]
     out.append({"type": "group", "id": f"{gid}_pattern", "position": _p(pivot[0], pivot[1], 0), "rotation": rot, "children": body})
+    if t.get("horizon", True):   # the dark land below the sky, as every real night photo has: hills, a few trees, a faint glow low in the sky
+        yb = min(min(p[2] for p in pts), (pivot[1] if pole else 0)) - 1.15; xs = [-3.2 + 0.4 * i for i in range(17)]
+        ridge = [[_r(x), _r(yb + 0.18 * math.sin(1.3 * x + 0.7) + 0.1 * math.sin(3.1 * x))] for x in xs]
+        out += [{"type": "extrude", "id": f"{gid}_land", "depth": 0.05, "position": [0, 0, 0.3], "helper": True, "settle": False,
+                 "shape": [[-3.2, _r(yb - 3)]] + ridge + [[3.2, _r(yb - 3)]], "material": {"color": "#05070a", "roughness": 1, "clean": True}},
+                {"type": "glow", "id": f"{gid}_horizon_glow", "position": [0, _r(yb + 0.2), 0.1], "size": 5, "color": "#2b3f73", "intensity": 0.35, "helper": True}]
+        for i, x in enumerate((-2.3, -1.9, 1.7, 2.4)):
+            h = 0.35 + 0.15 * (i % 2); y0 = yb + 0.18 * math.sin(1.3 * x + 0.7) + 0.1 * math.sin(3.1 * x) - 0.02
+            out.append({"type": "cone", "id": f"{gid}_tree{i}", "radius": _r(h * 0.32), "height": _r(h), "position": _p(x, y0 + h / 2, 0.32), "helper": True, "settle": False,
+                        "material": {"color": "#05070a", "roughness": 1, "clean": True}})
     if pole:
         tp = t_name + 0.3
         out += [_seg(f"{gid}_pointer", [pts[1][1], pts[1][2], -0.01], [pivot[0], pivot[1], -0.01], color="#ffd166", width=3, dashed=True, draw=_draw(tp, 1.2)),

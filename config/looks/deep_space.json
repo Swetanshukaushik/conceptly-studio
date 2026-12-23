@@ -1,6 +1,8 @@
 {
   "name": "deep_space",
   "description": "Deep space: black sky (add the scene field sky: \"stars\" for the real NASA star map), one hard sunlight from the side, no floor. Best for planets, moons, orbits, eclipses, seasons, the solar system.",
+  "sky": "stars",
+  "skyIntensity": 0.38,
   "autoSurfaces": false,
   "palette": {
     "ink": "#f2f5f9",
