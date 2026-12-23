@@ -285,7 +285,7 @@ def cloth(t: Dict[str, Any]) -> List[Obj]:
     than a folded one; dry_dur sets how long each takes); line: true hangs them on a clothesline between two poles;
     sun: true adds the sunshine that speeds it up."""
     gid, kind, col = t["id"], t.get("kind", "shirt"), t.get("color", "#3f7fd6")
-    items = t.get("items") or [{"spread": "open"}]
+    items = [it if isinstance(it, dict) else {"spread": str(it)} for it in (t.get("items") or [{"spread": "open"}])]   # ["open", "folded"] works too
     a = _f(t, "at", 0.5); out: List[Obj] = []
     xs = [float(it.get("x", (k - (len(items) - 1) / 2) * 1.25)) for k, it in enumerate(items)]
     top = 1.45

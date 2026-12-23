@@ -154,6 +154,7 @@ def _vessel_one(vid: str, x: float, it: Dict[str, Any], default_shape: str, row:
 def vessel(t: Dict[str, Any]) -> List[Obj]:
     """See-through glassware side by side, each with its liquid and what happens to what is put in it."""
     gid, items = t["id"], t.get("items") or [t]
+    items = [it if isinstance(it, dict) else ({"shape": it} if str(it) in SHAPES else {"label": str(it)}) for it in items]   # ["beaker", "flask"] or ["sugar water", ...]
     gap = _f(t, "spacing", 0.68); out: List[Obj] = []
     for k, it in enumerate(items):
         out += _vessel_one(f"{gid}_v{k}", (k - (len(items) - 1) / 2) * gap, it, t.get("shape", "glass"), k % 2)
