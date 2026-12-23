@@ -56,17 +56,13 @@
   "floor": {
     "enabled": true,
     "y": 0,
-    "color": "#1b120b",
-    "roughness": 0.35,
-    "metalness": 0.2,
-    "reflectMix": 0.35,
-    "grid": {
-      "color": "#f2b04a",
-      "spacing": 1,
-      "opacity": 0.25,
-      "size": 80
-    },
-    "size": 60
+    "color": "#b49a7c",
+    "roughness": 0.6,
+    "metalness": 0,
+    "reflectMix": 0.2,
+    "size": 60,
+    "surface": "travertine_tiles",
+    "tile": 1.2
   },
   "post": {
     "bloom": {

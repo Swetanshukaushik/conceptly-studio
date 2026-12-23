@@ -265,7 +265,7 @@ export class Engine {
     else if (fogCfg && fogCfg.far) scene.fog = new THREE.Fog(new THREE.Color(fogCfg.color), fogCfg.near, fogCfg.far);
 
     for (const l of look.lights) scene.add(this.makeLight(l, look, sun));
-    if (look.floor && look.floor.enabled && spec.floor !== false && !(spec.sim && spec.floor === undefined)) { const ff = { ...look.floor, ...(typeof spec.floor === 'object' ? spec.floor : {}) }; scene.add(this.makeFloor(ff, look)); ctxScope.groundY = ff.y ?? 0; }
+    if (look.floor && look.floor.enabled && spec.floor !== false && !(spec.sim && spec.floor === undefined)) { const ff = { ...look.floor, ...(typeof spec.floor === 'object' ? spec.floor : {}) }; scene.add(this.makeFloor(ff, look, ctxScope)); ctxScope.groundY = ff.y ?? 0; }
     else if (gcfg) ctxScope.groundY = 0;   // the photographed ground
     ctxScope.realLook = !!(E && look.environment.hdri);
 
@@ -502,7 +502,7 @@ export class Engine {
     return L;
   }
 
-  makeFloor(f, look) {
+  makeFloor(f, look, scope) {
     const size = f.size || f.grid?.size || 60; const spacing = f.grid?.spacing || 1;
     const grid = document.createElement('canvas'); grid.width = grid.height = 512; const gx = grid.getContext('2d');
     gx.fillStyle = '#000'; gx.fillRect(0, 0, 512, 512);
@@ -518,6 +518,7 @@ export class Engine {
       alphaMap: new THREE.CanvasTexture(fade), transparent: true, depthWrite: true,
       polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 8,   // a scene's own ground laid at floor height wins instead of flickering through it
     });
+    if (f.surface && scope) { mat.emissiveIntensity = f.grid ? mat.emissiveIntensity : 0; this.applySurface(mat, { texture: f.surface, tile: f.tile, color: f.color, _size: [size, 0, size] }, scope); }   // a real floor (stone, wood, tiles) that fades out at the edge
     const geo = new THREE.PlaneGeometry(size, size); geo.rotateX(-Math.PI / 2);
     const floor = new THREE.Mesh(geo, mat); floor.position.y = f.y ?? 0; floor.receiveShadow = true;
     return floor;
