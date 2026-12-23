@@ -2630,7 +2630,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       pose.pos.lerpVectors(h.pos, pose.pos, k); pose.tgt.lerpVectors(h.tgt, pose.tgt, k);
       pose.fov = h.fov + (pose.fov - h.fov) * k; pose.roll = h.roll + (pose.roll - h.roll) * k;
     }
-    const hh = cam.handheld === true ? 1 : Number(cam.handheld || 0);
+    const hh = cam.handheld === true ? 1 : cam.handheld === undefined ? (S.ctxScope && S.ctxScope.realLook ? (this.cfg.renderer.realHandheld ?? 0.35) : 0) : Number(cam.handheld || 0);   // a real camera is never perfectly still
     if (hh > 0) {
       const T = ctx.T, d = pose.pos.distanceTo(pose.tgt);
       const n = (a, b, c2) => 0.55 * Math.sin(T * a + c2) + 0.3 * Math.sin(T * b + 1.7 * c2) + 0.15 * Math.sin(T * (a + b) * 1.3 + 2.3 * c2);
