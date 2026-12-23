@@ -162,10 +162,11 @@ export class Overlays {
           const dist = it.distance ?? o.pinDistance, dirs = { right: [1, 0], left: [-1, 0], up: [0, -1], down: [0, 1] };
           const [ux, uy] = it.dx !== undefined || it.dy !== undefined ? [0, 0] : (dirs[it.side || 'right'] || dirs.right);
           const dx = it.dx ?? ux * dist, dy = it.dy ?? uy * dist, len = Math.hypot(dx, dy);
+          node._tp = { x, y, dx, dy, a };
           node.style.transform = `translate(${x + dx}px, ${y + dy}px) translate(-50%, -50%) scale(${0.85 + 0.15 * a})`;
           node.pin.dot.style.transform = `translate(${-dx - 8}px, ${-dy - 8}px)`;
           node.pin.line.style.width = `${len}px`; node.pin.line.style.transform = `rotate(${Math.atan2(-dy, -dx)}rad)`;
-        } else node.style.transform = `translate(${x}px, ${y}px) translate(-50%, -140%) scale(${0.85 + 0.15 * a})`;
+        } else { node.style.transform = `translate(${x}px, ${y}px) translate(-50%, -140%) scale(${0.85 + 0.15 * a})`; node._tp = { x, y, a }; }
       } else {
         const anchors = this.layout.overlayAnchors || o.anchors;
         const anchor = anchors[it.anchor || 'upper'] ?? anchors.upper;
@@ -178,8 +179,49 @@ export class Overlays {
         } else node.style.transform = `translateY(${(1 - a) * 28}px) scale(${0.96 + 0.04 * a})`;
       }
     }
+    this.declutter(S, camera);
     this.updateCaptions(T);
     this.updateFade(T, t, dur, scenes, idx);
+  }
+
+  // Tags never sit on each other or on a card: cards stay where the layout puts them, tags are placed in the order they appear,
+  // and a tag that would collide moves to the nearest free spot (above, below, then beside); a pin's leader line follows it.
+  declutter(S, camera) {
+    if (this.cfg.overlays.declutter === false) return;
+    const R = (r, p = 6) => ({ l: r.left - p, r: r.right + p, t: r.top - p, b: r.bottom + p });
+    const hit = (A, B) => A.l < B.r && B.l < A.r && A.t < B.b && B.t < A.b;
+    const placed = [], W = this.cfg.canvas.width, H = this.cfg.canvas.height;
+    for (const { node, tag, spot } of this.items) if (!tag && !spot && +node.style.opacity > 0.05 && node.offsetWidth) placed.push(R(node.getBoundingClientRect(), 4));
+    if (S && S.root && camera) {   // the scene's own 3D labels are obstacles too
+      const b = new THREE.Box3(), v = new THREE.Vector3();
+      S.root.traverse((n) => {
+        if (n.userData.kind !== 'label' || !n.visible) return;
+        for (let q = n; q; q = q.parent) if (q.visible === false) return;
+        b.setFromObject(n); if (b.isEmpty()) return; let l = 1e9, r = -1e9, t = 1e9, bt = -1e9;
+        for (let i = 0; i < 8; i++) { v.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).project(camera); if (v.z > 1) return;
+          const x = this.win.x + (v.x * 0.5 + 0.5) * this.win.width, y = this.win.y + (-v.y * 0.5 + 0.5) * this.win.height; l = Math.min(l, x); r = Math.max(r, x); t = Math.min(t, y); bt = Math.max(bt, y); }
+        if (r - l < 0.6 * W) placed.push({ l: l - 4, r: r + 4, t: t - 4, b: bt + 4 });
+      });
+    }
+    const tags = this.items.filter((q) => q.tag && q.node._tp && +q.node.style.opacity > 0.05).sort((p, q) => (p.it.at ?? 0) - (q.it.at ?? 0));
+    for (const q of tags) {
+      const n = q.node, P = n._tp, w = n.offsetWidth, h = n.offsetHeight; if (!w || !h) continue;
+      const cx0 = n.pin ? P.x + P.dx : P.x, cy0 = n.pin ? P.y + P.dy : P.y - 0.9 * h, st = h + 10;
+      const box = (ox, oy) => ({ l: cx0 + ox - w / 2 - 6, r: cx0 + ox + w / 2 + 6, t: cy0 + oy - h / 2 - 4, b: cy0 + oy + h / 2 + 4 });
+      const inside = (B) => B.l > 0 && B.r < W && B.t > 0 && B.b < H;
+      let best = [0, 0];
+      for (const [ox, oy] of [[0, 0], [0, -st], [0, st], [0, -2 * st], [0, 2 * st], [0.6 * w + 12, 0], [-0.6 * w - 12, 0], [0, -3 * st], [0, 3 * st]]) {
+        const B = box(ox, oy); if (inside(B) && !placed.some((A) => hit(A, B))) { best = [ox, oy]; break; }
+      }
+      const [ox, oy] = best; placed.push(box(ox, oy));
+      if (!ox && !oy) continue;
+      const k = 0.85 + 0.15 * P.a;
+      if (n.pin) {
+        const dx = P.dx + ox, dy = P.dy + oy, len = Math.hypot(dx, dy);
+        n.style.transform = `translate(${P.x + dx}px, ${P.y + dy}px) translate(-50%, -50%) scale(${k})`;
+        n.pin.dot.style.transform = `translate(${-dx - 8}px, ${-dy - 8}px)`; n.pin.line.style.width = `${len}px`; n.pin.line.style.transform = `rotate(${Math.atan2(-dy, -dx)}rad)`;
+      } else n.style.transform = `translate(${P.x + ox}px, ${P.y + oy}px) translate(-50%, -140%) scale(${k})`;
+    }
   }
 
   // Where a projected point (NDC) actually appears after the lens's barrel distortion (the finish pass samples the picture at

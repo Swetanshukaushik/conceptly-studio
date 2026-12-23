@@ -2091,7 +2091,8 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       if (!free(L, L.r)) {
         const tries = [], last = L.n.userData.lastOff; if (last) tries.push(last);
         for (let k = 1; k <= 12; k++) { const d = 0.035 * k; tries.push([0, d], [-d, 0], [d, 0], [-d, d], [d, d], [0, -d], [-d, -d], [d, -d]); }
-        const got = tries.find(([dx, dy]) => free(L, shifted(L.r, dx, dy)));
+        const freeOfLabels = (r) => inside(r) && !placed.some((Q) => hit(r, Q.r));
+        const got = tries.find(([dx, dy]) => free(L, shifted(L.r, dx, dy))) || tries.find(([dx, dy]) => freeOfLabels(shifted(L.r, dx, dy)));   // else: over an object beats over another label
         if (got) { slide(L, got[0], got[1]); L.n.userData.lastOff = got; }
         else {   // nowhere fully free: at least clear the other labels, as before
           L.n.userData.lastOff = null;
