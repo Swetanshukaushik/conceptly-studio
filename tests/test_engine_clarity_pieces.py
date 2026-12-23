@@ -43,3 +43,19 @@ def test_a_named_creature_must_be_in_the_scene():
     ok = {"objects": [{"type": "group", "id": "b", "kit": "creature bird"}, {"type": "group", "id": "x", "kit": "creature ant"}]}
     assert D._named_not_shown("The bird eats the ants.", ok) == []
     assert D._named_not_shown("Bees and birds.", {"objects": []}) and D._named_not_shown("The sun warms the water.", {"objects": []}) == []
+
+
+def test_lab_and_plant_pieces_are_registered_and_build():
+    from src.services import teach_lab
+    for move in ("vessel", "thermometer", "plant"):
+        assert move in MOVES and move in PIECE_PACKS["chemistry"] | PIECE_PACKS["biology"] | PIECE_PACKS["physics"]
+    objs = MOVES["vessel"]({"id": "v", "items": [{"add": [{"kind": "dissolve"}, {"kind": "settle", "what": "sand"}, {"kind": "sink"}, {"kind": "float"}], "stir": {}, "heat": {}, "fill": {"to": 0.8}},
+                                                 *[{"shape": s} for s in teach_lab.SHAPES]]})
+    ids = [o["id"] for o in objs]
+    assert len(ids) == len(set(ids)) and "v_v0_add1_layer" in ids   # the sand shows as a layer at the bottom
+    assert any(o["id"] == "th_column" for o in MOVES["thermometer"]({"id": "th", "from": 20, "to": 80}))
+    for stage in ("seed", "sprout", "seedling", "plant", "flowering"):
+        assert MOVES["plant"]({"id": "p", "stage": stage, "grow": 2})
+    # the liquid follows the vessel's inner wall up to its level and closes at the axis
+    prof = teach_lab._liquid_profile(teach_lab.SHAPES["flask"], 0.4)
+    assert prof[0][0] == 0 and prof[-1] == [0.0, 0.4] and all(r <= 0.31 for r, _ in prof)

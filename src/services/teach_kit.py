@@ -807,6 +807,8 @@ from src.services import teach_science as _sci_kit  # noqa: E402  (science piece
 MOVES.update(_sci_kit.MOVES); DOCS.update(_sci_kit.DOCS); WRITER_MENU.update(_sci_kit.WRITER_MENU)
 from src.services import teach_nature as _nat_kit  # noqa: E402  (mixtures, star patterns, small animals, cloth)
 MOVES.update(_nat_kit.MOVES); DOCS.update(_nat_kit.DOCS); WRITER_MENU.update(_nat_kit.WRITER_MENU)
+from src.services import teach_lab as _lab_kit  # noqa: E402  (glassware with contents, thermometer, plant)
+MOVES.update(_lab_kit.MOVES); DOCS.update(_lab_kit.DOCS); WRITER_MENU.update(_lab_kit.WRITER_MENU)
 
 # Which pieces each subject pack is shown in full (the designer's manual lists the rest by name only).
 _ALL = set(MOVES)
@@ -817,6 +819,9 @@ HERO_HINTS = {   # what the designer most often gets wrong when it draws these h
     "separation": "use one kind per beat (settle, then decant, then filter, then evaporate) so each beat plays only its own step; the glassware is real and see-through, never solid cylinders",
     "creature": "an animal named in the narration is a creature of that kind (or a library animal model), never a capsule, sphere or blob; give it a path or do to make it move",
     "cloth": "compare open and folded with items [{spread: open}, {spread: folded}] so the drying speeds differ on screen",
+    "vessel": "glasses, beakers, test tubes and flasks are vessel items (see-through, with the liquid inside), never a cylinder or a model plus a separate water cylinder; what is put in is an add (dissolve, settle, sink, float)",
+    "thermometer": "a temperature reading is a thermometer with from and to, never a red stick",
+    "plant": "a plant, seedling, leaf, root or stem named in the narration is a plant piece (stage sprout | seedling | plant | flowering) with its labelled parts, never green spheres; growth uses grow, phototropism uses toward_light",
     "orbit": "for the phases use kind phases with positions (the one or two Moon places this beat talks about), not a hand-built Earth and Moon",
 }
 
@@ -824,7 +829,7 @@ PIECE_PACKS = {
     "maths": {"fraction_shape", "number_line", "area_grid", "working", "angle", "measure", "coordinate_plane", "graph_live", "shape_2d", "rearrange", "symmetry",
               "circle_parts", "unit_circle", "solid", "place_value", "decimal_grid", "pattern", "balance", "algebra_tiles", "bar_model", "double_number_line",
               "factor_tree", "chart", "chance", "labelled"},
-    "physics": {"forces", "rays", "circuit", "graph_live", "wave", "magnet_field", "orbit", "constellation", "cloth", "measure", "labelled", "flow_path", "particle_box", "chart", "working", "coordinate_plane"},
-    "chemistry": {"beakers", "separation", "cloth", "particle_box", "ph_scale", "atom_model", "reaction", "labelled", "flow_path", "chart", "working"},
-    "biology": {"cell", "creature", "flow_path", "life_cycle", "cross_section", "labelled", "chart", "beakers", "particle_box"},
+    "physics": {"forces", "rays", "thermometer", "vessel", "circuit", "graph_live", "wave", "magnet_field", "orbit", "constellation", "cloth", "measure", "labelled", "flow_path", "particle_box", "chart", "working", "coordinate_plane"},
+    "chemistry": {"beakers", "vessel", "thermometer", "separation", "cloth", "particle_box", "ph_scale", "atom_model", "reaction", "labelled", "flow_path", "chart", "working"},
+    "biology": {"cell", "creature", "plant", "vessel", "flow_path", "life_cycle", "cross_section", "labelled", "chart", "beakers", "particle_box"},
 }

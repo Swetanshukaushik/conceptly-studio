@@ -598,6 +598,13 @@ export class Engine {
       const k = o.height ? o.height / (size.y || 1) : o.size ? o.size / biggest : trueK ?? 1 / biggest;
       inner.position.set(-ctr.x, -box.min.y, -ctr.z); wrap.scale.setScalar(k); node.add(wrap);
       node.userData.model = { asset: o.asset, meta, size: size.clone().multiplyScalar(k), own: o.real_height_m, free: !!(o.stylised || o.notToScale) };   // for the accuracy checks
+      if (meta.see_through && o.see_through !== false) {   // glassware drawn as an opaque low-poly cup hid the liquid put inside it: make it real clear glass
+        inner.traverse((m) => {
+          if (!m.isMesh) return;
+          m.material = new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#eef6ff'), transparent: true, opacity: 0.2, roughness: 0.04, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.4, side: THREE.DoubleSide, depthWrite: false });
+          m.renderOrder = 3; m.castShadow = false;   // drawn after the liquid inside it, so the liquid shows through
+        });
+      }
       if (o.id) {   // named parts become tag targets: "<id>/<part name>" (e.g. "heart/aortic valve"), anchored at the part's centre
         inner.updateMatrixWorld(true); const inv = new THREE.Matrix4().copy(inner.matrixWorld).invert();
         inner.traverse((n) => {
@@ -901,47 +908,100 @@ export class Engine {
     const G = S.ctxScope.grass, cfg = G.cfg; G.built = true;
     const upm = S.ctxScope.unitsPerMetre || 1, pose = this.cameraPoseAt(S, 0), pose1 = this.cameraPoseAt(S, S.spec.end - S.spec.start);
     const cx = (pose.tgt.x + pose1.tgt.x) / 2, cz = (pose.tgt.z + pose1.tgt.z) / 2;
-    const R = (cfg.radius_m ?? 3) * upm, count = Math.min(60000, Math.round(Math.PI * (cfg.radius_m ?? 3) ** 2 * (cfg.density ?? 1800)));
-    const [h0, h1] = (cfg.height_m || [0.04, 0.11]).map((v) => v * upm), wBlade = (cfg.width_m ?? 0.005) * upm;
-    // one blade: 4 segments, tapering to a point, leaning forward as it rises
-    const segs = 4, pos = [], idx = [];
-    for (let i = 0; i <= segs; i++) { const y = i / segs, w = 0.5 * (1 - y * 0.92); pos.push(-w, y, 0.4 * y * y, w, y, 0.4 * y * y); }
-    for (let i = 0; i < segs; i++) { const a = 2 * i; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+    const R = (cfg.radius_m ?? 3) * upm, count = Math.min(cfg.maxTufts ?? 50000, Math.round(Math.PI * (cfg.radius_m ?? 3) ** 2 * (cfg.density ?? 1800)));
+    const [h0, h1] = (cfg.height_m || [0.04, 0.11]).map((v) => v * upm);
+    let seed = 1337; const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    // One tuft (instanced, scaled by its height): a few curved blades fanning out from one root, each tapering to a point.
+    // Real turf grows in tufts, which is what makes it read as dense grass rather than scattered straws.
+    const blades = cfg.blades ?? 7, segs = 4, bw = (cfg.width_m ?? 0.003) / (((h0 + h1) / 2) / upm);   // blade width relative to the tuft height
+    const pos = [], aT = [], aS = [], aN = [], aB = [], idx = [];
+    for (let j = 0; j < blades; j++) {
+      const ph = (j / blades) * Math.PI * 2 + rand() * 0.9, lean = 0.12 + 0.5 * rand(), hj = 0.55 + 0.45 * rand(), off = 0.03 * rand(), dry = rand();
+      const dx = Math.cos(ph), dz = Math.sin(ph), sx = -dz, sz = dx, base = pos.length / 3;
+      for (let i = 0; i <= segs; i++) {
+        const y = i / segs, w = bw * (1 - 0.92 * y) * (0.8 + 0.4 * hj), f = lean * y * y * hj;   // bends over more towards the tip
+        const px = dx * (off + f), pz = dz * (off + f), py = y * hj * (1 - 0.25 * lean * y);
+        pos.push(px - sx * w / 2, py, pz - sz * w / 2, px + sx * w / 2, py, pz + sz * w / 2);
+        const nx = dx * (1 - y * lean) , ny = 0.35 + y * lean, nz = dz * (1 - y * lean);   // the face turns up as the blade bends
+        for (let k = 0; k < 2; k++) { aT.push(y); aS.push(k ? 1 : -1); aN.push(nx, ny, nz); aB.push(dry); }
+      }
+      for (let i = 0; i < segs; i++) { const a = base + 2 * i; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+    }
     const geo = new THREE.InstancedBufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx);
+    geo.setAttribute('aT', new THREE.Float32BufferAttribute(aT, 1)); geo.setAttribute('aS', new THREE.Float32BufferAttribute(aS, 1));
+    geo.setAttribute('aN', new THREE.Float32BufferAttribute(aN, 3)); geo.setAttribute('aB', new THREE.Float32BufferAttribute(aB, 1));
     const root = new Float32Array(count * 3), rnd = new Float32Array(count), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), sc = new THREE.Vector3();
     const mesh = new THREE.InstancedMesh(geo, null, count);
-    let seed = 1337; const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
     const holes = [];   // no grass in water (elliptical footprint of each water object) or under objects marked noGrass
     S.root.traverse((o) => { if (o.userData.kind === 'water' || o.userData.noGrass) { const b = new THREE.Box3().setFromObject(o); if (!b.isEmpty()) holes.push(b); } });
     const inHole = (x, z) => holes.some((b) => { const hx = (b.max.x - b.min.x) / 2, hz = (b.max.z - b.min.z) / 2, dx = (x - (b.min.x + hx)) / hx, dz = (z - (b.min.z + hz)) / hz; return dx * dx + dz * dz < 1.08; });
+    // Grass never buries what the scene is about: around each object standing on the ground it is cut short (at most a tenth
+    // of the object's height), growing back to full height a little way out, like a mown patch.
+    const mown = [], skipK = new Set(['water', 'atmosphere', 'particles', 'flow', 'glow', 'label', 'light', 'plane', 'curve', 'vectorfield', 'image', 'surface']);
+    for (const o of S.root.children) {
+      if (o.userData.background || o.userData.helper || skipK.has(o.userData.kind) || o.isLight || !o.userData.kind) continue;
+      const b = new THREE.Box3().setFromObject(o); if (b.isEmpty() || b.min.y > 0.3 * upm) continue;
+      const c = b.getCenter(new THREE.Vector3()), rr = Math.max(b.max.x - b.min.x, b.max.z - b.min.z) / 2;
+      mown.push({ x: c.x, z: c.z, r: rr, cap: Math.max(0.01 * upm, 0.1 * (b.max.y - Math.max(0, b.min.y))) });
+    }
+    const capAt = (x, z) => { let cap = Infinity; for (const m of mown) { const d = Math.hypot(x - m.x, z - m.z), k = Math.min(1, Math.max(0, (d - m.r * 1.1) / (m.r * 1.5 + 0.15 * upm))); cap = Math.min(cap, m.cap + (h1 * 1.3 - m.cap) * k * k); } return cap; };
+    // tufts gather in patches (lusher and taller in some places, thinner in others), like a real lawn
+    const patch = (x, z) => 0.5 + 0.25 * Math.sin(x / upm * 2.3 + 1.7) * Math.sin(z / upm * 1.9 + 0.4) + 0.25 * Math.sin(x / upm * 5.1 - z / upm * 4.3);
     let n = 0;
     for (let i = 0; i < count; i++) {
-      const r = R * Math.sqrt(rand()), a = rand() * Math.PI * 2, x = cx + r * Math.cos(a), z = cz + r * Math.sin(a);
+      const r = R * Math.pow(rand(), 0.7), a = rand() * Math.PI * 2, x = cx + r * Math.cos(a), z = cz + r * Math.sin(a);   // densest around the subject, where the camera looks
       if (rand() > 1 - Math.pow(r / R, 3)) continue;   // thin out towards the rim
+      const pk = patch(x, z); if (rand() > 0.45 + 0.7 * pk) continue;
       if (inHole(x, z)) continue;
-      const hgt = h0 + (h1 - h0) * rand();
-      q.setFromEuler(new THREE.Euler(0.12 + 0.4 * rand(), rand() * Math.PI * 2, (rand() - 0.5) * 0.3, 'YXZ'));   // random heading, each blade leaning a little sc.set(wBlade * (0.7 + 0.6 * rand()), hgt, hgt);
+      const hgt = Math.min((h0 + (h1 - h0) * rand()) * (0.75 + 0.5 * pk), capAt(x, z));
+      q.setFromEuler(new THREE.Euler((rand() - 0.5) * 0.25, rand() * Math.PI * 2, (rand() - 0.5) * 0.25, 'YXZ'));
+      sc.setScalar(hgt);
       m4.compose(v.set(x, 0, z), q, sc); mesh.setMatrixAt(n, m4); root.set([x, 0, z], n * 3); rnd[n] = rand(); n++;
     }
     mesh.count = n;
     geo.setAttribute('aRoot', new THREE.InstancedBufferAttribute(root, 3)); geo.setAttribute('aRand', new THREE.InstancedBufferAttribute(rnd, 1));
-    const uT = { value: 0 }, mat = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, fog: true });
+    let sunDir = new THREE.Vector3(0.4, 0.8, 0.3);
+    S.scene.traverse((L) => { if (L.isDirectionalLight && L.castShadow) sunDir = L.position.clone().sub(L.target.position); }); sunDir.normalize();
+    const uT = { value: 0 }, mat = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, fog: true }); G.uFocus = { value: 0 };
     mat.onBeforeCompile = (sh) => {
-      Object.assign(sh.uniforms, { uPhoto: { value: G.E.raw }, uProj: { value: new THREE.Vector3(0, G.h, 0) }, uRot: { value: G.rot }, uInt: { value: G.intensity }, uTime: uT, uWind: { value: (cfg.wind ?? 1) * 0.18 } });
-      sh.vertexShader = 'uniform sampler2D uPhoto; uniform vec3 uProj; uniform float uRot; uniform float uInt; uniform float uTime; uniform float uWind; attribute vec3 aRoot; attribute float aRand; varying vec3 vGrass; varying float vH; varying float vRand;\n' +
+      Object.assign(sh.uniforms, { uPhoto: { value: G.E.raw }, uProj: { value: new THREE.Vector3(0, G.h, 0) }, uRot: { value: G.rot }, uInt: { value: G.intensity }, uTime: uT,
+        uWind: { value: (cfg.wind ?? 1) * 0.22 }, uSun: { value: sunDir }, uUpm: { value: upm }, uDry: { value: cfg.dry ?? 0.1 }, uHalfH: { value: this.H / 2 }, uFocus: G.uFocus });
+      sh.vertexShader = 'uniform sampler2D uPhoto; uniform vec3 uProj; uniform float uRot; uniform float uInt; uniform float uTime; uniform float uWind; uniform vec3 uSun; uniform float uUpm; uniform float uDry; uniform float uHalfH; uniform float uFocus;\n' +
+        'attribute vec3 aRoot; attribute float aRand; attribute float aT; attribute float aS; attribute vec3 aN; attribute float aB; varying vec3 vGrass; varying float vH; varying float vSide; varying float vLit; varying float vDry; varying float vRand; varying float vNear;\n' +
         sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
- vH = position.y; vRand = aRand;
- float sway = uWind * position.y * position.y * (sin(uTime * 1.6 + aRoot.x * 0.35 + aRoot.z * 0.21 + aRand * 6.28) + 0.4 * sin(uTime * 3.1 + aRand * 12.0));
- transformed.z += sway;
+ vH = aT; vSide = aS; vRand = aRand; vDry = step(aB, uDry);
+ // how tall the tuft is on screen: a tuft only a few pixels tall cannot show its dark root and bright tip without
+ // glittering (salt-and-pepper aliasing), so its shading calms down, and below ~2 px it sinks into the photographed ground
+ float tuftH = length(instanceMatrix[1].xyz), dist = max(1e-3, -(modelViewMatrix * vec4(aRoot, 1.0)).z);
+ float px = tuftH * projectionMatrix[1][1] / dist * uHalfH;
+ // and with the lens's depth of field on, grass far from the focus is blurred anyway: the lens's sparse blur turns small
+ // bright and dark specks into ringed discs, so out-of-focus tufts calm down and sink into the photo (which shows it blurred)
+ float coc = uFocus > 0.0 ? abs(1.0 - uFocus / dist) : 0.0;
+ vNear = smoothstep(5.0, 22.0, px) * (1.0 - smoothstep(0.06, 0.22, coc)); transformed *= smoothstep(1.5, 4.0, px) * (1.0 - smoothstep(0.2, 0.4, coc));
+ // wind: gusts roll across the field as a travelling wave, and each tuft also flutters on its own
+ vec2 wp = aRoot.xz / uUpm; float gust = 0.55 + 0.45 * sin(dot(wp, vec2(0.83, 0.56)) * 1.4 - uTime * 1.9) * sin(dot(wp, vec2(-0.3, 0.95)) * 0.7 - uTime * 0.8);
+ float sway = uWind * aT * aT * (gust * (0.8 + 0.4 * sin(uTime * 2.3 + aRand * 6.28)) + 0.25 * sin(uTime * 5.7 + aRand * 31.0 + aT * 2.0));
+ transformed.x += sway; transformed.z += 0.35 * sway;
+ vec3 nW = normalize((instanceMatrix * vec4(aN, 0.0)).xyz);
+ vLit = 0.62 + 0.5 * abs(dot(nW, uSun));   // two-sided: a blade facing the sun (either face) is brighter
  vec3 d = normalize(aRoot - uProj); float c = cos(-uRot), s = sin(-uRot); d = vec3(c * d.x + s * d.z, d.y, -s * d.x + c * d.z);
  vec2 puv = vec2(atan(d.z, d.x) * 0.15915494 + 0.5, asin(clamp(d.y, -1.0, 1.0)) * 0.31830989 + 0.5);
  vGrass = textureLod(uPhoto, puv, 0.0).rgb * uInt;`);
-      sh.fragmentShader = 'varying vec3 vGrass; varying float vH; varying float vRand;\n' + sh.fragmentShader.replace('vec4 diffuseColor = vec4( diffuse, opacity );',
-        'vec4 diffuseColor = vec4( vGrass * mix(0.55, 1.12, vH) * (0.85 + 0.3 * vRand), opacity );');
+      sh.fragmentShader = 'varying vec3 vGrass; varying float vH; varying float vSide; varying float vLit; varying float vDry; varying float vRand; varying float vNear;\n' + sh.fragmentShader.replace('vec4 diffuseColor = vec4( diffuse, opacity );', `
+ vec3 g = vGrass;
+ float L = dot(g, vec3(0.2126, 0.7152, 0.0722));
+ g = max(vec3(0.0), mix(vec3(L), g, 1.35));                                  // living blades are more saturated than the trampled ground the photo shows
+ g = mix(g, g * vec3(0.82, 1.08, 0.72), 0.25 + 0.5 * vRand * smoothstep(0.1, 0.6, vH));   // greener up the blade, varying from tuft to tuft
+ g = mix(g, vec3(0.62, 0.52, 0.30) * (0.6 + 1.4 * L), vDry * 0.85);         // a few dry, straw-coloured blades
+ float ao = mix(0.32, 1.0, smoothstep(0.0, 0.7, vH));                         // deep and dark between the blades at the root
+ float rib = 1.0 - 0.14 * vSide * vSide;                                       // the blade's edges catch less light than its midrib
+ vec3 col = g * mix(0.82, ao * rib * vLit * (0.9 + 0.25 * vH), vNear);
+ col += vec3(0.05, 0.07, 0.0) * smoothstep(0.6, 1.0, vH) * vLit * vNear;              // sunlight through the thin tips
+ vec4 diffuseColor = vec4( col, opacity );`);
     };
-    mat.customProgramCacheKey = () => 'photograss';
+    mat.customProgramCacheKey = () => 'photograss5';
     S.ctxScope.timeHooks.push((t) => { uT.value = t; });
-    mesh.frustumCulled = false; mesh.userData.background = true; mesh.userData.helper = true; mesh.renderOrder = 2; mesh.material = mat;
+    mesh.frustumCulled = false; mesh.userData.background = true; mesh.userData.helper = true; mesh.userData.grass = true; mesh.renderOrder = 2; mesh.material = mat;
     S.scene.add(mesh);
   }
 
@@ -1264,7 +1324,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       for (const n of cand) {
         const I = info.get(n) || { box: new THREE.Box3(), pos: n.getWorldPosition(new THREE.Vector3()), moves: false };
         if (n.getWorldPosition(new THREE.Vector3()).distanceTo(I.pos) > 1e-4) I.moves = true;
-        n.traverse((m) => { if ((m.isMesh || m.isPoints) && m.geometry && !m.userData.helper && shown(m)) { b.setFromObject(m); if (!b.isEmpty()) I.box.union(b); } });
+        n.traverse((m) => { if ((m.isMesh || m.isPoints) && m.geometry && !m.userData.helper && !m.userData.sharp && shown(m)) { b.setFromObject(m); if (!b.isEmpty()) I.box.union(b); } });
         info.set(n, I);
       }
     }
@@ -1567,6 +1627,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       materials: [],
     };
     scope.dyn.push(rec);
+    if (o.renderOrder !== undefined) node.traverse((m) => { m.renderOrder = o.renderOrder; });   // e.g. glass drawn after the liquid inside it
     if (o.pin && o.type === 'label') (scope.pins ||= []).push({ node, o, index, gap: o.pinGap ?? 0.1, off: o.pinOffset || [0, 0, 0] });   // `pin`: the label rides on top of that object
     // propagate fade to materials of this node (only when appear/vanish present)
     if (appear || vanish) rec.fadeMats = true;
@@ -1924,6 +1985,79 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     });
   }
 
+  // Faint subjects: a white egg on pale water, a green frog on green grass, a grey rock on grey ground blend into the picture
+  // (the reviewer's "faint / hard to see" complaints). The first frame each subject is on screen, a small probe render
+  // measures its colour against the ring of picture around it; when the two are too close, the subject gets a thin outline
+  // in the colour that contrasts with its surroundings (dark on light, light on dark), as an illustrator would draw it. An
+  // object's own `outline: true|false` forces or forbids it; the scene's `outlines: false` turns the check off.
+  outlineFaint(S, cam) {
+    const C = S.contrast || (S.contrast = { done: new Set(), spec: new Map(S.ctxScope.dyn.filter((r) => r.o).map((r) => [r.node, r.o])) });
+    const skip = new Set(['particles', 'light', 'glow', 'curve', 'flow', 'vectorfield', 'label', 'atmosphere', 'water', 'plane', 'surface', 'image', 'actor', 'presenter']);
+    const shown = (n) => { for (let q = n; q; q = q.parent) if (!q.visible) return false; return true; };
+    const W = this.W, H = this.H, v = new THREE.Vector3(), b = new THREE.Box3(), todo = [];
+    for (const n of S.root.children) {
+      if (C.done.has(n) || !n.userData.kind || skip.has(n.userData.kind) || n.userData.background || n.userData.helper || !shown(n) || (n.userData.alpha ?? 1) < 0.9) continue;
+      const o = C.spec.get(n) || {};
+      if (o.outline === false) { C.done.add(n); continue; }
+      b.setFromObject(n); if (b.isEmpty()) continue;
+      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, ok = true;
+      for (let i = 0; i < 8; i++) { v.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).project(cam); if (v.z > 1) ok = false; x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); }
+      const area = (x1 - x0) * (y1 - y0) / 4;
+      if (!ok || x1 < -1 || x0 > 1 || y1 < -1 || y0 > 1 || area < 0.002) continue;   // off screen or not drawn yet: try again on a later frame
+      C.done.add(n);
+      if (o.outline === true) { this.addOutline(n, '#10131c'); continue; }
+      if (area > 0.5) continue;   // the whole picture: there is no "around" to stand out from
+      todo.push(n);
+    }
+    if (!todo.length) return;
+    const pw = 96, ph = Math.round(96 * H / W);
+    const rt = this.probeRT || (this.probeRT = new THREE.WebGLRenderTarget(pw, ph)), px = new Uint8Array(pw * ph * 4), mk = new Uint8Array(pw * ph * 4);
+    const r0 = this.renderer.getRenderTarget(), toS = (c) => (c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055);
+    const cc = this.renderer.getClearColor(new THREE.Color()), ca = this.renderer.getClearAlpha();
+    this.renderer.setRenderTarget(rt); this.renderer.render(S.scene, cam); this.renderer.readRenderTargetPixels(rt, 0, 0, pw, ph, px);
+    const white = this.maskMat || (this.maskMat = new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    for (const n of todo) {
+      const mine = new Set(); n.traverse((q) => mine.add(q));
+      const hidden = []; S.scene.traverse((q) => { if ((q.isMesh || q.isLine || q.isPoints || q.isSprite) && q.visible && !mine.has(q)) { q.visible = false; hidden.push(q); } });
+      const bg = S.scene.background, ov = S.scene.overrideMaterial; S.scene.background = null; S.scene.overrideMaterial = white;
+      this.renderer.setClearColor(0x000000, 1); this.renderer.clear();
+      this.renderer.render(S.scene, cam); this.renderer.readRenderTargetPixels(rt, 0, 0, pw, ph, mk);
+      S.scene.background = bg; S.scene.overrideMaterial = ov; for (const q of hidden) q.visible = true;
+      let mx0 = pw, my0 = ph, mx1 = -1, my1 = -1, cnt = 0;
+      for (let y = 0; y < ph; y++) for (let x = 0; x < pw; x++) if (mk[(y * pw + x) * 4] > 127) { cnt++; mx0 = Math.min(mx0, x); mx1 = Math.max(mx1, x); my0 = Math.min(my0, y); my1 = Math.max(my1, y); }
+      if (cnt < 6) continue;
+      const pad = Math.max(2, Math.round(0.3 * Math.max(mx1 - mx0, my1 - my0))), sum = [[0, 0, 0, 0], [0, 0, 0, 0]];
+      for (let y = Math.max(0, my0 - pad); y <= Math.min(ph - 1, my1 + pad); y++) for (let x = Math.max(0, mx0 - pad); x <= Math.min(pw - 1, mx1 + pad); x++) {
+        const k = (y * pw + x) * 4, s = sum[mk[k] > 127 ? 0 : 1];
+        s[0] += toS(px[k] / 255); s[1] += toS(px[k + 1] / 255); s[2] += toS(px[k + 2] / 255); s[3]++;
+      }
+      if (!sum[1][3]) continue;
+      const [a0, a1] = sum.map((s) => [s[0] / s[3], s[1] / s[3], s[2] / s[3]]), L = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+      const dL = Math.abs(L(a0) - L(a1)), dC = Math.hypot(a0[0] - a1[0], a0[1] - a1[1], a0[2] - a1[2]);
+      const lc = this.cfg.layoutChecks || {};
+      if (dL < (lc.faintLuma ?? 0.07) && dC < (lc.faintColor ?? 0.13)) { this.addOutline(n, L(a1) > 0.45 ? '#10131c' : '#f4f6fb'); (S.outlined ||= []).push(n.name || n.userData.kind); }
+    }
+    this.renderer.setRenderTarget(r0); this.renderer.setClearColor(cc, ca);
+  }
+
+  // A thin line around a shape (the back faces, pushed out a few pixels along their normals on screen), riding on each mesh.
+  addOutline(n, color) {
+    const px = (this.cfg.renderer.outlinePx ?? 3.5) * (this.H / 1920), uPx = { value: new THREE.Vector2(2 * px / this.W, 2 * px / this.H) };
+    const meshes = []; n.traverse((m) => { if (m.isMesh && !m.isSkinnedMesh && !m.isInstancedMesh && m.geometry && m.geometry.attributes.normal && !m.userData.helper && !m.userData.sharp && !m.userData.outline) meshes.push(m); });
+    for (const m of meshes) {
+      const mat = new THREE.MeshBasicMaterial({ color: this.color(color, this.current?.look), side: THREE.BackSide, transparent: true, opacity: 0.92, toneMapped: false });
+      mat.onBeforeCompile = (sh) => {
+        sh.uniforms.uPx = uPx;
+        sh.vertexShader = 'uniform vec2 uPx;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+ vec3 nV = normalize(normalMatrix * normal); vec2 d = length(nV.xy) > 1e-4 ? normalize(nV.xy) : vec2(0.0);
+ gl_Position.xy += d * uPx * gl_Position.w;`);
+      };
+      mat.customProgramCacheKey = () => 'outline';
+      const o = new THREE.Mesh(m.geometry, mat); o.userData.helper = true; o.userData.outline = true; o.castShadow = false; o.receiveShadow = false; o.renderOrder = m.renderOrder;
+      m.add(o);
+    }
+  }
+
   // A thin line from a moved label to the object it names (its pin target), drawn over the scene like the label itself.
   leader(S, n, target, on) {
     let line = n.userData.leaderLine;
@@ -1993,8 +2127,9 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     {
       const leaves = (scene, keep) => { const hidden = []; scene.traverse((n) => { if ((n.isMesh || n.isLine || n.isPoints || n.isSprite) && n.visible && !!n.userData.sharp !== keep) { n.visible = false; hidden.push(n); } }); return hidden; };
       const rpRender = rp.render.bind(rp), shRender = sharp.render.bind(sharp);
-      const dofRender = dof.render.bind(dof);   // (and out of the lens's depth map, so the scene behind a label blurs normally)
-      dof.render = (...args) => { const h = leaves(dof.scene, false); try { dofRender(...args); } finally { for (const n of h) n.visible = true; } };
+      const dofRender = dof.render.bind(dof);   // (and out of the lens's depth map, so the scene behind a label blurs normally; grass too: its thin blades are sharp depth
+      // steps the lens turns into ringed discs, and the ground right under it has the same depth)
+      dof.render = (...args) => { const h = leaves(dof.scene, false); dof.scene.traverse((n) => { if (n.userData.grass && n.visible) { n.visible = false; h.push(n); } }); try { dofRender(...args); } finally { for (const n of h) n.visible = true; } };
       rp.render = (...args) => { if (!dof.enabled || !rp.scene) return rpRender(...args); const h = leaves(rp.scene, false); try { rpRender(...args); } finally { for (const n of h) n.visible = true; } };
       sharp.render = (...args) => {
         const sc = sharp.scene; if (!sc) return; const h = leaves(sc, true), bg = sc.background; sc.background = null;
@@ -2189,6 +2324,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     S.root.traverse((n) => { if (n.userData.billboard) n.quaternion.copy(cam.quaternion); });
     this.capParticles(S, cam);
     this.fitLabels(S, cam);
+    if (this.cfg.renderer.faintOutline !== false && S.spec.outlines !== false) this.outlineFaint(S, cam);
     if (S.photo) { this.placePhoto(S.photo, cam); S.photo.update(T, t, this.voiceFn, S.nods); }
     const nrNode = this.narrator && S.objIndex.__narrator;
     if (nrNode) this.placeNarrator(nrNode, cam);
@@ -2222,6 +2358,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       this.post.dof.scene = S.scene; this.post.dof.uniforms.focus.value = focusD;
     }
     this.post.sharp.enabled = this.post.dof.enabled; this.post.sharp.scene = S.scene;
+    if (S.ctxScope.grass && S.ctxScope.grass.uFocus) S.ctxScope.grass.uFocus.value = this.post.dof.enabled ? this.post.dof.uniforms.focus.value : 0;
     if (!S.shadowFitted) this.fitShadows(S);
     const aoBox = S.aoBox || null; if (this.post.aoBox !== aoBox) { this.post.ao.setSceneClipBox(aoBox); this.post.aoBox = aoBox; }
     {   // AO reaches just past the farthest subject (or 60% of the far plane when there is no subject box)

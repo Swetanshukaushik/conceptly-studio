@@ -4424,7 +4424,8 @@
    "real_size_m": null,
    "style": "low-poly (stylised)",
    "source": "https://kenney.nl/assets/food-kit",
-   "licence": "CC0 1.0 (Kenney)"
+   "licence": "CC0 1.0 (Kenney)",
+   "see_through": true
   },
   {
    "id": "oil_bottle",

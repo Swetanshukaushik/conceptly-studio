@@ -332,7 +332,7 @@ class Scene3DDirector:
         "cat": "cat", "cow": "cow", "dog": "dog", "eagle": "eagle", "horse": "horse", "pig": "pig", "sheep": "sheep", "zebra": "zebra", "wolf": "wolf",
         "ant": "ant", "bee": "bee", "butterfly": "butterfly", "grasshopper": "grasshopper", "spider": "spider", "frog": "frog", "tadpole": "tadpole",
         "fish": "fish|piranha", "bird": "bird|eagle|sparrow|crow|parrot", "snail": "snail", "earthworm": "earthworm|worm", "insect": "ant|bee|butterfly|grasshopper|insect",
-        "beaker": "beaker|glass|jar", "funnel": "funnel|filter", "thermometer": "thermometer", "magnet": "magnet", "compass": "compass", "candle": "candle",
+        "beaker": "beaker|glass|jar|vessel", "test tube": "test_tube|test tube|vessel", "flask": "flask|vessel", "seedling": "plant|seedling|sprout", "funnel": "funnel|filter", "thermometer": "thermometer", "magnet": "magnet", "compass": "compass", "candle": "candle",
         "battery": "battery|cell|circuit", "bulb": "bulb|lamp|circuit", "microscope": "microscope", "magnifying glass": "magnif", "filter paper": "filter|paper",
     }
 
@@ -347,7 +347,7 @@ class Scene3DDirector:
                 continue
             if any(m in hay for m in match.split("|")):
                 continue
-            out.append(f'MISSING KEY VISUAL "{word}": the narration names \"{word}\" but nothing in the scene shows it; build it (a library model, a prop or a teach piece such as creature)')
+            out.append(f'MISSING KEY VISUAL "{word}": the narration names \"{word}\" but nothing in the scene shows it; build it (a library model, a prop or a teach piece such as creature, vessel, thermometer or plant)')
         return out
 
     @classmethod
