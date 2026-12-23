@@ -6,7 +6,7 @@
   "subjects": [],
   "layout_hint": "explainer_window",
   "look_hint": "hall_real",
-  "look_note": "Everyday things and people: hall_real; outdoors: outdoor_daylight. Abstract ideas: obsidian_lab.",
+  "look_note": "Everyday things and people: hall_real; outdoors: outdoor_daylight, or the place itself (forest_real, river_real, lake_real, beach_real, farm_real, mountain_real). Abstract ideas: obsidian_lab.",
   "requires_sim": false,
   "kits": [
     "graph",

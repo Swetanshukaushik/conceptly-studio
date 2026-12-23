@@ -251,7 +251,7 @@ class Scene3DDirector:
         rows = [m for m in lib.get("models", []) if os.path.exists(os.path.join(root, m["entry"]))]
         if not rows:
             return ""
-        out = ["", "", "Model library (object type `model`, field `asset`; real 3D objects, prefer them to primitives for these things; ones marked stylised are clean low-poly models: in one scene keep the same kind of thing in one style; in a photographed look (lab_photoreal, hall_real, field_real, garden_real, outdoor_daylight) use the photoscanned, unmarked model when there is one):"]
+        out = ["", "", "Model library (object type `model`, field `asset`; real 3D objects, prefer them to primitives for these things; ones marked stylised are clean low-poly models: in one scene keep the same kind of thing in one style; in a photographed look (lab_photoreal, hall_real, the *_real places, outdoor_daylight) use the photoscanned, unmarked model when there is one):"]
         others = []
         for m in rows:
             if focus and not Scene3DDirector._relevant(m["id"], " ".join(m.get("tags", [])) + " " + m["name"], focus, pack):

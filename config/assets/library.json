@@ -73,6 +73,72 @@
    "resolution": "4k",
    "source": "https://polyhaven.com/a/school_hall",
    "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "forest_slope",
+   "use": "forest: trees, leaf litter and shade; plants, animals and soil in a forest",
+   "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/forest_slope_4k.hdr",
+   "md5": "9418559aa2355e62621503115240efd4",
+   "bytes": 29764886,
+   "file": "hdri/forest_slope_4k.hdr",
+   "resolution": "4k",
+   "source": "https://polyhaven.com/a/forest_slope",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "near_the_river_01",
+   "use": "riverbank: flowing water and green banks; rivers, water cycle, erosion, habitats",
+   "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/near_the_river_01_4k.hdr",
+   "md5": "62f370151bc34020f194e0e6c2b2e986",
+   "bytes": 26515734,
+   "file": "hdri/near_the_river_01_4k.hdr",
+   "resolution": "4k",
+   "source": "https://polyhaven.com/a/near_the_river_01",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "secluded_beach",
+   "use": "sandy beach by the sea: tides, waves, sand, coastal life",
+   "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/secluded_beach_4k.hdr",
+   "md5": "c21da4cb34887774d61aa72741bf4009",
+   "bytes": 25375378,
+   "file": "hdri/secluded_beach_4k.hdr",
+   "resolution": "4k",
+   "source": "https://polyhaven.com/a/secluded_beach",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "farm_field",
+   "use": "farm field: crops and open farmland; agriculture, soil, seasons",
+   "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/farm_field_4k.hdr",
+   "md5": "a20b2d2f0dd0c9c9f6f4fc74430288dc",
+   "bytes": 25592776,
+   "file": "hdri/farm_field_4k.hdr",
+   "resolution": "4k",
+   "source": "https://polyhaven.com/a/farm_field",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "drakensberg_solitary_mountain",
+   "use": "mountain landscape: landforms, altitude, weathering",
+   "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/drakensberg_solitary_mountain_4k.hdr",
+   "md5": "a77dd2d08b4edca0d9eed2c2e5a86c3e",
+   "bytes": 24932350,
+   "file": "hdri/drakensberg_solitary_mountain_4k.hdr",
+   "resolution": "4k",
+   "source": "https://polyhaven.com/a/drakensberg_solitary_mountain",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "lakeside",
+   "use": "lakeside: still water and shore; lakes, ponds, evaporation",
+   "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/lakeside_4k.hdr",
+   "md5": "7aee609bff234c40eda1fd2975211945",
+   "bytes": 24647749,
+   "file": "hdri/lakeside_4k.hdr",
+   "resolution": "4k",
+   "source": "https://polyhaven.com/a/lakeside",
+   "licence": "CC0 1.0 (Poly Haven)"
   }
  ],
  "models": [

@@ -1,0 +1,221 @@
+{
+  "name": "lake_real",
+  "description": "A real photographed lakeside. Best for lakes and ponds, evaporation, aquatic plants and animals, still water and reflections.",
+  "palette": {
+    "ink": "#ffffff",
+    "muted": "#d5dde8",
+    "primary": "#4cc3ff",
+    "secondary": "#a78bfa",
+    "accent": "#ffb547",
+    "warn": "#ff5d6c",
+    "good": "#34d399",
+    "surface": "#10161f"
+  },
+  "background": {
+    "top": "#8fb6e0",
+    "bottom": "#d7e6f2"
+  },
+  "fog": {
+    "color": "#c9d6e2",
+    "near": 200,
+    "far": 900
+  },
+  "exposure": 1.0,
+  "environment": {
+    "hdri": "lakeside",
+    "intensity": 1.0,
+    "rotation": 210,
+    "ground": {
+      "height_m": 1.6,
+      "radius_m": 200,
+      "shadowOpacity": 0.58
+    },
+    "sun": "sky"
+  },
+  "lights": [
+    {
+      "type": "ambient",
+      "color": "#ffffff",
+      "intensity": 0.02
+    },
+    {
+      "type": "directional",
+      "color": "#fff3e0",
+      "intensity": 1.8,
+      "position": [
+        -4,
+        7,
+        -6
+      ],
+      "castShadow": true
+    }
+  ],
+  "floor": {
+    "enabled": false,
+    "y": 0,
+    "color": "#55743a",
+    "roughness": 0.95,
+    "metalness": 0,
+    "size": 60
+  },
+  "post": {
+    "bloom": {
+      "strength": 0.16,
+      "radius": 0.4,
+      "threshold": 1.5
+    },
+    "vignette": 0.28,
+    "grain": 0.012,
+    "chromatic": 0.0003,
+    "contrast": 1.03,
+    "saturation": 1.02,
+    "ao": {
+      "enabled": true,
+      "radius": 0.6,
+      "distanceExponent": 1.6,
+      "thickness": 1.2,
+      "scale": 1.0,
+      "samples": 16,
+      "intensity": 1.0
+    },
+    "dof": {
+      "enabled": true,
+      "aperture": 0.00035,
+      "maxblur": 0.005
+    },
+    "grade": {
+      "lift": [
+        0.0,
+        0.004,
+        0.01
+      ],
+      "gamma": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gain": [
+        1.03,
+        1.0,
+        0.96
+      ],
+      "shadowTint": [
+        -0.008,
+        0.0,
+        0.014
+      ],
+      "highlightTint": [
+        0.016,
+        0.008,
+        -0.01
+      ]
+    },
+    "lens": {
+      "distortion": 0.035,
+      "softness": 1.2
+    }
+  },
+  "materials": {
+    "glass": {
+      "color": "#f4fbff",
+      "metalness": 0,
+      "roughness": 0.02,
+      "transmission": 1,
+      "thickness": 0.35,
+      "ior": 1.5,
+      "dispersion": 0.15,
+      "specularIntensity": 1
+    },
+    "water": {
+      "color": "#5fb4ff",
+      "metalness": 0,
+      "roughness": 0.06,
+      "transmission": 0.65,
+      "thickness": 0.8,
+      "ior": 1.333,
+      "attenuationColor": "#5fb4ff",
+      "attenuationDistance": 3,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.05
+    },
+    "liquid": {
+      "color": "#ff7a3d",
+      "metalness": 0,
+      "roughness": 0.08,
+      "transmission": 0.55,
+      "thickness": 0.8,
+      "ior": 1.36,
+      "attenuationColor": "#ff8a4c",
+      "attenuationDistance": 3,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.05
+    },
+    "metal": {
+      "color": "#d4d9df",
+      "metalness": 1,
+      "roughness": 0.18
+    },
+    "brushed_metal": {
+      "color": "#b9c0c8",
+      "metalness": 1,
+      "roughness": 0.38,
+      "anisotropy": 0.6
+    },
+    "copper": {
+      "color": "#e0895a",
+      "metalness": 1,
+      "roughness": 0.24
+    },
+    "gold": {
+      "color": "#f2c766",
+      "metalness": 1,
+      "roughness": 0.2
+    },
+    "ceramic": {
+      "color": "#eef1f4",
+      "metalness": 0,
+      "roughness": 0.32,
+      "clearcoat": 0.6,
+      "clearcoatRoughness": 0.15
+    },
+    "plastic": {
+      "color": "#3b82f6",
+      "metalness": 0,
+      "roughness": 0.35,
+      "clearcoat": 0.8,
+      "clearcoatRoughness": 0.2
+    },
+    "rubber": {
+      "color": "#1f242c",
+      "metalness": 0,
+      "roughness": 0.9
+    },
+    "organic": {
+      "color": "#4f9d55",
+      "metalness": 0,
+      "roughness": 0.6,
+      "sheen": 0.6,
+      "sheenRoughness": 0.5,
+      "sheenColor": "#b6f0a8"
+    },
+    "atom": {
+      "color": "#e8edf3",
+      "metalness": 0.0,
+      "roughness": 0.22,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.08
+    },
+    "matte": {
+      "color": "#8a96a8",
+      "metalness": 0,
+      "roughness": 0.85
+    },
+    "glow": {
+      "color": "#4cc3ff",
+      "metalness": 0,
+      "roughness": 0.4,
+      "emissive": "#4cc3ff",
+      "emissiveIntensity": 2.5
+    }
+  }
+}
