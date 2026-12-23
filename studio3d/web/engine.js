@@ -1696,7 +1696,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
         fl.onBeforeRender = (r, sc, cam) => { fl.getWorldPosition(wp); fl.rotation.y = Math.atan2(cam.position.x - wp.x, cam.position.z - wp.z); };   // turns about its upright axis to face the lens
         node = new THREE.Group(); node.add(fl);
         const upmF = scope.unitsPerMetre || 1, L = new THREE.PointLight(kindF === 1 ? '#9fb8ff' : '#ffb35c', 0, 0, 2); L.position.set(0, 0.45, 0); node.add(L);
-        const base = (o.light ?? 1) * (kindF === 2 ? 6 : kindF === 1 ? 0.5 : 0.9) * upmF * upmF;
+        const hS = typeof (o.size ?? o.height) === 'number' ? (o.size ?? o.height) : (kindF === 2 ? 0.4 : 0.06), base = (o.light ?? 1) * (kindF === 1 ? 0.6 : 1.0) * Math.pow(3 * hS, 2);   // about as bright as daylight three flame-heights away: a candle lights the wick's surroundings, it does not blow out a pan beside it
         scope.timeHooks.push((t) => { uT.value = t; L.intensity = base * (0.86 + 0.1 * Math.sin(t * 13.0 + 7 * seedF) + 0.06 * Math.sin(t * 23.7 + 3 * seedF)) * (node.visible ? 1 : 0); });
         node.userData.sizeFn = (cx) => { const k = h(cx); return [k, k, k]; }; castShadow = false; break;
       }
