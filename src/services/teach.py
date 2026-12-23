@@ -120,6 +120,9 @@ from src.services import teach_kit  # noqa: E402  (maths, chemistry, physics and
 MOVES.update(teach_kit.MOVES)
 
 
+SCALE_MOVES = {"number_line", "ph_scale", "measure", "coordinate_plane", "double_number_line", "chart", "graph_live", "thermometer", "place_value", "unit_circle"}
+
+
 def expand(design: Dict[str, Any]) -> List[str]:
     """Replaces every `teach` object in the design by its staged group (in place). Returns problems for the designer to fix."""
     problems: List[str] = []
@@ -152,6 +155,14 @@ def expand(design: Dict[str, Any]) -> List[str]:
         except (KeyError, TypeError, ValueError) as e:
             problems.append(f"teach '{o['id']}' ({o['move']}): missing or bad field {e}")
             children = []
+        if o["move"] in SCALE_MOVES:   # numbers on a scale are laid out exactly: they never wander off to dodge other labels
+            def _fix(xs):
+                for c in xs:
+                    if c.get("type") == "label":
+                        c.setdefault("autosize", False)
+                    if c.get("children"):
+                        _fix(c["children"])
+            _fix(children)
         group = {"type": "group", "id": o["id"], "kit": " ".join(str(x) for x in (o["move"], o.get("kind"), o.get("name")) if x), "position": [0, 0, 0] if o["move"] in teach_kit.WORLD_ANCHORED else o.get("position", [0, 0.9, 0.6]), "children": children}
         for k in ("rotation", "scale", "appear", "vanish", "visible", "do", "path"):   # the whole piece can move, walk or fly
             if k in o:

@@ -173,6 +173,9 @@ def main(argv=None):
                 print(f"{r['mean']:>5}  {t['topic']}", flush=True)
             except Exception as e:   # one topic failing (a bad plan) must not lose the others
                 print(f"FAILED {t['topic']}: {type(e).__name__}: {str(e)[:160]}", flush=True)
+                os.makedirs(os.path.join(OUT, "runs", a.label, "debug"), exist_ok=True)   # the whole message, for diagnosis
+                with open(os.path.join(OUT, "runs", a.label, "debug", "failures.log"), "a", encoding="utf-8") as fh:
+                    fh.write(f"== {t['topic']}: {type(e).__name__}\n{e}\n\n")
                 if "usage limit" in str(e) or "Credits Finished" in str(e):   # nothing more can run until the limit resets
                     print("stopping: usage limit reached; rerun with the same --label to continue", flush=True)
                     stop.set()

@@ -1,5 +1,5 @@
 {
- "about": "A real school science laboratory behind the action: grey tiled floor, pale painted walls with a white tiled band, a long lab bench with black worktop along the back wall, a microscope, jars and a plant on it, and a wooden shelf. The set for lab_photoreal (added automatically there); real size in metres, place at the origin, subjects in front of z = -1.5.",
+ "about": "A real school science laboratory behind the action: grey tiled floor, pale painted walls with a white tiled band, a long lab bench with black worktop along the back wall, a plant and books (no glassware or instruments, so nothing in the room is mistaken for the lesson's apparatus), and a wooden shelf. The set for lab_photoreal (added automatically there); real size in metres, place at the origin, subjects in front of z = -1.5.",
  "params_doc": {
   "wall": "wall colour",
   "floor": "floor colour",
@@ -7,7 +7,7 @@
   "top": "top colour"
  },
  "params": {
-  "wall": "#d6dcd6",
+  "wall": "#aeb8b3",
   "floor": "#aeb3b6",
   "cabinet": "#e2e6e2",
   "top": "#1c2023"
@@ -296,36 +296,6 @@
   },
   {
    "type": "model",
-   "asset": "industrial_microscope",
-   "position": [
-    -1.7,
-    0.9,
-    -2.1
-   ],
-   "settle": false
-  },
-  {
-   "type": "model",
-   "asset": "glass_jar",
-   "position": [
-    0.6,
-    0.9,
-    -2.15
-   ],
-   "settle": false
-  },
-  {
-   "type": "model",
-   "asset": "plastic_bottle_gallon",
-   "position": [
-    1.3,
-    0.9,
-    -2.1
-   ],
-   "settle": false
-  },
-  {
-   "type": "model",
    "asset": "potted_plant_02",
    "position": [
     2.3,
@@ -339,16 +309,6 @@
    "asset": "book_encyclopedia_set_01",
    "position": [
     -0.6,
-    1.795,
-    -2.3
-   ],
-   "settle": false
-  },
-  {
-   "type": "model",
-   "asset": "glass_jar",
-   "position": [
-    1.0,
     1.795,
     -2.3
    ],
