@@ -913,15 +913,16 @@ export class Engine {
   // render and every motion-blur sub-frame agrees). `area` = [w, h, d] volume centred on `position`; sizes are scene units.
   makeAtmosphere(o, look, scope) {
     const P = { rain: { count: 1400, size: 0.035, color: '#cfe3ff', opacity: 0.45, streak: 7 }, snow: { count: 900, size: 0.07, color: '#ffffff', opacity: 0.85, streak: 1 },
-      steam: { count: 360, size: 0.42, color: '#f4f8ff', opacity: 0.075, streak: 1 }, dust: { count: 500, size: 0.025, color: '#fff3d6', opacity: 0.55, streak: 1 },
+      steam: { count: 360, size: 0.42, color: '#f4f8ff', opacity: 0.075, streak: 1 }, smoke: { count: 300, size: 0.5, color: '#6f6c68', opacity: 0.09, streak: 1, speedK: 0.6, spread: 0.22 }, dust: { count: 500, size: 0.025, color: '#fff3d6', opacity: 0.55, streak: 1 },
       pollen: { count: 260, size: 0.035, color: '#ffe27a', opacity: 0.8, streak: 1 }, bubbles: { count: 90, size: 0.06, color: '#dff4ff', opacity: 0.55, streak: 1, ring: true } };
     const kind = P[o.preset] ? o.preset : 'dust', d = { ...P[kind], ...o };
     const n = Math.min(d.count, 5000), A = d.area || [8, 6, 6], src = d.source || [0, 0, 0], H = A[1], speed = d.speed ?? 1;
+    if ((kind === 'steam' || kind === 'smoke') && o.size === undefined && d.area) d.size = Math.min(d.size, 0.3 * A[0]);   // a candle's wisp is not a cloud: puffs scale with the volume they rise through
     const hash = (k) => { const x = Math.sin(k * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
     const seed = Array.from({ length: n }, (_, i) => [hash(i), hash(i + 101), hash(i + 202), hash(i + 303)]);
     const geo = new THREE.BufferGeometry(), pos = new Float32Array(n * 3), alpha = new Float32Array(n), scale = new Float32Array(n);
     geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('aAlpha', new THREE.BufferAttribute(alpha, 1)); geo.setAttribute('aScale', new THREE.BufferAttribute(scale, 1));
-    const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: kind === 'rain' || kind === 'steam' ? THREE.NormalBlending : THREE.AdditiveBlending,
+    const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: kind === 'rain' || kind === 'steam' || kind === 'smoke' ? THREE.NormalBlending : THREE.AdditiveBlending,
       uniforms: { uColor: { value: this.color(d.color, look) }, uOpacity: { value: d.opacity }, uSize: { value: d.size }, uScale: { value: 800 }, uStreak: { value: d.streak }, uRing: { value: d.ring ? 1 : 0 } },
       vertexShader: 'attribute float aAlpha; attribute float aScale; uniform float uSize, uScale; varying float vA; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); vA = aAlpha; gl_PointSize = max(1.0, uSize * aScale * uScale / -mv.z); gl_Position = projectionMatrix * mv; }',
       fragmentShader: 'uniform vec3 uColor; uniform float uOpacity, uStreak, uRing; varying float vA; void main(){ vec2 q = gl_PointCoord - 0.5; q.x *= uStreak; float r = length(q) * 2.0; if (r > 1.0) discard; float a = exp(-r * r * 3.0); if (uRing > 0.5) a = smoothstep(0.55, 0.85, r) * (1.0 - smoothstep(0.85, 1.0, r)) + 0.12; gl_FragColor = vec4(uColor, a * vA * uOpacity); }' });
@@ -933,7 +934,7 @@ export class Engine {
         const [a, b, c, e] = seed[i]; let x = (a - 0.5) * A[0], y = (b - 0.5) * H, z = (c - 0.5) * A[2], al = 1, sc = 1;
         if (kind === 'rain') { y = H / 2 - (((b + t * speed * 2.4) % 1) + 1) % 1 * H; x += 0.08 * H * ((b + t * speed * 2.4) % 1); }
         else if (kind === 'snow') { y = H / 2 - (((b + t * speed * 0.09) % 1) + 1) % 1 * H; x += 0.25 * Math.sin(t * 0.7 * speed + 9 * e); z += 0.2 * Math.cos(t * 0.5 * speed + 7 * a); sc = 0.6 + 0.8 * e; }
-        else if (kind === 'steam') { const age = ((b + t * speed * 0.35) % 1 + 1) % 1; const ang = 6.283 * a + age * 2.5;
+        else if (kind === 'steam' || kind === 'smoke') { const age = ((b + t * speed * 0.35 * (d.speedK ?? 1)) % 1 + 1) % 1; const ang = 6.283 * a + age * 2.5;
           const rr = (d.spread ?? 0.3) * (0.25 + 1.6 * age) * Math.sqrt(c), sw = 0.35 * age * age;   // curls: drift sideways more as it rises
           x = src[0] + Math.cos(ang) * rr + sw * Math.sin(1.7 * t * speed + 4 * age + 6 * e); z = src[2] + Math.sin(ang) * rr + sw * 0.6 * Math.cos(1.3 * t * speed + 3 * age); y = src[1] + age * H;
           sc = 0.4 + 2.2 * age; al = Math.min(1, age * 6) * (1 - age) ** 1.4; }
@@ -1651,6 +1652,37 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
           };
         }
         break;
+      }
+      case 'flame': {   // a real flame (candle, burner, fire): a soft flickering shader flame that faces the camera, with its own warm light
+        const kindF = { candle: 0, burner: 1, fire: 2 }[o.kind || 'candle'] ?? 0, h = N(o.size ?? o.height, kindF === 2 ? 0.4 : 0.06), seedF = ((typeof index === "number" ? index : 0) * 0.137) % 1;
+        const uT = { value: 0 }, fm = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: true,
+          uniforms: { uT, uKind: { value: kindF }, uSeed: { value: seedF } },
+          vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+          fragmentShader: `uniform float uT, uKind, uSeed; varying vec2 vUv;
+            float hs(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+            float ns(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hs(i), hs(i + vec2(1, 0)), f.x), mix(hs(i + vec2(0, 1)), hs(i + vec2(1, 1)), f.x), f.y); }
+            void main(){
+              float y = vUv.y, t = uT * (uKind > 1.5 ? 1.6 : 1.0) + uSeed * 10.0;
+              float n = ns(vec2(vUv.x * 3.0, y * 4.0 - t * 3.0)) + 0.5 * ns(vec2(vUv.x * 7.0, y * 9.0 - t * 5.0));
+              float sway = (ns(vec2(t * 0.9, 1.3)) - 0.5) * 0.14 * y * y, x = (vUv.x - 0.5 - sway) * 2.0;
+              float w = uKind > 0.5 && uKind < 1.5 ? mix(0.5, 0.06, y) : uKind > 1.5 ? mix(0.95, 0.12, pow(y, 0.8)) : 0.62 * pow(sin(3.1416 * pow(y, 0.62)), 0.9) * (1.0 - 0.15 * y);
+              w *= 0.85 + 0.3 * (n - 0.75) * (uKind > 1.5 ? 1.6 : 0.6) * y;
+              float dd = abs(x) / max(w, 1e-3);
+              float a = smoothstep(1.0, 0.55, dd) * smoothstep(0.0, 0.06, y) * smoothstep(1.0, 0.82, y + (n - 0.7) * 0.15);
+              float core = smoothstep(0.75, 0.0, dd) * smoothstep(0.65, 0.15, y);
+              vec3 col;
+              if (uKind > 0.5 && uKind < 1.5) col = mix(vec3(0.25, 0.45, 1.6), vec3(0.6, 0.8, 2.2), core);
+              else { col = mix(vec3(2.4, 1.1, 0.25), vec3(3.2, 2.6, 1.4), core); col = mix(vec3(0.15, 0.25, 1.2), col, smoothstep(0.0, 0.18, y)); if (uKind > 1.5) col = mix(col, vec3(1.6, 0.35, 0.05), smoothstep(0.4, 1.0, y)); }
+              gl_FragColor = vec4(col * a, a);
+            }` });
+        const fg = new THREE.PlaneGeometry(kindF === 2 ? 0.8 : 0.5, 1); fg.translate(0, 0.5, 0);
+        const fl = new THREE.Mesh(fg, fm); fl.renderOrder = 6; fl.userData.sharp = false; const wp = new THREE.Vector3();
+        fl.onBeforeRender = (r, sc, cam) => { fl.getWorldPosition(wp); fl.rotation.y = Math.atan2(cam.position.x - wp.x, cam.position.z - wp.z); };   // turns about its upright axis to face the lens
+        node = new THREE.Group(); node.add(fl);
+        const upmF = scope.unitsPerMetre || 1, L = new THREE.PointLight(kindF === 1 ? '#9fb8ff' : '#ffb35c', 0, 0, 2); L.position.set(0, 0.45, 0); node.add(L);
+        const base = (o.light ?? 1) * (kindF === 2 ? 6 : kindF === 1 ? 0.5 : 0.9) * upmF * upmF;
+        scope.timeHooks.push((t) => { uT.value = t; L.intensity = base * (0.86 + 0.1 * Math.sin(t * 13.0 + 7 * seedF) + 0.06 * Math.sin(t * 23.7 + 3 * seedF)) * (node.visible ? 1 : 0); });
+        node.userData.sizeFn = (cx) => { const k = h(cx); return [k, k, k]; }; castShadow = false; break;
       }
       case 'glow': {
         const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
