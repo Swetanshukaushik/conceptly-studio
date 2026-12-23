@@ -545,8 +545,16 @@ export class Engine {
     if (p.wireframe) params.wireframe = true;
     if (p.pattern) params.map = this.patternTexture(p.pattern, params.color, look);
     params.side = p.doubleSided ? THREE.DoubleSide : THREE.FrontSide;
+    if (!p.emissive && !p.unlit) capAlbedo(params.color, this.cfg.renderer.maxAlbedo ?? 0.82);
     const mat = new THREE.MeshPhysicalMaterial(params);
     if (p.texture) this.applySurface(mat, p, scope);    if (p.transmission) { mat.attenuationColor = this.color(p.attenuationColor ?? p.color ?? '#ffffff', look); mat.attenuationDistance = p.attenuationDistance ?? 2; }
+    {   // real things are never perfectly clean: uneven colour, smudged shine and fine bumps, by kind of material
+      const kind = this.resolveMaterialName(typeof m === 'string' ? m : (m && m.preset) || (p.texture ? 'textured' : 'matte'), look) || 'matte';
+      const W = { metal: [0.05, 0.28, 0.12], brushed_metal: [0.04, 0.2, 0.1], copper: [0.08, 0.25, 0.12], gold: [0.05, 0.2, 0.1], plastic: [0.04, 0.14, 0.05], rubber: [0.06, 0.1, 0.25],
+        ceramic: [0.03, 0.1, 0.03], organic: [0.12, 0.15, 0.3], matte: [0.1, 0.15, 0.22], textured: [0, 0.12, 0.08] }[kind] || [0.08, 0.14, 0.15];
+      if (!p.clean && !p.transmission && !p.wireframe && (params.opacity ?? 1) >= 0.6 && !(p.emissive && (params.emissiveIntensity ?? 1) > 0.5) && kind !== 'glow' && kind !== 'atom')
+        this.decorate(mat, { wear: W.map((x) => x * (this.cfg.renderer.wear ?? 1)), upm: scope.unitsPerMetre || 1 });
+    }
     const entry = { mat, dyn, baseOpacity: params.opacity ?? 1, baseEmissive: params.emissiveIntensity ?? 1 };
     scope.mats.push(entry);
     return mat;
@@ -598,6 +606,10 @@ export class Engine {
       const k = o.height ? o.height / (size.y || 1) : o.size ? o.size / biggest : trueK ?? 1 / biggest;
       inner.position.set(-ctr.x, -box.min.y, -ctr.z); wrap.scale.setScalar(k); node.add(wrap);
       node.userData.model = { asset: o.asset, meta, size: size.clone().multiplyScalar(k), own: o.real_height_m, free: !!(o.stylised || o.notToScale) };   // for the accuracy checks
+      if (!meta.see_through && o.clean !== true && (this.cfg.renderer.wear ?? 1) > 0) {   // untextured (flat-coloured) models get the same imperfections as primitives
+        const upmW = scope.unitsPerMetre || (k / (trueK || k)) || 1;
+        inner.traverse((m) => { if (!m.isMesh) return; for (const mt of [].concat(m.material)) if (mt && mt.isMeshStandardMaterial && !mt.map && !mt.userData.decorated && !mt.transparent) (capAlbedo(mt.color, this.cfg.renderer.maxAlbedo ?? 0.82), this.decorate(mt, { wear: [0.07, 0.15, 0.12].map((x) => x * (this.cfg.renderer.wear ?? 1)), upm: upmW })); });
+      }
       if (meta.see_through && o.see_through !== false) {   // glassware drawn as an opaque low-poly cup hid the liquid put inside it: make it real clear glass
         inner.traverse((m) => {
           if (!m.isMesh) return;
@@ -1985,6 +1997,64 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     });
   }
 
+  // Shader extras on a standard material, kept in userData so a cloned material can be decorated again: `wear` [colour, shine,
+  // bump] (surface imperfections in world space, scaled to real metres) and `rim` {color, k} (an edge light).
+  decorate(mat, add) {
+    if (!mat || !(mat.isMeshStandardMaterial)) return;
+    Object.assign(mat.userData, add.wear ? { wear: add.wear, wearUpm: add.upm || 1 } : {}, add.rim ? { rim: add.rim } : {});
+    const w = mat.userData.wear, r = mat.userData.rim; if (!w && !r) return;
+    // a shader the material already has (an animal's coat, living tissue) runs first; ours is added on top
+    const base = THREE.Material.prototype.onBeforeCompile, prev = mat.onBeforeCompile !== base && !mat.userData.decorated ? mat.onBeforeCompile : null;
+    const prevKey = prev ? mat.customProgramCacheKey.bind(mat) : () => ''; mat.userData.decorated = true;
+    (this.decoPrev ||= new WeakMap()).set(mat, prev ? { fn: prev, key: prevKey } : null);   // so a clone can be rebuilt on the original shader
+    const U = { uWear: { value: new THREE.Vector3(...(w || [0, 0, 0])) }, uWearF: { value: 1 / (mat.userData.wearUpm || 1) },
+      uRimC: { value: new THREE.Color(r ? r.color : '#ffffff') }, uRimK: { value: r ? r.k : 0 } };
+    mat.onBeforeCompile = (sh, rr) => {
+      if (prev) prev.call(mat, sh, rr);
+      Object.assign(sh.uniforms, U);
+      sh.vertexShader = 'varying vec3 vWPos;\n' + sh.vertexShader.replace('#include <worldpos_vertex>', `#include <worldpos_vertex>
+ { vec4 wp4 = vec4(transformed, 1.0);
+ #ifdef USE_INSTANCING
+ wp4 = instanceMatrix * wp4;
+ #endif
+ vWPos = (modelMatrix * wp4).xyz; }`);
+      sh.fragmentShader = `uniform vec3 uWear; uniform float uWearF; uniform vec3 uRimC; uniform float uRimK; varying vec3 vWPos;
+ float wHash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+ float wNoise(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+   return mix(mix(mix(wHash(i), wHash(i + vec3(1,0,0)), f.x), mix(wHash(i + vec3(0,1,0)), wHash(i + vec3(1,1,0)), f.x), f.y),
+              mix(mix(wHash(i + vec3(0,0,1)), wHash(i + vec3(1,0,1)), f.x), mix(wHash(i + vec3(0,1,1)), wHash(i + vec3(1,1,1)), f.x), f.y), f.z); }
+ float wFbm(vec3 p) { return 0.55 * wNoise(p) + 0.3 * wNoise(p * 2.13 + 3.1) + 0.15 * wNoise(p * 4.37 + 7.7); }
+` + sh.fragmentShader
+        .replace('#include <color_fragment>', `#include <color_fragment>
+ vec3 wP = vWPos * uWearF; diffuseColor.rgb *= 1.0 + uWear.x * 2.0 * (wFbm(wP * 7.0) - 0.5);`)
+        .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+ roughnessFactor = clamp(roughnessFactor + uWear.y * 2.0 * (wFbm(wP * 13.0 + 5.0) - 0.5) * (0.6 + 0.8 * wNoise(wP * 2.0)), 0.03, 1.0);`)
+        .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+ if (uWear.z > 0.0) {   // fine bumps (derivative bump mapping), faded out where they would be smaller than a pixel
+   vec3 bp = wP * 160.0; float bh = wFbm(bp), fw = length(fwidth(bp)); float bk = uWear.z * 0.005 / max(1e-4, uWearF) * (1.0 - smoothstep(0.4, 1.2, fw));
+   vec3 dpx = dFdx(-vViewPosition), dpy = dFdy(-vViewPosition); float dhx = dFdx(bh), dhy = dFdy(bh);
+   vec3 r1 = cross(dpy, normal), r2 = cross(normal, dpx); float det = dot(dpx, r1);
+   normal = normalize(abs(det) * normal - bk * sign(det) * (dhx * r1 + dhy * r2));   // tilt ~ uWear.z * 0.8 at most
+ }`)
+        .replace('#include <opaque_fragment>', `outgoingLight = mix(outgoingLight, uRimC * max(1.0, dot(outgoingLight, vec3(0.33))), uRimK * pow(1.0 - clamp(abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0), 3.0));
+ #include <opaque_fragment>`);
+    };
+    mat.customProgramCacheKey = () => `${prevKey()}|deco${w ? 1 : 0}${r ? 1 : 0}`;
+    mat.needsUpdate = true;
+  }
+
+  // A soft edge light on a subject that blends into its background: light edges over a darker surround, shaded edges over a
+  // light one, as a film's backlight or a studio's edge shading separates a subject; unlike a drawn outline it stays photographic.
+  addRim(n, darkBg) {
+    n.traverse((m) => {
+      if (!m.isMesh || m.userData.helper || m.userData.sharp) return;
+      m.material = [].concat(m.material).map((mt) => { if (!mt || !mt.isMeshStandardMaterial) return mt; const c = mt.clone(), base = THREE.Material.prototype.onBeforeCompile;
+        const orig = mt.userData.decorated ? this.decoPrev?.get(mt) : (mt.onBeforeCompile !== base ? { fn: mt.onBeforeCompile, key: mt.customProgramCacheKey.bind(mt) } : null);
+        c.userData.decorated = false; if (orig) { c.onBeforeCompile = orig.fn; c.customProgramCacheKey = orig.key; } this.decorate(c, { rim: darkBg ? { color: '#fff3dc', k: 0.75 } : { color: '#20242e', k: 0.5 } }); return c; });
+      if (m.material.length === 1) m.material = m.material[0];
+    });
+  }
+
   // Faint subjects: a white egg on pale water, a green frog on green grass, a grey rock on grey ground blend into the picture
   // (the reviewer's "faint / hard to see" complaints). The first frame each subject is on screen, a small probe render
   // measures its colour against the ring of picture around it; when the two are too close, the subject gets a thin outline
@@ -2035,7 +2105,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       const [a0, a1] = sum.map((s) => [s[0] / s[3], s[1] / s[3], s[2] / s[3]]), L = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
       const dL = Math.abs(L(a0) - L(a1)), dC = Math.hypot(a0[0] - a1[0], a0[1] - a1[1], a0[2] - a1[2]);
       const lc = this.cfg.layoutChecks || {};
-      if (dL < (lc.faintLuma ?? 0.07) && dC < (lc.faintColor ?? 0.13)) { this.addOutline(n, L(a1) > 0.45 ? '#10131c' : '#f4f6fb'); (S.outlined ||= []).push(n.name || n.userData.kind); }
+      if (dL < (lc.faintLuma ?? 0.07) && dC < (lc.faintColor ?? 0.13)) { this.addRim(n, L(a1) <= 0.45); (S.outlined ||= []).push(n.name || n.userData.kind); }
     }
     this.renderer.setRenderTarget(r0); this.renderer.setClearColor(cc, ca);
   }
@@ -2626,6 +2696,10 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     }
   }
 }
+
+// Real surfaces reflect at most ~80-85% of light (fresh snow ~0.9, white paint ~0.8); flat-coloured models in pure white
+// (furniture, counters) rendered as glowing, blooming blocks. Scale a too-bright colour down to the cap, keeping its hue.
+function capAlbedo(c, cap) { if (!c) return; const m = Math.max(c.r, c.g, c.b); if (m > cap) c.multiplyScalar(cap / m); }
 
 function popEase(x) { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
 
