@@ -70,7 +70,7 @@
     "bloom": {
       "strength": 0.16,
       "radius": 0.4,
-      "threshold": 0.96
+      "threshold": 1.5
     },
     "vignette": 0.28,
     "grain": 0.012,

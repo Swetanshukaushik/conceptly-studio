@@ -1,6 +1,7 @@
 {
   "name": "hall_real",
-  "description": "A real photographed school hall interior all around (projected HDRI). Best for classroom demonstrations with everyday objects.",
+  "description": "A real classroom (wooden floor, cream walls, chalkboard, bookshelf) lit by a photographed school hall. Best for classroom demonstrations with everyday objects; use set: \"kitchen_room\" or \"workshop_room\" for those places, or set: false for the bare hall.",
+  "set": "classroom_room",
   "palette": {
     "ink": "#ffffff",
     "muted": "#d5dde8",
@@ -61,7 +62,7 @@
     "bloom": {
       "strength": 0.16,
       "radius": 0.4,
-      "threshold": 0.96
+      "threshold": 1.5
     },
     "vignette": 0.28,
     "grain": 0.012,

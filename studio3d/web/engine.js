@@ -1035,7 +1035,8 @@ export class Engine {
  vLit = 0.62 + 0.5 * abs(dot(nW, uSun));   // two-sided: a blade facing the sun (either face) is brighter
  vec3 d = normalize(aRoot - uProj); float c = cos(-uRot), s = sin(-uRot); d = vec3(c * d.x + s * d.z, d.y, -s * d.x + c * d.z);
  vec2 puv = vec2(atan(d.z, d.x) * 0.15915494 + 0.5, asin(clamp(d.y, -1.0, 1.0)) * 0.31830989 + 0.5);
- vGrass = textureLod(uPhoto, puv, 0.0).rgb * uInt;`);
+ vec3 gp = textureLod(uPhoto, puv, 0.0).rgb; gp *= min(1.0, 0.7 / max(dot(gp, vec3(0.2126, 0.7152, 0.0722)), 1e-4));   // glints in the photo (wet leaves, sun on dew) must not light single blades
+ vGrass = gp * uInt;`);
       sh.fragmentShader = 'varying vec3 vGrass; varying float vH; varying float vSide; varying float vLit; varying float vDry; varying float vRand; varying float vNear;\n' + sh.fragmentShader.replace('vec4 diffuseColor = vec4( diffuse, opacity );', `
  vec3 g = vGrass;
  float L = dot(g, vec3(0.2126, 0.7152, 0.0722));
@@ -1048,7 +1049,7 @@ export class Engine {
  col += vec3(0.05, 0.07, 0.0) * smoothstep(0.6, 1.0, vH) * vLit * vNear;              // sunlight through the thin tips
  vec4 diffuseColor = vec4( col, opacity );`);
     };
-    mat.customProgramCacheKey = () => 'photograss5';
+    mat.customProgramCacheKey = () => 'photograss6';
     S.ctxScope.timeHooks.push((t) => { uT.value = t; });
     mesh.frustumCulled = false; mesh.userData.background = true; mesh.userData.helper = true; mesh.userData.grass = true; mesh.renderOrder = 2; mesh.material = mat;
     S.scene.add(mesh);
@@ -1374,7 +1375,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       root.updateMatrixWorld(true);
       for (const n of cand) { const w = n.getWorldPosition(new THREE.Vector3()); if (!pos.has(n)) pos.set(n, w); else if (w.distanceTo(pos.get(n)) > 1e-4) pos.set(n, null); }
     }
-    const solid = (m) => m.isMesh && m.geometry && !m.userData.helper && !m.userData.sharp && !m.userData.grass && !(m.material && [].concat(m.material).every((x) => x && x.transparent && (x.opacity ?? 1) < 0.3));
+    const solid = (m) => m.isMesh && !m.isLineSegments2 && !m.isLine2 && !m.isInstancedMesh && m.geometry && !m.userData.helper && !m.userData.sharp && !m.userData.grass && !(m.material && [].concat(m.material).every((x) => x && x.transparent && (x.opacity ?? 1) < 0.3));
     const targets = []; root.traverse((m) => { if (solid(m)) { let top = m; while (top.parent && top.parent !== root) top = top.parent; if (!['label', 'particles', 'glow', 'atmosphere', 'light', 'flow', 'curve', 'vectorfield'].includes(top.userData.kind)) targets.push(m); } });
     const boxOf = (n) => { const b = new THREE.Box3(), t = new THREE.Box3(); n.traverse((m) => { if (solid(m)) { t.setFromObject(m); if (!t.isEmpty()) b.union(t); } }); return b; };
     const items = cand.filter((n) => pos.get(n)).map((n) => ({ n, b: boxOf(n) })).filter((it) => !it.b.isEmpty()).sort((a, b) => a.b.min.y - b.b.min.y);
@@ -2325,6 +2326,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     { const ln = p.lens || {}; this.overlays.lensK = ln.distortion ?? 0; u.distortion.value = ln.distortion ?? 0; u.softness.value = ln.softness ?? 0; }   // lens character (photographic looks)
     u.vignette.value = p.vignette; u.grain.value = p.grain; u.chroma.value = p.chromatic; u.contrast.value = p.contrast; u.saturation.value = p.saturation;
     this.renderer.toneMappingExposure = look.exposure ?? 1;
+    this.renderer.toneMapping = { agx: THREE.AgXToneMapping, neutral: THREE.NeutralToneMapping, aces: THREE.ACESFilmicToneMapping }[look.toneMapping || this.cfg.renderer.toneMapping || 'aces'] ?? THREE.ACESFilmicToneMapping;   // AgX: camera-like highlight roll-off for photographed looks
     const df = this.post.dof, dcfg = (this.current && this.current.spec.dof) || p.dof;   // a scene may override the look's lens
     df.enabled = !!(dcfg && dcfg.enabled !== false);
     if (df.enabled) { df.uniforms.aperture.value = dcfg.aperture ?? 0.0004; df.uniforms.maxblur.value = dcfg.maxblur ?? 0.006; }

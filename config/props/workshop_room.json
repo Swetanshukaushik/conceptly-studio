@@ -12,13 +12,13 @@
   {
    "type": "plane",
    "size": [
-    10,
-    8
+    12,
+    12
    ],
    "position": [
     0,
     0.004,
-    -0.6
+    1.5
    ],
    "rotation": [
     -90,
@@ -60,13 +60,13 @@
   {
    "type": "plane",
    "size": [
-    5,
+    8,
     3.4
    ],
    "position": [
     -4.6,
     1.7,
-    0.0
+    1.5
    ],
    "rotation": [
     0,
@@ -84,13 +84,13 @@
   {
    "type": "plane",
    "size": [
-    5,
+    8,
     3.4
    ],
    "position": [
     4.6,
     1.7,
-    0.0
+    1.5
    ],
    "rotation": [
     0,
@@ -101,6 +101,26 @@
     "preset": "matte",
     "surface": "stone_wall",
     "color": "${wall}"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    9.98,
+    0.1,
+    0.02
+   ],
+   "position": [
+    0,
+    0.05,
+    -2.43
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "wood",
+    "color": "#5a4030"
    },
    "castShadow": false,
    "settle": false
