@@ -29,7 +29,8 @@
    "material": {
     "color": "#6b4a2f",
     "roughness": 0.6,
-    "metalness": 0.0
+    "metalness": 0.0,
+    "surface": "wood"
    },
    "rotation": [
     90,

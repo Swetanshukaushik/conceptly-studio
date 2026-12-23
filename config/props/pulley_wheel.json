@@ -96,7 +96,8 @@
        "material": {
         "color": "#2d3f66",
         "roughness": 0.5,
-        "metalness": 0.6
+        "metalness": 0.6,
+        "surface": "brushed_steel"
        },
        "position": [
         0,
@@ -114,7 +115,8 @@
        "material": {
         "color": "#2d3f66",
         "roughness": 0.5,
-        "metalness": 0.6
+        "metalness": 0.6,
+        "surface": "brushed_steel"
        },
        "position": [
         0,
@@ -137,7 +139,8 @@
        "material": {
         "color": "#2d3f66",
         "roughness": 0.5,
-        "metalness": 0.6
+        "metalness": 0.6,
+        "surface": "brushed_steel"
        },
        "position": [
         0,
@@ -159,7 +162,8 @@
      "material": {
       "color": "#aeb8c6",
       "roughness": 0.28,
-      "metalness": 1
+      "metalness": 1,
+      "surface": "brushed_steel"
      },
      "rotation": [
       90,

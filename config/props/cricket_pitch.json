@@ -52,7 +52,8 @@
    "material": {
     "color": "#c9a66b",
     "roughness": 0.95,
-    "metalness": 0.0
+    "metalness": 0.0,
+    "surface": "soil"
    }
   },
   {

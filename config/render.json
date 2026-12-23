@@ -97,7 +97,7 @@
   },
   "_surfaceWords": "Words in a material name that give it a real photographed surface (config/assets/library.json surfaces) in realistic looks. A colour given with the material keeps that colour and takes only the relief and shine. Looks opt out with autoSurfaces: false.",
   "surfaceWords": {
-    "wood": "wood", "wooden": "wood", "timber": "wood", "oak": "wood", "pine": "wood", "teak": "wood", "log": "wood", "plank": "wood",
+    "wood": "wood", "wooden": "wood", "timber": "wood", "oak": "oak", "mahogany": "mahogany", "bark": "bark", "trunk": "bark", "pine": "wood", "teak": "oak", "log": "wood", "plank": "wood",
     "plywood": "plywood", "floorboard": "wood_floor", "floorboards": "wood_floor", "parquet": "wood_floor",
     "steel": "brushed_steel", "iron": "brushed_steel", "aluminium": "brushed_steel", "aluminum": "brushed_steel", "tin": "brushed_steel", "brushed": "brushed_steel", "metal": "brushed_steel", "metallic": "brushed_steel",
     "rust": "rusty_metal", "rusty": "rusty_metal", "rusted": "rusty_metal",

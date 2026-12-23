@@ -40,7 +40,8 @@
      "kind": "grid",
      "count": 40,
      "color2": "#d9d3c4"
-    }
+    },
+    "surface": "fabric"
    }
   },
   {
@@ -57,7 +58,8 @@
     "color": "${color}",
     "roughness": 0.95,
     "metalness": 0,
-    "opacity": 0.92
+    "opacity": 0.92,
+    "surface": "fabric"
    }
   }
  ]

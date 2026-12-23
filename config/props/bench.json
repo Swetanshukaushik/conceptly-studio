@@ -21,10 +21,7 @@
     "color": "${wood}",
     "roughness": 0.6,
     "metalness": 0,
-    "pattern": {
-     "kind": "planks",
-     "count": 4
-    }
+    "surface": "wood"
    },
    "position": [
     0,
@@ -43,7 +40,8 @@
    "material": {
     "color": "${wood}",
     "roughness": 0.6,
-    "metalness": 0
+    "metalness": 0,
+    "surface": "wood"
    },
    "position": [
     0,
@@ -62,7 +60,8 @@
    "material": {
     "color": "${wood}",
     "roughness": 0.6,
-    "metalness": 0
+    "metalness": 0,
+    "surface": "wood"
    },
    "position": [
     "-${width}/2+0.08",
@@ -81,7 +80,8 @@
    "material": {
     "color": "${wood}",
     "roughness": 0.6,
-    "metalness": 0
+    "metalness": 0,
+    "surface": "wood"
    },
    "position": [
     "${width}/2-0.08",

@@ -30,7 +30,8 @@
    "material": {
     "color": "#cfd2d6",
     "roughness": 0.25,
-    "metalness": 0.95
+    "metalness": 0.95,
+    "surface": "brushed_steel"
    }
   },
   {
@@ -46,7 +47,8 @@
    "material": {
     "color": "#9ea2a8",
     "roughness": 0.6,
-    "metalness": 0.9
+    "metalness": 0.9,
+    "surface": "brushed_steel"
    }
   },
   {
@@ -64,7 +66,8 @@
    "material": {
     "color": "#9ea2a8",
     "roughness": 0.6,
-    "metalness": 0.9
+    "metalness": 0.9,
+    "surface": "brushed_steel"
    }
   }
  ]

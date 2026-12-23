@@ -43,10 +43,7 @@
     "color": "#7a5230",
     "roughness": 0.6,
     "metalness": 0.0,
-    "pattern": {
-     "kind": "planks",
-     "count": 5
-    }
+    "surface": "wood"
    },
    "bevel": 0.02
   },
@@ -65,7 +62,8 @@
    "material": {
     "color": "#5e3d22",
     "roughness": 0.6,
-    "metalness": 0.0
+    "metalness": 0.0,
+    "surface": "wood"
    },
    "bevel": 0.01
   },
@@ -82,7 +80,8 @@
    "material": {
     "color": "#4a3420",
     "roughness": 0.6,
-    "metalness": 0.0
+    "metalness": 0.0,
+    "surface": "wood"
    }
   },
   {
@@ -98,7 +97,8 @@
    "material": {
     "color": "#4a3420",
     "roughness": 0.6,
-    "metalness": 0.0
+    "metalness": 0.0,
+    "surface": "wood"
    }
   },
   {
@@ -122,7 +122,8 @@
    "material": {
     "color": "${canopy}",
     "roughness": 0.8,
-    "metalness": 0
+    "metalness": 0,
+    "surface": "fabric"
    }
   },
   {
@@ -146,7 +147,8 @@
    "material": {
     "color": "${canopy2}",
     "roughness": 0.8,
-    "metalness": 0
+    "metalness": 0,
+    "surface": "fabric"
    }
   },
   {
@@ -165,10 +167,7 @@
     "color": "#b58a4c",
     "roughness": 0.9,
     "metalness": 0.0,
-    "pattern": {
-     "kind": "planks",
-     "count": 12
-    }
+    "surface": "wood"
    }
   },
   {

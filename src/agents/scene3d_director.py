@@ -87,6 +87,8 @@ class Scene3DDirector:
         pack_text = pack_prompt(pack_name)
         if pack.get("layout_hint") or pack.get("look_hint"):
             pack_text += f"\nSuggested layout: {pack.get('layout_hint')}; suggested look: {pack.get('look_hint')}. Change them only when the topic clearly needs another."
+            if pack.get("look_note"):
+                pack_text += f" {pack['look_note']}"
         if "{{CHEM_RECIPES}}" in pack_text:   # worked particle_lab setups (config/chem_recipes.json)
             recipes = load_json("chem_recipes.json")
             pack_text = pack_text.replace("{{CHEM_RECIPES}}", "\n".join(f"- {n}: {r['about']} Hint: {r['hint']}\n  params = {json.dumps(r['params'], separators=(',', ':'))}" for n, r in recipes.items()))

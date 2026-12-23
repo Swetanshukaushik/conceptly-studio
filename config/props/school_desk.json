@@ -35,10 +35,7 @@
     "color": "${wood}",
     "roughness": 0.6,
     "metalness": 0.0,
-    "pattern": {
-     "kind": "planks",
-     "count": 3
-    }
+    "surface": "wood"
    },
    "rotation": [
     8,
@@ -63,10 +60,7 @@
     "color": "${wood}",
     "roughness": 0.6,
     "metalness": 0.0,
-    "pattern": {
-     "kind": "planks",
-     "count": 2
-    }
+    "surface": "wood"
    },
    "bevel": 0.01
   },
@@ -83,7 +77,8 @@
    "material": {
     "color": "#3c4a5a",
     "roughness": 0.4,
-    "metalness": 0.8
+    "metalness": 0.8,
+    "surface": "brushed_steel"
    }
   },
   {

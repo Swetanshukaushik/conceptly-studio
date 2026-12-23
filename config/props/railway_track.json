@@ -38,7 +38,8 @@
    "material": {
     "color": "#7d7a74",
     "roughness": 1.0,
-    "metalness": 0.0
+    "metalness": 0.0,
+    "surface": "gravel"
    }
   },
   {
@@ -57,7 +58,8 @@
    "material": {
     "color": "#a7a39a",
     "roughness": 0.9,
-    "metalness": 0.0
+    "metalness": 0.0,
+    "surface": "concrete_rough"
    }
   },
   {
@@ -76,7 +78,8 @@
    "material": {
     "color": "#8b8f96",
     "roughness": 0.35,
-    "metalness": 0.85
+    "metalness": 0.85,
+    "surface": "brushed_steel"
    }
   }
  ]

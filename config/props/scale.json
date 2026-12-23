@@ -16,7 +16,8 @@
    "material": {
     "color": "${metal}",
     "roughness": 0.3,
-    "metalness": 1
+    "metalness": 1,
+    "surface": "brushed_steel"
    },
    "position": [
     0,
@@ -31,7 +32,8 @@
    "material": {
     "color": "${metal}",
     "roughness": 0.3,
-    "metalness": 1
+    "metalness": 1,
+    "surface": "brushed_steel"
    },
    "position": [
     0,
@@ -63,7 +65,8 @@
      "material": {
       "color": "${metal}",
       "roughness": 0.3,
-      "metalness": 1
+      "metalness": 1,
+      "surface": "brushed_steel"
      }
     },
     {
@@ -86,7 +89,8 @@
        "material": {
         "color": "${metal}",
         "roughness": 0.3,
-        "metalness": 1
+        "metalness": 1,
+        "surface": "brushed_steel"
        },
        "position": [
         0,
@@ -103,7 +107,8 @@
        "material": {
         "color": "${metal}",
         "roughness": 0.3,
-        "metalness": 1
+        "metalness": 1,
+        "surface": "brushed_steel"
        },
        "position": [
         0,
@@ -133,7 +138,8 @@
        "material": {
         "color": "${metal}",
         "roughness": 0.3,
-        "metalness": 1
+        "metalness": 1,
+        "surface": "brushed_steel"
        },
        "position": [
         0,
@@ -150,7 +156,8 @@
        "material": {
         "color": "${metal}",
         "roughness": 0.3,
-        "metalness": 1
+        "metalness": 1,
+        "surface": "brushed_steel"
        },
        "position": [
         0,

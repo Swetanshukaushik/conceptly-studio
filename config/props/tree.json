@@ -18,7 +18,8 @@
    "material": {
     "color": "${trunk}",
     "roughness": 0.9,
-    "metalness": 0
+    "metalness": 0,
+    "surface": "wood"
    },
    "position": [
     0,

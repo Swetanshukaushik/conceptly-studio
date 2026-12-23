@@ -18,7 +18,8 @@
    "material": {
     "color": "#d9dde3",
     "roughness": 0.8,
-    "metalness": 0
+    "metalness": 0,
+    "surface": "concrete_rough"
    },
    "position": [
     0,

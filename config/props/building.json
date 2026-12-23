@@ -26,7 +26,8 @@
    "material": {
     "color": "${stone}",
     "roughness": 0.85,
-    "metalness": 0
+    "metalness": 0,
+    "surface": "plaster"
    },
    "position": [
     0,
@@ -45,7 +46,8 @@
    "material": {
     "color": "${stone}",
     "roughness": 0.85,
-    "metalness": 0
+    "metalness": 0,
+    "surface": "plaster"
    },
    "position": [
     0,
@@ -64,7 +66,8 @@
    "material": {
     "color": "${stone}",
     "roughness": 0.85,
-    "metalness": 0
+    "metalness": 0,
+    "surface": "plaster"
    },
    "position": [
     0,
@@ -80,7 +83,8 @@
    "material": {
     "color": "${stone}",
     "roughness": 0.8,
-    "metalness": 0
+    "metalness": 0,
+    "surface": "plaster"
    },
    "position": [
     "-${width}/2+0.4+(${width}-0.8)*${i}/(${n}-0.999)",
@@ -99,7 +103,8 @@
    "material": {
     "color": "${stone}",
     "roughness": 0.8,
-    "metalness": 0
+    "metalness": 0,
+    "surface": "plaster"
    },
    "position": [
     0,
@@ -118,7 +123,8 @@
    "material": {
     "color": "${stone}",
     "roughness": 0.85,
-    "metalness": 0
+    "metalness": 0,
+    "surface": "plaster"
    },
    "position": [
     0,
@@ -148,7 +154,8 @@
    "material": {
     "color": "${stone}",
     "roughness": 0.85,
-    "metalness": 0
+    "metalness": 0,
+    "surface": "plaster"
    },
    "position": [
     0,
@@ -168,7 +175,8 @@
    "material": {
     "color": "${stone}",
     "roughness": 0.6,
-    "metalness": 0.2
+    "metalness": 0.2,
+    "surface": "plaster"
    },
    "position": [
     0,
@@ -189,7 +197,8 @@
    "material": {
     "color": "${stone}",
     "roughness": 0.8,
-    "metalness": 0
+    "metalness": 0,
+    "surface": "plaster"
    },
    "position": [
     0,

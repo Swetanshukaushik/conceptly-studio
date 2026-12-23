@@ -539,7 +539,7 @@ export class Engine {
     const p = { ...base, ...spec }; delete p.preset; delete p.surface;
     if (auto) {   // "wooden table", "steel rod", "cardboard box": the real photographed surface; a colour the designer chose stays, with only the relief and shine
       const S = this.assets.surfaces[auto];
-      Object.assign(p, { texture: auto, _auto: true, _detail: !!(S.detail || (m && typeof m === 'object' && m.color)) });
+      Object.assign(p, { texture: auto, _auto: true, _detail: !!S.detail, _tint: !!(m && typeof m === 'object' && m.color) });   // a chosen colour tints the photo: a brown bench keeps its brown, with real grain
       if (S.metal && !p._detail) { p.metalness = 1; delete p.clearcoat; }
     }
     const dyn = {};
@@ -621,8 +621,7 @@ export class Engine {
             if (!mt || !mt.isMeshStandardMaterial || mt.map || mt.transparent) return mt;
             const words = String(mt.name || '').replace(/([a-z])([A-Z])/g, '$1 $2'), sid = this.surfaceFor(words, look);
             if (!sid || this.assets.surfaces[sid].detail) return mt;
-            const nm = this.makeMaterial({ preset: this.assets.surfaces[sid].metal ? 'metal' : 'matte', surface: sid }, look, scope);
-            if (/dark/i.test(words)) nm.color.multiplyScalar(0.62); else if (/light|pale/i.test(words)) nm.color.multiplyScalar(1);
+            const nm = this.makeMaterial({ preset: this.assets.surfaces[sid].metal ? 'metal' : 'matte', surface: sid, color: '#' + mt.color.clone().multiplyScalar(Math.min(1, (this.assets.surfaces[sid].metal ? 0.75 : 0.42) / Math.max(1e-3, mt.color.r, mt.color.g, mt.color.b))).getHexString() }, look, scope);   // keeps the model's own shade (wood vs woodDark)
             const T = nm.userData.surfTile; if (T) { const tm = this.assets.surfaces[sid].tile_m || 1; for (const t of T.texs) t.repeat.set(1 / tm, 1 / tm); delete nm.userData.surfTile; }
             any = true; return nm;
           });
@@ -1428,7 +1427,8 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     if (!surf) { this.warn(`Unknown surface "${p.texture}". Known: ${Object.keys(this.assets.surfaces || {}).join(', ')}`); return; }
     const size = (p._size || [1, 1, 1]).map((v) => (typeof v === 'number' ? v : 1)), tile = p.tile ?? (surf.tile_m ?? 2) * (p._auto ? scope.unitsPerMetre || 1 : 1);
     const rep = p.repeat || [Math.max(1, size[0] / tile), Math.max(1, (size[2] ?? size[1]) / tile)];
-    if (!p.color || (p._auto && !p._detail)) mat.color.set('#ffffff');
+    if (p._auto && !p._detail && p._tint && surf.avg) { const a = new THREE.Color(surf.avg); mat.color.setRGB(...['r', 'g', 'b'].map((k) => Math.min(3, mat.color[k] / Math.max(0.01, a[k])))); }
+    else if (!p.color || (p._auto && !p._detail)) mat.color.set('#ffffff');
     const texs = [];
     for (const [role, file] of Object.entries(surf.maps)) {
       if (p._detail && (role === 'map' || role === 'metalnessMap')) continue;   // keep the object's own colour and metal-or-not

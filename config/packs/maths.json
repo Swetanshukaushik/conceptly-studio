@@ -10,6 +10,7 @@
   ],
   "layout_hint": "maths",
   "look_hint": "maths_navy",
+  "look_note": "Graphs, number lines and pure geometry: maths_navy. A story told with real things (a market stall, a classroom, a field): hall_real or outdoor_daylight, so the lemons, notes and desks look real.",
   "requires_sim": false,
   "kits": [
     "cartesian",

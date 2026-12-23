@@ -22,7 +22,8 @@
    "material": {
     "color": "#b9b2a6",
     "roughness": 0.35,
-    "metalness": 1
+    "metalness": 1,
+    "surface": "brushed_steel"
    },
    "position": [
     0,
@@ -36,7 +37,8 @@
    "material": {
     "color": "#e8b84a",
     "roughness": 0.3,
-    "metalness": 1
+    "metalness": 1,
+    "surface": "brushed_steel"
    },
    "position": [
     0,
@@ -65,7 +67,8 @@
     "color": "${top}",
     "roughness": 0.8,
     "metalness": 0,
-    "doubleSided": true
+    "doubleSided": true,
+    "surface": "fabric"
    }
   },
   {
@@ -89,7 +92,8 @@
     "color": "${mid}",
     "roughness": 0.8,
     "metalness": 0,
-    "doubleSided": true
+    "doubleSided": true,
+    "surface": "fabric"
    }
   },
   {
@@ -113,7 +117,8 @@
     "color": "${bottom}",
     "roughness": 0.8,
     "metalness": 0,
-    "doubleSided": true
+    "doubleSided": true,
+    "surface": "fabric"
    }
   }
  ],

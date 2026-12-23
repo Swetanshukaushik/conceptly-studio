@@ -18,7 +18,8 @@
    "material": {
     "color": "${wood}",
     "roughness": 0.55,
-    "metalness": 0
+    "metalness": 0,
+    "surface": "wood"
    },
    "position": [
     0,
@@ -37,7 +38,8 @@
    "material": {
     "color": "${wood}",
     "roughness": 0.5,
-    "metalness": 0
+    "metalness": 0,
+    "surface": "wood"
    },
    "position": [
     0,

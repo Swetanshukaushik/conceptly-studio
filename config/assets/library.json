@@ -6922,7 +6922,7 @@
  ],
  "surfaces": [
   {
-   "id": "wood",
+   "id": "mahogany",
    "polyhaven": "wood_table_001",
    "maps": {
     "map": {
@@ -6946,7 +6946,9 @@
    },
    "tile_m": 1.5,
    "source": "https://polyhaven.com/a/wood_table_001",
-   "licence": "CC0 1.0 (Poly Haven)"
+   "licence": "CC0 1.0 (Poly Haven)",
+   "avg_color": "#3e1a0a",
+   "about": "dark red lacquered mahogany"
   },
   {
    "id": "concrete",
@@ -6973,7 +6975,8 @@
    },
    "tile_m": 2.0,
    "source": "https://polyhaven.com/a/concrete_floor_02",
-   "licence": "CC0 1.0 (Poly Haven)"
+   "licence": "CC0 1.0 (Poly Haven)",
+   "avg_color": "#796f5c"
   },
   {
    "id": "rock",
@@ -7000,7 +7003,8 @@
    },
    "tile_m": 2.38,
    "source": "https://polyhaven.com/a/rock_face",
-   "licence": "CC0 1.0 (Poly Haven)"
+   "licence": "CC0 1.0 (Poly Haven)",
+   "avg_color": "#614632"
   },
   {
    "id": "grass",
@@ -7027,7 +7031,8 @@
    },
    "tile_m": 2.0,
    "source": "https://polyhaven.com/a/leafy_grass",
-   "licence": "CC0 1.0 (Poly Haven)"
+   "licence": "CC0 1.0 (Poly Haven)",
+   "avg_color": "#98845a"
   },
   {
    "id": "soil",
@@ -7054,7 +7059,8 @@
    },
    "tile_m": 2.0,
    "source": "https://polyhaven.com/a/farm_soil",
-   "licence": "CC0 1.0 (Poly Haven)"
+   "licence": "CC0 1.0 (Poly Haven)",
+   "avg_color": "#584028"
   },
   {
    "id": "soil_cut",
@@ -7081,7 +7087,8 @@
    },
    "tile_m": 2.0,
    "source": "https://polyhaven.com/a/excavated_soil_wall",
-   "licence": "CC0 1.0 (Poly Haven)"
+   "licence": "CC0 1.0 (Poly Haven)",
+   "avg_color": "#6d4e2b"
   },
   {
    "id": "plywood",
@@ -7121,7 +7128,8 @@
    },
    "tile_m": 1.0,
    "source": "https://ambientcg.com/a/Wood099",
-   "licence": "CC0 1.0 (ambientCG)"
+   "licence": "CC0 1.0 (ambientCG)",
+   "avg_color": "#8f7154"
   },
   {
    "id": "wood_floor",
@@ -7161,7 +7169,8 @@
    },
    "tile_m": 2.0,
    "source": "https://ambientcg.com/a/WoodFloor051",
-   "licence": "CC0 1.0 (ambientCG)"
+   "licence": "CC0 1.0 (ambientCG)",
+   "avg_color": "#9b7b5e"
   },
   {
    "id": "brushed_steel",
@@ -7212,7 +7221,8 @@
    "tile_m": 0.6,
    "metal": true,
    "source": "https://ambientcg.com/a/Metal009",
-   "licence": "CC0 1.0 (ambientCG)"
+   "licence": "CC0 1.0 (ambientCG)",
+   "avg_color": "#929598"
   },
   {
    "id": "rusty_metal",
@@ -7263,7 +7273,8 @@
    "tile_m": 1.0,
    "metal": true,
    "source": "https://ambientcg.com/a/Metal064",
-   "licence": "CC0 1.0 (ambientCG)"
+   "licence": "CC0 1.0 (ambientCG)",
+   "avg_color": "#77584e"
   },
   {
    "id": "plastic",
@@ -7304,7 +7315,8 @@
    "tile_m": 0.5,
    "detail": true,
    "source": "https://ambientcg.com/a/Plastic013A",
-   "licence": "CC0 1.0 (ambientCG)"
+   "licence": "CC0 1.0 (ambientCG)",
+   "avg_color": "#eeeae9"
   },
   {
    "id": "fabric",
@@ -7345,7 +7357,8 @@
    "tile_m": 0.3,
    "detail": true,
    "source": "https://ambientcg.com/a/Fabric087",
-   "licence": "CC0 1.0 (ambientCG)"
+   "licence": "CC0 1.0 (ambientCG)",
+   "avg_color": "#adb2aa"
   },
   {
    "id": "cardboard",
@@ -7385,7 +7398,8 @@
    },
    "tile_m": 0.5,
    "source": "https://ambientcg.com/a/Paper005",
-   "licence": "CC0 1.0 (ambientCG)"
+   "licence": "CC0 1.0 (ambientCG)",
+   "avg_color": "#c9a779"
   },
   {
    "id": "paper",
@@ -7425,7 +7439,8 @@
    },
    "tile_m": 0.4,
    "source": "https://ambientcg.com/a/Paper006",
-   "licence": "CC0 1.0 (ambientCG)"
+   "licence": "CC0 1.0 (ambientCG)",
+   "avg_color": "#a58768"
   },
   {
    "id": "leather",
@@ -7465,7 +7480,8 @@
    },
    "tile_m": 0.4,
    "source": "https://ambientcg.com/a/Leather037",
-   "licence": "CC0 1.0 (ambientCG)"
+   "licence": "CC0 1.0 (ambientCG)",
+   "avg_color": "#643829"
   },
   {
    "id": "marble",
@@ -7505,7 +7521,8 @@
    },
    "tile_m": 1.0,
    "source": "https://ambientcg.com/a/Marble012",
-   "licence": "CC0 1.0 (ambientCG)"
+   "licence": "CC0 1.0 (ambientCG)",
+   "avg_color": "#adaeb7"
   },
   {
    "id": "concrete_rough",
@@ -7545,7 +7562,8 @@
    },
    "tile_m": 1.5,
    "source": "https://ambientcg.com/a/Concrete049",
-   "licence": "CC0 1.0 (ambientCG)"
+   "licence": "CC0 1.0 (ambientCG)",
+   "avg_color": "#7a7064"
   },
   {
    "id": "stone_wall",
@@ -7585,7 +7603,8 @@
    },
    "tile_m": 2.0,
    "source": "https://ambientcg.com/a/Bricks113A",
-   "licence": "CC0 1.0 (ambientCG)"
+   "licence": "CC0 1.0 (ambientCG)",
+   "avg_color": "#807664"
   },
   {
    "id": "plaster",
@@ -7625,7 +7644,8 @@
    },
    "tile_m": 2.0,
    "source": "https://ambientcg.com/a/PaintedPlaster017",
-   "licence": "CC0 1.0 (ambientCG)"
+   "licence": "CC0 1.0 (ambientCG)",
+   "avg_color": "#bebfbb"
   },
   {
    "id": "travertine_tiles",
@@ -7665,7 +7685,8 @@
    },
    "tile_m": 1.2,
    "source": "https://ambientcg.com/a/Tiles141",
-   "licence": "CC0 1.0 (ambientCG)"
+   "licence": "CC0 1.0 (ambientCG)",
+   "avg_color": "#d3cbc3"
   },
   {
    "id": "tiles",
@@ -7705,7 +7726,8 @@
    },
    "tile_m": 1.2,
    "source": "https://ambientcg.com/a/Tiles010",
-   "licence": "CC0 1.0 (ambientCG)"
+   "licence": "CC0 1.0 (ambientCG)",
+   "avg_color": "#bfbfbf"
   },
   {
    "id": "gravel",
@@ -7745,7 +7767,8 @@
    },
    "tile_m": 1.5,
    "source": "https://ambientcg.com/a/Ground111",
-   "licence": "CC0 1.0 (ambientCG)"
+   "licence": "CC0 1.0 (ambientCG)",
+   "avg_color": "#927964"
   },
   {
    "id": "sand",
@@ -7785,6 +7808,130 @@
    },
    "tile_m": 1.5,
    "source": "https://ambientcg.com/a/Ground054",
+   "licence": "CC0 1.0 (ambientCG)",
+   "avg_color": "#9c8b6e"
+  },
+  {
+   "id": "wood",
+   "ambientcg": "Wood058",
+   "about": "light, straight-grained natural wood (tints well to any wood colour)",
+   "maps": {
+    "map": {
+     "file": "surfaces/wood_acg/map.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Wood058_2K-JPG.zip",
+      "md5": "5bf0314d5d324f388cadff95acffc4bd"
+     },
+     "member": "Wood058_2K-JPG_Color.jpg",
+     "md5": "a7a9ce3eaf31dff9d03a511ed290a939",
+     "bytes": 5380326
+    },
+    "normalMap": {
+     "file": "surfaces/wood_acg/normalMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Wood058_2K-JPG.zip",
+      "md5": "5bf0314d5d324f388cadff95acffc4bd"
+     },
+     "member": "Wood058_2K-JPG_NormalGL.jpg",
+     "md5": "821c0ccdcab88108f9456ec86340be6d",
+     "bytes": 6890413
+    },
+    "roughnessMap": {
+     "file": "surfaces/wood_acg/roughnessMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Wood058_2K-JPG.zip",
+      "md5": "5bf0314d5d324f388cadff95acffc4bd"
+     },
+     "member": "Wood058_2K-JPG_Roughness.jpg",
+     "md5": "d3336c818bac7eea028d497f253d81f3",
+     "bytes": 2366437
+    }
+   },
+   "tile_m": 1.0,
+   "avg_color": "#a0795b",
+   "source": "https://ambientcg.com/a/Wood058",
+   "licence": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "id": "oak",
+   "ambientcg": "Wood026",
+   "about": "warm medium-brown oak",
+   "maps": {
+    "map": {
+     "file": "surfaces/oak_acg/map.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Wood026_2K-JPG.zip",
+      "md5": "f5c83267f36401fa9436defeeadac635"
+     },
+     "member": "Wood026_2K-JPG_Color.jpg",
+     "md5": "8aa8cf240177cde6cc80631b4cd1d772",
+     "bytes": 4331557
+    },
+    "normalMap": {
+     "file": "surfaces/oak_acg/normalMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Wood026_2K-JPG.zip",
+      "md5": "f5c83267f36401fa9436defeeadac635"
+     },
+     "member": "Wood026_2K-JPG_NormalGL.jpg",
+     "md5": "7bc7c073a80fb8b3ec55c08142a72c94",
+     "bytes": 6493100
+    },
+    "roughnessMap": {
+     "file": "surfaces/oak_acg/roughnessMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Wood026_2K-JPG.zip",
+      "md5": "f5c83267f36401fa9436defeeadac635"
+     },
+     "member": "Wood026_2K-JPG_Roughness.jpg",
+     "md5": "81f0ea9349af054d0dd984052e676ff3",
+     "bytes": 2133247
+    }
+   },
+   "tile_m": 1.0,
+   "avg_color": "#683917",
+   "source": "https://ambientcg.com/a/Wood026",
+   "licence": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "id": "bark",
+   "ambientcg": "Bark014",
+   "about": "rough tree bark",
+   "maps": {
+    "map": {
+     "file": "surfaces/bark_acg/map.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Bark014_2K-JPG.zip",
+      "md5": "138701bcde7adc052b629f1f5732875b"
+     },
+     "member": "Bark014_2K-JPG_Color.jpg",
+     "md5": "237aa34b963042a0844a1161e0a10faf",
+     "bytes": 6447627
+    },
+    "normalMap": {
+     "file": "surfaces/bark_acg/normalMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Bark014_2K-JPG.zip",
+      "md5": "138701bcde7adc052b629f1f5732875b"
+     },
+     "member": "Bark014_2K-JPG_NormalGL.jpg",
+     "md5": "7f2dc67074c5aeece13b68023360e33a",
+     "bytes": 7211366
+    },
+    "roughnessMap": {
+     "file": "surfaces/bark_acg/roughnessMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Bark014_2K-JPG.zip",
+      "md5": "138701bcde7adc052b629f1f5732875b"
+     },
+     "member": "Bark014_2K-JPG_Roughness.jpg",
+     "md5": "24d1fd734ae2176db342b8338cc33d13",
+     "bytes": 3138819
+    }
+   },
+   "tile_m": 1.5,
+   "avg_color": "#7a6751",
+   "source": "https://ambientcg.com/a/Bark014",
    "licence": "CC0 1.0 (ambientCG)"
   }
  ],

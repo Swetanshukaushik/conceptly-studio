@@ -24,7 +24,8 @@
    "material": {
     "color": "${cover}",
     "roughness": 0.6,
-    "metalness": 0
+    "metalness": 0,
+    "surface": "leather"
    },
    "position": [
     0,

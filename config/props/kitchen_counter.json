@@ -55,7 +55,8 @@
    "material": {
     "color": "${granite}",
     "roughness": 0.25,
-    "metalness": 0.0
+    "metalness": 0.0,
+    "surface": "marble"
    }
   },
   {
@@ -73,7 +74,8 @@
    "material": {
     "color": "#1c1c1e",
     "roughness": 0.3,
-    "metalness": 0.6
+    "metalness": 0.6,
+    "surface": "brushed_steel"
    },
    "bevel": 0.02
   },
@@ -95,7 +97,8 @@
    "material": {
     "color": "#3a3a3c",
     "roughness": 0.4,
-    "metalness": 0.7
+    "metalness": 0.7,
+    "surface": "brushed_steel"
    }
   },
   {
@@ -130,7 +133,8 @@
    "material": {
     "color": "#2b2b2b",
     "roughness": 0.5,
-    "metalness": 0.7
+    "metalness": 0.7,
+    "surface": "brushed_steel"
    }
   },
   {
@@ -148,7 +152,8 @@
    "material": {
     "color": "#5a3b22",
     "roughness": 0.6,
-    "metalness": 0.0
+    "metalness": 0.0,
+    "surface": "wood"
    }
   },
   {
@@ -163,7 +168,8 @@
    "material": {
     "color": "#c9ccd1",
     "roughness": 0.25,
-    "metalness": 0.95
+    "metalness": 0.95,
+    "surface": "brushed_steel"
    }
   },
   {
@@ -178,7 +184,8 @@
    "material": {
     "color": "#b0b3b8",
     "roughness": 0.3,
-    "metalness": 0.9
+    "metalness": 0.9,
+    "surface": "brushed_steel"
    }
   },
   {
@@ -228,7 +235,8 @@
    "material": {
     "color": "#d5d8dc",
     "roughness": 0.2,
-    "metalness": 0.95
+    "metalness": 0.95,
+    "surface": "brushed_steel"
    }
   }
  ]

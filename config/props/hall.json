@@ -31,10 +31,7 @@
     "color": "${floor}",
     "roughness": 0.45,
     "metalness": 0,
-    "pattern": {
-     "kind": "checker",
-     "count": 14
-    }
+    "surface": "tiles"
    },
    "position": [
     0,
@@ -54,10 +51,7 @@
     "color": "${wall}",
     "roughness": 0.9,
     "metalness": 0,
-    "pattern": {
-     "kind": "bricks",
-     "count": 16
-    }
+    "surface": "stone_wall"
    },
    "position": [
     0,
@@ -76,7 +70,8 @@
    "material": {
     "color": "${wall}",
     "roughness": 0.9,
-    "metalness": 0
+    "metalness": 0,
+    "surface": "plaster"
    },
    "position": [
     "-${width}/2",
@@ -95,7 +90,8 @@
    "material": {
     "color": "${wall}",
     "roughness": 0.9,
-    "metalness": 0
+    "metalness": 0,
+    "surface": "plaster"
    },
    "position": [
     "${width}/2",
@@ -114,7 +110,8 @@
    "material": {
     "color": "${accent}",
     "roughness": 0.6,
-    "metalness": 0
+    "metalness": 0,
+    "surface": "wood"
    },
    "position": [
     0,
@@ -130,7 +127,8 @@
    "material": {
     "color": "${accent}",
     "roughness": 0.55,
-    "metalness": 0
+    "metalness": 0,
+    "surface": "wood"
    },
    "position": [
     "-${width}/2+0.5",
@@ -146,7 +144,8 @@
    "material": {
     "color": "${accent}",
     "roughness": 0.55,
-    "metalness": 0
+    "metalness": 0,
+    "surface": "wood"
    },
    "position": [
     "${width}/2-0.5",

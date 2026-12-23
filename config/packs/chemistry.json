@@ -7,7 +7,8 @@
     "chemistry"
   ],
   "layout_hint": "explainer_window",
-  "look_hint": "daylight_studio",
+  "look_hint": "lab_photoreal",
+  "look_note": "Real substances, glassware, burners and everyday materials: lab_photoreal; kitchen chemistry may use hall_real. Use daylight_studio only for atoms and bonds drawn as models.",
   "requires_sim": false,
   "kits": [
     "particle_lab",

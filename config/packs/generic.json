@@ -5,7 +5,8 @@
   "summary": "Fallback for topics no pack claims: a clear mechanism, process or comparison built from the shared kit.",
   "subjects": [],
   "layout_hint": "explainer_window",
-  "look_hint": "obsidian_lab",
+  "look_hint": "hall_real",
+  "look_note": "Everyday things and people: hall_real; outdoors: outdoor_daylight. Abstract ideas: obsidian_lab.",
   "requires_sim": false,
   "kits": [
     "graph",

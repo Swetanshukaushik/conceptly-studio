@@ -9,7 +9,8 @@
     "life sciences"
   ],
   "layout_hint": "full",
-  "look_hint": "daylight_studio",
+  "look_hint": "field_real",
+  "look_note": "Plants, animals, soil, weather and life outdoors: field_real or garden_real (real photographed surroundings). Organs, cells and microscope work: lab_photoreal. Use daylight_studio only for a pure diagram.",
   "requires_sim": false,
   "kits": [
     "helix",

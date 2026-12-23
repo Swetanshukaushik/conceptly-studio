@@ -34,7 +34,8 @@
     "color": "#c9ccd1",
     "roughness": 0.3,
     "metalness": 0.9,
-    "doubleSided": true
+    "doubleSided": true,
+    "surface": "brushed_steel"
    }
   },
   {
@@ -49,7 +50,8 @@
    "material": {
     "color": "#b0b3b8",
     "roughness": 0.3,
-    "metalness": 0.9
+    "metalness": 0.9,
+    "surface": "brushed_steel"
    }
   },
   {
@@ -86,7 +88,8 @@
    "material": {
     "color": "#9ea2a8",
     "roughness": 0.3,
-    "metalness": 0.9
+    "metalness": 0.9,
+    "surface": "brushed_steel"
    },
    "rotation": [
     0,

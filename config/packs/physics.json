@@ -7,7 +7,8 @@
     "physics"
   ],
   "layout_hint": "explainer_window",
-  "look_hint": "obsidian_lab",
+  "look_hint": "lab_photoreal",
+  "look_note": "Real objects, machines, experiments and everyday motion: lab_photoreal (or field_real / outdoor_daylight outdoors). Fields, waves and abstract forces with no real object: obsidian_lab.",
   "requires_sim": true,
   "kits": [
     "sim",

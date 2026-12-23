@@ -141,7 +141,8 @@
    "material": {
     "color": "#aeb8c6",
     "roughness": 0.28,
-    "metalness": 1
+    "metalness": 1,
+    "surface": "brushed_steel"
    },
    "position": [
     "${cxf}",
@@ -179,7 +180,8 @@
    "material": {
     "color": "#aeb8c6",
     "roughness": 0.28,
-    "metalness": 1
+    "metalness": 1,
+    "surface": "brushed_steel"
    },
    "position": [
     "${cxf}+${rf}",
