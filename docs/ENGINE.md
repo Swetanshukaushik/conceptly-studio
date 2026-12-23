@@ -35,7 +35,7 @@ three.js 0.186 in headless Chrome, driven by `studio3d/render.mjs` (stills or a 
 
 ## 4. Assets (`config/assets/library.json`, files in `studio3d/library/`)
 
-CC0 or public domain only (BodyParts3D, CC BY 4.0, is the recorded exception). The library folder is not committed: `venv/bin/python scripts/fetch_assets.py` downloads and verifies everything, `--check` only reports. Contents: HDRI environments (Poly Haven), models (Poly Haven, Kenney, Quaternius), molecules, planet maps (NASA), 23 photographed surfaces (Poly Haven and ambientCG, 2K) and the Albie avatar.
+CC0 or public domain only (BodyParts3D, CC BY 4.0, is the recorded exception). The library folder is not committed: `venv/bin/python scripts/fetch_assets.py` downloads and verifies everything, `--check` only reports. Contents: HDRI environments (Poly Haven), models (Poly Haven photoscans, Kenney, Quaternius; 282 in all), molecules, planet maps (NASA), 23 photographed surfaces (Poly Haven and ambientCG, 2K), room set kits (`config/props/*_room.json`) and the Albie avatar.
 
 ## 5. Checking quality
 
@@ -47,24 +47,24 @@ CC0 or public domain only (BodyParts3D, CC BY 4.0, is the recorded exception). T
 | `scripts/review_published.py` | reviews live reels; `docs/published_review.md` |
 | `venv/bin/python -m pytest -q tests` | about 430 tests, 7 minutes (run on `tests/`, not the repo root, which also holds Blender's bundled files) |
 
-Realism scorecard history: 2.88 (baseline) to 3.12 (wear, rim light) to 3.75 (real surfaces), out of 10.
+Realism scorecard history: see section 6.
 
 ## 6. Realism roadmap
 
-Agreed order, with status:
+Agreed order, with status (2026-12-23):
 1. Realism scorecard: done.
 2. Real photographed surfaces: done (23 sets, material words, tinting, flat-model parts).
 3. Surface imperfections: done (wear shader).
-4. Designer uses all of it: done in the prompt and packs (material words, photographed looks); measure with the next `eval_visual` run.
-5. Photoscanned models (Poly Haven): about 100 everyday objects to replace low-poly ones. Next.
-6. Objects settle and rest on surfaces (no floating; contact shadows).
-7. Set kits: lab bench, classroom, kitchen, garden bed, pond edge, workshop, so objects sit in a room.
-8. More photographed environments, with matching ground.
-9. Lighting: soft area lights, real exposure, AgX tone mapping, less bloom on real-size scenes (the blown-out furniture).
-10. Camera: motion blur, handheld drift, lens lengths.
-11. Liquids, steam, smoke, fire.
-12. Animals: more realistic models, fur, gaits.
-13. Plants, trees and nature scatter.
+4. Designer uses all of it: done in the prompt and packs (material words, photographed looks, photoscans preferred, room sets); first measured run `realism_v1` of `eval_visual`.
+5. Photoscanned models: done, 118 Poly Haven models added (classroom, kitchen, food, tools, electronics, sport, plants, safety); big tree scans left out (up to 958 MB each).
+6. Objects settle onto what is under them: done (`settle`, rays from each still object; real things in photographed looks drop up to 0.6 m).
+7. Room set kits: done (`lab_room`, `kitchen_room`, `classroom_room`, `workshop_room`; lab_photoreal and hall_real use one by default; scene field `set`).
+8. Lighting: photographed looks bloom only real light sources (threshold 1.5); grass ignores photo glints; tone mapping per look (ACES default; AgX scored the same, so it stays opt-in).
+9. Flames and smoke: done (`flame` candle / burner / fire with flickering light, `smoke` atmosphere; vessel heating uses them).
+10. Water: ponds in photographed looks are stone-edged ovals.
+11. Next: more photographed environments with matching ground; camera (handheld drift, lens lengths); animals (low-poly and cartoon frog are the reviewer's top giveaways); plants and nature scatter; a tripod and gauze for heated vessels.
+
+Realism scorecard: 2.88 baseline, 3.12 wear, 3.75 surfaces, 4.00 rooms. The reviewer varies by about 1 point per scene between runs, so judge changes by the images as well as the numbers.
 
 All reels are regenerated once the engine work is complete; until then, check changes with a few targeted stills, not re-renders.
 
