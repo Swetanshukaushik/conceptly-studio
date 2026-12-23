@@ -895,3 +895,19 @@ def test_objects_hiding_behind_others_are_spread_apart_and_tags_must_point_at_th
     probs = lint(True, [{"kind": "tag", "text": "Air", "target": "flask", "offset": [3, 0, 0], "at": 0}])
     assert not any("overlap each other" in p for p in probs)   # spread apart before framing
     assert any("points at empty space" in p for p in probs)
+
+
+def test_material_words_map_to_registered_cc0_surfaces():
+    lib = load_json(os.path.join("assets", "library.json"))
+    surfaces = {s["id"]: s for s in lib["surfaces"]}
+    words = load_json("render.json")["surfaceWords"]
+    assert {"wood", "steel", "cardboard", "marble", "sand", "plastic", "cloth"} <= set(words)
+    for w, sid in words.items():
+        assert sid in surfaces, f"{w} -> {sid} is not in the asset library"
+        assert surfaces[sid]["licence"].startswith("CC0"), sid
+        assert {"map", "normalMap", "roughnessMap"} <= set(surfaces[sid]["maps"]), sid
+    assert surfaces["brushed_steel"].get("metal") and surfaces["plastic"].get("detail")
+    for look in ("maths_navy", "deep_space"):   # diagram looks stay clean
+        assert load_json(os.path.join("looks", f"{look}.json"))["autoSurfaces"] is False
+    js = open(os.path.join(STUDIO_DIR, "web", "engine.js"), encoding="utf-8").read()
+    assert "surfaceFor(" in js and "boxUV" in js

@@ -1,6 +1,7 @@
 {
   "name": "maths_navy",
   "description": "Clean maths board: flat deep-navy background, no floor, light-blue curves, amber points, restrained glow. For maths and any graph-led explanation; vector-clean rather than cinematic.",
+  "autoSurfaces": false,
   "palette": {
     "ink": "#f2f6fb",
     "muted": "#7f93ab",

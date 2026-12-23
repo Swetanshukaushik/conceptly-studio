@@ -7082,6 +7082,710 @@
    "tile_m": 2.0,
    "source": "https://polyhaven.com/a/excavated_soil_wall",
    "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "plywood",
+   "ambientcg": "Wood099",
+   "about": "plywood with a strong figured grain",
+   "maps": {
+    "map": {
+     "file": "surfaces/plywood/map.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Wood099_2K-JPG.zip",
+      "md5": "ab2c891eb20499f9659559ec3fd7ec61"
+     },
+     "member": "Wood099_2K-JPG_Color.jpg",
+     "md5": "3e6b0ded7f42697fd67ed1c27a6f7b9e",
+     "bytes": 1644712
+    },
+    "normalMap": {
+     "file": "surfaces/plywood/normalMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Wood099_2K-JPG.zip",
+      "md5": "ab2c891eb20499f9659559ec3fd7ec61"
+     },
+     "member": "Wood099_2K-JPG_NormalGL.jpg",
+     "md5": "6e5c81bb3e2e502ca88f2c3c3ff2b1ff",
+     "bytes": 1229633
+    },
+    "roughnessMap": {
+     "file": "surfaces/plywood/roughnessMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Wood099_2K-JPG.zip",
+      "md5": "ab2c891eb20499f9659559ec3fd7ec61"
+     },
+     "member": "Wood099_2K-JPG_Roughness.jpg",
+     "md5": "67dcdd98edfc2dd234d6627f97932857",
+     "bytes": 935399
+    }
+   },
+   "tile_m": 1.0,
+   "source": "https://ambientcg.com/a/Wood099",
+   "licence": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "id": "wood_floor",
+   "ambientcg": "WoodFloor051",
+   "about": "varnished wooden floorboards",
+   "maps": {
+    "map": {
+     "file": "surfaces/wood_floor/map.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=WoodFloor051_2K-JPG.zip",
+      "md5": "95293cc5b6143d48f75dcf0fed2f2796"
+     },
+     "member": "WoodFloor051_2K-JPG_Color.jpg",
+     "md5": "578e9e74349080bbb1fb254c6277ec29",
+     "bytes": 4243864
+    },
+    "normalMap": {
+     "file": "surfaces/wood_floor/normalMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=WoodFloor051_2K-JPG.zip",
+      "md5": "95293cc5b6143d48f75dcf0fed2f2796"
+     },
+     "member": "WoodFloor051_2K-JPG_NormalGL.jpg",
+     "md5": "c9a2e254ba90da76ea722c2b60843014",
+     "bytes": 3465326
+    },
+    "roughnessMap": {
+     "file": "surfaces/wood_floor/roughnessMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=WoodFloor051_2K-JPG.zip",
+      "md5": "95293cc5b6143d48f75dcf0fed2f2796"
+     },
+     "member": "WoodFloor051_2K-JPG_Roughness.jpg",
+     "md5": "be66075cae6d103592fe8e119cd21f9d",
+     "bytes": 1667762
+    }
+   },
+   "tile_m": 2.0,
+   "source": "https://ambientcg.com/a/WoodFloor051",
+   "licence": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "id": "brushed_steel",
+   "ambientcg": "Metal009",
+   "about": "brushed steel / aluminium",
+   "maps": {
+    "map": {
+     "file": "surfaces/brushed_steel/map.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Metal009_2K-JPG.zip",
+      "md5": "051997b58c785169d5ce122ef3c38bc2"
+     },
+     "member": "Metal009_2K-JPG_Color.jpg",
+     "md5": "96ec17d09b2c8e7fd67620762df4b6f6",
+     "bytes": 2439272
+    },
+    "normalMap": {
+     "file": "surfaces/brushed_steel/normalMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Metal009_2K-JPG.zip",
+      "md5": "051997b58c785169d5ce122ef3c38bc2"
+     },
+     "member": "Metal009_2K-JPG_NormalGL.jpg",
+     "md5": "4502824a5f7495b51c8887bfa1532085",
+     "bytes": 4120356
+    },
+    "roughnessMap": {
+     "file": "surfaces/brushed_steel/roughnessMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Metal009_2K-JPG.zip",
+      "md5": "051997b58c785169d5ce122ef3c38bc2"
+     },
+     "member": "Metal009_2K-JPG_Roughness.jpg",
+     "md5": "0074662eae916b4741c182c93250ed36",
+     "bytes": 1891607
+    },
+    "metalnessMap": {
+     "file": "surfaces/brushed_steel/metalnessMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Metal009_2K-JPG.zip",
+      "md5": "051997b58c785169d5ce122ef3c38bc2"
+     },
+     "member": "Metal009_2K-JPG_Metalness.jpg",
+     "md5": "b0f8e9a770bed625da2283cc3bf14634",
+     "bytes": 16545
+    }
+   },
+   "tile_m": 0.6,
+   "metal": true,
+   "source": "https://ambientcg.com/a/Metal009",
+   "licence": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "id": "rusty_metal",
+   "ambientcg": "Metal064",
+   "about": "rusted, worn metal",
+   "maps": {
+    "map": {
+     "file": "surfaces/rusty_metal/map.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Metal064_2K-JPG.zip",
+      "md5": "3794b4d94a43ab116040be66393a10ce"
+     },
+     "member": "Metal064_2K-JPG_Color.jpg",
+     "md5": "c834e0c3a1406b719d4b7f9263fbab80",
+     "bytes": 5528832
+    },
+    "normalMap": {
+     "file": "surfaces/rusty_metal/normalMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Metal064_2K-JPG.zip",
+      "md5": "3794b4d94a43ab116040be66393a10ce"
+     },
+     "member": "Metal064_2K-JPG_NormalGL.jpg",
+     "md5": "92360fba7f06c826933229858017347f",
+     "bytes": 3552538
+    },
+    "roughnessMap": {
+     "file": "surfaces/rusty_metal/roughnessMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Metal064_2K-JPG.zip",
+      "md5": "3794b4d94a43ab116040be66393a10ce"
+     },
+     "member": "Metal064_2K-JPG_Roughness.jpg",
+     "md5": "b731c4506ce266ce63dc294563cfc82a",
+     "bytes": 3384788
+    },
+    "metalnessMap": {
+     "file": "surfaces/rusty_metal/metalnessMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Metal064_2K-JPG.zip",
+      "md5": "3794b4d94a43ab116040be66393a10ce"
+     },
+     "member": "Metal064_2K-JPG_Metalness.jpg",
+     "md5": "4df5ae02ddf29ba6bd3d0261ecd7bcbd",
+     "bytes": 2971029
+    }
+   },
+   "tile_m": 1.0,
+   "metal": true,
+   "source": "https://ambientcg.com/a/Metal064",
+   "licence": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "id": "plastic",
+   "ambientcg": "Plastic013A",
+   "about": "smooth moulded plastic (relief and shine only; keeps the object colour)",
+   "maps": {
+    "map": {
+     "file": "surfaces/plastic/map.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Plastic013A_2K-JPG.zip",
+      "md5": "7a32ea028be4cb65e4d0651f5391981d"
+     },
+     "member": "Plastic013A_2K-JPG_Color.jpg",
+     "md5": "07743bdd3113938e86ae11e38f505583",
+     "bytes": 2020433
+    },
+    "normalMap": {
+     "file": "surfaces/plastic/normalMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Plastic013A_2K-JPG.zip",
+      "md5": "7a32ea028be4cb65e4d0651f5391981d"
+     },
+     "member": "Plastic013A_2K-JPG_NormalGL.jpg",
+     "md5": "e20139c4db86f80dd697345dc351e646",
+     "bytes": 8390187
+    },
+    "roughnessMap": {
+     "file": "surfaces/plastic/roughnessMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Plastic013A_2K-JPG.zip",
+      "md5": "7a32ea028be4cb65e4d0651f5391981d"
+     },
+     "member": "Plastic013A_2K-JPG_Roughness.jpg",
+     "md5": "8a81eaad3a844202f901854aae831f50",
+     "bytes": 2841399
+    }
+   },
+   "tile_m": 0.5,
+   "detail": true,
+   "source": "https://ambientcg.com/a/Plastic013A",
+   "licence": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "id": "fabric",
+   "ambientcg": "Fabric087",
+   "about": "woven cloth (weave only; keeps the object colour)",
+   "maps": {
+    "map": {
+     "file": "surfaces/fabric/map.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Fabric087_2K-JPG.zip",
+      "md5": "e6274ef00365fa04e9f44d99d66e8f40"
+     },
+     "member": "Fabric087_2K-JPG_Color.jpg",
+     "md5": "8a55b1482713181175eeae92c9562078",
+     "bytes": 5456004
+    },
+    "normalMap": {
+     "file": "surfaces/fabric/normalMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Fabric087_2K-JPG.zip",
+      "md5": "e6274ef00365fa04e9f44d99d66e8f40"
+     },
+     "member": "Fabric087_2K-JPG_NormalGL.jpg",
+     "md5": "eec340982ed503df2b2f3d5664d38150",
+     "bytes": 8492789
+    },
+    "roughnessMap": {
+     "file": "surfaces/fabric/roughnessMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Fabric087_2K-JPG.zip",
+      "md5": "e6274ef00365fa04e9f44d99d66e8f40"
+     },
+     "member": "Fabric087_2K-JPG_Roughness.jpg",
+     "md5": "f05005d3837b6b043d002cbab0442497",
+     "bytes": 2804710
+    }
+   },
+   "tile_m": 0.3,
+   "detail": true,
+   "source": "https://ambientcg.com/a/Fabric087",
+   "licence": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "id": "cardboard",
+   "ambientcg": "Paper005",
+   "about": "plain brown cardboard",
+   "maps": {
+    "map": {
+     "file": "surfaces/cardboard/map.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Paper005_2K-JPG.zip",
+      "md5": "2d96e4c108dda086d1d6d6191ed6dc08"
+     },
+     "member": "Paper005_2K-JPG_Color.jpg",
+     "md5": "a6760cccd1b81545b085be1ab13c6ffc",
+     "bytes": 4430074
+    },
+    "normalMap": {
+     "file": "surfaces/cardboard/normalMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Paper005_2K-JPG.zip",
+      "md5": "2d96e4c108dda086d1d6d6191ed6dc08"
+     },
+     "member": "Paper005_2K-JPG_NormalGL.jpg",
+     "md5": "dbcb06bf3333acb210cb4d715be1fd06",
+     "bytes": 4732854
+    },
+    "roughnessMap": {
+     "file": "surfaces/cardboard/roughnessMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Paper005_2K-JPG.zip",
+      "md5": "2d96e4c108dda086d1d6d6191ed6dc08"
+     },
+     "member": "Paper005_2K-JPG_Roughness.jpg",
+     "md5": "1902e0da1488812dbf4d058af2620d74",
+     "bytes": 1181271
+    }
+   },
+   "tile_m": 0.5,
+   "source": "https://ambientcg.com/a/Paper005",
+   "licence": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "id": "paper",
+   "ambientcg": "Paper006",
+   "about": "brown kraft paper",
+   "maps": {
+    "map": {
+     "file": "surfaces/paper/map.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Paper006_2K-JPG.zip",
+      "md5": "d173226193c99b2279aa61950e20a3d0"
+     },
+     "member": "Paper006_2K-JPG_Color.jpg",
+     "md5": "19813c29b2d9d8e6b4730326f3fdf11c",
+     "bytes": 5314220
+    },
+    "normalMap": {
+     "file": "surfaces/paper/normalMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Paper006_2K-JPG.zip",
+      "md5": "d173226193c99b2279aa61950e20a3d0"
+     },
+     "member": "Paper006_2K-JPG_NormalGL.jpg",
+     "md5": "c6b6a5e5321ee00714de4bc61b9ab034",
+     "bytes": 2895842
+    },
+    "roughnessMap": {
+     "file": "surfaces/paper/roughnessMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Paper006_2K-JPG.zip",
+      "md5": "d173226193c99b2279aa61950e20a3d0"
+     },
+     "member": "Paper006_2K-JPG_Roughness.jpg",
+     "md5": "157ab937ed55e145010909f20e77aa6c",
+     "bytes": 2632298
+    }
+   },
+   "tile_m": 0.4,
+   "source": "https://ambientcg.com/a/Paper006",
+   "licence": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "id": "leather",
+   "ambientcg": "Leather037",
+   "about": "brown leather",
+   "maps": {
+    "map": {
+     "file": "surfaces/leather/map.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Leather037_2K-JPG.zip",
+      "md5": "af386a25de1ba5723a4fdef2565fd674"
+     },
+     "member": "Leather037_2K-JPG_Color.jpg",
+     "md5": "374f91c351c0b8fbf946f8ee1a11d9c8",
+     "bytes": 2484829
+    },
+    "normalMap": {
+     "file": "surfaces/leather/normalMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Leather037_2K-JPG.zip",
+      "md5": "af386a25de1ba5723a4fdef2565fd674"
+     },
+     "member": "Leather037_2K-JPG_NormalGL.jpg",
+     "md5": "4f900e831dd1ff55e142dc863956ab34",
+     "bytes": 6084857
+    },
+    "roughnessMap": {
+     "file": "surfaces/leather/roughnessMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Leather037_2K-JPG.zip",
+      "md5": "af386a25de1ba5723a4fdef2565fd674"
+     },
+     "member": "Leather037_2K-JPG_Roughness.jpg",
+     "md5": "e96546c4560e9e921657b583b9a0cb3e",
+     "bytes": 2338722
+    }
+   },
+   "tile_m": 0.4,
+   "source": "https://ambientcg.com/a/Leather037",
+   "licence": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "id": "marble",
+   "ambientcg": "Marble012",
+   "about": "grey-veined marble",
+   "maps": {
+    "map": {
+     "file": "surfaces/marble/map.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Marble012_2K-JPG.zip",
+      "md5": "c6afe17c25cf93336d1bafc38df3a055"
+     },
+     "member": "Marble012_2K-JPG_Color.jpg",
+     "md5": "66795d56c947fc47f7a9f47a1f701b70",
+     "bytes": 5139092
+    },
+    "normalMap": {
+     "file": "surfaces/marble/normalMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Marble012_2K-JPG.zip",
+      "md5": "c6afe17c25cf93336d1bafc38df3a055"
+     },
+     "member": "Marble012_2K-JPG_NormalGL.jpg",
+     "md5": "748068aac9223eb25f390288b6cde18d",
+     "bytes": 1418258
+    },
+    "roughnessMap": {
+     "file": "surfaces/marble/roughnessMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Marble012_2K-JPG.zip",
+      "md5": "c6afe17c25cf93336d1bafc38df3a055"
+     },
+     "member": "Marble012_2K-JPG_Roughness.jpg",
+     "md5": "9c7b1e33c43a9088cc65d213e1d95e30",
+     "bytes": 2166701
+    }
+   },
+   "tile_m": 1.0,
+   "source": "https://ambientcg.com/a/Marble012",
+   "licence": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "id": "concrete_rough",
+   "ambientcg": "Concrete049",
+   "about": "rough exposed-aggregate concrete",
+   "maps": {
+    "map": {
+     "file": "surfaces/concrete_rough/map.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Concrete049_2K-JPG.zip",
+      "md5": "a4d70e509da3fd19a144e7f07ffc4167"
+     },
+     "member": "Concrete049_2K-JPG_Color.jpg",
+     "md5": "7eec4a6c3e27e7730fd4216dde5103f7",
+     "bytes": 7546038
+    },
+    "normalMap": {
+     "file": "surfaces/concrete_rough/normalMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Concrete049_2K-JPG.zip",
+      "md5": "a4d70e509da3fd19a144e7f07ffc4167"
+     },
+     "member": "Concrete049_2K-JPG_NormalGL.jpg",
+     "md5": "5b1ae1c8601901920fbf925fad5672a3",
+     "bytes": 9070950
+    },
+    "roughnessMap": {
+     "file": "surfaces/concrete_rough/roughnessMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Concrete049_2K-JPG.zip",
+      "md5": "a4d70e509da3fd19a144e7f07ffc4167"
+     },
+     "member": "Concrete049_2K-JPG_Roughness.jpg",
+     "md5": "b3ad450b36e02059f51e3c59e88f97b6",
+     "bytes": 2956237
+    }
+   },
+   "tile_m": 1.5,
+   "source": "https://ambientcg.com/a/Concrete049",
+   "licence": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "id": "stone_wall",
+   "ambientcg": "Bricks113A",
+   "about": "stone block wall",
+   "maps": {
+    "map": {
+     "file": "surfaces/stone_wall/map.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Bricks113A_2K-JPG.zip",
+      "md5": "6568b6ca4bc4b0d16783fd70ae8d8038"
+     },
+     "member": "Bricks113A_2K-JPG_Color.jpg",
+     "md5": "2eaffd71af1ed2f4fda3f3e7bc46e1a6",
+     "bytes": 4417304
+    },
+    "normalMap": {
+     "file": "surfaces/stone_wall/normalMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Bricks113A_2K-JPG.zip",
+      "md5": "6568b6ca4bc4b0d16783fd70ae8d8038"
+     },
+     "member": "Bricks113A_2K-JPG_NormalGL.jpg",
+     "md5": "6f931e61e8f716668274b6ed1991b425",
+     "bytes": 6653507
+    },
+    "roughnessMap": {
+     "file": "surfaces/stone_wall/roughnessMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Bricks113A_2K-JPG.zip",
+      "md5": "6568b6ca4bc4b0d16783fd70ae8d8038"
+     },
+     "member": "Bricks113A_2K-JPG_Roughness.jpg",
+     "md5": "1964c3e43e619330b4b880ab74fce758",
+     "bytes": 2820948
+    }
+   },
+   "tile_m": 2.0,
+   "source": "https://ambientcg.com/a/Bricks113A",
+   "licence": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "id": "plaster",
+   "ambientcg": "PaintedPlaster017",
+   "about": "painted plaster wall",
+   "maps": {
+    "map": {
+     "file": "surfaces/plaster/map.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=PaintedPlaster017_2K-JPG.zip",
+      "md5": "532b60b7085f1566d3e4c26eaa952ea1"
+     },
+     "member": "PaintedPlaster017_2K-JPG_Color.jpg",
+     "md5": "8938c07be4f25b49c94a592d9f088f1f",
+     "bytes": 1685200
+    },
+    "normalMap": {
+     "file": "surfaces/plaster/normalMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=PaintedPlaster017_2K-JPG.zip",
+      "md5": "532b60b7085f1566d3e4c26eaa952ea1"
+     },
+     "member": "PaintedPlaster017_2K-JPG_NormalGL.jpg",
+     "md5": "15da8640b23c68365228cd278a4e57fb",
+     "bytes": 4636444
+    },
+    "roughnessMap": {
+     "file": "surfaces/plaster/roughnessMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=PaintedPlaster017_2K-JPG.zip",
+      "md5": "532b60b7085f1566d3e4c26eaa952ea1"
+     },
+     "member": "PaintedPlaster017_2K-JPG_Roughness.jpg",
+     "md5": "6061aa3c6fea5e6b48e53bc09f9c54f1",
+     "bytes": 972599
+    }
+   },
+   "tile_m": 2.0,
+   "source": "https://ambientcg.com/a/PaintedPlaster017",
+   "licence": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "id": "travertine_tiles",
+   "ambientcg": "Tiles141",
+   "about": "travertine floor / kitchen tiles",
+   "maps": {
+    "map": {
+     "file": "surfaces/travertine_tiles/map.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Tiles141_2K-JPG.zip",
+      "md5": "a0b22fc922c71bd157e448d7dbf02a24"
+     },
+     "member": "Tiles141_2K-JPG_Color.jpg",
+     "md5": "23b232b7efae88eaffb25cf837317de5",
+     "bytes": 4702545
+    },
+    "normalMap": {
+     "file": "surfaces/travertine_tiles/normalMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Tiles141_2K-JPG.zip",
+      "md5": "a0b22fc922c71bd157e448d7dbf02a24"
+     },
+     "member": "Tiles141_2K-JPG_NormalGL.jpg",
+     "md5": "650be86e337a49de849d8c23816218b1",
+     "bytes": 3616167
+    },
+    "roughnessMap": {
+     "file": "surfaces/travertine_tiles/roughnessMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Tiles141_2K-JPG.zip",
+      "md5": "a0b22fc922c71bd157e448d7dbf02a24"
+     },
+     "member": "Tiles141_2K-JPG_Roughness.jpg",
+     "md5": "60841af0fe186568e1c89404004619f7",
+     "bytes": 2415771
+    }
+   },
+   "tile_m": 1.2,
+   "source": "https://ambientcg.com/a/Tiles141",
+   "licence": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "id": "tiles",
+   "ambientcg": "Tiles010",
+   "about": "large grey ceramic tiles",
+   "maps": {
+    "map": {
+     "file": "surfaces/tiles/map.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Tiles010_2K-JPG.zip",
+      "md5": "f475dedf0f6707ecd0b260577f36c177"
+     },
+     "member": "Tiles010_2K-JPG_Color.jpg",
+     "md5": "50f7c94b47f8c912bf621672bff35bad",
+     "bytes": 999491
+    },
+    "normalMap": {
+     "file": "surfaces/tiles/normalMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Tiles010_2K-JPG.zip",
+      "md5": "f475dedf0f6707ecd0b260577f36c177"
+     },
+     "member": "Tiles010_2K-JPG_NormalGL.jpg",
+     "md5": "c054854df6150295a3fd31a58721b703",
+     "bytes": 3591462
+    },
+    "roughnessMap": {
+     "file": "surfaces/tiles/roughnessMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Tiles010_2K-JPG.zip",
+      "md5": "f475dedf0f6707ecd0b260577f36c177"
+     },
+     "member": "Tiles010_2K-JPG_Roughness.jpg",
+     "md5": "430325c4d0a9e7a3177c836a396f474c",
+     "bytes": 1503977
+    }
+   },
+   "tile_m": 1.2,
+   "source": "https://ambientcg.com/a/Tiles010",
+   "licence": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "id": "gravel",
+   "ambientcg": "Ground111",
+   "about": "reddish gravel ground",
+   "maps": {
+    "map": {
+     "file": "surfaces/gravel/map.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Ground111_2K-JPG.zip",
+      "md5": "331a58dfeabcc1de3a09247f2046bac1"
+     },
+     "member": "Ground111_2K-JPG_Color.jpg",
+     "md5": "f16e0ecbe30cc593f728f843e6917897",
+     "bytes": 7561605
+    },
+    "normalMap": {
+     "file": "surfaces/gravel/normalMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Ground111_2K-JPG.zip",
+      "md5": "331a58dfeabcc1de3a09247f2046bac1"
+     },
+     "member": "Ground111_2K-JPG_NormalGL.jpg",
+     "md5": "3fd60808e5a8638d5bd815d5d491f701",
+     "bytes": 8593665
+    },
+    "roughnessMap": {
+     "file": "surfaces/gravel/roughnessMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Ground111_2K-JPG.zip",
+      "md5": "331a58dfeabcc1de3a09247f2046bac1"
+     },
+     "member": "Ground111_2K-JPG_Roughness.jpg",
+     "md5": "2d8ffa1a1164e2434c7740d6a8ef2453",
+     "bytes": 3194070
+    }
+   },
+   "tile_m": 1.5,
+   "source": "https://ambientcg.com/a/Ground111",
+   "licence": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "id": "sand",
+   "ambientcg": "Ground054",
+   "about": "fine sand",
+   "maps": {
+    "map": {
+     "file": "surfaces/sand/map.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Ground054_2K-JPG.zip",
+      "md5": "dc17a5ecde88c847721b2cdaf6c8007c"
+     },
+     "member": "Ground054_2K-JPG_Color.jpg",
+     "md5": "1f6a3967a5d4980ab554faec7ab5b4c1",
+     "bytes": 6859366
+    },
+    "normalMap": {
+     "file": "surfaces/sand/normalMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Ground054_2K-JPG.zip",
+      "md5": "dc17a5ecde88c847721b2cdaf6c8007c"
+     },
+     "member": "Ground054_2K-JPG_NormalGL.jpg",
+     "md5": "78c8ec4e7a65fcb256b8a414a6cc924f",
+     "bytes": 9053937
+    },
+    "roughnessMap": {
+     "file": "surfaces/sand/roughnessMap.jpg",
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Ground054_2K-JPG.zip",
+      "md5": "dc17a5ecde88c847721b2cdaf6c8007c"
+     },
+     "member": "Ground054_2K-JPG_Roughness.jpg",
+     "md5": "9daeecac4742c466e7f257253dab93ad",
+     "bytes": 2896658
+    }
+   },
+   "tile_m": 1.5,
+   "source": "https://ambientcg.com/a/Ground054",
+   "licence": "CC0 1.0 (ambientCG)"
   }
  ],
  "_policy": {

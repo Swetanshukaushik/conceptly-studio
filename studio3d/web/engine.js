@@ -527,6 +527,8 @@ export class Engine {
     let spec = typeof m === 'string' ? { preset: m } : { ...(m || {}) };
     if (!spec.preset && !spec.color && !spec.texture) spec.preset = Object.keys(look.materials).includes('plastic') ? 'plastic' : Object.keys(look.materials)[0];   // a textured surface keeps its own look
     let base = {};
+    const said = typeof m === 'string' ? m : (m && (m.surface || m.preset)) || '';   // the words the designer actually wrote (not the default preset)
+    const auto = !spec.texture && said ? this.surfaceFor(said, look) : null;
     if (spec.preset) {
       if (look.materials[spec.preset]) base = look.materials[spec.preset];
       else {   // a preset the model invented ("dark_steel"): use the closest real one instead of failing the reel
@@ -534,7 +536,12 @@ export class Engine {
         base = look.materials[alias]; this.warn(`Unknown material preset "${spec.preset}", using "${alias}"`);
       }
     }
-    const p = { ...base, ...spec }; delete p.preset;
+    const p = { ...base, ...spec }; delete p.preset; delete p.surface;
+    if (auto) {   // "wooden table", "steel rod", "cardboard box": the real photographed surface; a colour the designer chose stays, with only the relief and shine
+      const S = this.assets.surfaces[auto];
+      Object.assign(p, { texture: auto, _auto: true, _detail: !!(S.detail || (m && typeof m === 'object' && m.color)) });
+      if (S.metal && !p._detail) { p.metalness = 1; delete p.clearcoat; }
+    }
     const dyn = {};
     for (const k of ['opacity', 'emissiveIntensity']) if (typeof p[k] === 'string') { dyn[k] = numeric(p[k], this.warn); p[k] = 1; }
     const params = { color: this.color(p.color ?? '#ffffff', look), metalness: p.metalness ?? 0, roughness: p.roughness ?? 0.5 };
@@ -549,7 +556,7 @@ export class Engine {
     const mat = new THREE.MeshPhysicalMaterial(params);
     if (p.texture) this.applySurface(mat, p, scope);    if (p.transmission) { mat.attenuationColor = this.color(p.attenuationColor ?? p.color ?? '#ffffff', look); mat.attenuationDistance = p.attenuationDistance ?? 2; }
     {   // real things are never perfectly clean: uneven colour, smudged shine and fine bumps, by kind of material
-      const kind = this.resolveMaterialName(typeof m === 'string' ? m : (m && m.preset) || (p.texture ? 'textured' : 'matte'), look) || 'matte';
+      const kind = p.texture && !p._detail ? 'textured' : this.resolveMaterialName(typeof m === 'string' ? m : (m && m.preset) || (p.texture ? 'textured' : 'matte'), look) || 'matte';
       const W = { metal: [0.05, 0.28, 0.12], brushed_metal: [0.04, 0.2, 0.1], copper: [0.08, 0.25, 0.12], gold: [0.05, 0.2, 0.1], plastic: [0.04, 0.14, 0.05], rubber: [0.06, 0.1, 0.25],
         ceramic: [0.03, 0.1, 0.03], organic: [0.12, 0.15, 0.3], matte: [0.1, 0.15, 0.22], textured: [0, 0.12, 0.08] }[kind] || [0.08, 0.14, 0.15];
       if (!p.clean && !p.transmission && !p.wireframe && (params.opacity ?? 1) >= 0.6 && !(p.emissive && (params.emissiveIntensity ?? 1) > 0.5) && kind !== 'glow' && kind !== 'atom')
@@ -584,7 +591,7 @@ export class Engine {
   // A real 3D model from the asset library: loaded once per asset, cloned per use (skeleton-safe), normalised so its base
   // sits on y = 0 at the origin and its size matches `height` (y extent) or `size` (largest extent), and its animation
   // clip, if it has one, is set from the scene time on every frame (deterministic, so blur and re-renders agree).
-  makeModel(o, scope, castShadow, receiveShadow, index = {}) {
+  makeModel(o, scope, castShadow, receiveShadow, index = {}, look = this.current?.look) {
     const node = new THREE.Group(), meta = (this.assets.models || {})[o.asset];
     if (!meta) {
       this.warn(`Unknown model asset "${o.asset}". Known: ${Object.keys(this.assets.models || {}).slice(0, 40).join(', ')}`);
@@ -606,6 +613,29 @@ export class Engine {
       const k = o.height ? o.height / (size.y || 1) : o.size ? o.size / biggest : trueK ?? 1 / biggest;
       inner.position.set(-ctr.x, -box.min.y, -ctr.z); wrap.scale.setScalar(k); node.add(wrap);
       node.userData.model = { asset: o.asset, meta, size: size.clone().multiplyScalar(k), own: o.real_height_m, free: !!(o.stylised || o.notToScale) };   // for the accuracy checks
+      if (!meta.see_through && o.surfaces !== false) {   // flat-coloured models whose parts are named for a material ("wood", "woodDark", "metal") get that real photographed surface
+        inner.traverse((m) => {
+          if (!m.isMesh || !m.geometry) return;
+          const mats = [].concat(m.material); let any = false;
+          const out = mats.map((mt) => {
+            if (!mt || !mt.isMeshStandardMaterial || mt.map || mt.transparent) return mt;
+            const words = String(mt.name || '').replace(/([a-z])([A-Z])/g, '$1 $2'), sid = this.surfaceFor(words, look);
+            if (!sid || this.assets.surfaces[sid].detail) return mt;
+            const nm = this.makeMaterial({ preset: this.assets.surfaces[sid].metal ? 'metal' : 'matte', surface: sid }, look, scope);
+            if (/dark/i.test(words)) nm.color.multiplyScalar(0.62); else if (/light|pale/i.test(words)) nm.color.multiplyScalar(1);
+            const T = nm.userData.surfTile; if (T) { const tm = this.assets.surfaces[sid].tile_m || 1; for (const t of T.texs) t.repeat.set(1 / tm, 1 / tm); delete nm.userData.surfTile; }
+            any = true; return nm;
+          });
+          if (!any || out.some((mt, i) => mt === mats[i] && mt && mt.map)) return;   // a part still painted from the model's own texture keeps the model's UVs
+          if (!m.geometry.userData.boxUV) {   // box projection in the file's metres: each face takes the texture from the side it faces
+            const g = m.geometry, P = g.attributes.position; if (!g.attributes.normal) g.computeVertexNormals(); const Nn = g.attributes.normal, uv = new Float32Array(P.count * 2);
+            for (let i = 0; i < P.count; i++) { const ax = Math.abs(Nn.getX(i)), ay = Math.abs(Nn.getY(i)), az = Math.abs(Nn.getZ(i));
+              const [u, v] = ay >= ax && ay >= az ? [P.getX(i), P.getZ(i)] : ax >= az ? [P.getZ(i), P.getY(i)] : [P.getX(i), P.getY(i)]; uv[2 * i] = u; uv[2 * i + 1] = v; }
+            g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.userData.boxUV = true;
+          }
+          m.material = Array.isArray(m.material) ? out : out[0];
+        });
+      }
       if (!meta.see_through && o.clean !== true && (this.cfg.renderer.wear ?? 1) > 0) {   // untextured (flat-coloured) models get the same imperfections as primitives
         const upmW = scope.unitsPerMetre || (k / (trueK || k)) || 1;
         inner.traverse((m) => { if (!m.isMesh) return; for (const mt of [].concat(m.material)) if (mt && mt.isMeshStandardMaterial && !mt.map && !mt.userData.decorated && !mt.transparent) (capAlbedo(mt.color, this.cfg.renderer.maxAlbedo ?? 0.82), this.decorate(mt, { wear: [0.07, 0.15, 0.12].map((x) => x * (this.cfg.renderer.wear ?? 1)), upm: upmW })); });
@@ -1396,21 +1426,38 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
   applySurface(mat, p, scope) {
     const surf = (this.assets.surfaces || {})[p.texture];
     if (!surf) { this.warn(`Unknown surface "${p.texture}". Known: ${Object.keys(this.assets.surfaces || {}).join(', ')}`); return; }
-    const size = (p._size || [1, 1, 1]).map((v) => (typeof v === 'number' ? v : 1)), tile = p.tile ?? surf.tile_m ?? 2;
+    const size = (p._size || [1, 1, 1]).map((v) => (typeof v === 'number' ? v : 1)), tile = p.tile ?? (surf.tile_m ?? 2) * (p._auto ? scope.unitsPerMetre || 1 : 1);
     const rep = p.repeat || [Math.max(1, size[0] / tile), Math.max(1, (size[2] ?? size[1]) / tile)];
-    if (!p.color) mat.color.set('#ffffff');
+    if (!p.color || (p._auto && !p._detail)) mat.color.set('#ffffff');
+    const texs = [];
     for (const [role, file] of Object.entries(surf.maps)) {
+      if (p._detail && (role === 'map' || role === 'metalnessMap')) continue;   // keep the object's own colour and metal-or-not
       const url = `/library/${file}`;
       this.texCache[url] = this.texCache[url] || new THREE.ImageLoader().loadAsync(url);
       const tex = new THREE.Texture(); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(rep[0], rep[1]); tex.anisotropy = 8;
       if (role === 'map') tex.colorSpace = THREE.SRGBColorSpace;
       scope.pending.push(this.texCache[url].then((img) => { tex.image = img; tex.needsUpdate = true; }));
-      mat[role] = tex;
+      mat[role] = tex; texs.push(tex);
     }
     if (mat.normalMap) mat.normalScale = new THREE.Vector2(p.normalScale ?? 1, p.normalScale ?? 1);
-    if (mat.roughnessMap) mat.roughness = 1;
-    mat.metalness = 0; mat.clearcoat = 0; mat.sheen = 0; mat.specularIntensity = p.specularIntensity ?? 0.35;   // natural ground: no lacquer reflecting the sky
+    if (p._auto) {   // an object's material: keep the preset's shine (lacquer, glaze); the photo adds the variation
+      if (mat.roughnessMap) mat.roughness = (p.roughness ?? 0.6) / 0.6;   // scales the photo's roughness (matte presets push it towards fully rough)
+      if (surf.metal && !p._detail) mat.metalness = 1; else if (!p._detail) mat.specularIntensity = p.specularIntensity ?? 0.5;   // wood and stone: a soft sheen, not a mirror of the studio lights
+      if (!p.repeat && !p._size) mat.userData.surfTile = { tile, texs };   // tiled by the object's real size once it is built
+    } else {
+      if (mat.roughnessMap) mat.roughness = 1;
+      mat.metalness = 0; mat.clearcoat = 0; mat.sheen = 0; mat.specularIntensity = p.specularIntensity ?? 0.35;   // natural ground: no lacquer reflecting the sky
+    }
     mat.needsUpdate = true;
+  }
+
+  // The photographed surface a material name asks for ("oak table" -> wood), through config surfaceWords; none in diagram looks.
+  surfaceFor(name, look) {
+    if (!look || look.autoSurfaces === false || this.cfg.renderer.autoSurfaces === false) return null;
+    const words = this.cfg.surfaceWords || {}, have = this.assets.surfaces || {};
+    for (const w of String(name).toLowerCase().split(/[^a-z0-9]+/)) if (words[w] && have[words[w]]) return words[w];
+    if (have[name]) return name;
+    return null;
   }
 
   libraryTexture(id, scope) {
@@ -1586,7 +1633,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       case 'particles': { const r = this.makeParticles(o, look, scope); node = r.node; geoUpdate = r.update; break; }
       case 'flow': { const r = this.makeFlow(o, look, scope); node = r.node; geoUpdate = r.update; castShadow = false; break; }
       case 'vectorfield': { const r = this.makeVectorField(o, look, scope); node = r.node; geoUpdate = r.update; break; }
-      case 'model': node = this.makeModel(o, scope, castShadow, o.receiveShadow !== false, index); break;
+      case 'model': node = this.makeModel(o, scope, castShadow, o.receiveShadow !== false, index, look); break;
       case 'planet': node = this.makePlanet(o, scope, look); castShadow = false; break;
       case 'molecule': node = this.makeMoleculeNode(o, scope); break;
       case 'water': node = this.makeWater(o, look, scope); castShadow = false; break;
@@ -1631,6 +1678,12 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
         const baseS = node.userData.baseScale || [1, 1, 1];
         const sz = sizeFn ? sizeFn(c) : [1, 1, 1];
         node.scale.set(baseS[0] * scl[0](c) * sz[0] * k, baseS[1] * scl[1](c) * sz[1] * k, baseS[2] * scl[2](c) * sz[2] * k);
+        if (!node.userData.surfSized && node.material && node.material.userData && node.material.userData.surfTile && k > 0.5) {
+          node.userData.surfSized = true; const T = node.material.userData.surfTile, g = node.geometry;
+          if (g) { if (!g.boundingBox) g.computeBoundingBox(); const d = g.boundingBox.getSize(new THREE.Vector3()).multiply(node.scale);
+            const round = ['sphere', 'cylinder', 'cone', 'capsule', 'torus'].includes(o.type), w = Math.max(d.x, d.z) * (round ? Math.PI : 1), h = o.type === 'sphere' ? d.y * Math.PI / 2 : (d.y < 0.05 * w ? Math.min(d.x, d.z) : d.y);
+            for (const t of T.texs) t.repeat.set(Math.max(0.2, w / T.tile), Math.max(0.2, h / T.tile)); }
+        }
         node.userData.alpha = alpha;
         if (node.userData.lightIntensity) node.intensity = Math.max(0, node.userData.lightIntensity(c)) * alpha;
         if (node.userData.isSprite) node.material.opacity = Math.max(0, Math.min(1.5, node.userData.intensity(c))) * alpha;
@@ -2271,7 +2324,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     else if (old) old.dispose();
     this.current = this.buildScene(this.scenes[idx]); this.currentIdx = idx; this.current.handoff = handoff;
     this.overlays.notToScale = !!this.current.ctxScope.notToScale; this.overlays.setScene(this.scenes[idx], this.current.look);
-    await Promise.all(this.current.ctxScope.pending);
+    for (let n = 0, P = this.current.ctxScope.pending; n < P.length;) { const k = P.length; await Promise.all(P.slice(n)); n = k; }   // loads may start more loads (a model's parts get photo surfaces)
   }
 
   // Accumulation buffer for motion blur and transitions: each pass adds weight * frame; the result is copied to the canvas once.

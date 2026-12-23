@@ -95,6 +95,18 @@
     "note": "crf 17 + tune animation keeps flat colour areas and thin lines clean; screenshotQuality 100 avoids double JPEG loss. loudnorm brings the voice and music to -14 LUFS (the level phones and social apps play at); the recorded voice files themselves are untouched.",
     "loudnorm": "loudnorm=I=-14:TP=-1.5:LRA=11"
   },
+  "_surfaceWords": "Words in a material name that give it a real photographed surface (config/assets/library.json surfaces) in realistic looks. A colour given with the material keeps that colour and takes only the relief and shine. Looks opt out with autoSurfaces: false.",
+  "surfaceWords": {
+    "wood": "wood", "wooden": "wood", "timber": "wood", "oak": "wood", "pine": "wood", "teak": "wood", "log": "wood", "plank": "wood",
+    "plywood": "plywood", "floorboard": "wood_floor", "floorboards": "wood_floor", "parquet": "wood_floor",
+    "steel": "brushed_steel", "iron": "brushed_steel", "aluminium": "brushed_steel", "aluminum": "brushed_steel", "tin": "brushed_steel", "brushed": "brushed_steel", "metal": "brushed_steel", "metallic": "brushed_steel",
+    "rust": "rusty_metal", "rusty": "rusty_metal", "rusted": "rusty_metal",
+    "plastic": "plastic", "cloth": "fabric", "fabric": "fabric", "cotton": "fabric", "wool": "fabric", "woollen": "fabric", "felt": "fabric", "canvas": "fabric",
+    "cardboard": "cardboard", "carton": "cardboard", "paper": "paper", "kraft": "paper", "leather": "leather",
+    "marble": "marble", "concrete": "concrete_rough", "cement": "concrete_rough", "brick": "stone_wall", "bricks": "stone_wall",
+    "plaster": "plaster", "tile": "tiles", "tiles": "tiles", "tiled": "tiles", "travertine": "travertine_tiles",
+    "gravel": "gravel", "pebbles": "gravel", "sand": "sand", "sandy": "sand", "soil": "soil", "dirt": "soil", "mud": "soil", "rock": "rock", "stone": "rock", "pebble": "rock"
+  },
   "materialAliases": {
     "steel": "metal",
     "iron": "metal",

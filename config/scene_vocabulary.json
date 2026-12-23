@@ -62,7 +62,7 @@
   "position": "[x,y,z] numbers or expressions",
   "rotation": "[x,y,z] DEGREES, numbers or expressions",
   "scale": "number or [x,y,z], numbers or expressions",
-  "material": "preset name from the look (string) or {preset, color, emissive, emissiveIntensity, opacity, metalness, roughness, transmission, wireframe, doubleSided}. Colours are palette names (ink, muted, primary, secondary, accent, warn, good, surface) or hex strings.",
+  "material": "preset name from the look (string) or {preset, color, emissive, emissiveIntensity, opacity, metalness, roughness, transmission, wireframe, doubleSided, surface}. Name what a real thing is made of and it gets that real photographed surface in realistic looks: wood, plywood, floorboards, steel, iron, aluminium, rusty, plastic, cloth, cardboard, paper, leather, marble, concrete, brick, plaster, tiles, gravel, sand, soil, rock (e.g. \"wooden\" or {preset: \"matte\", surface: \"marble\"}); with a color it keeps that colour and takes only the grain and shine. Colours are palette names (ink, muted, primary, secondary, accent, warn, good, surface) or hex strings.",
   "appear": "{at, duration, style:'pop'|'fade'} reveal the object at scene time `at` (at may be an expression)",
   "vanish": "{at, duration} remove the object",
   "visible": "expression; the object shows while it is > 0",

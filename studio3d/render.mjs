@@ -59,7 +59,7 @@ function serve() {
         const textures = Object.fromEntries((lib.textures || []).map((t) => [t.id, { file: t.file }]));
         const bf = path.join(repo, 'config/assets/bodies.json'); const bodies = fs.existsSync(bf) ? JSON.parse(fs.readFileSync(bf, 'utf8')) : {};
         const hdri = Object.fromEntries((lib.hdri || []).map((h) => [h.id, { file: h.file }]));
-        const surfaces = Object.fromEntries((lib.surfaces || []).map((t) => [t.id, { maps: Object.fromEntries(Object.entries(t.maps).map(([r, f]) => [r, f.file])), tile_m: t.tile_m }]));
+        const surfaces = Object.fromEntries((lib.surfaces || []).map((t) => [t.id, { maps: Object.fromEntries(Object.entries(t.maps).map(([r, f]) => [r, f.file])), tile_m: t.tile_m, metal: !!t.metal, detail: !!t.detail }]));
         const molecules = Object.fromEntries((lib.molecules || []).map((m) => [m.id, { file: m.file, format: m.format, about: m.about }]));
         res.writeHead(200, { 'content-type': 'application/json' }); return res.end(JSON.stringify({ models, textures, bodies, molecules, surfaces, hdri }));
       }
