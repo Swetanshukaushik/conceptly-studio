@@ -263,7 +263,9 @@ export class Engine {
     else if (fogCfg && fogCfg.far) scene.fog = new THREE.Fog(new THREE.Color(fogCfg.color), fogCfg.near, fogCfg.far);
 
     for (const l of look.lights) scene.add(this.makeLight(l, look, sun));
-    if (look.floor && look.floor.enabled && spec.floor !== false && !(spec.sim && spec.floor === undefined)) scene.add(this.makeFloor({ ...look.floor, ...(typeof spec.floor === 'object' ? spec.floor : {}) }, look));
+    if (look.floor && look.floor.enabled && spec.floor !== false && !(spec.sim && spec.floor === undefined)) { const ff = { ...look.floor, ...(typeof spec.floor === 'object' ? spec.floor : {}) }; scene.add(this.makeFloor(ff, look)); ctxScope.groundY = ff.y ?? 0; }
+    else if (gcfg) ctxScope.groundY = 0;   // the photographed ground
+    ctxScope.realLook = !!(E && look.environment.hdri);
 
     const root = new THREE.Group(); scene.add(root);
     const objIndex = {};
@@ -430,7 +432,7 @@ export class Engine {
     for (const [k, v] of Object.entries(merged)) params[k] = typeof v === 'string' && !v.startsWith('#') && /[-+*/^(),<>!&|%]/.test(v) ? `(${v})` : v;
     for (let pass = 0; pass < 6; pass++) params = this.subst(params, params); // parameters may reference one another (poses use ${speed})
     const tree = this.subst(JSON.parse(JSON.stringify(pf.objects)), params);
-    return [{ type: 'group', id: o.id || o.prefab, background: pf.background || o.background, helper: pf.helper || o.helper, position: o.position, rotation: o.rotation, scale: o.scale, appear: o.appear, vanish: o.vanish, visible: o.visible, parent: o.parent, do: o.do, path: o.path, vars: o.vars, noGrass: o.noGrass, children: this.expandProps(tree, depth + 1) }];   // motions travel with the prop
+    return [{ type: 'group', id: o.id || o.prefab, background: pf.background || o.background, helper: pf.helper || o.helper, position: o.position, rotation: o.rotation, scale: o.scale, appear: o.appear, vanish: o.vanish, visible: o.visible, parent: o.parent, do: o.do, path: o.path, vars: o.vars, noGrass: o.noGrass, prefab: o.prefab, settle: o.settle, children: this.expandProps(tree, depth + 1) }];   // motions travel with the prop
   }
 
   // Reads the sun from a photographed sky (equirectangular HDR): the brightest patch of the upper half gives its direction and
@@ -1250,6 +1252,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     const margin = cam.margin ?? 1.12, topSafe = cam.topSafe ?? topDef, capSafe = cam.captionSafe ?? capDef, fov = cam.fov ?? 34;
     const dirAt = (az) => new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
     const solve = () => {   // a first framing shows where the camera will stand; objects hiding behind others there are spread apart, then the real framing
+      if (!st.settled) { st.settled = true; if (cam.settle !== false && self.cfg.renderer.settle !== false) self.settle(scope, root, dur); }
       if (cam.spread !== false && !st.spread) { st.spread = true; const s0 = solveOnce(); self.spreadApart(scope, root, dur, s0.c.clone().add(dirAt(az0).multiplyScalar(s0.d * (1 - push))), dirAt(az0).negate(), fov); }
       return solveOnce();
     };
@@ -1349,6 +1352,47 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
   // covers by more than 30% slides sideways, just far enough to come clear. Things that touch or stack (a ball on a table, a
   // beaker on a stand), anything that moves during the beat, people and what they hold keep their place. `camera.spread: false`
   // turns this off (an eclipse seen from Earth wants the overlap).
+  // Things rest on something: a still object whose bottom is a little above what is under it (a table top, the floor, the inside of
+  // a bowl), or sunk a little into it, is set down on it. Rays go down from the object's middle, so a fruit in a bowl lands on the
+  // bowl's floor and a cup at a table's edge stays on the table. Big gaps are left alone (those float on purpose), and so is
+  // anything that moves during the beat. Diagram looks only settle library models and props; `settle: false` opts an object out.
+  settle(scope, root, dur) {
+    const upm = scope.unitsPerMetre || 1;
+    const real = new Set(['model', 'prop', 'group', 'box', 'cylinder', 'sphere', 'capsule', 'cone', 'torus', 'lathe', 'extrude']);
+    const ok = (n) => n.userData.kind && (scope.realLook ? real.has(n.userData.kind) : n.userData.kind === 'model' || n.userData.prefab) && !n.userData.background && !n.userData.helper && n.userData.settle !== false && !['narrator', 'humanoid', 'crowd', 'mascot_m'].includes(n.userData.prefab);
+    const cand = root.children.filter(ok); if (!cand.length) return;
+    const pos = new Map();
+    for (const p of [0, 1]) {
+      const ctx = { ...scope.ctxExtra, t: p * dur, p, T: 0, dur, ts: 0 };
+      for (const rec of scope.dyn) { try { rec.update(ctx); } catch { /* reported by the frame loop */ } }
+      root.updateMatrixWorld(true);
+      for (const n of cand) { const w = n.getWorldPosition(new THREE.Vector3()); if (!pos.has(n)) pos.set(n, w); else if (w.distanceTo(pos.get(n)) > 1e-4) pos.set(n, null); }
+    }
+    const solid = (m) => m.isMesh && m.geometry && !m.userData.helper && !m.userData.sharp && !m.userData.grass && !(m.material && [].concat(m.material).every((x) => x && x.transparent && (x.opacity ?? 1) < 0.3));
+    const targets = []; root.traverse((m) => { if (solid(m)) { let top = m; while (top.parent && top.parent !== root) top = top.parent; if (!['label', 'particles', 'glow', 'atmosphere', 'light', 'flow', 'curve', 'vectorfield'].includes(top.userData.kind)) targets.push(m); } });
+    const boxOf = (n) => { const b = new THREE.Box3(), t = new THREE.Box3(); n.traverse((m) => { if (solid(m)) { t.setFromObject(m); if (!t.isEmpty()) b.union(t); } }); return b; };
+    const items = cand.filter((n) => pos.get(n)).map((n) => ({ n, b: boxOf(n) })).filter((it) => !it.b.isEmpty()).sort((a, b) => a.b.min.y - b.b.min.y);
+    const ray = new THREE.Raycaster(), down = new THREE.Vector3(0, -1, 0);
+    for (const it of items) {
+      const b = boxOf(it.n), sz = b.getSize(new THREE.Vector3()), h = sz.y; if (h <= 1e-4 || sz.length() > 60 * upm) continue;
+      const own = new Set(); it.n.traverse((m) => own.add(m));
+      const others = targets.filter((m) => !own.has(m)), y0 = b.min.y + 0.5 * h, c = b.getCenter(new THREE.Vector3());
+      const thing = scope.realLook && (it.n.userData.kind === 'model' || it.n.userData.prefab);   // a real object in a real place never hangs in the air
+      const tolUp = thing ? Math.max(0.35 * h, 0.6 * upm) : Math.max(0.35 * h, 0.02 * upm);
+      let top = scope.groundY !== undefined && scope.groundY < y0 ? scope.groundY : -Infinity;
+      for (const [dx, dz] of [[0, 0], [0.3, 0], [-0.3, 0], [0, 0.3], [0, -0.3]]) {
+        ray.set(new THREE.Vector3(c.x + dx * sz.x, y0, c.z + dz * sz.z), down); ray.far = 0.5 * h + tolUp + 0.05 * upm;
+        const hit = ray.intersectObjects(others, false)[0]; if (hit) top = Math.max(top, hit.point.y);
+      }
+      if (!isFinite(top)) continue;
+      const gap = b.min.y - top, tolIn = 0.35 * h, eps = 0.002 * upm;
+      if ((gap > eps && gap <= tolUp) || (gap < -eps && -gap <= tolIn)) {
+        const dy = -gap; it.n.userData.nudge = (it.n.userData.nudge || new THREE.Vector3()).add(new THREE.Vector3(0, dy, 0));
+        it.n.position.y += dy; it.n.updateMatrixWorld(true); it.n.userData.settled = dy;
+      }
+    }
+  }
+
   spreadApart(scope, root, dur, eye, f, fov) {
     const skip = new Set(['particles', 'light', 'glow', 'curve', 'flow', 'vectorfield', 'label', 'atmosphere', 'water', 'plane', 'surface', 'image', 'actor', 'presenter']);
     const peopleJson = JSON.stringify([scope.presenter?.P || null, ...(scope.actors || []).map((a) => a.world?.P || null)]);
@@ -1641,7 +1685,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       default: warn(`Unknown object type "${o.type}"`); node = new THREE.Group();
     }
 
-    node.name = o.id || o.type; node.userData.kind = o.type; node.userData.autosize = o.type === 'label' && !!(o.id || o.pin) && o.autosize !== false; node.userData.fixed = o.type === 'label' && o.autosize === false; node.userData.noGrass = !!o.noGrass; node.userData.background = !!o.background; node.userData.helper = !!o.helper;
+    node.name = o.id || o.type; node.userData.kind = o.type; node.userData.autosize = o.type === 'label' && !!(o.id || o.pin) && o.autosize !== false; node.userData.fixed = o.type === 'label' && o.autosize === false; node.userData.noGrass = !!o.noGrass; node.userData.background = !!o.background; node.userData.helper = !!o.helper; if (o.settle === false) node.userData.settle = false; if (o.prefab) node.userData.prefab = o.prefab;
     if (o.id) index[o.id] = node;
     node.traverse((n) => { if (n.isMesh) { n.castShadow = castShadow; n.receiveShadow = o.receiveShadow !== false; } });
 
