@@ -492,7 +492,8 @@ def forces(t: Dict[str, Any]) -> List[Obj]:
 def rays(t: Dict[str, Any]) -> List[Obj]:
     """Ray diagram for a thin lens or a mirror, computed exactly: principal rays from the object's tip, the image where they
     meet (real: solid; virtual: dashed back-extensions), with F, 2F, object and image labels.
-    kind: convex_lens | concave_lens | concave_mirror | convex_mirror | plane_mirror; f focal length; object distance and height."""
+    kind: convex_lens | concave_lens | concave_mirror | convex_mirror | plane_mirror; f focal length; object distance and height;
+    object "candle" draws a real candle and flame instead of the arrow; screen true puts a white screen where a real image forms."""
     gid, kind = t["id"], t.get("kind", "convex_lens")
     f = abs(_f(t, "f", 0.6)); do = _f(t, "distance", 1.5); h0 = _f(t, "height", 0.45); at0, step = _f(t, "at", 0.4), _f(t, "step", 0.9)
     mirror = "mirror" in kind
@@ -529,7 +530,12 @@ def rays(t: Dict[str, Any]) -> List[Obj]:
     if not mirror and kind != "plane_mirror":
         for nm, xv in (("2F", -2 * f), ("2F'", 2 * f)):
             out.append(_label(f"{gid}_{nm.replace(chr(39), 'p')}l", nm, [xv, -0.16, 0], None, size=0.11, color="muted"))
-    out.append({"type": "arrow", "id": f"{gid}_object", "from": _p(xo, 0, 0), "to": _p(xo, h0, 0), "color": "primary", "thickness": 0.02})
+    if t.get("object") == "candle" and h0 > 0:   # the real thing the lesson uses: a candle whose flame tip is the object's top
+        fl = h0 * 0.28
+        out += [{"type": "cylinder", "id": f"{gid}_candle", "radius": _r(h0 * 0.09), "height": _r(h0 - fl), "position": _p(xo, (h0 - fl) / 2, 0), "material": {"preset": "matte", "color": "#f2ead8"}},
+                {"type": "flame", "id": f"{gid}_flame", "kind": "candle", "size": _r(fl), "position": _p(xo, h0 - fl, 0)}]
+    else:
+        out.append({"type": "arrow", "id": f"{gid}_object", "from": _p(xo, 0, 0), "to": _p(xo, h0, 0), "color": "primary", "thickness": 0.02})
     out.append(_label(f"{gid}_objl", t.get("object_label", "object"), [xo, h0 + 0.2, 0], None, size=0.15, color="primary"))
     O = (xo, h0)
     hits = [h0, 0.0]
@@ -555,6 +561,10 @@ def rays(t: Dict[str, Any]) -> List[Obj]:
     img_at = at0 + step * len(hits) + 0.4
     if xi is not None:
         out.append({"type": "arrow", "id": f"{gid}_image", "from": _p(xi, 0, 0.02), "to": _p(xi, hi, 0.02), "color": "accent", "thickness": 0.02, **_appear(img_at, "pop", 0.3)})
+        if t.get("screen") and real and not mirror:   # a white screen where the real image forms, turned so its face shows
+            Hs = abs(hi) * 1.5 + 0.2
+            out.append({"type": "box", "id": f"{gid}_screen", "size": [0.02, _r(Hs), _r(max(0.4, Hs * 0.8))], "position": _p(xi + 0.03, hi / 2, -0.05), "rotation": [0, -40, 0],
+                        "material": {"preset": "matte", "surface": "paper", "color": "#f1efe9"}})
         desc = t.get("image_label") or ("image (real, " if real else "image (virtual, ") + ("inverted" if hi < 0 else "upright") + (", larger)" if abs(hi) > h0 * 1.02 else ", smaller)" if abs(hi) < h0 * 0.98 else ", same size)")
         out.append(_label(f"{gid}_imgl", desc, [(xi + xo) / 2 if mirror else xi / 2, min(hi, -h0) - 0.45, 0.02], img_at + 0.2, size=0.14, color="accent"))   # below the diagram: never over the rays
     else:
@@ -760,7 +770,7 @@ DOCS = {
     "particle_box": "state solid|liquid|gas, heat_at (flame on, particles speed up), speed, hot_speed, label: particles in a closed box",
     "ph_scale": "marks [{value, label, at}]: the 0-14 pH scale in indicator colours with acid/neutral/base and pointers",
     "forces": "on: id of a sim body; arrows [{dir [x,y], size (number or expression such as \"sim(12,0,ts)/20\"), label, color, at}]: force arrows riding on the body",
-    "rays": "kind convex_lens|concave_lens|concave_mirror|convex_mirror|plane_mirror, f, distance, height, at, step: exact ray diagram with the image and its description",
+    "rays": "kind convex_lens|concave_lens|concave_mirror|convex_mirror|plane_mirror, f, distance, height, at, step, object (\"candle\" for a real candle and flame), screen (true: a white screen where a real image forms): exact ray diagram with the image and its description",
     "circuit": "cells, close_at, resistor (true or a name), electrons (true: show electron flow instead of current), labels: series circuit; current flows and the bulb lights when the switch closes",
     "graph_live": "x [min,max], y [min,max], expr (in X; may use sim(k,body,X)), at, dur, xlabel, ylabel, label: a graph traced as time passes",
     "cell": "kind animal|plant, reveal [{part, at, text}] (parts: cell wall, cell membrane, nucleus, nucleolus, mitochondrion, ribosomes, endoplasmic reticulum, chloroplast, vacuole)",
