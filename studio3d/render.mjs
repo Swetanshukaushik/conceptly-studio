@@ -88,6 +88,7 @@ try {
   const page = await browser.newPage();
   page.on('pageerror', (e) => log('pageerror', e.message));
   page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) log('console.' + m.type(), m.text()); });
+  page.on('response', (r) => { if (r.status() >= 400) log('http', r.status(), r.url().replace(/^https?:\/\/[^/]+/, '')); });   // which file was missing, not just that one was
   await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'load' });
   await page.waitForFunction('window.__ready === true', { timeout: 30000 });
   await page.evaluate((s) => window.__studio.init(s), spec);

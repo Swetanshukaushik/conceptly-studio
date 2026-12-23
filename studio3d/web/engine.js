@@ -867,7 +867,9 @@ export class Engine {
       x.putImageData(img, 0, 0); this.waterNormals = new THREE.CanvasTexture(c); this.waterNormals.wrapS = this.waterNormals.wrapT = THREE.RepeatWrapping;
     }
     const sun = new THREE.Vector3(...(o.sun || [-0.4, 0.8, -0.5])).normalize();
-    const geo = o.shape === 'ellipse' ? new THREE.CircleGeometry(0.5, 96).scale(size[0], size[1], 1) : new THREE.PlaneGeometry(size[0], size[1]);   // ponds are round
+    const oval = o.shape === 'ellipse' || (!o.shape && scope.realLook);   // in a real place a pond is round with a stony edge; shape "rect" for a tank or pool
+    if (oval && o.edge === undefined && scope.realLook) o = { ...o, edge: true };
+    const geo = oval ? new THREE.CircleGeometry(0.5, 96).scale(size[0], size[1], 1) : new THREE.PlaneGeometry(size[0], size[1]);   // ponds are round
     const water = new Water(geo, {
       textureWidth: 512, textureHeight: 512, waterNormals: this.waterNormals, sunDirection: sun,
       sunColor: this.color(o.sunColor ?? '#fff6e0', look).getHex(), waterColor: this.color(o.color ?? '#1d4e6b', look).getHex(),
@@ -879,7 +881,7 @@ export class Engine {
     water.material.fragmentShader = 'uniform float uRefl;\n' + water.material.fragmentShader.replace('reflectionSample + specularLight, reflectance', 'reflectionSample * uRefl + specularLight, reflectance * mix(0.6, 1.0, uRefl)');   // three's Water samples ripples at ocean scale; 40 gives pond-sized ripples at our scale
     const speed = o.speed ?? 0.6; scope.timeHooks.push((t) => { water.material.uniforms.time.value = t * speed; });
     const g = new THREE.Group(); g.add(water); water.receiveShadow = false;
-    if (o.edge) this.addPondEdge(g, o.edge === true ? {} : o.edge, size, o.shape === 'ellipse', scope);
+    if (o.edge) this.addPondEdge(g, o.edge === true ? {} : o.edge, size, oval, scope);
     return g;
   }
 
