@@ -130,6 +130,7 @@ export class Engine {
       try {
         const file = ((this.assets.hdri || {})[id] || {}).file || `hdri/${id}_2k.hdr`;
         const raw = await new HDRLoader().loadAsync(`/library/${file}`); raw.mapping = THREE.EquirectangularReflectionMapping;
+        raw.generateMipmaps = true; raw.minFilter = THREE.LinearMipmapLinearFilter; raw.anisotropy = 8;   // the photo projected far away on the ground must not sparkle
         this.envMaps[id] = { env: this.pmrem.fromEquirectangular(raw).texture, raw };
       } catch (e) { this.warn(`HDRI "${id}" is not installed (run scripts/fetch_assets.py); using the default studio light`); }
     }
@@ -680,7 +681,8 @@ export class Engine {
         for (const m of [].concat(n.material)) { if (m.map) m.map.anisotropy = 8; if (o.envMapIntensity !== undefined) m.envMapIntensity = o.envMapIntensity; }
       });
       if (o.tissue !== false && (o.tissue || (meta.tags || []).includes('anatomy'))) this.applyTissue(inner, o.tissue && typeof o.tissue === 'object' ? o.tissue : {});
-      if (o.fur) this.addFur(inner, o.fur === true ? {} : o.fur, size);
+      const furOn = o.fur ?? (scope.realLook && !!meta.coat && !/bird|fish|frog|snake|eagle|duck|chicken|shark|whale|dolphin/i.test(o.asset));   // furry animals in a real place have fur unless told otherwise
+      if (furOn) this.addFur(inner, furOn === true ? {} : furOn, size);
       if (o.sway) this.addSway(inner, o.sway === true ? {} : o.sway, scope);
       const clips = gltf.animations || [];
       if (clips.length && o.clip !== false) {
@@ -1018,8 +1020,8 @@ export class Engine {
     const uT = { value: 0 }, mat = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, fog: true }); G.uFocus = { value: 0 };
     mat.onBeforeCompile = (sh) => {
       Object.assign(sh.uniforms, { uPhoto: { value: G.E.raw }, uProj: { value: new THREE.Vector3(0, G.h, 0) }, uRot: { value: G.rot }, uInt: { value: G.intensity }, uTime: uT,
-        uWind: { value: (cfg.wind ?? 1) * 0.22 }, uSun: { value: sunDir }, uUpm: { value: upm }, uDry: { value: cfg.dry ?? 0.1 }, uHalfH: { value: this.H / 2 }, uFocus: G.uFocus });
-      sh.vertexShader = 'uniform sampler2D uPhoto; uniform vec3 uProj; uniform float uRot; uniform float uInt; uniform float uTime; uniform float uWind; uniform vec3 uSun; uniform float uUpm; uniform float uDry; uniform float uHalfH; uniform float uFocus;\n' +
+        uWind: { value: (cfg.wind ?? 1) * 0.22 }, uSun: { value: sunDir }, uUpm: { value: upm }, uDry: { value: cfg.dry ?? 0.1 }, uHalfH: { value: this.H / 2 }, uFocus: G.uFocus, uBw: { value: bw } });
+      sh.vertexShader = 'uniform float uBw; uniform sampler2D uPhoto; uniform vec3 uProj; uniform float uRot; uniform float uInt; uniform float uTime; uniform float uWind; uniform vec3 uSun; uniform float uUpm; uniform float uDry; uniform float uHalfH; uniform float uFocus;\n' +
         'attribute vec3 aRoot; attribute float aRand; attribute float aT; attribute float aS; attribute vec3 aN; attribute float aB; varying vec3 vGrass; varying float vH; varying float vSide; varying float vLit; varying float vDry; varying float vRand; varying float vNear;\n' +
         sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
  vH = aT; vSide = aS; vRand = aRand; vDry = step(aB, uDry);
@@ -1030,30 +1032,30 @@ export class Engine {
  // and with the lens's depth of field on, grass far from the focus is blurred anyway: the lens's sparse blur turns small
  // bright and dark specks into ringed discs, so out-of-focus tufts calm down and sink into the photo (which shows it blurred)
  float coc = uFocus > 0.0 ? abs(1.0 - uFocus / dist) : 0.0;
- vNear = smoothstep(5.0, 22.0, px) * (1.0 - smoothstep(0.06, 0.22, coc)); transformed *= smoothstep(1.5, 4.0, px) * (1.0 - smoothstep(0.2, 0.4, coc));
+ vNear = smoothstep(5.0, 22.0, px) * smoothstep(1.2, 4.0, px * uBw) * (1.0 - smoothstep(0.06, 0.22, coc));   // blades thinner than a few pixels alias into speckle: they take the ground's even tone transformed *= smoothstep(7.0, 16.0, px) * (1.0 - smoothstep(0.2, 0.4, coc));   // a tuft only a few pixels tall is speckle, not grass: the photo shows that distance better
  // wind: gusts roll across the field as a travelling wave, and each tuft also flutters on its own
  vec2 wp = aRoot.xz / uUpm; float gust = 0.55 + 0.45 * sin(dot(wp, vec2(0.83, 0.56)) * 1.4 - uTime * 1.9) * sin(dot(wp, vec2(-0.3, 0.95)) * 0.7 - uTime * 0.8);
  float sway = uWind * aT * aT * (gust * (0.8 + 0.4 * sin(uTime * 2.3 + aRand * 6.28)) + 0.25 * sin(uTime * 5.7 + aRand * 31.0 + aT * 2.0));
  transformed.x += sway; transformed.z += 0.35 * sway;
  vec3 nW = normalize((instanceMatrix * vec4(aN, 0.0)).xyz);
- vLit = 0.62 + 0.5 * abs(dot(nW, uSun));   // two-sided: a blade facing the sun (either face) is brighter
+ vLit = 0.78 + 0.26 * abs(dot(nW, uSun));   // two-sided: a blade facing the sun (either face) is brighter
  vec3 d = normalize(aRoot - uProj); float c = cos(-uRot), s = sin(-uRot); d = vec3(c * d.x + s * d.z, d.y, -s * d.x + c * d.z);
  vec2 puv = vec2(atan(d.z, d.x) * 0.15915494 + 0.5, asin(clamp(d.y, -1.0, 1.0)) * 0.31830989 + 0.5);
- vec3 gp = textureLod(uPhoto, puv, 0.0).rgb; gp *= min(1.0, 0.7 / max(dot(gp, vec3(0.2126, 0.7152, 0.0722)), 1e-4));   // glints in the photo (wet leaves, sun on dew) must not light single blades
+ vec3 gp = textureLod(uPhoto, puv, clamp(log2(max(1.0, length(aRoot - cameraPosition) / uUpm * 1.5)), 0.0, 6.0)).rgb; gp *= min(1.0, 0.7 / max(dot(gp, vec3(0.2126, 0.7152, 0.0722)), 1e-4));   // glints in the photo (wet leaves, sun on dew) must not light single blades
  vGrass = gp * uInt;`);
       sh.fragmentShader = 'varying vec3 vGrass; varying float vH; varying float vSide; varying float vLit; varying float vDry; varying float vRand; varying float vNear;\n' + sh.fragmentShader.replace('vec4 diffuseColor = vec4( diffuse, opacity );', `
  vec3 g = vGrass;
  float L = dot(g, vec3(0.2126, 0.7152, 0.0722));
  g = max(vec3(0.0), mix(vec3(L), g, 1.35));                                  // living blades are more saturated than the trampled ground the photo shows
- g = mix(g, g * vec3(0.82, 1.08, 0.72), 0.25 + 0.5 * vRand * smoothstep(0.1, 0.6, vH));   // greener up the blade, varying from tuft to tuft
- g = mix(g, vec3(0.62, 0.52, 0.30) * (0.6 + 1.4 * L), vDry * 0.85);         // a few dry, straw-coloured blades
- float ao = mix(0.32, 1.0, smoothstep(0.0, 0.7, vH));                         // deep and dark between the blades at the root
+ g = mix(g, g * vec3(0.86, 1.05, 0.78), (0.2 + 0.3 * vRand * smoothstep(0.1, 0.6, vH)) * vNear);   // greener up the blade, varying from tuft to tuft
+ g = mix(g, g * vec3(1.15, 0.95, 0.55), vDry * 0.7 * vNear);   // a few dry blades: the lawn's own colour turned to straw, never a pale speck
+ float ao = mix(0.5, 1.0, smoothstep(0.0, 0.7, vH));                         // deep and dark between the blades at the root
  float rib = 1.0 - 0.14 * vSide * vSide;                                       // the blade's edges catch less light than its midrib
  vec3 col = g * mix(0.82, ao * rib * vLit * (0.9 + 0.25 * vH), vNear);
- col += vec3(0.05, 0.07, 0.0) * smoothstep(0.6, 1.0, vH) * vLit * vNear;              // sunlight through the thin tips
+ col += vec3(0.02, 0.03, 0.0) * smoothstep(0.6, 1.0, vH) * vLit * vNear;              // sunlight through the thin tips
  vec4 diffuseColor = vec4( col, opacity );`);
     };
-    mat.customProgramCacheKey = () => 'photograss6';
+    mat.customProgramCacheKey = () => 'photograss12';
     S.ctxScope.timeHooks.push((t) => { uT.value = t; });
     mesh.frustumCulled = false; mesh.userData.background = true; mesh.userData.helper = true; mesh.userData.grass = true; mesh.renderOrder = 2; mesh.material = mat;
     S.scene.add(mesh);
