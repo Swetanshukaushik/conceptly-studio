@@ -2775,6 +2775,18 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     }
     const minShare = this.cfg.layoutChecks?.minSubjectShare ?? 0.06;
     if (anyHero && hx1 > hx0 && ((Math.min(hx1, W) - Math.max(hx0, 0)) * (Math.min(hy1, H) - Math.max(hy0, 0))) / (W * H) < minShare) out.push(`the subject fills only ${Math.round(100 * (Math.min(hx1, W) - Math.max(hx0, 0)) * (Math.min(hy1, H) - Math.max(hy0, 0)) / (W * H))}% of the picture: move the camera closer or make the objects bigger so the viewer can read them`);
+    {   // each of the beat's own heroes (its `focus`) must read on a phone, however big the bench or room around it is
+      let ids = S.spec.focus; if (typeof ids === 'string') { try { ids = JSON.parse(ids.replace(/'/g, '"')); } catch { ids = [ids]; } }
+      const want = new Set([].concat(ids || []).filter((x) => typeof x === 'string')), small = [];
+      if (want.size) for (const n of S.root.children) {
+        if (!want.has(n.name) || !n.visible || ['label', 'curve', 'flow', 'particles', 'glow', 'light'].includes(n.userData.kind)) continue;
+        box.setFromObject(n); if (box.isEmpty()) continue; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+        for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) { v.set(x, y, z).project(cam); if (v.z > 1) continue; x0 = Math.min(x0, (v.x * 0.5 + 0.5) * W); x1 = Math.max(x1, (v.x * 0.5 + 0.5) * W); y0 = Math.min(y0, (-v.y * 0.5 + 0.5) * H); y1 = Math.max(y1, (-v.y * 0.5 + 0.5) * H); }
+        const fh = Math.min(y1, H) - Math.max(y0, 0), fw = Math.min(x1, W) - Math.max(x0, 0);
+        if (fh > 0 && fw > 0 && fh < (this.cfg.layoutChecks?.focusMinHeight ?? 0.05) * H && fw < (this.cfg.layoutChecks?.focusMinWidth ?? 0.1) * W) small.push(`${n.name} ${Math.round(100 * Math.max(fh / H, fw / W))}%`);
+      }
+      if (small.length) out.push(`the focus is tiny on screen (${small.join(', ')} of the picture): a thing the beat is about should read on a phone; frame it closer (camera.fit on the focus, not the bench or room) or make it bigger`);
+    }
     const nr = this.narratorRect();
     if (nr) for (const o of objs) {
       const iw = Math.max(0, Math.min(o.x1, nr.x1) - Math.max(o.x0, nr.x0)), ih = Math.max(0, Math.min(o.y1, nr.y1) - Math.max(o.y0, nr.y0));

@@ -66,3 +66,12 @@ def test_named_things_include_optics_and_are_found_in_narration():
     said = dict(D._named_tokens("Hold a candle in front of the convex lens and move the mirror"))
     assert {"candle", "lens", "mirror"} <= set(said)
     assert D._named_not_shown("the lens bends light", {"objects": [{"type": "group", "id": "rays_lens"}]}) == []
+
+
+def test_working_board_accepts_plain_lines_and_keeps_them_fixed():
+    import src.services.teach_kit as k
+    out = k.MOVES["working"]({"id": "b", "lines": ["1/2 + 1/3", "= (1+1)/(2+3)", "= 2/5"]})
+    labels = [o for o in out if o["type"] == "label"]
+    assert [o["text"] for o in labels] == ["1/2 + 1/3", "= (1+1)/(2+3)", "= 2/5"]
+    assert all(o.get("autosize") is False for o in labels)
+    assert labels[0]["position"][1] > labels[1]["position"][1] > labels[2]["position"][1]

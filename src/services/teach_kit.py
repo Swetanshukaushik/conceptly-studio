@@ -213,14 +213,15 @@ def working(t: Dict[str, Any]) -> List[Obj]:
     """A small chalkboard on which a worked sum appears line by line (the last line, the answer, in green)."""
     gid, lines = t["id"], t.get("lines") or t.get("steps") or []
     at0, step, sz = _f(t, "at", 0.4), _f(t, "step", 1.0), _f(t, "size", 0.2)
-    W = _f(t, "width", max(1.6, 0.13 * sz / 0.2 * max([len(str(l.get("text", l)) if isinstance(l, dict) else len(str(l))) for l in lines] or [8]) + 0.5))
+    W = _f(t, "width", max(1.6, 0.13 * sz / 0.2 * max([len(str(l.get("text", l) if isinstance(l, dict) else l)) for l in lines] or [8]) + 0.5))
     H = 0.35 + len(lines) * sz * 1.7
     out: List[Obj] = [_box(f"{gid}_board", [W, H, 0.04], [0, 0, -0.03], t.get("board", "#24413a"), bevel=0.02)]
     for k, l in enumerate(lines):
         d = l if isinstance(l, dict) else {"text": l}
         y = H / 2 - 0.25 - k * sz * 1.7
         last = k == len(lines) - 1
-        out.append(_label(f"{gid}_l{k}", d["text"], [0, y, 0.02], float(d.get("at", at0 + step * k)), size=sz, color=d.get("color", "good" if last else "#ffffff")))
+        out.append(_label(f"{gid}_l{k}", d["text"], [0, y, 0.02], float(d.get("at", at0 + step * k)), size=sz, color=d.get("color", "good" if last else "#ffffff"),
+                          autosize=False))   # lines on a board are one layout: they never grow into each other or wander off in order
     return out
 
 
