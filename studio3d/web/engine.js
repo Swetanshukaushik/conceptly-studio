@@ -2647,7 +2647,8 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
   accuracyReport() {
     const S = this.current, out = [], upm = S.ctxScope.unitsPerMetre, ws = new THREE.Vector3();
     const models = [];
-    S.root.traverse((n) => { const M = n.userData.model; if (!M || M.free) return; const realH = M.own || M.meta.real_height_m, realL = M.meta.real_size_m && Math.max(...M.meta.real_size_m);
+    const inSet = (n) => { for (let q = n; q && q !== S.root; q = q.parent) if (q.userData.background) return true; return false; };   // a room's or a meadow's own dressing is scenery, not a subject to measure
+    S.root.traverse((n) => { const M = n.userData.model; if (!M || M.free || inSet(n)) return; const realH = M.own || M.meta.real_height_m, realL = M.meta.real_size_m && Math.max(...M.meta.real_size_m);
       if (!realH && !realL) return; n.getWorldScale(ws);
       const shownH = M.size.y * ws.y, shownL = Math.max(M.size.x * ws.x, M.size.y * ws.y, M.size.z * ws.z);
       models.push({ id: n.name, asset: M.asset, ratio: realH ? shownH / realH : shownL / realL, n, M, fixed: !!realH }); });   // fixed: a species' size; otherwise one specimen (plants, rocks vary)
