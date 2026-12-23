@@ -1,6 +1,5 @@
 import json
 import os
-import math
 from typing import List, Optional, Dict, Any
 from src.models.schemas import CharacterAvatarRead, CreateCustomAvatarRequest
 from src.core.config import settings

@@ -1,33 +1,18 @@
 """Stage 1: curriculum, writer (dossier, script, quiz), checks, routing and 3D scene design; pauses at Gate 1.
 
 Called as PipelineOrchestrator._stage1_blueprint(...); `cls` is PipelineOrchestrator, so its helpers (cls._update_stage, ...) are used unchanged."""
-import hashlib
 import os
 import json
 from src.services import reel_options
-from datetime import datetime
-from typing import Optional, List, Dict, Any
-from sqlalchemy.orm import Session
+from typing import Optional
 
 from src.core.config import settings
 from src.database.session import SessionLocal
-from src.models.entities import ReelJob, JobStage, ReelArtifact
+from src.models.entities import ReelJob
 from src.models.schemas import JobStatus, ReelGenerationTier, ReelScript, QuizPayload, DomainPedagogyDossier, PREMIUM_FAMILY
 from src.services.curriculum_resolver import curriculum_resolver
-from src.agents.curriculum_agent import CurriculumAgent
 from src.agents.script_agent import ScriptAgent
 from src.agents.factcheck_agent import FactCheckAgent
-from src.agents.quiz_agent import QuizAgent
-from src.services.llm_factory import LLMFactory
-from src.agents.scene_director import SceneDirectorAgent
-from src.engines.visuals.visual_factory import VisualAssetFactory
-from src.engines.tts.tts_engine import TTSFactory, EdgeTTSEngine
-from src.engines.render.subtitle_generator import SubtitleGenerator
-from src.engines.render.card_renderer import CardRenderer
-from src.engines.render.audio_mixer import AudioMixer
-from src.engines.render.ffmpeg_compositor import FFmpegCompositor
-from src.engines.render.motion_compositor import FFmpegMotionCompositor
-from src.engines.storage.storage_service import get_storage_service
 from src.services.tiers import get_tier, require_available
 
 
@@ -160,68 +145,47 @@ def run(cls, job_id: str, avatar_id: Optional[str] = "AUTO", auto_advance: bool 
         os.makedirs(frames_dir, exist_ok=True)
 
         premium_record = None
-        if use_3d:
-            cls._update_stage(db, job_id, "SCRIPTWRITING", "IN_PROGRESS", 80, "Designing 3D scenes for each narration beat...")
-            from src.agents.scene3d_director import Scene3DDirector
-            from src.engines.render.tier_free.studio3d_engine import Studio3DEngine
-            from src.services.concept_router import route as route_topic
-            route = route_topic(job.subject, job.topic_title, tier=tier, provider=script_gen)
-            cls._update_stage(db, job_id, "SCRIPTWRITING", "IN_PROGRESS", 80, f"Routed to the {route['label']} pack ({route['method']}). Designing 3D scenes...")
-            from src.services.config_loader import load_json as _cfg
-            premium_record = None
-            if tier_cfg.get("scene_mode") in ("generated_stills", "generated_clips") and route["pack"] in _cfg("premium.json")["supported_packs"]:
-                from src.services.premium.director import direct_premium_storyboard
-                cls._update_stage(db, job_id, "SCRIPTWRITING", "IN_PROGRESS", 82, "Planning shots and generating stills under the spend cap...")
-                result = direct_premium_storyboard(script=script, subject=job.subject, class_level=job.class_level, exam_type=job.exam_type,
-                                                   assets_dir=assets_dir, tier=tier, provider=script_gen, route=route)
-                storyboard, premium_record = result["storyboard"], result["premium"]
-            else:
-                storyboard = Scene3DDirector.direct_storyboard(
-                    route=route, script=script, subject=job.subject, class_level=job.class_level, exam_type=job.exam_type,
-                    assets_dir=assets_dir, tier=tier, provider=script_gen, look=reel_options.look_for(job)
-                )
-                if tier_cfg.get("scene_mode") in ("generated_stills", "generated_clips"):
-                    storyboard.qa = (storyboard.qa or []) + [f"{route['label']} renders on the in-house 3D engine inside Premium; the premium voice still applies."]
-            # Gate 1 previews come from the same 3D scenes the final video plays, one frame per scene.
-            # Vision QA scores each frame and re-designs low-scoring beats once before the creator sees them.
-            qa_notes = list(storyboard.qa or [])
-            if premium_record is None and _cfg("qa.json").get("enabled", True):
-                cls._update_stage(db, job_id, "SCRIPTWRITING", "IN_PROGRESS", 90, "Vision QA: reviewing each 3D scene...")
-                qa_notes += Scene3DDirector.vision_review(storyboard, assets_dir, frames_dir, tier=tier, provider=script_gen)
-                for scene in storyboard.scenes:
-                    scene.image_url = f"/media/jobs/{job_id}/storyboard_frames/scene_{scene.scene_number:02d}.png"
-            else:
-                preview_spec = Studio3DEngine.build_spec(storyboard, look=storyboard.style_bible)
-                mids = [sc.start_sec + 0.55 * (sc.end_sec - sc.start_sec) for sc in storyboard.scenes]
-                stills = Studio3DEngine.render_stills(preview_spec, mids, frames_dir, assets_dir=assets_dir)
-                for scene, still in zip(storyboard.scenes, stills):
-                    target = os.path.join(frames_dir, f"scene_{scene.scene_number:02d}.png")
-                    os.replace(still, target)
-                    scene.image_path = target
-                    scene.image_url = f"/media/jobs/{job_id}/storyboard_frames/scene_{scene.scene_number:02d}.png"
-            storyboard.qa = qa_notes or None
+        if not use_3d:
+            raise RuntimeError(f"Tier {job.generation_tier} has renderer {tier_cfg['renderer']!r}; only the studio3d renderer is supported")
+        cls._update_stage(db, job_id, "SCRIPTWRITING", "IN_PROGRESS", 80, "Designing 3D scenes for each narration beat...")
+        from src.agents.scene3d_director import Scene3DDirector
+        from src.engines.render.tier_free.studio3d_engine import Studio3DEngine
+        from src.services.concept_router import route as route_topic
+        route = route_topic(job.subject, job.topic_title, tier=tier, provider=script_gen)
+        cls._update_stage(db, job_id, "SCRIPTWRITING", "IN_PROGRESS", 80, f"Routed to the {route['label']} pack ({route['method']}). Designing 3D scenes...")
+        from src.services.config_loader import load_json as _cfg
+        premium_record = None
+        if tier_cfg.get("scene_mode") in ("generated_stills", "generated_clips") and route["pack"] in _cfg("premium.json")["supported_packs"]:
+            from src.services.premium.director import direct_premium_storyboard
+            cls._update_stage(db, job_id, "SCRIPTWRITING", "IN_PROGRESS", 82, "Planning shots and generating stills under the spend cap...")
+            result = direct_premium_storyboard(script=script, subject=job.subject, class_level=job.class_level, exam_type=job.exam_type,
+                                               assets_dir=assets_dir, tier=tier, provider=script_gen, route=route)
+            storyboard, premium_record = result["storyboard"], result["premium"]
         else:
-            cls._update_stage(db, job_id, "SCRIPTWRITING", "IN_PROGRESS", 80, f"Directing scenes with {avatar.name} ({avatar.title})...")
-            storyboard = SceneDirectorAgent.direct_storyboard(
-                script=script,
-                subject=job.subject,
-                class_level=job.class_level,
-                exam_type=job.exam_type,
-                tier=tier,
-                avatar=avatar
+            storyboard = Scene3DDirector.direct_storyboard(
+                route=route, script=script, subject=job.subject, class_level=job.class_level, exam_type=job.exam_type,
+                assets_dir=assets_dir, tier=tier, provider=script_gen, look=reel_options.look_for(job)
             )
-            VisualAssetFactory.reset_job_session()
+            if tier_cfg.get("scene_mode") in ("generated_stills", "generated_clips"):
+                storyboard.qa = (storyboard.qa or []) + [f"{route['label']} renders on the in-house 3D engine inside Premium; the premium voice still applies."]
+        # Gate 1 previews come from the same 3D scenes the final video plays, one frame per scene.
+        # Vision QA scores each frame and re-designs low-scoring beats once before the creator sees them.
+        qa_notes = list(storyboard.qa or [])
+        if premium_record is None and _cfg("qa.json").get("enabled", True):
+            cls._update_stage(db, job_id, "SCRIPTWRITING", "IN_PROGRESS", 90, "Vision QA: reviewing each 3D scene...")
+            qa_notes += Scene3DDirector.vision_review(storyboard, assets_dir, frames_dir, tier=tier, provider=script_gen)
             for scene in storyboard.scenes:
-                img_path = os.path.join(frames_dir, f"scene_{scene.scene_number:02d}.png")
-                VisualAssetFactory.render_scene_image(
-                    scene=scene,
-                    output_image_path=img_path,
-                    tier=tier,
-                    avatar=avatar
-                )
-                scene.image_path = img_path
                 scene.image_url = f"/media/jobs/{job_id}/storyboard_frames/scene_{scene.scene_number:02d}.png"
-
+        else:
+            preview_spec = Studio3DEngine.build_spec(storyboard, look=storyboard.style_bible)
+            mids = [sc.start_sec + 0.55 * (sc.end_sec - sc.start_sec) for sc in storyboard.scenes]
+            stills = Studio3DEngine.render_stills(preview_spec, mids, frames_dir, assets_dir=assets_dir)
+            for scene, still in zip(storyboard.scenes, stills):
+                target = os.path.join(frames_dir, f"scene_{scene.scene_number:02d}.png")
+                os.replace(still, target)
+                scene.image_path = target
+                scene.image_url = f"/media/jobs/{job_id}/storyboard_frames/scene_{scene.scene_number:02d}.png"
+        storyboard.qa = qa_notes or None
         script.storyboard = storyboard
         cls._update_stage(db, job_id, "SCRIPTWRITING", "COMPLETED", 100, f"Screenplay & {len(storyboard.scenes)} visual scenes generated.")
 

@@ -1,13 +1,11 @@
 import os
-import sys
 import click
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
 from rich.progress import Progress, SpinnerColumn, TextColumn
 
-from src.core.config import settings
-from src.models.schemas import ReelGenerationTier, ReelScript, QuizPayload
+from src.models.schemas import ReelGenerationTier
 from src.services.curriculum_resolver import curriculum_resolver
 from src.agents.curriculum_agent import CurriculumAgent
 from src.agents.script_agent import ScriptAgent

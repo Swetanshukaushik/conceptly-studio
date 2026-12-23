@@ -7,7 +7,6 @@ A task whose lease expired (the server died while it ran) is put back and resume
 import datetime
 import json
 import threading
-import time
 import uuid
 from typing import Any, Callable, Dict, Optional
 

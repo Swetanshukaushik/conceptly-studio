@@ -1,14 +1,13 @@
 """Reel API: Premium clip plans (review, approve, re-roll a scene's clip)."""
 import os
 import json
-from datetime import datetime
-from typing import List, Optional
-from fastapi import APIRouter, Depends, HTTPException, status, BackgroundTasks
+from typing import List
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from src.core.config import settings
 from src.database.session import get_db
-from src.models.entities import User, ReelJob, JobStage, ReelArtifact
+from src.models.entities import User, ReelJob
 from src.models.schemas import (
     CreateReelRequest,
     ReelJobRead,
@@ -21,11 +20,8 @@ from src.models.schemas import (
     ReelGenerationTier,
     JobStatus
 )
-from src.engines.visuals.visual_factory import VisualAssetFactory
 from src.api.auth import get_current_user
-from src.pipeline.orchestrator import PipelineOrchestrator
-from src.services.llm_factory import LLMFactory
-from src.services.tiers import catalog as tiers_catalog, get_tier, require_available
+from src.services.tiers import catalog as tiers_catalog, get_tier
 from src.api.reels_common import format_job_response  # noqa: F401
 
 router = APIRouter()

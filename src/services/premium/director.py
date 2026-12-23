@@ -261,7 +261,6 @@ def make_held_clips(storyboard: Dict[str, Any], premium: Dict[str, Any], assets_
                     cache: Any = "default") -> List[int]:
     """Pays for the clips a held run planned, once, from the stills it already made: nothing earlier is asked again. Beats that already have a clip
     are left alone. The job's cap covers stills and clips together. Returns the beats that now have a clip."""
-    from src.services.tiers import get_tier
     beats = _beats_of(storyboard)
     pack = (storyboard.get("route") or {}).get("pack") or premium.get("pack")
     ckpt = Checkpoint(os.path.dirname(assets_dir) or ".", beats, pack)
@@ -345,7 +344,6 @@ def regenerate_beat_clip(storyboard: Dict[str, Any], premium: Dict[str, Any], be
     """Redoes only the clip of one beat, from its already accepted still. A clip that is finished and unchanged costs nothing; `force` asks the
     model for a new take (one clip is paid for). A clip the reviewer rejected earlier is retried here, since asking is the explicit choice.
     Updates the stored scene, per-beat record and clip totals in place. Returns True when the beat now has a clip."""
-    from src.services.tiers import get_tier
     scenes = {s["scene_number"]: s for s in storyboard["scenes"]}
     beats = [{"beat": s["scene_number"], "act": s.get("act_number", 1), "text": s["spoken_line"], "seconds": float(s["end_sec"]) - float(s["start_sec"])} for s in storyboard["scenes"]]
     pack = (storyboard.get("route") or {}).get("pack") or premium.get("pack")

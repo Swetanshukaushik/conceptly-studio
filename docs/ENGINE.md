@@ -1,0 +1,75 @@
+# Conceptly Studio: how it works and what comes next
+
+This is the one current description of the studio. It replaces the older plan and blueprint documents (ENGINE_PLAN, ENGINE_2027_PLAN, ENGINE_IMPROVEMENTS_V2, SYSTEM_BLUEPRINT, ARCHITECTURE_FLOW and others), which are in git history up to commit `b006316`. Generated reports stay separate: `visual_eval.md`, `writer_eval.md`, `published_review.md`, `LIVE_CATALOG.md`, `tracker/`. Tier prices and limits: `TIERS.md`. The backend contract: `../STUDIO_INTEGRATION_CONTRACT.md`.
+
+## 1. The pipeline
+
+A reel is a job in `conceptly_studio.db` (`reel_jobs`), worked by the queue (`src/services/queue.py`) in three stages with two creator gates.
+
+| Stage | File | What happens |
+|---|---|---|
+| 1 Blueprint | `src/pipeline/stage1_blueprint.py` | curriculum and fact dossier, script (`writer_v2`), fact check, then the visual plan by `Scene3DDirector`, one still per beat for Gate 1 |
+| 2 Quiz | `src/pipeline/stage2_quiz.py` | checkpoint questions, checked against the narration (`quality_gate`) |
+| 3 Video | `src/pipeline/stage3_video.py` | voice (Kokoro, local), word timings (Whisper), mix with music and effects, lip sync, render with `Studio3DEngine`, publish |
+
+Every tier renders with the in-house 3D engine (`config/tiers.json`, renderer `studio3d`). The older 2.5D clip engines were removed on 2026-12-23. The text-card renderer remains only as the fallback for a script without a storyboard.
+
+Language models: `src/services/llm_factory.py`. Gemini is the default provider; with no prepaid credit it falls back to the signed-in Claude Code (developer mode, no cost). `ENGINE=CLAUDE_CODE` forces it.
+
+## 2. The visual plan (designer)
+
+`src/agents/scene3d_director.py` asks the model for one 3D scene per narration beat.
+- Prompt: `config/prompts/scene3d_director.md`, filled with the renderer manual (`config/scene_vocabulary.json`), layouts, the subject pack (`config/packs/*.json`, with a suggested look and a `look_note`), the prop library (`config/props/*.json`) and the looks (`config/looks/*.json`).
+- Teaching kit: a `teach` object (`src/services/teach_kit.py` plus `teach_geometry`, `teach_numbers`, `teach_science`, `teach_nature`, `teach_lab`) expands into a correctly staged, labelled and timed arrangement in code (combine, groups, share, compare, number line, separation, creature, vessel, thermometer, plant and more). Import `teach_kit` before the submodules.
+- After planning: repair, `teach.expand`, `framing.normalize` (cameras become `camera.fit`), then `_lint_beats` renders each beat headless and collects problems. Hard problems are redesigned once; messages in `SOFT_MARKERS` are advice only.
+- Rules that matter for how reels look: real things are library models, props or teach pieces, never blobs; real things name their material ("wood", "steel", "cardboard"...); real things are shown in a photographed look (`lab_photoreal`, `hall_real`, `field_real`, `garden_real`, `outdoor_daylight`); diagram looks (`maths_navy`, `obsidian_lab`, `daylight_studio`) are for graphs, fields and atoms.
+
+## 3. The renderer (`studio3d/`)
+
+three.js 0.186 in headless Chrome, driven by `studio3d/render.mjs` (stills or a full reel, one renderer at a time: two crash a 16 GB Mac).
+- `web/engine.js`: scenes, objects, materials, cameras, physics hookup, post-processing (bloom, depth of field with a sharp pass for labels, ambient occlusion), and the checks (`layoutReport`, `accuracyReport`, `mustShowReport`, `frameStats`) that `web/index.html` runs per frame.
+- `web/overlay.js`: labels, tags, cards and captions. `web/physics.js`: the 2D rigid-body simulator. `web/vrm_narrator.js`: Professor Albie (the only character). `web/photo_narrator.js`: kept for the paused photo persona.
+- Materials: a look's presets (`config/looks/*.json`) plus real photographed surfaces. A material word (config `render.json` `surfaceWords`, for example "wooden" to `wood` or "steel" to `brushed_steel`) gives an object that surface. A colour given with it tints the photo to that colour. Flat models whose parts are named `wood` or `metal` get the surfaces too, with box-projected UVs. All other materials get subtle wear (uneven colour, smudged shine, fine bumps).
+- Grass: real blades around grounded subjects, mown near small subjects, calmed by distance and defocus so it never glitters.
+- Faint subjects get a soft rim light, not a drawn outline.
+
+## 4. Assets (`config/assets/library.json`, files in `studio3d/library/`)
+
+CC0 or public domain only (BodyParts3D, CC BY 4.0, is the recorded exception). The library folder is not committed: `venv/bin/python scripts/fetch_assets.py` downloads and verifies everything, `--check` only reports. Contents: HDRI environments (Poly Haven), models (Poly Haven, Kenney, Quaternius), molecules, planet maps (NASA), 23 photographed surfaces (Poly Haven and ambientCG, 2K) and the Albie avatar.
+
+## 5. Checking quality
+
+| Tool | What it measures |
+|---|---|
+| `scripts/realism_scorecard.py --label X --against Y` | 8 fixed scenes scored 0 to 10 for photographic realism by the reviewer; sheets in `output/realism/` |
+| `scripts/eval_visual.py --set core --label L` | full designer runs on fixed topics, scored for teaching and look; summary in `docs/visual_eval.md` |
+| `scripts/eval_writer.py` | the script writer; `docs/writer_eval.md` |
+| `scripts/review_published.py` | reviews live reels; `docs/published_review.md` |
+| `venv/bin/python -m pytest -q tests` | about 430 tests, 7 minutes (run on `tests/`, not the repo root, which also holds Blender's bundled files) |
+
+Realism scorecard history: 2.88 (baseline) to 3.12 (wear, rim light) to 3.75 (real surfaces), out of 10.
+
+## 6. Realism roadmap
+
+Agreed order, with status:
+1. Realism scorecard: done.
+2. Real photographed surfaces: done (23 sets, material words, tinting, flat-model parts).
+3. Surface imperfections: done (wear shader).
+4. Designer uses all of it: done in the prompt and packs (material words, photographed looks); measure with the next `eval_visual` run.
+5. Photoscanned models (Poly Haven): about 100 everyday objects to replace low-poly ones. Next.
+6. Objects settle and rest on surfaces (no floating; contact shadows).
+7. Set kits: lab bench, classroom, kitchen, garden bed, pond edge, workshop, so objects sit in a room.
+8. More photographed environments, with matching ground.
+9. Lighting: soft area lights, real exposure, AgX tone mapping, less bloom on real-size scenes (the blown-out furniture).
+10. Camera: motion blur, handheld drift, lens lengths.
+11. Liquids, steam, smoke, fire.
+12. Animals: more realistic models, fur, gaits.
+13. Plants, trees and nature scatter.
+
+All reels are regenerated once the engine work is complete; until then, check changes with a few targeted stills, not re-renders.
+
+## 7. Operations
+
+- Class 6 science (48 reels) is live through Supabase. The Class 7 maths batch is paused at 13 of 30 (held queue tasks; resume by setting them back to `queued` and restarting `scripts/publish_ready.py --class 7 --subject Mathematics --apply --watch`).
+- `scripts/ncert_run.py` turns the 555 NCERT prompt packs (`curriculum/ncert/`) into jobs: dry run by default, `--apply`, `--work`, `--max-spend`.
+- Commit directly on `main`. Secrets stay in `.env`; NCERT PDFs and text stay local and git-ignored.

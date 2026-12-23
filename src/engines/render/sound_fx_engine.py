@@ -1,9 +1,7 @@
 import math
 import random
-import wave
-import struct
-from typing import List, Optional, Dict, Any
-from src.models.schemas import SceneBeat, Storyboard
+from typing import List, Optional
+from src.models.schemas import Storyboard
 
 class SoundFXEngine:
     """

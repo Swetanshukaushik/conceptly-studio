@@ -3,7 +3,6 @@ settling, pouring off, filtering, evaporating), star patterns with their joining
 Star), small animals built recognisably (insects, frog and tadpole, fish, bird, snail, earthworm) and cloth that dries."""
 from __future__ import annotations
 
-import math
 from typing import Any, Dict, List, Sequence
 
 from src.services.teach_kit import GLASS, Obj, _appear, _draw, _f, _label, _mat, _p, _r, _seg

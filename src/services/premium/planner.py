@@ -46,7 +46,7 @@ def _clip_text(name: str) -> str:
 
 
 def system_prompt(pack_name: Optional[str], clips: bool = False) -> str:
-    from src.services.concept_router import get_pack, pack_prompt
+    from src.services.concept_router import get_pack
     pack = get_pack(pack_name)
     pack_text = f"Domain: {pack['label']}. " + pack.get("summary", "")
     extra = style.style_for(pack_name)

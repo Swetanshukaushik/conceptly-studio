@@ -1,5 +1,5 @@
 import os
-from typing import List, Tuple, Optional
+from typing import List, Optional
 from PIL import Image, ImageDraw, ImageFont
 from src.models.schemas import ActScript, ReelScript
 

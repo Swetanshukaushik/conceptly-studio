@@ -5,7 +5,7 @@ reading, and a plant with its parts (roots, stem, leaves, flower) that can grow 
 from __future__ import annotations
 
 import math
-from typing import Any, Dict, List, Optional, Sequence
+from typing import Any, Dict, List
 
 from src.services.teach_kit import GLASS, Obj, _f, _label, _mat, _p, _r
 

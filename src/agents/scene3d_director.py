@@ -94,7 +94,7 @@ class Scene3DDirector:
             pack_text = pack_text.replace("{{CHEM_RECIPES}}", "\n".join(f"- {n}: {r['about']} Hint: {r['hint']}\n  params = {json.dumps(r['params'], separators=(',', ':'))}" for n, r in recipes.items()))
         looks = load_looks()
         look_lines = "\n".join(f"- {n}: {l['description']} Materials: {', '.join(l['materials'])}. Palette names: {', '.join(l['palette'])}." for n, l in looks.items())
-        import glob, os
+        import os
         from src.services.config_loader import CONFIG_DIR
         examples = []
         for path in [os.path.join(CONFIG_DIR, "prompts", "scene3d_example_kit.json")]:   # the kit-first example; the older scene3d_example*.json files are test fixtures

@@ -2,7 +2,7 @@
 Nothing here calls a provider. A clip that fails any of these checks is skipped for free and the beat keeps its still."""
 import re
 import shutil
-from typing import Any, Dict, List, Optional
+from typing import Any, List, Optional
 
 from src.services.premium import style
 

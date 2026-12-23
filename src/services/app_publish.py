@@ -11,7 +11,7 @@ import os
 import re
 import subprocess
 import urllib.request
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Optional
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 APP_BACKEND = os.environ.get("APP_BACKEND_DIR", os.path.join(os.path.dirname(ROOT), "Conceptly", "apps", "backend"))

@@ -2,7 +2,6 @@
 a gentle pop when a card or tag appears, a chime for the closing sticker, and a ticking countdown for quiz moments. Mixed well under the voice; the renderer's
 loudness normalisation then levels the whole track. Settings: config/audio.json -> "sfx".
 """
-import math
 import os
 import wave
 from typing import Any, Dict, List, Optional, Tuple

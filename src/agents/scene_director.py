@@ -1,7 +1,7 @@
-import re
-from typing import List, Optional, Any, Dict
-from src.models.schemas import ReelScript, Storyboard, SceneBeat, VisualModality, CameraMotion, ReelGenerationTier, HudOverlay
+from typing import List, Optional, Any
+from src.models.schemas import ReelScript, Storyboard, SceneBeat, VisualModality, CameraMotion, ReelGenerationTier
 from src.services.llm_factory import LLMFactory
+from src.core.config import settings
 
 class SceneDirectorAgent:
     """

@@ -7,7 +7,7 @@ tracking is unchanged. Select it with `"transport": "rest"` in config/llm_models
 import base64
 import io
 from types import SimpleNamespace
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any, Callable, Dict, Optional
 
 API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 _key: Dict[str, Optional[str]] = {"api_key": None}

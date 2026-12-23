@@ -5,28 +5,16 @@ import hashlib
 import os
 import json
 from src.services import reel_options
-from datetime import datetime
-from typing import Optional, List, Dict, Any
-from sqlalchemy.orm import Session
 
 from src.core.config import settings
 from src.database.session import SessionLocal
-from src.models.entities import ReelJob, JobStage, ReelArtifact
-from src.models.schemas import JobStatus, ReelGenerationTier, ReelScript, QuizPayload, DomainPedagogyDossier, PREMIUM_FAMILY
-from src.services.curriculum_resolver import curriculum_resolver
-from src.agents.curriculum_agent import CurriculumAgent
-from src.agents.script_agent import ScriptAgent
-from src.agents.factcheck_agent import FactCheckAgent
-from src.agents.quiz_agent import QuizAgent
-from src.services.llm_factory import LLMFactory
-from src.agents.scene_director import SceneDirectorAgent
-from src.engines.visuals.visual_factory import VisualAssetFactory
+from src.models.entities import ReelJob, ReelArtifact
+from src.models.schemas import JobStatus, ReelGenerationTier, ReelScript, PREMIUM_FAMILY
 from src.engines.tts.tts_engine import TTSFactory, EdgeTTSEngine
 from src.engines.render.subtitle_generator import SubtitleGenerator
 from src.engines.render.card_renderer import CardRenderer
 from src.engines.render.audio_mixer import AudioMixer
 from src.engines.render.ffmpeg_compositor import FFmpegCompositor
-from src.engines.render.motion_compositor import FFmpegMotionCompositor
 from src.engines.storage.storage_service import get_storage_service
 from src.services.tiers import get_tier, require_available
 
@@ -126,14 +114,6 @@ def run(cls, job_id: str):
         # 4. Cinematic Motion Compositing
         final_mp4_path = os.path.join(job_output_dir, f"reel_{job_id}.mp4")
 
-        # Enforce External Video Tool Requirement: strictly NO fallbacks
-        if tier == ReelGenerationTier.ULTRA or (tier in PREMIUM_FAMILY and get_tier(job.generation_tier)["renderer"] != "studio3d"):
-            if not (settings.FAL_KEY or settings.KLING_API_KEY or settings.RUNWAY_API_KEY or settings.LUMA_API_KEY):
-                raise RuntimeError(
-                    f"Missing External Video AI Tool: Tier '{tier.value}' requires an external video diffusion model. "
-                    "Please set FAL_KEY (recommended for Fal.ai Kling / LTX), KLING_API_KEY, or RUNWAY_API_KEY in your .env file."
-                )
-
         tier_cfg = require_available(job.generation_tier)
         if tier_cfg["renderer"] == "studio3d":
             from src.engines.render.tier_free.studio3d_engine import Studio3DEngine
@@ -154,16 +134,6 @@ def run(cls, job_id: str):
             )
             if render_info.get("warnings"):
                 print("⚠️ studio3d warnings:", render_info["warnings"])
-        elif script.storyboard and script.storyboard.scenes:
-            cls._update_stage(db, job_id, "VIDEO_COMPOSITING", "IN_PROGRESS", 80, f"Synthesizing {len(script.storyboard.scenes)} moving video clips ({tier.value} tier)...")
-            FFmpegMotionCompositor.composite_storyboard(
-                storyboard=script.storyboard,
-                audio_path=mixed_audio_path,
-                output_mp4_path=final_mp4_path,
-                ass_subtitle_path=ass_path,
-                tier=tier,
-                avatar=avatar
-            )
         else:
             # Fallback to procedural card frames
             cls._update_stage(db, job_id, "VIDEO_COMPOSITING", "IN_PROGRESS", 80, "Encoding procedural card frames...")

@@ -1710,11 +1710,6 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     try { const f = numeric(v, this.warn)({ ...scope.ctxExtra, t: 0, p: 0, T: 0 }); return Number.isFinite(f) ? f : d; } catch { return d; }
   }
 
-  sizeRef(o, node, key, scope, toVec) {
-    const f = numeric(o[key] ?? 0.5, this.warn);
-    node.userData.sizeFn = (c) => toVec(f(c));
-  }
-
   makeLabel(o0, look) {
     const o = { ...o0, text: String(o0.text ?? '').replace(/^\((-?\d+(?:\.\d+)?)\)$/, '$1') };   // prefab params that contain an operator arrive parenthesised: show plain numbers as numbers
     const res = this.cfg.renderer.labelResolution; const fam = this.cfg.typography.family;

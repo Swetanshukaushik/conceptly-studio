@@ -6,7 +6,6 @@ import re
 import time
 from typing import Any, Callable, Dict, List, Optional
 
-from src.services.config_loader import load_json
 from src.services.media.ledger import BudgetExceeded
 from src.services.media.providers import ImageRequest, MediaGateway, ProviderError
 from src.services.premium import style

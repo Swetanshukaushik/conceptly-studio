@@ -1,14 +1,12 @@
 """Reel API: system status, spend, queue, domain packs, config status and the live architecture page."""
 import os
-import json
 from datetime import datetime
-from typing import List, Optional
-from fastapi import APIRouter, Depends, HTTPException, status, BackgroundTasks
+from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from src.core.config import settings
 from src.database.session import get_db
-from src.models.entities import User, ReelJob, JobStage, ReelArtifact
+from src.models.entities import User, ReelJob
 from src.models.schemas import (
     CreateReelRequest,
     ReelJobRead,
@@ -21,11 +19,9 @@ from src.models.schemas import (
     ReelGenerationTier,
     JobStatus
 )
-from src.engines.visuals.visual_factory import VisualAssetFactory
 from src.api.auth import get_current_user
-from src.pipeline.orchestrator import PipelineOrchestrator
 from src.services.llm_factory import LLMFactory
-from src.services.tiers import catalog as tiers_catalog, get_tier, require_available
+from src.services.tiers import catalog as tiers_catalog
 from src.api.reels_common import format_job_response  # noqa: F401
 
 router = APIRouter()
@@ -126,7 +122,6 @@ def get_live_system_architecture(db: Session = Depends(get_db)):
     of every engine component, provider, stage, and generation tier.
     """
     import shutil
-    import glob
 
     # 1. Probe Providers & Hardware
     ffmpeg_path = shutil.which("ffmpeg") or ("/opt/homebrew/bin/ffmpeg" if os.path.exists("/opt/homebrew/bin/ffmpeg") else None)
@@ -283,16 +278,16 @@ def get_live_system_architecture(db: Session = Depends(get_db)):
         },
         {
             "stage_id": "STAGE_3_MOTION_RENDER",
-            "name": "3.4. 3D Living World & Motion Video Compositor",
-            "component": "AvatarMotionEngine & VideoClipEngine",
+            "name": "3.4. Studio3D Renderer",
+            "component": "Studio3DEngine (three.js, studio3d/)",
             "category": "Visual Rendering",
-            "provider": "Modular Visual Pipeline (Flash 2.5D, Living Avatar, Neural STEM, Cinema Diffusion, Kurzgesagt)",
+            "provider": "In-house real-time 3D engine, rendered locally in headless Chrome",
             "status": "OPERATIONAL",
             "status_code": "PASSING",
-            "what_it_does": "Synthesizes 1080x1920 30fps vertical video scenes with 2.5D camera push-in dolly zoom, neural visual keyframes, living world environments, and character presence. 100% dynamic neural generation with zero hardcoded procedural math simulations or keyword dispatchers.",
-            "pros": ["100% dynamic AI neural image generation (FLUX.1 / DALL-E 3)", "Dynamic Wikimedia archive discovery for any topic", "Characters situated in authentic 3D spatial environments", "Zero hardcoded procedural fallbacks or keyword dispatchers", "Sub-2.5s render speed per scene beat"],
-            "cons": ["Tier 4 (generative video diffusion) requires active Fal.ai or Runway credits"],
-            "current_health": "100% Passing. Purely dynamic neural and character motion rendering."
+            "what_it_does": "Renders every tier's reel at 1080x1920 30fps from the designed 3D scenes: physically based lighting, photographed environments and surfaces, physics simulation, teaching pieces, the narrator and synced captions.",
+            "pros": ["No image or video generation cost", "Layout, accuracy and must-show checks on every beat", "Deterministic: the same plan renders the same video"],
+            "cons": ["Renders one reel at a time on this machine"],
+            "current_health": "Passing. All tiers use this renderer."
         },
         {
             "stage_id": "STAGE_3_QA",

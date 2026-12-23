@@ -1,6 +1,6 @@
 import uuid
 import httpx
-from typing import Optional, Dict, Any, List
+from typing import Optional, Dict, Any
 from src.core.config import settings
 
 # Built-in curriculum seed database for fast offline development and fallback

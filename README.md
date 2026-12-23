@@ -1,13 +1,13 @@
 # Conceptly Studio 🎬🤖
 
 **Enterprise Autonomous 9:16 Vertical Reel Generation Platform & Creator Studio**  
-Designed for NCERT (Classes 6–10), IIT-JEE, NEET, and UPSC curricula, conforming strictly to [CONTRACT.md](CONTRACT.md) and syncing directly into Conceptly Core.
+Designed for NCERT (Classes 6–10), IIT-JEE, NEET, and UPSC curricula, conforming strictly to [STUDIO_INTEGRATION_CONTRACT.md](STUDIO_INTEGRATION_CONTRACT.md) and syncing directly into Conceptly Core.
 
 ---
 
 ## ⚡ Key Highlights
 
-* **Four generation tiers:** Free (animated 3D engine, local voice), Premium (generated pictures, premium voice, source-checked facts), Premium Video (a few generated clips, approved by price) and Ultra (a clip on most beats). What each does, measured costs and limits: [`docs/TIERS.md`](docs/TIERS.md).
+* **Four generation tiers:** Free (animated 3D engine, local voice), Premium (generated pictures, premium voice, source-checked facts), Premium Video (a few generated clips, approved by price) and Ultra (a clip on most beats). What each does, measured costs and limits: [`docs/TIERS.md`](docs/TIERS.md). How it all works and the roadmap: [`docs/ENGINE.md`](docs/ENGINE.md).
 * **Strategic 3-Gate Human-in-the-Loop (HITL) Workflow:**
   * **Gate 1:** Creative Blueprint & 4-Act Screenplay Review (Word meter, hook paradox, visual directions).
   * **Gate 2:** Pedagogical Assessment Checkpoint (MCQs, distractors, and explanations).

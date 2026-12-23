@@ -75,7 +75,7 @@ def _contact_sheet(items: list, out_dir: str, width: int, first: int = 0, name: 
 
 
 def _judge_with_claude_code(items: list, prompt: str, cfg: dict) -> Dict[int, Dict[str, Any]]:
-    import os, tempfile
+    import tempfile
     from pydantic import BaseModel
     from src.services.llm_factory import LLMFactory
 

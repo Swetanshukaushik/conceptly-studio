@@ -1,31 +1,13 @@
-import hashlib
 import os
 import json
-from src.services import reel_options
 from datetime import datetime
-from typing import Optional, List, Dict, Any
+from typing import Optional, Dict, Any
 from sqlalchemy.orm import Session
 
-from src.core.config import settings
 from src.database.session import SessionLocal
-from src.models.entities import ReelJob, JobStage, ReelArtifact
-from src.models.schemas import JobStatus, ReelGenerationTier, ReelScript, QuizPayload, DomainPedagogyDossier, PREMIUM_FAMILY
-from src.services.curriculum_resolver import curriculum_resolver
-from src.agents.curriculum_agent import CurriculumAgent
-from src.agents.script_agent import ScriptAgent
-from src.agents.factcheck_agent import FactCheckAgent
-from src.agents.quiz_agent import QuizAgent
-from src.services.llm_factory import LLMFactory
-from src.agents.scene_director import SceneDirectorAgent
-from src.engines.visuals.visual_factory import VisualAssetFactory
-from src.engines.tts.tts_engine import TTSFactory, EdgeTTSEngine
-from src.engines.render.subtitle_generator import SubtitleGenerator
-from src.engines.render.card_renderer import CardRenderer
-from src.engines.render.audio_mixer import AudioMixer
-from src.engines.render.ffmpeg_compositor import FFmpegCompositor
-from src.engines.render.motion_compositor import FFmpegMotionCompositor
-from src.engines.storage.storage_service import get_storage_service
-from src.services.tiers import get_tier, require_available
+from src.models.entities import ReelJob, JobStage
+from src.models.schemas import ReelScript
+from src.services.tiers import get_tier
 
 class PipelineOrchestrator:
     """

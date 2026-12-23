@@ -4,9 +4,9 @@ screen are true. Flat pieces stand in the x-y plane facing the camera; solids si
 from __future__ import annotations
 
 import math
-from typing import Any, Dict, List, Sequence
+from typing import Any, Dict, List
 
-from src.services.teach_kit import Obj, _appear, _box, _draw, _f, _label, _mat, _num, _p, _r, _seg, _vanish
+from src.services.teach_kit import Obj, _appear, _box, _draw, _f, _label, _mat, _num, _p, _r, _seg
 
 FILL = "#9ec1ea"
 

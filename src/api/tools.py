@@ -19,7 +19,7 @@ from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from src.api.auth import get_current_user
-from src.database.session import SessionLocal, get_db
+from src.database.session import get_db
 from src.models.entities import User
 
 router = APIRouter(prefix="/tools", tags=["Studio tools"])

@@ -8,7 +8,7 @@ import re
 from collections import Counter
 from typing import Any, Dict, List, Tuple
 
-from src.services.teach_kit import Obj, _appear, _box, _draw, _f, _label, _mat, _num, _p, _r, _seg, _vanish
+from src.services.teach_kit import Obj, _appear, _box, _draw, _f, _label, _mat, _p, _r, _seg
 
 # Elements 1-20 (symbol, name, mass number of the commonest isotope) and CPK-like colours
 ELEMENTS = [("H", "hydrogen", 1), ("He", "helium", 4), ("Li", "lithium", 7), ("Be", "beryllium", 9), ("B", "boron", 11), ("C", "carbon", 12),

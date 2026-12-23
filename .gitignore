@@ -54,7 +54,7 @@ Thumbs.db
 reels_library/*.mp4
 
 # Local voice model and its isolated Python environment (large, downloaded per machine)
-models/
+/models/
 
 # Free asset library (re-created by scripts/fetch_assets.py from config/assets/library.json)
 studio3d/library/

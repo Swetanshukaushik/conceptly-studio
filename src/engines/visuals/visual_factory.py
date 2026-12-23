@@ -1,14 +1,12 @@
 import os
-import math
-import random
 import urllib.request
 import urllib.parse
 import json
-from typing import Optional, List, Any, Dict
+from typing import Optional, List, Any
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 from src.core.config import settings
-from src.models.schemas import SceneBeat, VisualModality, ReelGenerationTier
+from src.models.schemas import SceneBeat, ReelGenerationTier
 
 class VisualAssetFactory:
     """

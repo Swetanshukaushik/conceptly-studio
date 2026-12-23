@@ -1,6 +1,4 @@
-import os
-import json
-from typing import Optional, List, Dict, Any
+from typing import Optional
 from src.core.config import settings
 from src.models.schemas import DomainPedagogyDossier, ReelGenerationTier
 from src.agents.curriculum_agent import ConceptBreakdown
