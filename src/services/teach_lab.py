@@ -140,9 +140,9 @@ def _vessel_one(vid: str, x: float, it: Dict[str, Any], default_shape: str, row:
     if it.get("heat"):   # a burner flame under the vessel; the liquid bubbles once it is hot
         ht = it["heat"] if isinstance(it["heat"], dict) else {}; h0 = float(ht.get("at", 0.5))
         out += [{"type": "cylinder", "id": f"{vid}_burner", "radius": 0.07, "height": 0.28, "position": _p(x, -0.42, 0), "material": _mat("#4a4f5c", metalness=0.6, roughness=0.35)},
-                {"type": "cone", "id": f"{vid}_flame", "radius": 0.06, "height": 0.2, "scale": [1, "1+0.15*sin(23*t)", 1], "position": _p(x, -0.18, 0), "material": {"color": "#5aa8ff", "emissive": "#3d7dff", "emissiveIntensity": 1.6, "opacity": 0.85},
-                 "appear": {"at": _r(h0), "duration": 0.3}},
-                {"type": "glow", "id": f"{vid}_flameglow", "position": _p(x, -0.16, 0), "size": 0.3, "color": "#ffb347", "intensity": 0.6, "appear": {"at": _r(h0), "duration": 0.3}},
+                {"type": "flame", "id": f"{vid}_flame", "kind": "burner", "size": 0.2, "position": _p(x, -0.28, 0), "appear": {"at": _r(h0), "duration": 0.3}},
+                {"type": "atmosphere", "id": f"{vid}_steam", "preset": "steam", "position": _p(x, 0, 0), "source": [0, _r(top), 0], "area": [_r(R_in * 3), 0.9, _r(R_in * 3)],
+                 "visible": f"t-{_r(h0 + float(ht.get('boil_after', 1.5)))}"},
                 {"type": "particles", "id": f"{vid}_boil", "count": 30, "position": _p(x, 0, 0), "x": f"{_r(R_in * 0.8)}*(hash(i*3.1)*2-1)", "z": f"{_r(R_in * 0.5)}*(hash(i*7.7)*2-1)",
                  "y": f"{_r(shape[0][1] + 0.02)}+{_r(max(0.02, lv_y - shape[0][1] - 0.04))}*mod(t*0.7+hash(i*1.3),1)", "radius": "0.01+0.01*hash(i*5.3)", "color": "#ffffff",
                  "visible": f"t-{_r(h0 + float(ht.get('boil_after', 1.5)))}"}]
