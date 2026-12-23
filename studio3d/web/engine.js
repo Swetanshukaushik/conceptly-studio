@@ -1262,7 +1262,17 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     const margin = cam.margin ?? 1.12, topSafe = cam.topSafe ?? topDef, capSafe = cam.captionSafe ?? capDef, fov = cam.fov ?? 34;
     const dirAt = (az) => new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
     const solve = () => {   // a first framing shows where the camera will stand; objects hiding behind others there are spread apart, then the real framing
-      if (!st.settled) { st.settled = true; if (cam.settle !== false && self.cfg.renderer.settle !== false) self.settle(scope, root, dur); }
+      if (!st.settled) {
+        st.settled = true;
+        const room = root.children.find((n) => n.name === '__set');
+        if (room) {   // big abstract subjects (a 3 m cell, a lens diagram) would look over the room's walls into the dark: the room grows around them
+          const b = new THREE.Box3(), tb = new THREE.Box3(); root.updateMatrixWorld(true);
+          for (const n of root.children) if (n !== room && n.userData.kind && !n.userData.background && !n.userData.helper && !['label', 'particles', 'atmosphere', 'light', 'glow', 'presenter', 'actor', 'person_head'].includes(n.userData.kind)) n.traverse((m) => { if (m.isMesh && m.geometry) { tb.setFromObject(m); if (!tb.isEmpty()) b.union(tb); } });
+          const D = b.isEmpty() ? 0 : Math.max(b.max.x - b.min.x, b.max.y - Math.max(0, b.min.y), b.max.z - b.min.z), k = Math.min(6, D / 1.6);
+          if (k > 1) { room.userData.baseScale = [k, k, k]; room.scale.setScalar(k); room.updateMatrixWorld(true); }
+        }
+        if (cam.settle !== false && self.cfg.renderer.settle !== false) self.settle(scope, root, dur);
+      }
       if (cam.spread !== false && !st.spread) { st.spread = true; const s0 = solveOnce(); self.spreadApart(scope, root, dur, s0.c.clone().add(dirAt(az0).multiplyScalar(s0.d * (1 - push))), dirAt(az0).negate(), fov); }
       return solveOnce();
     };
