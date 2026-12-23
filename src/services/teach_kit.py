@@ -805,12 +805,18 @@ from src.services import teach_numbers as _num_kit  # noqa: E402  (numbers, alge
 MOVES.update(_num_kit.MOVES); DOCS.update(_num_kit.DOCS); WRITER_MENU.update(_num_kit.WRITER_MENU)
 from src.services import teach_science as _sci_kit  # noqa: E402  (science pieces)
 MOVES.update(_sci_kit.MOVES); DOCS.update(_sci_kit.DOCS); WRITER_MENU.update(_sci_kit.WRITER_MENU)
+from src.services import teach_nature as _nat_kit  # noqa: E402  (mixtures, star patterns, small animals, cloth)
+MOVES.update(_nat_kit.MOVES); DOCS.update(_nat_kit.DOCS); WRITER_MENU.update(_nat_kit.WRITER_MENU)
 
 # Which pieces each subject pack is shown in full (the designer's manual lists the rest by name only).
 _ALL = set(MOVES)
 HERO_HINTS = {   # what the designer most often gets wrong when it draws these heroes by hand
     "angle": "for an angle on a clock use clock: true with hours (or degrees): the piece draws the dial and hands that turn; a clock model's hands are fixed at one time and cannot show an angle. To compare angles use angles: [{...}, {...}] (side by side, e.g. acute, obtuse, reflex together); to show two angles are equal whatever their arm lengths, add slide_at (the later ones slide onto the first)",
     "balance": "use stage (start | remove | share | solve) so each beat plays only its own step, and wrong: \"left_only\" for the mistake beat",
+    "constellation": "star patterns belong on a night sky: use the deep_space look (a daylight or photo look shows them on a white sky); for finding north use name big_dipper with pole_star: true",
+    "separation": "use one kind per beat (settle, then decant, then filter, then evaporate) so each beat plays only its own step; the glassware is real and see-through, never solid cylinders",
+    "creature": "an animal named in the narration is a creature of that kind (or a library animal model), never a capsule, sphere or blob; give it a path or do to make it move",
+    "cloth": "compare open and folded with items [{spread: open}, {spread: folded}] so the drying speeds differ on screen",
     "orbit": "for the phases use kind phases with positions (the one or two Moon places this beat talks about), not a hand-built Earth and Moon",
 }
 
@@ -818,7 +824,7 @@ PIECE_PACKS = {
     "maths": {"fraction_shape", "number_line", "area_grid", "working", "angle", "measure", "coordinate_plane", "graph_live", "shape_2d", "rearrange", "symmetry",
               "circle_parts", "unit_circle", "solid", "place_value", "decimal_grid", "pattern", "balance", "algebra_tiles", "bar_model", "double_number_line",
               "factor_tree", "chart", "chance", "labelled"},
-    "physics": {"forces", "rays", "circuit", "graph_live", "wave", "magnet_field", "orbit", "measure", "labelled", "flow_path", "particle_box", "chart", "working", "coordinate_plane"},
-    "chemistry": {"beakers", "particle_box", "ph_scale", "atom_model", "reaction", "labelled", "flow_path", "chart", "working"},
-    "biology": {"cell", "flow_path", "life_cycle", "cross_section", "labelled", "chart", "beakers", "particle_box"},
+    "physics": {"forces", "rays", "circuit", "graph_live", "wave", "magnet_field", "orbit", "constellation", "cloth", "measure", "labelled", "flow_path", "particle_box", "chart", "working", "coordinate_plane"},
+    "chemistry": {"beakers", "separation", "cloth", "particle_box", "ph_scale", "atom_model", "reaction", "labelled", "flow_path", "chart", "working"},
+    "biology": {"cell", "creature", "flow_path", "life_cycle", "cross_section", "labelled", "chart", "beakers", "particle_box"},
 }

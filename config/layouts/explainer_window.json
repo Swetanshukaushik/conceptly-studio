@@ -35,7 +35,7 @@
   "qa_note": "The frame has a headline block on top and an empty black area at the bottom (captions are added later); both are part of the layout, not flaws. Judge the 3D picture in the middle window only.",
   "narrator": {
     "side": "right",
-    "heightFrac": 0.44,
+    "heightFrac": 0.38,
     "bottomFrac": -0.05,
     "marginFrac": 0.05
   }

@@ -313,6 +313,8 @@ class Scene3DDirector:
         except Exception as e:
             problems = [f"renderer lint could not run: {e}"]
         limit = int(load_json("qa.json").get("hard_crop_below_pct", 75))
+        for b in beats:   # the narration names a thing the engine can build, so the picture must show one
+            problems += [f"scene (beat {b['beat']}): {m}" for m in cls._named_not_shown(b.get("text", ""), designs.get(b["beat"]) or {})]
         for msg in problems:
             m = re.search(r"\(beat (\d+)\)", msg)
             beat = int(m.group(1)) if m else 0
@@ -322,6 +324,30 @@ class Scene3DDirector:
             key = cls._norm(msg)
             if key not in [cls._norm(x) for x in out.get(beat, [])]:
                 out.setdefault(beat, []).append(msg)
+        return out
+
+    # Concrete things a narration names that the engine can always build (a library model, a prop or a teach piece): animals,
+    # small creatures and lab or science apparatus. Abstract or everywhere things (sun, water, light, air) are left out on purpose.
+    NAMED_THINGS = {
+        "cat": "cat", "cow": "cow", "dog": "dog", "eagle": "eagle", "horse": "horse", "pig": "pig", "sheep": "sheep", "zebra": "zebra", "wolf": "wolf",
+        "ant": "ant", "bee": "bee", "butterfly": "butterfly", "grasshopper": "grasshopper", "spider": "spider", "frog": "frog", "tadpole": "tadpole",
+        "fish": "fish|piranha", "bird": "bird|eagle|sparrow|crow|parrot", "snail": "snail", "earthworm": "earthworm|worm", "insect": "ant|bee|butterfly|grasshopper|insect",
+        "beaker": "beaker|glass|jar", "funnel": "funnel|filter", "thermometer": "thermometer", "magnet": "magnet", "compass": "compass", "candle": "candle",
+        "battery": "battery|cell|circuit", "bulb": "bulb|lamp|circuit", "microscope": "microscope", "magnifying glass": "magnif", "filter paper": "filter|paper",
+    }
+
+    @classmethod
+    def _named_not_shown(cls, text: str, design: Dict[str, Any]) -> List[str]:
+        """Things the beat's narration names (from NAMED_THINGS) that no object in its design is: ids, models, props, kit pieces and label text are searched."""
+        low = " " + re.sub(r"[^a-z ]", " ", (text or "").lower()) + " "
+        hay = json.dumps(design.get("objects") or [], ensure_ascii=False).lower()
+        out = []
+        for word, match in cls.NAMED_THINGS.items():
+            if not re.search(rf" {word}(s|es)? ", low):
+                continue
+            if any(m in hay for m in match.split("|")):
+                continue
+            out.append(f'MISSING KEY VISUAL "{word}": the narration names \"{word}\" but nothing in the scene shows it; build it (a library model, a prop or a teach piece such as creature)')
         return out
 
     @classmethod

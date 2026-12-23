@@ -152,8 +152,8 @@ def expand(design: Dict[str, Any]) -> List[str]:
         except (KeyError, TypeError, ValueError) as e:
             problems.append(f"teach '{o['id']}' ({o['move']}): missing or bad field {e}")
             children = []
-        group = {"type": "group", "id": o["id"], "position": [0, 0, 0] if o["move"] in teach_kit.WORLD_ANCHORED else o.get("position", [0, 0.9, 0.6]), "children": children}
-        for k in ("rotation", "scale", "appear"):
+        group = {"type": "group", "id": o["id"], "kit": " ".join(str(x) for x in (o["move"], o.get("kind"), o.get("name")) if x), "position": [0, 0, 0] if o["move"] in teach_kit.WORLD_ANCHORED else o.get("position", [0, 0.9, 0.6]), "children": children}
+        for k in ("rotation", "scale", "appear", "vanish", "visible", "do", "path"):   # the whole piece can move, walk or fly
             if k in o:
                 group[k] = o[k]
         objs[objs.index(o)] = group

@@ -1225,7 +1225,8 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       let s = st.solved;
       if (!s) {   // solving samples the motion over the beat; put this frame's own state back before it is drawn
         s = solve();
-        for (const r of scope.dyn) { try { r.update(ctx); } catch { /* reported by the frame loop */ } }
+        const back = scope.lastCtx || ctx;   // (grass and shadows ask for the camera at t=0 on a scene's first frame)
+        for (const r of scope.dyn) { try { r.update(back); } catch { /* reported by the frame loop */ } }
         self.applyPins(scope); root.updateMatrixWorld(true);
       }
       const p = Math.min(1, Math.max(0, ctx.p ?? 0)); const e = p * p * (3 - 2 * p);
@@ -1456,7 +1457,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       default: warn(`Unknown object type "${o.type}"`); node = new THREE.Group();
     }
 
-    node.name = o.id || o.type; node.userData.kind = o.type; node.userData.autosize = o.type === 'label' && !!o.id && o.autosize !== false; node.userData.fixed = o.type === 'label' && o.autosize === false; node.userData.noGrass = !!o.noGrass; node.userData.background = !!o.background; node.userData.helper = !!o.helper;
+    node.name = o.id || o.type; node.userData.kind = o.type; node.userData.autosize = o.type === 'label' && !!(o.id || o.pin) && o.autosize !== false; node.userData.fixed = o.type === 'label' && o.autosize === false; node.userData.noGrass = !!o.noGrass; node.userData.background = !!o.background; node.userData.helper = !!o.helper;
     if (o.id) index[o.id] = node;
     node.traverse((n) => { if (n.isMesh) { n.castShadow = castShadow; n.receiveShadow = o.receiveShadow !== false; } });
 
@@ -1530,10 +1531,11 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     c.width = w * res / 2 * 2; c.height = (size + 40) * res; const s = res;
     const x2 = c.getContext('2d'); x2.scale(s, s); x2.font = `800 ${size}px "${fam}"`; x2.textBaseline = 'middle'; x2.textAlign = 'center';
     const colC = this.color(o.color ?? 'ink', look), col = colC.getStyle();
-    if (o.plate ?? (o.id ? this.cfg.renderer.labelPlate ?? true : false)) {   // (named labels only: prefab parts such as axis ticks stay bare) a rounded plate behind the words keeps them readable over any background or clutter
+    if (o.plate ?? ((o.id || o.pin) ? this.cfg.renderer.labelPlate ?? true : false)) {   // (named labels only: prefab parts such as axis ticks stay bare) a rounded plate behind the words keeps them readable over any background or clutter
       const lum = 0.2126 * colC.r + 0.7152 * colC.g + 0.0722 * colC.b;   // linear luminance of the label colour
       const pw = c.width / s, ph = c.height / s, r = (ph - 16) / 2;
       x2.fillStyle = col; x2.beginPath(); x2.roundRect(6, 8, pw - 12, ph - 16, r); x2.fill();   // a filled tag in the label's colour
+      x2.lineWidth = 7; x2.strokeStyle = lum > 0.3 ? 'rgba(11,16,32,0.9)' : 'rgba(255,255,255,0.9)'; x2.stroke();   // a rim that contrasts with the tag, so a green tag on green grass still stands out
       x2.fillStyle = lum > 0.3 ? '#0b1020' : '#ffffff'; x2.fillText(o.text, pw / 2, ph / 2);
       const tex0 = new THREE.CanvasTexture(c); tex0.colorSpace = THREE.SRGBColorSpace; tex0.anisotropy = 8;
       return this.labelMesh(o, tex0, c);
@@ -1642,9 +1644,12 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     mesh.frustumCulled = false; const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3();
     const update = (c) => {
       const cc = { ...c, n };
-      for (let i = 0; i < n; i++) { cc.i = i; cc.f = i / Math.max(1, n - 1); const r = rad(cc); p.set(fx(cc), fy(cc), fz(cc)); s.set(r, r, r); m4.compose(p, q, s); mesh.setMatrixAt(i, m4); }
+      const raw = mesh.userData.raw || (mesh.userData.raw = new Float32Array(n * 4));
+      for (let i = 0; i < n; i++) { cc.i = i; cc.f = i / Math.max(1, n - 1); const r = rad(cc); p.set(fx(cc), fy(cc), fz(cc)); raw.set([p.x, p.y, p.z, r], i * 4); s.set(r, r, r); m4.compose(p, q, s); mesh.setMatrixAt(i, m4); }
       mesh.instanceMatrix.needsUpdate = true;
     };
+    mesh.userData.capField = n >= 30;
+    if (n >= 100 && !o.material && mesh.material.emissiveIntensity !== undefined) mesh.material.emissiveIntensity *= 0.5;   // a big field glows softly: hundreds of bloom halos add up to haze   // a field of many dots (stars, dust, a crowd of molecules) is size-capped on screen every frame
     return { node: mesh, update };
   }
 
@@ -1722,8 +1727,9 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
   // upwards, so it stays on what it names) and one running off an edge of the window is slid back inside. Applied every
   // frame after the camera is placed; positions and scales are rebuilt every frame, so nothing accumulates.
   fitLabels(S, cam) {
-    const minShare = this.cfg.renderer.labelMinShare ?? 0.046, maxGrow = 3.2;   // words at least ~2.3% of the frame height: readable on a phone
+    const minShare = this.cfg.renderer.labelMinShare ?? 0.054, maxGrow = 3.2;   // words at least ~2.7% of the frame height: readable on a phone
     const full = !(this.layout.overlayAnchors && this.win.height < this.cfg.canvas.height);
+    const minShareW = full ? minShare : Math.max(minShare, 0.04 * this.cfg.canvas.height / this.win.height);   // in a window layout, at least 4% of the whole phone screen
     const xLim = 0.94, yTop = full ? 0.76 : 0.92, yBot = full ? -0.6 : -0.92;   // the full-screen layout keeps its header and caption bands
     const box = new THREE.Box3(), v = new THREE.Vector3(), right = new THREE.Vector3(), up = new THREE.Vector3();
     right.setFromMatrixColumn(cam.matrixWorld, 0); up.setFromMatrixColumn(cam.matrixWorld, 1);
@@ -1743,9 +1749,13 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       n.updateMatrixWorld(true); box.setFromObject(n); if (box.isEmpty()) return;
       let r = ndc(); if (!r) return;
       const share = (r.y1 - r.y0) / 2 * 0.72;   // the words are about 72% of the tag's height
-      if (share > 1e-4 && share < minShare) {
-        const k = Math.min(maxGrow, minShare / share), hW = box.max.y - box.min.y;
+      if (share > 1e-4 && share < minShareW) {
+        const k = Math.min(maxGrow, minShareW / share), hW = box.max.y - box.min.y;
         n.scale.multiplyScalar(k); n.position.y += (k - 1) * hW / 2;
+        n.updateMatrixWorld(true); box.setFromObject(n); r = ndc(); if (!r) return;
+      }
+      if (r.x1 - r.x0 > 2 * xLim * 0.96) {   // wider than the picture: shrink to fit (a long tag cut at the edge reads worse than a smaller one)
+        const k = (2 * xLim * 0.96) / (r.x1 - r.x0); n.scale.multiplyScalar(k);
         n.updateMatrixWorld(true); box.setFromObject(n); r = ndc(); if (!r) return;
       }
       let dx = 0, dy = 0;
@@ -1772,18 +1782,96 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       if (world) p.applyMatrix4(world); n.position.copy(p); n.updateMatrixWorld(true);
       L.r = { ...L.r, x0: L.r.x0 + dx, x1: L.r.x1 + dx, y0: L.r.y0 + dy, y1: L.r.y1 + dy };
     };
+    // Labels never cover each other or an object: each moves to the nearest free spot (up first, then sideways, then down),
+    // keeping last frame's choice while it stays free so it does not flicker. Big set pieces (ground, a wall, a table filling
+    // the frame) and the piece a label belongs to are not obstacles. A label moved off what it names gets a leader line.
     const pad = 0.012, placed = labs.filter((L) => L.n.userData.fixed);   // fixed labels (a dial's numbers) stay put; the others move around them
-    for (const L of labs) {
-      if (L.n.userData.fixed) continue;
-      for (let guard = 0; guard < 8; guard++) {
-        const P = placed.find((Q) => Math.min(L.r.x1, Q.r.x1) - Math.max(L.r.x0, Q.r.x0) > 0 && Math.min(L.r.y1, Q.r.y1) - Math.max(L.r.y0, Q.r.y0) > 0);
-        if (!P) break;
-        const ox = Math.min(L.r.x1, P.r.x1) - Math.max(L.r.x0, P.r.x0), oy = Math.min(L.r.y1, P.r.y1) - Math.max(L.r.y0, P.r.y0);
-        if (ox < 0.35 * (L.r.x1 - L.r.x0) && ox < oy) slide(L, (L.r.x0 + L.r.x1 < P.r.x0 + P.r.x1 ? -1 : 1) * (ox + pad), 0);
-        else { let dy = P.r.y1 - L.r.y0 + pad; if (L.r.y1 + dy > yTop) dy = -(L.r.y1 - P.r.y0 + pad); slide(L, 0, dy); }
-      }
-      placed.push(L);
+    const skip = new Set(['label', 'particles', 'light', 'glow', 'curve', 'flow', 'vectorfield']), obst = [];
+    for (const n of S.root.children) {
+      if (!n.userData.kind || skip.has(n.userData.kind) || n.userData.background || n.userData.helper || !n.visible) continue;
+      n.updateMatrixWorld(true); box.setFromObject(n); if (box.isEmpty()) continue; const r = ndc(); if (!r) continue;
+      const w = Math.min(r.x1, 1) - Math.max(r.x0, -1), h = Math.min(r.y1, 1) - Math.max(r.y0, -1);
+      if (w <= 0 || h <= 0 || w * h > 0.35 * 4) continue; obst.push({ n, r });
     }
+    const hit = (a, b) => Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) > -pad && Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) > -pad;
+    const inside = (a) => a.x0 >= -xLim - 1e-3 && a.x1 <= xLim + 1e-3 && a.y0 >= yBot - 1e-3 && a.y1 <= yTop + 1e-3;
+    const pinOf = new Map((S.ctxScope.pins || []).map((p) => [p.node, p.index[p.o.pin]]));
+    const free = (L, r) => inside(r) && !placed.some((Q) => hit(r, Q.r)) && !obst.some((O) => { for (let q = L.n.parent; q; q = q.parent) if (q === O.n) return false; return hit(r, O.r); });
+    const shifted = (r, dx, dy) => ({ ...r, x0: r.x0 + dx, x1: r.x1 + dx, y0: r.y0 + dy, y1: r.y1 + dy });
+    for (const L of labs) {
+      if (L.n.userData.fixed) { continue; }
+      const home = { ...L.r };
+      if (!free(L, L.r)) {
+        const tries = [], last = L.n.userData.lastOff; if (last) tries.push(last);
+        for (let k = 1; k <= 12; k++) { const d = 0.035 * k; tries.push([0, d], [-d, 0], [d, 0], [-d, d], [d, d], [0, -d], [-d, -d], [d, -d]); }
+        const got = tries.find(([dx, dy]) => free(L, shifted(L.r, dx, dy)));
+        if (got) { slide(L, got[0], got[1]); L.n.userData.lastOff = got; }
+        else {   // nowhere fully free: at least clear the other labels, as before
+          L.n.userData.lastOff = null;
+          for (let guard = 0; guard < 8; guard++) {
+            const P = placed.find((Q) => Math.min(L.r.x1, Q.r.x1) - Math.max(L.r.x0, Q.r.x0) > 0 && Math.min(L.r.y1, Q.r.y1) - Math.max(L.r.y0, Q.r.y0) > 0);
+            if (!P) break;
+            const ox = Math.min(L.r.x1, P.r.x1) - Math.max(L.r.x0, P.r.x0), oy = Math.min(L.r.y1, P.r.y1) - Math.max(L.r.y0, P.r.y0);
+            if (ox < 0.35 * (L.r.x1 - L.r.x0) && ox < oy) slide(L, (L.r.x0 + L.r.x1 < P.r.x0 + P.r.x1 ? -1 : 1) * (ox + pad), 0);
+            else { let dy = P.r.y1 - L.r.y0 + pad; if (L.r.y1 + dy > yTop) dy = -(L.r.y1 - P.r.y0 + pad); slide(L, 0, dy); }
+          }
+        }
+      } else L.n.userData.lastOff = null;
+      placed.push(L);
+      this.leader(S, L.n, pinOf.get(L.n), Math.hypot((L.r.x0 + L.r.x1 - home.x0 - home.x1) / 2, (L.r.y0 + L.r.y1 - home.y0 - home.y1) / 2) > 0.05);
+    }
+    for (const L of labs) if (L.n.userData.fixed && L.n.userData.leaderLine) L.n.userData.leaderLine.visible = false;
+  }
+
+  // A field of many glowing dots must not merge into one white mass when the camera comes close: each dot is at most
+  // `particleMaxDot` of the picture height across, and all of them together cover at most `particleMaxCover` of the picture
+  // (bloom adds a halo to each). Applied after the camera is placed, from the radii the frame's update just computed.
+  capParticles(S, cam) {
+    const maxDot = this.cfg.renderer.particleMaxDot ?? 0.014, maxCover = this.cfg.renderer.particleMaxCover ?? 0.03;
+    const tanV = Math.tan(cam.fov * DEG / 2), tanH = tanV * cam.aspect, v = new THREE.Vector3(), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3();
+    S.root.traverse((m) => {
+      if (!m.isInstancedMesh || !m.userData.capField || !m.userData.raw || !m.visible) return;
+      const raw = m.userData.raw, n = m.count, ry = new Float32Array(n); let cover = 0;
+      m.updateMatrixWorld(true); const scale = m.matrixWorld.getMaxScaleOnAxis();
+      for (let i = 0; i < n; i++) {
+        v.set(raw[i * 4], raw[i * 4 + 1], raw[i * 4 + 2]).applyMatrix4(m.matrixWorld).applyMatrix4(cam.matrixWorldInverse);
+        const d = -v.z; if (d <= 0.05) { ry[i] = 0; continue; }
+        ry[i] = raw[i * 4 + 3] * scale / (d * tanV); cover += Math.PI * ry[i] * ry[i] * (tanV / tanH) / 4;
+      }
+      const kAll = cover > maxCover ? Math.sqrt(maxCover / cover) : 1;
+      let changed = false;
+      for (let i = 0; i < n; i++) {
+        const r = raw[i * 4 + 3]; if (!(r > 0) || !ry[i]) continue;
+        const k = Math.min(kAll, ry[i] > maxDot ? maxDot / ry[i] : 1);   // ry is the radius in half-heights, so the diameter's share of the height is ry
+        if (k >= 0.999) continue;
+        s.setScalar(r * k); v.set(raw[i * 4], raw[i * 4 + 1], raw[i * 4 + 2]); m4.compose(v, q, s); m.setMatrixAt(i, m4); changed = true;
+      }
+      if (changed) m.instanceMatrix.needsUpdate = true;
+    });
+    // a glow (additive sprite) bigger than half the picture is a veil over everything: keep it faint
+    S.root.traverse((g) => {
+      if (!g.userData.isSprite || !g.visible || !g.material) return;
+      v.setFromMatrixPosition(g.matrixWorld).applyMatrix4(cam.matrixWorldInverse); const d = -v.z; if (d <= 0.05) return;
+      const hShare = g.scale.y / (2 * d * tanV);   // the sprite's height as a share of the picture's
+      if (hShare > 0.5) g.material.opacity = Math.min(g.material.opacity, 0.12 / hShare);
+    });
+  }
+
+  // A thin line from a moved label to the object it names (its pin target), drawn over the scene like the label itself.
+  leader(S, n, target, on) {
+    let line = n.userData.leaderLine;
+    if (!on || !target || !target.visible) { if (line) line.visible = false; return; }
+    if (!line) {
+      const mat = new LineMaterial({ color: this.color('ink', S.look), linewidth: 3, worldUnits: false, transparent: true, opacity: 0.9, depthTest: false });
+      mat.resolution.set(this.W, this.H);
+      line = new Line2(new LineGeometry(), mat); line.renderOrder = 19; line.userData.helper = true; line.frustumCulled = false;
+      S.root.add(line); n.userData.leaderLine = line;
+    }
+    const b = new THREE.Box3().setFromObject(target), a = new THREE.Box3().setFromObject(n);
+    if (b.isEmpty() || a.isEmpty()) { line.visible = false; return; }
+    const p0 = new THREE.Vector3((a.min.x + a.max.x) / 2, a.min.y, (a.min.z + a.max.z) / 2), p1 = new THREE.Vector3((b.min.x + b.max.x) / 2, b.max.y, (b.min.z + b.max.z) / 2);
+    p1.lerp(b.getCenter(new THREE.Vector3()), 0.25);
+    line.geometry.setPositions([p0.x, p0.y, p0.z, p1.x, p1.y, p1.z]); line.material.opacity = 0.9 * (n.userData.alpha ?? 1); line.visible = true;
   }
 
   placeNarrator(node, cam) {
@@ -1808,6 +1896,13 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     const comp = new EffectComposer(this.renderer, rt); comp.setSize(W, H);
     const rp = new RenderPass(null, this.camera); comp.addPass(rp);
     const ao = new GTAOPass(new THREE.Scene(), this.camera, W, H); ao.enabled = false; comp.addPass(ao);
+    {   // glows are flat additive squares: in the occlusion pass's depth and normals they are solid quads that darken what lies behind
+      const render = ao.render.bind(ao);
+      ao.render = (...args) => {
+        const hidden = []; ao.scene.traverse((n) => { if (n.isSprite && n.visible) { n.visible = false; hidden.push(n); } });
+        try { render(...args); } finally { for (const n of hidden) n.visible = true; }
+      };
+    }
     // AO is a contact effect: beyond aoMaxDistance (set per frame from the far plane) it is skipped, so the pixel stays
     // unoccluded. Without this, the far sky dome of a photographed environment (hundreds of units away, where depth
     // precision runs out) came out fully occluded, i.e. a black sky, whenever the camera stood back from the subject.
@@ -1981,6 +2076,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     const frameJobs = S.ctxScope.dyn.map((r) => r.node.userData.prepareFrame && r.node.userData.prepareFrame(ctx)).filter(Boolean);
     if (frameJobs.length) await Promise.all(frameJobs);
     for (const r of S.ctxScope.dyn) r.update(ctx);
+    S.ctxScope.lastCtx = ctx;   // the moment being drawn: a camera solved later in this frame puts this state back, not the moment it was asked about
     this.applyPins(S.ctxScope);
     for (const f of S.ctxScope.timeHooks) f(ctx.t);
     if (S.ctxScope.contact) this.updateContactShadows(S);
@@ -2009,6 +2105,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     cam.up.set(Math.sin(pose.roll * DEG), Math.cos(pose.roll * DEG), 0);
     cam.lookAt(pose.tgt); cam.updateMatrixWorld(true);
     S.root.traverse((n) => { if (n.userData.billboard) n.quaternion.copy(cam.quaternion); });
+    this.capParticles(S, cam);
     this.fitLabels(S, cam);
     if (S.photo) { this.placePhoto(S.photo, cam); S.photo.update(T, t, this.voiceFn, S.nods); }
     const nrNode = this.narrator && S.objIndex.__narrator;
@@ -2187,8 +2284,8 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       const iw = Math.max(0, Math.min(x1, W) - Math.max(x0, 0)), ih = Math.max(0, Math.min(y1, H) - Math.max(y0, 0)), area = Math.max(1, (x1 - x0) * (y1 - y0));
       if (behind === 8 || iw * ih <= 0) { out.push(`MISSING KEY VISUAL "${what}": "${id}" is outside the picture; frame it (camera.fit or focus)`); continue; }
       if (iw * ih / area < 0.6) out.push(`MISSING KEY VISUAL "${what}": only ${Math.round(100 * iw * ih / area)}% of "${id}" is inside the picture; frame it`);
-      const minH = this.cfg.layoutChecks?.mustShowMinHeight ?? 0.03;   // a coin or an arrow is small but readable at 3% of the height
-      if (ih < minH * H && iw * ih < 0.006 * W * H) out.push(`MISSING KEY VISUAL "${what}": "${id}" is too small to see (${Math.round(100 * ih / H)}% of the picture height); bring the camera closer or make it bigger`);
+      const minH = this.cfg.layoutChecks?.mustShowMinHeight ?? 0.05;   // what the narration promises must read on a phone: 5% of the height, or a wide thing of the same area
+      if (ih < minH * H && iw * ih < 0.008 * W * H) out.push(`MISSING KEY VISUAL "${what}": "${id}" is too small to see (${Math.round(100 * ih / H)}% of the picture height); bring the camera closer or make it bigger`);
       for (const { it, node, tag } of this.overlays.items) {
         if (tag || it.kind === 'spotlight' || parseFloat(node.style.opacity || '0') < 0.5) continue;
         const r = node.getBoundingClientRect(), ox = Math.max(0, Math.min(r.right - this.win.x, x1) - Math.max(r.left - this.win.x, x0)), oy = Math.max(0, Math.min(r.bottom - this.win.y, y1) - Math.max(r.top - this.win.y, y0));

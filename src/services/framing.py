@@ -187,10 +187,25 @@ def visible_enough(objs: List[Any]) -> int:
     return n
 
 
+def name_labels(design: Dict[str, Any]) -> int:
+    """Gives every scene-level label with words an id, so the renderer treats it as a named tag: a plate behind the words, a
+    minimum size on a phone and a place clear of objects. (Unnamed labels rendered as bare small text, often unreadable.)"""
+    objs = [o for o in design.get("objects") or [] if isinstance(o, dict)]
+    used, n = _all_ids(objs), 0
+    for o in objs:
+        if o.get("type") == "label" and not oid(o) and len(str(o.get("text", "")).strip()) >= 2:
+            k = 1
+            while f"label{k}" in used:
+                k += 1
+            o["id"] = f"label{k}"; used.add(o["id"]); n += 1
+    return n
+
+
 def normalize(design: Dict[str, Any]) -> Dict[str, Any]:
     """Pins free labels, lifts faint things to a visible floor, then fits the camera (on what the beat must show, else its focus).
     Changes the design in place and returns it."""
     pin_labels(design)
+    name_labels(design)
     visible_enough(design.get("objects") or [])
     fit_camera(design) or fit_to_focus(design)
     fit_to_must_show(design)

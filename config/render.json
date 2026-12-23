@@ -128,6 +128,7 @@
   },
   "layoutChecks": {
     "minSubjectShare": 0.06,
+    "mustShowMinHeight": 0.05,
     "narratorOverlap": 0.3
   },
   "limits": {
