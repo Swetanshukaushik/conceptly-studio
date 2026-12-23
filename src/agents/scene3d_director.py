@@ -320,6 +320,12 @@ class Scene3DDirector:
         for msg in problems:
             m = re.search(r"\(beat (\d+)\)", msg)
             beat = int(m.group(1)) if m else 0
+            o = re.search(r'"([^"]+)" is entirely out of shot', msg)
+            if o and beat:   # a thing the narration names, built but outside the picture, is as bad as not built
+                said = cls._named_tokens(next((b.get("text", "") for b in beats if b["beat"] == beat), ""))
+                hit = next((w for w, toks in said if any(tk in o.group(1).lower() for tk in toks)), None)
+                if hit:
+                    msg = f'NAMED THING NOT IN THE PICTURE (beat {beat}): the narration names "{hit}" and "{o.group(1)}" is built but the camera does not see it; put it in camera.fit or move it next to the subject'
             c = re.search(r'"([^"]+)" is cropped by the edge of the 3D window \((\d+)% visible\)', msg)
             if c and beat in designs and int(c.group(2)) < limit and cls._is_text_object(designs[beat], c.group(1)):
                 msg = f"TEXT CUT OFF (or a person): {msg}"
@@ -334,9 +340,14 @@ class Scene3DDirector:
         "cat": "cat", "cow": "cow", "dog": "dog", "eagle": "eagle", "horse": "horse", "pig": "pig", "sheep": "sheep", "zebra": "zebra", "wolf": "wolf",
         "ant": "ant", "bee": "bee", "butterfly": "butterfly", "grasshopper": "grasshopper", "spider": "spider", "frog": "frog", "tadpole": "tadpole",
         "fish": "fish|piranha", "bird": "bird|eagle|sparrow|crow|parrot", "snail": "snail", "earthworm": "earthworm|worm", "insect": "ant|bee|butterfly|grasshopper|insect",
-        "beaker": "beaker|glass|jar|vessel", "test tube": "test_tube|test tube|vessel", "flask": "flask|vessel", "seedling": "plant|seedling|sprout", "funnel": "funnel|filter", "thermometer": "thermometer", "magnet": "magnet", "compass": "compass", "candle": "candle",
+        "beaker": "beaker|glass|jar|vessel", "test tube": "test_tube|test tube|vessel", "flask": "flask|vessel", "seedling": "plant|seedling|sprout", "funnel": "funnel|filter", "thermometer": "thermometer", "magnet": "magnet", "compass": "compass", "candle": "candle", "lens": "lens", "prism": "prism", "mirror": "mirror",
         "battery": "battery|cell|circuit", "bulb": "bulb|lamp|circuit", "microscope": "microscope", "magnifying glass": "magnif", "filter paper": "filter|paper",
     }
+
+    @classmethod
+    def _named_tokens(cls, text: str) -> List[tuple]:
+        low = " " + re.sub(r"[^a-z ]", " ", (text or "").lower()) + " "
+        return [(w, m.split("|")) for w, m in cls.NAMED_THINGS.items() if re.search(rf" {w}(s|es)? ", low)]
 
     @classmethod
     def _named_not_shown(cls, text: str, design: Dict[str, Any]) -> List[str]:

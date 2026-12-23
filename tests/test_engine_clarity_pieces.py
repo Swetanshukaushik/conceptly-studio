@@ -59,3 +59,10 @@ def test_lab_and_plant_pieces_are_registered_and_build():
     # the liquid follows the vessel's inner wall up to its level and closes at the axis
     prof = teach_lab._liquid_profile(teach_lab.SHAPES["flask"], 0.4)
     assert prof[0][0] == 0 and prof[-1] == [0.0, 0.4] and all(r <= 0.31 for r, _ in prof)
+
+
+def test_named_things_include_optics_and_are_found_in_narration():
+    from src.agents.scene3d_director import Scene3DDirector as D
+    said = dict(D._named_tokens("Hold a candle in front of the convex lens and move the mirror"))
+    assert {"candle", "lens", "mirror"} <= set(said)
+    assert D._named_not_shown("the lens bends light", {"objects": [{"type": "group", "id": "rays_lens"}]}) == []
