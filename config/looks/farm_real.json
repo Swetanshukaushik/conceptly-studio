@@ -1,6 +1,7 @@
 {
   "name": "farm_real",
   "description": "A real photographed farm field all around. Best for crops and agriculture, soil, irrigation, seasons and farm animals.",
+  "set": "meadow_dressing",
   "palette": {
     "ink": "#ffffff",
     "muted": "#d5dde8",

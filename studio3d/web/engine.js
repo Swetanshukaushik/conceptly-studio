@@ -1268,7 +1268,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     const solve = () => {   // a first framing shows where the camera will stand; objects hiding behind others there are spread apart, then the real framing
       if (!st.settled) {
         st.settled = true;
-        const room = root.children.find((n) => n.name === '__set');
+        const room = root.children.find((n) => n.name === '__set' && /_room$/.test(n.userData.prefab || ''));   // rooms grow; outdoor plants keep their real size
         if (room) {   // big abstract subjects (a 3 m cell, a lens diagram) would look over the room's walls into the dark: the room grows around them
           const b = new THREE.Box3(), tb = new THREE.Box3(); root.updateMatrixWorld(true);
           for (const n of root.children) if (n !== room && n.userData.kind && !n.userData.background && !n.userData.helper && !['label', 'particles', 'atmosphere', 'light', 'glow', 'presenter', 'actor', 'person_head'].includes(n.userData.kind)) n.traverse((m) => { if (m.isMesh && m.geometry) { tb.setFromObject(m); if (!tb.isEmpty()) b.union(tb); } });

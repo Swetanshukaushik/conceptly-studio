@@ -13434,6 +13434,390 @@
    ],
    "source": "https://polyhaven.com/a/rubber_boots",
    "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "rock_moss_set_01",
+   "name": "Rock Moss Set 01",
+   "entry": "models/rock_moss_set_01/rock_moss_set_01_1k.gltf",
+   "files": [
+    {
+     "file": "models/rock_moss_set_01/rock_moss_set_01_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/rock_moss_set_01/rock_moss_set_01_1k.gltf",
+     "md5": "75113cc1c21806cca5d8badad4737af7",
+     "bytes": 9987
+    },
+    {
+     "file": "models/rock_moss_set_01/textures/rock_moss_set_01_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_moss_set_01/rock_moss_set_01_nor_gl_1k.jpg",
+     "md5": "eb7ebd31ad08e78d0497900652ff1568",
+     "bytes": 209975
+    },
+    {
+     "file": "models/rock_moss_set_01/rock_moss_set_01.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/rock_moss_set_01/rock_moss_set_01.bin",
+     "md5": "207a51c9f56d34732e9814bbf9cc07b1",
+     "bytes": 1466380
+    },
+    {
+     "file": "models/rock_moss_set_01/textures/rock_moss_set_01_rough_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_moss_set_01/rock_moss_set_01_rough_1k.jpg",
+     "md5": "ed9d8a2c863262f76f881346e8047c6a",
+     "bytes": 82624
+    },
+    {
+     "file": "models/rock_moss_set_01/textures/rock_moss_set_01_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_moss_set_01/rock_moss_set_01_diff_1k.jpg",
+     "md5": "b8742301e6b4bc5683d2de712e83f772",
+     "bytes": 168099
+    }
+   ],
+   "about": "Rock Moss Set 01",
+   "tags": [
+    "dirt",
+    "nature",
+    "outdoor",
+    "pebbles",
+    "plants",
+    "rock",
+    "rocks",
+    "stones"
+   ],
+   "real_size_m": [
+    8.005,
+    6.949,
+    1.768
+   ],
+   "source": "https://polyhaven.com/a/rock_moss_set_01",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "rock_moss_set_02",
+   "name": "Rock Moss Set 02",
+   "entry": "models/rock_moss_set_02/rock_moss_set_02_1k.gltf",
+   "files": [
+    {
+     "file": "models/rock_moss_set_02/rock_moss_set_02_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/rock_moss_set_02/rock_moss_set_02_1k.gltf",
+     "md5": "257569e8c064d0cf198ff866446a5f96",
+     "bytes": 11608
+    },
+    {
+     "file": "models/rock_moss_set_02/textures/rock_moss_set_02_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_moss_set_02/rock_moss_set_02_nor_gl_1k.jpg",
+     "md5": "936601de53528f15a12d16a7e187a4f1",
+     "bytes": 273527
+    },
+    {
+     "file": "models/rock_moss_set_02/textures/rock_moss_set_02_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_moss_set_02/rock_moss_set_02_diff_1k.jpg",
+     "md5": "50a31622ba7d6f3b8157035ce375de4d",
+     "bytes": 194307
+    },
+    {
+     "file": "models/rock_moss_set_02/textures/rock_moss_set_02_rough_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_moss_set_02/rock_moss_set_02_rough_1k.jpg",
+     "md5": "5de4c0669f19304230fa550a8f3ac0f4",
+     "bytes": 146226
+    },
+    {
+     "file": "models/rock_moss_set_02/rock_moss_set_02.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/rock_moss_set_02/rock_moss_set_02.bin",
+     "md5": "a63878339f14feceab7347cc28110eaa",
+     "bytes": 1316572
+    }
+   ],
+   "about": "Rock Moss Set 02",
+   "tags": [
+    "dirt",
+    "nature",
+    "outdoor",
+    "pebbles",
+    "plants",
+    "rock",
+    "rocks",
+    "stones"
+   ],
+   "real_size_m": [
+    8.278,
+    3.41,
+    1.368
+   ],
+   "source": "https://polyhaven.com/a/rock_moss_set_02",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "namaqualand_stones_01",
+   "name": "Namaqualand Stones 01",
+   "entry": "models/namaqualand_stones_01/namaqualand_stones_01_1k.gltf",
+   "files": [
+    {
+     "file": "models/namaqualand_stones_01/namaqualand_stones_01_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/namaqualand_stones_01/namaqualand_stones_01_1k.gltf",
+     "md5": "54f6b6211437fa4798ad6513e0371064",
+     "bytes": 8681
+    },
+    {
+     "file": "models/namaqualand_stones_01/textures/namaqualand_stones_01_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/namaqualand_stones_01/namaqualand_stones_01_arm_1k.jpg",
+     "md5": "c9ca770eda12ab5919aaed3e887ab3bd",
+     "bytes": 694449
+    },
+    {
+     "file": "models/namaqualand_stones_01/textures/namaqualand_stones_01_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/namaqualand_stones_01/namaqualand_stones_01_nor_gl_1k.jpg",
+     "md5": "1c99a5c24e6a7531e24a5cc05cf7b39f",
+     "bytes": 1091306
+    },
+    {
+     "file": "models/namaqualand_stones_01/namaqualand_stones_01.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/namaqualand_stones_01/namaqualand_stones_01.bin",
+     "md5": "65f3ea82d94ebf1113eae180aa85d68a",
+     "bytes": 1599304
+    },
+    {
+     "file": "models/namaqualand_stones_01/textures/namaqualand_stones_01_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/namaqualand_stones_01/namaqualand_stones_01_diff_1k.jpg",
+     "md5": "9646b4b939dd3936de3917762ec81bb6",
+     "bytes": 761118
+    }
+   ],
+   "about": "Namaqualand Stones 01",
+   "tags": [
+    "desert",
+    "geological",
+    "karoo",
+    "mineral",
+    "nature",
+    "plants",
+    "quartz",
+    "south africa"
+   ],
+   "real_size_m": [
+    1.022,
+    0.112,
+    0.084
+   ],
+   "source": "https://polyhaven.com/a/namaqualand_stones_01",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "wild_rooibos_bush",
+   "name": "Wild Rooibos Bush",
+   "entry": "models/wild_rooibos_bush/wild_rooibos_bush_1k.gltf",
+   "files": [
+    {
+     "file": "models/wild_rooibos_bush/wild_rooibos_bush_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wild_rooibos_bush/wild_rooibos_bush_1k.gltf",
+     "md5": "589911681acc2ebac68ff12ded20460d",
+     "bytes": 23122
+    },
+    {
+     "file": "models/wild_rooibos_bush/textures/wild_rooibos_bush_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wild_rooibos_bush/wild_rooibos_bush_nor_gl_1k.jpg",
+     "md5": "78a6bd59ce4a2e21fb01cadf382a1338",
+     "bytes": 463170
+    },
+    {
+     "file": "models/wild_rooibos_bush/textures/wild_rooibos_bush_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wild_rooibos_bush/wild_rooibos_bush_diff_1k.jpg",
+     "md5": "47ee13b7a87d2aff07c0ec708a33f6ab",
+     "bytes": 374003
+    },
+    {
+     "file": "models/wild_rooibos_bush/textures/wild_rooibos_bush_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wild_rooibos_bush/wild_rooibos_bush_arm_1k.jpg",
+     "md5": "bd65f1b013b7df7d75ef87d9a66b669c",
+     "bytes": 367273
+    },
+    {
+     "file": "models/wild_rooibos_bush/wild_rooibos_bush.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wild_rooibos_bush/wild_rooibos_bush.bin",
+     "md5": "0d6c39ac444bac0381ecdff32a191a9c",
+     "bytes": 1236928
+    }
+   ],
+   "about": "Wild Rooibos Bush",
+   "tags": [
+    "desert",
+    "dried",
+    "dry",
+    "karoo",
+    "nature",
+    "plants",
+    "shrub",
+    "south africa"
+   ],
+   "real_size_m": [
+    2.285,
+    0.854,
+    0.544
+   ],
+   "source": "https://polyhaven.com/a/wild_rooibos_bush",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "flower_stinkkruid",
+   "name": "Flower Stinkkruid",
+   "entry": "models/flower_stinkkruid/flower_stinkkruid_1k.gltf",
+   "files": [
+    {
+     "file": "models/flower_stinkkruid/flower_stinkkruid_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/flower_stinkkruid/flower_stinkkruid_1k.gltf",
+     "md5": "819470db7e2fc539e0ee01f52809f5ca",
+     "bytes": 7539
+    },
+    {
+     "file": "models/flower_stinkkruid/textures/flower_stinkkruid_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/flower_stinkkruid/flower_stinkkruid_arm_1k.jpg",
+     "md5": "160fff2e7cd93077aff996a3217f6b50",
+     "bytes": 466764
+    },
+    {
+     "file": "models/flower_stinkkruid/flower_stinkkruid.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/flower_stinkkruid/flower_stinkkruid.bin",
+     "md5": "eb7cd1b1e4237be592107bd14a2791ff",
+     "bytes": 3299376
+    },
+    {
+     "file": "models/flower_stinkkruid/textures/flower_stinkkruid_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/flower_stinkkruid/flower_stinkkruid_nor_gl_1k.jpg",
+     "md5": "1ff1f184e61216979310ebec4ec712cc",
+     "bytes": 653063
+    },
+    {
+     "file": "models/flower_stinkkruid/textures/flower_stinkkruid_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/flower_stinkkruid/flower_stinkkruid_diff_1k.jpg",
+     "md5": "59a7c5e2079adea1b0fc09cc2ab04eb9",
+     "bytes": 354293
+    }
+   ],
+   "about": "Flower Stinkkruid",
+   "tags": [
+    "botanical",
+    "botany",
+    "field",
+    "floral",
+    "karoo",
+    "nature",
+    "plants",
+    "yellow"
+   ],
+   "real_size_m": [
+    1.705,
+    0.3,
+    0.178
+   ],
+   "source": "https://polyhaven.com/a/flower_stinkkruid",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "othonna_cerarioides",
+   "name": "Othonna Cerarioides",
+   "entry": "models/othonna_cerarioides/othonna_cerarioides_1k.gltf",
+   "files": [
+    {
+     "file": "models/othonna_cerarioides/othonna_cerarioides_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/othonna_cerarioides/othonna_cerarioides_1k.gltf",
+     "md5": "868c491cb934ca1a1524d905a9866a68",
+     "bytes": 21758
+    },
+    {
+     "file": "models/othonna_cerarioides/textures/othonna_cerarioides_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/othonna_cerarioides/othonna_cerarioides_diff_1k.jpg",
+     "md5": "b9b55a58caea647bbddb44627c93a366",
+     "bytes": 641517
+    },
+    {
+     "file": "models/othonna_cerarioides/textures/othonna_cerarioides_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/othonna_cerarioides/othonna_cerarioides_nor_gl_1k.jpg",
+     "md5": "7110e3749dcab4e90ee311ef95574b1a",
+     "bytes": 945491
+    },
+    {
+     "file": "models/othonna_cerarioides/othonna_cerarioides.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/othonna_cerarioides/othonna_cerarioides.bin",
+     "md5": "be60ab52933bf10ac179481ae7d30c62",
+     "bytes": 5552964
+    },
+    {
+     "file": "models/othonna_cerarioides/textures/othonna_cerarioides_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/othonna_cerarioides/othonna_cerarioides_arm_1k.jpg",
+     "md5": "4f99818ba4420799278bdaf9edb29e2f",
+     "bytes": 718041
+    }
+   ],
+   "about": "Othonna Cerarioides",
+   "tags": [
+    "botany",
+    "bush",
+    "karoo",
+    "nature",
+    "plants",
+    "shrub",
+    "south africa",
+    "succulent"
+   ],
+   "real_size_m": [
+    3.97,
+    1.799,
+    1.97
+   ],
+   "source": "https://polyhaven.com/a/othonna_cerarioides",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "didelta_spinosa",
+   "name": "Didelta Spinosa",
+   "entry": "models/didelta_spinosa/didelta_spinosa_1k.gltf",
+   "files": [
+    {
+     "file": "models/didelta_spinosa/didelta_spinosa_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/didelta_spinosa/didelta_spinosa_1k.gltf",
+     "md5": "f5c5e0ef8f19bd7ee5df091a8c7c03d8",
+     "bytes": 5730
+    },
+    {
+     "file": "models/didelta_spinosa/textures/didelta_spinosa_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/didelta_spinosa/didelta_spinosa_nor_gl_1k.jpg",
+     "md5": "6e9a17ded135d8a7e7853e1991c65a2c",
+     "bytes": 402486
+    },
+    {
+     "file": "models/didelta_spinosa/textures/didelta_spinosa_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/didelta_spinosa/didelta_spinosa_diff_1k.jpg",
+     "md5": "98df2b1d28c207f010e7a36a73a0fa4a",
+     "bytes": 566260
+    },
+    {
+     "file": "models/didelta_spinosa/textures/didelta_spinosa_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/didelta_spinosa/didelta_spinosa_arm_1k.jpg",
+     "md5": "b10ed07ecffd4c07607e8fd79b6d8620",
+     "bytes": 144437
+    },
+    {
+     "file": "models/didelta_spinosa/didelta_spinosa.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/didelta_spinosa/didelta_spinosa.bin",
+     "md5": "e06245baf85b7fdb084a6454bb8097ff",
+     "bytes": 13653652
+    }
+   ],
+   "about": "Didelta Spinosa",
+   "tags": [
+    "botany",
+    "dessert",
+    "green",
+    "leaves",
+    "nature",
+    "plants",
+    "shrub"
+   ],
+   "real_size_m": [
+    2.13,
+    4.584,
+    2.089
+   ],
+   "source": "https://polyhaven.com/a/didelta_spinosa",
+   "licence": "CC0 1.0 (Poly Haven)"
   }
  ],
  "textures": [

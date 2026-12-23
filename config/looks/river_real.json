@@ -1,6 +1,7 @@
 {
   "name": "river_real",
   "description": "A real photographed riverbank all around: flowing water and green banks. Best for rivers, the water cycle, erosion, freshwater life and floods.",
+  "set": "meadow_dressing",
   "palette": {
     "ink": "#ffffff",
     "muted": "#d5dde8",

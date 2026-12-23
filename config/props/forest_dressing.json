@@ -1,0 +1,103 @@
+{
+ "about": "A real forest floor around the action: ferns, boulders and stones behind and beside the subjects. The set for forest_real (added automatically); real size in metres, subjects in front of z = -1 (the plants stand from z = -1.1 back).",
+ "params": {},
+ "objects": [
+  {
+   "type": "model",
+   "asset": "fern_02",
+   "position": [
+    1.15,
+    0,
+    -1.45
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "settle": false,
+   "castShadow": true
+  },
+  {
+   "type": "model",
+   "asset": "fern_02",
+   "position": [
+    -1.2,
+    0,
+    -1.9
+   ],
+   "rotation": [
+    0,
+    120,
+    0
+   ],
+   "settle": false,
+   "castShadow": true
+  },
+  {
+   "type": "model",
+   "asset": "fern_02",
+   "position": [
+    -0.3,
+    0,
+    -2.6
+   ],
+   "rotation": [
+    0,
+    250,
+    0
+   ],
+   "settle": false,
+   "castShadow": true
+  },
+  {
+   "type": "model",
+   "asset": "boulder_01",
+   "position": [
+    1.9,
+    0,
+    -2.7
+   ],
+   "rotation": [
+    0,
+    40,
+    0
+   ],
+   "settle": false,
+   "castShadow": true
+  },
+  {
+   "type": "model",
+   "asset": "rock_07",
+   "position": [
+    0.45,
+    0,
+    -1.15
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "settle": false,
+   "castShadow": true
+  },
+  {
+   "type": "model",
+   "asset": "rock_moss_set_02",
+   "position": [
+    -0.5,
+    0,
+    -6.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "settle": false,
+   "castShadow": true
+  }
+ ],
+ "background": true
+}

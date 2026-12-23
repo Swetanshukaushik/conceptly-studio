@@ -1,6 +1,7 @@
 {
   "name": "mountain_real",
   "description": "A real photographed mountain landscape. Best for landforms, altitude and air pressure, weathering, rivers starting in hills.",
+  "set": "meadow_dressing",
   "palette": {
     "ink": "#ffffff",
     "muted": "#d5dde8",

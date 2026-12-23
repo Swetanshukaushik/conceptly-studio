@@ -1,6 +1,7 @@
 {
   "name": "forest_real",
   "description": "A real photographed forest all around: trees, leaf litter and dappled shade. Best for forest plants and animals, food chains, soil and decomposers, habitats.",
+  "set": "forest_dressing",
   "palette": {
     "ink": "#ffffff",
     "muted": "#d5dde8",

@@ -1,6 +1,7 @@
 {
   "name": "field_real",
   "description": "A real photographed open green field all around (Poly Haven HDRI projected onto the ground), lit by its own sunlight. Best for plants, animals, soil, weather and outdoor experiments.",
+  "set": "meadow_dressing",
   "palette": {
     "ink": "#ffffff",
     "muted": "#d5dde8",

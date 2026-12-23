@@ -1,0 +1,87 @@
+{
+ "about": "A real seashore around the action: rocks, pebbles and shells on the sand behind and beside the subjects. The set for beach_real (added automatically); real size in metres, subjects in front of z = -1 (the plants stand from z = -1.1 back).",
+ "params": {},
+ "objects": [
+  {
+   "type": "model",
+   "asset": "namaqualand_boulder_02",
+   "position": [
+    -1.9,
+    0,
+    -2.5
+   ],
+   "rotation": [
+    0,
+    30,
+    0
+   ],
+   "settle": false,
+   "castShadow": true
+  },
+  {
+   "type": "model",
+   "asset": "moon_rock_02",
+   "position": [
+    1.05,
+    0,
+    -1.35
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "settle": false,
+   "castShadow": true
+  },
+  {
+   "type": "model",
+   "asset": "rock_09",
+   "position": [
+    -0.7,
+    0,
+    -1.15
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "settle": false,
+   "castShadow": true
+  },
+  {
+   "type": "model",
+   "asset": "lambis_shell",
+   "position": [
+    0.35,
+    0,
+    -1.05
+   ],
+   "rotation": [
+    0,
+    40,
+    0
+   ],
+   "settle": false,
+   "castShadow": true
+  },
+  {
+   "type": "model",
+   "asset": "rock_07",
+   "position": [
+    1.7,
+    0,
+    -2.1
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "settle": false,
+   "castShadow": true
+  }
+ ],
+ "background": true
+}

@@ -1,6 +1,7 @@
 {
   "name": "beach_real",
   "description": "A real photographed sandy beach by the sea. Best for tides, waves, sand and rocks, sea breeze, coastal life and salt from sea water.",
+  "set": "shore_dressing",
   "palette": {
     "ink": "#ffffff",
     "muted": "#d5dde8",
