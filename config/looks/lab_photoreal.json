@@ -1,6 +1,7 @@
 {
   "name": "lab_photoreal",
   "description": "Photoreal science look: real photographed studio light (HDRI), dark slate backdrop, physically accurate glass, liquids and metals, soft contact shadows. Best for physics, chemistry, biology and maths shown as real objects; older students (Class 8 and up).",
+  "set": "lab_room",
   "palette": {
     "ink": "#f2f5f9",
     "muted": "#94a3b8",

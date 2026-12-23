@@ -1,0 +1,266 @@
+{
+ "about": "A real workshop behind the action: concrete floor, stone block walls, a heavy wooden workbench with tools, steel shelves, a barrel and crates. Real size in metres, place at the origin, subjects in front of z = -1.5.",
+ "params_doc": {
+  "wall": "wall colour",
+  "floor": "floor colour"
+ },
+ "params": {
+  "wall": "#9a8f80",
+  "floor": "#8a857c"
+ },
+ "objects": [
+  {
+   "type": "plane",
+   "size": [
+    10,
+    8
+   ],
+   "position": [
+    0,
+    0.004,
+    -0.6
+   ],
+   "rotation": [
+    -90,
+    0,
+    0
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "concrete_rough",
+    "color": "${floor}"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "plane",
+   "size": [
+    10,
+    3.4
+   ],
+   "position": [
+    0,
+    1.7,
+    -2.45
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "stone_wall",
+    "color": "${wall}"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "plane",
+   "size": [
+    5,
+    3.4
+   ],
+   "position": [
+    -4.6,
+    1.7,
+    0.0
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "stone_wall",
+    "color": "${wall}"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "plane",
+   "size": [
+    5,
+    3.4
+   ],
+   "position": [
+    4.6,
+    1.7,
+    0.0
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "stone_wall",
+    "color": "${wall}"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    3.0,
+    0.07,
+    0.8
+   ],
+   "position": [
+    0,
+    0.88,
+    -1.95
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "wood",
+    "color": "#9a7452"
+   },
+   "castShadow": true,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.08,
+    0.85,
+    0.08
+   ],
+   "position": [
+    -1.4,
+    0.425,
+    -1.65
+   ],
+   "material": {
+    "preset": "metal",
+    "color": "#5a6068"
+   },
+   "castShadow": true,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.08,
+    0.85,
+    0.08
+   ],
+   "position": [
+    1.4,
+    0.425,
+    -1.65
+   ],
+   "material": {
+    "preset": "metal",
+    "color": "#5a6068"
+   },
+   "castShadow": true,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.08,
+    0.85,
+    0.08
+   ],
+   "position": [
+    -1.4,
+    0.425,
+    -2.25
+   ],
+   "material": {
+    "preset": "metal",
+    "color": "#5a6068"
+   },
+   "castShadow": true,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.08,
+    0.85,
+    0.08
+   ],
+   "position": [
+    1.4,
+    0.425,
+    -2.25
+   ],
+   "material": {
+    "preset": "metal",
+    "color": "#5a6068"
+   },
+   "castShadow": true,
+   "settle": false
+  },
+  {
+   "type": "model",
+   "asset": "adjustable_wrench",
+   "position": [
+    -0.8,
+    0.915,
+    -1.9
+   ],
+   "settle": false
+  },
+  {
+   "type": "model",
+   "asset": "cross_pein_hammer",
+   "position": [
+    -0.2,
+    0.915,
+    -1.95
+   ],
+   "settle": false
+  },
+  {
+   "type": "model",
+   "asset": "pliers",
+   "position": [
+    0.5,
+    0.915,
+    -1.9
+   ],
+   "settle": false
+  },
+  {
+   "type": "model",
+   "asset": "steel_frame_shelves_01",
+   "position": [
+    -3.0,
+    0,
+    -2.1
+   ],
+   "settle": false
+  },
+  {
+   "type": "model",
+   "asset": "Barrel_01",
+   "position": [
+    3.0,
+    0,
+    -2.0
+   ],
+   "settle": false
+  },
+  {
+   "type": "model",
+   "asset": "wooden_crate_01",
+   "position": [
+    2.1,
+    0,
+    -2.15
+   ],
+   "settle": false
+  }
+ ],
+ "background": true
+}

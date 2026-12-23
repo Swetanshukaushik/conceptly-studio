@@ -270,6 +270,12 @@ export class Engine {
     const root = new THREE.Group(); scene.add(root);
     const objIndex = {};
     let objects = this.expandProps(spec.objects || []);
+    {   // a real room around the action (config/props/*_room.json): the look's own set, or the scene's `set` (a name, or false for none)
+      const setName = spec.set === false ? null : typeof spec.set === 'string' ? spec.set : look.set;
+      if (setName && this.prefabs[setName] && (ctxScope.unitsPerMetre ?? 1) === 1 && !(spec.objects || []).some((o) => o.prefab === setName))
+        objects = objects.concat(this.expandProps([{ type: 'prop', prefab: setName, id: '__set', background: true }]));
+      else if (setName && !this.prefabs[setName]) this.warn(`Unknown set "${setName}"`);
+    }
     let photo = null, nods = [];
     if (this.narrator && this.narrator.kind === 'photo') {
       photo = new PhotoNarrator(THREE, this.narrator.photo, this.photoTexture); root.add(photo.group);
@@ -2691,11 +2697,13 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       }
       const area = (x1 - x0) * (y1 - y0); if (behind || area < 0.01 * W * H || (['box', 'cylinder'].includes(n.userData.kind) && area > 0.55 * W * H)) continue;
       const iw = Math.max(0, Math.min(x1, W) - Math.max(x0, 0)), ih = Math.max(0, Math.min(y1, H) - Math.max(y0, 0));
-      objs.push({ id: n.name, x0, y0, x1, y1, area, visibleShare: (iw * ih) / area });
+      objs.push({ id: n.name, x0, y0, x1, y1, area, visibleShare: (iw * ih) / area, b3: box.clone() });
     }
     for (let a = 0; a < objs.length; a++) for (let b = a + 1; b < objs.length; b++) {
       const A = objs[a], B = objs[b], iw = Math.max(0, Math.min(A.x1, B.x1) - Math.max(A.x0, B.x0)), ih = Math.max(0, Math.min(A.y1, B.y1) - Math.max(A.y0, B.y0));
       const part = (iw * ih) / Math.min(A.area, B.area); // fully contained (> 0.85) means stacked or inside, which is intentional
+      const pad = 0.02 * Math.max(A.b3.getSize(v).length(), B.b3.getSize(v).length());
+      if (A.b3.clone().expandByScalar(pad).intersectsBox(B.b3)) continue;   // touching in 3D: a pot standing on a counter, a lid on a jar
       if (part > 0.35 && part < 0.85) out.push(`"${A.id}" and "${B.id}" overlap each other on screen: move them apart or re-frame`);
     }
     if (S.ctxScope.sim) {   // simulated bodies must stay large enough to read
