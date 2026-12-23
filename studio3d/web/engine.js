@@ -2291,9 +2291,11 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       const a = r.node.userData.alpha;
       r.node.traverse((n) => {
         if (!n.isMesh || !n.material || n.material.isLineMaterial) return;
-        const m = n.material;
-        if (m.userData.baseOp === undefined) { m.userData.baseOp = m.opacity; m.userData.baseTransparent = m.transparent; }
-        m.transparent = a < 0.999 || m.userData.baseTransparent; m.opacity = m.userData.baseOp * a;
+        for (const m of (Array.isArray(n.material) ? n.material : [n.material])) {
+          if (!m || !m.userData) continue;
+          if (m.userData.baseOp === undefined) { m.userData.baseOp = m.opacity; m.userData.baseTransparent = m.transparent; }
+          m.transparent = a < 0.999 || m.userData.baseTransparent; m.opacity = m.userData.baseOp * a;
+        }
       });
     }
   }
