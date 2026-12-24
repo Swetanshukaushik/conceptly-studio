@@ -286,12 +286,18 @@ def conduction(t: Dict[str, Any]) -> List[Obj]:
                 {"type": "flame", "id": f"{gid}_flame", "kind": "burner", "size": 0.2, "position": [0, 0.065, 0], **({"appear": {"at": _r(at * 0.5), "duration": 0.3}} if at > 0.1 else {})},
                 {"type": "lathe", "id": f"{gid}_pan", "profile": [[0, 0], [0.31, 0], [0.38, 0.09], [0.37, 0.095], [0.3, 0.015], [0, 0.015]], "position": [0, 0.3, 0],
                  "material": {**_heat_mat(pm, heat(kp, 0.25, 0.22)), "doubleSided": True}},   # a shallow frying pan, its sides only faintly warm
-                {"type": "cylinder", "id": f"{gid}_base", "radius": 0.3, "height": 0.012, "position": [0, 0.322, 0], "material": _heat_mat(pm, heat(kp, 0.05, 1.1))}]   # the floor over the flame glows first
+                *[{"type": "cylinder", "id": f"{gid}_base{i}", "radius": r_, "height": 0.012, "position": [0, _r(0.322 + 0.002 * (2 - i)), 0],
+                   "material": _heat_mat(pm, heat(kp, 0.05 + 0.2 * i, 1.1))} for i, r_ in enumerate((0.11, 0.2, 0.3))],   # the floor heats from the centre outwards, ring by ring
+                *[{"type": "box", "id": f"{gid}_prong{i}", "size": [0.025, 0.24, 0.025], "position": [_r(0.17 * math.cos(a_)), 0.18, _r(0.17 * math.sin(a_))],
+                   "material": {"preset": "metal", "color": "#2a2d33"}} for i, a_ in enumerate((0.5, 2.6, 4.7))]]   # a pan stand: the pan rests on it, over the flame
         n = 6
         for i in range(n):   # the handle in pieces, so the glow can be seen stopping near the pan
             d = (i + 0.5) / n
-            out.append({"type": "box", "id": f"{gid}_handle{i}", "size": [_r(0.7 / n + 0.002), 0.07, 0.09], "position": [_r(0.37 + 0.7 * d), 0.37, 0],
-                        "material": _heat_mat(hm, heat(kh, 0.3 + 0.7 * d))})
+            m_ = _heat_mat(hm, heat(kh, 0.3 + 0.7 * d))
+            if hm == "wood":
+                m_["color"] = "#5a3a22"   # dark wood stands out from a light counter
+            out.append({"type": "box", "id": f"{gid}_handle{i}", "size": [_r(0.7 / n + 0.002), 0.09, 0.11], "position": [_r(0.37 + 0.7 * d), 0.37, 0], "material": m_})
+        out.append({"type": "sphere", "id": f"{gid}_handle_end", "radius": 0.06, "position": [1.08, 0.37, 0], "material": {**_heat_mat(hm, "0"), **({"color": "#5a3a22"} if hm == "wood" else {})}})
         if t.get("labels", True):
             out += [_label(f"{gid}_panl", t.get("pan_label", f"{pm}: heat spreads fast"), [-0.05, 0.62, 0], at + dur * 0.35, size=0.1, color="warn"),
                     _label(f"{gid}_handlel", t.get("handle_label", f"{hm} handle: stays cool"), [0.85, 0.55, 0], at + dur * 0.7, size=0.1, color="primary")]
