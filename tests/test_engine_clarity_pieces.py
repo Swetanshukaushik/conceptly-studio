@@ -75,3 +75,19 @@ def test_working_board_accepts_plain_lines_and_keeps_them_fixed():
     assert [o["text"] for o in labels] == ["1/2 + 1/3", "= (1+1)/(2+3)", "= 2/5"]
     assert all(o.get("autosize") is False for o in labels)
     assert labels[0]["position"][1] > labels[1]["position"][1] > labels[2]["position"][1]
+
+
+def test_conduction_and_light_through_pieces_teach_the_right_order():
+    import src.services.teach_kit as k
+    rods = k.MOVES["conduction"]({"id": "c", "items": ["copper", "wood"], "at": 0, "dur": 4})
+    # a copper segment halfway along heats long before a wood one at the same place
+    cu = next(o for o in rods if o["id"] == "c_r0_5")["material"]["emissiveIntensity"]
+    wd = next(o for o in rods if o["id"] == "c_r1_5")["material"]["emissiveIntensity"]
+    rate = lambda e: float(e.split("*")[2].split("-")[0])
+    assert rate(cu) > 4 * rate(wd)
+    pan = k.MOVES["conduction"]({"id": "p", "kind": "pan"})
+    assert any(o["type"] == "lathe" and "profile" in o for o in pan) and any(o["type"] == "flame" for o in pan)
+    light = k.MOVES["light_through"]({"id": "l"})
+    ids = {o["id"] for o in light}
+    assert {"l_out0", "l_out1", "l_shadow2"} <= ids and "l_out2" not in ids   # opaque wood lets no beam through
+    assert "conduction" in k.PIECE_PACKS["physics"] and "light_through" in k.PIECE_PACKS["chemistry"]
