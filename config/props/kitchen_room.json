@@ -296,9 +296,9 @@
    "type": "model",
    "asset": "brass_pot_01",
    "position": [
-    -1.4,
+    -1.9,
     0.9,
-    -2.1
+    -2.15
    ],
    "settle": false
   },

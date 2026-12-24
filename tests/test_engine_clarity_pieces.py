@@ -91,3 +91,11 @@ def test_conduction_and_light_through_pieces_teach_the_right_order():
     ids = {o["id"] for o in light}
     assert {"l_out0", "l_out1", "l_shadow2"} <= ids and "l_out2" not in ids   # opaque wood lets no beam through
     assert "conduction" in k.PIECE_PACKS["physics"] and "light_through" in k.PIECE_PACKS["chemistry"]
+
+
+def test_narration_words_require_the_matching_teaching_piece():
+    from src.agents.scene3d_director import Scene3DDirector as D
+    assert '"conduction"' in D._hero_line({"text": "Metal lets heat travel through it quickly, so the handle stays cool"})
+    assert '"light_through"' in D._hero_line({"text": "Frosted glass is translucent"})
+    assert '"vessel"' in D._hero_line({"text": "x", "visual": "Hero piece: vessel with sugar"})
+    assert D._hero_line({"text": "Plants need sunlight."}) == ""

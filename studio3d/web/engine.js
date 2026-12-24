@@ -382,6 +382,7 @@ export class Engine {
         fit = { pos: [() => cx, () => cy, () => d], tgt: [() => cx, () => cy, () => 0] };
       }
     }
+    { let fo = spec.focus; if (typeof fo === 'string') { try { fo = JSON.parse(fo.replace(/'/g, '"')); } catch { fo = [fo]; } } ctxScope.focus = [].concat(fo || []).filter((x) => typeof x === 'string'); }
     if (!fit && cam.fit && cam.fit !== false && !sim) fit = this.subjectFit(cam, objIndex, ctxScope, root, spec.end - spec.start, spec.overlays || []);
     const tour = cam.tour ? makeTour(cam.tour, this.warn) : null;   // explainer kit: waypoints flown with eased spline motion
     const cexp = {
@@ -1276,6 +1277,14 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
           if (k > 1) { room.userData.baseScale = [k, k, k]; room.scale.setScalar(k); room.updateMatrixWorld(true); }
         }
         if (cam.settle !== false && self.cfg.renderer.settle !== false) self.settle(scope, root, dur);
+      }
+      if (ids && !st.focused && cam.focusFit !== false && (scope.focus || []).length) {   // the lesson's own object must not end up small because a stove or counter is in the fit list
+        st.focused = true; const want = new Set(scope.focus), box = (pick) => { const b = new THREE.Box3(), t = new THREE.Box3(); root.updateMatrixWorld(true);
+          for (const n of root.children) if (pick(n.name) && n.userData.kind !== 'label') n.traverse((m) => { if (m.isMesh && m.geometry && !m.userData.helper) { t.setFromObject(m); if (!t.isEmpty()) b.union(t); } }); return b; };
+        const fb = box((nm) => want.has(nm)), ab = box((nm) => ids.includes(nm));
+        if (!fb.isEmpty() && !ab.isEmpty() && fb.getSize(new THREE.Vector3()).length() < 0.4 * ab.getSize(new THREE.Vector3()).length()) {
+          const keep = [...want].filter((x) => root.children.some((n) => n.name === x)).concat(ids.filter((x) => x.endsWith('__head'))); if (keep.some((x) => !x.endsWith('__head'))) ids.splice(0, ids.length, ...keep);
+        }
       }
       if (cam.spread !== false && !st.spread) { st.spread = true; const s0 = solveOnce(); self.spreadApart(scope, root, dur, s0.c.clone().add(dirAt(az0).multiplyScalar(s0.d * (1 - push))), dirAt(az0).negate(), fov); }
       return solveOnce();

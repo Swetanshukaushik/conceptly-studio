@@ -263,13 +263,29 @@ class Scene3DDirector:
             out.append("- also installed (use only if the narration needs it): " + ", ".join(others))
         return "\n".join(out)
 
+    # Narration words that name an experiment a teaching piece shows correctly (heat creeping along metal, light through glass).
+    PIECE_WORDS = {
+        "conduction": r"conduct|heat (?:travels|travel|spreads|spread|moves|passes|pass) |handle (?:stays|keeps|remains) cool|good conductor|poor conductor",
+        "light_through": r"transparent|translucent|opaque|lets? (?:the )?light (?:in|through|pass)|frosted glass",
+    }
+
     @staticmethod
     def _hero_line(b: Dict[str, Any]) -> str:
         """A beat whose act names a teaching piece gets a plain order to build it with that piece, not by hand."""
         from src.services.teach import MOVES
         m = re.search(r"Hero piece:\s*([a-z_]+)", b.get("visual") or "")
-        if not m or m.group(1) not in MOVES:
-            return ""
+        move = m.group(1) if m and m.group(1) in MOVES else None
+        if not move:   # no piece planned by the writer: the narration's own words can still name an experiment a piece shows correctly
+            low = (b.get("text") or "").lower()
+            move = next((mv for mv, pat in Scene3DDirector.PIECE_WORDS.items() if mv in MOVES and re.search(pat, low)), None)
+            if not move:
+                return ""
+            from src.services.teach_kit import HERO_HINTS
+            hint = HERO_HINTS.get(move)
+            return (f"\n   REQUIRED: the narration describes what the `teach` piece \"{move}\" shows; build that part of the scene with it "
+                    f"(it times and labels the effect correctly and labels itself: do not add your own labels saying the same). Set the world around it."
+                    + (f" Tip: {hint}." if hint else ""))
+        m = re.match(r"(.*)", move)
         from src.services.teach_kit import HERO_HINTS
         hint = HERO_HINTS.get(m.group(1))
         return (f"\n   REQUIRED: build the hero as a `teach` object with move \"{m.group(1)}\" and the numbers above in its own fields "
