@@ -441,6 +441,7 @@ export class Engine {
     for (const [k, v] of Object.entries(merged)) params[k] = typeof v === 'string' && !v.startsWith('#') && /[-+*/^(),<>!&|%]/.test(v) ? `(${v})` : v;
     for (let pass = 0; pass < 6; pass++) params = this.subst(params, params); // parameters may reference one another (poses use ${speed})
     const tree = this.subst(JSON.parse(JSON.stringify(pf.objects)), params);
+    { let k = 0; const tag = (xs) => { for (const c of xs) { if (!c.id && c.type !== 'label') c.id = `_${o.id || o.prefab}_${c.type}${k++}`; if (c.children) tag(c.children); } }; tag(tree); }   // unnamed parts must never answer to a scene id such as "box"
     return [{ type: 'group', id: o.id || o.prefab, background: pf.background || o.background, helper: pf.helper || o.helper, position: o.position, rotation: o.rotation, scale: o.scale, appear: o.appear, vanish: o.vanish, visible: o.visible, parent: o.parent, do: o.do, path: o.path, vars: o.vars, noGrass: o.noGrass, prefab: o.prefab, settle: o.settle, children: this.expandProps(tree, depth + 1) }];   // motions travel with the prop
   }
 
@@ -1294,7 +1295,8 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       if (ids) {   // every node with a listed id (copies made by `repeat` share their id); people in the scene are always framed
         const want = new Set(ids), seen = new Set(); nodes = [];
         for (const n of root.children) if (['actor', 'presenter'].includes(n.userData.kind) && !want.has(n.name)) { const k = n.userData.acting ? n.name : `${n.name}__head`; want.add(k); ids.push(k); }
-        root.traverse((n) => { if (want.has(n.name) && n.userData.kind && !nodes.some((m) => { for (let q = n.parent; q; q = q.parent) if (q === m) return true; return false; })) { nodes.push(n); seen.add(n.name); } });
+        const inSet = (n) => { for (let q = n.parent; q && q !== root; q = q.parent) if (q.userData.background) return true; return false; };
+        root.traverse((n) => { if (want.has(n.name) && n.userData.kind && !inSet(n) && !nodes.some((m) => { for (let q = n.parent; q; q = q.parent) if (q === m) return true; return false; })) { nodes.push(n); seen.add(n.name); } });
         const missing = ids.filter((id) => !seen.has(id)); if (missing.length) self.warn(`camera.fit: unknown object id ${JSON.stringify(missing)}`);
       } else nodes = root.children.filter((n) => n.userData.kind && !skipKinds.has(n.userData.kind) && !n.userData.background);
       const fitted = new Set(nodes);

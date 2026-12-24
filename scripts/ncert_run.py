@@ -41,6 +41,7 @@ def main(argv=None):
     ap.add_argument("--chapter", type=int)
     ap.add_argument("--limit", type=int, help="at most this many packs")
     ap.add_argument("--tier", default="FREE", help="studio tier (default FREE)")
+    ap.add_argument("--engine", default="AUTO", help="script and design engine for the jobs: AUTO (paid APIs first) or CLAUDE_CODE (the signed-in Claude Code, no API cost)")
     ap.add_argument("--max-spend", type=float, help="refuse to queue more than this many dollars at the tier's estimated cost per reel")
     ap.add_argument("--apply", action="store_true", help="create and queue the jobs (default: only show them)")
     ap.add_argument("--work", action="store_true", help="with --apply: run the queue in this process until the jobs finish")
@@ -74,7 +75,7 @@ def main(argv=None):
     owner = db.query(User).order_by(User.created_at).first()
     ids = []
     for p in todo:
-        job = ReelJob(user_id=owner.id if owner else None, status=JobStatus.PENDING.value, **ncert_packs.job_fields(p, a.tier.upper()))
+        job = ReelJob(user_id=owner.id if owner else None, status=JobStatus.PENDING.value, **{**ncert_packs.job_fields(p, a.tier.upper()), "script_generator": a.engine.upper()})
         db.add(job); db.commit(); db.refresh(job)
         for name in ("CURRICULUM_DISCOVERY", "CONCEPT_EXTRACTION", "SCRIPTWRITING", "GATE_1_REVIEW", "QUIZ_GENERATION", "GATE_2_REVIEW", "VOICE_SYNTHESIS",
                      "KINETIC_SUBTITLES", "VIDEO_COMPOSITING", "GATE_3_REVIEW", "PUBLISHING"):
