@@ -153,6 +153,13 @@ def expand(design: Dict[str, Any]) -> List[str]:
             o_in = o
         if o["move"] in EFFECT_MOVES and not o.get("hot") and float(o.get("at", 1) or 0) < 0.4:   # the beat opens on "before": the effect happens on screen, not before the first frame
             o_in = {**o_in, "at": 0.5}
+        if o["move"] in EFFECT_MOVES and design.get("_seconds"):   # and it ends on "after" inside the beat, whatever the beat's length
+            sec = float(design["_seconds"]); lim = max(1.0, 0.65 * (sec - float(o_in.get("at", 0.5) or 0.5)))
+            if "step" in o_in or o["move"] == "light_through":
+                n = max(1, len(o_in.get("items") or [1, 1, 1]))
+                o_in = {**o_in, "step": min(float(o_in.get("step", 1.1)), lim / n)}
+            if float(o_in.get("dur", 99)) > lim:
+                o_in = {**o_in, "dur": round(lim, 2)}
         try:
             children = fn(o_in)
         except (KeyError, TypeError, ValueError) as e:

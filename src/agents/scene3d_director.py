@@ -448,8 +448,11 @@ class Scene3DDirector:
     LAB_FIXED = ("a", "b", "c", "d", "nA", "nB", "nC", "nD", "cA", "cB", "cC", "cD", "lA", "lB", "lC", "lD", "rA", "rB", "rC", "rD", "maxN", "rc", "h0")
 
     @classmethod
-    def _prepare(cls, designs: Dict[int, Dict[str, Any]]) -> None:
+    def _prepare(cls, designs: Dict[int, Dict[str, Any]], beats: Optional[List[Dict[str, Any]]] = None) -> None:
         """Code-side composition before any check: one lab per reel, labels pinned to their objects, cameras fitted to the subjects."""
+        for b in beats or []:   # effect pieces fit their change into the beat's own length
+            if b.get("beat") in designs and b.get("seconds"):
+                designs[b["beat"]]["_seconds"] = float(b["seconds"])
         cls._unify_labs(designs)
         for b, d in designs.items():   # teaching templates become real staged objects before anything is checked
             cls._drop_clashing_props(d)
@@ -656,7 +659,7 @@ class Scene3DDirector:
                 qa_pre.append("after one repair: " + soft[0][:160])
 
         designs = {s.beat: s.model_dump(exclude_none=True) for s in plan.scenes}
-        cls._prepare(designs)
+        cls._prepare(designs, beats)
         qa_notes: List[str] = list(qa_pre)
         # Per-beat renderer checks, one auto-retry per failing beat
         report = cls._lint_beats(designs, beats, plan.look, plan.layout, plan.header)
@@ -669,7 +672,7 @@ class Scene3DDirector:
             jobs = [{"beat": next(x for x in beats if x["beat"] == b), "current": designs[b],
                      "instruction": "Fix these problems found by the renderer: " + "; ".join(report[b])} for b in failing]
             designs.update(cls._redesign_beats(script.topic_title, jobs, plan.look, plan.layout, plan.header, tier, provider, route["pack"], world=world))
-            cls._prepare(designs)
+            cls._prepare(designs, beats)
             report = cls._lint_beats(designs, beats, plan.look, plan.layout, plan.header)
         if load_json("qa.json").get("escalate_hard_repairs", True):   # the cheap model could not fix a hard problem: one more try with the full designer, only for those beats
             hard_beats = sorted(b for b, msgs in report.items() if b != 0 and any(not cls._is_soft(m) for m in msgs))
@@ -677,7 +680,7 @@ class Scene3DDirector:
                 jobs = [{"beat": next(x for x in beats if x["beat"] == b), "current": designs[b],
                          "instruction": "Fix these problems found by the renderer: " + "; ".join(m for m in report[b] if not cls._is_soft(m))} for b in hard_beats]
                 designs.update(cls._redesign_beats(script.topic_title, jobs, plan.look, plan.layout, plan.header, tier, provider, route["pack"], profile="director", world=world))
-                cls._prepare(designs)
+                cls._prepare(designs, beats)
                 report = cls._lint_beats(designs, beats, plan.look, plan.layout, plan.header)
         hard = [m for b, msgs in report.items() for m in msgs if not cls._is_soft(m) and not cls._is_must_show(m)]   # a missing key visual drives repairs, then is a review note
         if hard:
