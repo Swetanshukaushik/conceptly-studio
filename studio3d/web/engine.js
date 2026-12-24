@@ -1303,8 +1303,9 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       const addBox = (bb) => { box.union(bb); for (const x of [bb.min.x, bb.max.x]) for (const y of [bb.min.y, bb.max.y]) for (const z of [bb.min.z, bb.max.z]) pts.push(new THREE.Vector3(x, y, z)); };
       const addNode = (n) => {   // the corners of each mesh's own box hug the real shape far better than one box around everything
         const before = pts.length;
+        const inLabel = (m) => { if (n.userData.kind === 'label') return false; for (let q = m; q && q !== n; q = q.parent) if (q.userData.kind === 'label') return true; return false; };   // a piece's own labels are kept in frame by the label pass: framing them too shrinks the object they name
         n.traverse((m) => {
-          if (!(m.isMesh || m.isPoints) || !m.geometry || m.userData.helper || !shown(m)) return;
+          if (!(m.isMesh || m.isPoints) || !m.geometry || m.userData.helper || !shown(m) || inLabel(m)) return;
           if (m.isInstancedMesh) { if (!m.count) return; m.computeBoundingBox(); b.copy(m.boundingBox).applyMatrix4(m.matrixWorld); }   // where the copies are, not the template at the origin
           else { if (!m.geometry.boundingBox || m.isPoints) m.geometry.computeBoundingBox(); b.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld); }   // particles move: measure them now
           if (!b.isEmpty() && b.getSize(new THREE.Vector3()).length() < 200 && pts.length < 24000) addBox(b); });

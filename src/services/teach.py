@@ -120,6 +120,7 @@ from src.services import teach_kit  # noqa: E402  (maths, chemistry, physics and
 MOVES.update(teach_kit.MOVES)
 
 
+EFFECT_MOVES = {"conduction", "light_through", "reaction", "separation", "particle_box"}
 SCALE_MOVES = {"number_line", "ph_scale", "measure", "coordinate_plane", "double_number_line", "chart", "graph_live", "thermometer", "place_value", "unit_circle"}
 
 
@@ -150,6 +151,8 @@ def expand(design: Dict[str, Any]) -> List[str]:
             o_in = {**o, "_body_index": bodies.index(o["on"]) if o["on"] in bodies else 0}
         else:
             o_in = o
+        if o["move"] in EFFECT_MOVES and not o.get("hot") and float(o.get("at", 1) or 0) < 0.4:   # the beat opens on "before": the effect happens on screen, not before the first frame
+            o_in = {**o_in, "at": 0.5}
         try:
             children = fn(o_in)
         except (KeyError, TypeError, ValueError) as e:
