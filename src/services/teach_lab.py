@@ -281,31 +281,33 @@ def conduction(t: Dict[str, Any]) -> List[Obj]:
     if kind == "pan":
         hm = str(t.get("handle", "wood")).lower(); pm = str(t.get("material", "steel")).lower()
         kp, kh = CONDUCT.get(pm, 0.5), CONDUCT.get(hm, 0.03)
-        out += [{"type": "cylinder", "id": f"{gid}_burner", "radius": 0.16, "height": 0.08, "position": [0, 0.04, 0], "material": {"preset": "metal", "color": "#30343a"}},
-                {"type": "flame", "id": f"{gid}_flame", "kind": "burner", "size": 0.12, "position": [0, 0.08, 0], **({"appear": {"at": _r(at * 0.5), "duration": 0.3}} if at > 0.1 else {})},
-                {"type": "lathe", "id": f"{gid}_pan", "profile": [[0, 0], [0.31, 0], [0.35, 0.13], [0.335, 0.135], [0.295, 0.02], [0, 0.02]], "position": [0, 0.18, 0],
-                 "material": {**_heat_mat(pm, heat(kp, 0.15, 0.3)), "doubleSided": True}}]   # a real pan shape; hot metal is tinted, not red-hot
+        out += [{"type": "cylinder", "id": f"{gid}_burner", "radius": 0.2, "height": 0.06, "position": [0, 0.03, 0], "material": {"preset": "metal", "color": "#30343a"}},
+                {"type": "torus", "id": f"{gid}_ring", "radius": 0.13, "tube": 0.015, "rotation": [90, 0, 0], "position": [0, 0.065, 0], "material": {"preset": "metal", "color": "#6b7079"}},
+                {"type": "flame", "id": f"{gid}_flame", "kind": "burner", "size": 0.2, "position": [0, 0.065, 0], **({"appear": {"at": _r(at * 0.5), "duration": 0.3}} if at > 0.1 else {})},
+                {"type": "lathe", "id": f"{gid}_pan", "profile": [[0, 0], [0.31, 0], [0.38, 0.09], [0.37, 0.095], [0.3, 0.015], [0, 0.015]], "position": [0, 0.3, 0],
+                 "material": {**_heat_mat(pm, heat(kp, 0.25, 0.22)), "doubleSided": True}},   # a shallow frying pan, its sides only faintly warm
+                {"type": "cylinder", "id": f"{gid}_base", "radius": 0.3, "height": 0.012, "position": [0, 0.322, 0], "material": _heat_mat(pm, heat(kp, 0.05, 1.1))}]   # the floor over the flame glows first
         n = 6
         for i in range(n):   # the handle in pieces, so the glow can be seen stopping near the pan
             d = (i + 0.5) / n
-            out.append({"type": "box", "id": f"{gid}_handle{i}", "size": [_r(0.6 / n + 0.002), 0.05, 0.07], "position": [_r(0.34 + 0.6 * d), 0.29, 0],
+            out.append({"type": "box", "id": f"{gid}_handle{i}", "size": [_r(0.7 / n + 0.002), 0.07, 0.09], "position": [_r(0.37 + 0.7 * d), 0.37, 0],
                         "material": _heat_mat(hm, heat(kh, 0.3 + 0.7 * d))})
         if t.get("labels", True):
-            out += [_label(f"{gid}_panl", t.get("pan_label", f"{pm}: heat spreads fast"), [-0.05, 0.52, 0], at + dur * 0.35, size=0.09, color="warn"),
-                    _label(f"{gid}_handlel", t.get("handle_label", f"{hm} handle: stays cool"), [0.75, 0.42, 0], at + dur * 0.7, size=0.09, color="primary")]
+            out += [_label(f"{gid}_panl", t.get("pan_label", f"{pm}: heat spreads fast"), [-0.05, 0.62, 0], at + dur * 0.35, size=0.1, color="warn"),
+                    _label(f"{gid}_handlel", t.get("handle_label", f"{hm} handle: stays cool"), [0.85, 0.55, 0], at + dur * 0.7, size=0.1, color="primary")]
         return out
     items = t.get("items") or ["copper", "steel", "wood"]
     items = [it if isinstance(it, dict) else {"material": str(it)} for it in items]
     L, gap = _f(t, "length", 1.2), _f(t, "spacing", 0.34)
     y0 = (len(items) - 1) * gap / 2
     out += [{"type": "cylinder", "id": f"{gid}_burner", "radius": 0.09, "height": 0.3, "position": [_r(-L / 2 - 0.05), _r(-y0 - 0.42), 0], "material": {"preset": "metal", "color": "#30343a"}},
-            {"type": "flame", "id": f"{gid}_flame", "kind": "burner", "size": _r(max(0.14, 2 * y0 * 0.5)), "position": [_r(-L / 2 - 0.05), _r(-y0 - 0.27), 0]}]
+            {"type": "flame", "id": f"{gid}_flame", "kind": "burner", "size": _r(max(0.22, y0 + 0.12)), "position": [_r(-L / 2 - 0.05), _r(-y0 - 0.27), 0]}]
     seg = 10
     for k, it in enumerate(items):
         m = str(it.get("material", "steel")).lower(); c = CONDUCT.get(m, 0.4); y = y0 - k * gap
         for i in range(seg):
             d = (i + 0.5) / seg
-            out.append({"type": "cylinder", "id": f"{gid}_r{k}_{i}", "radius": 0.035, "height": _r(L / seg + 0.002), "rotation": [0, 0, 90],
+            out.append({"type": "cylinder", "id": f"{gid}_r{k}_{i}", "radius": 0.055, "height": _r(L / seg + 0.002), "rotation": [0, 0, 90],
                         "position": [_r(-L / 2 + L * d), _r(y), 0], "material": _heat_mat(m, heat(c, d))})
         for j, d in enumerate((0.3, 0.55, 0.8)):   # wax beads stuck on the rod melt off when the heat arrives
             x = -L / 2 + L * d; melt = f"smooth(0,0.12,(t-{_r(at)})/{_r(dur)}*{_r(1.6 * c / max(0.03, c) ** 0.5)}-{_r(d)})"
@@ -333,17 +335,17 @@ def light_through(t: Dict[str, Any]) -> List[Obj]:
     gap = _f(t, "spacing", 0.5); y0 = (len(items) - 1) * gap / 2; out: List[Obj] = []
     out.append({"type": "box", "id": f"{gid}_wall", "size": [0.05, _r(2 * y0 + 0.5), 0.5], "position": [0.95, 0, 0], "material": {"preset": "matte", "color": "#ece9e2"}})
     def beam(oid, x0, x1, y, r, a, kw):   # a ray of light, drawn like the rays of a ray diagram (thicker and fainter when scattered)
-        o = {"type": "curve", "id": oid, "points": [[_r(x0), _r(y), 0], [_r(x1), _r(y), 0]], "color": "#ffd84a", "width": _r(4 + 160 * r), "opacity": _r(0.95 * min(1.0, a / 0.16) ** 0.5)}
+        o = {"type": "curve", "id": oid, "points": [[_r(x0), _r(y), 0], [_r(x1), _r(y), 0]], "color": "#ffd84a", "width": _r(8 + 260 * r), "opacity": _r(0.95 * min(1.0, a / 0.16) ** 0.5)}
         if "appear" in kw:
             o["draw"] = f"clamp((t-{kw['appear']['at']})/0.4,0,1)"
         return o
     for k, it in enumerate(items):
         kd = it.get("kind", "transparent"); f = OPACITY_KINDS.get(kd, 1.0); y = y0 - k * gap; on = at + step * k
         app = {"appear": {"at": _r(on), "duration": 0.35, "style": "fade"}}
-        out += [{"type": "cylinder", "id": f"{gid}_torch{k}", "radius": 0.05, "height": 0.26, "rotation": [0, 0, 90], "position": [-0.95, _r(y), 0], "material": {"preset": "metal", "color": "#3a3f47"}},
-                {"type": "cone", "id": f"{gid}_head{k}", "radius": 0.075, "height": 0.08, "rotation": [0, 0, -90], "position": [-0.78, _r(y), 0], "material": {"preset": "metal", "color": "#c9ccd1"}},
+        out += [{"type": "cylinder", "id": f"{gid}_torch{k}", "radius": 0.07, "height": 0.3, "rotation": [0, 0, 90], "position": [-0.95, _r(y), 0], "material": {"preset": "metal", "color": "#3a3f47"}},
+                {"type": "cone", "id": f"{gid}_head{k}", "radius": 0.1, "height": 0.1, "rotation": [0, 0, -90], "position": [-0.78, _r(y), 0], "material": {"preset": "metal", "color": "#c9ccd1"}},
                 beam(f"{gid}_in{k}", -0.74, -0.05, y, 0.035, 0.16, app),
-                {"type": "box", "id": f"{gid}_panel{k}", "size": [0.04, 0.34, 0.34], "position": [0, _r(y), 0], "material": PANEL.get(kd, PANEL["transparent"])}]
+                {"type": "box", "id": f"{gid}_panel{k}", "size": [0.05, 0.4, 0.4], "position": [0, _r(y), 0], "material": PANEL.get(kd, PANEL["transparent"])}]
         if f > 0:
             out.append(beam(f"{gid}_out{k}", 0.05, 0.92, y, 0.035 if f >= 1 else 0.08, 0.16 * f, {"appear": {"at": _r(on + 0.3), "duration": 0.35, "style": "fade"}}))
             out.append({"type": "glow", "id": f"{gid}_spot{k}", "position": [0.9, _r(y), 0], "size": _r(0.22 if f >= 1 else 0.4), "color": "#fff3b0", "intensity": _r(0.9 * f), "appear": {"at": _r(on + 0.5), "duration": 0.3}})
