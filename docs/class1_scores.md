@@ -1,9 +1,11 @@
 # Class 1 Mathematics: published reels and scores
 
-Built and published 2026-12-24/25 on the free engine (Claude Code): 24 of 26 live in the app (subject maths-1), copies in `For Youtube/Class 1 Mathematics`. Two (Taking Away, More Or Less Toys) failed and are being regenerated.
+All 26 reels of the Class 1 maths book (Joyful Mathematics, chapters 1 to 13, two topics each) were built on the free engine (Claude Code) and published to the app on 2026-12-24/25 (subject maths-1); copies are in `For Youtube/Class 1 Mathematics`.
 Scores: the vision reviewer judges one frame from the middle of every scene of the final published video, 0 to 10 (`scripts/review_published.py`; details per reel in `output/reviews/<job>.json`).
 
-**Mean 5.18 / 10** over 24 reels (best 6.0, worst 4.2); 885 scene notes in all.
+**Mean 5.20 / 10** over 26 reels (best 6.0, worst 4.2); 955 scene notes in all.
+
+\* made on 2026-12-25 with the newer engine and voice (male voice, gestures, one caption per thing, smaller subtitles, richer rooms, objects kept apart).
 
 | Score | Reel | Job | Scenes | Scenes under 6 |
 |---|---|---|---|---|
@@ -16,6 +18,8 @@ Scores: the vision reviewer judges one frame from the middle of every scene of t
 | 5.7 | Groups That Repeat | 94849a7f | 9 | 4 |
 | 5.7 | A Day In My Life | 92ca6b35 | 10 | 3 |
 | 5.5 | Lina's Family | ed53ad9a | 10 | 5 |
+| 5.4 | Taking Away * | aba6f033 | 10 | 5 |
+| 5.4 | More Or Less Toys * | 7409bb4a | 10 | 4 |
 | 5.3 | Round Things And Rolling Things | a606debd | 9 | 6 |
 | 5.1 | Who Is Older, Who Is Younger | 821bf6ce | 10 | 7 |
 | 5.1 | Morning, Noon, Evening, Night | 8174325b | 8 | 5 |
@@ -34,11 +38,11 @@ Scores: the vision reviewer judges one frame from the middle of every scene of t
 
 ## What the reviewer marked down most (scene notes mentioning it)
 
-- idea not clearly shown: 191
-- too small or far away: 148
-- labels crowd, overlap or cover things: 104
-- objects floating or passing into each other: 47
-- toy-like or low detail: 39
-- dark or low contrast: 33
+- idea not clearly shown: 197
+- too small or far away: 161
+- labels crowd, overlap or cover things: 113
+- objects floating or passing into each other: 50
+- toy-like or low detail: 42
+- dark or low contrast: 34
 
-These reels were made before the 2026-12-25 fixes: objects pushed apart when they pass into each other, one caption per thing, smaller subtitles, richer rooms, a male voice and more natural gestures for Albie. Regenerating Class 1 with them, then re-scoring with `scripts/review_published.py --job <prefixes>`, shows their effect.
+24 of the 26 were made before the 2026-12-25 fixes. Regenerating them with the newer engine and re-scoring (`scripts/review_published.py --job <prefixes>`) would show the effect across the book.

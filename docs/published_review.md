@@ -1,6 +1,6 @@
 # Visual review of published reels
 
-85 of 24 published reels reviewed (pass score 7/10). Worst first.
+87 of 26 published reels reviewed (pass score 7/10). Worst first.
 
 | Reel | Class | Mean /10 | Weak scenes |
 |---|---|---|---|
@@ -79,6 +79,8 @@
 | Who Is Older, Who Is Younger | 1 | 5.1 | 10 of 10 |
 | Counting Groups Of Things | 1 | 5.1 | 11 of 11 |
 | Round Things And Rolling Things | 1 | 5.3 | 9 of 9 |
+| Taking Away | 1 | 5.4 | 9 of 10 |
+| More Or Less Toys | 1 | 5.4 | 9 of 10 |
 | Letters Stand For Numbers | 7 | 5.5 | 10 of 10 |
 | Lina's Family | 1 | 5.5 | 9 of 10 |
 | Groups That Repeat | 1 | 5.7 | 8 of 9 |
@@ -826,6 +828,28 @@
 - scene 7: 6/10: The 'Will it roll or slide?' card is low-contrast and overlaps the wall bars.; The orange is large but its pose is awkward.; The scene changes to a different room, with wall bars and a pillar, so it looks less continuous.
 - scene 8: 5/10: The orange is tiny and floats with a glow instead of clearly rolling.; No green R appears on the orange.; The ramp and the orange are small.
 - scene 9: 6/10: The ball and orange are shown with R tags, but there is no flat or sliding item, so the block is not labelled S.; The block is small and sits behind, with no S.; Nothing shows far travel.
+
+### Taking Away (Class 1, `aba6f033`)
+- scene 1: 4/10: Only four birds are visible on the wire, but the beat must show five.; No counting numbers 1 to 5 appear over the birds.; The birds are small and pale against the pale background.
+- scene 2: 6/10: The '5?' bubble works as a guess prompt, but the character is only pointing and gives no clear sign of pausing to guess.; The scene is mostly empty with small birds.; The birds are faint against the cream background.
+- scene 3: 5/10: The bell hangs in the air beside the pole and looks disconnected from it.; The two right-end birds are still on the wire and show no scared or lift-off motion by the END.; The birds on the right overlap and look crowded.
+- scene 4: 6/10: Two birds are in the sky and three are on the wire, which fits the narration.; The dashed outlines on the wire look like ghosts and are not explained.; Nothing shows that the flown birds are not counted, such as a label or cross.
+- scene 5: 5/10: Only the number 1 is shown, with no 2 or 3 and no clear 'not five'.; The wire and birds are very small and faint, in the middle of a large empty area.; The camera or layout shifts, with a blue strip at the top of the frame.
+- scene 6: 6/10: The '2 away' tag is clear, but its leader line points at the ghost outlines and crosses the wire.; The birds are tinted green and faint.; The wire is small and the scene is sparse.
+- scene 7: 4/10: The panel hides the equation: only '5' shows, with no minus sign, 2 or 3.; The birds show 5 again and do not match the 'two went away, three stay' narration.; The empty panel looks decorative and overlaps the character's hand.
+- scene 8: 5/10: The '5 - 2 = 3' tag overlaps the character and the panel, which leaves the layout cluttered.; The equation is small and sits on an empty panel.; The birds are faint.
+- scene 10: 6/10: The 5 and 3 circles and the arrow are abstract and faint.; The '3' badge overlaps the character's pointer line.; The character is tiny.
+
+### More Or Less Toys (Class 1, `7409bb4a`)
+- scene 1: 5/10: The red cars and yellow balls are tiny and sit in the middle of the frame. The 'Which has more toys?' banner is cut off at the edges and blends into the wall.; The two crates look like plain wooden blocks, not toy boxes, and the counter isn't clear.; The balls look olive or brown, not clearly yellow.
+- scene 2: 6/10: The 3 balls are packed together and the 'PACKED' label is clear. The 'PACKED' text floats on the wall.; A car is cropped at the left edge.; The balls are olive, not yellow.
+- scene 3: 5/10: The frame is tilted, and the white banner shape floats oddly at the top.; The cars and balls are very small.; The red glow and 'More?' tag are hard to read as a guess about the cars.
+- scene 4: 3/10: The 3 balls are far apart and cropped at the screen edges.; The car row is not visible, so the two rows can't be compared for length.; The '5 cars' tag has a stray line pointing off-screen, and it overlaps the '3 balls' tag.
+- scene 5: 4/10: The scene is very small and distant, and the cars are cropped at the left edge.; The balls are spread out and moving, but they are not clearly coming to the front to be matched.; The 'MATCH' text is dim and low-contrast against the wall.
+- scene 6: 6/10: The first ball is joined to the first car by a green line, and the close-up reads well.; The cars and a second ball are cropped at the right edge.; The line starts on the car's wheels, not at its base.
+- scene 7: 6/10: Three balls are linked by green lines, but the line to the third car sits oddly at the edge.; The fourth car is cropped at the right and the fifth is out of view.; The fourth car without a ball is not clear.
+- scene 8: 6/10: Two cars glow gold and have no partners, so the leftover cars are visible.; The cars are small, and the '3 balls' tag has a long line that crosses the scene and collides with the subtitle.; The third car looks orange, which is inconsistent.
+- scene 10: 6/10: 'more' and 'less' tags are clear, and the character cheers.; The frame looks almost the same as beat 9.; The 'less' tag with its long line collides with the subtitle area.
 
 ### Letters Stand For Numbers (Class 7, `afb6235d`)
 - scene 1: 6/10: The 'Can a letter be a number?' text overlaps the top of the scene and crowds the title block.; The box is small and sits on a starry dark background, so it feels like a floating-object demo and not a real place.; The mystery box shows no 'n' and has no sweets nearby, so it is weakly tied to the sweets idea.
