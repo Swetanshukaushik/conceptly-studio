@@ -1,0 +1,35 @@
+{
+ "topic": "Morning, Noon, Evening, Night",
+ "subject": "Mathematics",
+ "class_level": 1,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "8174325b-4e5c-4430-a4c1-902f5a6b67d1",
+ "created_utc": "2026-12-24T14:15:14.349088",
+ "status": "test render, not published, not reviewed",
+ "layout": "full",
+ "look": "outdoor_daylight",
+ "qa_notes": [
+  "scene 1 (beat 1): accuracy (check): \"clock\" (Wall Clock) is shown 4.7x bigger than its real size at this scene's scale (units_per_metre 1): remove its height/size so it keeps true size, give its own real_height_m (e.g. a kitten), or mark it notToScale and say so on screen",
+  "scene 1 (beat 1): the title \"Time without a clock?\" sits on a bright area (white text is hard to read): move the camera/subject or use another anchor",
+  "scene 2 (beat 2): \"sun\" is cropped by the edge of the 3D window (87% visible): move the camera back or re-target it",
+  "scene 6 (beat 6): \"sun_c\" is cropped by the edge of the 3D window (90% visible): move the camera back or re-target it",
+  "scene 8 (beat 8): accuracy (check): \"clock\" (Wall Clock) is shown 3.1x bigger than its real size at this scene's scale (units_per_metre 1): remove its height/size so it keeps true size, give its own real_height_m (e.g. a kitten), or mark it notToScale and say so on screen",
+  "scene 8 (beat 8): MISSING KEY VISUAL \"house, Albie, moon and the small grey crossed-out clock back from the \": \"clock\" is too small to see (2% of the picture height); bring the camera closer or make it bigger",
+  "beat 2: still 5/10 after one retry: The start frame has a question mark by Albie, but it is a tiny dark badge and its position is odd. Albie is not clearly looking at the sky.; In the END frame the question mark is gone. Albie faces forward and does not clearly look at the sun.; The sun is a full orange ball sitting beside the house. It is not half hidden by the horizon, so it does not look like it is peeking up.; The sky and ground look flat. The beat shows almost no change from beat 1.",
+  "beat 3: still 5/10 after one retry: Albie holds a small saw-like tool on a bench. It does not read as a big toothbrush.; The 'Pihu's room' tag is dark text on a dark pill and covers the lit window. It is nearly unreadable.; The MORNING label floats well above and away from the sun. It should sit just above the sun.; The sun is a full ball, not rising. It barely moves between the start and end frames.",
+  "beat 4: still 5/10 after one retry: The MORNING label sits too high and has a stray thin line pointing at nothing.; The sun climbs and turns yellow, and the sky turns blue. But the MORNING label is gone from the END frame, so the contrast with the earlier label is lost.; The tiffin looks like a blue barrel or drum. It does not look like a steel tiffin, and it sits on a small table that overlaps the house door.; The label and the sun are not on the same side of the house, and the table is oddly placed.",
+  "beat 5: still 5/10 after one retry: The tiffin is a grey barrel behind the table and overlaps the door. It is not a clearly readable steel tiffin.; The high sun is small and pale. Its yellow is washed out against the pale blue sky.; The AFTERNOON label floats away from the sun, and the sun goes down only a little.; The sky turns orange, but the sun is still fairly high. The 'sinking toward the horizon' change is weak.",
+  "beat 6: still 4/10 after one retry: The football is not visible. There are two dark lumps in the lane under the 'Pihu's football' tag.; The 'Pihu's football' tag is dark on dark and covers the house window and the sun.; The sun is hidden behind the house and the tag. It is not clearly sinking low and beside the house.; The EVENING label is missing in the START frame. The ground in the lower part of the frame is flat.",
+  "retry failed (8); weak beats: [1, 2, 3, 4, 5, 6, 8]"
+ ],
+ "narration": [
+  "Can you tell the time without a clock? Albie's clock is gone, so only the big sky is left.",
+  "Albie looks at the sky and scratches his head. Wait… something orange is peeking up behind Pihu's house!",
+  "The sun rises slowly, so Pihu wakes up and brushes her teeth. Good morning, Pihu! Sun just up means morning.",
+  "The sun climbs up, up, up. What will Pihu eat now? Lunch! A high, bright sun means afternoon.",
+  "The sun is orange again, but now it is going down. Which part of the day is it? Evening! Pihu plays football in the lane.",
+  "The sun goes away and the sky turns dark. Up comes the moon, with little stars. Pihu is sleepy, so it is night.",
+  "Sun up, sun high, sun down, moon. Look at the sun and the sky. The sky is our clock!"
+ ]
+}

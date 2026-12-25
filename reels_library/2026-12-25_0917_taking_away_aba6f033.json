@@ -1,0 +1,32 @@
+{
+ "topic": "Taking Away",
+ "subject": "Mathematics",
+ "class_level": 1,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "aba6f033-1455-43e1-baf2-796b61596ebb",
+ "created_utc": "2026-12-25T09:17:15.634524",
+ "status": "test render, not published, not reviewed",
+ "layout": "full",
+ "look": "daylight_studio",
+ "qa_notes": [
+  "beat 1: still 6/10 after one retry: The birds and the wire are small and sit high in the frame, with a lot of empty space around them.; The numbers 1–5 hang on thin lines and are muted brown, so they are not very clear.; The start frame has no numbers. They only appear by the end.; The scene is sparse: a pale gradient and a tiny professor.",
+  "beat 2: still 6/10 after one retry: The 5? tag is a small salmon pill, not the big red 5? the beat calls for.; The birds are small and the scene is barely different from beat 1.; The professor is tiny and the frame is mostly empty space.",
+  "beat 3: still 5/10 after one retry: The bell is small and pale. It is not a clear brass bell, and it does not visibly swing.; The sound rings are faint yellow circles.; The bell hangs next to an odd tall post that has no clear purpose.; The 2 fly away label sits low and overlaps the professor and the post. Its leader line is long and thin.; The two birds fly up at the end, but they are tiny and the green arrow is faint.; The birds are tiny on the wire.",
+  "beat 4: still 5/10 after one retry: The birds, wire and dotted outlines are very small, and the camera has pulled back.; The two flying birds are tiny and faint.; The 'not counted' tag appears only at the end. It is cropped at the right edge and is very close to the frame edge.; The dotted outlines are hard to read.; The professor is tiny and far from the action.",
+  "beat 5: still 4/10 after one retry: The wire and birds are tiny, so the scene is hard to read.; The numbers do not match the narration: the labels read 1, 3 and a red 5. They should read 1, 2, 3.; There is no big green 3. A red 5 tag appears over the dotted spot, which contradicts the 'not five' message.; The birds are only faintly green-glowing.; The numbers appear one at a time, so the end frame is incomplete.",
+  "beat 6: still 6/10 after one retry: The '3 left' and '2 away' labels are readable and clearly placed.; The 3 birds are pale and only faintly green.; The birds and wire are small.; The leader line from '2 away' is thin and crosses the scene.; The 2 away label comes close to the professor.; The frame looks much like beat 5.",
+  "beat 7: still 5/10 after one retry: The board shows 5, then jumps to 5 − 2 = 3 with no intermediate '5 − 2' step.; The 5 − 2 = 3 label sits on the board and spills past its edges.; The professor partly overlaps the board.; The birds are small. The two flying birds appear only at the end and are tiny.; The 5 birds and the 5 − 2 = 3 sum are never clearly shown together.",
+  "beat 8: still 6/10 after one retry: The 5 − 2 = 3 label overflows the board and is partly hidden by the professor's arm.; The 3 appears only at the end of the beat and is not clearly 'above the birds'.; The birds are tiny and pale.; The frame is nearly identical to beat 7's end.",
+  "beat 9: still 5/10 after one retry: The 'fewer' tag overlaps the 'before: 5' tag and sits on top of the upper birds.; A vertical leader line runs through the birds.; The 'now: 3' label is left of the lower wire. The 'fewer' label is attached to the wrong group.; The start frame has no 'now: 3' label, and the birds are small.",
+  "beat 10: still 5/10 after one retry: The birds are small and only faintly green.; The 3 badge is placed near the professor, not on the bottom group. A long thin line connects it.; The 5 and 3 numbers are small and far from their groups.; The green arrow is faint and small.; The scene is washed out."
+ ],
+ "narration": [
+  "Five birds sit on a wire — what happens if some fly away? Count them with me: one, two, three, four, five.",
+  "Now guess before they fly. Will the wire still have five birds, or fewer? Tell me out loud!",
+  "Ting-ting! A bell rings, and the two birds at the right end get scared. Whoosh! They fly away into the sky. They are not on the wire, so we do not count them.",
+  "So how many birds stayed on the wire? Count with me: one, two, three. Not five! Two flew away, so only three are left!",
+  "We write taking away with a minus sign: five birds, then two went away, and three stay. So five minus two is the same as three.",
+  "Before, the wire had five birds. Now it has only three. Which is fewer? So no, not five! When birds fly away, the group gets smaller and fewer are left."
+ ]
+}

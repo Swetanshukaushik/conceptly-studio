@@ -1,0 +1,36 @@
+{
+ "topic": "How Many Times?",
+ "subject": "Mathematics",
+ "class_level": 1,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "62e5b594-a460-40ad-8ac6-5b36a985eaba",
+ "created_utc": "2026-12-24T14:33:38.757091",
+ "status": "test render, not published, not reviewed",
+ "layout": "full",
+ "look": "outdoor_daylight",
+ "qa_notes": [
+  "scene 4 (beat 4): \"wall\" is cropped by the edge of the 3D window (76% visible): move the camera back or re-target it",
+  "scene 4 (beat 4): the formula card \"1 + 1 + 1 = 3\" covers 51% of \"wall\": use another anchor, shrink the card, or move the subject",
+  "scene 4 (beat 4): the formula card \"1 + 1 + 1 = 3\" covers 58% of \"gate\": use another anchor, shrink the card, or move the subject",
+  "scene 4 (beat 4): \"gate\" is cropped by the edge of the 3D window (89% visible): move the camera back or re-target it",
+  "scene 5 (beat 5): \"wall\" is cropped by the edge of the 3D window (89% visible): move the camera back or re-target it",
+  "beat 1: still 5/10 after one retry: Albie and the puddle are tiny and far away in the frame, and the top half is empty sky.; The splashes are white balls, not water splashes, so they don't read as splashing.; The ? floats high above the puddle on a thin line instead of sitting over the far end.; A hard dark line near the bottom cuts the frame, and the bottom has an empty gradient band.",
+  "beat 2: still 6/10 after one retry: The start frame shows only one ring, but the end shows three. This works, though the rings are not clearly tied to separate jumps.; The big ? covers Albie's head at the end.; The ring Albie stands on is cut off at the frame edge on the right side.; The rings look flat, with no ripples.",
+  "beat 3: still 6/10 after one retry: The ring labels do not appear one at a time. The 1 and 2 labels sit on the ring edges, and the 3 is pulled far below the puddle.; The puddle is cropped at the left edge.; The ball is cut off at the left edge.; Albie is small and sits at the edge.",
+  "beat 4: still 5/10 after one retry: The 1+1+1=3 card is dark text on a dark grey panel, so it is hard to read.; The card is small and sits against the wall like a floating sign.; The third 1 is far below the puddle, in the caption zone.; The start and end frames look almost the same.; The puddle is cropped at the left edge.",
+  "beat 5: still 6/10 after one retry: The ball bounces off to the left and is cropped at the edge. It is not clear it drops each bead.; The beads lie in front of the puddle and overlap the rings, which is confusing.; The labels fall into the caption zone, and the subtitle collides with the first bead label.; The ball's three bounces are not shown clearly.",
+  "beat 6: still 6/10 after one retry: The scene is small, with a lot of empty sky above it.; The question card is dark text on a dark panel.; The beads sit in front of the puddle but touch its rim.; The labels are in the lower caption zone.; Nothing moves on from beat 5 except the labels.",
+  "beat 7: still 6/10 after one retry: Albie moves to the far left and stands on the puddle edge rather than pointing at each ring in turn.; The last ring glows green and white, but the gold 3 sits far below the puddle.; Labels 1 and 2 are small and overlap the ring area.; The hint card is dark text on a dark panel.",
+  "beat 8: still 6/10 after one retry: The gold 3 sits on top of the 1 and 2 labels and crowds them.; The labels overlap the rings.; The puddle is cropped at the left edge.; The '3 times jumped' card is tiny and dark on dark.; The glow on the last ring is good, but rings 1 and 2 are only dimly lit.",
+  "beat 9: still 6/10 after one retry: The end frame has no ? that turns into 3. The 3 just appears high above the puddle.; The second 3 over the beads sits at the bottom, behind the caption.; The scene is small in the frame, with a large empty sky.; The 3 labels do not clearly point at the rings and beads.",
+  "beat 10: still 6/10 after one retry: The labels are cluttered and overlap each other: the 3 sits on a ring, and the lines cross.; The label numbers sit in the caption zone.; The card text is dark on dark.; Albie is small. He is cheering in the end frame, which is good, but there is little change from beat 9."
+ ],
+ "narration": [
+  "Splash, splash, splash! How many times did I jump? I can only say many, but many is not a number. Can we find out?",
+  "Slowly this time! Jump, ring, jump, ring, jump, ring. How many rings will there be? Each jump leaves one green ring that stays, so we can count them: one, two, three! Or one and one and one makes three.",
+  "Watch the red ball bounce! Each bounce drops one yellow bead on a string. Guess first: will there be more beads than rings? Count with me: one, two, three. Three again!",
+  "Your turn! Touch each ring once and say one number for each. The last number you say tells how many. One, two, three: the last ring glows, so Albie jumped three times.",
+  "The puddle has three rings and the ball has three beads. Jumps, bounces, anything again and again: count them one by one, and you will know exactly how many times."
+ ]
+}

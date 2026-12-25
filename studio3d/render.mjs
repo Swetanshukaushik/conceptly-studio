@@ -29,7 +29,7 @@ function findFfmpeg() {
   try { return execFileSync('which', ['ffmpeg']).toString().trim(); } catch { return null; }
 }
 
-const MIME = { '.pdb': 'text/plain', '.sdf': 'text/plain', '.gltf': 'model/gltf+json', '.bin': 'application/octet-stream', '.jpg': 'image/jpeg', '.png': 'image/png', '.hdr': 'application/octet-stream', '.glb': 'model/gltf-binary', '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' };
+const MIME = { '.pdb': 'text/plain', '.sdf': 'text/plain', '.gltf': 'model/gltf+json', '.bin': 'application/octet-stream', '.jpg': 'image/jpeg', '.png': 'image/png', '.hdr': 'application/octet-stream', '.glb': 'model/gltf-binary', '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.jpeg': 'image/jpeg', '.webp': 'image/webp' };
 function loadLooks() {
   const dir = path.join(repo, 'config/looks'); const out = {};
   for (const f of fs.readdirSync(dir)) if (f.endsWith('.json')) { const l = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); out[l.name || f.replace('.json', '')] = l; }

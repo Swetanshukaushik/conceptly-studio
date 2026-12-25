@@ -1,0 +1,43 @@
+{
+ "topic": "Vegetables On The Farm",
+ "subject": "Mathematics",
+ "class_level": 1,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "0c2ef143-5b3e-45da-8bbf-105276847066",
+ "created_utc": "2026-12-24T13:03:51.036305",
+ "status": "test render, not published, not reviewed",
+ "layout": "full",
+ "look": "farm_real",
+ "qa_notes": [
+  "scene 2 (beat 2): \"plantA\" is cropped by the edge of the 3D window (51% visible): move the camera back or re-target it",
+  "scene 2 (beat 2): \"dirt\" is cropped by the edge of the 3D window (88% visible): move the camera back or re-target it",
+  "scene 2 (beat 2): \"plantB\" is cropped by the edge of the 3D window (85% visible): move the camera back or re-target it",
+  "scene 2 (beat 2): \"basketR\" is cropped by the edge of the 3D window (89% visible): move the camera back or re-target it",
+  "scene 2 (beat 2): the pop card \"heap\" covers 44% of \"basketP\": use another anchor, shrink the card, or move the subject",
+  "scene 3 (beat 3): \"dirt\" is cropped by the edge of the 3D window (88% visible): move the camera back or re-target it",
+  "scene 3 (beat 3): \"plantB\" is cropped by the edge of the 3D window (34% visible): move the camera back or re-target it",
+  "scene 3 (beat 3): \"basketP\" is cropped by the edge of the 3D window (72% visible): move the camera back or re-target it",
+  "scene 4 (beat 4): \"dirt\" is cropped by the edge of the 3D window (90% visible): move the camera back or re-target it",
+  "scene 5 (beat 5): \"plantA\" is cropped by the edge of the 3D window (87% visible): move the camera back or re-target it",
+  "scene 6 (beat 6): \"dirt\" is cropped by the edge of the 3D window (89% visible): move the camera back or re-target it",
+  "beat 1: still 6/10 after one retry: Albie stands beside the heap and faces away from it. He isn't clearly pointing at it.; The heap is small and sits low-left, so the subject is smaller than it should be.; The question mark only appears at the END frame.; A dark rock or lump sits behind the heap and looks odd.; The heap looks like about 5 tomatoes and 3–4 brinjals, and the brinjals are mostly hidden.",
+  "beat 2: still 5/10 after one retry: At START only 2 vegetables are on the ground, and the END heap is small and hard to read.; Albie is tiny and far away.; No plants are visible with vegetables flying from them, so the 'picked from plants' action isn't shown.; The complete heap of 5 tomatoes and 4 brinjals is hard to count.",
+  "beat 3: still 6/10 after one retry: The count rises only to a 9 label that sits at the heap's left edge. The narration counts one to nine, and the 9 label doesn't show that rise clearly.; The 9 label and the question mark float beside the heap rather than over it.; The heap is small and low-left.; A dark rock partly hides the basket.; Albie is cropped at the bottom right.",
+  "beat 4: still 6/10 after one retry: A stray tomato sits in the left basket, which contradicts the 'all mixed in one heap' idea.; The 9 label points to the tomato in the basket, not the heap.; Shaking and the fade of the 9 are hard to see in the frames.; Albie is cropped at the bottom edge, and part of him falls in the caption zone.",
+  "beat 5: still 5/10 after one retry: The Tomatoes and Brinjals labels overlap Albie's head and body, and they overlap each other.; The Brinjals label hangs over the basket and sits in front of Albie.; Albie is small. At END he isn't clearly lifting a tomato into the basket.; The tomato basket looks empty or holds a dark rock.; The labels aren't clearly attached to their baskets.",
+  "beat 6: still 6/10 after one retry: The Tomatoes and Brinjals labels are oversized and cover the baskets and the dark rock.; The Brinjals label hides the purple basket's contents.; The brinjals lie loose on the dirt, so the scene doesn't clearly show them moving into the purple basket.; Albie is cropped at the bottom right, in the caption zone.",
+  "beat 7: still 4/10 after one retry: The scene is zoomed far out and the baskets are tiny and hard to read.; Heavy motion blur makes the frame murky.; The green glow is faint.; A 'GONE' text overlay is the main element.; Albie is cropped at the bottom right.; The baskets and vegetables are too small to confirm that the last two brinjals leave the heap and that both baskets are full.",
+  "beat 8: still 3/10 after one retry: The frame is a huge close-up of one tomato, and Albie covers part of it.; The number circles are scrambled (0, 2, 1, 3, 4) and don't line up in a row of five tomatoes numbered 1 to 5.; No row of 5 tomatoes is visible.; The circles overlap Albie and the tomato, and they run off the right edge.; A dark rock fills the basket.; The caption-zone text collides with the circles.",
+  "beat 9: still 5/10 after one retry: Counting starts at 0, not 1. Number tags are wrong, with 0 to 3 on the brinjals and 0 to 4 on the tomatoes.; Number tags overlap each other and the vegetables.; The purple basket still holds brinjals at the END, so the brinjals aren't clearly lifted from it.; A dark rock sits in the left basket.; Albie is cropped at the bottom.",
+  "beat 10: still 5/10 after one retry: The 5 tomatoes label covers part of Albie's body. At END the 4 brinjals label covers the purple basket and its contents.; The baskets are small and the labels are oversized.; The labels don't clearly belong to their baskets.; The extra 'Sort first, then count!' card adds clutter.; Albie is far back. His celebration is a good return to the opening character."
+ ],
+ "narration": [
+  "How many tomatoes are in this heap? Tomatoes and brinjals are all mixed up, so can you tell?",
+  "Albie picked them from the plants, and they all landed in one heap.",
+  "Let's count the whole heap: one, two, three, up to nine! Nine what? Nine tomatoes? Nine brinjals? We cannot tell, because the kinds are mixed.",
+  "Let's sort, which means putting the same kind together. Which basket for this red one? Tomatoes! So tomatoes go in the red basket, and brinjals go in the purple basket. Watch the heap get smaller until it is gone.",
+  "Now count each basket by itself. Every vegetable in the red basket is a tomato, so its count is the number of tomatoes. Count with me: one, two, three, four, five. Now the purple basket: one, two, three, four.",
+  "So how many tomatoes? Five! And the brinjals? Four! Sort first, then count, and you know how many of each!"
+ ]
+}

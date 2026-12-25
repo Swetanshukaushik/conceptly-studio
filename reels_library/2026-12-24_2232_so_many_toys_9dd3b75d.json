@@ -1,0 +1,33 @@
+{
+ "topic": "So Many Toys",
+ "subject": "Mathematics",
+ "class_level": 1,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "9dd3b75d-42c3-4f92-90c5-e1cf49b9c7a0",
+ "created_utc": "2026-12-24T22:32:07.333518",
+ "status": "test render, not published, not reviewed",
+ "layout": "full",
+ "look": "hall_real",
+ "qa_notes": [
+  "scene 2 (beat 2): \"rug\" is cropped by the edge of the 3D window (88% visible): move the camera back or re-target it",
+  "scene 3 (beat 3): \"rug\" is cropped by the edge of the 3D window (87% visible): move the camera back or re-target it",
+  "beat 2: retry rejected (renderer errors), kept original; issues: The red ball has the number 1 and an X. The 'counted twice' idea is unclear, because a second number sits on a different toy (3) and the 2 is on a cone or block.; The red glow is missing.; The labels clutter the heap and overlap the toys.; The number tags don't show two numbers on the same ball. Put both numbers on the red ball.",
+  "beat 3: retry rejected (renderer errors), kept original; issues: The blue block is not clearly hidden behind a ball. It looks like it sits on top of the heap.; The 'Missed!' tag and its cross are covered by the caption card 'In a heap, toys hide and get lost'.; The caption card collides with the tag.; The heap is cropped at both edges of the frame.; The block does not appear to shake.",
+  "beat 5: retry rejected (renderer errors), kept original; issues: At the END, the rows are mostly sorted. But the blue row has only 3 toys visible, and the yellow row has 2.; At the START, the toys are still mixed.; The labels 'Red', 'Blue' and 'Yellow' are scattered and sit near the subtitle area. The leader lines cross each other.; The labels are not positioned over their own patches.",
+  "beat 8: retry rejected (renderer errors), kept original; issues: The numbers 1 to 4 are piled on top of each other over the toys and hide them.; The numbers don't line up with the toys. They overlap and are tangled with leader lines.; The mat is small, so the numbers cover it.; The big totals 3, 4 and 2 are below the mat, away from their rows. The 2 is dim.; At the START, only one number shows, and the red cube is hidden under a '2'.",
+  "beat 1: still 6/10 after one retry: The heap is small in the frame and sits on a large rug. The toys need to be bigger.; The toys are hard to tell apart. I count about 9, but the red ones are partly hidden, so the 3 red, 4 blue and 2 yellow split isn't clear.; The heap doesn't look like it lands or changes between the start and end of the beat.; The rug is pale beige with a brown border, and the dark chairs at the bottom are cluttered and blurred. The setting is hard to read.; The caption text overlaps the chairs and the character.",
+  "beat 4: still 5/10 after one retry: The red patch doesn't show 3 red toys in a row. At the end of the beat the red ball sits under the 'Red' label and is partly covered by it.; The 'Red' tag covers the red ball, which is the main subject.; The blue and yellow toys are still in the heap on the right, but the heap is cut off at the right edge.; At the start of the beat only one red toy is on the patch, and the others are still in the heap, so the sort is incomplete.; The 'Sort by colour' banner is plain text and doesn't add to the scene.",
+  "beat 6: still 6/10 after one retry: The three rows are visible, but the toys are partly hidden. The red ball and cone overlap, and the blue ball sits behind the block.; The green glow is pale and patchy, with pixelated artifacts on the red and yellow rows. It doesn't read as glowing one row at a time.; The rows are tilted and cropped at the edges, and the basket takes up space on the left.; The rows sit on a beige table and the toys are small and low in the frame.",
+  "beat 7: still 5/10 after one retry: Only one '?' is clearly at the far end of a row. The red row's '?' floats at the left edge, and the blue row's '?' sits on top of the blue toys and covers them.; The '?' markers aren't placed consistently at the far end of each row.; The green glow is faint and patchy, and the red row's glow is barely visible.; The toys are small, and the table's edge cuts through the rows.; The frame is nearly the same as the previous beat's, with only the '?' markers added.",
+  "beat 9: still 6/10 after one retry: The totals 3, 4 and 2 are shown, but they sit on top of the toys and cover the top ball or block in each row.; The blue '4' badge is the largest and hides the top blue toy. It's meant to show the blue row pulsing and glowing as the most, but that isn't obvious.; The green glow and pixel artifacts around the rows are distracting.; The banner text is plain and doesn't help the scene. The character raises his arms, which is fine, but he overlaps the bottom of the table.; The totals should sit at the far ends of the rows, not over the toys."
+ ],
+ "narration": [
+  "So many toys! Can you count them all? Look at this heap of balls, blocks and cones, all mixed up. Where would you start?",
+  "Let us count: one, two, three… oh no! This red ball was counted twice. A blue block hides behind the ball, so we missed it. In a heap, we lose track of what we counted.",
+  "So let us put the same colours together. Which toy goes first? Red! Small groups are easy to see, so red goes left, blue goes in the middle, and yellow goes right.",
+  "Look, the heap is gone! Each group is small, so we can see every toy. Nothing hides, and nothing is counted twice.",
+  "Which group has the most toys? Let us see. Count with me. Red toys: one, two, three. Blue toys: one, two, three, four. Yellow toys: one, two. Blue has four, the most!",
+  "Sort the toys, then count, and no toy in the heap is lost!"
+ ]
+}

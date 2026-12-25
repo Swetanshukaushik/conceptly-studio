@@ -1,0 +1,41 @@
+{
+ "topic": "Utsav Festival Counting",
+ "subject": "Mathematics",
+ "class_level": 1,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "53771931-84a0-4076-a766-b8e0b375c06d",
+ "created_utc": "2026-12-24T13:52:31.738278",
+ "status": "test render, not published, not reviewed",
+ "layout": "full",
+ "look": "hall_real",
+ "qa_notes": [
+  "scene 1 (beat 1): \"table\" is cropped by the edge of the 3D window (80% visible): move the camera back or re-target it",
+  "scene 2 (beat 2): \"table\" is cropped by the edge of the 3D window (90% visible): move the camera back or re-target it",
+  "scene 4 (beat 4): \"diya_l\" is cropped by the edge of the 3D window (62% visible): move the camera back or re-target it",
+  "scene 5 (beat 5): \"table\" is cropped by the edge of the 3D window (85% visible): move the camera back or re-target it",
+  "scene 6 (beat 6): \"table\" is cropped by the edge of the 3D window (84% visible): move the camera back or re-target it",
+  "scene 7 (beat 7): \"table\" is cropped by the edge of the 3D window (86% visible): move the camera back or re-target it",
+  "scene 8 (beat 8): \"table\" is cropped by the edge of the 3D window (87% visible): move the camera back or re-target it",
+  "scene 9 (beat 9): \"table\" is cropped by the edge of the 3D window (83% visible): move the camera back or re-target it",
+  "scene 10 (beat 10): \"table\" is cropped by the edge of the 3D window (80% visible): move the camera back or re-target it",
+  "scene 11 (beat 11): \"table\" is cropped by the edge of the 3D window (83% visible): move the camera back or re-target it",
+  "beat 1: still 6/10 after one retry: The plates are black, not steel. The brief asks for steel plates.; The 12-laddoo heap is small and hard to count.; The diyas are tiny and dull.; The tray and plates are small in the frame, with a lot of empty table.; The label sits high and the subject is small.",
+  "beat 2: still 6/10 after one retry: The frame barely differs from beat 1.; The plates are scattered unevenly. They are black, not steel.; The diyas are small, and only one glow is visible.; The '4 plates' label appears only at the end. It sits low, near the character and the caption area.; The laddoo heap is small.",
+  "beat 3: still 6/10 after one retry: The camera is too far out and the subject is small. A plate is cropped at the right edge.; The counts 5, 3, 2, 2 do not clearly match the plates. The leader lines cross, and one badge covers a plate.; The plates carry a white glow ring, not the red ring the brief asks for.; The tray is cut off at the edge.",
+  "beat 4: still 5/10 after one retry: The start frame is dark and vignetted.; Only one plate is shown pulsing. The red rings are really white.; The leader lines cross, and the badges are not clearly attached to their plates.; The 5-laddoo plate is only weakly emphasised.; The tray is off-screen.",
+  "beat 5: still 6/10 after one retry: The start frame is cluttered and the laddoos are mid-flight.; In the end frame the plates are empty and the 12 laddoos are heaped on the tray, but the tray is small.; The '12 laddoos' label appears only at the end.; The frame looks nearly the same as beat 1.",
+  "beat 7: still 5/10 after one retry: The '2' labels are cluttered, overlap each other and the tray, and have long stray leader lines.; The '1' labels are faded, and the start frame is messy.; A badge covers a laddoo.; The labels do not clearly belong to specific plates.",
+  "beat 8: still 5/10 after one retry: The 'none left' label covers the top two plates and their laddoos. This is a collision with the main subject.; The start frame shows laddoos not yet landed. The tray is empty only at the end.; Green glow appears only at the end.; The '3' labels are scattered and cover the tray.",
+  "beat 9: still 6/10 after one retry: The scene is small and sits high in the frame, with a lot of empty table below.; The labels are scattered and have long leader lines.; The start frame has a faded '3' and a cropped tray at the left edge.; The labels do not clearly sit over each plate.; The diyas are small.",
+  "beat 10: still 6/10 after one retry: The 'SAME FOR ALL / FAIR SHARING' card overlaps a '3' badge.; The badges crowd the tray, and one sits near the character.; The diyas are small, not big and glowing.; The laddoos are pale and washed out by the glow.",
+  "beat 11: still 6/10 after one retry: The takeaway banner is small and sits at the top. It is a text card.; The lower '3' badges are in the lowest fifth, and one overlaps the character's hand.; The '3' badges are cluttered around the tray.; The diyas are small. The frame looks nearly the same as beat 10.; The laddoos are washed out."
+ ],
+ "narration": [
+  "Twelve laddoos and four plates — can you share them so nobody cries? Look at the tray of yellow laddoos, with four empty plates waiting beside the glowing diyas.",
+  "Now drop the laddoos by hand, quickly! Look at the plates. One pile is tall and one is short. Which plate has the most? This plate has fewer, so that is not fair.",
+  "Try again! Put all the laddoos back on the tray. Count with me: one laddoo for this plate, one for the next, one, one, one, one. Every plate has one! Go round again, one more for each. How many will each plate get? Guess!",
+  "One more round! Nine, ten, eleven, twelve. No laddoos left! Count the laddoos on this plate: one, two, three. And this one? Three! All of them? Three!",
+  "Every plate has three. Same for all! That is fair sharing. One by one, round and round, and every plate gets the same."
+ ]
+}

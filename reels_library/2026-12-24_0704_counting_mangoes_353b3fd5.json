@@ -1,0 +1,39 @@
+{
+ "topic": "Counting Mangoes",
+ "subject": "Mathematics",
+ "class_level": 1,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "353b3fd5-7caf-4e31-bcc4-93458a2fd1d2",
+ "created_utc": "2026-12-24T07:04:34.524056",
+ "status": "test render, not published, not reviewed",
+ "layout": "full",
+ "look": "hall_real",
+ "qa_notes": [
+  "scene 1 (beat 1): Unknown material preset \"wood\", using \"matte\"",
+  "scene 2 (beat 2): Unknown material preset \"wood\", using \"matte\"",
+  "scene 3 (beat 3): Unknown material preset \"wood\", using \"matte\"",
+  "scene 4 (beat 4): Unknown material preset \"wood\", using \"matte\"",
+  "scene 5 (beat 5): Unknown material preset \"wood\", using \"matte\"",
+  "scene 6 (beat 6): \"slab\" is cropped by the edge of the 3D window (19% visible): move the camera back or re-target it",
+  "scene 6 (beat 6): Unknown material preset \"wood\", using \"matte\"",
+  "scene 7 (beat 7): Unknown material preset \"wood\", using \"matte\"",
+  "scene 8 (beat 8): \"slab\" is cropped by the edge of the 3D window (24% visible): move the camera back or re-target it",
+  "scene 8 (beat 8): Unknown material preset \"wood\", using \"matte\"",
+  "beat 1: still 4/10 after one retry: The big gold question mark is small and sits beside the plate. It should be much larger and glow above the plate.; At the END frame five mangoes sit on the plate, but at the START only three are visible. The mangoes drop onto a plate that is partly cropped at the left edge.; The mangoes are pale yellow and look like eggs, not large mangoes.; Amma's arm and head overlap the plate and mangoes.",
+  "beat 2: still 4/10 after one retry: Labels 1 to 5 are not each directly over their own mango. The lines are tangled and 2, 3 and 4 float far from the fruit.; Label 1 sits over a gap. Label 5 sits over mango 1.; The sixth 'empty outline' is a glowing white ball, not an outline, so it reads as a mango.; The X is placed beside the ball, not on it. The 6 label is separated from the ball.; A sixth mango appears to sit at the plate edge behind Amma, which confuses the count.; The labels are crowded and overlap the shelf.",
+  "beat 3: still 5/10 after one retry: The faded red labels 1 to 6 are cluttered and have tangled leader lines at the START. They are gone by the END, which is fine.; Mangoes 1 and 2 are not glowing strongly green. Only the small label badges are green.; At the END the camera angle changes and the plate is partly hidden by Amma.; Label 1 and label 2 are not clearly over mango 1 and mango 2. The leader lines are thin and ambiguous.; The change from the START frame is hard to read.",
+  "beat 4: still 5/10 after one retry: The mangoes are not glowing green. Only the label badges are green, so the 'glowing green mango' item is missing.; Label 2's leader line is unclear. Mango 1 is cropped at the left edge of the frame at the END.; Amma's hand is not clearly touching a mango.; The frame looks very similar to the end of beat 3.",
+  "beat 5: still 4/10 after one retry: Mangoes 3, 4 and 5 do not glow green.; The labels are ordered wrongly and are cluttered. At the END, 1 and 2 sit on the mangoes, and 3, 4 and 5 float above.; Label 1 is not shaking in a visible way. It is not clear that 'one is not the answer'.; Amma covers part of the plate and mangoes.; The mangoes are hard to count.",
+  "beat 6: still 6/10 after one retry: The gold 5 is big and the gold ring around the plate is visible. The 5 overlaps the shelf and the bread.; The ring is thin and does not clearly enclose all five mangoes. One mango is partly hidden behind Amma.; Label 1 fading is not clearly shown. Labels 2 to 5 are still green at the START.; The mangoes do not glow.",
+  "beat 7: still 5/10 after one retry: The gold 5 is small and sits at the far left, away from the plate.; The labels are not clearly tied to mangoes in a 1 to 5 order around the plate. Label 1 is not clearly on the front-right mango, and the order 2, 3, 1, 5, 4 looks scrambled.; Amma covers the plate.; The plate is small in the frame, and the mangoes are small and cluttered.; The labels crowd one another."
+ ],
+ "narration": [
+  "Plop, plop, plop — how many mangoes dropped on the plate? Amma drops them one by one. Can you count?",
+  "Let me try it fast. One, two, three, four, five, six! Is there a sixth mango? No! Did you spot what went wrong?",
+  "Touch each mango only once, never twice, never skip. Touch the first… one! Touch the next… you say it… two! Every mango gets its own number.",
+  "Touch the third… three! Touch the fourth… four! Touch the last… five! Is one the answer? No, one is only the first mango. When I say five, I have touched every mango, so the last number tells how many!",
+  "Let us check from a different mango. Count around the plate: one, two, three, four, five! Still five, so the answer stays.",
+  "Touch each one. Say one number each. The last number is how many! Five mangoes!"
+ ]
+}

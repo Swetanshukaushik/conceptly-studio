@@ -886,7 +886,7 @@ export class Engine {
     water.material.uniforms.uRefl = { value: o.reflectivity ?? 0.6 };
     water.material.fragmentShader = 'uniform float uRefl;\n' + water.material.fragmentShader.replace('reflectionSample + specularLight, reflectance', 'reflectionSample * uRefl + specularLight, reflectance * mix(0.6, 1.0, uRefl)');   // three's Water samples ripples at ocean scale; 40 gives pond-sized ripples at our scale
     const speed = o.speed ?? 0.6; scope.timeHooks.push((t) => { water.material.uniforms.time.value = t * speed; });
-    const g = new THREE.Group(); g.add(water); water.receiveShadow = false;
+    const g = new THREE.Group(); g.add(water); water.receiveShadow = false; water.position.y = 0.012 * (scope.unitsPerMetre || 1);   // just above a room's floor (laid at 4 mm), or the floor hides the water and only its rocks show
     if (o.edge) this.addPondEdge(g, o.edge === true ? {} : o.edge, size, oval, scope);
     return g;
   }
@@ -902,7 +902,7 @@ export class Engine {
         gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.62, 'rgba(0,0,0,0)'); gr.addColorStop(0.7, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 256, 256); this.wetTex = new THREE.CanvasTexture(c); }
       const k = 1 / 0.7, band = new THREE.Mesh(new THREE.CircleGeometry(0.5, 96).scale(size[0] * k * (ellipse ? 1 : 1.1), size[1] * k * (ellipse ? 1 : 1.1), 1),
         new THREE.MeshBasicMaterial({ color: e.wetColor || '#1c140c', alphaMap: this.wetTex, transparent: true, opacity: e.wetOpacity ?? 0.55, depthWrite: false }));
-      band.rotation.x = -Math.PI / 2; band.position.y = 0.004; band.renderOrder = 1; band.userData.background = true; g.add(band);
+      band.rotation.x = -Math.PI / 2; band.position.y = 0.014 * upm; band.renderOrder = 1; band.userData.background = true; g.add(band);
     }
     if (e.rocks !== false) {
       const [r0, r1] = (e.rockSize_m || [0.18, 0.42]).map((v) => v * upm), asset = e.rock || 'rock_07';
@@ -1249,7 +1249,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
   // card band at the top (`topSafe`) and the caption band at the bottom (`captionSafe`). `azimuth`/`elevation` set the view direction,
   // `push` dollies in over the beat and `orbit` swings the view, so a fitted shot still moves. Solved lazily on the first frame.
   subjectFit(cam, objIndex, scope, root, dur, overlays = []) {
-    const st = { solved: null }, self = this;
+    const st = { solved: null }, self = this; scope.fitSettles = true;   // this fit settles and separates the objects itself, once their sizes are known
     const ids = cam.fit === 'all' || cam.fit === true ? null : [].concat(cam.fit);
     const skipKinds = new Set(['particles', 'light', 'glow', 'curve', 'flow', 'vectorfield', 'label']);
     const az0 = (cam.azimuth ?? 0) * DEG, el = (cam.elevation ?? 14) * DEG, orbit = (cam.orbit ?? 0) * DEG, push = cam.push ?? 0.06;
@@ -1393,18 +1393,25 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
   // a bowl), or sunk a little into it, is set down on it. Rays go down from the object's middle, so a fruit in a bowl lands on the
   // bowl's floor and a cup at a table's edge stays on the table. Big gaps are left alone (those float on purpose), and so is
   // anything that moves during the beat. Diagram looks only settle library models and props; `settle: false` opts an object out.
+  // Which objects stay put over the beat: each one's world position at several moments (not just the start and the end, so
+  // an orbit, a swing or a bounce that comes back to where it began still counts as moving). Map: node -> position, or null.
+  stillOver(scope, root, dur, cand) {
+    const still = new Map();
+    for (const p of [0, 0.25, 0.5, 0.75, 1]) {
+      const ctx = { ...scope.ctxExtra, t: p * dur, p, T: 0, dur, ts: 0 };
+      for (const rec of scope.dyn) { try { rec.update(ctx); } catch { /* reported by the frame loop */ } }
+      root.updateMatrixWorld(true);
+      for (const n of cand) { const w = n.getWorldPosition(new THREE.Vector3()); if (!still.has(n)) still.set(n, w); else if (still.get(n) && w.distanceTo(still.get(n)) > 1e-4) still.set(n, null); }
+    }
+    return still;
+  }
+
   settle(scope, root, dur) {
     const upm = scope.unitsPerMetre || 1;
     const real = new Set(['model', 'prop', 'group', 'box', 'cylinder', 'sphere', 'capsule', 'cone', 'torus', 'lathe', 'extrude']);
     const ok = (n) => n.userData.kind && (scope.realLook ? real.has(n.userData.kind) : n.userData.kind === 'model' || n.userData.prefab) && !n.userData.background && !n.userData.helper && n.userData.settle !== false && !['narrator', 'humanoid', 'crowd', 'mascot_m'].includes(n.userData.prefab);
     const cand = root.children.filter(ok); if (!cand.length) return;
-    const pos = new Map();
-    for (const p of [0, 1]) {
-      const ctx = { ...scope.ctxExtra, t: p * dur, p, T: 0, dur, ts: 0 };
-      for (const rec of scope.dyn) { try { rec.update(ctx); } catch { /* reported by the frame loop */ } }
-      root.updateMatrixWorld(true);
-      for (const n of cand) { const w = n.getWorldPosition(new THREE.Vector3()); if (!pos.has(n)) pos.set(n, w); else if (w.distanceTo(pos.get(n)) > 1e-4) pos.set(n, null); }
-    }
+    const pos = this.stillOver(scope, root, dur, cand);
     const solid = (m) => m.isMesh && !m.isLineSegments2 && !m.isLine2 && !m.isInstancedMesh && m.geometry && !m.userData.helper && !m.userData.sharp && !m.userData.grass && !(m.material && [].concat(m.material).every((x) => x && x.transparent && (x.opacity ?? 1) < 0.3));
     const targets = []; root.traverse((m) => { if (solid(m)) { let top = m; while (top.parent && top.parent !== root) top = top.parent; if (!['label', 'particles', 'glow', 'atmosphere', 'light', 'flow', 'curve', 'vectorfield'].includes(top.userData.kind)) targets.push(m); } });
     const boxOf = (n) => { const b = new THREE.Box3(), t = new THREE.Box3(); n.traverse((m) => { if (solid(m)) { t.setFromObject(m); if (!t.isEmpty()) b.union(t); } }); return b; };
@@ -1422,6 +1429,8 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
         const hit = ray.intersectObjects(others, false)[0]; if (hit) top = Math.max(top, hit.point.y);
       }
       if (!isFinite(top)) continue;
+      ray.set(new THREE.Vector3(c.x, b.max.y - 0.02 * h, c.z), new THREE.Vector3(0, 1, 0)); ray.far = 0.04 * h + 0.03 * upm;
+      if (ray.intersectObjects(others, false).length) continue;   // hangs from what is above it (a pulley from a beam, a lamp from the ceiling): not dropped or lifted
       const gap = b.min.y - top, tolIn = 0.35 * h, eps = 0.002 * upm;
       if ((gap > eps && gap <= tolUp) || (gap < -eps && -gap <= tolIn)) {
         const dy = -gap; it.n.userData.nudge = (it.n.userData.nudge || new THREE.Vector3()).add(new THREE.Vector3(0, dy, 0));
@@ -1437,13 +1446,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     const skip = new Set(['particles', 'light', 'glow', 'curve', 'flow', 'vectorfield', 'label', 'atmosphere', 'water', 'plane', 'surface', 'image', 'actor', 'presenter', 'person_head']);
     const cand = root.children.filter((n) => n.userData.kind && !skip.has(n.userData.kind) && !n.userData.background && !n.userData.helper && n.userData.separate !== false && !['narrator', 'humanoid', 'crowd'].includes(n.userData.prefab));
     if (cand.length < 2) return;
-    const still = new Map();
-    for (const p of [0, 1]) {
-      const ctx = { ...scope.ctxExtra, t: p * dur, p, T: 0, dur, ts: 0 };
-      for (const rec of scope.dyn) { try { rec.update(ctx); } catch { /* reported by the frame loop */ } }
-      root.updateMatrixWorld(true);
-      for (const n of cand) { const w = n.getWorldPosition(new THREE.Vector3()); if (!still.has(n)) still.set(n, w); else if (still.get(n) && w.distanceTo(still.get(n)) > 1e-4) still.set(n, null); }
-    }
+    const still = this.stillOver(scope, root, dur, cand);
     const boxOf = (n) => { const b = new THREE.Box3(), t = new THREE.Box3();
       n.traverse((m) => { if (!m.isMesh || !m.geometry || m.userData.helper) return; for (let q = m; q && q !== n; q = q.parent) if (q.userData.kind === 'label') return; t.setFromObject(m); if (!t.isEmpty()) b.union(t); }); return b; };
     const vol = (b) => { const s = b.getSize(new THREE.Vector3()); return Math.max(1e-9, s.x * s.y * s.z); };
@@ -2071,17 +2074,18 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
   dedupeLabels(S) {
     const labs = [];
     S.root.traverse((n) => { if (n.userData.kind !== 'label' || !n.visible || n.userData.fixed) return; for (let q = n.parent; q && q !== S.root; q = q.parent) if (!q.visible) return; labs.push(n); });
-    const norm = (x) => String(x || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const norm = (x) => String(x || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(' ').filter((w) => !['a', 'an', 'the'].includes(w)).map((w) => (w.length > 3 && /[^s]s$/.test(w) ? w.slice(0, -1) : w)).join(' ');   // "An apple" = "Apples"; "Carbon" and "Carbon dioxide" stay different
     const top = (n) => { let q = n; while (q.parent && q.parent !== S.root) q = q.parent; return q; };
     const selfLabelled = new Map(), isSelf = (g) => { if (!selfLabelled.has(g)) { let has = false; g.traverse((m) => { if (m !== g && m.userData.kind === 'label') has = true; }); selfLabelled.set(g, has); } return selfLabelled.get(g); };
     labs.sort((a, b) => (a.userData.appearAt ?? 0) - (b.userData.appearAt ?? 0));
-    const newestPin = new Map();
+    const orphan = new Set((S.ctxScope.pins || []).filter((p) => !p.index[p.o.pin]).map((p) => p.node)), newestPin = new Map();
     for (const n of labs) if (n.userData.pinTarget) newestPin.set(n.userData.pinTarget, n);
     const seen = [];
     for (const n of labs) {
       const tx = norm(n.userData.labelText), owner = top(n), pin = n.userData.pinTarget;
-      let hide = !!tx && seen.some((s) => s.owner !== owner && (s.tx === tx || (tx.length > 3 && s.tx.length > 3 && (s.tx.includes(tx) || tx.includes(s.tx)))));
+      let hide = !!tx && seen.some((s) => s.owner !== owner && s.tx === tx);
       if (pin && newestPin.get(pin) !== n) hide = true;
+      if (pin && orphan.has(n)) hide = true;   // names nothing in the picture (warned when pinned): a stray word in mid-air would mislead
       if (pin && owner === n) { const tg = S.objIndex[pin]; if (tg && tg.userData.kind === 'group' && tg !== n && isSelf(tg)) hide = true; }
       if (hide) { n.visible = false; continue; }
       if (tx) seen.push({ tx, owner });
@@ -2107,12 +2111,12 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       return { x0, x1, y0, y1, z: zc };
     };
     S.root.traverse((n) => {
-      if (!n.userData.autosize || !n.visible) return;
+      if (n.userData.kind !== 'label' || n.userData.fixed || !n.visible) return;   // every movable label stays inside the picture; only named or pinned ones also grow
       for (let q = n.parent; q && q !== S.root; q = q.parent) if (!q.visible) return;
       n.updateMatrixWorld(true); box.setFromObject(n); if (box.isEmpty()) return;
       let r = ndc(); if (!r) return;
       const share = (r.y1 - r.y0) / 2 * 0.72;   // the words are about 72% of the tag's height
-      if (share > 1e-4 && share < minShareW) {
+      if (n.userData.autosize && share > 1e-4 && share < minShareW) {
         const k = Math.min(maxGrow, minShareW / share), hW = box.max.y - box.min.y;
         n.scale.multiplyScalar(k); n.position.y += (k - 1) * hW / 2;
         n.updateMatrixWorld(true); box.setFromObject(n); r = ndc(); if (!r) return;
@@ -2178,6 +2182,11 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
             const ox = Math.min(L.r.x1, P.r.x1) - Math.max(L.r.x0, P.r.x0), oy = Math.min(L.r.y1, P.r.y1) - Math.max(L.r.y0, P.r.y0);
             if (ox < 0.35 * (L.r.x1 - L.r.x0) && ox < oy) slide(L, (L.r.x0 + L.r.x1 < P.r.x0 + P.r.x1 ? -1 : 1) * (ox + pad), 0);
             else { let dy = P.r.y1 - L.r.y0 + pad; if (L.r.y1 + dy > yTop) dy = -(L.r.y1 - P.r.y0 + pad); slide(L, 0, dy); }
+          }
+          const ar = Math.max(1e-6, (L.r.x1 - L.r.x0) * (L.r.y1 - L.r.y0));
+          if (L.n.parent === S.root && placed.some((Q) => Math.max(0, Math.min(L.r.x1, Q.r.x1) - Math.max(L.r.x0, Q.r.x0)) * Math.max(0, Math.min(L.r.y1, Q.r.y1) - Math.max(L.r.y0, Q.r.y0)) > 0.3 * ar)) {   // a free-standing label still printed over another: unreadable, so it is left out (a teaching piece lays out its own labels)
+            L.n.visible = false; if (L.n.userData.leaderLine) L.n.userData.leaderLine.visible = false;
+            this.warn(`label "${L.n.userData.labelText ?? L.n.name}" left out: no room beside the other labels`); continue;
           }
         }
       } else L.n.userData.lastOff = null;
@@ -2497,6 +2506,12 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     this.current = this.buildScene(this.scenes[idx]); this.currentIdx = idx; this.current.handoff = handoff;
     this.overlays.notToScale = !!this.current.ctxScope.notToScale; this.overlays.setScene(this.scenes[idx], this.current.look);
     for (let n = 0, P = this.current.ctxScope.pending; n < P.length;) { const k = P.length; await Promise.all(P.slice(n)); n = k; }   // loads may start more loads (a model's parts get photo surfaces)
+    const C = this.current, cam = C.spec.camera || {};   // a hand-placed, touring or following camera: objects still rest on what holds them and never pass into one another
+    if (!C.ctxScope.fitSettles && !C.ctxScope.sim) {
+      const dur = C.spec.end - C.spec.start;
+      if (cam.settle !== false && this.cfg.renderer.settle !== false) this.settle(C.ctxScope, C.root, dur);
+      if (cam.separate !== false && this.cfg.renderer.separate !== false) this.separate(C.ctxScope, C.root, dur);
+    }
   }
 
   // Accumulation buffer for motion blur and transitions: each pass adds weight * frame; the result is copied to the canvas once.
