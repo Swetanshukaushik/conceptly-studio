@@ -1278,6 +1278,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
           if (k > 1) { room.userData.baseScale = [k, k, k]; room.scale.setScalar(k); room.updateMatrixWorld(true); }
         }
         if (cam.settle !== false && self.cfg.renderer.settle !== false) self.settle(scope, root, dur);
+        if (cam.separate !== false && self.cfg.renderer.separate !== false) self.separate(scope, root, dur);
       }
       if (ids && !st.focused && cam.focusFit !== false && (scope.focus || []).length) {   // the lesson's own object must not end up small because a stove or counter is in the fit list
         st.focused = true; const want = new Set(scope.focus), box = (pick) => { const b = new THREE.Box3(), t = new THREE.Box3(); root.updateMatrixWorld(true);
@@ -1426,6 +1427,45 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
         const dy = -gap; it.n.userData.nudge = (it.n.userData.nudge || new THREE.Vector3()).add(new THREE.Vector3(0, dy, 0));
         it.n.position.y += dy; it.n.updateMatrixWorld(true); it.n.userData.settled = dy;
       }
+    }
+  }
+
+  // Solid things never pass into one another: two still objects whose boxes overlap a lot are pushed apart sideways, the
+  // smaller one moving the short way out. One resting on another (a pot on a stove) and one mostly inside another (a ball in a
+  // box, liquid in a glass) are meant to be together and stay; moving objects are left alone.
+  separate(scope, root, dur) {
+    const skip = new Set(['particles', 'light', 'glow', 'curve', 'flow', 'vectorfield', 'label', 'atmosphere', 'water', 'plane', 'surface', 'image', 'actor', 'presenter', 'person_head']);
+    const cand = root.children.filter((n) => n.userData.kind && !skip.has(n.userData.kind) && !n.userData.background && !n.userData.helper && n.userData.separate !== false && !['narrator', 'humanoid', 'crowd'].includes(n.userData.prefab));
+    if (cand.length < 2) return;
+    const still = new Map();
+    for (const p of [0, 1]) {
+      const ctx = { ...scope.ctxExtra, t: p * dur, p, T: 0, dur, ts: 0 };
+      for (const rec of scope.dyn) { try { rec.update(ctx); } catch { /* reported by the frame loop */ } }
+      root.updateMatrixWorld(true);
+      for (const n of cand) { const w = n.getWorldPosition(new THREE.Vector3()); if (!still.has(n)) still.set(n, w); else if (still.get(n) && w.distanceTo(still.get(n)) > 1e-4) still.set(n, null); }
+    }
+    const boxOf = (n) => { const b = new THREE.Box3(), t = new THREE.Box3();
+      n.traverse((m) => { if (!m.isMesh || !m.geometry || m.userData.helper) return; for (let q = m; q && q !== n; q = q.parent) if (q.userData.kind === 'label') return; t.setFromObject(m); if (!t.isEmpty()) b.union(t); }); return b; };
+    const vol = (b) => { const s = b.getSize(new THREE.Vector3()); return Math.max(1e-9, s.x * s.y * s.z); };
+    const items = cand.filter((n) => still.get(n)).map((n) => ({ n, b: boxOf(n) })).filter((it) => !it.b.isEmpty());
+    for (let pass = 0; pass < 3; pass++) {
+      let moved = false;
+      for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
+        const A = items[i], B = items[j]; if (!A.b.intersectsBox(B.b)) continue;
+        const I = A.b.clone().intersect(B.b), small = vol(A.b) <= vol(B.b) ? A : B, big = small === A ? B : A, share = vol(I) / vol(small.b);
+        if (share < 0.12 || share > 0.8) continue;   // barely touching, or meant to be inside
+        const hS = small.b.max.y - small.b.min.y, hB = big.b.max.y - big.b.min.y;
+        if (small.b.min.y >= big.b.max.y - 0.25 * hS || big.b.min.y >= small.b.max.y - 0.25 * hB) continue;   // resting on top of the other
+        const cs = small.b.getCenter(new THREE.Vector3()), cb = big.b.getCenter(new THREE.Vector3());
+        const ox = Math.min(small.b.max.x, big.b.max.x) - Math.max(small.b.min.x, big.b.min.x), oz = Math.min(small.b.max.z, big.b.max.z) - Math.max(small.b.min.z, big.b.min.z);
+        const ss = small.b.getSize(new THREE.Vector3()), foot = (ox * oz) / Math.max(1e-9, ss.x * ss.z);
+        if (foot > 0.6 && small.b.min.y > big.b.min.y + 0.15 * hB) continue;   // sitting in or on it (a lime in a bowl, a book on a shelf)
+        const pad = 0.04 * Math.max(small.b.getSize(new THREE.Vector3()).length(), 1e-3), d = new THREE.Vector3();
+        if (ox <= oz * 1.5) d.x = (cs.x >= cb.x ? 1 : -1) * (ox + pad); else d.z = (cs.z >= cb.z ? 1 : -1) * (oz + pad);   // sideways (the camera's usual axis) unless depth is much shorter
+        small.n.userData.nudge = (small.n.userData.nudge || new THREE.Vector3()).add(d); small.n.position.add(d); small.n.updateMatrixWorld(true);
+        small.b.translate(d); moved = true;
+      }
+      if (!moved) break;
     }
   }
 
@@ -1752,7 +1792,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       default: warn(`Unknown object type "${o.type}"`); node = new THREE.Group();
     }
 
-    node.name = o.id || o.type; node.userData.kind = o.type; node.userData.autosize = o.type === 'label' && !!(o.id || o.pin) && o.autosize !== false; node.userData.fixed = o.type === 'label' && o.autosize === false; node.userData.noGrass = !!o.noGrass; node.userData.background = !!o.background; node.userData.helper = !!o.helper; if (o.settle === false) node.userData.settle = false; if (o.prefab) node.userData.prefab = o.prefab;
+    node.name = o.id || o.type; node.userData.kind = o.type; node.userData.autosize = o.type === 'label' && !!(o.id || o.pin) && o.autosize !== false; node.userData.fixed = o.type === 'label' && o.autosize === false; node.userData.noGrass = !!o.noGrass; node.userData.background = !!o.background; node.userData.helper = !!o.helper; if (o.settle === false) node.userData.settle = false; if (o.separate === false) node.userData.separate = false; if (o.prefab) node.userData.prefab = o.prefab;
     if (o.id) index[o.id] = node;
     node.traverse((n) => { if (n.isMesh) { n.castShadow = castShadow; n.receiveShadow = o.receiveShadow !== false; } });
 

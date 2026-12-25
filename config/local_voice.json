@@ -3,7 +3,7 @@
   "python": "models/kokoro/venv/bin/python",
   "model": "models/kokoro/kokoro-v1.0.onnx",
   "voices": "models/kokoro/voices-v1.0.bin",
-  "voice": "af_heart",
+  "voice": "am_puck",
   "speed": 1.05,
   "lang": "en-us",
   "timeout_seconds": 180,
