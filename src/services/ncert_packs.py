@@ -82,7 +82,13 @@ def job_fields(pack: Dict[str, Any], tier: str = "FREE") -> Dict[str, Any]:
 def existing_job(db, pack: Dict[str, Any]):
     """A job already made or running for this pack, if any. A failed job does not count: it may be run again."""
     from src.models.entities import ReelJob
-    return (db.query(ReelJob).filter(ReelJob.topic_id == pack["id"], ReelJob.status != "FAILED").order_by(ReelJob.created_at.desc()).first())
+    q = db.query(ReelJob).filter(ReelJob.status != "FAILED")
+    hit = q.filter(ReelJob.topic_id == pack["id"]).order_by(ReelJob.created_at.desc()).first()
+    if hit:
+        return hit
+    n = pack["ncert"]   # the pipeline replaces topic_id with its own id while it works: match the pack by class, subject and title too
+    return (q.filter(ReelJob.class_level == n["class"], ReelJob.subject == SUBJECT_LABEL.get(n["subject"], n["subject"]), ReelJob.topic_title == pack["topic"]["title"])
+            .order_by(ReelJob.created_at.desc()).first())
 
 
 # ---------- syllabus grounding (local NCERT corpus; see scripts/ncert_source.py) ----------
