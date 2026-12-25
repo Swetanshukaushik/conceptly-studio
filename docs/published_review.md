@@ -1,6 +1,6 @@
 # Visual review of published reels
 
-61 of 61 published reels reviewed (pass score 7/10). Worst first.
+85 of 24 published reels reviewed (pass score 7/10). Worst first.
 
 | Reel | Class | Mean /10 | Weak scenes |
 |---|---|---|---|
@@ -44,6 +44,7 @@
 | Decimals As Parts Of A Whole | 7 | 4.2 | 11 of 11 |
 | Trees, Soil And The Cost Of Cutting Forests | 6 | 4.2 | 5 of 5 |
 | The Fair Test | 6 | 4.2 | 6 of 6 |
+| How Much Can We Spend? | 1 | 4.2 | 10 of 10 |
 | Condensation On A Cold Glass | 6 | 4.2 | 6 of 6 |
 | Writing Rules With Letters | 7 | 4.2 | 11 of 11 |
 | Renewable And Non-Renewable Resources | 6 | 4.2 | 6 of 6 |
@@ -55,16 +56,39 @@
 | The Solar System | 6 | 4.4 | 7 of 7 |
 | Four Kinds of Motion | 6 | 4.4 | 7 of 7 |
 | Transparent, Translucent And Opaque Materials | 6 | 4.5 | 6 of 6 |
+| Vegetables On The Farm | 1 | 4.5 | 10 of 10 |
 | Angle Sum Of A Triangle | 7 | 4.5 | 10 of 10 |
 | Adaptations Of Animals To Their Habitats | 6 | 4.5 | 8 of 8 |
+| Adding Vegetables Together | 1 | 4.6 | 10 of 10 |
 | Why A Pan Is Metal But Its Handle Is Wood | 6 | 4.6 | 5 of 5 |
 | Herbs, Shrubs, Trees And Climbers | 6 | 4.6 | 8 of 8 |
 | Muddy Water To Clear Water | 6 | 4.6 | 7 of 7 |
+| Inside, Outside, Left And Right | 1 | 4.7 | 9 of 10 |
 | Writing Expressions | 7 | 4.7 | 10 of 10 |
 | Using The Scientific Method On A Boiling Pot | 6 | 4.7 | 6 of 6 |
+| Making Ten With Fingers | 1 | 4.7 | 10 of 10 |
+| Counting Mangoes | 1 | 4.8 | 8 of 8 |
+| Patterns In Rangoli | 1 | 4.8 | 9 of 9 |
 | Parallel Lines | 7 | 4.8 | 10 of 10 |
 | The Water Cycle | 6 | 4.8 | 6 of 6 |
+| Counting In Twos | 1 | 4.9 | 7 of 7 |
+| Finding The Furry Cat | 1 | 4.9 | 8 of 10 |
+| Ten Frame Fun | 1 | 4.9 | 9 of 9 |
+| Comparing Prices | 1 | 4.9 | 10 of 10 |
+| Morning, Noon, Evening, Night | 1 | 5.1 | 8 of 8 |
+| Who Is Older, Who Is Younger | 1 | 5.1 | 10 of 10 |
+| Counting Groups Of Things | 1 | 5.1 | 11 of 11 |
+| Round Things And Rolling Things | 1 | 5.3 | 9 of 9 |
 | Letters Stand For Numbers | 7 | 5.5 | 10 of 10 |
+| Lina's Family | 1 | 5.5 | 9 of 10 |
+| Groups That Repeat | 1 | 5.7 | 8 of 9 |
+| Utsav Festival Counting | 1 | 5.7 | 9 of 11 |
+| So Many Toys | 1 | 5.7 | 8 of 9 |
+| A Day In My Life | 1 | 5.7 | 9 of 10 |
+| More Or Fewer | 1 | 5.8 | 7 of 9 |
+| Long And Short | 1 | 5.8 | 9 of 11 |
+| Number Fun On A Number Line | 1 | 5.9 | 8 of 10 |
+| How Many Times? | 1 | 6.0 | 8 of 10 |
 
 ## Problems found (reels with weak scenes)
 
@@ -444,6 +468,18 @@
 - scene 5: 5/10: The 'The difference is because of light' card covers the bottoms of the pots.; The tall and short plants are the right idea, but the labels are tiny.; There is no sun or dark cue to show the cause.
 - scene 6: 3/10: The frame repeats the beat 3 visual and does not match the narration about trying it at home with seeds or the quiz.; The labels crowd the plants and the card covers the pots.; There is no call to action, seeds or quiz cue.
 
+### How Much Can We Spend? (Class 1, `ac0e107b`)
+- scene 1: 4/10: The duck is small and sits off to the left on a bare counter. It isn't a stall with other toys.; The price tag isn't visible, and the narration says the duck has one. The required 'five rupees' sign is missing.; The background is a flat dark blue and looks like an empty void, not a mela stall.
+- scene 2: 3/10: The frame shows only a huge duck. Albie's hand and the five one-rupee coins aren't visible.; A grey panel is cropped at the right edge. The coins are cut off at the bottom corner.; There's no stall context. The beat should show the coins in Albie's open hand.
+- scene 3: 5/10: The ₹5 sign and the duck are visible, but both are small. The coins are on a board, not in Albie's hand.; Albie stands in front of the coins and covers them.; Nothing conveys that Albie wants the duck or has to decide yes or no. There is no thinking pose or question cue.
+- scene 4: 4/10: The shopkeeper's hand is a purple tube. It holds no duck and doesn't reach out, so it doesn't show the duck stopping halfway.; Albie never reaches for the duck. The duck sits on the counter, not midway between the two.; The ₹5 sign is grey, which differs from the green sign in beat 3.
+- scene 5: 3/10: The camera is far away, so the stall, duck and sign are tiny. The sign is too small to read.; A giant empty table frame and a blue wall dominate the scene.; A stray floating ₹5 is in the middle of the frame.
+- scene 6: 4/10: The coins are tiny and scattered. Only about three are in the row, and they aren't numbered 1–5.; Albie is not counting. He stands apart at the bottom.; The huge table top dominates the frame, and a stray ₹5 floats on the wall.
+- scene 7: 6/10: The ₹5 sign, duck and coins are large and readable, which is good.; The coin row is cropped at the left and right edges. At most 3–4 coins are visible, so 'five coins' isn't clear.; Albie's hand and body overlap the last coin.
+- scene 8: 4/10: The shopkeeper's purple tube arm gives the coins and the duck is not handed to Albie. The coins sit on the counter.; Albie isn't visible in the exchange. He is missing from the picture.; The stall is cropped at the left. The composition is cluttered.
+- scene 9: 5/10: The sign is only pale green, and its turn from another colour isn't clear. It is partly covered by Albie.; Albie's face isn't clearly smiling. He holds the duck at his side and doesn't hug it.; The 'SMILES' caption sits above his head and crowds the ₹5 text.
+- scene 10: 4/10: There's an empty dark box at the top, which looks like a blank caption placeholder.; Albie waves, and nothing shows the Count, Give, Get steps. The coins are tiny on the counter.; The duck is held at his side, not hugged. The sign is small.
+
 ### Condensation On A Cold Glass (Class 6, `05387c47`)
 - scene 1: 5/10: The glass is small and sits on an empty dark, starry background, so it doesn't read as a real place or set.; The glowing dots on the glass look like lights, not condensation droplets, so it doesn't look like a sweating glass.; The 'Why The Glass Sweats' text is large and competes with the glass.
 - scene 2: 5/10: The vapour is shown as glowing dot clusters that look like stars, not invisible vapour in a room.; The 'invisible vapour' label sits on top of the glass body and covers the main subject.; The 'vapour in air' label is small and low-contrast.
@@ -547,6 +583,18 @@
 - scene 5: 4/10: The frame reuses the beat 1 panel image. It is a recap made of text labels over abstract panels.; The labels 'clear', 'blurry' and 'blocked' are tiny.; The caption box repeats the same words as the labels. It is redundant and sits very close to the panels.
 - scene 6: 3/10: The frame is nearly identical to beat 5. It doesn't show the 'try at home' activity of a lamp seen through a glass, a paper and a book.; The caption box repeats 'Clear, blurry, blocked' and doesn't match the narration.; No quiz or call-to-action visual appears.
 
+### Vegetables On The Farm (Class 1, `0c2ef143`)
+- scene 1: 6/10: The heap is small and sits low in the frame, so the subject isn't large.; The caption "How many tomatoes?" is a text card at the top, and the brinjals are hard to pick out from the tomatoes.; A dark rock or lump sits in the basket, which looks odd.
+- scene 2: 4/10: The picking from the plants isn't shown. The man stands inside a basket and no one is picking anything.; The heap is tiny and only about 4 items, not the 9 in the other frames.; The scene is wide and the subject is small.
+- scene 3: 5/10: The count labels show 6 with thin lines and don't run from 1 up to 9, so the counting isn't clear.; The lines clutter the heap and cover the vegetables.; The man is cropped at the bottom right.
+- scene 4: 5/10: The big "?" badge covers the heap, which is the main subject.; The 9 and ? badges look cluttered, and the heap is cropped at the left edge.; Nothing shows "nine tomatoes" or "nine brinjals" as the narration asks.
+- scene 5: 4/10: The Tomatoes and Brinjals labels are on the baskets before the sort has happened.; The Brinjals label covers the man.; No red tomato is shown being held up or placed in the basket.
+- scene 6: 5/10: The Tomatoes label covers the tomatoes in the basket.; The brinjals lie on the mat outside the purple basket, so the sorting isn't finished.; The baskets look the same, with no red or purple basket colours.
+- scene 7: 4/10: There is no heap left to watch shrinking, and the baskets are tiny and far away.; The baskets don't glow green.; The heavy motion blur makes the scene hard to read.
+- scene 8: 3/10: The scene is a huge close-up of a basket with a dark rock in it, not tomatoes.; The count numbers are scrambled (3, 4, 1, 0, 2) and run off the edge of the frame.; The man is cropped and covered by the numbers.
+- scene 9: 5/10: The tomatoes are laid in a row, but the count badges are out of order (0, 1, 2, 3, 4) and start at 0, not 1.; The brinjals are still in the basket and aren't lifted out and counted.; The man is cropped and the subtitle runs over him.
+- scene 10: 4/10: A quiz card covers the upper half of the frame and the man is hidden behind it.; The text on option D is cut off ("at al").; The labels "5 tomatoes" and "4 brinjals" cover the baskets and the vegetables in them.
+
 ### Angle Sum Of A Triangle (Class 7, `9a6a2a65`)
 - scene 1: 5/10: The scene is floating shapes on a starry void, not a real set.; The title 'Bigger triangle, bigger total?' sits tight against the top of the frame and the header.; The 'small' and 'big' labels are tiny.
 - scene 2: 4/10: The paper triangle looks like a blob or pentagon, not a triangle with its corners torn off.; The torn corners are scattered, and the purple corner floats above the shape.; The 'paper triangle' label is tiny.
@@ -568,6 +616,18 @@
 - scene 6: 4/10: The fish is a flat blue oval with no visible gills or streamlined detail.; The fish is small inside a pale blue box that doesn't look like water.; The polar bear competes for attention in a beat about the fish.
 - scene 7: 4/10: The frame is identical to beat 6, with no change to focus on the bear's fur and fat.; The fur and fat aren't visualised, and 'thick fur and fat' is tiny text.; The 'polar bear' label overlaps the bear's head.
 - scene 8: 4/10: The frame reuses the beat 1 layout, with tiny animals and a blue oval for the fish.; The call to action ('try at home', 'quiz') has no visual prompt.; The labels are tiny.
+
+### Adding Vegetables Together (Class 1, `464ed2af`)
+- scene 1: 4/10: The carrots are tiny and hard to see.; The plate is cropped at the left edge.; Albie is on the right, away from the plate, and the framing is unbalanced.
+- scene 2: 5/10: The carrots lie flat and overlap the number tags 1 and 2.; Tag 3 is missing or hidden.; A stray black line cuts across the plate.
+- scene 3: 3/10: The small plate with 2 carrots is not visible, so the key action is missing.; Albie does not bring a plate.; The scene is a tiny, distant counter.
+- scene 4: 6/10: The two plates are clearly separate, with 3 carrots and 2 carrots.; The 3-carrot group is pale and washed out, and the plates overlap the counter edge.; Albie is cropped at the bottom right.
+- scene 5: 6/10: The groups are separate and the tags 3 and 2 are visible.; The carrots lie small and flat, and the tag stems cross them.; The scene is cropped at the left and right edges.
+- scene 6: 5/10: The carrots are in two separate groups, and the sliding is not visible.; The frame looks almost the same as beat 4.; The stall background is missing.
+- scene 7: 4/10: The 5 carrots lie tiny on the plate and are barely readable.; An empty second plate remains, so it is unclear whether the groups merged.; The 'GROUP' text overlaps the awning.
+- scene 8: 4/10: The carrots are tiny and nothing shows the counting.; There are no count labels or highlights on the carrots.; The counter is small in the frame.
+- scene 9: 5/10: The 3 tag overlaps the carrots and the board.; The board shows '3 + 2' with no '= 5', and a stray 3 sits under it.; The board is meant to sit above the plate, but it covers the carrot tops.
+- scene 10: 4/10: The caption bar '3 carrots + 2 carrots = 5 carrots' is dark and unreadable, and it overlaps the counter.; The carrots are tiny, and the plate and counter look murky and green-tinted.; The final frame does not bring back the opening's scene clearly.
 
 ### Why A Pan Is Metal But Its Handle Is Wood (Class 6, `39a34cc0`)
 - scene 1: 5/10: The scene floats on a dark starry void with no kitchen or stove, so it isn't immersive.; The pan is small and thin. The handle is a flat stick that doesn't look like wood.; The flame is a cone under the pan with no stove or burner.
@@ -595,6 +655,17 @@
 - scene 6: 4/10: It is a text-and-arrows hero on a starry void, which makes it a text-led frame.; The grid floor and earlier scene are gone, so the frame doesn't continue the reel's world.; The glass is small and cut by the caption bar, and its water is plain.
 - scene 7: 3/10: The hero is text and arrows, not a scene, and it shows no jar of water with mud being stirred.; The glass overlaps and is cut off by the caption bar.; The step labels are mismatched in size and the 'settle' label is dim.
 
+### Inside, Outside, Left And Right (Class 1, `1d3e37dd`)
+- scene 1: 5/10: The box, balls and car are tiny and far from the camera, and the table fills the frame with empty floor around it.; The red ball floats above the wall line and is partly detached from the table, so it looks odd.; A toy car sits in front of the box and clutters the view, which should be the box and two balls.
+- scene 2: 5/10: The red ball hovers above the box and has not dropped in by the END, so 'inside' is not shown.; The car overlaps the box front and hides the box walls.; Albie does not point at the box, and he is small and mostly hidden behind the table edge.
+- scene 3: 5/10: The 'inside' label is shown while the blue ball is outside the box. This contradicts the question and the narration.; The label's pointer line goes to the box, not the ball, so the meaning is unclear.; The car covers the front of the box.
+- scene 4: 6/10: The 'outside' label and the pink ring on the blue ball are clear, but the label line is thin.; The scene is small in the frame, and the car again clutters the box.; The walls-not-around-it idea is only implied. There is no highlight on the box walls.
+- scene 5: 4/10: Albie is seen from behind and the table edge cuts through his body. His arms look like detached sticks, so it is hard to read what he is doing.; The red ball is cropped at the left edge.; The '?' sits on the blackboard and is not linked to the hands.
+- scene 6: 4/10: The 'left' label floats on the blackboard, not at the hand.; The saffron glow on the hand is not visible, so the left hand is not clearly highlighted.; Albie is seen from behind and his body is split by the table edge, so it is unclear which hand is which.
+- scene 7: 4/10: The right hand is not clearly green and glowing. The 'right' label floats far from it.; The raised hand looks the same as in beat 6 and the lowered hand is the one that moves, which is confusing.; Albie is hidden behind the table edge.
+- scene 8: 3/10: The camera looks down on the white mat from overhead, and the toy car is not visible.; The 'left' label sits over the empty table top.; No sliding car is shown, and the left, back and right motion cannot be seen.
+- scene 10: 4/10: A quiz overlay covers the top, and its blurred text collides with the scene. This conflicts with the summary narration.; There is no table summing up inside, outside, left and right. Only left and right arrows are shown, and the label is a quiz.; The red ball overlaps the blue ball in the pink ring, which makes the 'inside' and 'outside' state unclear.
+
 ### Writing Expressions (Class 7, `3eb66812`)
 - scene 1: 6/10: The headline text 'Whole shop story, one line?' sits close to the top of the shelf and crowds it.; The line drawn underneath is faint and thin, so it barely reads as a line of maths.; The scene is a floating shelf on a starry void with no shop setting.
 - scene 2: 6/10: The shopkeeper figure is tiny and stiff, and stands apart from the shelf.; The 5 single pencils are missing, so the story is incomplete.; The label '23 bundles of 4' is small.
@@ -614,6 +685,39 @@
 - scene 4: 5/10: This frame is almost identical to frame 3, so it adds nothing new.; The caption card covers the pot bases and flames.; The jump heights of the two lids are not shown. Both lids sit flat, so the claim that the heavy lid jumps less is not visible.
 - scene 5: 4/10: The frame repeats the beat 1 single-pot picture and has no new visual for 'evidence agrees'.; The caption card 'Evidence agrees, so keep the idea' is the main message. It butts against the top of the scene and is cut off from the pot.; There is no comparison, check mark or other visual of the evidence.
 - scene 6: 3/10: The frame is identical to beat 5. It shows nothing about trying this at home, an adult or the quiz.; The 'Evidence agrees' card does not match the closing narration about observe, guess, test and follow the evidence.; There is no call-to-action visual, and no recap of the steps.
+
+### Making Ten With Fingers (Class 1, `9430ab20`)
+- scene 1: 5/10: The END frame shows 8 buttons, but the beat should reach ten. The count isn't complete.; The row is cropped at the left edge.; The blackboard is empty and has no function in this beat.
+- scene 2: 5/10: The row is cropped on both the left and right edges, so not all six gold and four blue buttons are visible.; The red gap shows only four slots, and the cropping makes the split hard to read.; The camera is very close and the blackboard is cut off at the top.
+- scene 3: 4/10: The row is cropped on both sides, so the 6 and 4 groups can't be fully counted.; The blue buttons are stacked or overlapping at the right edge.; The 6 and 4 tags have leader lines that run through the blackboard.
+- scene 4: 4/10: The blackboard shows '6 + 3' too early, before the narration reaches that sum.; A ghost '6 + 3' label also floats above the board. The two labels duplicate each other.; The row is tiny and far away, so the three blue buttons are hard to see.
+- scene 5: 5/10: The counter shows 9, which is correct, but the count isn't visibly stepping along the row.; The right end of the row is cropped, with the red slot at the edge.; The row sits low and small, and the board is empty.
+- scene 6: 6/10: The '6 + 3 = 9' label floats above the board instead of being written on it.; The 6 and 3 leader lines pass through the blackboard.; The row is cropped at the left edge.
+- scene 7: 5/10: The END frame still shows one empty red slot, so the four blue buttons haven't clicked in and the row isn't full.; The '4 spots' tag covers part of the blue buttons and the board.; The row is very small in the frame.
+- scene 8: 6/10: The counter correctly shows 10 and the row is full, which is good.; The row is tiny and far from the viewer.; The blackboard is empty and takes up much of the frame.
+- scene 9: 4/10: The board doesn't show '6 + 4 = 10'. It shows only a faint '+' sign.; A stray '6' tag and a ghost '+' float above the board.; The key content, the number sentence, is missing.
+- scene 10: 3/10: The board shows '6 + 3 = 9', not '6 + 4 = 10'.; The row shows an empty red slot, so it doesn't show six and four making ten.; The frame doesn't show the contrast between 6 + 4 = 10 and 6 + 3.
+
+### Counting Mangoes (Class 1, `353b3fd5`)
+- scene 1: 5/10: The END frame shows the mangoes already clustered on the plate, so the drop isn't visible.; The mangoes overlap, so the viewer can't count five.; Amma is a cartoon old man with white hair and doesn't look like an 'Amma'.
+- scene 2: 4/10: The 'sixth number with no mango' is not shown. Only a '1' tag is visible.; The tag is red and sits on the first mango, which doesn't convey a wrong count.; One mango is cropped behind Amma's head.
+- scene 3: 4/10: The wrong-versus-right contrast is not visible. The frame shows only thin lines or sticks over the mangoes.; No mango is clearly green with its number.; Four mangoes are visible, not five.
+- scene 4: 6/10: Only the '1' tag is shown, but the narration is on 'two'. No '2' appears on a second mango.; One mango is cropped at the left edge.; Amma's hand rests on the plate rather than touching a mango.
+- scene 5: 6/10: The tags are in a jumbled order, with 4 and 3 above and 2 covered by Amma's head.; Amma's head covers the mangoes and the '2' tag.; The '5' is not visible, though the narration says 'last… five'.
+- scene 6: 5/10: The tags 2, 5, 4 and 3 are out of order, and '1' is missing. This makes 'the last number is five' unclear.; One mango sits off the plate, near Amma, and is partly cropped.; There is no emphasis on the final number five.
+- scene 7: 5/10: Only tags 1, 2 and 3 are visible, so the count doesn't reach five.; Four mangoes are visible.; Nothing shows a different starting mango or a path round the plate.
+- scene 8: 3/10: A quiz overlay covers the plate and most of the scene, and the text is cut off ('I sai', 'there, a').; The overlay is not part of the narration, which is about the answer staying five.; The mangoes and the final 'five' are hidden.
+
+### Patterns In Rangoli (Class 1, `c3af0483`)
+- scene 1: 6/10: The ring is small and sits in the lower-left of the frame, with a lot of empty brick wall around it.; The title text is cramped against the top edge and the door.; The glowing gap is a thin white ring, so it is easy to miss.
+- scene 2: 5/10: The ring is cropped off the left edge, so the pattern cannot be read.; Only one dot is visible, and it is cut off and hidden behind its label.; The 'dot' label sits on the dot it names.
+- scene 3: 6/10: The ring is shown as complete, but it has 4 leaves and 4 dots and they sit unevenly around it.; The ring takes up a lot of the frame and is slightly crowded at the top by the door.; Albie is cropped at the bottom and does not interact with the ring.
+- scene 4: 5/10: The ring is small, and the gap and the leaves on either side of it are hard to see.; The blown-away dot is a tiny speck far from the ring, and the sparkle trail is faint.; The ring has 7 spots, which does not match the 8-spot ring in the other frames.
+- scene 5: 5/10: The ring is cropped and zoomed so far in that the gap and the pattern are hard to read.; The caption overlaps Albie and the ring.; The gap is a faint blue ring, not clearly a gap between two leaves.
+- scene 6: 4/10: The red X covers the leaf and the gap, so the three leaves in a row cannot be seen.; The ring is cropped and zoomed in so far that three leaves are not visible together.; No leaf is placed in the gap to show the mistake.
+- scene 7: 4/10: The ring is cropped off the right edge.; The glowing blob in the middle hides the gap and the spot before it.; Albie is in front of the ring and is not placing a yellow dot in spot 7.
+- scene 8: 5/10: The ring is small and off to the right, with a lot of empty wall.; The ring has odd teal pegs next to some leaves, which look unexplained.; The gap is not clearly filled by a yellow dot.
+- scene 9: 3/10: A quiz card covers the top third of the frame, and its text is only half legible.; The quiz answer text is dark on a dark card.; The dot and leaf tags float over the ring and the caption.
 
 ### Parallel Lines (Class 7, `85807b12`)
 - scene 1: 5/10: The tracks are two bare lines that don't converge convincingly. They run off the frame edges and look unlike real rails.; The 'Do tracks really touch?' text card sits in the top-left corner and is cramped against the title block.; The background is a starry void with no real place, so it doesn't read as a landscape with tracks.
@@ -635,6 +739,94 @@
 - scene 5: 5/10: Frame 5 is almost identical to frame 4, so nothing new shows the cycle going round again.; There is no loop or arrow to show repetition, and the caption card says only 'The water cycle repeats'.; The dots are sparse and the hill is plain.
 - scene 6: 4/10: Frame 6 is identical to frame 5. Nothing shows drawing, labelling arrows or a quiz.; The call to action has no visual support, such as a drawing, labelled arrows or a quiz prompt.; The caption card repeats frame 5, and the header does not match the topic.
 
+### Counting In Twos (Class 1, `835bcaaa`)
+- scene 1: 6/10: The courtyard looks plain and muted rather than sunny.; Albie is small and stands off to the side.; The 'Race: count six socks!' tag floats over the wall and is not part of the scene.
+- scene 2: 5/10: Only the touch marker '1' and a faint '2' show. The numbers 3 to 6 are missing, so six touches are not visible.; The '2' marker is semi-transparent and overlaps the sock.; A stray pink dot sits below the socks.
+- scene 3: 5/10: This looks almost the same as beat 1. Nothing shows the pairs forming.; There is no highlight, bracket or grouping to show each colour's two socks as a pair.; The socks stay evenly spaced, so the pairs are not separated.
+- scene 4: 5/10: Only the red pair is circled. The yellow and blue pairs have no circles, so 'each pair gets one circle' is not shown.; Small stray green dots sit between the socks.; The circle is thin and overlaps the sock edge.
+- scene 5: 6/10: The '2' and '4' labels show, but '6' is missing, so the full count of 2, 4, 6 is not visible.; The labels float above the socks with no link to the circles.; The socks are small in the frame.
+- scene 6: 4/10: The equation card shows only '2' and '2 + 2', with no '+ 2 = 6'. It is incomplete.; The card is large, mostly empty and covers the upper scene.; The math text is small and dim.
+- scene 7: 3/10: The quiz card covers the main subject, the socks and circles, and partly covers Albie.; The quiz question and options are not in the narration.; The '6 touches' and '3 hops' labels overlap the floor objects and each other.
+
+### Finding The Furry Cat (Class 1, `75b20b56`)
+- scene 1: 4/10: The cat is dark grey, not the fluffy cream cat the beat describes.; The cat is not half hidden behind the pot. It stands beside the pot, in plain view.; Albie is not clearly searching. He just stands to the side.
+- scene 2: 4/10: A strange white cylinder sits next to the pot and reads as an odd object, not a fluffy tail.; The dark cat is fully visible next to the pot, so it is not hidden and only its tail is not peeking out.; Albie faces away and does not look like he is searching.
+- scene 3: 4/10: There are no three distinct 'here / there / over there' spots marked, so the idea of three possible places is missing.; Albie is not pointing.; The white cylinder is still there and looks odd.
+- scene 4: 3/10: There is no friend. Only Albie is shown, and he overlaps the pot.; Nobody is looking at the table or searching the wrong place.; The cat is in view, so the wrong-place idea does not come across.
+- scene 5: 4/10: There is no short green line joining the pot and the cat. Only a small stray green arrow sits on top of the pot.; There is no 'near' label.; The cat is a little way from the pot, not clearly beside it.
+- scene 6: 5/10: The 'near' label and green arrow are shown here, before the narration reaches them, and the arrow points at the cat.; The second cat by the window is not clearly visible. A cat is only on the left of the pot.; The near-or-far question is not clear.
+- scene 7: 6/10: The long green arrow is clear, but it is drawn as an arrow across the pot and overlaps it.; The near and far labels and their leader lines cross the arrows.; The far cat sits on the window ledge and is small.
+- scene 10: 5/10: Only two cats are shown (near and far). The above and below cats are missing, so not all four cats and labels are visible.; The 'far' label is dim and sits over a brown square.; The scene is small and sits far back, with a large empty grey floor.
+
+### Ten Frame Fun (Class 1, `b4ed759a`)
+- scene 1: 5/10: The ten frame is tiny and sits at the far left, so the subject is too small to read.; The 'How many stay empty?' text floats over the chalkboard and the composition is unbalanced.; The '10 boxes' tag is small and the frame shows 10 boxes poorly.
+- scene 2: 6/10: The 10 boxes are laid out unevenly, and the right-hand boxes look larger and misaligned.; The label line points at the middle of the frame, not at any one box.; The empty boxes are not clearly counted one by one.
+- scene 3: 6/10: Counters float at different heights and look unnatural.; A stray red counter hovers above the frame with no box under it.; The number tags '2' and '5' don't match the narration.
+- scene 4: 5/10: Only four or five counters are visible in the frame, and one sits cropped at the left edge, so the count of six is not shown.; The '5' tag conflicts with the narration, which has not yet reached six.; The counters are not counted in order with a visible number sequence.
+- scene 5: 4/10: The frame is tiny and the desk sits far to the left, so the subject is hard to read.; Counters scatter loosely around the desk and are not placed in boxes.; Nothing shows that the empty boxes count too, and the '6' is missing.
+- scene 6: 4/10: Counters are scattered and cropped at the edges, and some sit off the frame.; The question marks float on the desk and the floor, not on the empty boxes.; The boxes are jumbled, and some look misaligned or overlapping.
+- scene 7: 4/10: The frame doesn't clearly show four empty boxes being counted one by one.; The boxes are not coloured green or orange at the END, though the narration says they turn colour.; Counters float above the boxes, and the layout is messy and overlapping.
+- scene 8: 6/10: The frame is small and tilted, and the boxes are staggered so they are hard to count as six and four.; Stray counters float at the left, off the boxes.; The green and orange boxes are mixed up and some overlap, so the six and four groups don't read clearly.
+- scene 9: 4/10: A quiz overlay card covers most of the frame and hides the scene.; The quiz says '4 filled boxes', which contradicts the story of six filled boxes.; The quiz answer options are not what the narration says.
+
+### Comparing Prices (Class 1, `465b9625`)
+- scene 1: 6/10: The 'Which costs less?' title is dark text on a dark background and sits on the awning, so it is hard to read.; The ball and top are far apart, and the top is tiny and floats beside the stall.; The 'Ball' and 'Top' labels are fine but add clutter.
+- scene 2: 4/10: Coins are not visibly arriving in front of each toy. Only one tiny coin sits by the ball and none by the top.; The top is tiny and the ball is cropped by the framing.; The frame looks almost the same as beat 1, so the narration's move on to coins is not shown.
+- scene 3: 4/10: No coins are visible beside the ball. The narration counts three coins but the frame shows none.; The frame is nearly identical to beat 2.; The '3' count is not shown.
+- scene 4: 5/10: The top's heap is shown as 4 coins at the END, not 7.; The top floats above the table and is not on it.; The '3' tag overlaps the ball's coins and the ball.
+- scene 5: 6/10: The 3 and 7 badges are small and the 7 floats in the air away from the heap.; The thin line from the badge to the top's coins looks odd.; The top is small and low-contrast.
+- scene 6: 4/10: A heavy white bloom washes out the awning and the ball.; The coins are glowing blobs, and the pairing of one ball coin with one top coin is unclear.; The 3 and 7 badges sit off the table and connect by thin lines.
+- scene 7: 5/10: The bloom still washes out the ball and awning.; The 3 pairs and the 4 leftover coins are not clearly separated. The coins sit in one cluster of rows.; The '3' and '7' badges are faint and sit far from the coins.
+- scene 8: 4/10: The ball is cropped into a dome and the character is hidden behind it.; The top is missing, so there is no comparison of the ball and top.; Only one coin is visible, so the 'fewer coins' point is lost.
+- scene 9: 5/10: Three coins sit on the table next to the tray, not in it.; The character is small and half hidden behind the table.; The tray is a plain slab, and there is no clear step-by-step payment.
+- scene 10: 6/10: The ball is cropped into a dome shape.; The caption bar at the top is grey and low-contrast.; The character is mostly hidden behind the ball.
+
+### Morning, Noon, Evening, Night (Class 1, `8174325b`)
+- scene 1: 6/10: The clock is on the wall and not crossed out. It needs a clear cross or X over it, or it should be removed.; The 'Time without a clock?' text floats at the top and the question mark is small. The glowing question in the sky is weak.; Albie is small and sits at the edge of the frame.
+- scene 2: 6/10: The orange sun is a flat dome that barely peeks up. It is hidden behind a hedge and not clearly behind the house.; The question mark is tiny and sits oddly on the house. Albie doesn't scratch his head.; The caption splits awkwardly and the frame has empty bands at the bottom.
+- scene 3: 6/10: The sun is already round and well above the horizon, so it doesn't read as rising slowly.; Pihu is missing. Albie is brushing his teeth at a small table, but the narration is about Pihu waking.; The window glows only faintly. The MORNING tag floats and is not tied to the scene.
+- scene 4: 5/10: The sky is a dull grey-lilac, not the bright blue the beat calls for.; There is no lunch tiffin, only an odd hexagonal table. Pihu and her lunch are missing.; A stray thin line sits in the sky.
+- scene 5: 5/10: The sun is pale yellow and doesn't turn orange or visibly slide down. It is still high.; The lunch tiffin is a blue barrel on a table that looks like a water drum, so it is unrecognisable.; Albie and the house are small, and a large part of the frame is empty.
+- scene 6: 5/10: There is no football and no Pihu, though the narration says she plays football in the lane.; The sun is orange and not red-orange, and it isn't clearly low. It sits at the house's roof height.; Albie is only pointing, which doesn't show the action.
+- scene 7: 5/10: There is no moon or stars, which the beat must show.; The sky is dark, but the sun is simply gone and there is nothing to show the moon coming up.; The frame is nearly empty apart from the house and Albie.
+- scene 8: 3/10: A quiz overlay with Night, Morning, Afternoon and Evening options covers the scene. Its text is dim, cut off and blurry, and it collides with the sun, moon and path.; The sun-and-moon arc is hidden behind the overlay and is not readable as 'sun up, sun high, sun down, moon'.; The overlay text mentions 'sun high above the house', which contradicts the night narration.
+
+### Who Is Older, Who Is Younger (Class 1, `821bf6ce`)
+- scene 1: 6/10: The four friends are small and sit low in the frame, and the professor covers part of the lower right.; The yellow question-mark badge floats loose, and the 'Who is tallest?' banner repeats the caption.; The friends are blobs with eyes, not clearly people, and the line looks neat rather than jumbled.
+- scene 2: 4/10: The red box and X are confusing. They hide the middle of the line and point at nothing clear.; Only two friends are visible, so the viewer can't see a line with the tallest hiding in the middle.; The 'FOOL' text is odd and decorative, and it doesn't explain the idea.
+- scene 3: 5/10: The friends are tiny and the scene is empty.; The green bar is thin and only slightly above the heads. It isn't clear it slides across or that it touches only the tallest.; The bar sits close to the top of the purple friend, but there's no clear contact.
+- scene 4: 5/10: The 'TALLEST' headline overlaps the 'tallest' tag, so the text collides and is hard to read.; The tallest friend is raised and glowing, but the ring under her is odd and she doesn't clearly step forward.; The tag and headline repeat each other.
+- scene 5: 4/10: The 'SHORTEST' headline contradicts the narration, which says the tallest is sent to the end.; The red X covers part of the purple friend, so she is blocked, but she isn't shown moving to the end of the line.; The red box is cluttered, and the front and end of the line are unclear.
+- scene 6: 6/10: The 'shortest' tag points at the yellow friend clearly.; The yellow friend is not shown going first, so the 'send her first' part is missing.; The characters are small and the scene is plain.
+- scene 7: 5/10: The red box is distracting and implies something is wrong.; The staircase shape is visible, but the order is unclear: the brown friend is taller than the yellow one, but the blue is only slightly taller than the brown.; There are no labels showing the 'next' picks.
+- scene 8: 5/10: The number labels are confusing. They run 2, 3, 4, 5 with no 1, and the leader lines cross.; The 'first' tag sits above the 2, and no 'last' tag marks the tallest.; The staircase is small and the frame is cluttered.
+- scene 9: 5/10: The family is shown as pill blobs, with a small pink dot on Lina as the only cue.; The line-up from youngest to oldest isn't clear, because the blue friend is hidden behind Dadi.; The green bar looks like a leftover from the earlier height beats, and it doesn't relate to age.
+- scene 10: 6/10: The staircase is clear and large, and the professor celebrates.; The numbers start at 2, which is wrong.; The banner repeats the caption, and the earlier friends are the only link back to the opening.
+
+### Counting Groups Of Things (Class 1, `716c39ca`)
+- scene 1: 6/10: The apples are on a tray but are not clearly spread wide, and the tray is only a little wider than the basket, so the contrast is weak.; The oranges are tiny and hard to read, so the basket looks small and unclear.; The table and fruit sit small in the frame, and the top half is empty.
+- scene 2: 4/10: Albie stands at the table edge and doesn't clearly point at the tray.; The basket is out of frame.; There is no red mark showing the wrong guess, which the beat needs.
+- scene 3: 3/10: The table and fruit are tiny and far away, and the main subject is nearly missing.; The empty space is huge.; The 'spread out' tag floats beside two stray specks and shows nothing recognisable.
+- scene 4: 5/10: The apples are large and clear, but no touching or counting is visible, with no numbers or pointer on the apples.; The count of six is not shown.; The frame looks like the previous beat's, with only a closer view.
+- scene 5: 6/10: The 6 tag is clear, but the oranges are small and packed.; The question of whether there are more than six is not shown.; The table runs off the frame at an angle.
+- scene 6: 6/10: The tags 1 to 4 are shown, but 5 to 9 are not, so the count to nine is incomplete.; A big '6' floats above the oranges and confuses the count.; The tag lines cross each other, and the numbers are out of order.
+- scene 7: 6/10: The 'LONGER' text is faint and low contrast.; The tray has turned into a sky-like reflection, which looks odd.; The check mark is red, which suggests a wrong answer.
+- scene 8: 5/10: The scene is tiny and far away, and the rows are hard to read.; The 6 and 9 tags are present but small.; The arrows cover the rows.
+- scene 9: 5/10: Albie is tiny and half hidden behind the basket, so it is hard to see him lift it or smile.; Only three apples are shown, not six.; Only three oranges are visible, not nine.
+- scene 10: 5/10: Albie is small and partly hidden behind the basket.; Only three apples are visible, so they don't match the 6 tag.; The red X and green check marks are clear, but the fruit is tiny.
+- scene 11: 5/10: The scene is tiny with a lot of empty space.; Albie is at the table edge and pointing weakly.; The 9 tag is faint.
+
+### Round Things And Rolling Things (Class 1, `a606debd`)
+- scene 1: 6/10: Ball and block sit close together, not clearly apart at the top of the ramp.; Albie is small and half hidden behind the block.; The ramp looks like a flat board, so it is unclear that it slopes.
+- scene 2: 5/10: No push is shown and nothing is moving down the ramp.; The objects look static and almost the same as beat 1.; R and S labels are missing, although the narration says them.
+- scene 3: 5/10: The ball shows no visible turning, such as a stripe or spin marks.; The block is not visibly going down the ramp.; R and S tags float above the objects and barely connect to the motion.
+- scene 4: 5/10: The ball is not far from the ramp and shows no sense of rolling far.; The block is right beside the ball, so the distance difference is not visible.; The 'Rolls on' tag is small and the objects are tiny.
+- scene 5: 5/10: The ball is not clearly turning, and its small green mark is unclear.; Nothing shows the round side touching the floor.; The scene barely differs from beat 4.
+- scene 6: 5/10: The ball is half hidden by or sunk into the ramp edge.; The block shows no flat side on the floor or sliding.; There is only an R tag, with no S for the block.
+- scene 7: 6/10: The 'Will it roll or slide?' card is low-contrast and overlaps the wall bars.; The orange is large but its pose is awkward.; The scene changes to a different room, with wall bars and a pillar, so it looks less continuous.
+- scene 8: 5/10: The orange is tiny and floats with a glow instead of clearly rolling.; No green R appears on the orange.; The ramp and the orange are small.
+- scene 9: 6/10: The ball and orange are shown with R tags, but there is no flat or sliding item, so the block is not labelled S.; The block is small and sits behind, with no S.; Nothing shows far travel.
+
 ### Letters Stand For Numbers (Class 7, `afb6235d`)
 - scene 1: 6/10: The 'Can a letter be a number?' text overlaps the top of the scene and crowds the title block.; The box is small and sits on a starry dark background, so it feels like a floating-object demo and not a real place.; The mystery box shows no 'n' and has no sweets nearby, so it is weakly tied to the sweets idea.
 - scene 2: 6/10: The sweets inside the glass box are tiny and hard to read, and the box looks cluttered.; The unknown 'n' is never shown or named visually. There is no n label, and the sweets are visible, which contradicts 'we do not know how many'.; Starry void background with a glowing pedestal, not an immersive set.
@@ -646,3 +838,96 @@
 - scene 8: 5/10: The box is gone and there is just a row of sweets with no clear grouping, so 'taking three from ten' is hard to read.; The 'Subtract 3 to undo adding 3' card crowds the top of the frame and is cut off at the edges.; The '-3' and '10' labels are small and sit awkwardly on the platform.
 - scene 9: 5/10: The lid is cropped at the top-left, and the opened box is dark and hard to see.; Only about three sweets are visible in the box, not seven, which contradicts 'seven sweets inside'.; The three pink sweets beside it are not explained.
 - scene 10: 5/10: The 'LETTER = UNKNOWN NUMBER' card is cropped at the top and overlaps the title block.; The quiz panel overlaps the caption text, and the answer option text is tiny.; Only two sweets float beside the box, so the scene feels sparse.
+
+### Lina's Family (Class 1, `ed53ad9a`)
+- scene 1: 6/10: The 'Lina's Family' text floats over the wall and isn't tied to a person.; Lina is not marked, and the stool looks empty or hidden at the left.; The question 'how many?' isn't shown visually.
+- scene 2: 6/10: Only the two 'Grandparent' labels are visible by the end. Parents, Shanbor and Lina have no labels.; The labels sit on the wall and blackboard, far from the figures. The leader lines are thin.; Shanbor is never identified.
+- scene 3: 5/10: No pointing count is visible. There are no numbers 1 to 5, and the teacher's pointing doesn't clearly hit the figures.; It isn't clear that Lina on her stool is skipped. She is pink and next to the table, and nothing marks her as skipped.; The 'someone is waving' moment isn't shown.
+- scene 4: 5/10: The 'FORGOT' text and the '5' badge overlap each other and the 'Lina' tag, and they cover the figures behind them.; The cluttered text crowds the main subject. The ring on the stool is good, but the stacked labels are messy.; The teacher is far from the action.
+- scene 5: 5/10: Figures are only partly green. At the END, some are still unnumbered and Lina, the pink one on the stool, is not green and has no number 6.; The orange and blue figures are still uncounted.; The number badges are scattered and their lines are hard to follow.
+- scene 6: 5/10: The big '6' overlaps the table, and the small badges 1 to 6 crowd each other. Badge 2 sits on the blackboard.; The number 6 appears twice (the big one and a small one), which is confusing.; The Lina stool figure is green but is hard to pick out.
+- scene 8: 4/10: The count badges are jumbled. There are translucent '4', '2' and '1' circles overlapping on Lina's table.; Lina's family has turned green. The numbers 1 to 4 on the mat family don't read cleanly, and the mat family is cut off at the bottom.; The number 6 sits on the table and confuses the scene.
+- scene 9: 6/10: The pairing is not shown. The figures sit in two plain rows with no lines or pairs, so the 'two left over' isn't visible.; The scene looks unrelated: the table and mat have turned into a flat counter or desk.; The badges 6 and 4 are small.
+- scene 10: 6/10: The '4' badge overlaps the caption text 'once'.; The figures are small and the families are far apart.; The family is back in place, but the stool figure is no longer clearly Lina and the framing is zoomed out.
+
+### Groups That Repeat (Class 1, `94849a7f`)
+- scene 1: 6/10: The 'GUESS' text is partly hidden behind the '2 plates' tag, and the two overlap.; The plates are small and far from the camera, so the scene feels empty.; No biscuit box is clearly visible, and there are no biscuits.
+- scene 2: 5/10: Albie is cropped at the right edge.; The plates are small, and only one or two biscuits are visible, so the three biscuits being counted one by one aren't clear.; Plate two already holds a biscuit, which conflicts with 'plate two waits'.
+- scene 3: 6/10: The green glow on the equal groups is weak and muddy.; Albie is at the bottom right and partly cropped.; The cropped box and the odd camera angle make the composition feel off.
+- scene 4: 5/10: The tag '1' sits on plate one, but plate two shows no touch or '2' tag by the end.; Albie's touching of the plates is hard to see.; The plates are tiny.
+- scene 5: 6/10: The '2 groups' tag sits near Albie's head and the subtitles, which crowds the bottom.; The frame has little doubt or 'are there two biscuits?' cue.; Albie is cropped at the bottom.
+- scene 6: 6/10: The '2 biscuits?' tag is red, but the frame has no visible shake or fade.; The tag points at empty table between the plates, not at the biscuits.; The frame barely differs from beat 5.
+- scene 7: 5/10: Counting only reaches 3 on plate one, with no 4, 5, 6 on plate two.; The number tags overlap the biscuits and look cluttered.; The glow on plate one is muddy.
+- scene 8: 5/10: Only the '2 plates' tag shows, with no '6 biscuits' tag, so the contrast between the two counts is missing.; The frame is almost the same as beat 7 and beat 5.
+
+### Utsav Festival Counting (Class 1, `53771931`)
+- scene 1: 6/10: The plates are black discs with no puja-table feel. The table looks like plain wood.; The laddoos are small and the tray is far away.; The character is cropped at the bottom and sits off to the side.
+- scene 2: 6/10: This frame looks almost the same as beat 1, so it adds little.; The diyas look like plain brass cylinders, and the glow is faint.; The plates are black and empty, and one has a harsh specular glare.
+- scene 3: 4/10: The piles are not clearly uneven: they hold 3, 2, 3 and 2 laddoos, so there is no tall pile and no short pile.; Beat 4 shows 5, 3, 2 and 2, so the beat 3 piles don't match it.; The tray looks nearly empty or is cut off at the right edge.
+- scene 4: 6/10: The 5, 3, 2 and 2 counts are clear. The labels are numbers only, with no 'most' tag.; The pile sizes differ from beat 3, so the scene is inconsistent.; The tray is cropped at the left edge.
+- scene 5: 5/10: The laddoos are scattered across the tray and a plate, and none are visibly flying back. The reset is unclear.; The plate textures look marbled and inconsistent.; The change from beat 4 is not obvious.
+- scene 6: 6/10: Only one laddoo has been dealt. The frame shows no counting progress across plates.; The '1' label is small and floats away from the plate.; The tray still holds a dense pile.
+- scene 7: 4/10: Stray white lines cut through the scene. They look like broken label leaders with no labels.; The laddoos are mid-air and scattered, so the second round isn't readable.; No plate visibly shows one laddoo and then two.
+- scene 9: 6/10: The 3 labels show, but only 2 of the 4 plates carry one.; The scene is cropped on the left, where part of the tray is cut off.; The camera angle is oblique and the plates are small.
+- scene 11: 6/10: The 'One by one, round and round' caption sits at the top-left edge and is clipped.; The '3' labels overlap the character's hands.; The frame is almost the same as beat 10, so the rule adds little.
+
+### So Many Toys (Class 1, `9dd3b75d`)
+- scene 1: 6/10: The heap is small in the frame and sits in the middle of a big rug, so it doesn't read as a big, messy pile.; The toys are tiny. Make the heap larger and fill the rug.; The floor at the bottom is dark and cluttered with chair shapes, which distracts from the toys.
+- scene 2: 6/10: Only a '1' tag is visible. There is no second count tag on the same red ball, so the double count isn't shown.; The red ball is partly hidden behind the blue block, which makes the double count hard to see.; The character is cropped at the bottom and partly overlaps the scene.
+- scene 3: 6/10: The 'Missed!' tag sits on the hidden block, so it covers the subject.; The hidden blue block looks purple and faded, and it sits behind a red ball rather than clearly hiding behind it.; The frame doesn't clearly show that the heap makes us lose track.
+- scene 5: 5/10: The 'Red' label is paired with a ghosted, unreadable second label.; The blue and yellow toys are mixed on the patches: a yellow cone and a yellow ball sit on the red and blue patches.; The yellow patch is empty, so yellow hasn't moved right.
+- scene 6: 6/10: The toys are on pale mats whose edges show strange pixelated, checkered artifacts.; The red group's ball looks washed out.; The yellow group sits on or beyond the mat's edge, off its patch.
+- scene 7: 5/10: The mats show glitchy pixelated artifacts.; The red group has moved off its patch. The red patch is empty while the toys sit on the mint mat.; The scene looks almost the same as beat 6, so it doesn't move on.
+- scene 8: 4/10: The count tags are messy and overlap each other and the toys: a '1' sits on the blue block, and '3' and '2' lines cross.; A stray '3' floats on the floor, unconnected to any toy.; The blue group's counts to 4 are not shown.
+- scene 9: 6/10: The tags 3, 4 and 2 cover the toys, hiding the red ball and the blue ball.; The mats have pixelated artifacts.; The blue group has only about 3 visible toys, so '4' is hard to check.
+
+### A Day In My Life (Class 1, `92ca6b35`)
+- scene 2: 6/10: The first box is still grey and not glowing green, so the required glowing box with a sun and a bed isn't clearly shown.; The bed is tiny, and the 'Pihu' tag sits on top of it. No Pihu character is visible waking up.; The 'MORNING' title is floating text and hides the sky.
+- scene 3: 6/10: The 'School' tag overlaps the flag pole and the house.; No Pihu figure is walking to school. Only a backpack and a breakfast table are shown.; The morning box shows a tiny icon, so the breakfast and school items can't be read in it.
+- scene 4: 6/10: The first box is tiny and the other boxes are still empty. Box 2 doesn't fill yet.; The hand-washing sink and the lunch tiffin are small and far apart.; No water is visibly running, and Pihu isn't shown washing her hands.
+- scene 5: 6/10: The scene shows the cricket ball and bat, not lunch, so it doesn't connect to the afternoon.; The sun is pale rather than sinking and turning orange.; The sky stays lilac, not warm.
+- scene 6: 6/10: The ball isn't rolling in a way that shows play, and Pihu isn't playing.; The sun sits behind the box row, and the third box is still grey, not glowing.; The orange sky is good, but the bat and stumps are thin and hard to read.
+- scene 7: 6/10: Only one star is visible, not three.; The moon is dim and grey, not a clear white crescent.; The home and bed are small, and the bed is far from the house.
+- scene 8: 5/10: Pihu isn't visible sleeping, only a bed with a blue blanket.; The fourth box is still grey, so night doesn't fill it.; The scene is nearly identical to beat 7, and only one star is visible.
+- scene 9: 5/10: The wrong order of sleep, eat and school is shown only by loose numbers and an X over the objects. It isn't clear.; The four boxes are all empty, so the right order 1, 2, 3, 4 isn't counted.; The numbers overlap the backpack, the house and the bed.
+- scene 10: 4/10: A quiz card covers most of the scene and the boxes, and it doesn't match the narration.; There's no line of morning, afternoon, evening and night, and no four filled boxes.; The scene is a daytime setting that doesn't link back to the opening.
+
+### More Or Fewer (Class 1, `6d5579a1`)
+- scene 1: 6/10: Cups and plates are tiny and far from the camera, so the rows are hard to read; The row of 5 cups and the row of 3 plates are not equally long, and they should look about equal; The '5' tag floats over the cups and is the only count shown, which gives away the answer
+- scene 2: 5/10: Extreme close-up shows only 2 cups and 1 plate, so the viewer can't compare the rows; The big '3' digit covers the plate and hides it; The '5' tag floats over the cup and is not explained
+- scene 3: 4/10: The large 'same?' pill covers the plates and the subtitle; The '3' tag covers the plate; Only 3 cups are visible, so the rows can't be compared
+- scene 4: 5/10: The 5 and 3 tags are stacked on one pole and look cluttered and confusing; It barely differs from beat 1; The scene doesn't show the idea that spread-out rows can fool us
+- scene 5: 6/10: The green line is short and tiny and runs between one cup and one plate; The plate is oversized and the cup is far smaller, so the scale is odd; Albie is almost entirely out of frame
+- scene 6: 6/10: The numbered tags 1 and 2 are tiny; The third plate is missing or misaligned; The lines are floating and do not clearly connect each cup to its plate
+- scene 8: 6/10: The 5 cups and 3 plates are tiny and the counter is far away; It barely differs from the next frame; The frame shows no matching lines, so it doesn't show 'every plate got a cup'
+
+### Long And Short (Class 1, `0cdb6bc1`)
+- scene 1: 4/10: The scene shows no ribbons, only two pencils standing on a green block, so the 'two ribbons on Lina's desk' item is missing.; The 'LONGER' text floats alone above the desk and is the most prominent element. It makes no sense without a question.; The pencils are small and stand upright, so nobody can compare their lengths.
+- scene 2: 6/10: The red ribbon is clearly longer than the yellow one, and both start at the same glowing line, so the idea comes across.; The 'Long' label sits on top of the red ribbon and is semi-transparent, so it is hard to read.; There is no 'Short' label on the yellow ribbon.
+- scene 3: 6/10: The blue pencil is not clearly pushed forward. In this frame its tip is behind the red tip.; The blue pencil starts at the block, so the 'pushed forward, tip goes further' trick is not shown.; The red pencil's tip goes further than the blue one, which is the opposite of what the narration says.
+- scene 4: 6/10: The blue pencil is offset from the block, so it does look as if it starts further ahead, but its tip is still behind the red tip.; So blue does not look longer, and the 'trap' idea is not shown.; There is no question text or label asking 'red or blue?'.
+- scene 5: 5/10: The frame looks almost the same as beat 3. The blue pencil is already touching the block and no sliding back is visible.; The pencils are small and the desk takes up most of the frame.
+- scene 7: 6/10: Glowing yellow rings sit at the red tip. They are abstract and it's unclear what they mean.; There is no clear question mark or prompt.; The frame is very similar to beat 8.
+- scene 9: 5/10: The frame looks almost the same as beat 8, so it does not move on from the previous beat.; It has no label or arrow that links the green part to 'longer' or 'shorter'.; The blue pencil is mostly off-frame on the left.
+- scene 10: 6/10: A hand holds the red pencil and an oversized blue pencil is lifted above it. The blue pencil should stay down.; The raised pencil looks like a stick or hammer and its scale is wrong.; The frame has no tick on the blue pencil.
+- scene 11: 6/10: The red and yellow ribbons from the opening come back, which ties the end to the start.; The ribbons and the chain-like rings at the green line are cluttered.; The check mark floats over the pencils with no label.
+
+### Number Fun On A Number Line (Class 1, `55524ebb`)
+- scene 1: 6/10: The frog is tiny and not 'big' as the brief says.; Only pads 1-3 are numbered. The five pads and the glowing last pad are not clearly shown.; Albie is cropped at the bottom right and blocks the view.
+- scene 2: 6/10: Only pads 1 and 2 are labelled, so the five numbered pads are not clearly visible.; The frog is small.; The view is nearly the same as beat 1 and adds little new.
+- scene 4: 5/10: The 'stone is number one, so pad 5 would say 6' clash is not shown. No 6 appears and the stone has no 1 label.; The labels are staggered, with 5 floating high above its pad.; The frame looks almost the same as beat 3.
+- scene 5: 6/10: The 'ZERO' text floats in the sky and is a bit decorative.; The frame is cluttered. The pad labels 1 and 2 sit behind Albie and the frog is small.; Albie is cropped by the frame edge.
+- scene 6: 6/10: The frog already sits on pad 1, but the stone is not highlighted as 'not one'. The comparison with 1 is not shown.; The '1 hop' and '0' bubbles are huge and cover the sky.; The leader line on the stone is unclear.
+- scene 7: 5/10: The frog is tiny and far away. The green arcs and counts 1-4 are not visible.; Only pad 5 is labelled.; The foreground is empty blurry ground, and Albie is cropped.
+- scene 8: 5/10: The giant number bubbles 1, 2, 3 and 5 overlap each other and are cropped at the left edge.; The bubbles cover the frog and Albie.; The pad 5 landing is only loosely shown, and the cluttered stack is hard to read.
+- scene 10: 6/10: The number bubbles are huge and stacked on the left, and they cover Albie's body.; The 5 bubble covers the frog's body.; The frog is cropped at the right edge.
+
+### How Many Times? (Class 1, `62e5b594`)
+- scene 1: 6/10: Albie and the splash are tiny and far away, so the subject is hard to read.; The white balls look like pellets, not water splashes.; The question mark is faint and floats above the scene.
+- scene 4: 6/10: The 1+1+1=3 card is a plain text panel, small and low-contrast.; The '1' tags sit on the rings and partly cover them.; The tag at the bottom has a long leader line.
+- scene 5: 6/10: The red ball is at the pool edge, so no bounce is visible.; Only two beads show, and they sit on the ground, not on a string.; The string is barely visible.
+- scene 6: 6/10: The scene is small, with large empty areas.; The 'More beads, or more rings?' card is small and low-contrast.; The three beads and three rings are not clearly compared side by side.
+- scene 7: 6/10: The rings glow but there is no hand or touch cue.; There are no numbers on the rings, so 'one number for each' is not shown.; The frame looks much like beat 3.
+- scene 8: 6/10: The red ball covers the ring that is labelled 1.; Tag 3 is on the glowing ring but is placed below it, with a long leader line.; The 1, 2 and 3 tags are scattered and out of order.
+- scene 9: 6/10: The big '3' floats over the scene with a long line, and it does not clearly mean the '?' becoming 3.; There is no '?' visible to transform.; The beads and rings are not visibly paired with their own 3s.
+- scene 10: 4/10: A quiz card with truncated text ('...each bounce. H') covers the top of the scene.; The card's lower options are blurred and unreadable.; The card is unrelated to the narration's closing message.
