@@ -73,9 +73,9 @@ async function openTopic(id) {
 }
 $('sGen').onclick = async () => {
   if (!selected.size) return toast('Select topics first');
-  if (!confirm(`Create and queue ${selected.size} reel job(s) on the ${$('sTier').selectedOptions[0].text} tier? This uses the reel pipeline (and its API budget).`)) return;
+  if (!confirm(`Create and queue ${selected.size} reel job(s) on the ${$('sTier').selectedOptions[0].text} tier? Script engine: ${$('sEngine').selectedOptions[0].text}.`)) return;
   try {
-    const r = await post('/syllabus/generate', { topic_ids: [...selected], tier: $('sTier').value });
+    const r = await post('/syllabus/generate', { topic_ids: [...selected], tier: $('sTier').value, script_generator: $('sEngine').value });
     toast(`Queued ${r.queued.length}; skipped ${r.skipped.length}`); selected.clear(); $('sSelCount').textContent = 0; await loadSyllabus();
   } catch (e) { toast(e.message, true); }
 };
@@ -183,4 +183,5 @@ setInterval(pollTasks, 4000);
 
 if (!token) $('authNote').classList.remove('hidden');
 show((location.hash || '#syllabus').slice(1));
+window.addEventListener('hashchange', () => show((location.hash || '#syllabus').slice(1)));   // links to a tab (and back/forward) switch it without a reload
 pollTasks();

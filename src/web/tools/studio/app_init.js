@@ -8,6 +8,18 @@ async function openGate3Modal(jobId) {
   
   const player = document.getElementById("g3_video_player");
   player.src = activeJob.video_url;
+  const specs = document.getElementById("g3_specs");
+  if (specs) {   // read from the video itself, not assumed
+    specs.textContent = "Reading the video…";
+    const nq = ((activeJob.quiz_data || {}).questions || []).length;
+    player.onloadedmetadata = () => {
+      const w = player.videoWidth, h = player.videoHeight, ok = w && h && Math.abs(w / h - 9 / 16) < 0.01;
+      specs.innerHTML = `<div>• Size: <span class="${ok ? "text-emerald-400" : "text-rose-400"} font-mono">${w}×${h}${ok ? " (9:16)" : " (not 9:16)"}</span></div>
+        <div>• Length: <span class="text-brand-amber font-mono">${player.duration.toFixed(1)} s</span></div>
+        <div>• Quiz: <span class="text-brand-amber font-mono">${nq} question${nq === 1 ? "" : "s"}</span></div>
+        <div>• Captions: <span class="text-brand-amber font-mono">burned in, word by word</span></div>`;
+    };
+  }
   player.load();
 
   const dl = document.getElementById("g3_download_btn");
@@ -62,10 +74,8 @@ function openCreateModal() {
   checkApiConfiguration();
   openModal("createModal"); 
   updateTierBanner();
-  onAvatarSelectionChange();
   updateAdvancedSummary();
   document.querySelectorAll('input[name="script_generator"]').forEach(r => r.onchange = updateAdvancedSummary);
-  document.getElementById("avatar_id").addEventListener("change", updateAdvancedSummary);
   setTimeout(() => { const t = document.getElementById("topic_title"); if (t) t.focus(); }, 50);
 }
 function openPricingModal() { 

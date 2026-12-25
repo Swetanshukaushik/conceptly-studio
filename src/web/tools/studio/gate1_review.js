@@ -36,7 +36,7 @@ async function openGate1Modal(jobId) {
   const s = activeJob.script_data || {};
   document.getElementById("g1_hook").innerText = s.hook || "No hook paradox found";
   document.getElementById("g1_takeaway").innerText = s.key_takeaway || "No takeaway defined";
-  document.getElementById("g1_word_count").innerText = `${s.total_word_count || 0}w (Target: 100-180w | 30-90s)`;
+  document.getElementById("g1_word_count").innerText = `${s.total_word_count || 0} words (about ${Math.round((s.total_word_count || 0) / 2.6)} s; target 30–70 s)`;
   document.getElementById("g1_subtitle").innerText = `${activeJob.topic_title} • ${activeJob.exam_type} Class ${activeJob.class_level || 'All'} • ${resolveTierKey(activeJob.generation_tier)} tier • ${(s.quality_gate) ? 'Quality ' + s.quality_gate.score + (s.quality_gate.passed ? '' : ' ⚠ ' + s.quality_gate.checks.filter(c => !c.ok && c.blocking).map(c => c.label).join(', ')) + ' • ' : ''}${(s.cost || (s.premium && s.premium.cost)) ? 'Spend $' + (s.cost || s.premium.cost).spent_usd.toFixed(3) + ' of $' + (s.cost || s.premium.cost).cap_usd.toFixed(2) + ' • ' + ((s.premium && s.premium.images) ? s.premium.images.generated + ' generated stills • ' + (s.premium.clips ? s.premium.clips.made + ' of ' + s.premium.clips.planned + ' video clips • ' : '') : '') : ''}${(s.math_verification && s.math_verification.status === 'verified') ? '✓ ' + s.math_verification.claims + ' narrated numbers verified • ' : ''}${(s.storyboard && s.storyboard.route) ? 'Pack: ' + s.storyboard.route.label + ' (' + s.storyboard.route.method + ', ' + s.storyboard.route.status + ') • ' : ''}[Script Engine: ${activeJob.script_generator || 'AUTO'}]`;
 
   // Presenter Avatar Pill
@@ -145,7 +145,7 @@ async function openGate1Modal(jobId) {
 
   if (dossier && dossierContent) {
     if (providerBadge) {
-      providerBadge.innerText = dossier.provider_used || "OpenAI ChatGPT";
+      providerBadge.innerText = dossier.provider_used || "";
     }
     const keywords = (dossier.marking_scheme_keywords || []).map(k => `
       <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">${k}</span>

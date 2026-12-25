@@ -44,7 +44,7 @@ def create_reel_job(
     if not LLMFactory.is_llm_configured() and not settings.ALLOW_OFFLINE_DEV_FALLBACK:
         raise HTTPException(
             status_code=400,
-            detail="Missing LLM API Key: GEMINI_API_KEY is not configured in .env. A valid API key is required to dynamically generate blueprints, scripts, and quizzes without hardcoding."
+            detail="No script engine is ready: sign in to Claude Code on this Mac (run `claude`, then /login), or add ANTHROPIC_API_KEY, GEMINI_API_KEY or OPENAI_API_KEY to .env."
         )
 
     # Tier Key Validation: strictly NO silent fallbacks

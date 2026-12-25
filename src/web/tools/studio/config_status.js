@@ -22,36 +22,31 @@ async function checkApiConfiguration() {
 
 function updateConfigUI(cfg) {
   if (!cfg) return;
-
+  const L = cfg.local || {}, cc = cfg.claude_code || {};
+  const row = (ok, name, okText, fix, optional) => `<div class="flex items-start justify-between gap-3 p-2.5 rounded-lg bg-brand-dark/60 border border-brand-border">
+      <div><div class="font-semibold text-slate-200">${name}</div>${ok ? "" : `<div class="text-[11px] text-slate-400 mt-0.5">${fix}</div>`}</div>
+      <span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold ${ok ? "bg-emerald-500/15 text-emerald-400" : optional ? "bg-slate-500/15 text-slate-400" : "bg-rose-500/15 text-rose-400"}">${ok ? "✓ " + okText : optional ? "Not set" : "Missing"}</span></div>`;
+  const put = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+  put("setup_required", [
+    row(L.chrome, "Google Chrome", "Found", "The 3D renderer draws every frame in Chrome. Install Google Chrome, or set CHROME_PATH."),
+    row(L.ffmpeg, "FFmpeg", "Found", "Encodes the video. Install it with <code>brew install ffmpeg</code>."),
+    row(L.node, "Node.js", "Found", "Runs the renderer. Install it with <code>brew install node</code>."),
+    row(L.kokoro, "Kokoro voice (Albie's voice)", "Installed", "Voice files go in <code>models/kokoro/</code> (kokoro-v1.0.onnx and voices-v1.0.bin)."),
+  ].join(""));
+  const ccOk = cc.installed && cc.logged_in;
+  put("setup_engines", [
+    row(ccOk, "Claude Code (free on your claude.ai plan)", "Signed in", cc.installed ? "Open Terminal, run <code>claude</code>, type <code>/login</code> and sign in." : "Install Claude Code, then run <code>claude</code> and <code>/login</code>."),
+    row(cfg.anthropic_active, "Claude API (paid)", "Key found", "Add <code>ANTHROPIC_API_KEY=…</code> to <code>.env</code>, or run <code>ant auth login</code>.", true),
+    row(cfg.gemini_active, "Google Gemini (paid, used by Auto fallback)", "Key found", "Add <code>GEMINI_API_KEY=…</code> to <code>.env</code>.", true),
+    row(cfg.openai_active, "OpenAI (paid, used by Auto fallback)", "Key found", "Add <code>OPENAI_API_KEY=…</code> to <code>.env</code>.", true),
+  ].join(""));
+  put("setup_paid", [
+    row(cfg.gemini_active, "Pictures and the Premium voice (Gemini)", "Key found", "Premium pictures and voice use <code>GEMINI_API_KEY</code>.", true),
+    row(cfg.fal_active || cfg.kling_active, "Video clips (fal.ai or Kling)", "Key found", "Premium Video and Ultra clips need <code>FAL_KEY</code> or <code>KLING_API_KEY</code>.", true),
+  ].join(""));
+  const ready = L.chrome && L.ffmpeg && L.kokoro && L.node !== false && (ccOk || cfg.anthropic_active || cfg.gemini_active || cfg.openai_active);
   const pill = document.getElementById("apiKeyStatusPill");
-  const geminiStatus = document.getElementById("cfg_gemini_status");
-  const visualStatus = document.getElementById("cfg_visual_status");
-  const falStatus = document.getElementById("cfg_fal_status");
-
-  if (geminiStatus) {
-    geminiStatus.className = cfg.gemini_active 
-      ? "px-2.5 py-1 text-[11px] font-bold rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
-      : "px-2.5 py-1 text-[11px] font-bold rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30 animate-pulse";
-    geminiStatus.innerText = cfg.gemini_active ? "✓ Active in .env" : "⚠️ Key Missing";
-  }
-  if (visualStatus) {
-    visualStatus.innerText = cfg.visual_configured ? "✓ Key Configured" : "⚠️ Key Missing";
-    visualStatus.className = cfg.visual_configured ? "text-[10px] text-emerald-400 font-bold" : "text-[10px] text-amber-400 font-bold animate-pulse";
-  }
-  if (falStatus) {
-    falStatus.innerText = cfg.fal_active ? "✓ Active in .env" : "Optional (Premium)";
-    falStatus.className = cfg.fal_active ? "text-[10px] text-emerald-400 font-bold" : "text-[10px] text-slate-400 font-medium";
-  }
-
-  if (pill) {
-    if (!cfg.gemini_active && !cfg.llm_configured) {
-      pill.className = "flex items-center space-x-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg border transition shadow-sm bg-amber-500/15 border-amber-500/40 text-amber-300 hover:bg-amber-500/25 animate-pulse";
-      pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>⚠️ Add Gemini Key</span>`;
-    } else {
-      pill.className = "flex items-center space-x-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg border transition shadow-sm bg-emerald-500/10 border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20";
-      pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>✓ Engine Active</span>`;
-    }
-  }
+  if (pill) pill.innerHTML = ready ? `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>Ready</span>` : `<span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span><span>Setup needed</span>`;
 
   if (cfg.tier_catalog) { renderTierUI(); if (typeof renderJobs === 'function' && typeof allJobs !== 'undefined' && allJobs.length) renderJobs(); }
 

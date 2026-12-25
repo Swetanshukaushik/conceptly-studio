@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How a reel is made — Conceptly Studio</title>
+  <link rel="icon" href="data:,">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/tools-static/pages.css">
+</head>
+<body class="min-h-screen">
+  <header class="pg-header">
+    <div class="pg-wrap h-14 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2 font-extrabold tracking-tight"><span class="pg-logo">🎬</span> Conceptly <span class="pg-chip">STUDIO</span></a>
+      <nav class="flex items-center gap-1 text-xs font-semibold">
+        <a href="/" class="pg-nav">Studio</a>
+        <a href="/tools" class="pg-nav">Tools</a>
+        <a href="/how-it-works" class="pg-nav pg-nav-on">How it works</a>
+        <a href="/architecture" class="pg-nav">Architecture</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pg-wrap py-10 space-y-16">
+    <!-- Intro -->
+    <section class="max-w-3xl">
+      <p class="pg-kicker">How it works</p>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">From a topic to a finished teaching reel, in ten steps</h1>
+      <p class="pg-lead mt-4">You choose what to teach. The studio writes the lesson, designs a 3D scene for every sentence, has Professor Albie say it, renders the video on this computer, checks it, and publishes it to the Conceptly app. Each step below says what happens and why it is there.</p>
+      <div class="flex flex-wrap gap-2 mt-5 text-xs">
+        <a href="#steps" class="pg-btn">The ten steps ↓</a>
+        <a href="#capabilities" class="pg-btn pg-btn-ghost">What we can make ↓</a>
+      </div>
+    </section>
+
+    <!-- At a glance -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="pg-stat"><div class="pg-stat-n">30–70 s</div><div class="pg-stat-l">one idea per reel</div></div>
+      <div class="pg-stat"><div class="pg-stat-n">1080×1920</div><div class="pg-stat-l">vertical video, 30 fps</div></div>
+      <div class="pg-stat"><div class="pg-stat-n">Class 1–12</div><div class="pg-stat-l">matched to the NCERT book</div></div>
+      <div class="pg-stat"><div class="pg-stat-n">$0</div><div class="pg-stat-l">per Free reel with Claude Code</div></div>
+    </section>
+
+    <!-- Steps -->
+    <section id="steps" class="space-y-6">
+      <h2 class="pg-h2">The ten steps</h2>
+      <ol class="pg-steps">
+        <li>
+          <div class="pg-step-n">1</div>
+          <div><h3>Pick a topic</h3>
+            <p>Choose from the NCERT syllabus (Classes 1 to 12, 555 ready topic packs), or type any topic. You can make one reel, a whole chapter or a whole book; a batch is made one reel at a time, in book order.</p>
+            <p class="pg-why">Why: a reel that follows the book teaches what the student will be tested on.</p></div>
+        </li>
+        <li>
+          <div class="pg-step-n">2</div>
+          <div><h3>Build the teaching brief</h3>
+            <p>The topic is matched to its section of the NCERT book. The brief records the one fact the reel must teach, the words the book uses, the class level, and the mistakes students usually make.</p>
+            <p class="pg-why">Why: the writer and the scene designer both work from the same brief, so the words and the pictures teach the same thing.</p></div>
+        </li>
+        <li>
+          <div class="pg-step-n">3</div>
+          <div><h3>Write the script</h3>
+            <p>Claude writes a 30 to 70 second narration for the ear: a hook, the idea, an example and a takeaway, with equations said in words. Physics and maths claims are checked by code (units, formulas, numbers), and the length is checked against Albie's speaking rate.</p>
+            <p class="pg-why">Why: a short, spoken script holds attention; a factual error stops the reel before anything is drawn.</p></div>
+        </li>
+        <li>
+          <div class="pg-step-n">4</div>
+          <div><h3>Design a scene for every sentence</h3>
+            <p>The scene designer plans one 3D scene per sentence: what is on screen, where Albie stands, what he points at, the labels and the camera. Diagrams come from 49 teaching pieces built in code (number lines, fraction shapes, circuits, light rays, cells, life cycles and more), so they are always correct. Real things come from a library of 289 real models.</p>
+            <p class="pg-why">Why: pieces built in code cannot draw a wrong diagram; real models make everyday things look like themselves.</p></div>
+        </li>
+        <li>
+          <div class="pg-step-n">5</div>
+          <div><h3>Check every scene before rendering</h3>
+            <p>Each scene is drawn as a still and checked: is the thing the sentence names actually in the picture, is it big enough, are the labels readable and not on top of each other, is anything cut off at the edge? A scene with a real problem is redesigned.</p>
+            <p class="pg-why">Why: catching a missing or hidden object here costs seconds; finding it in the finished video costs a full re-render.</p></div>
+        </li>
+        <li>
+          <div class="pg-step-n">6</div>
+          <div><h3>Write the quiz</h3>
+            <p>Checkpoint questions are written from the narration and checked against it. The reel ends with a "pause and think" moment: the question, a countdown, then the answer.</p>
+            <p class="pg-why">Why: recalling the answer right after watching is what makes it stick.</p></div>
+        </li>
+        <li>
+          <div class="pg-step-n">7</div>
+          <div><h3>Give Albie his voice</h3>
+            <p>The narration is spoken by Kokoro (voice <code>am_puck</code>), a free voice that runs on this computer. Speech recognition then times every word, so captions, labels and Albie's gestures land exactly when the word is said.</p>
+            <p class="pg-why">Why: a local voice costs nothing per reel, and word timings keep picture and sound in step.</p></div>
+        </li>
+        <li>
+          <div class="pg-step-n">8</div>
+          <div><h3>Render the video</h3>
+            <p>Our own 3D engine (three.js in a headless Chrome) draws all the frames: photographed surfaces and sky, real light and shadows, objects resting on what holds them and never passing into one another, one caption per object, Albie walking, pointing and gesturing, and word-by-word subtitles. Music and sound effects are mixed under the voice.</p>
+            <p class="pg-why">Why: rendering locally means no image or video bill, and every frame is reproducible.</p></div>
+        </li>
+        <li>
+          <div class="pg-step-n">9</div>
+          <div><h3>Review the finished reel</h3>
+            <p>A reviewer looks at frames from the finished video and scores how clearly it teaches and how it looks, scene by scene, and the quality gate checks the size, length, sound and quiz. A reel with a factual error is not published.</p>
+            <p class="pg-why">Why: an automatic review on every reel keeps the bar the same for a batch of hundreds.</p></div>
+        </li>
+        <li>
+          <div class="pg-step-n">10</div>
+          <div><h3>Publish</h3>
+            <p>The video, its poster and its quiz are uploaded and the Conceptly app shows the reel in its chapter. A copy is kept for YouTube. A Hindi version can be made from the same reel.</p>
+            <p class="pg-why">Why: one press takes a checked reel to students.</p></div>
+        </li>
+      </ol>
+      <p class="text-xs pg-muted">Reels run straight through by default. Tick "Stop for my review" when creating a reel to approve it yourself at three gates: the script and storyboard, the quiz, and the finished video.</p>
+    </section>
+
+    <!-- Capabilities -->
+    <section id="capabilities" class="space-y-8">
+      <div class="max-w-3xl">
+        <p class="pg-kicker">Capabilities</p>
+        <h2 class="pg-h2 mt-1">What kinds of videos we make</h2>
+        <p class="pg-lead mt-3">Every reel is a short vertical lesson presented by Professor Albie. What changes is the subject, the world the lesson happens in, the level, and the tier.</p>
+      </div>
+
+      <div>
+        <h3 class="pg-h3">By subject</h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-3">
+          <div class="pg-card"><div class="pg-card-t">📐 Mathematics</div><p>Counting, place value, number lines, fractions and decimals, bar models, patterns, shapes and symmetry, angles, area, measuring, graphs and charts, coordinates, algebra tiles, factor trees, probability.</p></div>
+          <div class="pg-card"><div class="pg-card-t">⚛️ Physics</div><p>Forces and motion with a real physics simulator, light and shadows, mirrors and lenses, circuits, magnets, waves, heat conduction, orbits and the night sky.</p></div>
+          <div class="pg-card"><div class="pg-card-t">🧪 Chemistry</div><p>Particles in solids, liquids and gases, beakers and heating, pH, reactions, separating mixtures, atoms and 3D molecules.</p></div>
+          <div class="pg-card"><div class="pg-card-t">🧬 Biology</div><p>Cells, plants and how they grow, animals, life cycles, cross-sections, the human body (anatomy models).</p></div>
+          <div class="pg-card"><div class="pg-card-t">🌍 Environmental science</div><p>Places and habitats, water and weather, food and farming, the sky, everyday materials and their properties.</p></div>
+          <div class="pg-card"><div class="pg-card-t">🏛️ History and civics</div><p>Story reels with an archive look, timelines and documents. Supported, but less developed than the sciences.</p></div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="pg-h3">By visual world</h3>
+        <p class="text-sm pg-muted mt-1">Each reel picks a "look": real places for real things, clean diagram worlds for graphs and fields.</p>
+        <div class="grid sm:grid-cols-3 gap-3 mt-3">
+          <div class="pg-card"><div class="pg-card-t">🏫 Real rooms</div><p>Classroom, science lab, kitchen and workshop sets with real furniture, clocks, shelves and notice boards.</p></div>
+          <div class="pg-card"><div class="pg-card-t">🌳 Real outdoors</div><p>Field, garden, forest, river, lake, beach, farm and mountain, with real grass, water, sky and light.</p></div>
+          <div class="pg-card"><div class="pg-card-t">📊 Diagram worlds</div><p>Navy maths board, dark lab, bright studio and deep space with the real star map, for graphs, fields, atoms and planets.</p></div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="pg-h3">By level</h3>
+        <div class="overflow-x-auto mt-3">
+          <table class="pg-table">
+            <thead><tr><th>Level</th><th>What a reel looks like</th></tr></thead>
+            <tbody>
+              <tr><td>Classes 1–5</td><td>Everyday objects to count, compare and sort; simple shapes; one idea, said slowly, with big labels.</td></tr>
+              <tr><td>Classes 6–8</td><td>Experiments in a lab or kitchen, number lines and fractions, plants, animals and materials, simple circuits and light.</td></tr>
+              <tr><td>Classes 9–10</td><td>Formulas on screen, graphs that draw themselves, forces and motion simulated, chemical reactions, cells.</td></tr>
+              <tr><td>Classes 11–12, JEE, NEET</td><td>Derivations step by step, vectors and fields, molecules in 3D, exam terms from the syllabus.</td></tr>
+              <tr><td>UPSC</td><td>Concept and story reels for general studies topics.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="pg-h3">By tier</h3>
+        <div class="overflow-x-auto mt-3">
+          <table class="pg-table">
+            <thead><tr><th>Tier</th><th>What you get</th><th>Cost per reel</th></tr></thead>
+            <tbody>
+              <tr><td>⚡ Free</td><td>Everything on this page: 3D scenes rendered on this computer, Albie, Kokoro voice, captions, quiz.</td><td>$0 with Claude Code; about $0.10–$0.30 with a paid script engine</td></tr>
+              <tr><td>🎬 Premium</td><td>Free plus generated pictures with camera moves and the Gemini voice. Every subject.</td><td>~$0.15–$0.75</td></tr>
+              <tr><td>🎞️ Premium Video</td><td>Premium plus up to 3 generated video clips on the beats where motion teaches. Clips wait for your price approval.</td><td>~$1.5–$3</td></tr>
+              <tr><td>👑 Ultra</td><td>A generated clip on every long enough beat.</td><td>~$4–$7</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-3">
+        <div class="pg-card"><div class="pg-card-t">✅ In every reel</div><p>1080×1920 at 30 fps, under 50 MB; Albie's narration with word-by-word captions; key terms coloured; a quiz with a "pause and think" moment; a "Not to scale" note on diagrams that are not to scale; an English reel can also get a Hindi version.</p></div>
+        <div class="pg-card"><div class="pg-card-t">🚧 Honest limits today</div><p>The reviewer scores the Class 1 maths reels at 5.2 out of 10 on average: the idea is sometimes not shown clearly enough, and some objects are small or far away. Realistic animals are limited by the free models available. Albie is the only character.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pg-wrap py-8 text-xs pg-muted border-t pg-border">Conceptly Studio · <a href="/architecture" class="underline">Architecture</a> · <a href="/" class="underline">Back to the Studio</a></footer>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Architecture — Conceptly Studio</title>
+  <link rel="icon" href="data:,">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/tools-static/pages.css">
+</head>
+<body class="min-h-screen">
+  <header class="pg-header">
+    <div class="pg-wrap h-14 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2 font-extrabold tracking-tight"><span class="pg-logo">🎬</span> Conceptly <span class="pg-chip">STUDIO</span></a>
+      <nav class="flex items-center gap-1 text-xs font-semibold">
+        <a href="/" class="pg-nav">Studio</a>
+        <a href="/tools" class="pg-nav">Tools</a>
+        <a href="/how-it-works" class="pg-nav">How it works</a>
+        <a href="/architecture" class="pg-nav pg-nav-on">Architecture</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pg-wrap py-10 space-y-14">
+    <section class="max-w-3xl">
+      <p class="pg-kicker">Architecture</p>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">How the studio is built</h1>
+      <p class="pg-lead mt-4">One Python server (FastAPI) holds the jobs and runs the pipeline. A Node.js renderer draws the video in headless Chrome with three.js. Finished reels go to Supabase and the Conceptly app. The live panel below is read from this machine and its database each time the page opens.</p>
+    </section>
+
+    <!-- Live -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="pg-h2">Live on this machine</h2>
+        <button onclick="load()" class="pg-btn pg-btn-ghost text-xs">Refresh</button>
+      </div>
+      <div id="live_stats" class="grid grid-cols-2 lg:grid-cols-4 gap-3"><div class="pg-stat pg-muted text-sm">Loading…</div></div>
+      <div class="grid md:grid-cols-2 gap-3">
+        <div class="pg-card"><div class="pg-card-t">Ready to run</div><div id="live_ready" class="grid grid-cols-2 gap-y-1 text-sm"></div></div>
+        <div class="pg-card"><div class="pg-card-t">Engine libraries</div><div id="live_lib" class="text-sm space-y-1"></div></div>
+      </div>
+      <p id="live_time" class="text-xs pg-muted"></p>
+    </section>
+
+    <!-- System map -->
+    <section class="space-y-4">
+      <h2 class="pg-h2">The system</h2>
+      <div class="grid lg:grid-cols-5 gap-3 items-stretch">
+        <div class="pg-node"><b>Studio web app</b><br>Create reels, follow the queue, review gates, spend bar, setup status. Tools page: syllabus browser, batches, quality checks, previews and re-publishing.<span class="pg-file">src/web/index.html · src/web/tools/</span></div>
+        <div class="pg-node"><b>API</b><br>FastAPI with sign-in. Creates jobs, serves status, approves gates, publishes.<span class="pg-file">src/main.py · src/api/</span></div>
+        <div class="pg-node"><b>Queue</b><br>One task at a time, saved in SQLite. Retries provider errors, pauses on a credit error, parks bugs as failed. One renderer at a time.<span class="pg-file">src/services/queue.py · render_guard.py</span></div>
+        <div class="pg-node"><b>Pipeline</b><br>Stage 1 blueprint, stage 2 quiz, stage 3 video (details below). Work is saved after every step, so a rerun redoes only what is missing.<span class="pg-file">src/pipeline/</span></div>
+        <div class="pg-node"><b>Publishing</b><br>Video, poster and quiz to Supabase storage and the app database; the Conceptly backend (NestJS) and app (Expo) show it.<span class="pg-file">scripts/publish_ready.py · STUDIO_INTEGRATION_CONTRACT.md</span></div>
+      </div>
+    </section>
+
+    <!-- Pipeline -->
+    <section class="space-y-4">
+      <h2 class="pg-h2">The pipeline, stage by stage</h2>
+      <div class="overflow-x-auto">
+        <table class="pg-table">
+          <thead><tr><th>Stage</th><th>What happens</th><th>Code</th></tr></thead>
+          <tbody>
+            <tr><td>1 · Blueprint</td><td>NCERT section and teaching brief, the script (writer v2), fact checks (physics and maths validators), the visual plan (one 3D scene per beat), a lint render of every beat with redesign of hard problems, a still per beat for Gate 1.</td><td><code>stage1_blueprint.py</code><br><code>scene3d_director.py</code></td></tr>
+            <tr><td>Gate 1</td><td>Optional: a person approves or edits the script and storyboard.</td><td><code>gate1/approve</code></td></tr>
+            <tr><td>2 · Quiz</td><td>Checkpoint questions, checked against the narration.</td><td><code>stage2_quiz.py</code></td></tr>
+            <tr><td>Gate 2</td><td>Optional: a person approves the quiz.</td><td><code>gate2/approve</code></td></tr>
+            <tr><td>3 · Video</td><td>Kokoro voice, Whisper word timings, music and effects mix, Albie's lip sync and gestures, the 3D render, the encode, then the frame review and quality gate.</td><td><code>stage3_video.py</code><br><code>studio3d_engine.py</code></td></tr>
+            <tr><td>Gate 3</td><td>Every reel ends here, ready. It goes live from the Studio (Publish) or in a batch with <code>scripts/publish_ready.py</code>, which publishes only reels whose checks passed.</td><td><code>gate3/publish</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Designer and renderer -->
+    <section class="grid lg:grid-cols-2 gap-4">
+      <div class="space-y-3">
+        <h2 class="pg-h2">The scene designer</h2>
+        <div class="pg-node"><b>Plan.</b> A language model writes one scene per beat, from a prompt filled with the renderer manual, the layouts, the subject pack, the prop library and the looks.<span class="pg-file">config/prompts/scene3d_director.md · config/scene_vocabulary.json · config/packs/</span></div>
+        <div class="pg-node"><b>Teaching pieces.</b> A <code>teach</code> object expands in code into a correctly staged, labelled and timed arrangement: number lines, fraction shapes, circuits, light rays, cells, life cycles, vessels, thermometers, conduction and more.<span class="pg-file">src/services/teach_kit.py · teach_numbers · teach_geometry · teach_science · teach_nature · teach_lab</span></div>
+        <div class="pg-node"><b>Repair and frame.</b> Plans are repaired, pieces expanded, cameras turned into a fit on the subjects.<span class="pg-file">src/services/teach.py · src/services/framing.py</span></div>
+        <div class="pg-node"><b>Lint.</b> Every beat is rendered headless and checked: the named thing is in the picture, big enough, labels readable, nothing cropped. Hard problems are redesigned once.<span class="pg-file">Scene3DDirector._lint_beats</span></div>
+      </div>
+      <div class="space-y-3">
+        <h2 class="pg-h2">The renderer</h2>
+        <div class="pg-node"><b>Driver.</b> Node starts headless Chrome, serves the scene, captures every frame and encodes with FFmpeg (capped at 6 Mbit/s so a reel stays under 50 MB).<span class="pg-file">studio3d/render.mjs · config/render.json</span></div>
+        <div class="pg-node"><b>Engine.</b> three.js scenes, objects, photographed surfaces, real sky and light, shadows, bloom, depth of field. Objects settle onto what holds them and are pushed apart when they would pass into each other.<span class="pg-file">studio3d/web/engine.js · config/looks/ · config/props/</span></div>
+        <div class="pg-node"><b>Overlays.</b> Labels, tags, cards and captions: one caption per object, labels kept inside the frame and off each other.<span class="pg-file">studio3d/web/overlay.js</span></div>
+        <div class="pg-node"><b>Albie and physics.</b> The VRM character (walks, points, gestures, lip sync) and a 2D rigid-body simulator.<span class="pg-file">studio3d/web/vrm_narrator.js · studio3d/web/physics.js</span></div>
+      </div>
+    </section>
+
+    <!-- Models and money -->
+    <section class="grid md:grid-cols-3 gap-3">
+      <div class="pg-card"><div class="pg-card-t">Language models</div><p>Claude Code on this Mac (free on the claude.ai plan) is the default. The Claude API, Gemini and OpenAI are optional paid engines; Auto tries them in that order.</p><span class="pg-file block mt-2 text-xs pg-muted"><code>src/services/llm_factory.py</code></span></div>
+      <div class="pg-card"><div class="pg-card-t">Spending</div><p>Every paid call is reserved against the tier's cap before it is made and recorded after; a credit error pauses the queue. Clips wait for a price approval.</p><span class="block mt-2 text-xs pg-muted"><code>src/services/media/ledger.py</code> · <code>config/budget.json</code></span></div>
+      <div class="pg-card"><div class="pg-card-t">Assets</div><p>CC0 or public domain only (BodyParts3D, CC BY 4.0, is the recorded exception). Downloaded and checked by a script; not stored in git.</p><span class="block mt-2 text-xs pg-muted"><code>config/assets/library.json</code> · <code>scripts/fetch_assets.py</code></span></div>
+    </section>
+
+    <!-- Quality -->
+    <section class="space-y-4">
+      <h2 class="pg-h2">How quality is measured</h2>
+      <div class="overflow-x-auto">
+        <table class="pg-table">
+          <thead><tr><th>Check</th><th>What it measures</th></tr></thead>
+          <tbody>
+            <tr><td>Tests</td><td>About 430 automatic tests of the pipeline, designer, pieces and renderer (<code>pytest tests</code>, about 7 minutes).</td></tr>
+            <tr><td>Realism scorecard</td><td>8 fixed scenes scored 0–10 for photographic realism (<code>scripts/realism_scorecard.py</code>).</td></tr>
+            <tr><td>Designer eval</td><td>Full designer runs on fixed topics, scored for teaching and looks (<code>scripts/eval_visual.py</code>, <code>docs/visual_eval.md</code>).</td></tr>
+            <tr><td>Published review</td><td>Frames of live reels scored scene by scene (<code>scripts/review_published.py</code>, <code>docs/class1_scores.md</code>).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Libraries list -->
+    <section class="space-y-3">
+      <h2 class="pg-h2">What the engine knows today</h2>
+      <div class="grid md:grid-cols-3 gap-3">
+        <div class="pg-card"><div class="pg-card-t">Looks</div><div id="live_looks" class="text-sm"></div></div>
+        <div class="pg-card"><div class="pg-card-t">Room kits</div><div id="live_rooms" class="text-sm"></div></div>
+        <div class="pg-card"><div class="pg-card-t">Teaching pieces</div><div id="live_pieces" class="text-sm"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pg-wrap py-8 text-xs pg-muted border-t pg-border">Full written description: <code>docs/ENGINE.md</code> · <a href="/how-it-works" class="underline">How a reel is made</a> · <a href="/" class="underline">Back to the Studio</a></footer>
+
+  <script>
+    const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const nice = (k) => k.replace(/_/g, " ");
+    async function load() {
+      try {
+        const d = await fetch("/api/reels/system/live-architecture").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+        const j = d.jobs, s = (n, l) => `<div class="pg-stat"><div class="pg-stat-n">${n}</div><div class="pg-stat-l">${l}</div></div>`;
+        document.getElementById("live_stats").innerHTML = s(j.total, "reels made") + s(j.published, "published") + s(j.last_7_days, "made in the last 7 days") + s(j.failed, "failed");
+        const R = d.ready, row = (ok, name, optional) => `<div><span class="pg-dot ${ok ? "pg-ok" : optional ? "pg-opt" : "pg-no"}"></span>${name}</div>`;
+        document.getElementById("live_ready").innerHTML = [row(R.chrome, "Chrome"), row(R.ffmpeg, "FFmpeg"), row(R.node, "Node.js"), row(R.kokoro, "Kokoro voice"), row(R.claude_code, "Claude Code"), row(R.claude_api, "Claude API", true), row(R.gemini, "Gemini", true), row(R.openai, "OpenAI", true), row(R.video_clips, "Video clips (paid)", true)].join("");
+        const L = d.library;
+        document.getElementById("live_lib").innerHTML = `<div>${L.models} real models · ${L.surfaces} photographed surfaces · ${L.hdri} sky and light maps · ${L.molecules} molecules</div><div>${d.looks.length} looks · ${d.room_kits.length} room kits · ${d.props} props · ${d.teach_pieces.length} teaching pieces</div><div>Subject packs: ${d.subject_packs.map(nice).join(", ")}</div>`;
+        const chips = (xs) => xs.map((x) => `<span class="inline-block mr-1 mb-1 px-2 py-0.5 rounded-md border pg-border text-xs">${esc(nice(x))}</span>`).join("");
+        document.getElementById("live_looks").innerHTML = chips(d.looks);
+        document.getElementById("live_rooms").innerHTML = chips(d.room_kits);
+        document.getElementById("live_pieces").innerHTML = chips(d.teach_pieces);
+        document.getElementById("live_time").textContent = "Read at " + new Date(d.generated_at).toLocaleString();
+      } catch (e) {
+        document.getElementById("live_stats").innerHTML = `<div class="pg-stat text-sm">Could not read the live status (${esc(e.message)}). Is the Studio server running?</div>`;
+      }
+    }
+    load();
+  </script>
+</body>
+</html>

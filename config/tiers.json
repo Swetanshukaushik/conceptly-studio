@@ -17,28 +17,29 @@
       "renderer": "studio3d",
       "est_cost_usd": 0.2,
       "cost_cap_usd": 0.4,
-      "price_label": "~$0.10\u2013$0.30",
-      "tagline": "Our own 3D engine. No image or video cost; only the writing and scene-design calls are paid.",
-      "summary": "Declarative 3D scenes (three.js), real physics simulation, KaTeX maths, a free local narration voice (Kokoro) and synced captions. Rendering runs on your machine; the script and scene-design text calls cost about $0.10 to $0.30 per reel (measured $0.21 on one Class 12 physics reel).",
+      "price_label": "$0 with Claude Code",
+      "tagline": "Our own 3D engine renders every frame on this computer. With Claude Code as the script engine a reel costs nothing.",
+      "summary": "Professor Albie teaches in a 3D scene (three.js): real-size models and photoscanned objects, rooms and outdoor places, a physics simulator, maths graphs and number lines, chemistry and biology pieces, formulas, synced captions and a quiz moment. Voice: Kokoro (free, local). Cost: $0 with Claude Code; about $0.10 to $0.30 of text calls with a paid API engine.",
       "highlights": [
-        "3D scenes, graphs, derivations, particle labs",
-        "Physics simulator checked against textbook formulas",
-        "Layout lint and vision QA with one auto-retry",
-        "Best for physics, chemistry and maths"
+        "Every subject, Classes 1 to 12",
+        "Professor Albie walks, points and gestures",
+        "Physics and maths checked against textbook formulas",
+        "Frame review and lint with automatic retries"
       ],
-      "required_keys": [
-        "GEMINI_API_KEY"
-      ],
+      "required_keys": [],
       "providers": {
         "llm": [
+          "claude_code",
+          "anthropic",
           "gemini",
-          "anthropic"
+          "openai"
         ],
         "images": [
           "wikimedia"
         ],
         "tts": [
-          "edge_tts"
+          "kokoro",
+          "edge_tts (Hindi)"
         ],
         "video": []
       },

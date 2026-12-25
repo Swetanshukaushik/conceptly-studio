@@ -41,8 +41,8 @@ function clearFilters() {
   selectedSubject = "ALL";
   selectedStatus = "ALL";
   selectedTier = "ALL";
-  selectedDate = "today";
-  document.getElementById("filterDate").value = "today";
+  selectedDate = "all";
+  document.getElementById("filterDate").value = "all";
   document.getElementById("jobSearchInput").value = "";
   document.getElementById("filterSubject").value = "ALL";
   document.getElementById("filterStatus").value = "ALL";
@@ -121,10 +121,10 @@ function renderJobs() {
   // Update count & clear button
   const countBadge = document.getElementById("filterCountBadge");
   const clearBtn = document.getElementById("clearFiltersBtn");
-  const isFiltered = searchQuery || selectedSubject !== "ALL" || selectedStatus !== "ALL" || selectedTier !== "ALL" || selectedDate !== "today";
+  const isFiltered = searchQuery || selectedSubject !== "ALL" || selectedStatus !== "ALL" || selectedTier !== "ALL" || selectedDate !== "all";
   
   if (countBadge) {
-    countBadge.innerText = `${filtered.length} reel${filtered.length === 1 ? "" : "s"} created ${DATE_LABEL[selectedDate]}` + (filtered.length !== allJobs.length ? ` (of ${allJobs.length} in total)` : "");
+    countBadge.innerText = `${filtered.length} reel${filtered.length === 1 ? "" : "s"}${selectedDate === "all" ? "" : " created " + DATE_LABEL[selectedDate]}` + (filtered.length !== allJobs.length ? ` (of ${allJobs.length} in total)` : "");
   }
   if (clearBtn) {
     if (isFiltered) clearBtn.classList.remove("hidden");

@@ -14,7 +14,9 @@ A reel is a job in `conceptly_studio.db` (`reel_jobs`), worked by the queue (`sr
 
 Every tier renders with the in-house 3D engine (`config/tiers.json`, renderer `studio3d`). The older 2.5D clip engines were removed on 2026-12-23. The text-card renderer remains only as the fallback for a script without a storyboard.
 
-Language models: `src/services/llm_factory.py`. Gemini is the default provider; with no prepaid credit it falls back to the signed-in Claude Code (developer mode, no cost). `ENGINE=CLAUDE_CODE` forces it.
+Language models: `src/services/llm_factory.py`. The Studio's default script engine is the signed-in Claude Code (`CLAUDE_CODE`, no cost on the claude.ai plan); the Claude API (`CLAUDE`) and Auto (Claude API, then Gemini, then OpenAI) are the paid options. `ENGINE=CLAUDE_CODE` forces Claude Code for scripts run from the command line.
+
+Web pages (`src/web/`): the Studio (`/`, reels, create form, gates, setup status, tiers), Tools (`/tools`: syllabus batches, quality checks, previews, assets), How it works (`/how-it-works`: the ten steps and the capabilities) and Architecture (`/architecture`, live status from `GET /api/reels/system/live-architecture`). Professor Albie is the only presenter; the old presenter roster was removed on 2026-12-25.
 
 ## 2. The visual plan (designer)
 

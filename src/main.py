@@ -52,10 +52,20 @@ def serve_tools_ui():
     return FileResponse(os.path.join(os.path.dirname(__file__), "web", "tools", "index.html"))
 
 
+@app.get("/architecture", include_in_schema=False)
+def serve_architecture_ui():
+    return FileResponse(os.path.join(os.path.dirname(__file__), "web", "architecture.html"))
+
+
 @app.get("/system-design", include_in_schema=False)
-def serve_system_design_ui():
-    design_file = os.path.join(os.path.dirname(__file__), "web", "system_design.html")
-    return FileResponse(design_file)
+def serve_system_design_ui():   # the old address of the architecture page
+    from fastapi.responses import RedirectResponse
+    return RedirectResponse("/architecture", status_code=301)
+
+
+@app.get("/how-it-works", include_in_schema=False)
+def serve_how_it_works_ui():
+    return FileResponse(os.path.join(os.path.dirname(__file__), "web", "how_it_works.html"))
 
 # Include API Routers
 app.include_router(auth_router, prefix=settings.API_V1_STR)

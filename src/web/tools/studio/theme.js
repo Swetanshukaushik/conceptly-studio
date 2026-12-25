@@ -30,8 +30,3 @@ function setTheme(theme, save = true) {
       : "px-2 py-1 rounded-md text-xs font-medium text-slate-400 hover:text-white flex items-center space-x-1 transition";
   }
 }
-
-function openAboutModal() {
-  document.getElementById("aboutModal").classList.remove("hidden");
-  lucide.createIcons();
-}

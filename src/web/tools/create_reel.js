@@ -20,16 +20,8 @@
     try {
       const c = await fetch('/api/reels/system/config-status', { headers: auth() }).then((r) => r.json());
       const claudeReady = !!c.anthropic_active, cc = c.claude_code || {};
-      const dev = $('cr_devmode'), ccCard = $('cr_engine_cc');
-      const applyDev = () => {
-        const on = dev.checked; ccCard.classList.toggle('hidden', !on);
-        try { localStorage.setItem('studioDevMode', on ? '1' : '0'); } catch (e) {}
-        const pick = document.querySelector(`input[name="script_generator"][value="${on ? 'CLAUDE_CODE' : 'CLAUDE'}"]`);
-        if (pick) { pick.checked = true; pick.dispatchEvent(new Event('change')); }
-      };
-      dev.checked = (localStorage.getItem('studioDevMode') === '1'); dev.onchange = applyDev; applyDev();
       const warn = $('cr_engine_warn');
-      const chosen = () => (document.querySelector('input[name="script_generator"]:checked') || {}).value || 'CLAUDE';
+      const chosen = () => (document.querySelector('input[name="script_generator"]:checked') || {}).value || 'CLAUDE_CODE';
       const show = () => {
         const ccOff = chosen() === 'CLAUDE_CODE' && !(cc.installed && cc.logged_in);
         if (ccOff) {

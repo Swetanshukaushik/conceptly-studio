@@ -84,20 +84,6 @@ function renderTierUI() {
     }).join("");
   }
 
-  // About modal
-  const about = document.getElementById("aboutTierCards");
-  if (about) {
-    about.innerHTML = list.map(t => {
-      const a = TIER_ACCENT[t.accent] || TIER_ACCENT.emerald;
-      return `<div class="p-3 bg-brand-dark rounded-xl border ${a.box} space-y-1">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold ${a.text}">${t.icon} ${t.label}</span>
-          <span class="text-[10px] ${a.text} font-mono">${t.price_label}</span>
-        </div>
-        <p class="text-[10px] text-slate-300">${t.tagline}</p>
-      </div>`;
-    }).join("");
-  }
   updateTierBanner();
 }
 
@@ -134,10 +120,7 @@ function updateAdvancedSummary() {
   const el = document.getElementById("advanced_summary");
   if (!el) return;
   const eng = document.querySelector('input[name="script_generator"]:checked');
-  const av = document.getElementById("avatar_id");
-  const engLabel = {CLAUDE_CODE: "Claude Code (dev)", CLAUDE: "Claude", AUTO: "Auto", GEMINI: "Gemini", OPENAI: "OpenAI"}[eng ? eng.value : "CLAUDE"] || "Claude";
-  const avLabel = av && av.value !== "AUTO" ? av.options[av.selectedIndex].text.replace(/^\S+\s/, "").split(" (")[0] : "Auto";
-  el.textContent = `Script engine: ${engLabel} · Teacher: ${avLabel}`;
+  el.textContent = "Script engine: " + ({CLAUDE_CODE: "Claude Code (free)", CLAUDE: "Claude API (paid)", AUTO: "Auto fallback (paid)"}[eng ? eng.value : "CLAUDE_CODE"] || "Claude Code (free)");
 }
 
 function selectTierAndOpen(tierKey) {

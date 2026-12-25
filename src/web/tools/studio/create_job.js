@@ -18,14 +18,14 @@ async function handleCreateJob(e) {
   if (window.createReel && window.createReel.scope() !== "topic") {   // a whole chapter or book: queued as one ordered batch
     const eng = document.querySelector('input[name="script_generator"]:checked');
     try {
-      const r = await window.createReel.submitBulk({ tier: tierInput.value, script_generator: eng ? eng.value : "CLAUDE", avatar_id: document.getElementById("avatar_id") ? document.getElementById("avatar_id").value : "AUTO" });
+      const r = await window.createReel.submitBulk({ tier: tierInput.value, script_generator: eng ? eng.value : "CLAUDE_CODE", avatar_id: document.getElementById("avatar_id") ? document.getElementById("avatar_id").value : "AUTO" });
       if (r) { showToast("Batch queued", `${r.queued.length} reels queued for ${r.label}${r.skipped.length ? ` (${r.skipped.length} already had one)` : ""}. They are made one at a time, in order.`, "success", 7000); closeModal("createModal"); fetchJobs(); }
     } catch (err) { showToast("Could not queue the batch", err.message || String(err), "error", 8000); }
     return;
   }
   if (!document.getElementById("topic_title").value.trim()) { showToast("Topic needed", "Type a topic, or pick one from the syllabus.", "error", 5000); return; }
   const scriptGenRadio = document.querySelector('input[name="script_generator"]:checked');
-  const scriptGenerator = scriptGenRadio ? scriptGenRadio.value : "AUTO";
+  const scriptGenerator = scriptGenRadio ? scriptGenRadio.value : "CLAUDE_CODE";
 
   const payload = {
     topic_title: document.getElementById("topic_title").value,
@@ -37,6 +37,7 @@ async function handleCreateJob(e) {
     script_generator: scriptGenerator,
     avatar_id: document.getElementById("avatar_id") ? document.getElementById("avatar_id").value : "AUTO",
     pack_id: window.createReel ? window.createReel.packId() : null,
+    direct_synthesis: !(document.getElementById("cr_review") || {}).checked,
     options: window.createReel ? window.createReel.options() : null
   };
 
@@ -55,8 +56,8 @@ async function handleCreateJob(e) {
       fetchJobs();
     } else {
       const err = await res.json();
-      showToast("API Key Required", err.detail || "Cannot generate dynamic reel without required keys.", "error", 8000);
-      openApiKeyModal();
+      showToast("Could not start the reel", err.detail || "The server refused the request.", "error", 8000);
+      if (/key|credential|sign in|not ready/i.test(err.detail || "")) openApiKeyModal();
     }
   } catch (err) {
     showToast("Request Failed", err.message || String(err), "error", 6000);

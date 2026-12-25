@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Conceptly Studio — Autonomous Reel Factory</title>
+  <title>Conceptly Studio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
@@ -141,45 +141,34 @@
             <span class="font-extrabold text-lg tracking-tight">Conceptly</span>
             <span class="text-xs px-2 py-0.5 rounded-full bg-brand-cobalt/20 text-brand-cobalt font-semibold border border-brand-cobalt/30">STUDIO</span>
           </div>
-          <p class="text-xs text-slate-400">Autonomous 9:16 Vertical Reel Factory</p>
+          <p class="text-xs text-slate-400">Short 9:16 teaching reels, made end to end</p>
         </div>
       </div>
 
       <div class="flex items-center space-x-2 sm:space-x-3">
-        <!-- Live System Design Button (Internal Architecture Dashboard) -->
-        <a href="/tools" class="flex items-center space-x-1.5 text-xs font-semibold text-sky-300 bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 px-3 py-1.5 rounded-lg transition shadow-sm" title="Syllabus browser, quality checks, regeneration and the asset library"><span>🧰 Tools</span></a>
-        <a href="/system-design" target="_blank" class="flex items-center space-x-1.5 text-xs font-semibold text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 px-3 py-1.5 rounded-lg transition shadow-sm" title="Internal Live Engine System Design & Diagnostics">
-          <i data-lucide="activity" class="w-3.5 h-3.5 text-emerald-400"></i>
-          <span class="hidden sm:inline">⚡ System Design</span>
-          <span class="sm:hidden">⚡ Design</span>
-        </a>
+        <!-- Navigation: one header across the Studio pages -->
+        <nav class="hidden md:flex items-center space-x-1 text-xs font-semibold whitespace-nowrap">
+          <a href="/tools" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-brand-card transition" title="Syllabus browser, batch generation, quality checks and re-renders">🧰 Tools</a>
+          <a href="/how-it-works" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-brand-card transition" title="How a reel is made, step by step, and what kinds of videos we make">📖 How it works</a>
+          <a href="/architecture" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-brand-card transition" title="Architecture and live system status">🗺️ Architecture</a>
+          <button onclick="openPricingModal()" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-brand-card transition" title="What each tier makes and costs">💲 Tiers</button>
+        </nav>
+        <details class="md:hidden relative">
+          <summary class="list-none cursor-pointer text-xs font-semibold px-3 py-1.5 rounded-lg bg-brand-card border border-brand-border">☰ Menu</summary>
+          <div class="absolute right-0 mt-2 w-48 glass rounded-xl p-2 flex flex-col text-xs z-50">
+            <a href="/tools" class="px-3 py-2 rounded-lg hover:bg-brand-card">🧰 Tools</a>
+            <a href="/how-it-works" class="px-3 py-2 rounded-lg hover:bg-brand-card">📖 How it works</a>
+            <a href="/architecture" class="px-3 py-2 rounded-lg hover:bg-brand-card">🗺️ Architecture</a>
+            <button onclick="openPricingModal()" class="text-left px-3 py-2 rounded-lg hover:bg-brand-card">💲 Tiers</button>
+          </div>
+        </details>
 
-        <!-- Character Avatars / Presenters Button -->
-        <button onclick="openAvatarsModal()" class="flex items-center space-x-1.5 text-xs font-semibold text-purple-400 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/30 px-3 py-1.5 rounded-lg transition shadow-sm" title="Master Teacher Avatars & Personas">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-purple-400"></i>
-          <span class="hidden sm:inline">🎭 Presenters</span>
-          <span class="sm:hidden">🎭 Avatars</span>
-        </button>
-
-        <!-- About Platform Button -->
-        <button onclick="openAboutModal()" class="flex items-center space-x-1.5 text-xs font-semibold text-indigo-400 bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 px-3 py-1.5 rounded-lg transition shadow-sm">
-          <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
-          <span>About Platform</span>
-        </button>
-
-        <!-- Pricing Modal Button -->
-        <button onclick="openPricingModal()" class="flex items-center space-x-1.5 text-xs font-semibold text-brand-amber bg-brand-amber/10 hover:bg-brand-amber/20 border border-brand-amber/30 px-3 py-1.5 rounded-lg transition shadow-sm">
-          <i data-lucide="circle-dollar-sign" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">Tier Pricing</span>
-          <span class="sm:hidden">Pricing</span>
-        </button>
-
-        <!-- API Key Setup Button & Live Status Pill -->
-        <button onclick="openApiKeyModal()" id="apiKeyNavBtn" class="flex items-center space-x-1.5 text-xs font-semibold text-blue-400 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/30 px-3 py-1.5 rounded-lg transition shadow-sm">
-          <i data-lucide="key" class="w-3.5 h-3.5"></i>
+        <!-- Setup status: what this machine can make right now -->
+        <button onclick="openApiKeyModal()" id="apiKeyNavBtn" class="flex items-center space-x-1.5 text-xs font-semibold text-blue-400 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/30 px-3 py-1.5 rounded-lg transition shadow-sm" title="Setup and engine status">
+          <i data-lucide="settings-2" class="w-3.5 h-3.5"></i>
           <span id="apiKeyStatusPill" class="flex items-center space-x-1">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>API Keys</span>
+            <span>Setup</span>
           </span>
         </button>
 
@@ -209,8 +198,8 @@
     <!-- Top Action Bar -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 glass p-6 rounded-2xl">
       <div>
-        <h1 class="text-2xl font-bold tracking-tight">Micro-Learning Video Factory</h1>
-        <p class="text-sm text-slate-400 mt-1">Autonomous 45-second educational video generation for NCERT, JEE, NEET & UPSC.</p>
+        <h1 class="text-2xl font-bold tracking-tight">Teaching Reel Studio</h1>
+        <p class="text-sm text-slate-400 mt-1">30–70 second reels that teach one idea, matched to the NCERT book for Classes 1–12 (also JEE, NEET and UPSC topics), presented by Professor Albie.</p>
       </div>
       <button onclick="openCreateModal()" class="flex items-center justify-center space-x-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-medium px-5 py-2.5 rounded-xl shadow-lg shadow-blue-600/30 transition">
         <i data-lucide="plus-circle" class="w-5 h-5"></i>
@@ -228,9 +217,9 @@
         <div>
           <h2 class="font-semibold text-lg flex items-center space-x-2">
             <i data-lucide="film" class="w-5 h-5 text-brand-amber"></i>
-            <span>Reel Generation Queue & Review Gates</span>
+            <span>Reels</span>
           </h2>
-          <p class="text-xs text-slate-400 mt-0.5">Autonomous production line grouped by subject, topic & review gate status.</p>
+          <p class="text-xs text-slate-400 mt-0.5">Every reel made here: where it is in the pipeline, its score, and what to do next.</p>
         </div>
         <div class="flex items-center space-x-2">
           <!-- View Mode Toggle -->
@@ -283,10 +272,11 @@
           </select>
         </div>
 
-        <!-- Date Filter Dropdown (default: today) -->
+        <!-- Date Filter Dropdown (default: all time) -->
         <div>
           <select id="filterDate" onchange="handleDateFilter(this.value)" class="w-full bg-brand-card border border-brand-border rounded-xl px-3 py-2 text-xs focus:border-brand-cobalt focus:outline-none">
-            <option value="today" selected>📅 Today</option>
+            <option value="all" selected>📅 All time</option>
+            <option value="today">📅 Today</option>
             <option value="week">📅 This week</option>
             <option value="month">📅 This month</option>
             <option value="year">📅 This year</option>
@@ -471,123 +461,56 @@
           <!-- 5. Optional settings, collapsed: the defaults are right for most reels -->
           <details class="group rounded-xl border border-brand-border bg-brand-dark/40">
             <summary class="flex items-center justify-between cursor-pointer select-none px-4 py-3 list-none">
-              <div class="flex items-center space-x-2"><span class="w-5 h-5 rounded-full bg-slate-700/60 text-slate-300 text-[10px] font-bold flex items-center justify-center">5</span><h4 class="text-xs font-semibold text-slate-200 uppercase tracking-wider">Advanced</h4><span id="advanced_summary" class="text-[11px] text-slate-400 normal-case font-normal">Script engine: Claude · Teacher: Auto</span></div>
+              <div class="flex items-center space-x-2"><span class="w-5 h-5 rounded-full bg-slate-700/60 text-slate-300 text-[10px] font-bold flex items-center justify-center">5</span><h4 class="text-xs font-semibold text-slate-200 uppercase tracking-wider">Advanced</h4><span id="advanced_summary" class="text-[11px] text-slate-400 normal-case font-normal">Script engine: Claude Code (free)</span></div>
               <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition group-open:rotate-180"></i>
             </summary>
             <div class="px-4 pb-4 space-y-4">
-        <!-- Script Generator Engine Selector -->
+        <!-- Script engine: who writes the script, the quiz and the scene designs -->
         <div class="p-3 bg-brand-dark/80 rounded-xl border border-brand-border space-y-2">
           <div class="flex items-center justify-between">
-            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider flex items-center space-x-1.5">
-              <span>✍️ Script Generator Engine</span>
-              <span class="text-[10px] text-cyan-400 font-mono font-normal">(persona follows the teacher below)</span>
-            </label>
-            <span class="text-[10px] text-slate-400">30–70 s reel</span>
+            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider">✍️ Script engine</label>
+            <span class="text-[10px] text-slate-400">writes the script, quiz and scene designs</span>
           </div>
-          
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <label class="relative flex flex-col p-2.5 rounded-lg border border-brand-border cursor-pointer bg-brand-card hover:border-cyan-500/60 transition group">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <label class="relative flex flex-col p-2.5 rounded-lg border border-brand-border cursor-pointer bg-brand-card hover:border-emerald-500/60 transition">
               <div class="flex items-center justify-between mb-1">
-                <span class="text-xs font-bold text-white flex items-center space-x-1">
-                  <span>✳️ Claude Sonnet 5.5</span>
-                </span>
-                <input type="radio" name="script_generator" value="CLAUDE" checked class="text-cyan-500 focus:ring-0">
+                <span class="text-xs font-bold text-white">🧪 Claude Code</span>
+                <input type="radio" name="script_generator" value="CLAUDE_CODE" checked class="text-emerald-500 focus:ring-0">
               </div>
-              <p class="text-[10px] text-slate-400">Anthropic's Claude writes the script, quiz and scene designs. Best teaching quality.</p>
-              <span class="mt-1.5 text-[9px] font-mono text-orange-300 bg-orange-500/10 px-1.5 py-0.5 rounded w-fit">Default</span>
+              <p class="text-[10px] text-slate-400">Runs through this Mac's signed-in Claude Code on your claude.ai plan. No API bill; uses the plan's usage limits.</p>
+              <span class="mt-1.5 text-[9px] font-mono text-emerald-300 bg-emerald-500/10 px-1.5 py-0.5 rounded w-fit">Free · default</span>
             </label>
-
-            <label id="cr_engine_cc" class="hidden relative flex flex-col p-2.5 rounded-lg border border-dashed border-fuchsia-500/50 cursor-pointer bg-fuchsia-500/5 hover:border-fuchsia-400 transition group">
+            <label class="relative flex flex-col p-2.5 rounded-lg border border-brand-border cursor-pointer bg-brand-card hover:border-cyan-500/60 transition">
               <div class="flex items-center justify-between mb-1">
-                <span class="text-xs font-bold text-white flex items-center space-x-1">
-                  <span>🧪 Claude Code (developer)</span>
-                </span>
-                <input type="radio" name="script_generator" value="CLAUDE_CODE" class="text-fuchsia-500 focus:ring-0">
+                <span class="text-xs font-bold text-white">✳️ Claude API</span>
+                <input type="radio" name="script_generator" value="CLAUDE"  class="text-cyan-500 focus:ring-0">
               </div>
-              <p class="text-[10px] text-slate-400">Writes through this Mac's Claude Code (Sonnet) on your claude.ai plan. For testing the pipeline; uses your plan's usage limits.</p>
-              <span class="mt-1.5 text-[9px] font-mono text-fuchsia-300 bg-fuchsia-500/10 px-1.5 py-0.5 rounded w-fit">Developer mode</span>
+              <p class="text-[10px] text-slate-400">The same writer through the paid Anthropic API (needs ANTHROPIC_API_KEY). Use when the plan's limit is reached.</p>
+              <span class="mt-1.5 text-[9px] font-mono text-cyan-300 bg-cyan-500/10 px-1.5 py-0.5 rounded w-fit">Paid per reel</span>
             </label>
-
-            <label class="relative flex flex-col p-2.5 rounded-lg border border-brand-border cursor-pointer bg-brand-card hover:border-cyan-500/60 transition group">
+            <label class="relative flex flex-col p-2.5 rounded-lg border border-brand-border cursor-pointer bg-brand-card hover:border-amber-500/60 transition">
               <div class="flex items-center justify-between mb-1">
-                <span class="text-xs font-bold text-white flex items-center space-x-1">
-                  <span>⚡ Auto Router</span>
-                </span>
-                <input type="radio" name="script_generator" value="AUTO" class="text-cyan-500 focus:ring-0">
+                <span class="text-xs font-bold text-white">⚡ Auto fallback</span>
+                <input type="radio" name="script_generator" value="AUTO"  class="text-amber-500 focus:ring-0">
               </div>
-              <p class="text-[10px] text-slate-400">Smart cascade (Claude ➔ Gemini ➔ OpenAI). High availability.</p>
-              <span class="mt-1.5 text-[9px] font-mono text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded w-fit">Fastest & Resilient</span>
+              <p class="text-[10px] text-slate-400">Claude API first, then Gemini, then OpenAI, whichever has a key and credit.</p>
+              <span class="mt-1.5 text-[9px] font-mono text-amber-300 bg-amber-500/10 px-1.5 py-0.5 rounded w-fit">Paid · most available</span>
             </label>
-
-            <label class="relative flex flex-col p-2.5 rounded-lg border border-brand-border cursor-pointer bg-brand-card hover:border-cyan-500/60 transition group">
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-xs font-bold text-white flex items-center space-x-1">
-                  <span>🌟 Google Gemini</span>
-                </span>
-                <input type="radio" name="script_generator" value="GEMINI" class="text-cyan-500 focus:ring-0">
-              </div>
-              <p class="text-[10px] text-slate-400">Gemini 2.5/3.5 Flash. Ultra-fast structured JSON (~$0.0006).</p>
-              <span class="mt-1.5 text-[9px] font-mono text-cyan-300 bg-cyan-500/10 px-1.5 py-0.5 rounded w-fit">Active Credits</span>
-            </label>
-
-            <label class="relative flex flex-col p-2.5 rounded-lg border border-brand-border cursor-pointer bg-brand-card hover:border-cyan-500/60 transition group">
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-xs font-bold text-white flex items-center space-x-1">
-                  <span>🧠 OpenAI GPT-4o</span>
-                </span>
-                <input type="radio" name="script_generator" value="OPENAI" class="text-cyan-500 focus:ring-0">
-              </div>
-              <p class="text-[10px] text-slate-400">GPT-4o / GPT-4o-mini. Deep pedagogical rigor.</p>
-              <span class="mt-1.5 text-[9px] font-mono text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded w-fit">Direct OpenAI API</span>
-            </label>
-          </div>
-          <label class="flex items-center gap-2 text-[11px] text-slate-300 pt-1 cursor-pointer select-none">
-            <input type="checkbox" id="cr_devmode" class="accent-fuchsia-500"> <span>Developer mode: show the Claude Code engine (for testing without an API key)</span>
-          </label>
-          <div class="text-[10px] text-slate-400 flex items-center space-x-1 pt-0.5">
-            <i data-lucide="info" class="w-3 h-3 text-cyan-400 shrink-0"></i>
-            <span>Audio-first narration (no visual cues, equations in words). Voice and persona come from the selected teacher.</span>
           </div>
         </div>
 
-        <!-- Character Avatar / Teacher Persona Selector -->
-        <div class="p-3 bg-brand-dark/80 rounded-xl border border-brand-border space-y-2">
-          <div class="flex items-center justify-between">
-            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider flex items-center space-x-1.5">
-              <span>🎭 Teacher Avatar Persona</span>
-              <span class="text-[10px] text-purple-400 font-mono font-normal">(Consistency Engine)</span>
-            </label>
-            <button type="button" onclick="openAvatarsModal()" class="text-[10px] text-purple-400 hover:text-purple-300 hover:underline flex items-center space-x-1">
-              <span>Browse All Personas &rarr;</span>
-            </button>
-          </div>
-          
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <div>
-              <select id="avatar_id" onchange="onAvatarSelectionChange()" class="w-full bg-brand-card border border-brand-border rounded-lg px-2.5 py-2 text-xs focus:border-purple-500 focus:outline-none text-slate-200">
-                <option value="AUTO" selected>✨ Auto-Select (Synced to Track)</option>
-                <option value="einstein_cyber">⚛️ Albert Einstein (IIT-JEE / Physics)</option>
-                <option value="franklin_dna">🧬 Dr. Rosalind Franklin (NEET / Medical)</option>
-                <option value="kalam_visionary">🚀 Dr. A.P.J. Abdul Kalam (UPSC / Governance)</option>
-                <option value="arya_youth">⚡ Arya (NCERT / School Youth)</option>
-                <option value="quarks_duck">🦆 Dr. Quarks Duck (Kurzgesagt Mascot)</option>
-              </select>
-            </div>
-            
-            <div id="avatar_preview_pill" class="flex items-center space-x-2 px-2.5 py-1.5 rounded-lg bg-purple-500/10 border border-purple-500/20 text-xs">
-              <span id="avatar_preview_icon" class="text-base shrink-0">⚛️</span>
-              <div class="min-w-0">
-                <div id="avatar_preview_name" class="font-bold text-purple-300 truncate">Albert Einstein</div>
-                <div id="avatar_preview_style" class="text-[9px] text-slate-400 truncate">PIXAR_CYBERPUNK • Gray Sheet Turnaround</div>
-              </div>
-            </div>
-          </div>
-          <div class="text-[10px] text-slate-400 flex items-center space-x-1">
-            <i data-lucide="info" class="w-3 h-3 text-purple-400 shrink-0"></i>
-            <span>Pre-generates neutral-gray (#808080) turnaround sheets before video diffusion to prevent identity drift.</span>
-          </div>
-        </div>
+        <!-- Review gates: off by default (the reel runs straight through) -->
+        <label class="p-3 bg-brand-dark/80 rounded-xl border border-brand-border flex items-start gap-2.5 text-xs cursor-pointer">
+          <input type="checkbox" id="cr_review" class="mt-0.5">
+          <span><span class="font-semibold text-white">Stop for my review</span><br><span class="text-slate-400">Pause at three gates for your approval: the script and storyboard, the quiz, then the finished video. Off: the reel runs straight through and its checks decide.</span></span>
+        </label>
 
+        <!-- The presenter: one character for every reel -->
+        <div class="p-3 bg-brand-dark/80 rounded-xl border border-brand-border flex items-center gap-3">
+          <span class="text-2xl">👨‍🔬</span>
+          <div class="text-[11px] text-slate-300"><b class="text-white">Professor Albie</b> presents every reel: an Einstein-inspired 3D teacher who walks, points and gestures as he speaks. English voice: Kokoro <code>am_puck</code>; Hindi voice: <code>hi-IN-MadhurNeural</code>.</div>
+          <input type="hidden" id="avatar_id" value="AUTO">
+        </div>
             </div>
           </details>
         </div>
@@ -633,7 +556,7 @@
         </button>
         <button id="g1_tab_dos_btn" onclick="switchGate1Tab('dossier')" class="px-4 py-2.5 text-xs font-medium text-purple-400 hover:text-purple-300 border-b-2 border-transparent flex items-center space-x-1.5 transition">
           <i data-lucide="brain" class="w-3.5 h-3.5 text-purple-400"></i>
-          <span>Domain & Pedagogy Dossier (Stage 0)</span>
+          <span>Teaching brief</span>
         </button>
       </div>
 
@@ -660,7 +583,7 @@
             </div>
             <div class="text-right">
               <div class="text-[10px] uppercase text-slate-400 font-mono">Pacing Check</div>
-              <div id="g1_word_count" class="text-xs font-bold text-emerald-400">115w (~45s)</div>
+              <div id="g1_word_count" class="text-xs font-bold text-emerald-400"></div>
             </div>
           </div>
         </div>
@@ -680,7 +603,7 @@
 
         <!-- VIEW 2: Screenplay Dialogue Acts -->
         <div id="g1_script_view" class="hidden space-y-4">
-          <div class="text-xs text-slate-400">Vertical Retention 4-Act Screenplay Structure:</div>
+          <div class="text-xs text-slate-400">The script, part by part:</div>
           <div id="g1_acts_container" class="space-y-3">
             <!-- Dynamically populated with act cards -->
           </div>
@@ -690,10 +613,10 @@
         <div id="g1_dossier_view" class="hidden space-y-4">
           <div class="flex items-center justify-between text-xs text-slate-400">
             <span class="flex items-center space-x-1.5">
-              <span>Deep Curriculum Assessment & Cognitive Misconception Mapping</span>
-              <span id="g1_dossier_provider_badge" class="px-2 py-0.5 rounded text-[10px] font-mono bg-purple-500/10 text-purple-300 border border-purple-500/20">OpenAI ChatGPT</span>
+              <span>What the reel must teach, common mistakes, and exam terms</span>
+              <span id="g1_dossier_provider_badge" class="px-2 py-0.5 rounded text-[10px] font-mono bg-purple-500/10 text-purple-300 border border-purple-500/20"></span>
             </span>
-            <span class="text-[11px] text-slate-400">💡 Governs the Screenplay, 3D/Video prompts, and Checkpoint MCQs</span>
+            <span class="text-[11px] text-slate-400">💡 The writer and the scene designer both work from this brief</span>
           </div>
           <div id="g1_dossier_content" class="space-y-4">
             <!-- Dynamically populated with dossier cards -->
@@ -785,11 +708,8 @@
           <p id="g3_takeaway" class="text-xs text-slate-400 mt-1"></p>
 
           <div class="mt-4 space-y-2 text-xs text-slate-300 bg-brand-card p-4 rounded-xl border border-brand-border">
-            <div class="font-semibold text-white">Specifications Verified:</div>
-            <div>• Aspect Ratio: <span class="text-brand-amber font-mono">9:16 (1080x1920)</span></div>
-            <div>• Subtitles: <span class="text-brand-amber font-mono">Burned-in Kinetic (.ass)</span></div>
-            <div>• Audio Loudness: <span class="text-brand-amber font-mono">-14 LUFS Voice / -22 dB BGM</span></div>
-            <div>• Quiz Count: <span class="text-brand-amber font-mono">2 Verified MCQs</span></div>
+            <div class="font-semibold text-white">This reel</div>
+            <div id="g3_specs" class="space-y-1 text-slate-400">Reading the video…</div>
           </div>
         </div>
 
@@ -823,7 +743,7 @@
             <i data-lucide="circle-dollar-sign" class="w-5 h-5"></i>
           </div>
           <div>
-            <h3 class="font-bold text-lg text-white">Tiers: Free, Premium, Ultra</h3>
+            <h3 class="font-bold text-lg text-white">Tiers: Free, Premium, Premium Video, Ultra</h3>
             <p class="text-xs text-slate-400">What each tier uses, what it costs, and what is available today</p>
           </div>
         </div>
@@ -832,17 +752,17 @@
 
       <!-- Scrollable Comparison Area (rendered from config/tiers.json) -->
       <div class="p-6 overflow-y-auto space-y-6 flex-1">
-        <div id="pricingTierCards" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        <div id="pricingTierCards" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4"></div>
         <div class="p-4 rounded-xl bg-brand-card/60 border border-brand-border text-xs text-slate-300 space-y-1.5">
           <div class="font-bold text-white">What every tier includes</div>
-          <div class="text-slate-400">9:16 vertical MP4 (720p now), synced narration, captions, a checkpoint quiz, the 3-gate review, and ingestion into Conceptly Core.</div>
-          <div class="text-slate-400">Costs are estimates per reel. Paid tiers will enforce a hard spend cap before every provider call.</div>
+          <div class="text-slate-400">A 9:16 vertical MP4 (1080×1920, 30 fps, under 50 MB), Professor Albie's narration with word-synced captions, a quiz with a "pause and think" moment, automatic quality checks, and publishing to the Conceptly app.</div>
+          <div class="text-slate-400">Costs are per reel. Every paid call is checked against the tier's spend cap before it is made, and recorded in the Spend bar.</div>
         </div>
       </div>
 
       <!-- Footer -->
       <div class="p-4 px-6 border-t border-brand-border bg-brand-card flex items-center justify-between">
-        <span class="text-xs text-slate-400">Ultra is marked later and cannot be selected yet.</span>
+        <span class="text-xs text-slate-400">More on what each tier makes: <a href="/how-it-works#capabilities" class="text-brand-cobalt hover:underline">How it works → Capabilities</a></span>
         <button onclick="closeModal('pricingModal')" class="px-5 py-2 text-xs font-semibold bg-brand-dark hover:bg-slate-800 border border-brand-border text-slate-200 rounded-xl transition">
           Close
         </button>
@@ -850,598 +770,42 @@
     </div>
   </div>
 
-  <!-- MODAL: API Key & Intelligence Setup -->
+  <!-- MODAL: Setup & status -->
   <div id="apiKeyModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
-    <div class="glass max-w-xl w-full rounded-2xl overflow-hidden shadow-2xl flex flex-col border border-blue-500/30">
-      <div class="p-5 border-b border-brand-border flex items-center justify-between bg-brand-card/70">
-        <div class="flex items-center space-x-2.5">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-600/30">
-            <i data-lucide="key" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <h3 class="font-bold text-lg text-white">API Keys & Pipeline Intelligence</h3>
-            <p class="text-xs text-slate-400">Configure keys in <code class="font-mono text-amber-300">.env</code> to enable Free today and Premium later</p>
-          </div>
+    <div class="glass max-w-xl w-full rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+      <div class="px-5 py-4 border-b border-brand-border flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-lg text-white">Setup &amp; status</h3>
+          <p class="text-xs text-slate-400">What this computer can make right now. Checked live.</p>
         </div>
         <button onclick="closeModal('apiKeyModal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-
-      <div class="p-6 space-y-5 overflow-y-auto max-h-[75vh]">
-        
-        <!-- Primary Key: Google Gemini -->
-        <div class="p-4 rounded-xl bg-brand-card border border-brand-border space-y-3">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center space-x-2">
-              <span class="text-xl">⚡</span>
-              <div>
-                <div class="font-bold text-sm text-white">Google Gemini API Key (Required for all tiers)</div>
-                <div class="text-[11px] text-slate-400">Powers Curriculum Discovery, Blueprint Screenplays & MCQs</div>
-              </div>
-            </div>
-            <span id="cfg_gemini_status" class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-slate-800 text-slate-400">Checking...</span>
-          </div>
-          
-          <div class="text-xs text-slate-300 leading-relaxed bg-brand-dark/80 p-3 rounded-lg border border-brand-border/60">
-            <div class="font-semibold text-emerald-400 mb-0.5">🎁 100% Free with Generous Quotas:</div>
-            Google AI Studio provides up to <strong>15 requests per minute</strong> and <strong>1,500 requests per day for free</strong> on <code class="text-emerald-300 font-mono">gemini-2.5-flash</code>.
-          </div>
-
-          <div class="text-xs text-slate-300 space-y-2 pt-1">
-            <div class="flex items-start space-x-2">
-              <span class="w-5 h-5 rounded-full bg-blue-500/20 text-blue-400 font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">1</span>
-              <span>Get your free key at <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-blue-400 hover:underline font-semibold inline-flex items-center space-x-0.5"><span>Google AI Studio</span> <i data-lucide="external-link" class="w-3 h-3 ml-0.5"></i></a> (~30 seconds setup).</span>
-            </div>
-            <div class="flex items-start space-x-2">
-              <span class="w-5 h-5 rounded-full bg-blue-500/20 text-blue-400 font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">2</span>
-              <span>Open the <code class="text-amber-300 font-mono bg-brand-dark px-1.5 py-0.5 rounded">.env</code> file in your project root folder.</span>
-            </div>
-            <div class="flex items-start space-x-2">
-              <span class="w-5 h-5 rounded-full bg-blue-500/20 text-blue-400 font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">3</span>
-              <span>Paste it under: <code class="text-amber-300 font-mono bg-brand-dark px-1.5 py-0.5 rounded">GEMINI_API_KEY=AIzaSy...</code> and save the file.</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Built-in 100% Local Rigs Note -->
-        <div class="p-3.5 rounded-xl bg-cyan-950/30 border border-cyan-500/30 text-xs space-y-1">
-          <div class="font-bold text-cyan-300 flex items-center space-x-1.5">
-            <span>✨</span> <span>Free tier runs with only a Gemini key</span>
-          </div>
-          <p class="text-[11px] text-cyan-200/80 leading-relaxed">
-            The Free tier renders on this computer with Chrome and FFmpeg. No GPU cloud keys are needed.
-          </p>
-        </div>
-
-        <!-- Visual & Video Generation Keys for Tiers 1 and 4 -->
-        <div class="space-y-3">
-          <div class="text-xs font-bold text-slate-300 uppercase tracking-wider">Optional keys for Premium (planned)</div>
-          
-          <!-- Free Visual Generation Options for Tier 1 -->
-          <div class="p-3.5 rounded-xl bg-brand-card border border-brand-border space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-emerald-400 text-xs flex items-center space-x-1.5">
-                <span>⚡ Image provider keys</span>
-                <span class="text-[9px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded font-mono">For AI Photos</span>
-              </span>
-              <span id="cfg_visual_status" class="text-[10px] text-slate-400 font-bold">Checking...</span>
-            </div>
-            <div class="text-[11px] text-slate-300 leading-relaxed">
-              To enable generated images, configure any one of these keys in <code class="text-amber-300 font-mono bg-brand-dark px-1 py-0.5 rounded">.env</code>:
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs pt-1">
-              <div class="p-2.5 rounded-lg bg-brand-dark/70 border border-brand-border/60">
-                <div class="font-bold text-blue-400 text-[11px] mb-0.5">1. Fal.ai (Fast)</div>
-                <div class="text-[10px] text-slate-400">In .env: <code class="text-slate-300 font-mono">FAL_KEY=...</code></div>
-                <a href="https://fal.ai/dashboard/keys" target="_blank" class="text-[10px] text-blue-400 hover:underline font-semibold mt-1 inline-block">Get Fal Key &rarr;</a>
-              </div>
-              <div class="p-2.5 rounded-lg bg-brand-dark/70 border border-brand-border/60">
-                <div class="font-bold text-emerald-400 text-[11px] mb-0.5">2. Pollen Key</div>
-                <div class="text-[10px] text-slate-400">In .env: <code class="text-slate-300 font-mono">POLLEN_KEY=...</code></div>
-                <a href="https://enter.pollinations.ai" target="_blank" class="text-[10px] text-emerald-400 hover:underline font-semibold mt-1 inline-block">Get Pollen Key &rarr;</a>
-              </div>
-              <div class="p-2.5 rounded-lg bg-brand-dark/70 border border-brand-border/60">
-                <div class="font-bold text-amber-400 text-[11px] mb-0.5">3. Hugging Face</div>
-                <div class="text-[10px] text-slate-400">In .env: <code class="text-slate-300 font-mono">HF_TOKEN=...</code></div>
-                <a href="https://huggingface.co/settings/tokens" target="_blank" class="text-[10px] text-amber-400 hover:underline font-semibold mt-1 inline-block">Get HF Token &rarr;</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Video Generation Keys for Tier 4 -->
-          <div class="p-3.5 rounded-xl bg-brand-card border border-brand-border space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-blue-400 text-xs flex items-center space-x-1.5">
-                <span>🎬 Video provider keys</span>
-                <span class="text-[9px] bg-blue-500/20 text-blue-300 px-1.5 py-0.5 rounded font-mono">Kling / Runway</span>
-              </span>
-              <span id="cfg_fal_status" class="text-[10px] text-slate-400 font-bold">Checking...</span>
-            </div>
-            <div class="text-[11px] text-slate-300 leading-relaxed">
-              Generates moving continuous video shots. Add <code class="text-blue-300 font-mono">FAL_KEY=...</code> or <code class="text-blue-300 font-mono">KLING_API_KEY=...</code> in <code class="text-amber-300 font-mono bg-brand-dark px-1 py-0.5 rounded">.env</code>.
-            </div>
-          </div>
-        </div>
-
+      <div class="p-5 space-y-5 overflow-y-auto text-xs">
+        <section>
+          <h4 class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Needed for every reel (Free tier)</h4>
+          <div id="setup_required" class="space-y-1.5"></div>
+        </section>
+        <section>
+          <h4 class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Script engines (one is enough)</h4>
+          <div id="setup_engines" class="space-y-1.5"></div>
+        </section>
+        <section>
+          <h4 class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Optional: paid tiers (Premium, Premium Video, Ultra)</h4>
+          <div id="setup_paid" class="space-y-1.5"></div>
+          <p class="text-[11px] text-slate-500 mt-2">Keys go in the Studio's <code>.env</code> file; restart the Studio after editing it. Paid calls are capped per reel and recorded in the Spend bar.</p>
+        </section>
       </div>
-
-      <div class="p-4 px-6 border-t border-brand-border bg-brand-card/90 flex items-center justify-between">
-        <span class="text-[11px] text-slate-400">Live checks on save in <code class="font-mono text-slate-300">.env</code></span>
-        <button onclick="checkApiConfiguration(); closeModal('apiKeyModal')" class="px-5 py-2 text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white rounded-xl transition shadow">
-          Refresh Key Status
-        </button>
+      <div class="px-5 py-3 border-t border-brand-border flex justify-end gap-2">
+        <button onclick="checkApiConfiguration()" class="px-3 py-1.5 text-xs rounded-lg bg-brand-card border border-brand-border hover:border-brand-cobalt">Check again</button>
+        <button onclick="closeModal('apiKeyModal')" class="px-3 py-1.5 text-xs rounded-lg bg-brand-cobalt text-white">Close</button>
       </div>
     </div>
   </div>
-
-  <!-- MODAL 6: About Platform (Comprehensive Architecture & Vision) -->
-  <div id="aboutModal" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden z-50 flex items-center justify-center p-3 sm:p-6">
-    <div class="glass max-w-4xl w-full max-h-[92vh] rounded-3xl overflow-hidden shadow-2xl flex flex-col border border-indigo-500/30">
-      
-      <!-- Header -->
-      <div class="p-5 px-6 border-b border-brand-border flex items-center justify-between bg-brand-card/90">
-        <div class="flex items-center space-x-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-blue-600 to-amber-500 flex items-center justify-center text-xl shadow-lg shadow-indigo-600/30">
-            📖
-          </div>
-          <div>
-            <div class="flex items-center space-x-2">
-              <h3 class="font-bold text-lg text-white">About Conceptly Studio</h3>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-400 font-bold border border-indigo-500/30">v2.5 ARCHITECTURE</span>
-            </div>
-            <p class="text-xs text-slate-400">Autonomous 9:16 Micro-Learning Vertical Reel Factory for NCERT, IIT-JEE, NEET & UPSC</p>
-          </div>
-        </div>
-        <button onclick="closeModal('aboutModal')" class="text-slate-400 hover:text-white transition"><i data-lucide="x" class="w-5 h-5"></i></button>
-      </div>
-
-      <!-- Scrollable Content Body -->
-      <div class="p-6 overflow-y-auto space-y-6 flex-1 text-slate-300 text-xs sm:text-sm">
-        
-        <!-- Hero Metrics Bar -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div class="bg-brand-card/80 p-3.5 rounded-xl border border-brand-border text-center">
-            <div class="text-xl sm:text-2xl font-black text-amber-400">45 Sec</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">Optimal Retention Duration</div>
-          </div>
-          <div class="bg-brand-card/80 p-3.5 rounded-xl border border-brand-border text-center">
-            <div class="text-xl sm:text-2xl font-black text-blue-400">3.5 Sec</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">Visual Cut Rhythm Rule</div>
-          </div>
-          <div class="bg-brand-card/80 p-3.5 rounded-xl border border-brand-border text-center">
-            <div class="text-xl sm:text-2xl font-black text-emerald-400">$0.00</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">Local Free Tier Sim</div>
-          </div>
-          <div class="bg-brand-card/80 p-3.5 rounded-xl border border-brand-border text-center">
-            <div class="text-xl sm:text-2xl font-black text-indigo-400">3 Gates</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">Human-in-the-Loop Quality</div>
-          </div>
-        </div>
-
-        <!-- Section 1: The Problem & The Mission -->
-        <div class="bg-brand-card/60 p-5 rounded-2xl border border-brand-border space-y-3">
-          <h4 class="text-sm font-bold text-white flex items-center space-x-2">
-            <i data-lucide="target" class="w-4 h-4 text-brand-amber"></i>
-            <span>1. Pedagogical Mission: Why Micro-Learning Cinema?</span>
-          </h4>
-          <p class="leading-relaxed text-slate-300">
-            Traditional textbooks and 60-minute video lectures cause cognitive overload, passive skimming, and poor retention. 
-            <strong>Conceptly Studio</strong> converts complex academic syllabus topics into <strong>high-impact 45-second micro-learning cinema</strong>. 
-            Every reel pairs kinetic visual mechanisms (animated physics vectors, historical living portraits, cellular simulations) with tight 4-act screenplays and word-level synchronized audio to build permanent conceptual memory.
-          </p>
-        </div>
-
-        <!-- Section 2: Autonomous 6-Agent AI Pipeline Flowchart -->
-        <div class="bg-brand-card/60 p-5 rounded-2xl border border-brand-border space-y-4">
-          <div class="flex items-center justify-between">
-            <h4 class="text-sm font-bold text-white flex items-center space-x-2">
-              <i data-lucide="git-merge" class="w-4 h-4 text-brand-cobalt"></i>
-              <span>2. The 6-Agent Autonomous Production Pipeline</span>
-            </h4>
-            <span class="text-[11px] font-mono text-slate-400">Automated End-to-End</span>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <!-- Agent 1 -->
-            <div class="bg-brand-dark/80 p-3.5 rounded-xl border border-brand-border space-y-1.5">
-              <div class="flex items-center space-x-2 text-xs font-bold text-blue-400">
-                <span>01</span>
-                <span>Curriculum Agent</span>
-              </div>
-              <p class="text-[11px] text-slate-400 leading-relaxed">
-                Ingests NCERT, CBSE, IIT-JEE, NEET & UPSC curricula. Identifies the core paradox, exam level, and key conceptual takeaway.
-              </p>
-            </div>
-
-            <!-- Agent 2 -->
-            <div class="bg-brand-dark/80 p-3.5 rounded-xl border border-brand-border space-y-1.5">
-              <div class="flex items-center space-x-2 text-xs font-bold text-amber-400">
-                <span>02</span>
-                <span>Script & FactCheck Agent</span>
-              </div>
-              <p class="text-[11px] text-slate-400 leading-relaxed">
-                Writes a 4-Act screenplay (Hook, Analogy, Mechanism, Takeaway) strictly calibrated to 110-130 spoken words to guarantee 45s pacing.
-              </p>
-            </div>
-
-            <!-- Agent 3 -->
-            <div class="bg-brand-dark/80 p-3.5 rounded-xl border border-brand-border space-y-1.5">
-              <div class="flex items-center space-x-2 text-xs font-bold text-purple-400">
-                <span>03</span>
-                <span>Scene Director Agent</span>
-              </div>
-              <p class="text-[11px] text-slate-400 leading-relaxed">
-                Splits dialogue into 6 to 12 visual beats (3-4s per cut), assigning domain camera motions (push-in, pan, pull-back) and sound FX.
-              </p>
-            </div>
-
-            <!-- Agent 4 -->
-            <div class="bg-brand-dark/80 p-3.5 rounded-xl border border-brand-border space-y-1.5">
-              <div class="flex items-center space-x-2 text-xs font-bold text-emerald-400">
-                <span>04</span>
-                <span>Neural Voice & Chronometry</span>
-              </div>
-              <p class="text-[11px] text-slate-400 leading-relaxed">
-                Synthesizes human speech via EdgeTTS or ElevenLabs, calculating millisecond word timestamps to burn in kinetic highlighted subtitles.
-              </p>
-            </div>
-
-            <!-- Agent 5 -->
-            <div class="bg-brand-dark/80 p-3.5 rounded-xl border border-brand-border space-y-1.5">
-              <div class="flex items-center space-x-2 text-xs font-bold text-cyan-400">
-                <span>05</span>
-                <span>Multi-Tier Video Clip Engine</span>
-              </div>
-              <p class="text-[11px] text-slate-400 leading-relaxed">
-                Generates 30fps Full HD MP4 clips using local physics vector simulation, living character parallax, Kling AI, or Runway Gen-3 diffusion.
-              </p>
-            </div>
-
-            <!-- Agent 6 -->
-            <div class="bg-brand-dark/80 p-3.5 rounded-xl border border-brand-border space-y-1.5">
-              <div class="flex items-center space-x-2 text-xs font-bold text-rose-400">
-                <span>06</span>
-                <span>Motion Compositor & Publisher</span>
-              </div>
-              <p class="text-[11px] text-slate-400 leading-relaxed">
-                Stitches scene clips, applies audio ducking with lo-fi beats, injects 2 checkpoint MCQs, and publishes directly to Conceptly Core.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Section 3: The 3 Human-in-the-Loop Review Gates -->
-        <div class="bg-brand-card/60 p-5 rounded-2xl border border-brand-border space-y-3">
-          <h4 class="text-sm font-bold text-white flex items-center space-x-2">
-            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
-            <span>3. Human-in-the-Loop Quality Gating (3-Gate Protocol)</span>
-          </h4>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <div class="p-3 bg-amber-500/10 border border-amber-500/30 rounded-xl space-y-1">
-              <span class="text-xs font-bold text-amber-400 flex items-center space-x-1">
-                <span>Gate 1</span> <span>• Script & Storyboard</span>
-              </span>
-              <p class="text-[11px] text-slate-300">Creator validates spoken dialogue, hook paradox, and visual storyboard frames before any video rendering begins.</p>
-            </div>
-            <div class="p-3 bg-blue-500/10 border border-blue-500/30 rounded-xl space-y-1">
-              <span class="text-xs font-bold text-blue-400 flex items-center space-x-1">
-                <span>Gate 2</span> <span>• Checkpoint MCQs</span>
-              </span>
-              <p class="text-[11px] text-slate-300">Creator reviews 2 NCERT/UPSC retrieval quiz questions, distractor explanations, and cognitive difficulty.</p>
-            </div>
-            <div class="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-xl space-y-1">
-              <span class="text-xs font-bold text-emerald-400 flex items-center space-x-1">
-                <span>Gate 3</span> <span>• Video Simulation & Publish</span>
-              </span>
-              <p class="text-[11px] text-slate-300">Creator watches the final synthesized 1080x1920 Full HD reel in the safe-zone simulator before publishing live.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Section 4: Generation tiers (rendered from config/tiers.json) -->
-        <div class="bg-brand-card/60 p-5 rounded-2xl border border-brand-border space-y-3">
-          <h4 class="text-sm font-bold text-white flex items-center space-x-2">
-            <i data-lucide="layers" class="w-4 h-4 text-brand-amber"></i>
-            <span>4. Generation Tiers</span>
-          </h4>
-          <div id="aboutTierCards" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
-        </div>
-
-        <!-- Section 5: Cognitive Science Principles -->
-        <div class="bg-brand-card/60 p-5 rounded-2xl border border-brand-border space-y-3">
-          <h4 class="text-sm font-bold text-white flex items-center space-x-2">
-            <i data-lucide="brain" class="w-4 h-4 text-purple-400"></i>
-            <span>5. Cognitive Science & Learning Principles</span>
-          </h4>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-[11px]">
-            <div class="p-3 bg-brand-dark rounded-xl border border-brand-border">
-              <div class="font-bold text-white mb-1">Dual-Coding Theory</div>
-              <p class="text-slate-400">Simultaneous verbal explanation and visual vector diagrams stimulate two separate cognitive processing channels, doubling retention.</p>
-            </div>
-            <div class="p-3 bg-brand-dark rounded-xl border border-brand-border">
-              <div class="font-bold text-white mb-1">Temporal Contiguity</div>
-              <p class="text-slate-400">Kinetic highlighted subtitles light up in millisecond sync with spoken phonemes, eliminating split-attention effect.</p>
-            </div>
-            <div class="p-3 bg-brand-dark rounded-xl border border-brand-border">
-              <div class="font-bold text-white mb-1">Spaced Retrieval Practice</div>
-              <p class="text-slate-400">Immediate Gate 2 checkpoint MCQs force active memory recall right after watching, converting short-term attention into permanent recall.</p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Footer -->
-      <div class="p-4 px-6 border-t border-brand-border bg-brand-card flex items-center justify-between">
-        <span class="text-xs text-slate-400">Built for next-generation visual learning by Conceptly Studio.</span>
-        <button onclick="closeModal('aboutModal')" class="px-5 py-2 text-xs font-semibold bg-brand-dark hover:bg-slate-800 border border-brand-border text-slate-200 rounded-xl transition">
-          Close Overview
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 7: Character Avatars & Presenters Roster -->
-  <div id="avatarsModal" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden z-50 flex items-center justify-center p-3 sm:p-6">
-    <div class="glass max-w-6xl w-full max-h-[92vh] rounded-3xl overflow-hidden shadow-2xl flex flex-col border border-purple-500/30">
-      
-      <!-- Header -->
-      <div class="p-5 px-6 border-b border-brand-border flex items-center justify-between bg-brand-card/90">
-        <div class="flex items-center space-x-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-600 via-indigo-600 to-pink-500 flex items-center justify-center text-xl shadow-lg shadow-purple-600/30">
-            🎭
-          </div>
-          <div>
-            <div class="flex items-center space-x-2">
-              <h3 class="font-bold text-lg text-white">Master Teacher Avatars & Presenters</h3>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 font-bold border border-purple-500/30">I2V CONSISTENCY ENGINE</span>
-            </div>
-            <p class="text-xs text-slate-400">Consistent AI teacher personas across reels using neutral-gray reference sheets and reference-to-video diffusion</p>
-          </div>
-        </div>
-        <div class="flex items-center space-x-2">
-          <button onclick="toggleCustomAvatarForm()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-600/20 hover:bg-purple-600/30 text-purple-300 border border-purple-500/30 transition flex items-center space-x-1.5 shadow-sm">
-            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
-            <span>+ Custom Persona</span>
-          </button>
-          <button onclick="closeModal('avatarsModal')" class="text-slate-400 hover:text-white transition p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
-        </div>
-      </div>
-
-      <!-- Scrollable Content Body -->
-      <div class="p-5 md:p-6 overflow-y-auto space-y-6 flex-1 text-slate-300 text-xs sm:text-sm">
-        
-        <!-- Workflow Insight Banner (Learned from Practical I2V AI Video Creation) -->
-        <div class="bg-gradient-to-r from-purple-950/40 via-indigo-950/30 to-brand-card/70 p-4 rounded-2xl border border-purple-500/30 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-purple-300 flex items-center space-x-2">
-              <span>💡</span>
-              <span>The 4-Step Reference-to-Video Consistency Workflow</span>
-            </div>
-            <span class="text-[10px] text-slate-400 font-mono">Zero Facial Drift Rule</span>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-4 gap-2.5 pt-1 text-[11px]">
-            <div class="bg-black/30 p-2.5 rounded-xl border border-white/5 space-y-1">
-              <div class="font-bold text-white flex items-center space-x-1.5">
-                <span class="w-4 h-4 rounded-full bg-purple-600 text-white flex items-center justify-center text-[10px]">1</span>
-                <span>Ideate & Script</span>
-              </div>
-              <p class="text-slate-400 text-[10px] leading-relaxed">Break 45s lesson into 8-12 beats. Define tone, visual modality, and speaker identity.</p>
-            </div>
-            <div class="bg-black/30 p-2.5 rounded-xl border border-white/5 space-y-1">
-              <div class="font-bold text-amber-300 flex items-center space-x-1.5">
-                <span class="w-4 h-4 rounded-full bg-amber-500 text-black font-bold flex items-center justify-center text-[10px]">2</span>
-                <span>Neutral Gray Sheet</span>
-              </div>
-              <p class="text-slate-400 text-[10px] leading-relaxed">Generate character sheet on seamless 50% gray (<code class="text-amber-200">#808080</code>) first (saving video credits).</p>
-            </div>
-            <div class="bg-black/30 p-2.5 rounded-xl border border-white/5 space-y-1">
-              <div class="font-bold text-cyan-300 flex items-center space-x-1.5">
-                <span class="w-4 h-4 rounded-full bg-cyan-600 text-white flex items-center justify-center text-[10px]">3</span>
-                <span>Reference-to-Video</span>
-              </div>
-              <p class="text-slate-400 text-[10px] leading-relaxed">Feed turnaround sheet + scene prompt to Kling/Runway to lock clothing, hair, and face.</p>
-            </div>
-            <div class="bg-black/30 p-2.5 rounded-xl border border-white/5 space-y-1">
-              <div class="font-bold text-emerald-300 flex items-center space-x-1.5">
-                <span class="w-4 h-4 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px]">4</span>
-                <span>Audio Sync & Polish</span>
-              </div>
-              <p class="text-slate-400 text-[10px] leading-relaxed">Combine cuts with neural EdgeTTS voice, animated subtitles, and sound effects.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Collapsible Custom Persona Form -->
-        <div id="customAvatarCard" class="hidden bg-brand-card/90 rounded-2xl border border-purple-500/40 p-5 space-y-4 shadow-xl">
-          <div class="flex items-center justify-between border-b border-brand-border pb-3">
-            <div class="flex items-center space-x-2">
-              <span class="text-lg">✨</span>
-              <h4 class="font-bold text-sm text-white">Create New Custom Presenter Persona</h4>
-            </div>
-            <button type="button" onclick="toggleCustomAvatarForm(false)" class="text-xs text-slate-400 hover:text-white">&times; Close Form</button>
-          </div>
-
-          <form id="customAvatarForm" onsubmit="handleCreateCustomAvatar(event)" class="space-y-4">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div>
-                <label class="block text-xs font-medium text-slate-300 mb-1">Character Name</label>
-                <input type="text" id="custom_avatar_name" placeholder="e.g. Sir Isaac Newton" required class="w-full bg-brand-dark border border-brand-border rounded-lg px-3 py-2 text-xs text-white focus:border-purple-500 focus:outline-none">
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-slate-300 mb-1">Title / Persona Role</label>
-                <input type="text" id="custom_avatar_title" placeholder="e.g. Classical Mechanics Pioneer" required class="w-full bg-brand-dark border border-brand-border rounded-lg px-3 py-2 text-xs text-white focus:border-purple-500 focus:outline-none">
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-slate-300 mb-1">Target Exam Track</label>
-                <select id="custom_avatar_track" class="w-full bg-brand-dark border border-brand-border rounded-lg px-3 py-2 text-xs text-white focus:border-purple-500 focus:outline-none">
-                  <option value="ALL">All Curricula</option>
-                  <option value="IIT_JEE">IIT-JEE (Advanced)</option>
-                  <option value="NEET">NEET (Medical)</option>
-                  <option value="UPSC">UPSC Civil Services</option>
-                  <option value="SCHOOL">NCERT (School)</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div>
-                <label class="block text-xs font-medium text-slate-300 mb-1">Primary Subject</label>
-                <input type="text" id="custom_avatar_subject" value="Physics" required class="w-full bg-brand-dark border border-brand-border rounded-lg px-3 py-2 text-xs text-white focus:border-purple-500 focus:outline-none">
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-slate-300 mb-1">Visual Style Badge</label>
-                <select id="custom_avatar_style" class="w-full bg-brand-dark border border-brand-border rounded-lg px-3 py-2 text-xs text-white focus:border-purple-500 focus:outline-none">
-                  <option value="PIXAR_CYBERPUNK">Pixar-meets-Cyberpunk 3D</option>
-                  <option value="TECH_NOIR_OCTANE">Tech-Noir Octane Render</option>
-                  <option value="CINEMATIC_DIGNIFIED">Cinematic Dignified 3D</option>
-                  <option value="STUDIO_MASCOT">Studio Mascot / Kurzgesagt</option>
-                  <option value="ANIME_MODERN">Anime Modern Tech-Savvy</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-slate-300 mb-1">Neural Voice Pairing</label>
-                <select id="custom_avatar_voice" class="w-full bg-brand-dark border border-brand-border rounded-lg px-3 py-2 text-xs text-white focus:border-purple-500 focus:outline-none">
-                  <option value="en-US-ChristopherNeural">en-US-Christopher (Authoritative, Wise)</option>
-                  <option value="en-US-JennyNeural">en-US-Jenny (Clear, Analytical)</option>
-                  <option value="en-IN-PrabhatNeural">en-IN-Prabhat (Warm, Dignified Indian)</option>
-                  <option value="en-IN-NeerjaNeural">en-IN-Neerja (Energetic, Youthful)</option>
-                  <option value="en-US-GuyNeural">en-US-Guy (Mascot, Playful)</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-medium text-slate-300 mb-1">
-                  Full Cinematic Generation Prompt
-                  <span class="text-[10px] text-slate-400 font-normal">(Used for scene cuts & thumbnails)</span>
-                </label>
-                <textarea id="custom_avatar_prompt" rows="3" required placeholder="A stylized modern 3D avatar inspired by Sir Isaac Newton holding a prism separating glowing spectral sunlight..." class="w-full bg-brand-dark border border-brand-border rounded-lg p-2.5 text-xs text-white focus:border-purple-500 focus:outline-none"></textarea>
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-slate-300 mb-1">
-                  Neutral Gray Reference Turnaround Prompt
-                  <span class="text-[10px] text-amber-300 font-normal">(#808080 Gray Sheet for I2V)</span>
-                </label>
-                <textarea id="custom_avatar_neutral" rows="3" placeholder="Same character on a seamless 50% neutral gray background (#808080), isolated turnaround reference sheet, studio lighting..." class="w-full bg-brand-dark border border-brand-border rounded-lg p-2.5 text-xs text-white focus:border-purple-500 focus:outline-none"></textarea>
-              </div>
-            </div>
-
-            <div class="flex justify-end space-x-2 pt-1">
-              <button type="button" onclick="toggleCustomAvatarForm(false)" class="px-3.5 py-1.5 text-xs text-slate-400 hover:text-white">Cancel</button>
-              <button type="submit" class="px-4 py-1.5 text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white rounded-lg transition shadow-md shadow-purple-600/30">
-                Save & Add to Roster
-              </button>
-            </div>
-          </form>
-        </div>
-
-        <!-- Filter Bar -->
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-brand-border pb-3">
-          <div class="flex flex-wrap items-center gap-1.5 text-xs">
-            <span class="text-slate-400 text-[11px] mr-1 font-mono uppercase">Filter:</span>
-            <button onclick="filterAvatars('ALL')" id="avatar_filter_ALL" class="avatar-filter-btn px-2.5 py-1 rounded-lg font-medium transition bg-purple-600 text-white">All Personas (<span id="count_all_avatars">5</span>)</button>
-            <button onclick="filterAvatars('IIT_JEE')" id="avatar_filter_IIT_JEE" class="avatar-filter-btn px-2.5 py-1 rounded-lg font-medium text-slate-400 hover:text-white hover:bg-brand-card transition">⚛️ IIT-JEE (Einstein)</button>
-            <button onclick="filterAvatars('NEET')" id="avatar_filter_NEET" class="avatar-filter-btn px-2.5 py-1 rounded-lg font-medium text-slate-400 hover:text-white hover:bg-brand-card transition">🧬 NEET (Franklin)</button>
-            <button onclick="filterAvatars('UPSC')" id="avatar_filter_UPSC" class="avatar-filter-btn px-2.5 py-1 rounded-lg font-medium text-slate-400 hover:text-white hover:bg-brand-card transition">🚀 UPSC (Kalam)</button>
-            <button onclick="filterAvatars('SCHOOL')" id="avatar_filter_SCHOOL" class="avatar-filter-btn px-2.5 py-1 rounded-lg font-medium text-slate-400 hover:text-white hover:bg-brand-card transition">⚡ NCERT (Arya)</button>
-            <button onclick="filterAvatars('MASCOT')" id="avatar_filter_MASCOT" class="avatar-filter-btn px-2.5 py-1 rounded-lg font-medium text-slate-400 hover:text-white hover:bg-brand-card transition">🦆 Kurzgesagt</button>
-          </div>
-          <div class="text-[11px] text-slate-400 font-mono">
-            Neutral Gray Reference Turnaround Ready: <span class="text-emerald-400 font-bold">100%</span>
-          </div>
-        </div>
-
-        <!-- Personas Cards Grid -->
-        <div id="avatarCardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <!-- Dynamically populated by renderAvatarCatalogCards() -->
-        </div>
-
-      </div>
-
-      <!-- Footer -->
-      <div class="p-4 px-6 border-t border-brand-border bg-brand-card flex items-center justify-between">
-        <div class="text-xs text-slate-400 flex items-center space-x-2">
-          <i data-lucide="check-circle" class="w-4 h-4 text-purple-400"></i>
-          <span>All personas integrated with Scene Director Agent & Gate 1 Storyboard Pipeline</span>
-        </div>
-        <button onclick="closeModal('avatarsModal')" class="px-5 py-2 text-xs font-semibold bg-brand-dark hover:bg-slate-800 border border-brand-border text-slate-200 rounded-xl transition">
-          Close Catalog
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 8: Character Persona Prompt Inspector -->
-  <div id="avatarPromptModal" class="fixed inset-0 bg-black/85 backdrop-blur-md hidden z-50 flex items-center justify-center p-3 sm:p-6">
-    <div class="glass max-w-3xl w-full max-h-[90vh] rounded-3xl overflow-hidden shadow-2xl flex flex-col border border-purple-500/30">
-      
-      <!-- Header -->
-      <div class="p-5 px-6 border-b border-brand-border flex items-center justify-between bg-brand-card/90">
-        <div class="flex items-center space-x-3">
-          <span id="inspect_avatar_icon" class="text-2xl">⚛️</span>
-          <div>
-            <h3 id="inspect_avatar_name" class="font-bold text-base text-white">Albert Einstein</h3>
-            <p id="inspect_avatar_title" class="text-xs text-slate-400">Sci-Fi Cybernetic Physicist</p>
-          </div>
-        </div>
-        <button onclick="closeModal('avatarPromptModal')" class="text-slate-400 hover:text-white transition p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
-      </div>
-
-      <!-- Content -->
-      <div class="p-5 md:p-6 overflow-y-auto space-y-5 flex-1 text-xs">
-        
-        <!-- Tab 1: Full Cinematic Generation Prompt -->
-        <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-slate-200 uppercase tracking-wider text-[11px] flex items-center space-x-1.5">
-              <span>🎬</span>
-              <span>1. Full Cinematic Scene Prompt (Vertical 9:16 or 1:1)</span>
-            </span>
-            <button onclick="copyInspectorPrompt('cinematic')" class="px-2.5 py-1 text-[11px] font-semibold bg-purple-600/20 hover:bg-purple-600/30 text-purple-300 border border-purple-500/30 rounded-lg transition flex items-center space-x-1">
-              <i data-lucide="copy" class="w-3 h-3"></i>
-              <span id="copy_cinematic_label">Copy Prompt</span>
-            </button>
-          </div>
-          <div id="inspect_cinematic_prompt" class="p-3.5 bg-brand-dark rounded-xl border border-brand-border font-mono text-[11px] text-slate-300 leading-relaxed whitespace-pre-wrap select-all"></div>
-        </div>
-
-        <!-- Tab 2: Neutral Gray Reference Turnaround Sheet -->
-        <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-amber-300 uppercase tracking-wider text-[11px] flex items-center space-x-1.5">
-              <span>🌫️</span>
-              <span>2. Neutral Gray Turnaround Sheet Prompt (#808080 Background)</span>
-            </span>
-            <button onclick="copyInspectorPrompt('neutral')" class="px-2.5 py-1 text-[11px] font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 rounded-lg transition flex items-center space-x-1">
-              <i data-lucide="copy" class="w-3 h-3"></i>
-              <span id="copy_neutral_label">Copy Sheet Prompt</span>
-            </button>
-          </div>
-          <div id="inspect_neutral_prompt" class="p-3.5 bg-brand-dark rounded-xl border border-brand-border font-mono text-[11px] text-amber-100/90 leading-relaxed whitespace-pre-wrap select-all"></div>
-          <p class="text-[10px] text-slate-400">💡 Tip: Generate this reference turnaround sheet first in Midjourney / FLUX. Then pass that image as the reference in Kling / Runway / Luma for 100% facial consistency.</p>
-        </div>
-
-        <!-- Voice Pairing Info -->
-        <div class="p-3 bg-brand-card/70 rounded-xl border border-brand-border flex items-center justify-between">
-          <div class="space-y-0.5">
-            <div class="text-[10px] uppercase font-mono text-slate-400">Neural Voice Persona</div>
-            <div id="inspect_avatar_voice" class="text-xs font-bold text-white">en-US-ChristopherNeural</div>
-          </div>
-          <button id="inspect_use_btn" onclick="selectAvatarForJobFromInspector()" class="px-4 py-2 text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white rounded-xl transition shadow-md shadow-purple-600/30 flex items-center space-x-1.5">
-            <span>Use in New Reel</span> &rarr;
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
 
   <script src="/tools-static/studio/core.js"></script>
   <script src="/tools-static/studio/config_status.js"></script>
   <script src="/tools-static/studio/tiers.js"></script>
   <script src="/tools-static/studio/theme.js"></script>
-  <script src="/tools-static/studio/avatars.js"></script>
   <script src="/tools-static/studio/jobs_list.js"></script>
   <script src="/tools-static/studio/create_job.js"></script>
   <script src="/tools-static/studio/gate1_review.js"></script>

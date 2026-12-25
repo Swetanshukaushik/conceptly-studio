@@ -25,7 +25,11 @@
       <button class="tab text-sm px-3 py-1.5 rounded-lg border border-gray-700" data-tab="regen">Regenerate</button>
       <button class="tab text-sm px-3 py-1.5 rounded-lg border border-gray-700" data-tab="assets">Assets</button>
     </nav>
-    <button id="tasksBtn" class="text-xs px-3 py-1.5 rounded-lg border border-gray-700 hover:bg-gray-800">Background tasks <span id="taskCount" class="pill bg-gray-700 ml-1">0</span></button>
+    <div class="flex items-center gap-2">
+      <a href="/how-it-works" class="text-xs text-gray-400 hover:text-white px-2">How it works</a>
+      <a href="/architecture" class="text-xs text-gray-400 hover:text-white px-2">Architecture</a>
+      <button id="tasksBtn" class="text-xs px-3 py-1.5 rounded-lg border border-gray-700 hover:bg-gray-800">Background tasks <span id="taskCount" class="pill bg-gray-700 ml-1">0</span></button>
+    </div>
   </header>
 
   <div id="authNote" class="hidden m-6 card p-4 text-sm">You are not signed in. Sign in on the <a href="/" class="text-indigo-300 underline">Studio page</a> first, then come back.</div>
@@ -47,7 +51,10 @@
             <p class="text-sm text-gray-400"><span id="sSelCount">0</span> topics selected</p>
             <div class="flex gap-2 items-center">
               <select id="sTier" class="bg-gray-900 border border-gray-700 rounded-lg text-sm px-2 py-1.5">
-                <option value="free">⚡ Free</option><option value="premium">🎬 Premium</option><option value="premium_video">🎞️ Premium Video</option>
+                <option value="free">⚡ Free</option><option value="premium">🎬 Premium</option><option value="premium_video">🎞️ Premium Video</option><option value="ultra">👑 Ultra</option>
+              </select>
+              <select id="sEngine" title="Script engine" class="bg-gray-900 border border-gray-700 rounded-lg text-sm px-2 py-1.5">
+                <option value="CLAUDE_CODE">🧪 Claude Code (free)</option><option value="CLAUDE">✳️ Claude API (paid)</option><option value="AUTO">⚡ Auto fallback (paid)</option>
               </select>
               <button id="sGen" class="text-sm font-semibold px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40">Generate reels</button>
             </div>

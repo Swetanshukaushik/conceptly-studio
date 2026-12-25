@@ -7,7 +7,7 @@ let searchQuery = "";
 let selectedSubject = "ALL";
 let selectedStatus = "ALL";
 let selectedTier = "ALL";
-let selectedDate = "today";   // today | week | month | year
+let selectedDate = "all";   // all | today | week | month | year
 
 // The server stores times in UTC without a zone mark; read them as UTC, not as local time.
 function jobTime(j) {
@@ -15,13 +15,14 @@ function jobTime(j) {
   return new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(v) ? v : v + "Z");
 }
 function rangeStart(range) {
+  if (range === "all") return new Date(0);
   const d = new Date(); d.setHours(0, 0, 0, 0);
   if (range === "week") d.setDate(d.getDate() - ((d.getDay() + 6) % 7));   // weeks start on Monday
   else if (range === "month") d.setDate(1);
   else if (range === "year") d.setMonth(0, 1);
   return d;
 }
-const DATE_LABEL = { today: "today", week: "this week", month: "this month", year: "this year" };
+const DATE_LABEL = { all: "in all", today: "today", week: "this week", month: "this month", year: "this year" };
 let currentViewMode = "table"; // 'grouped' or 'table'; table is the default
 let collapsedSubjects = {};
 
@@ -49,7 +50,6 @@ async function init() {
     }
   }
   await checkApiConfiguration();
-  await fetchAvatars();
   initTierSelectors();
   await fetchJobs();
   loadSpend();
@@ -122,5 +122,78 @@ function dismissToast(id) {
   if (t) {
     t.classList.add('opacity-0', '-translate-y-2');
     setTimeout(() => t.remove(), 250);
+  }
+}
+
+// Sign-in, the account badge, loading the reel list, and the exam track's subject hint (moved here when the presenter roster was removed)
+function onExamTypeChanged() {
+  const examType = document.getElementById("exam_type").value;
+  const subjInput = document.getElementById("subject");
+  
+  // Intelligent Subject auto-suggestion based on curriculum track
+  if (examType === "IIT_JEE") {
+    if (!subjInput.value || ["Science", "Biology", "Polity & History"].includes(subjInput.value)) subjInput.value = "Physics";
+  } else if (examType === "NEET") {
+    if (!subjInput.value || ["Physics", "Science", "Polity & History"].includes(subjInput.value)) subjInput.value = "Biology";
+  } else if (examType === "UPSC") {
+    if (!subjInput.value || ["Physics", "Biology", "Science"].includes(subjInput.value)) subjInput.value = "Polity & History";
+  } else if (examType === "SCHOOL") {
+    if (!subjInput.value || ["Polity & History"].includes(subjInput.value)) subjInput.value = "Science";
+  }
+  
+}
+
+async function loginDefaultAdmin() {
+  try {
+    const res = await fetch("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: "admin@conceptly.app", password: "admin123456" })
+    });
+    if (res.ok) {
+      const data = await res.json();
+      currentToken = data.access_token;
+      localStorage.setItem("token", currentToken);
+      renderAuth();
+    }
+  } catch (e) {
+    console.error("Auto login error:", e);
+  }
+}
+
+function renderAuth() {
+  const container = document.getElementById("authSection");
+  container.innerHTML = `
+    <div class="flex items-center space-x-2">
+      <div class="w-7 h-7 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold text-slate-200">A</div>
+      <span class="text-xs text-slate-300 hidden sm:inline">admin@conceptly.app</span>
+    </div>
+  `;
+}
+
+async function fetchJobs() {
+  try {
+    if (!currentToken) {
+      await loginDefaultAdmin();
+    }
+    let res = await fetch("/api/reels", {
+      headers: { "Authorization": `Bearer ${currentToken}` }
+    });
+    if (res.status === 401) {
+      console.warn("Auth token expired, refreshing login...");
+      await loginDefaultAdmin();
+      res = await fetch("/api/reels", {
+        headers: { "Authorization": `Bearer ${currentToken}` }
+      });
+    }
+    if (res.ok) {
+      allJobs = await res.json();
+      updateSubjectDropdown();
+      renderJobs();
+    } else {
+      console.error("Fetch jobs error: status", res.status);
+    }
+  } catch (e) {
+    console.error("Fetch jobs error:", e);
   }
 }
