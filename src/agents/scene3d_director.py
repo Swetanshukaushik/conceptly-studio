@@ -340,6 +340,8 @@ class Scene3DDirector:
             if o and beat:   # a thing the narration names, built but outside the picture, is as bad as not built
                 said = cls._named_tokens(next((b.get("text", "") for b in beats if b["beat"] == beat), ""))
                 hit = next((w for w, toks in said if any(tk in o.group(1).lower() for tk in toks)), None)
+                if hit and cls._moves_or_leaves(designs.get(beat) or {}, o.group(1)):
+                    hit = None   # birds flying away, a ball rolling off: leaving the picture is the point
                 if hit:
                     msg = f'NAMED THING NOT IN THE PICTURE (beat {beat}): the narration names "{hit}" and "{o.group(1)}" is built but the camera does not see it; put it in camera.fit or move it next to the subject'
             c = re.search(r'"([^"]+)" is cropped by the edge of the 3D window \((\d+)% visible\)', msg)
@@ -359,6 +361,21 @@ class Scene3DDirector:
         "beaker": "beaker|glass|jar|vessel", "test tube": "test_tube|test tube|vessel", "flask": "flask|vessel", "seedling": "plant|seedling|sprout", "funnel": "funnel|filter", "thermometer": "thermometer", "magnet": "magnet", "compass": "compass", "candle": "candle", "lens": "lens", "prism": "prism", "mirror": "mirror",
         "battery": "battery|cell|circuit", "bulb": "bulb|lamp|circuit", "microscope": "microscope", "magnifying glass": "magnif", "filter paper": "filter|paper",
     }
+
+    @staticmethod
+    def _moves_or_leaves(design: Dict[str, Any], oid: str) -> bool:
+        """True when the object (or the group it belongs to) moves, follows a path or vanishes during the beat."""
+        def walk(objs, moving_parent=False):
+            for o in objs or []:
+                mv = moving_parent or bool(o.get("path") or o.get("do") or o.get("vanish") or o.get("visible") is not None
+                                           or any(isinstance(v, str) for v in (o.get("position") or [])))
+                if o.get("id") == oid:
+                    return mv
+                r = walk(o.get("children"), mv)
+                if r is not None:
+                    return r
+            return None
+        return bool(walk(design.get("objects")))
 
     @classmethod
     def _named_tokens(cls, text: str) -> List[tuple]:
