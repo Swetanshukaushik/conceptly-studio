@@ -8,6 +8,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import { Water } from 'three/addons/objects/Water.js';
+import { Sky } from 'three/addons/objects/Sky.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -170,15 +171,18 @@ export class Engine {
   // Any time field written as {"word": "...", "occurrence": n, "offset": s, "edge": "start"|"end"} becomes the scene-local time at which
   // the narrator says that word (from the word timings of the recorded voice). Searches this scene first, then the whole reel.
   resolveWordTimes(sc) {
-    const norm = (w) => String(w || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-    const words = this.captions || [];
+    const NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+    const norm = (w) => { const x = String(w || '').toLowerCase().replace(/[^a-z0-9]/g, ''); return /^\d+$/.test(x) && +x <= 20 ? NUM[+x] : x; };   // "3" and "three" are the same word
+    const words = this.captions || [], chains = {};
     const find = (spec) => {
       const want = norm(spec.word), n = Math.max(1, spec.occurrence || 1);
       const inScene = words.filter((w) => w.t0 >= sc.start - 0.3 && w.t0 < sc.end);
-      for (const pool of [inScene, words]) {
-        const hits = pool.filter((w) => norm(w.w) === want || (want.length >= 4 && norm(w.w).startsWith(want)));
-        if (hits.length) { const w = hits[Math.min(n, hits.length) - 1]; return (spec.edge === 'end' ? w.t1 : w.t0) - sc.start + (spec.offset ?? -0.05); }
+      const after = spec.chain ? (chains[spec.chain] ?? -1e9) : -1e9;   // counting along: each number only after the one before it
+      for (const pool of spec.fallback !== undefined ? [inScene] : [inScene, words]) {
+        const hits = pool.filter((w) => w.t0 > after && (norm(w.w) === want || (want.length >= 4 && norm(w.w).startsWith(want))));
+        if (hits.length) { const w = hits[Math.min(n, hits.length) - 1]; if (spec.chain) chains[spec.chain] = w.t0; return (spec.edge === 'end' ? w.t1 : w.t0) - sc.start + (spec.offset ?? -0.05); }
       }
+      if (spec.fallback !== undefined) return Math.max(0, +spec.fallback);   // not said aloud in this beat: the piece's own timing, quietly
       this.warn(`Word "${spec.word}" is not in the narration of beat ${sc.beat ?? '?'}; using the start of the beat`);
       return 0;
     };
@@ -190,7 +194,7 @@ export class Engine {
         else walk(v);
       }
     };
-    walk(sc.objects); walk(sc.overlays); walk(sc.camera); walk(sc.dof);   // also camera tours/follow and rack-focus lists
+    walk(sc.objects); walk(sc.overlays); walk(sc.camera); walk(sc.dof); walk(sc.presenter); walk(sc.actors); walk(sc.narrator_cues);   // also camera tours/follow, rack-focus lists and the people's moves (point at the thing as it is named)
   }
 
   look(name) {
@@ -1501,6 +1505,17 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       }
       return { x0, x1, y0, y1, a: Math.max(1e-6, (x1 - x0) * (y1 - y0)), z: bx.getCenter(q).sub(eye).dot(f) };
     };
+    const meshes = []; for (const n of root.children) { if (!n.userData.kind || skip.has(n.userData.kind) || n.userData.helper) continue; n.traverse((m) => { if (m.isMesh && m.geometry && !m.userData.helper) { m.userData._top = n; meshes.push(m); } }); }
+    const ray = new THREE.Raycaster();
+    const restsOn = (it) => {   // a short ray down from its base meets something (the floor at y = 0 does not count: standing things may slide)
+      const B = it.box, h = Math.max(1e-3, B.max.y - B.min.y), upm = scope.unitsPerMetre || 1; if (B.min.y < 0.03 * upm) return false;
+      const c = B.getCenter(new THREE.Vector3());
+      for (const [fx, fz] of [[0, 0], [-0.25, 0], [0.25, 0], [0, -0.25], [0, 0.25]]) {
+        ray.set(new THREE.Vector3(c.x + fx * (B.max.x - B.min.x), B.min.y + 0.05 * h, c.z + fz * (B.max.z - B.min.z)), new THREE.Vector3(0, -1, 0)); ray.far = 0.12 * h + 0.04 * upm;
+        if (ray.intersectObjects(meshes, false).some((x) => x.object.userData._top !== it.n)) return true;
+      }
+      return false;
+    };
     let allX0 = 1e9, allX1 = -1e9; for (const it of items) { const R = rect(it.box); if (R) { allX0 = Math.min(allX0, R.x0); allX1 = Math.max(allX1, R.x1); } }
     for (let pass = 0; pass < 3; pass++) {
       let moved = false;
@@ -1513,6 +1528,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
         const iw = Math.min(RB.x1, RF.x1) - Math.max(RB.x0, RF.x0), ih = Math.min(RB.y1, RF.y1) - Math.max(RB.y0, RF.y0);
         if (iw <= 0 || ih <= 0 || iw * ih / RB.a <= 0.3) continue;
         if (B.moves || RB.a > 0.35 * 4 || RB.a > 3 * RF.a) continue;   // a moving thing, or a backdrop (a wall, a table) that small things stand in front of
+        if (restsOn(B)) continue;   // sitting on a counter, a palm or a plate: sliding it sideways would leave it floating in the air
         const gap = 0.08 * Math.min(RB.x1 - RB.x0, RF.x1 - RF.x0);
         const cB = (RB.x0 + RB.x1) / 2, cF = (RF.x0 + RF.x1) / 2, mid = (allX0 + allX1) / 2;
         const dir = Math.abs(cB - cF) > 1e-3 ? Math.sign(cB - cF) : (cF >= mid ? -1 : 1);
@@ -1523,6 +1539,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
         B.n.userData.nudge = (B.n.userData.nudge || new THREE.Vector3()).add(dL); B.n.position.add(dL);
         B.box.translate(dW); B.pos.add(dW); moved = true;
         (scope.spread ||= []).push(`${B.n.name || B.n.userData.kind} clear of ${F.n.name || F.n.userData.kind}`);
+        console.warn('spread', B.n.name, 'clear of', F.n.name, amt.toFixed(2), JSON.stringify(dW.toArray().map((x) => +x.toFixed(2))));
       }
       if (!moved) break;
     }
@@ -1662,12 +1679,12 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       case 'cylinder': {
         const r = N(o.radius, 0.5), h = N(o.height, 1);
         const rb = st(o.radiusBottom, 1, 'radiusBottom'), rt = st(o.radiusTop, 1, 'radiusTop'); // relative to `radius`
-        node = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, 1, 64, 1, !!o.openEnded), mat());
+        node = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, 1, Math.max(3, Math.min(64, o.sides ?? 64)), 1, !!o.openEnded), mat());   // sides: 6 for a pencil
         node.userData.sizeFn = (c) => { const k = r(c); return [k, h(c), k]; }; break;
       }
       case 'cone': {
         const r = N(o.radius, 0.5), h = N(o.height, 1);
-        node = new THREE.Mesh(new THREE.ConeGeometry(1, 1, 64), mat());
+        node = new THREE.Mesh(new THREE.ConeGeometry(1, 1, Math.max(3, Math.min(64, o.sides ?? 64))), mat());
         node.userData.sizeFn = (c) => { const k = r(c); return [k, h(c), k]; }; break;
       }
       case 'torus': {
@@ -1791,6 +1808,23 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       case 'planet': node = this.makePlanet(o, scope, look); castShadow = false; break;
       case 'molecule': node = this.makeMoleculeNode(o, scope); break;
       case 'water': node = this.makeWater(o, look, scope); castShadow = false; break;
+      case 'sky': {   // a real sky seen through a window: physically based atmosphere with clouds (three.js Sky); the sun stands at
+        // `elevation` degrees (an expression of t: morning low, noon high, below 0 at night) and `azimuth`; `lift` tilts the view up
+        const base = Sky.SkyShader, U = THREE.UniformsUtils.clone(base.uniforms); U.uLift = { value: N(o.lift, 0.35)({}) }; U.uGain = { value: N(o.gain, 0.22)({}) }; const g0 = U.uGain.value;   // the sky is in real light units: scaled to sit with the room's exposure
+        U.turbidity.value = N(o.turbidity, 3)({}); U.rayleigh.value = N(o.rayleigh, 1.4)({}); U.mieCoefficient.value = 0.005; U.mieDirectionalG.value = 0.8;
+        U.cloudCoverage.value = N(o.clouds, 0.35)({});
+        const sm = new THREE.ShaderMaterial({ uniforms: U, side: THREE.DoubleSide, depthWrite: true,
+          vertexShader: base.vertexShader.replace('gl_Position.z = gl_Position.w; // set z to camera.far', ''),
+          fragmentShader: 'uniform float uLift, uGain;\n' + base.fragmentShader.replace('vec3 direction = normalize( vWorldPosition - cameraPosition );', 'vec3 direction = normalize( normalize( vWorldPosition - cameraPosition ) + vec3( 0.0, uLift, 0.0 ) );').replace('gl_FragColor = vec4( texColor, 1.0 );', 'gl_FragColor = vec4( max( texColor * uGain, vec3( 0.004, 0.008, 0.026 ) ), 1.0 );') });   // night keeps a deep navy, not a black hole
+        if (!/uLift, 0\.0/.test(sm.fragmentShader)) this.warn('sky: shader hook not found; the sky is not tilted');
+        node = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), sm);
+        const sz = (o.size || [1, 1]).map((v) => N(v, 1)); node.userData.sizeFn = (c) => [sz[0](c), sz[1](c), 1];
+        const el = N(o.elevation, 35), az = N(o.azimuth, 180), sun = new THREE.Vector3();
+        scope.timeHooks.push((t) => { const c = { ...scope.ctxExtra, t, p: 0, T: 0, dur: 0, ts: 0 };
+          const e = el(c); sun.setFromSphericalCoords(1, THREE.MathUtils.degToRad(90 - e), THREE.MathUtils.degToRad(az(c))); U.sunPosition.value.copy(sun); U.time.value = t;
+          const k = Math.min(1, Math.max(0, (e - 8) / 40)); U.uGain.value = g0 * (1 - 0.6 * k * k * (3 - 2 * k)); });   // a high sun floods the sky: dim it so noon stays blue
+        node.userData.helper = false; castShadow = false; break;
+      }
       case 'atmosphere': node = this.makeAtmosphere(o, look, scope); castShadow = false; break;
       default: warn(`Unknown object type "${o.type}"`); node = new THREE.Group();
     }
@@ -2112,6 +2146,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     };
     S.root.traverse((n) => {
       if (n.userData.kind !== 'label' || n.userData.fixed || !n.visible) return;   // every movable label stays inside the picture; only named or pinned ones also grow
+      if (n.parent && n.parent !== S.root && !n.userData.autosize) return;   // words that are part of an object (a price on a sign, a number on a scale) stay on it
       for (let q = n.parent; q && q !== S.root; q = q.parent) if (!q.visible) return;
       n.updateMatrixWorld(true); box.setFromObject(n); if (box.isEmpty()) return;
       let r = ndc(); if (!r) return;
@@ -2152,7 +2187,8 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     // Labels never cover each other or an object: each moves to the nearest free spot (up first, then sideways, then down),
     // keeping last frame's choice while it stays free so it does not flicker. Big set pieces (ground, a wall, a table filling
     // the frame) and the piece a label belongs to are not obstacles. A label moved off what it names gets a leader line.
-    const pad = 0.012, placed = labs.filter((L) => L.n.userData.fixed);   // fixed labels (a dial's numbers) stay put; the others move around them
+    const stays = (n) => n.userData.fixed || (n.parent && n.parent !== S.root && !n.userData.autosize);   // a dial's numbers, a price printed on a sign
+    const pad = 0.012, placed = labs.filter((L) => stays(L.n));   // fixed labels (a dial's numbers) stay put; the others move around them
     const skip = new Set(['label', 'particles', 'light', 'glow', 'curve', 'flow', 'vectorfield']), obst = [];
     for (const n of S.root.children) {
       if (!n.userData.kind || skip.has(n.userData.kind) || n.userData.background || n.userData.helper || !n.visible) continue;
@@ -2166,7 +2202,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     const free = (L, r) => inside(r) && !placed.some((Q) => hit(r, Q.r)) && !obst.some((O) => { for (let q = L.n.parent; q; q = q.parent) if (q === O.n) return false; return hit(r, O.r); });
     const shifted = (r, dx, dy) => ({ ...r, x0: r.x0 + dx, x1: r.x1 + dx, y0: r.y0 + dy, y1: r.y1 + dy });
     for (const L of labs) {
-      if (L.n.userData.fixed) { continue; }
+      if (stays(L.n)) { continue; }
       const home = { ...L.r };
       if (!free(L, L.r)) {
         const tries = [], last = L.n.userData.lastOff; if (last) tries.push(last);

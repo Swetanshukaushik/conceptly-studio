@@ -97,3 +97,59 @@ def test_object_motions_make_matching_sounds():
     spec = {"scenes": [{"start": 0, "end": 5, "overlays": [], "objects": [
         {"type": "prop", "prefab": "rupee_note", "id": "n", "appear": {"at": 1}, "do": [{"onto": "pile", "at": 2, "dur": 0.6}]}]}]}
     assert sfx.events(spec) == [(1.0, "clink"), (2.0, "swish"), (2.6, "clink")]
+
+
+def test_counting_templates_stay_narrow_for_the_tall_frame():
+    from src.services import teach
+    apple = {"type": "model", "asset": "food_apple_01", "height": 0.22}
+    d = {"objects": [{"type": "teach", "id": "add", "move": "combine", "groups": [{"count": 4, "item": apple}, {"count": 3, "item": apple}], "total": "7"},
+                     {"type": "teach", "id": "cmp", "move": "compare", "left": {"count": 5, "item": apple}, "right": {"count": 3, "item": apple}},
+                     {"type": "teach", "id": "tk", "move": "take_away", "count": 7, "take": 3, "item": apple, "left": "7 - 3 = 4", "took": "3"}]}
+    assert teach.expand(d) == []
+    for g in d["objects"]:
+        xs = [c["position"][0] for c in g["children"] if c.get("type") == "model"]
+        limit = 6 * 0.28 + 0.3 if g["id"] == "add" else 5 * 0.28   # two start clusters of at most 3 side by side; otherwise a row of five
+        assert max(xs) - min(xs) <= limit + 1e-6, g["id"]
+    add = d["objects"][0]["children"]
+    offs = {tuple(c["do"][0]["offset"]) for c in add if c.get("type") == "model"}
+    assert len(offs) == 7                                              # every item gets its own place on the tray
+    cmp = [c for c in d["objects"][1]["children"] if c.get("type") == "model"]
+    assert cmp[0]["position"][0] == next(c for c in cmp if c["id"] == "cmp_right_0")["position"][0]   # matched one to one from the left
+    tk = d["objects"][2]["children"]
+    gone = [c for c in tk if c.get("do")]
+    assert len(gone) == 3 and all(c["do"][0]["onto"] == "tk_plate" for c in gone)
+
+
+def test_young_pieces_count_along_and_young_world():
+    from src.services import teach
+    from src.agents.scene3d_director import Scene3DDirector
+    apple = {"type": "model", "asset": "food_apple_01", "height": 0.2}
+    d = {"objects": [{"type": "teach", "id": "cs", "move": "compare_size", "items": [{"label": "a", "length": 1.2}, {"label": "b", "length": 0.6}], "winner": 0, "verdict": "longer"},
+                     {"type": "teach", "id": "ps", "move": "position", "things": [{"item": apple, "where": "under"}, {"item": apple, "where": "left"}]},
+                     {"type": "teach", "id": "dc", "move": "day_cycle"},
+                     {"type": "teach", "id": "py", "move": "pay", "price": 3, "item": apple, "count_along": True},
+                     {"type": "teach", "id": "so", "move": "sort", "groups": [{"name": "x"}, {"name": "y"}], "items": [{"item": apple, "group": 1}]},
+                     {"type": "teach", "id": "ta", "move": "take_away", "count": 5, "take": 2, "item": apple, "count_along": True}]}
+    assert teach.expand(d) == []
+    kids = {g["id"]: g["children"] for g in d["objects"]}
+    assert any(c["id"] == "ps_table" for c in kids["ps"]) and any(c["id"].startswith("ps_ar") for c in kids["ps"])   # under: a table; left: an arrow
+    sky = [c for c in kids["dc"] if c["type"] == "sky"]
+    assert len(sky) == 1 and sky[0]["elevation"].count("smooth(") == 3 and any(c["type"] == "planet" for c in kids["dc"])   # one real sky, the sun moving through four stages; the Moon at night
+    coins = [c for c in kids["py"] if c["id"].startswith("py_c") and c.get("type") == "prop"]
+    hops = [a for a in coins[2]["do"] if "hop" in a]
+    assert len(coins) == 3 and hops[0]["at"]["word"] == "three" and "fallback" in hops[0]["at"]                    # the third coin hops on "three"
+    left = [c for c in kids["ta"] if any("hop" in a for a in c.get("do") or [])]
+    assert len(left) == 3                                                                                          # what is left is counted, not what went
+    assert d["narrator_cues"] and all(c["pose"] == "point" for c in d["narrator_cues"])                           # Albie points while pieces act
+
+    class Plan:
+        look = "outdoor_daylight"
+    plan, designs = Plan(), {1: {"objects": [{"type": "box"}]}, 2: {"objects": [{"type": "prop", "prefab": "kitchen_room"}]}}
+    Scene3DDirector._young_world(plan, designs, "Counting rotis on a plate")
+    assert plan.look == "hall_real" and designs[1]["set"] == "kitchen_room" and "set" not in designs[2]           # the designer's own room, as the real look's set
+    plan.look = "outdoor_daylight"; designs = {1: {"objects": []}}
+    Scene3DDirector._young_world(plan, designs, "How much can we spend at the shop?")
+    assert designs[1]["set"] == "market_room"
+    plan.look = "farm_real"; designs = {1: {"objects": []}}
+    Scene3DDirector._young_world(plan, designs, "Vegetables on the farm")
+    assert plan.look == "farm_real" and designs[1]["objects"] == []                                                # a real outdoor place stays as it is

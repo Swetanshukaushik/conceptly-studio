@@ -56,6 +56,10 @@ export class VRMNarrator {
       if (pose && pose !== base && Number.isFinite(a)) wins.push({ pose, a, b: typeof o.until === 'number' ? o.until : Math.min(dur, a + 4) });
     }
     if (spec.narrator_pose) wins.push({ pose: spec.narrator_pose, a: 0, b: dur });
+    for (const c of spec.narrator_cues || []) {   // timed gestures from the scene (a counting piece points while it counts); times may be spoken words
+      const a = +c.at; if (!POSES[c.pose] || !Number.isFinite(a)) continue;
+      wins.push({ pose: c.pose, a: Math.max(0, a), b: Math.min(dur, Number.isFinite(+c.until) ? +c.until : a + 2.5) });
+    }
     if (isLast && nr.last_scene_pose) wins.push({ pose: nr.last_scene_pose, a: Math.max(0, dur - 3), b: dur });
     return wins;
   }

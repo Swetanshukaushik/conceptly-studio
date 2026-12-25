@@ -20,10 +20,26 @@ from src.engines.render.tier_free.studio3d_engine import Studio3DEngine
 
 import contextvars  # noqa: E402
 _ROUTE: contextvars.ContextVar = contextvars.ContextVar("scene3d_route", default=None)   # the reel being designed (per thread)
+_YOUNG: contextvars.ContextVar = contextvars.ContextVar("scene3d_young", default=False)   # Classes 1-3: a cut-off or tiny hero is sent back, not just noted
 
 
 class Scene3DPlanError(RuntimeError):
     pass
+
+
+# The youngest viewers (Classes 1 to 3) read a picture only when it is big, simple and countable: what the Class 1 reviews marked down most.
+YOUNG_VIEWERS = (
+    "YOUNG VIEWERS (this class is 6 to 8 years old): every beat shows ONE small group of big, familiar things filling the middle of "
+    "the frame; at most 10 counted things, each one fully in the picture (none cut off at an edge) and big enough to count from a "
+    "phone. Use the teaching templates (combine, take_away, compare, share, groups) for every count, add, take-away and comparison, "
+    "with count_along: true whenever the narration counts; compare_size for longer/shorter and taller/shorter, position for "
+    "inside/outside/on/under/left/right, day_cycle for morning to night, pay for buying with coins, sort for grouping. Few "
+    "props: a table or mat and the heroes, nothing large (a stall canopy, shelves, a long table) between the camera and them. "
+    "Fit the camera to the counted things only. One short label per group, never a label on every item. Albie, when he is in "
+    "the beat, does what is said (points at, counts, gives) beside the heroes, never in front of them. Set every beat inside one "
+    "real room (look hall_real with set: home_room, market_room, classroom_room or kitchen_room) or a real outdoor look (farm_real, garden_real), "
+    "never a flat coloured backdrop or a painted wall of your own.\n\n"
+)
 
 
 class Scene3DDirector:
@@ -303,6 +319,7 @@ class Scene3DDirector:
             f"Topic: {script.topic_title}\nSubject: {subject} | Class: {class_level or 'general'} | Exam: {exam_type}\n"
             f"Hook: {script.hook}\nKey takeaway: {script.key_takeaway}\nTotal narration: about {total:.0f} seconds in {len(beats)} beats.\n\n"
             + (f"VISUAL WORLD for the whole reel (build every scene inside it, with these recurring objects):\n{script.visual_world}\n\n" if getattr(script, "visual_world", None) else "")
+            + (YOUNG_VIEWERS if class_level and int(class_level) <= 3 else "")
             + f"Design one 3D scene per beat:\n{lines}\n\nWhere the writer planned a visual, build that scene (its objects, motion and the change the viewer should notice) "
             f"unless it cannot be shown with the vocabulary; it is timed to what the narration says."
         )
@@ -347,6 +364,13 @@ class Scene3DDirector:
             c = re.search(r'"([^"]+)" is cropped by the edge of the 3D window \((\d+)% visible\)', msg)
             if c and beat in designs and int(c.group(2)) < limit and cls._is_text_object(designs[beat], c.group(1)):
                 msg = f"TEXT CUT OFF (or a person): {msg}"
+            if _YOUNG.get() and beat in designs:   # young viewers: a hero cut by the frame edge or too small to count is a failed picture
+                foc = {str(x) for x in ([designs[beat].get("focus")] if isinstance(designs[beat].get("focus"), str) else (designs[beat].get("focus") or []))}
+                foc |= {str(x) for x in (((designs[beat].get("camera") or {}).get("fit")) or []) if isinstance(x, str)}
+                if c and int(c.group(2)) < 90 and (c.group(1) in foc or any(c.group(1).startswith(f + "_") for f in foc)):
+                    msg = f"HERO CUT OFF (young viewers need every counted thing whole): {msg}"
+                elif "the focus is tiny on screen" in msg:
+                    msg = f"HERO TOO SMALL (young viewers): {msg}"
             key = cls._norm(msg)
             if key not in [cls._norm(x) for x in out.get(beat, [])]:
                 out.setdefault(beat, []).append(msg)
@@ -541,9 +565,28 @@ class Scene3DDirector:
     def _is_must_show(msg: str) -> bool:
         return "MISSING KEY VISUAL" in msg
 
+    YOUNG_ROOMS = (("market_room", r"\b(shop|market|mela|stall|buy|sell|price|rupee|money|coin|spend|cost|vegetable|fruit|mango)"),
+                   ("classroom_room", r"\b(school|class|teacher|student|blackboard|chalk)"),
+                   ("kitchen_room", r"\b(kitchen|cook|roti|plate|bowl|eat|food|biscuit)"))
+
+    @classmethod
+    def _young_world(cls, plan: Any, designs: Dict[int, Dict[str, Any]], text: str) -> None:
+        """Classes 1-3: a real, photographed-light room for every indoor beat (hall_real with the room kit as its `set`: the designer's
+        own room, else one picked from the story: market, classroom, kitchen, else a home), never an empty backdrop. A real outdoor
+        look the designer chose (a farm, a park, a lake) is kept as it is."""
+        if str(plan.look).endswith("_real") and plan.look != "hall_real":
+            return
+        plan.look = "hall_real"
+        rooms = [o.get("prefab") for d in designs.values() for o in d.get("objects") or [] if isinstance(o, dict) and str(o.get("prefab", "")).endswith("_room")]
+        rooms += [d.get("set") for d in designs.values() if isinstance(d.get("set"), str) and d.get("set").endswith("_room")]
+        room = rooms[0] if rooms else next((r for r, pat in cls.YOUNG_ROOMS if re.search(pat, text.lower())), "home_room")
+        for d in designs.values():
+            if not any(isinstance(o, dict) and str(o.get("prefab", "")).endswith("_room") for o in d.get("objects") or []):
+                d.setdefault("set", room)
+
     @classmethod
     def _is_soft(cls, msg: str) -> bool:
-        if msg.startswith("TEXT CUT OFF"):   # cut-off words or numbers (the half-hidden "30") must be fixed; set pieces may run off the frame
+        if msg.startswith("TEXT CUT OFF") or msg.startswith("HERO "):   # cut-off words or numbers (the half-hidden "30") must be fixed; set pieces may run off the frame
             return False
         return any(k in msg for k in cls.SOFT_MARKERS)
 
@@ -597,6 +640,7 @@ class Scene3DDirector:
             from src.services.concept_router import route as route_topic
             route = route_topic(subject, script.topic_title, tier=tier, provider=provider)
         _ROUTE.set(route)
+        _YOUNG.set(bool(class_level) and int(class_level) <= 3)
         beats = beats or cls.split_beats(script)
         if not beats:
             raise Scene3DPlanError("Script has no narration to visualise.")
@@ -676,6 +720,8 @@ class Scene3DDirector:
                 qa_pre.append("after one repair: " + soft[0][:160])
 
         designs = {s.beat: s.model_dump(exclude_none=True) for s in plan.scenes}
+        if _YOUNG.get() and not look:   # young viewers: a bright real place, never an empty backdrop
+            cls._young_world(plan, designs, " ".join([script.topic_title, getattr(script, "visual_world", "") or ""] + [b["text"] for b in beats]))
         cls._prepare(designs, beats)
         qa_notes: List[str] = list(qa_pre)
         # Per-beat renderer checks, one auto-retry per failing beat
@@ -699,7 +745,7 @@ class Scene3DDirector:
                 designs.update(cls._redesign_beats(script.topic_title, jobs, plan.look, plan.layout, plan.header, tier, provider, route["pack"], profile="director", world=world))
                 cls._prepare(designs, beats)
                 report = cls._lint_beats(designs, beats, plan.look, plan.layout, plan.header)
-        hard = [m for b, msgs in report.items() for m in msgs if not cls._is_soft(m) and not cls._is_must_show(m)]   # a missing key visual drives repairs, then is a review note
+        hard = [m for b, msgs in report.items() for m in msgs if not cls._is_soft(m) and not cls._is_must_show(m) and not m.startswith("HERO ")]   # a missing key visual drives repairs, then is a review note
         if hard:
             try:   # keep the failing plan for diagnosis
                 os.makedirs(os.path.join(os.path.dirname(assets_dir), "debug"), exist_ok=True)

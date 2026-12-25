@@ -1,0 +1,427 @@
+{
+ "about": "A bright, cosy Indian living room behind the action, for young learners' everyday stories (family, toys, counting at home): wooden floor with a colourful rug, warm walls, a sunny window, a sofa and an armchair, a low shelf with toys and books, a plant and a wall clock. Real size in metres, place at the origin, subjects in front of z = -1.5 (a coffee table at the front is free for the lesson's things).",
+ "params_doc": {
+  "wall": "wall colour",
+  "rug": "rug colour"
+ },
+ "params": {
+  "wall": "#f3e6cf",
+  "rug": "#d9534f"
+ },
+ "objects": [
+  {
+   "type": "plane",
+   "size": [
+    12,
+    12
+   ],
+   "position": [
+    0,
+    0.004,
+    1.5
+   ],
+   "rotation": [
+    -90,
+    0,
+    0
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "wood_floor"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "plane",
+   "size": [
+    10,
+    3.4
+   ],
+   "position": [
+    0,
+    1.7,
+    -2.45
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "plaster",
+    "color": "${wall}"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "plane",
+   "size": [
+    8,
+    3.4
+   ],
+   "position": [
+    -4.6,
+    1.7,
+    1.5
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "plaster",
+    "color": "${wall}"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "plane",
+   "size": [
+    8,
+    3.4
+   ],
+   "position": [
+    4.6,
+    1.7,
+    1.5
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "plaster",
+    "color": "${wall}"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    9.98,
+    0.1,
+    0.02
+   ],
+   "position": [
+    0,
+    0.05,
+    -2.43
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "wood",
+    "color": "#5a4030"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    1.5,
+    1.3,
+    0.04
+   ],
+   "position": [
+    -3.2,
+    1.75,
+    -2.43
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "wood",
+    "color": "#e8e4dc"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "plane",
+   "size": [
+    1.36,
+    1.16
+   ],
+   "position": [
+    -3.2,
+    1.75,
+    -2.405
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "material": {
+    "color": "#dfe9f3",
+    "emissive": "#e9f1fa",
+    "emissiveIntensity": 1.1,
+    "clean": true
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.04,
+    1.16,
+    0.03
+   ],
+   "position": [
+    -3.2,
+    1.75,
+    -2.39
+   ],
+   "material": {
+    "color": "#e8e4dc",
+    "roughness": 0.6
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    1.36,
+    0.04,
+    0.03
+   ],
+   "position": [
+    -3.2,
+    1.75,
+    -2.39
+   ],
+   "material": {
+    "color": "#e8e4dc",
+    "roughness": 0.6
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "plane",
+   "size": [
+    3.2,
+    2.0
+   ],
+   "position": [
+    0,
+    0.008,
+    0.2
+   ],
+   "rotation": [
+    -90,
+    0,
+    0
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "fabric",
+    "color": "${rug}"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "plane",
+   "size": [
+    2.8,
+    1.6
+   ],
+   "position": [
+    0,
+    0.01,
+    0.2
+   ],
+   "rotation": [
+    -90,
+    0,
+    0
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "fabric",
+    "color": "#f6c85f"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "model",
+   "asset": "Sofa_01",
+   "position": [
+    -0.6,
+    0,
+    -1.95
+   ],
+   "settle": false
+  },
+  {
+   "type": "model",
+   "asset": "ArmChair_01",
+   "position": [
+    2.6,
+    0,
+    -1.3
+   ],
+   "settle": false,
+   "rotation": [
+    0,
+    -35,
+    0
+   ]
+  },
+  {
+   "type": "model",
+   "asset": "Shelf_01",
+   "position": [
+    -3.3,
+    0,
+    -2.15
+   ],
+   "settle": false
+  },
+  {
+   "type": "model",
+   "asset": "potted_plant_02",
+   "position": [
+    3.6,
+    0,
+    -2.0
+   ],
+   "settle": false
+  },
+  {
+   "type": "model",
+   "asset": "wall_clock",
+   "position": [
+    0.2,
+    2.35,
+    -2.42
+   ],
+   "settle": false
+  },
+  {
+   "type": "model",
+   "asset": "football",
+   "position": [
+    -2.4,
+    0,
+    -1.2
+   ],
+   "settle": false,
+   "height": 0.22
+  },
+  {
+   "type": "model",
+   "asset": "rubber_duck_toy",
+   "position": [
+    -3.3,
+    0.95,
+    -2.1
+   ],
+   "settle": false,
+   "height": 0.14
+  },
+  {
+   "type": "model",
+   "asset": "book_encyclopedia_set_01",
+   "position": [
+    -3.2,
+    0.55,
+    -2.1
+   ],
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.9,
+    0.65,
+    0.03
+   ],
+   "position": [
+    1.6,
+    1.7,
+    -2.43
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#7fb3d5",
+    "surface": "paper"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    1.0,
+    0.75,
+    0.02
+   ],
+   "position": [
+    1.6,
+    1.7,
+    -2.44
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#6b4a2f",
+    "surface": "wood"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.55,
+    0.4,
+    0.03
+   ],
+   "position": [
+    -1.6,
+    1.85,
+    -2.43
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#f7a6b8",
+    "surface": "paper"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.62,
+    0.47,
+    0.02
+   ],
+   "position": [
+    -1.6,
+    1.85,
+    -2.44
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#6b4a2f",
+    "surface": "wood"
+   },
+   "castShadow": false,
+   "settle": false
+  }
+ ],
+ "background": true
+}

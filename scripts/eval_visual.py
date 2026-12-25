@@ -152,7 +152,7 @@ def main(argv=None):
     ap.add_argument("--n", type=int, default=20)
     ap.add_argument("--jobs", type=int, default=4, help="topics designed, rendered and reviewed at the same time")
     ap.add_argument("--report", action="store_true")
-    ap.add_argument("--set", default="core", choices=["core", "subjects", "dev", "dev2"], help="core: the fixed 10 topics; subjects: 5 per subject; dev: 4 quick topics")
+    ap.add_argument("--set", default="core", choices=["core", "subjects", "dev", "dev2", "class1"], help="core: the fixed 10 topics; subjects: 5 per subject; dev: 4 quick topics")
     ap.add_argument("--rescore", default="", help="re-judge the saved frames of this run (no design, no render) to measure how much the reviewer's scores vary")
     ap.add_argument("--reuse", default="", help="re-render and re-score the scene designs of this earlier run (tests engine changes only)")
     a = ap.parse_args(argv)
@@ -162,7 +162,7 @@ def main(argv=None):
             rescore(a.rescore); return
         import threading
         from concurrent.futures import ThreadPoolExecutor
-        topics = {"core": cfg["topics"], "subjects": cfg["subject_topics"], "dev": cfg["dev_topics"], "dev2": cfg["dev2_topics"]}[a.set][: a.n]
+        topics = {"core": cfg["topics"], "subjects": cfg["subject_topics"], "dev": cfg["dev_topics"], "dev2": cfg["dev2_topics"], "class1": cfg["class1_topics"]}[a.set][: a.n]
         stop, lock = threading.Event(), threading.Lock()
 
         def one(t: Dict) -> None:

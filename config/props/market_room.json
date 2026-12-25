@@ -1,0 +1,1274 @@
+{
+ "about": "A colourful Indian market shop behind the action, for buying, money, prices and counting fruit and vegetables: a striped awning, a long wooden counter at the back with baskets and crates of fruit and vegetables, shelves of bright packets, a price board. Real size in metres, place at the origin, subjects in front of z = -1.2 (put the lesson's things on a small table or the front of the counter, never behind the awning).",
+ "params_doc": {
+  "wall": "wall colour",
+  "awning": "awning stripe colour"
+ },
+ "params": {
+  "wall": "#fde9c8",
+  "awning": "#e4572e"
+ },
+ "objects": [
+  {
+   "type": "plane",
+   "size": [
+    12,
+    12
+   ],
+   "position": [
+    0,
+    0.004,
+    1.5
+   ],
+   "rotation": [
+    -90,
+    0,
+    0
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "wood_floor"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "plane",
+   "size": [
+    10,
+    3.4
+   ],
+   "position": [
+    0,
+    1.7,
+    -2.45
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "plaster",
+    "color": "${wall}"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "plane",
+   "size": [
+    8,
+    3.4
+   ],
+   "position": [
+    -4.6,
+    1.7,
+    1.5
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "plaster",
+    "color": "${wall}"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "plane",
+   "size": [
+    8,
+    3.4
+   ],
+   "position": [
+    4.6,
+    1.7,
+    1.5
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "plaster",
+    "color": "${wall}"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    9.98,
+    0.1,
+    0.02
+   ],
+   "position": [
+    0,
+    0.05,
+    -2.43
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "wood",
+    "color": "#5a4030"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.5,
+    0.04,
+    1.1
+   ],
+   "position": [
+    -2.25,
+    2.55,
+    -1.75
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "${awning}",
+    "surface": "fabric"
+   },
+   "castShadow": false,
+   "settle": false,
+   "rotation": [
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "box",
+   "size": [
+    0.5,
+    0.04,
+    1.1
+   ],
+   "position": [
+    -1.75,
+    2.55,
+    -1.75
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#fff6e5",
+    "surface": "fabric"
+   },
+   "castShadow": false,
+   "settle": false,
+   "rotation": [
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "box",
+   "size": [
+    0.5,
+    0.04,
+    1.1
+   ],
+   "position": [
+    -1.25,
+    2.55,
+    -1.75
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "${awning}",
+    "surface": "fabric"
+   },
+   "castShadow": false,
+   "settle": false,
+   "rotation": [
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "box",
+   "size": [
+    0.5,
+    0.04,
+    1.1
+   ],
+   "position": [
+    -0.75,
+    2.55,
+    -1.75
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#fff6e5",
+    "surface": "fabric"
+   },
+   "castShadow": false,
+   "settle": false,
+   "rotation": [
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "box",
+   "size": [
+    0.5,
+    0.04,
+    1.1
+   ],
+   "position": [
+    -0.25,
+    2.55,
+    -1.75
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "${awning}",
+    "surface": "fabric"
+   },
+   "castShadow": false,
+   "settle": false,
+   "rotation": [
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "box",
+   "size": [
+    0.5,
+    0.04,
+    1.1
+   ],
+   "position": [
+    0.25,
+    2.55,
+    -1.75
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#fff6e5",
+    "surface": "fabric"
+   },
+   "castShadow": false,
+   "settle": false,
+   "rotation": [
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "box",
+   "size": [
+    0.5,
+    0.04,
+    1.1
+   ],
+   "position": [
+    0.75,
+    2.55,
+    -1.75
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "${awning}",
+    "surface": "fabric"
+   },
+   "castShadow": false,
+   "settle": false,
+   "rotation": [
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "box",
+   "size": [
+    0.5,
+    0.04,
+    1.1
+   ],
+   "position": [
+    1.25,
+    2.55,
+    -1.75
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#fff6e5",
+    "surface": "fabric"
+   },
+   "castShadow": false,
+   "settle": false,
+   "rotation": [
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "box",
+   "size": [
+    0.5,
+    0.04,
+    1.1
+   ],
+   "position": [
+    1.75,
+    2.55,
+    -1.75
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "${awning}",
+    "surface": "fabric"
+   },
+   "castShadow": false,
+   "settle": false,
+   "rotation": [
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "box",
+   "size": [
+    0.5,
+    0.04,
+    1.1
+   ],
+   "position": [
+    2.25,
+    2.55,
+    -1.75
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#fff6e5",
+    "surface": "fabric"
+   },
+   "castShadow": false,
+   "settle": false,
+   "rotation": [
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "box",
+   "size": [
+    3.6,
+    0.05,
+    0.35
+   ],
+   "position": [
+    0,
+    1.2,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#8a5a33",
+    "surface": "wood"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    3.6,
+    0.05,
+    0.35
+   ],
+   "position": [
+    0,
+    1.65,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#8a5a33",
+    "surface": "wood"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    3.6,
+    0.05,
+    0.35
+   ],
+   "position": [
+    0,
+    2.1,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#8a5a33",
+    "surface": "wood"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    -1.6,
+    1.3699999999999999,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#ff6b6b",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    -1.3,
+    1.3699999999999999,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#ffd93d",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    -1.0,
+    1.3699999999999999,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#6bcb77",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    -0.7000000000000002,
+    1.3699999999999999,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#4d96ff",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    -0.40000000000000013,
+    1.3699999999999999,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#ff9f1c",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    -0.10000000000000009,
+    1.3699999999999999,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#c77dff",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    0.19999999999999973,
+    1.3699999999999999,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#ff6b6b",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    0.5,
+    1.3699999999999999,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#ffd93d",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    0.7999999999999998,
+    1.3699999999999999,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#6bcb77",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    1.0999999999999996,
+    1.3699999999999999,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#4d96ff",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    1.4,
+    1.3699999999999999,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#ff9f1c",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    -1.6,
+    1.8199999999999998,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#ff6b6b",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    -1.3,
+    1.8199999999999998,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#ffd93d",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    -1.0,
+    1.8199999999999998,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#6bcb77",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    -0.7000000000000002,
+    1.8199999999999998,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#4d96ff",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    -0.40000000000000013,
+    1.8199999999999998,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#ff9f1c",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    -0.10000000000000009,
+    1.8199999999999998,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#c77dff",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    0.19999999999999973,
+    1.8199999999999998,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#ff6b6b",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    0.5,
+    1.8199999999999998,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#ffd93d",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    0.7999999999999998,
+    1.8199999999999998,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#6bcb77",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    1.0999999999999996,
+    1.8199999999999998,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#4d96ff",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    1.4,
+    1.8199999999999998,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#ff9f1c",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    -1.6,
+    2.27,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#ff6b6b",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    -1.3,
+    2.27,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#ffd93d",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    -1.0,
+    2.27,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#6bcb77",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    -0.7000000000000002,
+    2.27,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#4d96ff",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    -0.40000000000000013,
+    2.27,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#ff9f1c",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    -0.10000000000000009,
+    2.27,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#c77dff",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    0.19999999999999973,
+    2.27,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#ff6b6b",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    0.5,
+    2.27,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#ffd93d",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    0.7999999999999998,
+    2.27,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#6bcb77",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    1.0999999999999996,
+    2.27,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#4d96ff",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "position": [
+    1.4,
+    2.27,
+    -2.25
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#ff9f1c",
+    "surface": "cardboard"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    4.4,
+    0.9,
+    0.7
+   ],
+   "position": [
+    0,
+    0.45,
+    -1.75
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#a0703f",
+    "surface": "wood"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    4.5,
+    0.05,
+    0.8
+   ],
+   "position": [
+    0,
+    0.92,
+    -1.75
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#c89b63",
+    "surface": "wood"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "model",
+   "asset": "wicker_basket_01",
+   "position": [
+    -1.6,
+    0.95,
+    -1.8
+   ],
+   "settle": false
+  },
+  {
+   "type": "model",
+   "asset": "bananas",
+   "position": [
+    -1.6,
+    1.05,
+    -1.8
+   ],
+   "settle": false,
+   "height": 0.18
+  },
+  {
+   "type": "model",
+   "asset": "wooden_crate_01",
+   "position": [
+    1.4,
+    0.95,
+    -1.8
+   ],
+   "settle": false
+  },
+  {
+   "type": "model",
+   "asset": "yellow_onion",
+   "position": [
+    1.3,
+    1.1,
+    -1.8
+   ],
+   "settle": false,
+   "height": 0.09
+  },
+  {
+   "type": "model",
+   "asset": "yellow_onion",
+   "position": [
+    1.45,
+    1.1,
+    -1.75
+   ],
+   "settle": false,
+   "height": 0.09
+  },
+  {
+   "type": "model",
+   "asset": "sweet_potato",
+   "position": [
+    0.2,
+    0.97,
+    -1.8
+   ],
+   "settle": false,
+   "height": 0.08
+  },
+  {
+   "type": "model",
+   "asset": "plastic_crate_01",
+   "position": [
+    3.2,
+    0,
+    -1.6
+   ],
+   "settle": false
+  },
+  {
+   "type": "model",
+   "asset": "potted_plant_04",
+   "position": [
+    -3.6,
+    0,
+    -1.8
+   ],
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    1.1,
+    0.7,
+    0.03
+   ],
+   "position": [
+    3.0,
+    1.9,
+    -2.43
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#23382c"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    1.2,
+    0.8,
+    0.02
+   ],
+   "position": [
+    3.0,
+    1.9,
+    -2.44
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#6b4a2f",
+    "surface": "wood"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "label",
+   "text": "Fresh Fruit",
+   "position": [
+    3.0,
+    2.05,
+    -2.4
+   ],
+   "size": 0.14,
+   "color": "#ffffff",
+   "autosize": false
+  }
+ ],
+ "background": true
+}

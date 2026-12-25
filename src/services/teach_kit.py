@@ -803,10 +803,11 @@ WRITER_MENU = {
     "life_cycle": "the stages of a life cycle round a circle joined by arrows",
     "cross_section": "layers seen in a cut, named from the outside in (Earth, a stem, a fruit)",
     "labelled": "any object with labels and pointer lines to its parts",
-    "combine": "groups of real objects sliding together onto a tray (adding)",
+    "combine": "groups of real objects sliding together onto a tray in rows of five (adding)",
+    "take_away": "real objects in rows of five, some slide away onto a plate, what is left is labelled (subtracting)",
     "groups": "equal rows of real objects appearing (multiplying)",
     "share": "a heap of objects dealt onto plates (dividing, fraction of a set)",
-    "compare": "two sets side by side, one wins (comparing)",
+    "compare": "two sets lined up one above the other, matched one to one so the extra ones stand out (more, fewer, comparing)",
 }
 
 
@@ -820,6 +821,8 @@ from src.services import teach_nature as _nat_kit  # noqa: E402  (mixtures, star
 MOVES.update(_nat_kit.MOVES); DOCS.update(_nat_kit.DOCS); WRITER_MENU.update(_nat_kit.WRITER_MENU)
 from src.services import teach_lab as _lab_kit  # noqa: E402  (glassware with contents, thermometer, plant)
 MOVES.update(_lab_kit.MOVES); DOCS.update(_lab_kit.DOCS); WRITER_MENU.update(_lab_kit.WRITER_MENU)
+from src.services import teach_young as _young_kit  # noqa: E402  (youngest viewers: sizes, places, the day, paying, sorting)
+MOVES.update(_young_kit.MOVES); DOCS.update(_young_kit.DOCS); WRITER_MENU.update(_young_kit.WRITER_MENU)
 
 # Which pieces each subject pack is shown in full (the designer's manual lists the rest by name only).
 _ALL = set(MOVES)
@@ -841,7 +844,7 @@ HERO_HINTS = {   # what the designer most often gets wrong when it draws these h
 PIECE_PACKS = {
     "maths": {"fraction_shape", "number_line", "area_grid", "working", "angle", "measure", "coordinate_plane", "graph_live", "shape_2d", "rearrange", "symmetry",
               "circle_parts", "unit_circle", "solid", "place_value", "decimal_grid", "pattern", "balance", "algebra_tiles", "bar_model", "double_number_line",
-              "factor_tree", "chart", "chance", "labelled"},
+              "factor_tree", "chart", "chance", "labelled", "compare_size", "position", "day_cycle", "pay", "sort"},
     "physics": {"forces", "rays", "thermometer", "vessel", "conduction", "light_through", "circuit", "graph_live", "wave", "magnet_field", "orbit", "constellation", "cloth", "measure", "labelled", "flow_path", "particle_box", "chart", "working", "coordinate_plane"},
     "chemistry": {"beakers", "vessel", "thermometer", "conduction", "light_through", "separation", "cloth", "particle_box", "ph_scale", "atom_model", "reaction", "labelled", "flow_path", "chart", "working"},
     "biology": {"cell", "creature", "plant", "vessel", "flow_path", "life_cycle", "cross_section", "labelled", "chart", "beakers", "particle_box"},

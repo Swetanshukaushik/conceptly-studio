@@ -201,5 +201,38 @@
       "topic": "Phases of the Moon",
       "class": 8
     }
+  ],
+  "class1_note": "Class 1 set (--set class1): the six lowest-scoring published Class 1 reels (docs/class1_scores.md), for raising young-learner reel quality.",
+  "class1_topics": [
+    {
+      "subject": "Mathematics",
+      "topic": "How Much Can We Spend?",
+      "class": 1
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Vegetables On The Farm",
+      "class": 1
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Adding Vegetables Together",
+      "class": 1
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Inside, Outside, Left And Right",
+      "class": 1
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Making Ten With Fingers",
+      "class": 1
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Counting Mangoes",
+      "class": 1
+    }
   ]
 }
