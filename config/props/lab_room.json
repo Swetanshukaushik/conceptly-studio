@@ -313,6 +313,256 @@
     -2.3
    ],
    "settle": false
+  },
+  {
+   "type": "model",
+   "asset": "korean_fire_extinguisher_01",
+   "position": [
+    -2.95,
+    0,
+    -2.2
+   ],
+   "settle": false
+  },
+  {
+   "type": "model",
+   "asset": "wall_clock",
+   "position": [
+    0.9,
+    2.2,
+    -2.42
+   ],
+   "settle": false
+  },
+  {
+   "type": "model",
+   "asset": "steel_frame_shelves_01",
+   "position": [
+    3.5,
+    0,
+    -2.15
+   ],
+   "settle": false
+  },
+  {
+   "type": "model",
+   "asset": "cardboard_box_01",
+   "position": [
+    3.5,
+    0.95,
+    -2.15
+   ],
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    1.0,
+    0.72,
+    0.025
+   ],
+   "position": [
+    -0.9,
+    1.55,
+    -2.43
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "cardboard",
+    "color": "#c08a55"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    1.06,
+    0.78,
+    0.02
+   ],
+   "position": [
+    -0.9,
+    1.55,
+    -2.44
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "wood",
+    "color": "#6b4a2f"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.22,
+    0.26,
+    0.004
+   ],
+   "position": [
+    -1.2,
+    1.67,
+    -2.415
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "paper",
+    "color": "#fff4c2"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "sphere",
+   "radius": 0.012,
+   "position": [
+    -1.2,
+    1.78,
+    -2.41
+   ],
+   "material": {
+    "preset": "plastic",
+    "color": "#e0302c"
+   },
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.22,
+    0.26,
+    0.004
+   ],
+   "position": [
+    -0.88,
+    1.71,
+    -2.415
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "paper",
+    "color": "#cfe8ff"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "sphere",
+   "radius": 0.012,
+   "position": [
+    -0.88,
+    1.82,
+    -2.41
+   ],
+   "material": {
+    "preset": "plastic",
+    "color": "#2f7bd6"
+   },
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.22,
+    0.26,
+    0.004
+   ],
+   "position": [
+    -0.6,
+    1.65,
+    -2.415
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "paper",
+    "color": "#ffd6e0"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "sphere",
+   "radius": 0.012,
+   "position": [
+    -0.6,
+    1.76,
+    -2.41
+   ],
+   "material": {
+    "preset": "plastic",
+    "color": "#2fae5b"
+   },
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.22,
+    0.26,
+    0.004
+   ],
+   "position": [
+    -1.05,
+    1.37,
+    -2.415
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "paper",
+    "color": "#e0f5d0"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "sphere",
+   "radius": 0.012,
+   "position": [
+    -1.05,
+    1.48,
+    -2.41
+   ],
+   "material": {
+    "preset": "plastic",
+    "color": "#f2b632"
+   },
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.22,
+    0.26,
+    0.004
+   ],
+   "position": [
+    -0.68,
+    1.39,
+    -2.415
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "paper",
+    "color": "#ffffff"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "sphere",
+   "radius": 0.012,
+   "position": [
+    -0.68,
+    1.5,
+    -2.41
+   ],
+   "material": {
+    "preset": "plastic",
+    "color": "#e0302c"
+   },
+   "settle": false
   }
  ],
  "background": true

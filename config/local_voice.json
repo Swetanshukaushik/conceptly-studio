@@ -18,7 +18,7 @@
   },
   "hindi": {
     "engine": "edge",
-    "voice": "hi-IN-SwaraNeural",
+    "voice": "hi-IN-MadhurNeural",
     "rate": "-8%",
     "pitch": "+0Hz",
     "note": "Hindi teacher voice chosen by the user (2026-12-14). Microsoft neural voice via edge-tts: for commercial use, move to Azure Speech (same voice, licensed)."

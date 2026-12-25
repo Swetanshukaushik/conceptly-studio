@@ -149,6 +149,9 @@ export class Overlays {
       if (node.lines) node.lines.forEach((row, i) => { row.style.opacity = ease((t - (t0 + 0.2 + i * (it.step ?? 1.2))) / 0.4); });
       if (tag) {
         const target = S.objIndex[it.target]; if (!target) { this.warn(`Tag target "${it.target}" not found`); node.style.opacity = 0; continue; }
+        { const tx = String(it.text || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); let self = false;   // one caption per thing: no tag repeating a label, none on a piece that labels itself
+          if (target.userData.kind === 'group') target.traverse((m) => { if (m !== target && m.userData.kind === 'label' && m.visible) self = true; });
+          if (self || (tx && S.shownLabelTexts && [...S.shownLabelTexts].some((l) => l === tx || (tx.length > 3 && l.length > 3 && (l.includes(tx) || tx.includes(l)))))) { node.style.opacity = 0; continue; } }
         target.updateWorldMatrix(true, true); this.tmp.setFromMatrixPosition(target.matrixWorld);
         if (it.offset) this.tmp.add(new THREE.Vector3(...it.offset));
         else {   // a group's origin can sit in empty air (a kit piece, a model standing on its feet far from the part): point at the shape

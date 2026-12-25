@@ -300,6 +300,271 @@
     180,
     0
    ]
+  },
+  {
+   "type": "model",
+   "asset": "wall_clock",
+   "position": [
+    0,
+    2.33,
+    -2.42
+   ],
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    1.0,
+    0.72,
+    0.025
+   ],
+   "position": [
+    -1.8,
+    1.55,
+    -2.43
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "cardboard",
+    "color": "#c08a55"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    1.06,
+    0.78,
+    0.02
+   ],
+   "position": [
+    -1.8,
+    1.55,
+    -2.44
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "wood",
+    "color": "#6b4a2f"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.22,
+    0.26,
+    0.004
+   ],
+   "position": [
+    -2.1,
+    1.67,
+    -2.415
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "paper",
+    "color": "#fff4c2"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "sphere",
+   "radius": 0.012,
+   "position": [
+    -2.1,
+    1.78,
+    -2.41
+   ],
+   "material": {
+    "preset": "plastic",
+    "color": "#e0302c"
+   },
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.22,
+    0.26,
+    0.004
+   ],
+   "position": [
+    -1.78,
+    1.71,
+    -2.415
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "paper",
+    "color": "#cfe8ff"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "sphere",
+   "radius": 0.012,
+   "position": [
+    -1.78,
+    1.82,
+    -2.41
+   ],
+   "material": {
+    "preset": "plastic",
+    "color": "#2f7bd6"
+   },
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.22,
+    0.26,
+    0.004
+   ],
+   "position": [
+    -1.5,
+    1.65,
+    -2.415
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "paper",
+    "color": "#ffd6e0"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "sphere",
+   "radius": 0.012,
+   "position": [
+    -1.5,
+    1.76,
+    -2.41
+   ],
+   "material": {
+    "preset": "plastic",
+    "color": "#2fae5b"
+   },
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.22,
+    0.26,
+    0.004
+   ],
+   "position": [
+    -1.95,
+    1.37,
+    -2.415
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "paper",
+    "color": "#e0f5d0"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "sphere",
+   "radius": 0.012,
+   "position": [
+    -1.95,
+    1.48,
+    -2.41
+   ],
+   "material": {
+    "preset": "plastic",
+    "color": "#f2b632"
+   },
+   "settle": false
+  },
+  {
+   "type": "box",
+   "size": [
+    0.22,
+    0.26,
+    0.004
+   ],
+   "position": [
+    -1.58,
+    1.39,
+    -2.415
+   ],
+   "material": {
+    "preset": "matte",
+    "surface": "paper",
+    "color": "#ffffff"
+   },
+   "castShadow": false,
+   "settle": false
+  },
+  {
+   "type": "sphere",
+   "radius": 0.012,
+   "position": [
+    -1.58,
+    1.5,
+    -2.41
+   ],
+   "material": {
+    "preset": "plastic",
+    "color": "#e0302c"
+   },
+   "settle": false
+  },
+  {
+   "type": "model",
+   "asset": "SchoolDesk_01",
+   "position": [
+    1.9,
+    0,
+    -2.05
+   ],
+   "settle": false
+  },
+  {
+   "type": "model",
+   "asset": "SchoolChair_01",
+   "position": [
+    1.9,
+    0,
+    -1.45
+   ],
+   "settle": false,
+   "rotation": [
+    0,
+    180,
+    0
+   ]
+  },
+  {
+   "type": "model",
+   "asset": "potted_plant_02",
+   "position": [
+    -3.7,
+    0,
+    -1.7
+   ],
+   "settle": false
+  },
+  {
+   "type": "model",
+   "asset": "alarm_clock_01",
+   "position": [
+    3.0,
+    0.76,
+    -1.95
+   ],
+   "settle": false
   }
  ],
  "background": true

@@ -175,6 +175,37 @@ function accent(words, T) {
   return Math.min(1, a);
 }
 
+// Talking gestures, as a real explainer moves: each stressed word picks one gesture (right hand opens to the side, left hand
+// opens, both palms turn up, a forward beat), eased in, held while the word is said and let go; a question ends in a small
+// palms-out shrug; every sentence gets its own slight head tilt. Pure functions of time, so every render agrees.
+const ghash = (k) => { const x = Math.sin(k * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const GEST = [
+  { r: [[-0.1, 0.1, 0.06], [-0.38, 0.5, 0.12]] },                                   // right hand opens out to the side
+  { l: [[0.1, 0.1, 0.06], [0.38, 0.5, 0.12]] },                                     // left hand opens out
+  { l: [[0.06, 0.06, 0.1], [0.26, 0.34, 0.2]], r: [[-0.06, 0.06, 0.1], [-0.26, 0.34, 0.2]] },   // both palms up: "you see?"
+  { r: [[0, 0.12, 0.16], [0.04, 0.3, 0.4]] },                                       // a beat forward, towards the viewer
+];
+function talkGesture(words, T) {
+  const out = { l: [[0, 0, 0], [0, 0, 0]], r: [[0, 0, 0], [0, 0, 0]], shrug: 0, tilt: [0, 0], lean: 0 };
+  if (!words || !words.length) return out;
+  let si = 0, sStart = words[0].t0, lastEnd = -1;
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i], txt = String(w.w || ''), n = txt.replace(/[^\p{L}\p{N}]/gu, '').length, t1 = w.t1 ?? w.t0 + 0.35;
+    if (w.t0 > T + 0.5) break;
+    if (n >= 4 && i % 2 === 0 || n >= 7) {   // not every word: every other stressed word, and every long one
+      const k = ease((T - w.t0 + 0.18) / 0.22) * (1 - ease((T - t1 - 0.25) / 0.4)) * Math.min(1, n / 6);
+      if (k > 0) { const g = GEST[Math.floor(ghash(i) * GEST.length)]; for (const sd of ['l', 'r']) if (g[sd]) for (const j of [0, 1]) for (const c of [0, 1, 2]) out[sd][j][c] += g[sd][j][c] * k; }
+    }
+    if (/[?]$/.test(txt)) out.shrug = Math.max(out.shrug, ease((T - t1 + 0.1) / 0.25) * (1 - ease((T - t1 - 0.6) / 0.45)));
+    if (/[.!?]$/.test(txt)) { if (T >= t1) { si++; sStart = t1; } }
+    lastEnd = t1;
+  }
+  const a = (ghash(si * 7.3) - 0.5) * 8, b = (ghash(si * 3.1 + 2) - 0.5) * 8, prev = [(ghash((si - 1) * 7.3) - 0.5) * 8, (ghash((si - 1) * 3.1 + 2) - 0.5) * 8], k = ease((T - sStart) / 0.6);
+  out.tilt = [prev[0] + (a - prev[0]) * k, prev[1] + (b - prev[1]) * k];
+  out.lean = T < lastEnd + 0.6 ? ease((T - words[0].t0 + 0.3) / 0.6) : 1 - ease((T - lastEnd - 0.6) / 0.8);
+  return out;
+}
+
 // ---------------------------------------------------------------------------------------------------------------
 // A presenter inside the scene (scene key `presenter`), as a pure function of the scene time t:
 //   { "at": [x, z], "face": "camera" | "<object id>" | degrees, "speed": 0.9, "y": 0, "scale": 1,
@@ -387,13 +418,20 @@ export class HumanNarrator {
         this.node.updateMatrixWorld(true);
       }
     }
+    const free0 = (1 - busy) * (W ? 1 - Math.max(W.walkW, W.sit ? W.sit.w : 0, ...W.holds.map((h) => h.holdW || 0)) : 1);
+    const TG = talking && free0 > 0 ? talkGesture(words, T) : { l: [[0, 0, 0], [0, 0, 0]], r: [[0, 0, 0], [0, 0, 0]], shrug: 0, tilt: [0, 0], lean: 0 };
+    if (free0 > 0) {   // talking hands and a shrug at questions, on top of the pose
+      const add = (v, d, k) => v.map((x, i) => x + d[i] * k), sh = TG.shrug * free0;
+      arms = { l: [add(arms.l[0], TG.l[0], free0), add(add(arms.l[1], TG.l[1], free0), [0.3, 0.25, 0.1], sh)],
+               r: [add(arms.r[0], TG.r[0], free0), add(add(arms.r[1], TG.r[1], free0), [-0.3, 0.25, 0.1], sh)] };
+    }
     // trunk and head first (the arms hang from them), then the arms
     const ws = Math.sin(T * 2 * Math.PI / 7.3 + 0.8) * (W ? 1 - Math.max(W.walkW, W.sit ? W.sit.w : 0) : 1);   // weight from hip to hip
-    if (!W || (!W.walkW && !W.sit)) this.turn('hips', [0, 0, 1.3 * ws]);
-    this.turn('spine', [breath * 0.6 + turns.spine[0] + acc * 1.2, sway * 1.2 + turns.spine[1], sway * 0.5 + turns.spine[2] - 2.0 * ws]);
+    if (!W || (!W.walkW && !W.sit)) this.turn('hips', [0, 0, 2.2 * ws]);
+    this.turn('spine', [breath * 0.6 + turns.spine[0] + acc * 1.2 + 2.0 * TG.lean * free0, sway * 1.2 + turns.spine[1], sway * 0.5 + turns.spine[2] - 3.0 * ws]);
     this.turn('chest', [breath * 1.0, 0, 0]);
     this.turn('neck', [Math.sin(T * 1.7) * 1.0 + beat * 2 + look[0] * 0.4, Math.sin(T * 0.77) * 2.2 + look[1] * 0.4, 0]);
-    this.turn('head', [Math.sin(T * 1.13 + 0.4) * 1.5 + beat * 2 + acc * 4.5 + turns.head[0] + look[0] * 0.6, Math.sin(T * 0.61 + 2) * 3 + turns.head[1] + look[1] * 0.6, Math.sin(T * 0.47) * 1.4 + turns.head[2]]);
+    this.turn('head', [Math.sin(T * 1.13 + 0.4) * 1.5 + beat * 2 + acc * 4.5 + turns.head[0] + look[0] * 0.6 - TG.shrug * 3, Math.sin(T * 0.61 + 2) * 3 + turns.head[1] + look[1] * 0.6 + TG.tilt[1], Math.sin(T * 0.47) * 1.4 + turns.head[2] + TG.tilt[0] + TG.shrug * 4]);
     const free = 1 - busy, gest = (v, s) => [v[0] + s * beat * 0.1 * Math.sin(T * 5.3 + s), v[1] + beat * 0.06 * Math.sin(T * 4.1 + s) + acc * free * (s < 0 ? 0.32 : 0.14), v[2] + acc * free * 0.12];   // hand beats on stressed words
     this.aim('lu', arms.l[0]); this.aim('ll', gest(arms.l[1], 1));
     this.aim('ru', arms.r[0]); this.aim('rl', [arms.r[1][0] + waving * 0.35 * Math.sin(T * 9), ...gest(arms.r[1], -1).slice(1)]);

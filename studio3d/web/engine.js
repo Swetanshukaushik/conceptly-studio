@@ -1792,7 +1792,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       default: warn(`Unknown object type "${o.type}"`); node = new THREE.Group();
     }
 
-    node.name = o.id || o.type; node.userData.kind = o.type; node.userData.autosize = o.type === 'label' && !!(o.id || o.pin) && o.autosize !== false; node.userData.fixed = o.type === 'label' && o.autosize === false; node.userData.noGrass = !!o.noGrass; node.userData.background = !!o.background; node.userData.helper = !!o.helper; if (o.settle === false) node.userData.settle = false; if (o.separate === false) node.userData.separate = false; if (o.prefab) node.userData.prefab = o.prefab;
+    node.name = o.id || o.type; node.userData.kind = o.type; node.userData.autosize = o.type === 'label' && !!(o.id || o.pin) && o.autosize !== false; node.userData.fixed = o.type === 'label' && o.autosize === false; node.userData.noGrass = !!o.noGrass; node.userData.background = !!o.background; node.userData.helper = !!o.helper; if (o.type === 'label') { node.userData.labelText = o.text; node.userData.pinTarget = o.pin || null; node.userData.appearAt = o.appear && typeof o.appear.at === 'number' ? o.appear.at : 0; } if (o.settle === false) node.userData.settle = false; if (o.separate === false) node.userData.separate = false; if (o.prefab) node.userData.prefab = o.prefab;
     if (o.id) index[o.id] = node;
     node.traverse((n) => { if (n.isMesh) { n.castShadow = castShadow; n.receiveShadow = o.receiveShadow !== false; } });
 
@@ -2065,6 +2065,30 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
   // Named labels stay readable and in the picture whatever the camera does: one too small on screen is scaled up (it grows
   // upwards, so it stays on what it names) and one running off an edge of the window is slid back inside. Applied every
   // frame after the camera is placed; positions and scales are rebuilt every frame, so nothing accumulates.
+  // One caption per thing: a label saying what another object's label already says is hidden (repeats inside one teaching
+  // piece, like "1/2" on both halves, are meant and stay); a designer label or tag on a piece that labels itself is hidden;
+  // several labels pinned to one object show only the newest. Fixed labels (numbers on a scale or a board) are never touched.
+  dedupeLabels(S) {
+    const labs = [];
+    S.root.traverse((n) => { if (n.userData.kind !== 'label' || !n.visible || n.userData.fixed) return; for (let q = n.parent; q && q !== S.root; q = q.parent) if (!q.visible) return; labs.push(n); });
+    const norm = (x) => String(x || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const top = (n) => { let q = n; while (q.parent && q.parent !== S.root) q = q.parent; return q; };
+    const selfLabelled = new Map(), isSelf = (g) => { if (!selfLabelled.has(g)) { let has = false; g.traverse((m) => { if (m !== g && m.userData.kind === 'label') has = true; }); selfLabelled.set(g, has); } return selfLabelled.get(g); };
+    labs.sort((a, b) => (a.userData.appearAt ?? 0) - (b.userData.appearAt ?? 0));
+    const newestPin = new Map();
+    for (const n of labs) if (n.userData.pinTarget) newestPin.set(n.userData.pinTarget, n);
+    const seen = [];
+    for (const n of labs) {
+      const tx = norm(n.userData.labelText), owner = top(n), pin = n.userData.pinTarget;
+      let hide = !!tx && seen.some((s) => s.owner !== owner && (s.tx === tx || (tx.length > 3 && s.tx.length > 3 && (s.tx.includes(tx) || tx.includes(s.tx)))));
+      if (pin && newestPin.get(pin) !== n) hide = true;
+      if (pin && owner === n) { const tg = S.objIndex[pin]; if (tg && tg.userData.kind === 'group' && tg !== n && isSelf(tg)) hide = true; }
+      if (hide) { n.visible = false; continue; }
+      if (tx) seen.push({ tx, owner });
+    }
+    S.shownLabelTexts = new Set(seen.map((x) => x.tx));
+  }
+
   fitLabels(S, cam) {
     const minShare = this.cfg.renderer.labelMinShare ?? 0.054, maxGrow = 3.2;   // words at least ~2.7% of the frame height: readable on a phone
     const full = !(this.layout.overlayAnchors && this.win.height < this.cfg.canvas.height);
@@ -2594,6 +2618,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     cam.lookAt(pose.tgt); cam.updateMatrixWorld(true);
     S.root.traverse((n) => { if (n.userData.billboard) n.quaternion.copy(cam.quaternion); });
     this.capParticles(S, cam);
+    this.dedupeLabels(S);
     this.fitLabels(S, cam);
     if (this.cfg.renderer.faintOutline !== false && S.spec.outlines !== false) this.outlineFaint(S, cam);
     if (S.photo) { this.placePhoto(S.photo, cam); S.photo.update(T, t, this.voiceFn, S.nods); }

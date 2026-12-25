@@ -29,7 +29,7 @@
   "captions": {
     "wordsPerChunk": 4,
     "bottomOffsetFromSafe": 40,
-    "fontSize": 66,
+    "fontSize": 56,
     "weight": 800,
     "activeScale": 1.08,
     "popSeconds": 0.14,
