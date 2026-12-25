@@ -89,8 +89,8 @@
     "preset": "slow",
     "pixFmt": "yuv420p",
     "screenshotQuality": 100,
-    "maxrate": "16M",
-    "bufsize": "32M",
+    "maxrate": "6M",
+    "bufsize": "12M",
     "tune": "animation",
     "note": "crf 17 + tune animation keeps flat colour areas and thin lines clean; screenshotQuality 100 avoids double JPEG loss. loudnorm brings the voice and music to -14 LUFS (the level phones and social apps play at); the recorded voice files themselves are untouched.",
     "loudnorm": "loudnorm=I=-14:TP=-1.5:LRA=11"
