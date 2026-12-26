@@ -1,0 +1,127 @@
+{
+ "about": "A ripe mango (real size, about 12 cm long) lying on its side, with a short stem and a leaf. Use for counting fruit, a fruit stall, a plate of mangoes; param skin colours it (green raw mango: skin #8fb33a).",
+ "params_doc": {
+  "skin": "skin colour (green raw mango: #8fb33a)"
+ },
+ "params": {
+  "skin": "#f2a11e"
+ },
+ "bounds": {
+  "size": [
+   0.12,
+   0.075
+  ],
+  "center": [
+   0,
+   0.037
+  ]
+ },
+ "objects": [
+  {
+   "type": "lathe",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.018,
+     0.004
+    ],
+    [
+     0.031,
+     0.015
+    ],
+    [
+     0.039,
+     0.036
+    ],
+    [
+     0.042,
+     0.062
+    ],
+    [
+     0.04,
+     0.088
+    ],
+    [
+     0.032,
+     0.107
+    ],
+    [
+     0.017,
+     0.12
+    ],
+    [
+     0,
+     0.125
+    ]
+   ],
+   "smooth": true,
+   "rotation": [
+    0,
+    0,
+    90
+   ],
+   "scale": [
+    1,
+    1,
+    0.82
+   ],
+   "position": [
+    0.06,
+    0.037,
+    0
+   ],
+   "material": {
+    "preset": "organic",
+    "color": "${skin}",
+    "roughness": 0.38,
+    "clearcoat": 0.4
+   }
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.003,
+   "height": 0.012,
+   "rotation": [
+    0,
+    0,
+    90
+   ],
+   "position": [
+    -0.064,
+    0.04,
+    0
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#5a3e22"
+   }
+  },
+  {
+   "type": "sphere",
+   "radius": 0.022,
+   "scale": [
+    1.5,
+    0.12,
+    0.5
+   ],
+   "rotation": [
+    0,
+    0,
+    35
+   ],
+   "position": [
+    -0.07,
+    0.062,
+    0
+   ],
+   "material": {
+    "preset": "organic",
+    "color": "#3f7a2a",
+    "roughness": 0.55
+   }
+  }
+ ]
+}

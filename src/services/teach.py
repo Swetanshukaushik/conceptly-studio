@@ -25,7 +25,7 @@ from typing import Any, Dict, List
 def thali(r: float = 0.42) -> Dict[str, Any]:
     """A steel thali (plate) with its raised rim, turned from a profile; brushed steel, as in an Indian kitchen."""
     prof = [[0, 0], [r * 0.93, 0], [r * 0.97, r * 0.02], [r, r * 0.085], [r * 0.975, r * 0.09], [r * 0.94, r * 0.03], [0, r * 0.03]]
-    return {"type": "lathe", "profile": [[round(x, 4), round(y, 4)] for x, y in prof], "material": {"preset": "metal", "color": "#cfd3d8", "roughness": 0.32, "surface": "brushed_steel"}}
+    return {"type": "lathe", "profile": [[round(x, 4), round(y, 4)] for x, y in prof], "material": {"preset": "metal", "color": "#e2e5e9", "roughness": 0.48, "metalness": 0.85}}   # satin steel: a mirror finish only reflects the dark room
 
 
 PLATE = thali()
@@ -37,7 +37,20 @@ def _w(item: Dict[str, Any]) -> float:
 
 
 def _h(item: Dict[str, Any]) -> float:
-    return float(item.get("height", item.get("size", [0, 0, 0])[1] if isinstance(item.get("size"), list) and len(item.get("size")) > 1 else _w(item)))
+    """How tall one thing stands: its own height or size, a prop's real bounds (a carrot lies low, a mango is 7 cm), else its width."""
+    if item.get("height") is not None:
+        return float(item["height"])
+    if isinstance(item.get("size"), list) and len(item["size"]) > 1:
+        return float(item["size"][1])
+    if item.get("type") == "prop" and item.get("prefab"):
+        try:
+            from src.services.config_loader import load_json
+            b = (load_json(f"props/{item['prefab']}.json") or {}).get("bounds") or {}
+            if isinstance(b.get("size"), list) and len(b["size"]) > 1:
+                return float(b["size"][1])
+        except Exception:
+            pass
+    return _w(item)
 
 
 def _thing(item: Dict[str, Any], oid: str, pos: List[float], **extra: Any) -> Dict[str, Any]:
@@ -263,6 +276,9 @@ def count_along(o: Dict[str, Any], children: List[Dict[str, Any]]) -> None:
         for j, c in enumerate(row[:20]):
             when = {"word": NUM_WORDS[j + 1], "chain": f"{o['id']}_{r}", "fallback": round(t0 + gap * k, 2)}
             c.setdefault("do", []).extend([{"hop": 0.12, "at": dict(when), "dur": 0.35}, {"pulse": 0.18, "at": dict(when), "dur": 0.35}])
+            if o.get("numbers", True):   # its number appears on it as it is said, and stays: the count is seen, not only heard
+                children.append({"type": "label", "id": f"{c['id']}_n", "text": str(j + 1), "pin": c["id"], "size": 0.13, "color": "accent",
+                                 "autosize": False, "appear": {"at": dict(when), "style": "pop"}})
             k += 1
 
 

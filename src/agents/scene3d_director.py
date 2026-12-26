@@ -38,7 +38,9 @@ YOUNG_VIEWERS = (
     "Fit the camera to the counted things only. One short label per group, never a label on every item. Albie, when he is in "
     "the beat, does what is said (points at, counts, gives) beside the heroes, never in front of them. Set every beat inside one "
     "real room (look hall_real with set: home_room, market_room, classroom_room or kitchen_room) or a real outdoor look (farm_real, garden_real), "
-    "never a flat coloured backdrop or a painted wall of your own.\n\n"
+    "never a flat coloured backdrop or a painted wall of your own. Everything must look REAL, not cartoon: fruit and vegetables "
+    "are the props mango and carrot or the scanned food_* models (food_apple_01, food_lime_01, lemon, bananas, sweet_potato, "
+    "yellow_onion), never kenney_* or quaternius_* low-poly models and never coloured spheres.\n\n"
 )
 
 
@@ -569,20 +571,32 @@ class Scene3DDirector:
                    ("classroom_room", r"\b(school|class|teacher|student|blackboard|chalk)"),
                    ("kitchen_room", r"\b(kitchen|cook|roti|plate|bowl|eat|food|biscuit)"))
 
+    NUMBER_WORDS = ("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")
+
+    @classmethod
+    def _counts_aloud(cls, text: str) -> bool:
+        """The narration counts things: two or more number words (or digits), or the word count/counting with a number."""
+        words = re.findall(r"[a-z]+|\d+", text.lower())
+        nums = [w for w in words if w in cls.NUMBER_WORDS or (w.isdigit() and 0 < int(w) <= 20)]
+        return len(nums) >= 2 or (bool(nums) and any(w.startswith("count") for w in words))
+
     @classmethod
     def _young_world(cls, plan: Any, designs: Dict[int, Dict[str, Any]], text: str) -> None:
         """Classes 1-3: a real, photographed-light room for every indoor beat (hall_real with the room kit as its `set`: the designer's
         own room, else one picked from the story: market, classroom, kitchen, else a home), never an empty backdrop. A real outdoor
         look the designer chose (a farm, a park, a lake) is kept as it is."""
-        if str(plan.look).endswith("_real") and plan.look != "hall_real":
-            return
-        plan.look = "hall_real"
+        outdoor = str(plan.look).endswith("_real") and plan.look != "hall_real"
+        if not outdoor:
+            plan.look = "hall_real"
         rooms = [o.get("prefab") for d in designs.values() for o in d.get("objects") or [] if isinstance(o, dict) and str(o.get("prefab", "")).endswith("_room")]
         rooms += [d.get("set") for d in designs.values() if isinstance(d.get("set"), str) and d.get("set").endswith("_room")]
-        room = rooms[0] if rooms else next((r for r, pat in cls.YOUNG_ROOMS if re.search(pat, text.lower())), "home_room")
+        room = None if outdoor else rooms[0] if rooms else next((r for r, pat in cls.YOUNG_ROOMS if re.search(pat, text.lower())), "home_room")
+        counting = {"combine", "take_away", "groups", "share", "compare", "pay", "sort"}
         for d in designs.values():
-            if not any(isinstance(o, dict) and str(o.get("prefab", "")).endswith("_room") for o in d.get("objects") or []):
+            if room and not any(isinstance(o, dict) and str(o.get("prefab", "")).endswith("_room") for o in d.get("objects") or []):
                 d.setdefault("set", room)
+            if any(isinstance(o, dict) and o.get("type") == "teach" and o.get("move") in counting for o in d.get("objects") or []):
+                d.setdefault("camera", {}).setdefault("people", False)   # frame the counted things; people may run off the edge
 
     @classmethod
     def _is_soft(cls, msg: str) -> bool:
@@ -691,6 +705,18 @@ class Scene3DDirector:
             if missing:
                 out.append("hero piece: the script names a teaching piece these beats are built on, but the design does not use it: " + "; ".join(missing)
                            + ". Build it as a `teach` object with that move and the numbers in the beat's visual (the kit draws it exactly).")
+            if _YOUNG.get():   # young viewers: a beat that counts aloud is built on a counting piece, so the count is seen exactly
+                counting = {"combine", "take_away", "groups", "share", "compare", "pay", "sort"}
+                need = []
+                for bt in beats:
+                    if not cls._counts_aloud(bt.get("text", "")):
+                        continue
+                    sc = by_beat.get(bt["beat"])
+                    if sc and not any(o.type == "teach" and (o.model_extra or {}).get("move") in counting for o in sc.objects):
+                        need.append(bt["beat"])
+                if need:
+                    out.append(f"hero piece: beats {need} count aloud but build the things by hand: use a counting teach piece (combine, take_away, groups, "
+                               "compare, share, pay, sort) with real items (props mango, carrot, rupee_coin or library models) and count_along: true")
             bare = [s.beat for s in p.scenes if not s.must_show]
             if bare:
                 out.append(f"must_show is empty for beats {bare}: for every beat list the 1 to 4 things its narration promises the viewer will see, with the ids of the objects that show them, and build them")

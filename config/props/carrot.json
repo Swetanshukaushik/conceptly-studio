@@ -1,0 +1,134 @@
+{
+ "about": "A fresh carrot (real size, about 16 cm long) lying on its side with its green tops. Use for counting vegetables, a vegetable stall, a basket.",
+ "params_doc": {
+  "skin": "carrot colour"
+ },
+ "params": {
+  "skin": "#e46f1b"
+ },
+ "bounds": {
+  "size": [
+   0.2,
+   0.046
+  ],
+  "center": [
+   0,
+   0.023
+  ]
+ },
+ "objects": [
+  {
+   "type": "lathe",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.004,
+     0.01
+    ],
+    [
+     0.011,
+     0.045
+    ],
+    [
+     0.017,
+     0.09
+    ],
+    [
+     0.022,
+     0.13
+    ],
+    [
+     0.023,
+     0.15
+    ],
+    [
+     0.015,
+     0.158
+    ],
+    [
+     0,
+     0.16
+    ]
+   ],
+   "smooth": true,
+   "rotation": [
+    0,
+    0,
+    -90
+   ],
+   "position": [
+    -0.08,
+    0.023,
+    0
+   ],
+   "material": {
+    "preset": "organic",
+    "color": "${skin}",
+    "roughness": 0.62
+   }
+  },
+  {
+   "type": "cone",
+   "radius": 0.004,
+   "height": 0.07,
+   "rotation": [
+    0,
+    0,
+    98
+   ],
+   "position": [
+    -0.115,
+    0.022,
+    -0.004
+   ],
+   "material": {
+    "preset": "organic",
+    "color": "#4f8f2f",
+    "roughness": 0.6
+   }
+  },
+  {
+   "type": "cone",
+   "radius": 0.004,
+   "height": 0.07,
+   "rotation": [
+    0,
+    20,
+    84
+   ],
+   "position": [
+    -0.115,
+    0.026,
+    0.0
+   ],
+   "material": {
+    "preset": "organic",
+    "color": "#4f8f2f",
+    "roughness": 0.6
+   }
+  },
+  {
+   "type": "cone",
+   "radius": 0.004,
+   "height": 0.07,
+   "rotation": [
+    0,
+    -25,
+    92
+   ],
+   "position": [
+    -0.115,
+    0.03,
+    0.004
+   ],
+   "material": {
+    "preset": "organic",
+    "color": "#4f8f2f",
+    "roughness": 0.6
+   }
+  }
+ ]
+}
