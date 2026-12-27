@@ -120,7 +120,7 @@ class Studio3DEngine:
             raise Studio3DError(f"studio3d produced no result (exit {res.returncode}): {res.stderr[-1500:]}")
         result = json.loads(lines[-1])
         if not result.get("ok") and "problems" not in result:
-            raise Studio3DError(f"studio3d failed: {result.get('error', '')[-1500:]}\n{res.stderr[-800:]}")
+            raise Studio3DError(f"studio3d failed: {(lambda e: e if len(e) <= 1500 else e[:700] + ' ... ' + e[-700:])(result.get('error', ''))}\n{res.stderr[-800:]}")
         return result
 
     @classmethod

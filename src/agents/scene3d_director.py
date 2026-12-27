@@ -327,7 +327,7 @@ class Scene3DDirector:
         )
 
     # ---------- validation helpers ----------
-    SOFT_MARKERS = ("the subject fills only", "behind the narrator's portrait", "should be a plain number or expression, not a list", "Unknown material preset", "Unknown pose", "pop word", "cropped by the edge", "card", "sits on a bright area", "washed out", "entirely out of shot", "overlap each other", "tiny on screen", "too small to read", "faster than its", "accuracy (check)")
+    SOFT_MARKERS = ("the subject fills only", "behind the narrator's portrait", "should be a plain number or expression, not a list", "Unknown material preset", "Unknown pose", "pop word", "cropped by the edge", "card", "sits on a bright area", "washed out", "entirely out of shot", "overlap each other", "tiny on screen", "too small to read", "faster than its", "accuracy (check)", "no room beside the other labels")
 
     @staticmethod
     def _norm(msg: str) -> str:
