@@ -1,4 +1,4 @@
-"""Re-render a live Class 6 reel with the current engine (optionally with a new scene design) and publish it, one reel at a time.
+"""Re-render a live reel (any class) with the current engine (optionally with a new scene design) and publish it, one reel at a time.
 
   venv/bin/python scripts/publish_revisual.py <job prefix> [--design content/revisuals/x.json]            check and render only
   venv/bin/python scripts/publish_revisual.py <job prefix> [--design ...] --apply                          also upload and repoint the live reel
@@ -15,6 +15,7 @@ import os
 import re
 import subprocess
 import sys
+import urllib.error
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -35,17 +36,29 @@ def env():
     return out
 
 
-def live_entry(job_id):
+def live_entry(job):
+    """The live app rows of a published reel: the Class 6 bundle, else the stable ids the app publisher gives every reel."""
     b = json.load(open(os.path.join(ROOT, "output", "class6_app_bundle.json")))
     for c in b["chapters"]:
         for t in c["topics"]:
-            if t["studioJobId"] == job_id:
-                return t
-    raise SystemExit(f"job {job_id} is not one of the live Class 6 reels")
+            if t["studioJobId"] == job.id:
+                return {**t, "folder": "class6"}
+    if job.status != "PUBLISHED":
+        raise SystemExit(f"job {job.id} is not published in the app")
+    from src.services import app_publish
+    t = app_publish.bundle_for(job)["chapters"][0]["topics"][0]
+    return {**t, "folder": f"class{int(job.class_level or 0)}"}
 
 
 def api_reel(topic_id):
-    data = json.load(urllib.request.urlopen(f"{API}/topics/{topic_id}/reels", timeout=90))
+    import time
+    for wait in (0, 20, 60, 120):   # the public API rate-limits bursts (429): wait and ask again
+        time.sleep(wait)
+        try:
+            data = json.load(urllib.request.urlopen(f"{API}/topics/{topic_id}/reels", timeout=90)); break
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or wait == 120:
+                raise
     data = data if isinstance(data, list) else data.get("data", data)
     return data[0]
 
@@ -95,7 +108,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     from src.engines.render.tier_free.studio3d_engine import Studio3DEngine
     job = rerender_job.load(a.job)
-    entry = live_entry(job.id)
+    entry = live_entry(job)
     if a.rollback:
         return rollback(entry)
     spec, folder = rerender_job.build(job)
@@ -121,10 +134,10 @@ def main(argv=None):
     if not a.apply:
         report["result"] = "rendered and checked (not published: pass --apply)"; print(json.dumps(report, indent=1)); return 0
     e = env(); url = e["SUPABASE_URL"].rstrip("/"); key = e["SUPABASE_SERVICE_KEY"]
-    req = urllib.request.Request(f"{url}/storage/v1/object/reels/class6/{name}", data=open(out, "rb").read(), method="POST",
+    req = urllib.request.Request(f"{url}/storage/v1/object/reels/{entry['folder']}/{name}", data=open(out, "rb").read(), method="POST",
                                  headers={"Authorization": f"Bearer {key}", "apikey": key, "Content-Type": "video/mp4", "x-upsert": "false", "Cache-Control": "public, max-age=31536000"})
     urllib.request.urlopen(req, timeout=600)
-    public = f"{url}/storage/v1/object/public/reels/class6/{name}"
+    public = f"{url}/storage/v1/object/public/reels/{entry['folder']}/{name}"
     head = urllib.request.urlopen(urllib.request.Request(public, method="HEAD"), timeout=60)
     if head.status != 200 or int(head.headers.get("Content-Length", 0)) != os.path.getsize(out):
         report["result"] = "refused: uploaded file not publicly reachable intact"; print(json.dumps(report, indent=1)); return 4
