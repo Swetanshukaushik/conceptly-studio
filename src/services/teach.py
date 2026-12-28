@@ -32,6 +32,24 @@ PLATE = thali()
 TRAY = {"type": "box", "size": [1.4, 0.05, 0.7], "material": {"preset": "matte", "color": "#9a6a40", "surface": "wood"}, "bevel": 0.02}
 
 
+def _items_as_objects(v: Any) -> Any:
+    """The designer sometimes names a thing ("item": "mango") instead of describing it: a known prop becomes that prop, anything else a labelled box."""
+    if isinstance(v, list):
+        return [_items_as_objects(x) for x in v]
+    if not isinstance(v, dict):
+        return v
+    out = {}
+    for k, x in v.items():
+        if k == "item" and isinstance(x, str):
+            from pathlib import Path
+            name = x.strip().lower().replace(" ", "_")
+            known = (Path(__file__).resolve().parents[2] / "config" / "props" / f"{name}.json").exists()
+            out[k] = {"type": "prop", "prefab": name} if known else {"type": "box", "size": [0.22, 0.22, 0.22], "label": x}
+        else:
+            out[k] = _items_as_objects(x)
+    return out
+
+
 def _w(item: Dict[str, Any]) -> float:
     return float(item.get("width", 0.28))
 
@@ -322,9 +340,10 @@ def expand(design: Dict[str, Any]) -> List[str]:
                 o_in = {**o_in, "step": min(float(o_in.get("step", 1.1)), lim / n)}
             if float(o_in.get("dur", 99)) > lim:
                 o_in = {**o_in, "dur": round(lim, 2)}
+        o_in = _items_as_objects(o_in)
         try:
             children = fn(o_in)
-        except (KeyError, TypeError, ValueError) as e:
+        except (KeyError, TypeError, ValueError, AttributeError) as e:
             problems.append(f"teach '{o['id']}' ({o['move']}): missing or bad field {e}")
             children = []
         if o.get("count_along") and o["move"] in ("combine", "groups", "take_away", "compare", "pay"):
