@@ -1,9 +1,9 @@
 # Class 2 Mathematics: published reels and scores
 
-21 of the 22 Class 2 maths reels (Joyful Mathematics, chapters 1 to 11, two topics each) were built on the free engine (Claude Code) and published to the app on 2026-12-27/28. This is the first full batch made with the young-learner features: counting along, real rooms and the real sky. Copies are in `For Youtube/Class 2 Mathematics`.
+All 22 Class 2 maths reels (Joyful Mathematics, chapters 1 to 11, two topics each) were built on the free engine (Claude Code) and published to the app on 2026-12-27/28. This is the first full batch made with the young-learner features: counting along, real rooms and the real sky. Copies are in `For Youtube/Class 2 Mathematics`.
 Scores: the vision reviewer judges one frame from the middle of every scene of the final published video, 0 to 10 (`scripts/review_published.py`; details per reel in `output/reviews/<job>.json`).
 
-**Mean 5.20 / 10** over 21 reels (best 6.0, worst 4.3); Class 1 was 5.20. 761 scene notes in all.
+**Mean 5.20 / 10** over 22 reels (best 6.0, worst 4.3); Class 1 was 5.20. 761 scene notes in all.
 
 | Score | Reel | Job | Scenes | Scenes under 6 |
 |---|---|---|---|---|
@@ -19,6 +19,7 @@ Scores: the vision reviewer judges one frame from the middle of every scene of t
 | 5.5 | Counting Shells At The Beach | 6201281a | 11 | 5 |
 | 5.4 | Shadows And Light | 548a5411 | 9 | 4 |
 | 5.4 | Weather And Clothes | fc09aee8 | 10 | 6 |
+| 5.1 | Which Costs More | 09a807c8 | 11 | 8 |
 | 5.0 | Adding With Jumps | 5bfda225 | 9 | 7 |
 | 4.9 | Shapes In Everyday Things | 1b5d9997 | 11 | 8 |
 | 4.9 | Drawing Patterns With Lines | 27810b0e | 7 | 6 |
