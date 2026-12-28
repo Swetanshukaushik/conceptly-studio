@@ -1505,7 +1505,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       }
       return { x0, x1, y0, y1, a: Math.max(1e-6, (x1 - x0) * (y1 - y0)), z: bx.getCenter(q).sub(eye).dot(f) };
     };
-    const meshes = []; for (const n of root.children) { if (!n.userData.kind || skip.has(n.userData.kind) || n.userData.helper) continue; n.traverse((m) => { if (m.isMesh && m.geometry && !m.userData.helper) { m.userData._top = n; meshes.push(m); } }); }
+    const meshes = []; for (const n of root.children) { if (!n.userData.kind || skip.has(n.userData.kind) || n.userData.helper) continue; n.traverse((m) => { if (m.isMesh && m.geometry && !m.userData.helper && !m.isLine2 && !m.isLineSegments2 && !m.isInstancedMesh) { m.userData._top = n; meshes.push(m); } }); }   // fat lines need a camera to be hit: never rest on them
     const ray = new THREE.Raycaster();
     const restsOn = (it) => {   // a short ray down from its base meets something (the floor at y = 0 does not count: standing things may slide)
       const B = it.box, h = Math.max(1e-3, B.max.y - B.min.y), upm = scope.unitsPerMetre || 1; if (B.min.y < 0.03 * upm) return false;
