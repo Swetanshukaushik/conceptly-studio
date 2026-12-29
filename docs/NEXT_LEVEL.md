@@ -139,3 +139,30 @@ hand-set poses.
 - English TTS: [Modal open-source TTS](https://modal.com/blog/open-source-tts), [Cekura TTS guide](https://www.cekura.ai/blogs/open-source-tts)
 - Music: [ACE-Step 1.5](https://github.com/ACE-Step/ACE-Step-1.5), [ACE-Step 1.5 paper](https://arxiv.org/abs/2602.00744), [Stable Audio Open terms](https://techcrunch.com/2024/06/05/stability-ai-releases-a-sound-generator/)
 - Assets: [Poly Haven](https://polyhaven.com), [free 3D model sites](https://app.cinevva.com/guides/free-3d-model-sites)
+
+## Young test set after the next-level steps (2026-12-29)
+
+Fresh designs each run, so a topic moves about ±1 between runs on its own (the reviewer and the designer both vary).
+
+| Topic | Published | young_next1 | young_next2 (after fixes) |
+|---|---|---|---|
+| Numbers On A Number Line | 4.5 | 3.88 | 5.38 |
+| Ten Frame Fun | 4.9 | 5.12 | 4.75 |
+| Shapes In Everyday Things | 4.9 | 4.43 | 4.14 |
+| Collecting Data | 4.3 | 2.88 | 3.88 |
+| Tens And Ones | 5.5 | 4.12 | 3.88 |
+| How Much Can We Spend? | 4.2 | 4.57 | 3.86 |
+| Sharing Equally | 4.4 | 4.67 | 3.67 |
+| Making Groups | 4.8 | 3.0 | 3.25 |
+| Seasons And Months | 4.6 | 5.0 | 3.0 |
+| Matching Objects To Shadows | 4.6 | 2.71 | 2.14 |
+| Mean | 4.67 | 4.04 | 3.80 |
+
+Fixed from these runs: a series of labels (a number line's numbers) keeps its spacing; camera.fit finds parts inside framed groups and
+frames what a lone label names; counted copies over 1.6x (single things over 4x) go back to the designer; repairs see each teaching
+piece's short `teach` form (a copied empty kit group is flagged); the reviewer retries a bad JSON reply; teaching pieces read their
+things from `objects`/`things` and `{name}` too, and everyday names (ball, pencil, bowl, tiffin) get real shapes, so shadow_match
+draws real shadows instead of an empty board (found after young_next2; not yet re-measured).
+
+Still weak: tiny counted things (laddus) and enlarged look-alikes (Sharing Equally); Seasons month tiles crowded with labels; teaching
+pieces floating at the designer's height instead of resting on a table.
