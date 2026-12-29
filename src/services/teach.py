@@ -50,7 +50,7 @@ SIMPLE_SHAPES = {   # everyday things a child knows by shape, drawn from plain s
 def _items_field(o: Dict[str, Any]) -> Dict[str, Any]:
     """The things of a piece under another name (`objects`, `things`) or as bare names ({"name": "ball"}) mean `items`:
     read that way they are drawn, not left out (an empty board)."""
-    if o.get("items") is None:
+    if o.get("items") is None and o.get("move") != "position":   # `position` has its own `things` [{item, where}]
         for k in ("objects", "things"):
             if isinstance(o.get(k), list):
                 o = {**{kk: vv for kk, vv in o.items() if kk != k}, "items": o[k]}; break
