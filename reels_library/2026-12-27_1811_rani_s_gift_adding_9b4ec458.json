@@ -1,0 +1,32 @@
+{
+ "topic": "Rani's Gift: Adding",
+ "subject": "Mathematics",
+ "class_level": 2,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "9b4ec458-a016-4257-b6aa-e02ceb678f99",
+ "created_utc": "2026-12-27T18:11:41.752779",
+ "status": "test render, not published, not reviewed",
+ "layout": "full",
+ "look": "hall_real",
+ "qa_notes": [
+  "scene 2 (beat 2): MISSING KEY VISUAL \"label first group on the box\": \"label1\" is not showing at 4.6s of the beat (not appeared yet or already gone)",
+  "scene 4 (beat 4): \"desk\" is cropped by the edge of the 3D window (81% visible): move the camera back or re-target it",
+  "beat 6: retry rejected (renderer errors), kept original; issues: The 4 red marbles are clear and large enough.; The number tags 1 to 3 are visible, but 4 is missing or hidden at the END.; The blue marbles are dark and sit behind the red ones.; Tags overlap the teacher's head and the desk. The teacher partly blocks the marbles.",
+  "beat 7: retry rejected (renderer errors), kept original; issues: The 7 tags are cluttered and overlap each other and the marbles.; The tag order is jumbled: 5 and 6 sit above, and 3 is far from its marble.; The teacher blocks part of the desk.; Only 4 red and about 3 dark or green marbles are visible, and they are small, so 'all 7 glowing green' isn't clear.; The '7 marbles in all' card is OK but adds clutter.",
+  "beat 1: still 6/10 after one retry: The box is small and sits at the far left edge. The marbles and the desk look small in the frame.; The 4 label starts faint and overlaps the box. Its line runs through the marbles.; The 3 label floats above the blue marbles, and the blue marbles are small.; The 'How many?' text is the only prompt. It is white on a cream wall, so it is low contrast.; The empty open box is partly hidden behind the blue mat. The scene is cluttered with a stray yellow bar.",
+  "beat 2: still 5/10 after one retry: The START frame shows the four red marbles still on the desk. Only two red marbles are visible in the box at the END, so the drop from 1 to 4 is not clearly shown.; No count numbers 1 to 4 appear as the marbles drop.; The 'first group' label sits above the box and its pointer line cuts through the box.; The box looks the same at START and END, apart from the marbles moving.; Four marbles remain on the desk at the END, so it is unclear whether they were dropped.",
+  "beat 3: still 5/10 after one retry: Only one red marble is visible in the box, so the 4 red marbles inside are not shown. The 4 label doesn't match what is visible.; The three blue marbles are not rolling. They sit in a row and look the same as in the previous beat.; The 'Is it only 3?' banner at the top is a flat UI bar.; The box is small and sits at the left edge of the frame.; The +3 label overlaps nothing, but it floats above the marbles away from the subject.",
+  "beat 4: still 6/10 after one retry: The red glow is strong and washes out the box. The red marbles are hard to count, and only about one or two can be seen.; The box is tilted and appears to be inside a glow. It reads as a blurred blob.; The blue marbles are visible but small.; There is little change from beat 3 apart from the glow.",
+  "beat 5: still 4/10 after one retry: It looks almost the same as beat 3 and beat 4. Only one red marble shows in the box, not four.; The blue marbles are in a row in front of the box, not slid beside it.; The 'More than 3' banner is a flat grey UI bar. It is the main message, so the frame leans on text.; The START and END frames look nearly identical, so no change is visible.",
+  "beat 8: still 6/10 after one retry: The START shows overlapping red, blue and green marbles, which looks messy. The marbles are semi-transparent and intersect each other.; At the END, the '4 + 3 = 7' card covers the top of the 7 badge and overlaps the main subject.; The green group is clumped at the box edge, and the box is cropped off the left side.; The card is a flat grey UI panel.; The merge looks like a colour swap to green rather than a slide, and the red and blue are not distinct before it."
+ ],
+ "narration": [
+  "Rani has four marbles, and three more are coming — how many? Take a guess, because the box is waiting.",
+  "Here are four red marbles. Drop them in: one, two, three, four. This is our first group.",
+  "Now three blue marbles roll in. This is our second group. Is the answer three? Wait — where did the red ones go? They are still in the box, so we must count them too. That is why it is more than three.",
+  "How many now? Count with me, and point at each one: one, two, three, four. Now keep going: five, six, seven! Because we counted every marble, seven is the total.",
+  "Now the red and blue groups slide together into one. Plus means put together. Can you hear the marbles click? Four plus three makes seven.",
+  "Four and three more? Seven! Put groups together, count them all. That is adding!"
+ ]
+}

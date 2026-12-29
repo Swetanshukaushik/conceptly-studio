@@ -1,0 +1,43 @@
+{
+ "topic": "Shapes In Everyday Things",
+ "subject": "Mathematics",
+ "class_level": 2,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "1b5d9997-a918-40aa-a0d9-67b1484f7d64",
+ "created_utc": "2026-12-27T14:33:02.334475",
+ "status": "test render, not published, not reviewed",
+ "layout": "full",
+ "look": "hall_real",
+ "qa_notes": [
+  "scene 1 (beat 1): the title \"Can you see a circle?\" sits on a bright area (white text is hard to read): move the camera/subject or use another anchor",
+  "scene 5 (beat 5): \"desk\" is cropped by the edge of the 3D window (90% visible): move the camera back or re-target it",
+  "scene 6 (beat 6): \"desk\" is cropped by the edge of the 3D window (45% visible): move the camera back or re-target it",
+  "scene 6 (beat 6): \"tile\" is cropped by the edge of the 3D window (33% visible): move the camera back or re-target it",
+  "scene 7 (beat 7): \"desk\" is cropped by the edge of the 3D window (41% visible): move the camera back or re-target it",
+  "scene 7 (beat 7): \"tile\" is cropped by the edge of the 3D window (21% visible): move the camera back or re-target it",
+  "scene 8 (beat 8): \"desk\" is cropped by the edge of the 3D window (37% visible): move the camera back or re-target it",
+  "scene 8 (beat 8): \"book\" is cropped by the edge of the 3D window (19% visible): move the camera back or re-target it",
+  "scene 10 (beat 10): \"bk_t\" is entirely out of shot: re-aim the camera if it belongs in this beat",
+  "scene 10 (beat 10): \"bk_c\" is entirely out of shot: re-aim the camera if it belongs in this beat",
+  "scene 10 (beat 10): \"desk\" is cropped by the edge of the 3D window (52% visible): move the camera back or re-target it",
+  "beat 6: retry rejected (renderer errors), kept original; issues: A red square outline is over the book and sticks out, but it is thin and low-contrast on the wood.; The red label 'square?' covers the lower part of the book.; Albie is mostly hidden behind the table.; The extra text box 'A square needs all sides equal.' is unnecessary and may clash with the captions.; The pink arrow is cropped at the right edge.",
+  "beat 7: retry rejected (renderer errors), kept original; issues: The green rectangle outline is offset and does not hug the book. It is wider and shifted up.; The 'rectangle' label covers the bottom of the book.; The big 'RECTANGLE' title duplicates the label.; The arrow is distracting and cropped.; The scene is a top-down close-up and Albie has nearly vanished.",
+  "beat 8: retry rejected (renderer errors), kept original; issues: The green square outline is skewed and does not match the tile.; The 'square' label covers the top of the outline and overlaps the faint 'SQUARE' title behind it.; The tile is plain and Albie is a dissolving ghost.; Part of the book is cropped at the right edge.",
+  "beat 9: retry rejected (renderer errors), kept original; issues: The labels are scattered and overlap the baskets, so it is unclear which label belongs to which basket.; The clock, tile and roof are tiny and hard to see in the baskets.; The labels sit on Albie and the subtitle area.; The rectangle basket is not clearly empty.; The labels appear to be mismatched with the baskets, and the sorting is not clearly visible.",
+  "beat 11: retry rejected (renderer errors), kept original; issues: The clock is a black disc, not a recognisable clock, and the circle outline is only a half arc above it.; The triangle, rectangle and square outlines are thin and small, and they overlap each other.; The labels crowd and overlap the objects: 'triangle' covers the roof and 'square' covers the tile.; The objects are small and cluttered on the table.; The reel's opening objects return, but the layout looks messy.",
+  "beat 1: still 6/10 after one retry: Albie is small and stands beside the desk. He points only at the end of the beat, and the pointing is vague.; The clock is fairly small and glows oddly. A second small clock sits higher on the wall, which makes it unclear which one is the circle.; The clock is in front of the blackboard, not on a wall.; The title text sits very high and close to the top edge.",
+  "beat 2: still 6/10 after one retry: The clock is cropped at the top, and there is a second clock above it.; Albie is cut off at the right edge.; The number tags 1, 2 and 3 are shown but 4 is missing. Tag 3 overlaps the clock and the roof.; The tile is small and hard to recognise.; The roof sits on a house, not as a separate object, and the objects are small and spread out.",
+  "beat 4: still 6/10 after one retry: The green circle floats loose around the clock. The label does not touch the circle.; The yellow roof line is a faint horizontal line across the house, not along the roof edge.; The clock is smaller than in the previous frame, and there is a second clock cropped at the top.; Albie is cut off at the right edge.",
+  "beat 5: still 6/10 after one retry: The 'triangle' label is half hidden behind the clock and collides with it, so it is hard to read.; The yellow triangle outline is thin and sits inside the roof. It is not drawn one side after another.; The green triangle outline is faint and sits over the roof rather than round it.; Albie is cut off at the right edge, and a second clock is cropped at the top.",
+  "retry failed (10); weak beats: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]"
+ ],
+ "narration": [
+  "Can you see a circle on this wall? Shapes hide in things around you.",
+  "Here comes a clock, a book, a roof and a tile: one, two, three, four. Which one is a circle?",
+  "Watch the yellow line go round the clock. It goes round and round, so it is a circle! Now trace the roof. It has three straight lines, so it is a triangle!",
+  "Is the book a square? Let us try the red square on it. See? It sticks out! The book is longer one way, so it is a rectangle. The tile is the same every way, so it is a square.",
+  "Albie sorts them. Clock, circle basket. Tile, square basket. Roof, triangle basket. Now the book… which basket?",
+  "The rectangle basket! The book goes there. Trace the edge, and the thing becomes a shape! Everyday things have shapes: circle, square, triangle, rectangle."
+ ]
+}

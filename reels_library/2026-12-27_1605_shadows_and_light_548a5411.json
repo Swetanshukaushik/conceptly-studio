@@ -1,0 +1,37 @@
+{
+ "topic": "Shadows And Light",
+ "subject": "Mathematics",
+ "class_level": 2,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "548a5411-c8e3-49c5-8b05-fef4c6162007",
+ "created_utc": "2026-12-27T16:05:54.545385",
+ "status": "test render, not published, not reviewed",
+ "layout": "full",
+ "look": "hall_real",
+ "qa_notes": [
+  "scene 1 (beat 1): the title \"Small toy, big shadow?\" sits on a bright area (white text is hard to read): move the camera/subject or use another anchor",
+  "scene 4 (beat 4): \"table\" is cropped by the edge of the 3D window (66% visible): move the camera back or re-target it",
+  "scene 4 (beat 4): \"beamA\" is cropped by the edge of the 3D window (60% visible): move the camera back or re-target it",
+  "scene 6 (beat 6): \"fan\" is cropped by the edge of the 3D window (84% visible): move the camera back or re-target it",
+  "scene 6 (beat 6): \"lit\" is cropped by the edge of the 3D window (90% visible): move the camera back or re-target it",
+  "scene 8 (beat 8): \"fan\" is cropped by the edge of the 3D window (85% visible): move the camera back or re-target it",
+  "beat 1: retry rejected (renderer errors), kept original; issues: The big dark duck shape on the wall is missing at both start and end.; The duck is small and sits off-centre, and the wall is mostly empty.; The title text sits on the wall and Albie is cropped at the bottom right.; The frame doesn't show the question of a big shadow.",
+  "beat 3: retry rejected (renderer errors), kept original; issues: The shadow appears only at the end and is a black blob on the wall, with no clear beam stopping at the duck.; The duck is tiny and lies sideways, and it is hard to read.; The 'Blocked!' tag floats over the wall away from the duck.; The bright white glow at the bottom washes out the frame.",
+  "beat 4: retry rejected (renderer errors), kept original; issues: Only one dashed line is visible, and it doesn't connect the duck's edges to the shadow's edges.; The duck is cropped at the left edge and is tiny.; The shadow is a floating black blob that looks detached from the duck.; The frame is nearly the same at start and end, so nothing builds.",
+  "beat 6: retry rejected (renderer errors), kept original; issues: There is no red cloud or bigger duck to vanish, and no clear large green arrow. The green cone looks like a odd torch.; The duck doesn't visibly slide toward the torch.; The shadow turns brown and overlaps the duck, which is confusing.; Albie is cropped at the bottom right.",
+  "beat 8: retry rejected (renderer errors), kept original; issues: There are no clear green rays from the torch past the duck's edges to the shadow's edges, only one thin green line to a label.; The shadow overlaps the duck and the box.; The shadow is brown, not clearly a block on the lit wall.",
+  "beat 2: still 5/10 after one retry: The torch looks like a yellow cylinder or jar and has no clear glow, so \"torch glowing\" is not clearly shown.; The yellow light is a flat egg-shaped disc that hides the duck, not a beam running from the torch to the duck. The duck is barely visible at the END.; Albie is partly hidden behind the box, and the sparkles look odd and cover the torch area.; The subject sits on the left and the framing is crowded, with a large empty wall above.",
+  "beat 5: still 6/10 after one retry: Albie and the table are small in the frame, so the scene is hard to read.; The thought cloud has a duck in it but also an empty second bubble. The duck in the cloud is not clearly bigger than the real one.; The red question mark floats far above the cloud and looks detached.; The duck on the table is small and Albie is turned away from it, which weakens the story.; Large dark areas and clutter at the bottom and top.",
+  "beat 7: still 5/10 after one retry: The three ducks are all clustered together on the box, almost touching, and are tiny. They do not read as three distinct distances.; The shadows are not clearly tied to the ducks. The small shadow is a dark blob at the torch, and the biggest shadow is cropped and overlaps the \"Bigger\" label.; The \"Small\", \"Bigger\" and \"Biggest\" labels collide with the shadows and with each other.; Fan edges are barely visible. One thin line runs along the box.; Albie is ghosted and washed out by glare at the bottom right, and the caption area is cluttered.; The torch beam is not a clear fan.",
+  "beat 9: still 5/10 after one retry: The \"Closer = Bigger\" label sits on top of the big shadow and covers part of it, and it is cut off at the right edge.; Only one duck is visible, and it hardly moves between START and END. The back-and-forth motion is not clearly shown.; The big shadow is a distorted, odd shape that does not look like a duck.; The duck is tiny compared with the huge shadow.; Albie is washed out and ghosted at the bottom right, and the glare is heavy.; The label is not clearly green."
+ ],
+ "narration": [
+  "Can a small toy make a big shadow? A little yellow duck stands by a wall at the fair.",
+  "This is Albie. He lights the duck with a torch. A yellow beam runs from the torch to the duck.",
+  "Where did the light go? The duck is in the way! The duck blocks the light, so none reaches the wall behind it. That dark patch is the shadow.",
+  "Albie wants a bigger shadow. Must he get a bigger duck? What if we just move the duck? Guess!",
+  "No! Keep the torch and wall still. Slide the duck closer to the torch. Small… bigger… biggest! Light spreads out from the torch like a fan. Near the torch, the duck blocks a big piece of that fan, so the shadow is big. Same duck. Only its place changed.",
+  "That's why a small toy can make a big shadow. Closer to the light, bigger the shadow!"
+ ]
+}

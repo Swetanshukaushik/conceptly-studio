@@ -1,0 +1,34 @@
+{
+ "topic": "Reading A Picture Graph",
+ "subject": "Mathematics",
+ "class_level": 2,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "59251b77-be68-4690-9be7-fa8bf4efe85d",
+ "created_utc": "2026-12-28T04:33:49.215380",
+ "status": "test render, not published, not reviewed",
+ "layout": "full",
+ "look": "garden_real",
+ "qa_notes": [
+  "scene 1 (beat 1): \"mat\" is cropped by the edge of the 3D window (89% visible): move the camera back or re-target it",
+  "scene 6 (beat 6): \"tags\" is cropped by the edge of the 3D window (58% visible): move the camera back or re-target it",
+  "beat 1: still 6/10 after one retry: Fruits sit in the upper part of the mat and look fairly evenly spaced, so the 'scattered widely' idea is weak; The START frame shows two grey translucent blobs, which look like rendering glitches; The mat is small in the frame and a lot of space goes to rocks and path; The professor stands in the lower right and covers the caption zone",
+  "beat 3: still 5/10 after one retry: The grey glows on the apples are barely visible, so the required 'each with a grey glow' is missing; The apples are at the corners and edges of the mat, and the red apple at the top left is near the mat edge; The limes are small and the whole mat is small in the frame; Frame looks very similar to beat 4",
+  "beat 4: still 5/10 after one retry: The question mark is small and sits off the mat. It is meant to be big and wobbling; No grey glows are visible fading, so the required item is missing; Barely moves on from beat 3, with the fruits in almost the same layout; The mat and fruits are small in the frame",
+  "beat 5: still 6/10 after one retry: The Red, Green and Yellow labels overlap the columns, the rock and each other (Green over the limes); The START frame is a muddle, with a lime overlapping an apple and a lime sitting on the stone; The columns hang off the blue mat onto the stone slab, so the baseline is unclear; The tags are large and crowd the fruits",
+  "beat 6: still 6/10 after one retry: The blue mat is pushed out of frame at the left and the camera angle is awkward; The baseline arrow runs through the red apple, the base of the green column and the yellow column; The gold arrow beside the green column is there, but it overlaps the number 2 circle area and the lemons; The columns are small in the frame and the background is a blurry mess; The red column is partly cropped by the edge of the stone slab",
+  "beat 7: still 5/10 after one retry: The Red, Green and Yellow tags cover the tops of the columns, and Red sits over the green column; The hopping of each fruit is not clearly visible in a still frame; The banner '1 fruit = 1 child' sits at the top and is small and low-contrast; The columns are small and the camera angle is tilted, with the red column partly hidden",
+  "beat 8: still 5/10 after one retry: The numbers are scattered and in the wrong places: the 1s sit below the baseline and some float in the air; Numbers 1-3 on the red fruits, 1-5 on the green and 1-2 on the yellow are not attached to the right fruits. Several numbers sit away from the fruits, and the green 1 is hidden inside a lime; The 1 circles overlap the professor's hand and the stone edge; It is hard to tell which number belongs to which column",
+  "beat 9: still 6/10 after one retry: The 3 and 2 badges float away from the column tops. The 5 appears only at the END and sits far above the green column; The columns are small and the red column is cropped at the left edge; The totals are not all on top of the columns at the START frame",
+  "beat 10: still 6/10 after one retry: The gold panel is a flat slab with the arrow overlapping the limes, so it looks crude; The 'Tallest: 5' tag overlaps the panel and the top lime; The red column is cropped at the left edge, with the 3 badge covering it; The gold arrow sits over the green fruits instead of beside them",
+  "beat 11: still 6/10 after one retry: 'Green wins!' is a tag floating above the column and sits at the left edge, partly clipped; The gold panel behind the green column is dull and small; The 3 badge overlaps the red column and the red apples sit at the frame edge; The opening mat and the full set of people are not brought back, and the layout hardly changes from beat 10"
+ ],
+ "narration": [
+  "Picnic day! Which fruit colour do children like most? Ten children picked one fruit each, and now they lie in a heap on the mat.",
+  "The spread-out red apples look like the most, but the bunched green limes look small. Spread-out fruits fool our eyes, so don't guess. Is red really the most? Let's check.",
+  "So we line them up in columns, which are stacks going up. Every fruit is the same size on one line, so a taller column really means more children.",
+  "Count with me, because one picture is one child. Red has one, two, three; green has one, two, three, four, five; and yellow has one, two. So three children like red, five like green, and two like yellow.",
+  "Look at all three columns. Which one is tallest? Green! Green is tallest, so green has the most children.",
+  "Green wins! Line them up, count each column, and the tallest one is the favourite."
+ ]
+}

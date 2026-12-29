@@ -1,0 +1,33 @@
+{
+ "topic": "Sharing Equally",
+ "subject": "Mathematics",
+ "class_level": 2,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "56b3d786-c39e-4772-a989-0d0f5d147ec5",
+ "created_utc": "2026-12-27T18:42:59.395659",
+ "status": "test render, not published, not reviewed",
+ "layout": "full",
+ "look": "hall_real",
+ "qa_notes": [
+  "scene 8 (beat 8): MISSING KEY VISUAL \"heap emptied, 3 plates with 4 biscuits each, labels 4, 4, 4, green glo\": \"m1\" is not showing at 2.5s of the beat (not appeared yet or already gone)",
+  "scene 8 (beat 8): MISSING KEY VISUAL \"heap emptied, 3 plates with 4 biscuits each, labels 4, 4, 4, green glo\": \"m2\" is not showing at 2.5s of the beat (not appeared yet or already gone)",
+  "beat 1: retry rejected (renderer errors), kept original; issues: The 12 biscuits are not visible as a heap. The table and plates show no biscuits.; The plates are tiny and sit at the table edge, and Albie stands in front of one of them.; The '3 plates' label covers the plates and Albie's head, and its pointer is unclear.; The '12 biscuits' label points at an empty table.; The subject is small and the composition is empty.",
+  "beat 2: retry rejected (renderer errors), kept original; issues: No handfuls of biscuits are visible. The 6, 4, 2 uneven deal does not show.; The red glow is faint and appears on only one plate.; Albie barely moves from the previous frame.",
+  "beat 3: retry rejected (renderer errors), kept original; issues: The plates show no biscuits, so 6, 4 and 2 cannot be seen.; There are no number labels at the start or end of the beat.; The frame looks almost the same as beat 2.",
+  "beat 4: retry rejected (renderer errors), kept original; issues: The red cross 'not fair' label is present, but the 6, 4, 2 labels are small and the 2 sits far from its plate.; No biscuits are visible sliding back into a heap.; The end frame has no labels. The pointer lines are left dangling.",
+  "beat 5: retry rejected (renderer errors), kept original; issues: No heap of 12 biscuits is visible.; No biscuits are being dealt and there are no counts rising.; The plates are tiny and nothing changes except a slight green tint.",
+  "beat 6: retry rejected (renderer errors), kept original; issues: No plate shows 1 or 2 biscuits.; There are no count labels.; The frame is nearly identical to beat 5.",
+  "beat 7: retry rejected (renderer errors), kept original; issues: No plates show 2, 3 or 4 biscuits.; There is no visible heap shrinking.; The frame is nearly identical to beats 5 and 6.",
+  "beat 8: retry rejected (renderer errors), kept original; issues: Only one '4' label shows, and the other two plates have no 4 labels.; The biscuits on the plates are not visible.; The heap is not shown, so 'emptied' cannot be seen.; The green glow is faint and sits on one plate.",
+  "beat 9: retry rejected (renderer errors), kept original; issues: The 4+4+4=12 card is legible, but it covers the shelf and wall at the top.; The plates show no biscuits, so 4 on each cannot be seen.; The frame barely changes from beat 8.",
+  "beat 10: retry rejected (renderer errors), kept original; issues: The labels show raw code text \"['4','4','4']\", which is a bug.; The three labels overlap each other, the lamp and Albie.; The card reads '3 × 4 = 12' instead of 'Equal sharing: same on each plate'.; The plates show no biscuits.; Albie is partly hidden behind a label."
+ ],
+ "narration": [
+  "Albie has twelve biscuits for three hungry cousins. How many biscuits will each plate get?",
+  "Albie grabs handfuls and dumps them on the plates, fast. This plate has six, this one has four, and this one has only two! All the biscuits are gone, but it is not fair, so he slides them back.",
+  "Now Albie deals one biscuit at a time, one for each plate every time, so no plate can get more. Every plate has one. He goes round again. Will the plates stay the same? Two each, then three each, then four each — look, the plates always match!",
+  "The heap is empty, and each plate got one every round, so each has four. Four and four and four make twelve, so every biscuit is used. Is it fair now? Yes!",
+  "So each plate gets four. Equal sharing means every plate has the same!"
+ ]
+}

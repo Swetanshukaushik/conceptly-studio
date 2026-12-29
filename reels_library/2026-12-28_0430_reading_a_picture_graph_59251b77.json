@@ -1,0 +1,40 @@
+{
+ "topic": "Reading A Picture Graph",
+ "subject": "Mathematics",
+ "class_level": 2,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "59251b77-be68-4690-9be7-fa8bf4efe85d",
+ "created_utc": "2026-12-28T04:30:27.314862",
+ "status": "test render, not published, not reviewed",
+ "layout": "full",
+ "look": "field_real",
+ "qa_notes": [
+  "scene 1 (beat 1): \"basket\" is entirely out of shot: re-aim the camera if it belongs in this beat",
+  "scene 2 (beat 2): \"basket\" is entirely out of shot: re-aim the camera if it belongs in this beat",
+  "scene 3 (beat 3): \"basket\" is cropped by the edge of the 3D window (60% visible): move the camera back or re-target it",
+  "scene 4 (beat 4): \"basket\" is cropped by the edge of the 3D window (70% visible): move the camera back or re-target it",
+  "scene 6 (beat 6): \"mat\" is entirely out of shot: re-aim the camera if it belongs in this beat",
+  "scene 6 (beat 6): \"mat\" is cropped by the edge of the 3D window (6% visible): move the camera back or re-target it",
+  "scene 7 (beat 7): \"basket\" is entirely out of shot: re-aim the camera if it belongs in this beat",
+  "scene 8 (beat 8): \"mat\" is cropped by the edge of the 3D window (65% visible): move the camera back or re-target it",
+  "scene 10 (beat 10): \"mat\" is cropped by the edge of the 3D window (69% visible): move the camera back or re-target it",
+  "scene 11 (beat 11): \"mat\" is cropped by the edge of the 3D window (44% visible): move the camera back or re-target it",
+  "beat 3: retry rejected (renderer errors), kept original; issues: The grey glow around the apples is faint and looks like a smudge.; The 'Spread out' tag covers an apple and a lemon.; The 'Bunched' tag covers the limes.; The question mark and rock clutter the top of the frame.; The frame looks almost the same as beats 1 and 2.",
+  "beat 5: retry rejected (renderer errors), kept original; issues: The START shows a jumbled mess rather than a glide.; At the END the Red and Green labels overlap the rock and sit close together.; The fruits are small and the columns are short.; The columns stand on the mat and the white pad, not clearly on one baseline.",
+  "beat 6: retry rejected (renderer errors), kept original; issues: The Red label sits very close to the apples, and the Green label is close to the top card.; The yellow baseline line is thin and hard to see.; The columns are not all on a clear baseline, because the red column sits on the grass edge.; The fruits are fairly small.",
+  "beat 7: retry rejected (renderer errors), kept original; issues: The camera angle changed, so the columns no longer sit on a clear single baseline.; The red column is cut off at the left and the green column is cropped at the top.; The number bubbles 1 to 3 are placed awkwardly with long leader lines.; The START shows apples overlapping and stacked wrongly.",
+  "beat 1: still 6/10 after one retry: The mat has 2 yellow lemons, 3 red apples and 5 green limes, but the limes are packed into a tight pile and one apple sits behind them, so the counts are hard to read. Spread the fruits out.; A dark rock sits next to the mat and looks odd. Remove it or make it a recognisable prop.; The question mark floats far above the fruits instead of sitting over them. Move it closer.; The 'Favourite fruit colour?' title is text on the picture. It's acceptable, but it makes the frame feel less immersive.; The large white mat or paper strip in the lower area is an unexplained object.",
+  "beat 2: still 4/10 after one retry: The fruits are already in place on the mat at the start. There are no fruits arriving or piling up, so the arrival isn't visible.; The mat is small and tilted, and the fruits are tiny. The subject is too small to read.; The fruit counts can't be checked. The limes are clustered and only one or two stand out, so the 3, 5, 2 split isn't clear.; The '10 children = 10 fruits' card is small and sits over empty grass.; There is a stray tiny green fruit floating in the grass, and the camera has heavy blur.",
+  "beat 4: still 4/10 after one retry: The Red, Green and Yellow labels collide and overlap with each other and with the number tags. At the START, 'Green' overlaps 'Red'. At the END, 'Yellow' overlaps 'Green' and the numbers.; The numbers 1 to 5 aren't placed next to each fruit. The tags are bunched at the bottom, or the 4 and 5 sit at the top, so the numbering is unreadable.; Only the red column is clearly numbered 1 to 3. The yellow column has no clear 1 and 2, and the green column's 1 to 5 aren't clear.; Thin leader lines cross over the fruits.; The scene and camera are different from beats 1 to 3: it's a different background with a tiny mat, and Albie is small. It feels disconnected.; The number tags sit in the lowest fifth, where the captions go.",
+  "retry failed (8); weak beats: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]"
+ ],
+ "narration": [
+  "Picnic day! Which fruit colour do children like most? Ten children picked one fruit each, and now they lie in a heap on the mat.",
+  "The spread-out red apples look like the most, but the bunched green limes look small. Spread-out fruits fool our eyes, so don't guess. Is red really the most? Let's check.",
+  "So we line them up in columns, which are stacks going up. Every fruit is the same size on one line, so a taller column really means more children.",
+  "Count with me, because one picture is one child. Red has one, two, three; green has one, two, three, four, five; and yellow has one, two. So three children like red, five like green, and two like yellow.",
+  "Look at all three columns. Which one is tallest? Green! Green is tallest, so green has the most children.",
+  "Green wins! Line them up, count each column, and the tallest one is the favourite."
+ ]
+}

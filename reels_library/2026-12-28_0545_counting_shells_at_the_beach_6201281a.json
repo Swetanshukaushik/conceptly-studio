@@ -1,0 +1,37 @@
+{
+ "topic": "Counting Shells At The Beach",
+ "subject": "Mathematics",
+ "class_level": 2,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "6201281a-8a10-4552-a166-249808ab3e38",
+ "created_utc": "2026-12-28T05:45:42.895675",
+ "status": "test render, not published, not reviewed",
+ "layout": "full",
+ "look": "beach_real",
+ "qa_notes": [
+  "after one repair: hero piece: the script names a teaching piece these beats are built on, but the design does not use it: beat 10 needs teach move place_value. Build it as a `tea",
+  "HERO TOO SMALL (young viewers): scene 11 (beat 11): the focus is tiny on screen (o0 9% of the picture): a thing the beat is about should read on a phone; frame it closer (camera.fit on the focus, not the bench or room) or make it bigger",
+  "scene 11 (beat 11): MISSING KEY VISUAL \"3 gold ten cards and 4 shells making 34\": \"o0\" is too small to see (3% of the picture height); bring the camera closer or make it bigger",
+  "scene 11 (beat 11): MISSING KEY VISUAL \"3 gold ten cards and 4 shells making 34\": \"o3\" is too small to see (3% of the picture height); bring the camera closer or make it bigger",
+  "beat 9: retry rejected (renderer errors), kept original; issues: The 4 shells are tiny and hard to read.; The '4 ones' label covers the shells and the numbers 1 to 4.; The counting is not clearly tied to each shell.; The shells are small against the large empty sand.",
+  "beat 1: still 6/10 after one retry: The shells are small and sparse and form a ring, not a dense heap of 34.; The 'How many?' label is only on the END frame, and it sits over the sand near the caption zone.; The three buckets are bunched together and cover part of the heap.; Albie is small and at the far left edge.",
+  "beat 2: still 5/10 after one retry: The heap is a thin ring of shells, not a huge heap.; Albie is not pointing at the heap. He stands far away and looks tiny.; The three buckets are not all behind the heap, because one is off to the right.; The frame is almost the same as beat 1, so it adds little.; The 'How many?' label repeats beat 1 and is not needed.",
+  "beat 3: still 5/10 after one retry: The tags are 18, 19 and 20. No tag reads 21, so a required item is missing.; The shells do not look like they are hopping in turn.; The question mark floats above the far shell, not on the last shell.; The shells are tiny, so the subject is hard to read.; The tags are placed unclearly, with 20 far to the left.",
+  "beat 4: still 4/10 after one retry: The front shell does not carry 20 and 21 side by side. The tags show 19 and 21, and 20 is missing.; The question mark is large and floats away from any shell.; The 21 tag fades in, and the 19 tag points at a different shell.; The shells are tiny.",
+  "beat 5: still 5/10 after one retry: The shells are not clearly moving from the heap into the buckets. They sit scattered on the sand.; The buckets are far from the heap and small.; The third bucket is hard to see, and the buckets overlap.; The green glow is odd and unclear.; The shells in the buckets are barely visible.",
+  "beat 6: still 4/10 after one retry: The 30 label sits on top of and collides with the 10 label.; The 30 label is attached to the first bucket, and the other labels do not match their buckets.; The buckets are scattered and mismatched in position.; It is not clear that ten shells go into the third bucket.; Loose shells are still scattered on the sand.",
+  "beat 7: still 5/10 after one retry: The jump arcs are faint, and only one is clearly visible.; The middle bucket looks empty and glows green, not full.; The labels overlap and are crowded in the same area.; The scene is dim, and the buckets are small and far away.",
+  "beat 8: still 6/10 after one retry: The ten frame has the 4 shells and 6 empty slots, but it is flat and small.; The 'need 10' label points to the frame, and 'need 10' is close to Albie's arm.; The shells in the frame are tiny.; The buckets are small and far away.",
+  "beat 10: still 5/10 after one retry: The cards have no '10' or '1' markings, so they look like plain blocks.; Only 2 ten cards are clearly visible, and the third is hidden behind them.; Only the green bucket and one dark bucket are visible, so three full steel buckets are not clearly shown.; The 34 label overlaps the cards.; Albie is small. A caption card was added at the top.; The scene is dim.",
+  "retry failed (11); weak beats: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]"
+ ],
+ "narration": [
+  "Can you count all these shells without losing count? Albie has a huge heap on the sand, and we need to know how many.",
+  "Let's try counting one by one. Eighteen, nineteen, twenty, twenty-one… wait, which shell was that? Some shells got two numbers. Albie lost count!",
+  "Let's make big jumps instead. Ten shells go in one bucket. Albie fills two buckets. How many shells now? Twenty! One more bucket makes thirty. Ten, twenty, thirty. Only three jumps, so there is far less to lose!",
+  "Can we fill another bucket? Not enough. We need ten, and we have only four. So we count these single shells, which we call ones: one, two, three, four.",
+  "Each bucket becomes a ten card. Three ten cards. Four single cards. That is three tens and four ones. Together, thirty-four!",
+  "So how many shells did Albie have? Thirty-four! Group the shells in tens, and you won't lose count."
+ ]
+}

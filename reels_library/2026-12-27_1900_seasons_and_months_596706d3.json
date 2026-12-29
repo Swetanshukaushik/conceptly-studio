@@ -1,0 +1,34 @@
+{
+ "topic": "Seasons And Months",
+ "subject": "Mathematics",
+ "class_level": 2,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "596706d3-0f68-4a75-821f-847eb5a5de7b",
+ "created_utc": "2026-12-27T19:00:49.679470",
+ "status": "test render, not published, not reviewed",
+ "layout": "full",
+ "look": "garden_real",
+ "qa_notes": [
+  "scene 3 (beat 3): the subject fills only 4% of the picture: move the camera closer or make the objects bigger so the viewer can read them",
+  "beat 4: retry rejected (renderer errors), kept original; issues: The Autumn and Winter labels crowd each other.; The leaves falling are tiny yellow dots.; The winter tree is a thin stick that reads as small and weak.; Albie sits in the lowest fifth and is cropped.",
+  "beat 7: retry rejected (renderer errors), kept original; issues: The ROUND text overlaps the Spring label, so both are hard to read.; The arrows are blue rather than green, and they are thin.; The trees are tiny.; The frame barely changes from beat 6.; The Rains label collides with Albie.",
+  "beat 1: still 5/10 after one retry: Albie is tiny and far from the tree, and his pointing is barely visible.; No visible falling rain, only a cloud.; The question mark sits on the cloud and is small. It was faint at the START.; The tree is not framed large against the dark background.",
+  "beat 2: still 4/10 after one retry: The summer tree is tiny and barely darker than spring, and it is mostly hidden behind the labels.; The '1 Spring' label overlaps the summer tree.; The 'big sun' is a small glow, and the '2 Summer' label sits far from the summer tree.; The trees are tiny and Albie dominates the frame. At the START only one tree is visible.",
+  "beat 3: still 5/10 after one retry: The trees are small and low in the frame, and Albie crowds the right edge.; No visible falling rain.; The '3 Rains' label line runs through the cloud.; The yellow question mark is small and sits awkwardly on the left.; The summer tree is behind on the left, as required, but it is tiny.",
+  "beat 5: still 3/10 after one retry: The five trees are not in a clear circle. They are tiny and cluttered, and the labels cover them.; Labels such as Summer, Winter, Spring, Autumn and Rains pile up and overlap.; The green arrows are scattered and do not join the trees. There is no clear arrow from winter to spring.; The Rains label overlaps the subtitle and Albie.; The camera moves chaotically and the picture is blurred.",
+  "beat 6: still 5/10 after one retry: The calendar is a 3-column grid and the numbers run down the columns, so the order 1 to 12 is confusing.; The 'December' label overlaps the subtitle area and the calendar.; The calendar is a floating board and not on a wall.; The green highlight jumps from box 4 to box 12 and the movement is unclear.; The January label is far from box 1.",
+  "beat 8: still 6/10 after one retry: Albie is tiny and mostly hidden behind the red umbrella.; There is no visible heavy rain.; The umbrella is small compared with the cloud.; The composition is good and the scene is consistent.",
+  "beat 9: still 4/10 after one retry: The big neem tree dominates the frame and the five-tree circle is tiny. It is hidden behind the labels and arrows.; Albie is small and behind the Rains label, and he is not clearly pointing at the circle.; The Autumn label covers the trees.; It is not clear that the rains and autumn trees are lit.; The arrows are messy and not in a circle.; The bottom subtitle area is cluttered.",
+  "retry failed (10); weak beats: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]"
+ ],
+ "narration": [
+  "Guess what comes after the rains? Albie's green neem tree waits under dark clouds.",
+  "There are five seasons. Spring comes first, then summer, bright green under a big sun. Then the rains come, and shiny leaves drink the water. What happens next? In autumn they turn yellow and fall, and in winter the branches are bare.",
+  "Can summer jump straight to winter? No! Green leaves need autumn first, so they can drop slowly.",
+  "Each tree fades into the next, joined by green arrows in a circle. What comes after winter? Spring comes, then summer again, so the seasons go round and round!",
+  "Months keep order too. On the calendar, the green light moves from January to December. A year has twelve months, then January comes again!",
+  "What will Albie wear in the rains? An umbrella, because each season feels different.",
+  "After the rains comes autumn. Seasons and months always come in the same order, then the year begins again."
+ ]
+}

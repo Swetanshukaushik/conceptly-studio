@@ -1,0 +1,39 @@
+{
+ "topic": "Weather And Clothes",
+ "subject": "Mathematics",
+ "class_level": 2,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "fc09aee8-e365-4d23-9809-50bb43aca38a",
+ "created_utc": "2026-12-27T19:21:03.199805",
+ "status": "test render, not published, not reviewed",
+ "layout": "full",
+ "look": "hall_real",
+ "qa_notes": [
+  "scene 6 (beat 6): \"c_rain\" is cropped by the edge of the 3D window (18% visible): move the camera back or re-target it",
+  "scene 6 (beat 6): \"c_sweat\" is cropped by the edge of the 3D window (15% visible): move the camera back or re-target it",
+  "scene 6 (beat 6): \"c_kurta\" is cropped by the edge of the 3D window (13% visible): move the camera back or re-target it",
+  "scene 6 (beat 6): \"c_rain\" is entirely out of shot: re-aim the camera if it belongs in this beat",
+  "scene 6 (beat 6): \"c_sweat\" is entirely out of shot: re-aim the camera if it belongs in this beat",
+  "scene 6 (beat 6): \"c_kurta\" is entirely out of shot: re-aim the camera if it belongs in this beat",
+  "scene 8 (beat 8): \"shelf\" is cropped by the edge of the 3D window (60% visible): move the camera back or re-target it",
+  "beat 1: retry rejected (renderer errors), kept original; issues: There is no real window. The rainy window is a flat grey panel with a tiny frame, and it shows no rain.; The red sweater has no visible red wrong glow.; Raju is small and far from the camera. The professor covers the lower right.; The 'Rain' tag floats above the panel and adds clutter.",
+  "beat 2: retry rejected (renderer errors), kept original; issues: The shelf raincoat shows only a faint yellow glow, not a clear green highlight.; Raju has no green glow after the swap.; The raincoat is a plain yellow block with no hood, so it reads poorly as a raincoat.; The soaked sweater is barely wet, with only a few drops.; The window is out of view, so the rain context is lost.; The 'Raincoat' tag collides with the shelf.",
+  "beat 3: retry rejected (renderer errors), kept original; issues: There is no green glow on Raju. The shelf raincoat glows only faintly yellow, not green.; The water drops sit on the coat instead of sliding off it.; The scene has no window or rain.; The big 'RAINCOAT' text is the hero element, and its orange outline is hard to read.",
+  "beat 4: retry rejected (renderer errors), kept original; issues: The window is a blown-out white rectangle, not a pale cold sky.; The mist puff is tiny and sits at the head or neck, not at the mouth.; Raju is still wearing the yellow raincoat.; The 'Brrr!' tag overlaps his head.; The beat looks too much like beat 1's setup.",
+  "beat 5: retry rejected (renderer errors), kept original; issues: There is no green glow on Raju.; The shelf sweater is only faintly highlighted.; The window is missing.; The sweater is a plain orange block and does not read as thick wool.; The 'Wool' tag is fine, but the beat is visually weak.",
+  "beat 6: retry rejected (renderer errors), kept original; issues: The sun is a pale disc on a washed-out panel and is not clearly big or hot.; There is no red wrong glow on the sweater.; The sweat drops are small and sit on the head and shoulders.; The 'Hot!' tag is crowded against the window.",
+  "beat 7: retry rejected (renderer errors), kept original; issues: The cream kurta is barely different from a plain white block.; There is no green glow on Raju.; The shelf kurta, on the top shelf, shows no green glow.; The 'Cotton' tag overlaps the shelf area.",
+  "beat 9: retry rejected (renderer errors), kept original; issues: The green arrow is clear and goes from the Cold card to the sweater.; The sweater glow is weak.; The 'Warm wool' tag is fine.; The cards and shelf are small.; The scene is sparse and has no Raju.",
+  "beat 10: retry rejected (renderer errors), kept original; issues: The three arrows are present. The top arrow is faint and partly hidden behind the Heat tag.; The clothes' green glows are weak.; The Cold tag overlaps the yellow card.; The 'Heat' tag overlaps the cards.; The caption banner at the top, 'We choose clothes by the weather!', duplicates the narration.; Raju does not return from the opening.",
+  "beat 8: still 4/10 after one retry: The Sun card is missing at the START. At the END it shows only as a label that overlaps the Cold card and the white shirt. There is no sun row with its own clothes, so the required rain, cold and sun cards each beside their own clothes row are not all shown.; The labels are crowded and collide. The Sun label sits on top of the Cold label and the white shirt. The Rain label sits on the floor and is detached from its clothes row.; The cards are tiny and hard to read: a snowflake tile and a rain-cloud tile. The clothes are small and clumped at the far left. The Cold card does not clearly pulse or stand out.; Raju is a stiff figure standing inside a mirror or frame, not beside a clothes shelf. There is no shelf, so the setting is unclear.; The professor takes up a lot of the bottom right and has his arms raised at the END. This competes with Raju and sits in the lowest fifth, where the captions go.; The composition is unbalanced: the left is crowded and the middle and bottom are empty yellow floor. The sweat drops are not clearly shown going away, and the START and END look almost the same apart from the Sun label."
+ ],
+ "narration": [
+  "Rain is pouring in Mumbai, and Raju wears his red sweater. Will he stay dry? Oh no, the sweater is getting soaked!",
+  "So what should Raju wear in the rainy season? Yes, a yellow raincoat! The water slides off the coat, so Raju stays dry.",
+  "Now the rain stops, and a cold morning comes. Brrr! White mist puffs from his mouth. What will Raju wear now? A thick orange sweater! The wool keeps his body warm.",
+  "Then it is summer! The sun is big and hot, and Raju is sweating. Should he keep the sweater? No! A thin cotton kurta goes on. Cotton is a light cloth, so he feels cool. Now the sweat drops go away.",
+  "Now a cold wind blows. Which clothes should Raju wear? Point to them! Yes, the warm sweater! Cold weather needs warm wool.",
+  "Raju did not pick by colour. Rain, cold or heat, we choose our clothes by the weather!"
+ ]
+}

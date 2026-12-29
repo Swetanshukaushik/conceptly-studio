@@ -1,0 +1,33 @@
+{
+ "topic": "Matching Objects To Shadows",
+ "subject": "Mathematics",
+ "class_level": 2,
+ "exam_type": "NCERT",
+ "tier": "FREE",
+ "job_id": "8a6400a2-179c-41b4-98e6-7350603efe3f",
+ "created_utc": "2026-12-27T16:20:39.043821",
+ "status": "test render, not published, not reviewed",
+ "layout": "full",
+ "look": "hall_real",
+ "qa_notes": [
+  "scene 4 (beat 4): \"table\" is cropped by the edge of the 3D window (83% visible): move the camera back or re-target it",
+  "scene 5 (beat 5): \"table\" is cropped by the edge of the 3D window (55% visible): move the camera back or re-target it",
+  "scene 5 (beat 5): \"torch\" is cropped by the edge of the 3D window (33% visible): move the camera back or re-target it",
+  "scene 5 (beat 5): \"shadows\" is cropped by the edge of the 3D window (88% visible): move the camera back or re-target it",
+  "scene 6 (beat 6): \"torch\" is cropped by the edge of the 3D window (87% visible): move the camera back or re-target it",
+  "scene 6 (beat 6): \"shadows\" is cropped by the edge of the 3D window (87% visible): move the camera back or re-target it",
+  "scene 6 (beat 6): \"table\" is cropped by the edge of the 3D window (86% visible): move the camera back or re-target it",
+  "beat 1: retry rejected (renderer errors), kept original; issues: The toys are small and far from the camera. The ball, car and rocket are tiny on the table.; The START frame has no toys. They only appear by the END.; The '3 toys' label floats above the toys and is not tied to them.; Much of the frame is empty wall and floor.; The torch stands next to the table, partly blocking the car.",
+  "beat 3: retry rejected (renderer errors), kept original; issues: The three shadows are dark grey, but they are scattered and not clearly tied to the toys.; The shadows are not clearly cast by the torch.; The question mark sits over the rocket and covers part of it.; The '3 shadows' label is close to the shadows.; The toys are tiny and low in the frame.; The START frame already shows the shadows.",
+  "beat 4: retry rejected (renderer errors), kept original; issues: This frame is almost identical to beat 3. It shows no new change for the 'no colour' narration.; The question mark covers the rocket.; The toys are small.; There is no visible emphasis on the shadows being colourless.",
+  "beat 2: still 5/10 after one retry: The ring around the round shadow is teal/white, not green. The ball's ring is also pale teal.; The big 'SAME' text overlaps the rocket shadow and is hard to read.; The flashlight is cropped at the right edge and Albie overlaps the car.; The shadows are dark grey, with no clear link to the toy colours.; The two rings do not clearly blink together, because the ball ring looks the same at START and END.",
+  "retry failed (6); weak beats: [1, 2, 3, 4, 6, 7, 8, 9]"
+ ],
+ "narration": [
+  "Three toys, three shadows. Can you match them? Here are a red ball, a blue car and a yellow rocket. They stand on the table by the lit wall.",
+  "Now the torch glows on, and three dark shadows appear on the wall. They are plain grey patches, with no colour at all. So could any shadow belong to any toy? We need a clue.",
+  "Look at the ball's edge. It is round! Now look at the round shadow's edge. Both glow and blink together, so the outlines are the same.",
+  "Now a green line joins the ball to the round shadow. Next, the car gets a line to the car shape. Then the rocket joins its pointed shadow. That makes three pairs, and each toy's colour flashes on its shadow's edge.",
+  "So every shadow matches its own toy, because the shape stays the same. Same shape, same toy. A shadow shows its shape!"
+ ]
+}
