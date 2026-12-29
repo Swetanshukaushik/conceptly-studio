@@ -2190,16 +2190,22 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     const stays = (n) => n.userData.fixed || (n.parent && n.parent !== S.root && !n.userData.autosize);   // a dial's numbers, a price printed on a sign
     const pad = 0.012, placed = labs.filter((L) => stays(L.n));   // fixed labels (a dial's numbers) stay put; the others move around them
     const skip = new Set(['label', 'particles', 'light', 'glow', 'curve', 'flow', 'vectorfield']), obst = [];
-    for (const n of S.root.children) {
-      if (!n.userData.kind || skip.has(n.userData.kind) || n.userData.background || n.userData.helper || !n.visible) continue;
-      n.updateMatrixWorld(true); box.setFromObject(n); if (box.isEmpty()) continue; const r = ndc(); if (!r) continue;
+    const addObst = (n, depth) => {   // a group (a teaching piece: rows of mangoes, a tray, plates) counts item by item, so its own labels keep off its things
+      if (!n.userData.kind || skip.has(n.userData.kind) || n.userData.background || n.userData.helper || !n.visible) return;
+      const parts = n.children.filter((c) => c.userData.kind && !skip.has(c.userData.kind));
+      if (depth < 3 && (n.userData.kind === 'group' || n.userData.kit) && parts.length > 1) { for (const c of parts) addObst(c, depth + 1); return; }
+      n.updateMatrixWorld(true); box.setFromObject(n); if (box.isEmpty()) return;
+      { const sz = box.getSize(new THREE.Vector3()); if (sz.y < 0.2 * Math.max(sz.x, sz.z)) return; }   // a flat surface (a board, tray, mat, table top) is where words may sit; only things standing up are in the way
+      const r = ndc(); if (!r) return;
       const w = Math.min(r.x1, 1) - Math.max(r.x0, -1), h = Math.min(r.y1, 1) - Math.max(r.y0, -1);
-      if (w <= 0 || h <= 0 || w * h > 0.35 * 4) continue; obst.push({ n, r });
-    }
+      if (w <= 0 || h <= 0 || w * h > 0.35 * 4) return; obst.push({ n, r });
+    };
+    for (const n of S.root.children) addObst(n, 0);
+    const related = (a, b) => { for (let q = a; q; q = q.parent) if (q === b) return true; for (let q = b; q; q = q.parent) if (q === a) return true; return false; };
     const hit = (a, b) => Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) > -pad && Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) > -pad;
     const inside = (a) => a.x0 >= -xLim - 1e-3 && a.x1 <= xLim + 1e-3 && a.y0 >= yBot - 1e-3 && a.y1 <= yTop + 1e-3;
     const pinOf = new Map((S.ctxScope.pins || []).map((p) => [p.node, p.index[p.o.pin]]));
-    const free = (L, r) => inside(r) && !placed.some((Q) => hit(r, Q.r)) && !obst.some((O) => { for (let q = L.n.parent; q; q = q.parent) if (q === O.n) return false; return hit(r, O.r); });
+    const free = (L, r) => inside(r) && !placed.some((Q) => hit(r, Q.r)) && !obst.some((O) => { for (let q = L.n.parent; q; q = q.parent) if (q === O.n) return false; const t = pinOf.get(L.n); if (t && related(t, O.n)) return false; return hit(r, O.r); });   // the thing a label names is not in its way
     const shifted = (r, dx, dy) => ({ ...r, x0: r.x0 + dx, x1: r.x1 + dx, y0: r.y0 + dy, y1: r.y1 + dy });
     for (const L of labs) {
       if (stays(L.n)) { continue; }
@@ -2208,7 +2214,13 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
         const tries = [], last = L.n.userData.lastOff; if (last) tries.push(last);
         for (let k = 1; k <= 12; k++) { const d = 0.035 * k; tries.push([0, d], [-d, 0], [d, 0], [-d, d], [d, d], [0, -d], [-d, -d], [d, -d]); }
         const freeOfLabels = (r) => inside(r) && !placed.some((Q) => hit(r, Q.r));
-        const got = tries.find(([dx, dy]) => free(L, shifted(L.r, dx, dy))) || tries.find(([dx, dy]) => freeOfLabels(shifted(L.r, dx, dy)));   // else: over an object beats over another label
+        const cover = (r) => obst.reduce((a, O) => { for (let q = L.n.parent; q; q = q.parent) if (q === O.n) return a; const t = pinOf.get(L.n); if (t && related(t, O.n)) return a; return a + Math.max(0, Math.min(r.x1, O.r.x1) - Math.max(r.x0, O.r.x0)) * Math.max(0, Math.min(r.y1, O.r.y1) - Math.max(r.y0, O.r.y0)); }, 0);
+        let got = tries.find(([dx, dy]) => free(L, shifted(L.r, dx, dy)));
+        if (!got) {   // nowhere fully free: of the spots clear of other labels, the one that hides least of the things (near home on a tie)
+          let best = null, bc = cover(L.r) - 1e-6;
+          for (const tr of tries) { const r = shifted(L.r, tr[0], tr[1]); if (!freeOfLabels(r)) continue; const c = cover(r); if (c < bc - 1e-4) { bc = c; best = tr; } }
+          got = best || (freeOfLabels(L.r) ? [0, 0] : tries.find(([dx, dy]) => freeOfLabels(shifted(L.r, dx, dy))));
+        }
         if (got) { slide(L, got[0], got[1]); L.n.userData.lastOff = got; }
         else {   // nowhere fully free: at least clear the other labels, as before
           L.n.userData.lastOff = null;

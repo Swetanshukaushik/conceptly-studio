@@ -19,6 +19,15 @@ SUBJECT_KEY = {"science": "science", "physics": "physics", "chemistry": "chemist
                "biology": "science", "environmental science": "science", "evs": "science"}
 
 
+def _clip(text: str, n: int) -> str:
+    """Shorten at a word boundary with an ellipsis, never mid-word."""
+    text = " ".join(str(text).split())
+    if len(text) <= n:
+        return text
+    cut = text[: n - 1].rsplit(" ", 1)[0].rstrip(" ,;:-")
+    return (cut or text[: n - 1]) + "…"
+
+
 def clean(raw: Optional[Dict[str, Any]]) -> Dict[str, Any]:
     """Known keys with allowed values only; anything else falls back to the default."""
     from src.services.config_loader import load_looks
@@ -145,12 +154,13 @@ def apply(spec: Dict[str, Any], job, quiz: Optional[Dict[str, Any]] = None) -> L
         elif dur < 5.5:
             notes.append(f"quiz moment skipped: the last beat is {dur:.1f} s (needs 5.5 s)")
         elif not any(ov.get("kind") == "quiz" for ov in last.get("overlays", [])):
-            q = min(qs, key=lambda x: sum(len(op["text"]) for op in x["options"]))   # the shortest one reads best on a phone
+            fits = [x for x in qs if len(x["text"]) <= 80 and all(len(op["text"]) <= 32 for op in x["options"])]   # never cut a question mid-word on screen
+            q = min(fits or qs, key=lambda x: len(x["text"]) + sum(len(op["text"]) for op in x["options"]))   # the shortest one reads best on a phone
             ids = [op["id"] for op in q["options"]]
             at = round(max(0.3, dur - 5.2), 2)
             last.setdefault("overlays", [])
             last["overlays"] = [ov for ov in last["overlays"] if ov.get("anchor", "upper") not in ("top", "upper") or float(ov.get("until", dur) or dur) <= at] + [
-                {"kind": "quiz", "question": q["text"][:80], "options": [op["text"][:32] for op in q["options"]], "answer": ids.index(q["correctOptionId"]) if q["correctOptionId"] in ids else 0,
+                {"kind": "quiz", "question": _clip(q["text"], 80), "options": [_clip(op["text"], 32) for op in q["options"]], "answer": ids.index(q["correctOptionId"]) if q["correctOptionId"] in ids else 0,
                  "anchor": "top", "at": at, "reveal": round(at + 3.0, 2)}]
             notes.append(f"quiz moment on beat {last.get('beat')}: {q['text'][:60]}")
     return notes
