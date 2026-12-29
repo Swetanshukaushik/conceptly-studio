@@ -320,14 +320,16 @@ def picture_graph(t: Dict[str, Any]) -> List[Obj]:
 
 
 # ------------------------------------------------------------------ months and seasons
-SEASONS_IN = [{"name": "Summer", "months": ["Mar", "Apr", "May", "Jun"], "color": "#f2b234"},
-              {"name": "Rainy", "months": ["Jul", "Aug", "Sep"], "color": "#5a9bd8"},
-              {"name": "Winter", "months": ["Oct", "Nov", "Dec", "Jan", "Feb"], "color": "#a9c8e8"}]
+SEASONS_IN = [{"name": "Spring", "months": ["Feb", "Mar"], "color": "#9fd36a"},   # the five seasons of the Class 2 NCERT book (Which Season is it?)
+              {"name": "Summer", "months": ["Apr", "May", "Jun"], "color": "#f2b234"},
+              {"name": "Monsoon", "months": ["Jul", "Aug", "Sep"], "color": "#5a9bd8"},
+              {"name": "Autumn", "months": ["Oct"], "color": "#d9803a"},
+              {"name": "Winter", "months": ["Nov", "Dec", "Jan"], "color": "#a9c8e8"}]
 
 
 def seasons(t: Dict[str, Any]) -> List[Obj]:
     """The months of the year as twelve tiles on a board, coloured by season: `seasons` [{name, months, color}] (default summer,
-    rainy, winter in India). Each season's tiles appear together with its name; `now` (a season name) is lifted out at the end."""
+    monsoon, autumn, winter as in the Class 2 NCERT book). Each season's tiles appear together with its name; `now` (a season name) is lifted out at the end."""
     gid, at, step = t["id"], float(t.get("at", 0.5)), float(t.get("step", 1.0))
     ss = [x for x in (t.get("seasons") or SEASONS_IN) if isinstance(x, dict)][:6]
     tiles = [(m, k) for k, x in enumerate(ss) for m in (x.get("months") or [])][:12]
@@ -345,7 +347,8 @@ def seasons(t: Dict[str, Any]) -> List[Obj]:
         out.append(lab(f"{gid}_ml{i}", m, a + 0.08 * (i % 4), [x, 0.08, z], "ink", 0.1) | {"pin": f"{gid}_m{i}", "pinGap": 0.01})
     for k, x in enumerate(ss):
         now = bool(t.get("now")) and x.get("name", "").lower() == str(t["now"]).lower()
-        out.append(lab(f"{gid}_s{k}", x.get("name", ""), at + k * step, [_r(-0.45 + k * (0.9 / max(1, len(ss) - 1)) if len(ss) > 1 else 0), 0.06, 0.44], "good" if now else "ink", 0.15 if now else 0.12))
+        row, per = divmod(k, 3); n_row = min(3, len(ss) - 3 * row)   # names in rows of three under the board, each above nothing else
+        out.append(lab(f"{gid}_s{k}", x.get("name", ""), at + k * step, [_r((per - (n_row - 1) / 2) * 0.47), 0.06, _r(0.6 + row * 0.15)], "good" if now else "ink", 0.13 if now else 0.12))
     return out
 
 
@@ -384,7 +387,7 @@ DOCS = {
     "sort": "groups [{name, color}] (2 or 3 baskets), items [{item, group (index)}]: mixed things slide one by one into their basket; each basket shows its count at the end",
     "tens_ones": "number (10 to 99), tens_word, ones_word: a wooden board with a Tens and a Ones column; bundles of ten tied sticks appear one by one, then loose sticks, then '43 = 40 + 3'",
     "picture_graph": "data [{label, item, value up to 8}] (2 to 4 rows), ask most|least, ask_word: a picture graph on a mat; each row's real things appear one by one, its name on the left, its count at the end",
-    "seasons": "seasons [{name, months [Mar, Apr, ...], color}] (default Summer Mar-Jun, Rainy Jul-Sep, Winter Oct-Feb), now (season name), step: twelve month tiles on a board coloured by season, appearing season by season",
+    "seasons": "seasons [{name, months [Mar, Apr, ...], color}] (default the book's five: Spring Feb-Mar, Summer Apr-Jun, Monsoon Jul-Sep, Autumn Oct, Winter Nov-Jan), now (season name), step: twelve month tiles on a board coloured by season, appearing season by season",
     "shadow_match": "items [{item, label}] (2 or 3): a white board with each thing's dark shadow shape in a shuffled order; each thing slides to stand in front of its own shadow",
 }
 WRITER_MENU = {
@@ -395,6 +398,6 @@ WRITER_MENU = {
     "sort": "mixed things sorted one by one into labelled baskets, each basket counted",
     "tens_ones": "tens and ones: tied bundles of ten sticks and loose sticks on a Tens/Ones board, then 43 = 40 + 3",
     "picture_graph": "a picture graph of real things in rows, each row counted, the most or least marked",
-    "seasons": "the twelve months as tiles coloured by season (summer, rainy, winter)",
+    "seasons": "the twelve months as tiles coloured by season (spring, summer, monsoon, autumn, winter)",
     "shadow_match": "things slid one by one in front of their matching shadow shapes",
 }

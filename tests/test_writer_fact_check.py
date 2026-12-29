@@ -18,7 +18,7 @@ def test_fact_check_reports_issues_with_refs(monkeypatch):
         return FactReview(issues=[FactIssue(quote="Earth's shadow makes the phases", problem="contradicts the textbook", fix="the Sun-Moon-Earth positions do")])
     monkeypatch.setattr(writer_v2.LLMFactory, "generate_json", staticmethod(fake))
     r = WriterV2.fact_check(_out("Earth's shadow makes the phases"), "Phases of the Moon", 8, "Science", None, "AUTO")
-    assert r["status"] == "issues" and r["refs"] == ["hecu111#11.1.1"] and r["issues"][0]["fix"]
+    assert r["status"] == "issues" and "hecu111#11.1.1" in r["refs"] and r["issues"][0]["fix"]
     assert "ncert_text" in seen["user_prompt"] and seen["response_model"] is FactReview
 
 

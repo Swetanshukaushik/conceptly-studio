@@ -51,7 +51,7 @@ def renders(n_jobs: int = 3) -> list:
     if spec0:   # the young pieces, in the first reel's world
         spec, folder = json.loads(json.dumps(spec0[0])), spec0[1]
         demo = [("tens_ones", {"number": 43}), ("picture_graph", {"data": [{"label": "A", "value": 3}, {"label": "B", "value": 5}], "ask": "most"}),
-                ("seasons", {"now": "Rainy"}), ("shadow_match", {"items": [{"item": {"type": "prop", "prefab": "mango"}}, {"item": {"type": "prop", "prefab": "carrot"}}]}),
+                ("seasons", {"now": "Monsoon"}), ("shadow_match", {"items": [{"item": {"type": "prop", "prefab": "mango"}}, {"item": {"type": "prop", "prefab": "carrot"}}]}),
                 ("combine", {"groups": [{"item": {"type": "prop", "prefab": "mango"}, "count": 3}, {"item": {"type": "prop", "prefab": "mango"}, "count": 2}], "count_along": True})]
         sc0, out, t = spec["scenes"][0], [], 0.0
         for mv, a in demo:

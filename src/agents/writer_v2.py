@@ -98,6 +98,9 @@ FACT_PROMPT = (
     "and so is an everyday example the textbook does not use, as long as it is correct. Quote the narration exactly. "
     "Do not flag a correct term only because the textbook words it differently (for example 'first quarter'), wording you would merely "
     "polish, or anything you yourself judge to be fine. Each item must be something a teacher would correct in class. "
+    "When `must_teach` is given (the one fact the reel exists to teach, from the syllabus) and the narration never teaches it, or "
+    "teaches it wrongly, report that too, quoting the narration line closest to it. When `quiz` is given, also check each question: "
+    "its marked answer must be right and must agree with the narration; quote the question for a problem. "
     "If there is nothing wrong, return an empty list. Reply with the JSON only.")
 
 
@@ -201,18 +204,29 @@ class WriterV2(WriterAgent):
     def fact_check(cls, out: WriterOutput, topic_title: str, class_level, subject: str, tier, provider) -> Dict[str, Any]:
         """The narration checked against the NCERT sections for the topic (local corpus). Returns {status, refs, issues}; never blocks the reel:
         no corpus, no matching section or a failed call is recorded and the script goes on unchanged."""
+        must = ""
         try:
             from src.services import ncert_packs
             from src.services.reel_options import SUBJECT_KEY
             subj = SUBJECT_KEY.get((subject or "").strip().lower())
             hit = ncert_packs.retrieve(topic_title, cls=int(class_level), subject=subj, k=3, limit=3500) if subj and str(class_level).isdigit() else {"text": ""}
+            pack = next((p for p in ncert_packs.iter_packs(int(class_level), subj) if p["topic"]["title"].strip().lower() == (topic_title or "").strip().lower()), None) if subj and str(class_level).isdigit() else None
+            if pack:   # the book pages the pack was made from come first: a search alone often brings other chapters
+                own = ncert_packs.syllabus_text(pack, limit=2500)
+                if own.strip():
+                    hit = {"text": (own + "\n\n" + (hit.get("text") or ""))[:4500], "sections": (pack.get("syllabus_context") or {}).get("sections", []) + list(hit.get("sections", []))}
+                must = (pack.get("learning") or {}).get("core_fact", "")
         except Exception as e:
             return {"status": "no_text", "error": str(e)[:200]}
         if not (hit.get("text") or "").strip():
             return {"status": "no_text"}
-        refs = [x.get("ref") for x in hit.get("sections", [])]
+        refs = list(dict.fromkeys(x.get("ref") for x in hit.get("sections", [])))
         narration = "\n".join(f"Beat {a.act_number}: {a.spoken_text}" for a in out.script.acts)
-        user = json.dumps({"class": class_level, "subject": subject, "topic": topic_title, "ncert_text": hit["text"], "narration": narration}, ensure_ascii=False)
+        quiz = []
+        for q in (getattr(getattr(out, "quiz", None), "questions", None) or [])[:5]:
+            opts = {o.id: o.text for o in q.options}
+            quiz.append({"question": q.text, "options": list(opts.values()), "marked_answer": opts.get(q.correctOptionId, "")})
+        user = json.dumps({"class": class_level, "subject": subject, "topic": topic_title, "ncert_text": hit["text"], "must_teach": must, "narration": narration, "quiz": quiz}, ensure_ascii=False)
         try:
             rev = LLMFactory.generate_json(system_prompt=FACT_PROMPT, user_prompt=user, response_model=FactReview, tier=tier, provider=provider, profile="writer")
         except Exception as e:
