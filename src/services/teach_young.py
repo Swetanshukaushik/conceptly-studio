@@ -240,13 +240,152 @@ def sort(t: Dict[str, Any]) -> List[Obj]:
     return out
 
 
-MOVES = {"compare_size": compare_size, "position": position, "day_cycle": day_cycle, "pay": pay, "sort": sort}
+
+# ------------------------------------------------------------------ place value with real bundles
+NUM_NAMES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
+TENS_NAMES = ["", "ten", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
+
+
+def _stick(oid: str, pos: List[float], color: str = "#e2c08d", length: float = 0.3) -> Obj:
+    return {"type": "box", "id": oid, "size": [0.036, 0.02, _r(length)], "position": [_r(v) for v in pos], "bevel": 0.007,
+            "material": _mat(color, surface="wood"), "settle": False, "separate": False}
+
+
+def _bundle(oid: str, pos: List[float], length: float = 0.3) -> Obj:
+    """Ten ice-cream sticks tied with a red band: two layers of five, seen clearly as ten."""
+    kids = []
+    for k in range(10):
+        layer, i = divmod(k, 5)
+        kids.append({"type": "box", "size": [0.03, 0.016, _r(length)], "position": [_r((i - 2) * 0.032 + layer * 0.016), _r(0.008 + layer * 0.017), 0],
+                     "bevel": 0.006, "material": _mat("#e2c08d", surface="wood")})
+    for z in (-0.08, 0.08):
+        kids.append({"type": "box", "size": [0.185, 0.04, 0.022], "position": [0.008, 0.017, _r(z * length / 0.3)], "material": _mat("#c8312f", roughness=0.6)})
+    return {"type": "group", "id": oid, "position": [_r(v) for v in pos], "children": kids, "settle": False, "separate": False}
+
+
+def tens_ones(t: Dict[str, Any]) -> List[Obj]:
+    """A tens-and-ones board: `number` (10 to 99). Bundles of ten tied sticks appear one by one in the Tens column ("ten, twenty,
+    thirty"), loose sticks in the Ones column, then the number and how it is made (43 = 40 + 3)."""
+    gid, at, step = t["id"], float(t.get("at", 0.5)), float(t.get("step", 0.55))
+    n = max(1, min(99, int(t.get("number", 23)))); tens, ones = divmod(n, 10)
+    W, D, pw = 1.36, 0.82, 0.62
+    out: List[Obj] = [{"type": "box", "id": f"{gid}_board", "size": [W, 0.04, D], "position": [0, 0.02, 0], "bevel": 0.02, "material": _mat("#9a6a40", surface="wood")},
+                      {"type": "box", "id": f"{gid}_tpan", "size": [pw, 0.012, D - 0.1], "position": [-0.33, 0.046, 0], "material": _mat("#8fb8de", roughness=0.8)},
+                      {"type": "box", "id": f"{gid}_opan", "size": [pw, 0.012, D - 0.1], "position": [0.33, 0.046, 0], "material": _mat("#f2dc8c", roughness=0.8)}]
+    lab = lambda oid, text, a, pos, color="ink", size=0.2: {**_label(oid, text, a, pos=pos, color=color, size=size), "autosize": False}
+    out += [lab(f"{gid}_th", t.get("tens_word", "Tens"), at - 0.3, [-0.33, 0.2, -0.36], "ink", 0.17), lab(f"{gid}_oh", t.get("ones_word", "Ones"), at - 0.3, [0.33, 0.2, -0.36], "ink", 0.17)]
+    a = at
+    for k in range(tens):
+        r, c = divmod(k, 3); L = 0.3 if tens <= 6 else 0.21   # rows of three bundles side by side: every bundle seen whole
+        x, z = -0.33 + (c - 1) * 0.2, -0.18 + r * (L + 0.04)
+        out.append({**_bundle(f"{gid}_t{k}", [_r(x), 0.052, _r(z)], L), "appear": {"at": _r(a), "style": "pop"}})
+        a += step
+    if tens:
+        out.append(lab(f"{gid}_tn", f"{tens} {'ten' if tens == 1 else 'tens'}", a - 0.1, [-0.33, 0.06, 0.55], "accent", 0.18))
+    for k in range(ones):
+        x = 0.33 + (k - (ones - 1) / 2) * 0.062
+        out.append({**_stick(f"{gid}_o{k}", [_r(x), 0.062, -0.05]), "appear": {"at": _r(a), "style": "pop"}})
+        a += step * 0.7
+    if ones:
+        out.append(lab(f"{gid}_on", f"{ones} {'one' if ones == 1 else 'ones'}", a - 0.1, [0.33, 0.06, 0.55], "good", 0.18))
+    out.append(lab(f"{gid}_num", f"{n} = {tens * 10} + {ones}" if tens and ones else str(n), a + 0.3, [0, 0.5, -0.5], "accent", 0.26))
+    return out
+
+
+# ------------------------------------------------------------------ picture graph with real things
+def picture_graph(t: Dict[str, Any]) -> List[Obj]:
+    """A picture graph on a mat: `data` [{label, item, value}] (2 to 4 rows, each value up to 8). The things of each row appear one
+    by one from the left, the row's name on its left and its count at its end; `ask` most|least marks that row."""
+    gid, at, step = t["id"], float(t.get("at", 0.5)), float(t.get("step", 0.32))
+    data = [d for d in (t.get("data") or []) if isinstance(d, dict)][:4] or [{"label": "A", "value": 3}, {"label": "B", "value": 5}]
+    rows = len(data); gap = 0.25; W = 1.4
+    out: List[Obj] = [{"type": "box", "id": f"{gid}_mat", "size": [W, 0.012, _r(rows * gap + 0.12)], "position": [0.08, 0.006, 0], "material": _mat("#f1ead8", roughness=0.9)}]
+    lab = lambda oid, text, a, pos, color="ink", size=0.15: {**_label(oid, text, a, pos=pos, color=color, size=size), "autosize": False}
+    a = at; vals = [max(0, min(8, int(d.get("value", 0)))) for d in data]
+    for r, (d, v) in enumerate(zip(data, vals)):
+        z = _r((r - (rows - 1) / 2) * gap)
+        out.append(lab(f"{gid}_n{r}", d.get("label", ""), at - 0.3, [-0.5, 0.05, z], "ink", 0.13))
+        item = d.get("item") or {"type": "sphere", "radius": 0.05, "material": _mat(d.get("color", "#e0703a"))}
+        for k in range(v):
+            out.append(_thing(item, f"{gid}_r{r}_{k}", [_r(-0.27 + k * 0.12), 0.012, z], appear={"at": _r(a), "style": "pop"}, size=0.1) if item.get("type") == "model" else
+                       _thing(item, f"{gid}_r{r}_{k}", [_r(-0.27 + k * 0.12), 0.012, z], appear={"at": _r(a), "style": "pop"}))
+            a += step
+        out.append(lab(f"{gid}_c{r}", v, a, [_r(-0.27 + v * 0.12 + 0.02), 0.06, z], "accent", 0.14))
+        a += 0.2
+    ask = t.get("ask")
+    if ask in ("most", "least") and vals:
+        r = vals.index(max(vals) if ask == "most" else min(vals)); z = _r((r - (rows - 1) / 2) * gap)
+        out.append(lab(f"{gid}_ask", t.get("ask_word", ask), a + 0.3, [_r(-0.27 + vals[r] * 0.12 + 0.24), 0.06, z], "good", 0.15))
+    return out
+
+
+# ------------------------------------------------------------------ months and seasons
+SEASONS_IN = [{"name": "Summer", "months": ["Mar", "Apr", "May", "Jun"], "color": "#f2b234"},
+              {"name": "Rainy", "months": ["Jul", "Aug", "Sep"], "color": "#5a9bd8"},
+              {"name": "Winter", "months": ["Oct", "Nov", "Dec", "Jan", "Feb"], "color": "#a9c8e8"}]
+
+
+def seasons(t: Dict[str, Any]) -> List[Obj]:
+    """The months of the year as twelve tiles on a board, coloured by season: `seasons` [{name, months, color}] (default summer,
+    rainy, winter in India). Each season's tiles appear together with its name; `now` (a season name) is lifted out at the end."""
+    gid, at, step = t["id"], float(t.get("at", 0.5)), float(t.get("step", 1.0))
+    ss = [x for x in (t.get("seasons") or SEASONS_IN) if isinstance(x, dict)][:6]
+    tiles = [(m, k) for k, x in enumerate(ss) for m in (x.get("months") or [])][:12]
+    out: List[Obj] = [{"type": "box", "id": f"{gid}_board", "size": [1.24, 0.03, 0.98], "position": [0, 0.015, 0], "bevel": 0.02, "material": _mat("#9a6a40", surface="wood")}]
+    lab = lambda oid, text, a, pos, color="ink", size=0.12: {**_label(oid, text, a, pos=pos, color=color, size=size), "autosize": False}
+    for i, (m, k) in enumerate(tiles):
+        r, c = divmod(i, 4); x, z = _r((c - 1.5) * 0.28), _r((r - 1) * 0.28 - 0.06)
+        a = at + k * step
+        lift = [{"move": [x, 0.075, z], "at": _r(at + len(ss) * step + 0.3), "dur": 0.5}] if t.get("now") and ss[k].get("name", "").lower() == str(t["now"]).lower() else None
+        tile = {"type": "box", "id": f"{gid}_m{i}", "size": [0.24, 0.03, 0.24], "position": [x, 0.045, z], "bevel": 0.015,
+                "material": _mat(ss[k].get("color", "#cccccc"), roughness=0.7), "appear": {"at": _r(a + 0.08 * (i % 4)), "style": "pop"}, "settle": False, "separate": False}
+        if lift:
+            tile["do"] = lift
+        out.append(tile)
+        out.append(lab(f"{gid}_ml{i}", m, a + 0.08 * (i % 4), [x, 0.08, z], "ink", 0.1) | {"pin": f"{gid}_m{i}", "pinGap": 0.01})
+    for k, x in enumerate(ss):
+        now = bool(t.get("now")) and x.get("name", "").lower() == str(t["now"]).lower()
+        out.append(lab(f"{gid}_s{k}", x.get("name", ""), at + k * step, [_r(-0.45 + k * (0.9 / max(1, len(ss) - 1)) if len(ss) > 1 else 0), 0.06, 0.44], "good" if now else "ink", 0.15 if now else 0.12))
+    return out
+
+
+# ------------------------------------------------------------------ matching things to their shadows
+def shadow_match(t: Dict[str, Any]) -> List[Obj]:
+    """Things and their shadows: `items` [{item, label}] (2 or 3). A white board stands behind with each thing's dark shadow shape in
+    a shuffled order; one by one each thing slides to stand in front of its own shadow."""
+    gid, at, step = t["id"], float(t.get("at", 0.8)), float(t.get("step", 1.1))
+    items = [x for x in (t.get("items") or []) if isinstance(x, dict) and isinstance(x.get("item"), dict)][:3]
+    n = len(items) or 1; xs = [_r((k - (n - 1) / 2) * 0.42) for k in range(n)]
+    order = list(range(n))[::-1] if n > 1 else [0]
+    if n == 3:
+        order = [1, 2, 0]
+    out: List[Obj] = [{"type": "box", "id": f"{gid}_wall", "size": [1.4, 0.7, 0.02], "position": [0, 0.35, -0.42], "material": _mat("#f4f1ea", roughness=0.95)}]
+    for k, it in enumerate(items):
+        sx = xs[order[k]]
+        item = dict(it["item"]); item.setdefault("size", 0.16) if item.get("type") == "model" else None
+        it = {**it, "item": item}
+        sh = _thing(item, f"{gid}_sh{k}", [sx, 0.32, -0.4])
+        sh["silhouette"] = "#26282e"
+        sh["scale"] = [1.6, 1.6, 0.04]; sh["settle"] = False; sh["separate"] = False
+        out.append(sh)
+        out.append(_thing(item, f"{gid}_i{k}", [xs[k], 0, 0.35],
+                          do=[{"move": [sx, 0, -0.08], "at": _r(at + k * step), "dur": 0.8}]))   # it stops on the floor just below its shadow
+        if it.get("label"):
+            out.append({**_label(f"{gid}_l{k}", it["label"], at + k * step + 0.8, pos=[sx, 0.64, -0.38], color="accent", size=0.13), "autosize": False})
+    return out
+
+MOVES = {"compare_size": compare_size, "position": position, "day_cycle": day_cycle, "pay": pay, "sort": sort,
+         "tens_ones": tens_ones, "picture_graph": picture_graph, "seasons": seasons, "shadow_match": shadow_match}
 DOCS = {
     "compare_size": "kind length|height, items [{label, length | height, color, item}], winner (index), verdict (\"longer\", \"taller\"): sticks from one start line, or things side by side on one base line with a dashed line at the shorter top",
     "position": "container (item; default an open box of size [w,h,d]), things [{item, where inside|outside|on|under|left|right|in_front|behind, label, at}]: each thing pops in at its place with its word; left/right get an arrow",
     "day_cycle": "stages [{name morning|noon|afternoon|evening|night, at, label}] (default morning, noon, evening, night), step: a window whose sky changes colour as the sun climbs and sets; Moon and stars at night",
     "pay": "price (rupees), coins (denominations handed over, default price one-rupee coins), item (what is bought; its price tag shows), label (total on the tray), count_along: coins slide one by one onto the shop's tray, then the thing comes to the buyer",
     "sort": "groups [{name, color}] (2 or 3 baskets), items [{item, group (index)}]: mixed things slide one by one into their basket; each basket shows its count at the end",
+    "tens_ones": "number (10 to 99), tens_word, ones_word: a wooden board with a Tens and a Ones column; bundles of ten tied sticks appear one by one, then loose sticks, then '43 = 40 + 3'",
+    "picture_graph": "data [{label, item, value up to 8}] (2 to 4 rows), ask most|least, ask_word: a picture graph on a mat; each row's real things appear one by one, its name on the left, its count at the end",
+    "seasons": "seasons [{name, months [Mar, Apr, ...], color}] (default Summer Mar-Jun, Rainy Jul-Sep, Winter Oct-Feb), now (season name), step: twelve month tiles on a board coloured by season, appearing season by season",
+    "shadow_match": "items [{item, label}] (2 or 3): a white board with each thing's dark shadow shape in a shuffled order; each thing slides to stand in front of its own shadow",
 }
 WRITER_MENU = {
     "compare_size": "two or three things lined up from one start (longer/shorter) or on one base (taller/shorter), the winner named",
@@ -254,4 +393,8 @@ WRITER_MENU = {
     "day_cycle": "a window whose sky goes from morning to noon to evening to night",
     "pay": "coins counted onto a shop tray for a price tag, then the thing is handed over",
     "sort": "mixed things sorted one by one into labelled baskets, each basket counted",
+    "tens_ones": "tens and ones: tied bundles of ten sticks and loose sticks on a Tens/Ones board, then 43 = 40 + 3",
+    "picture_graph": "a picture graph of real things in rows, each row counted, the most or least marked",
+    "seasons": "the twelve months as tiles coloured by season (summer, rainy, winter)",
+    "shadow_match": "things slid one by one in front of their matching shadow shapes",
 }

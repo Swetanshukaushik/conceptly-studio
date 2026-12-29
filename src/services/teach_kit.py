@@ -844,7 +844,7 @@ HERO_HINTS = {   # what the designer most often gets wrong when it draws these h
 PIECE_PACKS = {
     "maths": {"fraction_shape", "number_line", "area_grid", "working", "angle", "measure", "coordinate_plane", "graph_live", "shape_2d", "rearrange", "symmetry",
               "circle_parts", "unit_circle", "solid", "place_value", "decimal_grid", "pattern", "balance", "algebra_tiles", "bar_model", "double_number_line",
-              "factor_tree", "chart", "chance", "labelled", "compare_size", "position", "day_cycle", "pay", "sort"},
+              "factor_tree", "chart", "chance", "labelled", "compare_size", "position", "day_cycle", "pay", "sort", "tens_ones", "picture_graph", "seasons", "shadow_match"},
     "physics": {"forces", "rays", "thermometer", "vessel", "conduction", "light_through", "circuit", "graph_live", "wave", "magnet_field", "orbit", "constellation", "cloth", "measure", "labelled", "flow_path", "particle_box", "chart", "working", "coordinate_plane"},
     "chemistry": {"beakers", "vessel", "thermometer", "conduction", "light_through", "separation", "cloth", "particle_box", "ph_scale", "atom_model", "reaction", "labelled", "flow_path", "chart", "working"},
     "biology": {"cell", "creature", "plant", "vessel", "flow_path", "life_cycle", "cross_section", "labelled", "chart", "beakers", "particle_box"},

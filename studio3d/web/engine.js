@@ -387,6 +387,9 @@ export class Engine {
       }
     }
     { let fo = spec.focus; if (typeof fo === 'string') { try { fo = JSON.parse(fo.replace(/'/g, '"')); } catch { fo = [fo]; } } ctxScope.focus = [].concat(fo || []).filter((x) => typeof x === 'string'); }
+    if (this.layout.narrator && (spec.objects || []).some((o) => o && o.kit) && spec.narrator_size !== 'full') {   // a teaching piece on screen: Albie steps back (smaller in his corner) so the things being taught get the frame
+      const k = this.cfg.renderer.narratorTeachScale ?? 0.72, L = this.layout.narrator; ctxScope.narrSlot = { ...L, heightFrac: L.heightFrac * k };
+    }
     if (!fit && cam.fit && cam.fit !== false && !sim) fit = this.subjectFit(cam, objIndex, ctxScope, root, spec.end - spec.start, spec.overlays || []);
     const tour = cam.tour ? makeTour(cam.tour, this.warn) : null;   // explainer kit: waypoints flown with eased spline motion
     const cexp = {
@@ -446,7 +449,7 @@ export class Engine {
     for (let pass = 0; pass < 6; pass++) params = this.subst(params, params); // parameters may reference one another (poses use ${speed})
     const tree = this.subst(JSON.parse(JSON.stringify(pf.objects)), params);
     { let k = 0; const tag = (xs) => { for (const c of xs) { if (!c.id && c.type !== 'label') c.id = `_${o.id || o.prefab}_${c.type}${k++}`; if (c.children) tag(c.children); } }; tag(tree); }   // unnamed parts must never answer to a scene id such as "box"
-    return [{ type: 'group', id: o.id || o.prefab, background: pf.background || o.background, helper: pf.helper || o.helper, position: o.position, rotation: o.rotation, scale: o.scale, appear: o.appear, vanish: o.vanish, visible: o.visible, parent: o.parent, do: o.do, path: o.path, vars: o.vars, noGrass: o.noGrass, prefab: o.prefab, settle: o.settle, children: this.expandProps(tree, depth + 1) }];   // motions travel with the prop
+    return [{ type: 'group', id: o.id || o.prefab, silhouette: o.silhouette, background: pf.background || o.background, helper: pf.helper || o.helper, position: o.position, rotation: o.rotation, scale: o.scale, appear: o.appear, vanish: o.vanish, visible: o.visible, parent: o.parent, do: o.do, path: o.path, vars: o.vars, noGrass: o.noGrass, prefab: o.prefab, settle: o.settle, children: this.expandProps(tree, depth + 1) }];   // motions travel with the prop
   }
 
   // Reads the sun from a photographed sky (equirectangular HDR): the brightest patch of the upper half gives its direction and
@@ -1261,6 +1264,10 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     // sits at its anchor and it hangs about 0.14 of the window below that. The full-screen layout keeps its fixed UI bands.
     let topDef = 0.2, capDef = 0.22;
     const A = this.layout.overlayAnchors;
+    if (!(A && this.win.height < this.cfg.canvas.height)) {   // full screen: the top band is kept only while this beat shows a card up there
+      const anchors = this.cfg.overlays?.anchors || {}, topCard = overlays.some((it) => it && !['tag', 'spotlight', 'pop'].includes(it.kind) && (anchors[it.anchor || 'upper'] ?? 0.15) < 0.3);
+      if (!topCard) topDef = this.cfg.renderer.fitTopFree ?? 0.08;
+    }
     if (A && this.win.height < this.cfg.canvas.height) {
       topDef = 0.04; capDef = 0.04;
       for (const it of overlays) {
@@ -1334,7 +1341,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       // Free rectangles (NDC) the subjects may use. A 3D narrator standing in the picture blocks its corner: the subjects go
       // either above its head (full width) or beside it (full height), whichever lets them be bigger.
       const rects = [{ x0: -1, x1: 1, y0: bottom, y1: top }];
-      const slot = self.layout.narrator, nr = self.narrator;
+      const slot = scope.narrSlot || self.layout.narrator, nr = self.narrator;
       if (nr && nr.kind !== 'photo' && slot && !scope.presenter) {   // (a presenter inside the scene leaves the corner free)
         const headNdc = -1 + 2 * (slot.bottomFrac + slot.heightFrac) + 0.04;   // top of the head plus a little air
         const bodyW = 1.1 * slot.heightFrac / 1.25 * 2 * (self.win.height / self.win.width);   // NDC width of the body and arms
@@ -1832,6 +1839,11 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     node.name = o.id || o.type; node.userData.kind = o.type; node.userData.autosize = o.type === 'label' && !!(o.id || o.pin) && o.autosize !== false; node.userData.fixed = o.type === 'label' && o.autosize === false; node.userData.noGrass = !!o.noGrass; node.userData.background = !!o.background; node.userData.helper = !!o.helper; if (o.type === 'label') { node.userData.labelText = o.text; node.userData.pinTarget = o.pin || null; node.userData.appearAt = o.appear && typeof o.appear.at === 'number' ? o.appear.at : 0; } if (o.settle === false) node.userData.settle = false; if (o.separate === false) node.userData.separate = false; if (o.prefab) node.userData.prefab = o.prefab;
     if (o.id) index[o.id] = node;
     node.traverse((n) => { if (n.isMesh) { n.castShadow = castShadow; n.receiveShadow = o.receiveShadow !== false; } });
+    if (o.silhouette) {   // a flat dark shape of the thing (its shadow on a wall): every part, also model parts that load later, gets one matte colour
+      const sil = new THREE.MeshStandardMaterial({ color: new THREE.Color(o.silhouette === true ? '#1d1f24' : o.silhouette), roughness: 1, metalness: 0 });
+      const paint = () => node.traverse((m) => { if (m.isMesh && m.material !== sil) { m.material = sil; m.castShadow = false; } });
+      paint(); scope.dyn.push({ node, materials: [], update: paint });
+    }
 
     const pos = (o.position || [0, 0, 0]).map((v) => numeric(v, warn));
     const rot = (o.rotation || [0, 0, 0]).map((v) => numeric(v, warn));
@@ -2687,7 +2699,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     if (S.photo) { this.placePhoto(S.photo, cam); S.photo.update(T, t, this.voiceFn, S.nods); }
     const nrNode = this.narrator && S.objIndex.__narrator;
     if (nrNode) this.placeNarrator(nrNode, cam);
-    if (this.vrmNarrator) this.vrmNarrator.frame({ cam, scene: S.scene, T, t: ctx.t, spec: S.spec, slot: this.layout.narrator, nr: this.narrator, wins: S.nods || [], voiceFn: this.voiceFn, talking: this.voiceFn(T) > 0.01 || this.voiceFn(T - 0.15) > 0.01, world: S.ctxScope.presenter || null, words: this.captions });
+    if (this.vrmNarrator) this.vrmNarrator.frame({ cam, scene: S.scene, T, t: ctx.t, spec: S.spec, slot: S.ctxScope.narrSlot || this.layout.narrator, nr: this.narrator, wins: S.nods || [], voiceFn: this.voiceFn, talking: this.voiceFn(T) > 0.01 || this.voiceFn(T - 0.15) > 0.01, world: S.ctxScope.presenter || null, words: this.captions });
     for (const a of S.ctxScope.actors || []) a.inst.frame({ cam, scene: S.scene, T, t: ctx.t, spec: S.spec, slot: null, nr: a.nr, wins: a.wins, voiceFn: null, talking: false, world: a.world, words: null });
     const people = [...(this.vrmNarrator && S.ctxScope.presenter ? [this.vrmNarrator] : []), ...(S.ctxScope.actors || []).map((a) => a.inst)];
     for (const h of people.flatMap((p) => p.held || [])) {   // props in a hand follow it; put down, they stay

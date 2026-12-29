@@ -33,7 +33,10 @@ YOUNG_VIEWERS = (
     "the frame; at most 10 counted things, each one fully in the picture (none cut off at an edge) and big enough to count from a "
     "phone. Use the teaching templates (combine, take_away, compare, share, groups) for every count, add, take-away and comparison, "
     "with count_along: true whenever the narration counts; compare_size for longer/shorter and taller/shorter, position for "
-    "inside/outside/on/under/left/right, day_cycle for morning to night, pay for buying with coins, sort for grouping. Few "
+    "inside/outside/on/under/left/right, day_cycle for morning to night, pay for buying with coins, sort for grouping, tens_ones for tens and ones (bundles of ten sticks), picture_graph for "
+    "collecting data and picture graphs, seasons for months and seasons, shadow_match for matching things to their shadows. Never "
+    "build these from your own boxes. Every number the narration says (a count, a price, a total) must be shown on screen the moment "
+    "it is said: a count-along number, a label or exactly that many things. Few "
     "props: a table or mat and the heroes, nothing large (a stall canopy, shelves, a long table) between the camera and them. "
     "Fit the camera to the counted things only. One short label per group, never a label on every item. Albie, when he is in "
     "the beat, does what is said (points at, counts, gives) beside the heroes, never in front of them. Set every beat inside one "
@@ -352,6 +355,7 @@ class Scene3DDirector:
         limit = int(load_json("qa.json").get("hard_crop_below_pct", 75))
         for b in beats:   # the narration names a thing the engine can build, so the picture must show one
             problems += [f"scene (beat {b['beat']}): {m}" for m in cls._named_not_shown(b.get("text", ""), designs.get(b["beat"]) or {})]
+            problems += [f"SAYS BUT NOT SHOWN (beat {b['beat']}): {m}" for m in cls._numbers_not_shown(b.get("text", ""), designs.get(b["beat"]) or {})]
         for msg in problems:
             m = re.search(r"\(beat (\d+)\)", msg)
             beat = int(m.group(1)) if m else 0
@@ -565,7 +569,74 @@ class Scene3DDirector:
 
     @staticmethod
     def _is_must_show(msg: str) -> bool:
-        return "MISSING KEY VISUAL" in msg
+        return "MISSING KEY VISUAL" in msg or msg.startswith("SAYS BUT NOT SHOWN")
+
+    _UNITS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split())}
+    _TENS = {w: 10 * i for i, w in enumerate("_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()) if w != "_"}
+
+    @classmethod
+    def _spoken_numbers(cls, text: str) -> List[tuple]:
+        """Numbers the narration says, as (words, value): digits, number words to 99, "forty-three", "a hundred". "one" alone is left out (this one, one day)."""
+        low = re.sub(r"[^a-z0-9₹ -]", " ", (text or "").lower()).replace("-", " ")
+        toks, out, i = low.split(), [], 0
+        while i < len(toks):
+            w = toks[i].lstrip("₹")
+            if w.isdigit():
+                out.append((toks[i], int(w))); i += 1; continue
+            if w in cls._TENS:
+                v, said = cls._TENS[w], w
+                if i + 1 < len(toks) and toks[i + 1] in cls._UNITS and 0 < cls._UNITS[toks[i + 1]] < 10:
+                    v += cls._UNITS[toks[i + 1]]; said += " " + toks[i + 1]; i += 1
+                out.append((said, v)); i += 1; continue
+            if w == "hundred":
+                out.append((w, 100)); i += 1; continue
+            if w in cls._UNITS and w not in ("zero", "one"):
+                out.append((w, cls._UNITS[w]))
+            i += 1
+        return out
+
+    @classmethod
+    def _numbers_not_shown(cls, text: str, design: Dict[str, Any]) -> List[str]:
+        """A number the narration says (a count, a price, a total) that the picture never shows: no label, card or count-along number
+        with it, and no group of exactly that many alike things. Young viewers check the words against the screen."""
+        said = cls._spoken_numbers(text)
+        if not said:
+            return []
+        shown, kinds = set(), {}
+        def walk(objs):
+            for o in objs or []:
+                if not isinstance(o, dict):
+                    continue
+                for k in ("text", "label", "title", "value"):
+                    if isinstance(o.get(k), (str, int, float)):
+                        shown.update(int(x) for x in re.findall(r"\d+", str(o[k])))
+                rep = o.get("repeat")
+                n = int(rep.get("count", 0)) if isinstance(rep, dict) and str(rep.get("count", "")).isdigit() else int(rep) if isinstance(rep, int) else 1
+                key = o.get("prefab") or o.get("model") or (o.get("type") if o.get("type") not in ("group", "label", "box") else None)
+                if key:
+                    kinds[key] = kinds.get(key, 0) + max(1, n)
+                if n > 1:
+                    shown.add(n)
+                if o.get("type") == "teach":   # the piece lays out exactly these many things
+                    for k, v in o.items():
+                        if k in ("count", "per", "take", "plates", "rows", "total", "left", "price", "pay", "n", "a", "b") and isinstance(v, int):
+                            shown.add(v)
+                    for side in ("left", "right", "groups", "items", "sides"):
+                        for g in (o.get(side) if isinstance(o.get(side), list) else [o.get(side)] if isinstance(o.get(side), dict) else []):
+                            if isinstance(g, dict) and isinstance(g.get("count"), int):
+                                shown.add(g["count"])
+                    if o.get("move") == "take_away" and isinstance(o.get("count"), int) and isinstance(o.get("take"), int):
+                        shown.add(o["count"] - o["take"])
+                walk(o.get("children"))
+        walk(design.get("objects"))
+        for ov in design.get("overlays") or []:
+            if isinstance(ov, dict):
+                shown.update(int(x) for x in re.findall(r"\d+", json.dumps({k: v for k, v in ov.items() if k in ("text", "lines", "question", "options", "value", "to")}, ensure_ascii=False)))
+        shown.update(kinds.values())
+        missing = list(dict.fromkeys(w for w, v in said if v not in shown))
+        return [f'the narration says "{", ".join(missing)}" but no label, card, count-along number or group of exactly that many things shows it; show each number the moment it is said'] if missing else []
+
+
 
     YOUNG_ROOMS = (("market_room", r"\b(shop|market|mela|stall|buy|sell|price|rupee|money|coin|spend|cost|vegetable|fruit|mango)"),
                    ("classroom_room", r"\b(school|class|teacher|student|blackboard|chalk)"),
