@@ -325,6 +325,7 @@ class Scene3DDirector:
             f"Hook: {script.hook}\nKey takeaway: {script.key_takeaway}\nTotal narration: about {total:.0f} seconds in {len(beats)} beats.\n\n"
             + (f"VISUAL WORLD for the whole reel (build every scene inside it, with these recurring objects):\n{script.visual_world}\n\n" if getattr(script, "visual_world", None) else "")
             + (YOUNG_VIEWERS if class_level and int(class_level) <= 3 else "")
+            + Scene3DDirector._examples(class_level)
             + f"Design one 3D scene per beat:\n{lines}\n\nWhere the writer planned a visual, build that scene (its objects, motion and the change the viewer should notice) "
             f"unless it cannot be shown with the vocabulary; it is timed to what the narration says."
         )
@@ -637,6 +638,21 @@ class Scene3DDirector:
         return [f'the narration says "{", ".join(missing)}" but no label, card, count-along number or group of exactly that many things shows it; show each number the moment it is said'] if missing else []
 
 
+
+    @staticmethod
+    def _examples(class_level: Any) -> str:
+        """Up to two of the best-reviewed beats of this class band (config/knowledge/design_examples.json, built by
+        scripts/build_examples.py from beats scoring 8+), shown as worked examples. Empty until such beats exist."""
+        try:
+            c = int(class_level)
+        except (TypeError, ValueError):
+            return ""
+        band = next((b for b, (lo, hi) in {"1-3": (1, 3), "4-5": (4, 5), "6-8": (6, 8), "9-12": (9, 12)}.items() if lo <= c <= hi), None)
+        ex = ((load_json("knowledge/design_examples.json") or {}).get(band) or [])[:2] if band else []
+        if not ex:
+            return ""
+        return ("WORKED EXAMPLES (beats that reviewers scored highest for this age; copy what makes them work, not their topic):\n"
+                + "\n".join(f'- "{e["narration"]}" (score {e["score"]}): {json.dumps(e["design"], ensure_ascii=False, separators=(",", ":"))}' for e in ex) + "\n\n")
 
     YOUNG_ROOMS = (("market_room", r"\b(shop|market|mela|stall|buy|sell|price|rupee|money|coin|spend|cost|vegetable|fruit|mango)"),
                    ("classroom_room", r"\b(school|class|teacher|student|blackboard|chalk)"),

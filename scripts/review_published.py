@@ -2,7 +2,7 @@
 
   venv/bin/python scripts/review_published.py [--limit N] [--job PREFIX ...]
 
-For each published reel: one frame from the middle of every scene, taken from the FINAL video (what students saw), judged in one
+For each published reel: the start and the end of every scene side by side, taken from the FINAL video (what students saw), judged in one
 request on one contact sheet (Gemini if it has credit, otherwise the signed-in Claude Code). Results are saved per reel in
 output/reviews/<job>.json (a rerun skips reels already reviewed) and summarised in docs/published_review.md, worst first.
 """
@@ -31,9 +31,15 @@ def frames(job, folder):
         return []
     items = []
     for sc in sb["scenes"]:
-        t = sc["start_sec"] + 0.55 * (sc["end_sec"] - sc["start_sec"])
+        d = sc["end_sec"] - sc["start_sec"]   # the START (left) and the END (right) of the beat, as the review prompt describes: what changes is judged too
         path = os.path.join(folder, f"scene_{sc['scene_number']:02d}.jpg")
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{t:.2f}", "-i", video[0], "-frames:v", "1", "-vf", "scale=540:-1", path], check=True)
+        parts = []
+        for k, f in enumerate((0.18, 0.9)):
+            pp = os.path.join(folder, f"_s{sc['scene_number']:02d}_{k}.jpg"); parts.append(pp)
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{sc['start_sec'] + f * d:.2f}", "-i", video[0], "-frames:v", "1", "-vf", "scale=360:-1", pp], check=True)
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", parts[0], "-i", parts[1], "-filter_complex", "hstack=inputs=2", path], check=True)
+        for pp in parts:
+            os.remove(pp)
         items.append({"beat": sc["scene_number"], "path": path, "narration": sc.get("spoken_line", ""), "intent": (sc.get("scene3d") or {}).get("intent", "")})
     return items
 
