@@ -111,6 +111,20 @@ hand-set poses.
 | 8 | ACE-Step music library | Our own licence-clean music | 1 day |
 | 9 | Gaussian-splat rooms (Spark) | Video-like backgrounds | 1-2 weeks, needs capture |
 
+## Results so far (2026-12-29)
+
+| Step | Outcome |
+|---|---|
+| 1. Local vision critic | **Not adopted as a reviewer.** Qwen3-VL 8B (4-bit, mlx-vlm, its own venv `models/vlm`) scored 60 Class 2 frames: Pearson 0.07 against Claude Code, about 2 points kinder on average (7.1 against 5.1). As a yes/no checklist it is near coin-flip on "cut off" and "small" (it never called anything small). The engine's own geometry checks stay in charge of those. Kept for multiple-choice understanding (TeachQuiz) and descriptions. Tool: `scripts/vlm_agreement.py`. |
+| 2. Layout by relation | **Done.** Any object may say `place: {on \| in \| beside}`; the engine measures both real shapes and puts it there before settle and spread. Test: a tray onto a table, mangoes onto the tray, a basket beside it, an apple into the basket, all from wrong starting numbers. The designer prompt and vocabulary teach it. |
+| 3. TeachQuiz | **Done:** `scripts/teachquiz.py` (picture sheet in order, no sound, the reel's own quiz, minus a no-picture control). Class 2: the quiz is too easy to measure the pictures (40 of 44 answered with no pictures; mean +0.07; only Collecting Data +1.0). So `--visual` asks counting questions only the pictures can answer, from the design's counting pieces: 11 of 13 counted right, but only 5 reels had counting pieces at all, which confirms most counting scenes were hand-built. |
+| 4. Real assets | **19 Poly Haven CC0 models added** (brass and wooden kitchenware, a football, a bucket, a basket, stools, tables, an oil lamp, crates, flowers, a wall clock, a carved elephant). Image-to-3D (TripoSR) not downloaded: it needs a reference picture of each object and we have no free image source, while the procedural props already cover the Indian gaps (diya, ginladi, flags). |
+| 5. Hindi voice | **Done, without a gated download.** Kokoro's own Hindi voices (Apache-2.0, already installed; male `hm_omega`) replace edge-tts, which returned no audio and needs an Azure licence for commercial use. Each beat is voiced and timed on its own: 90-100% of words matched, against 24% when the whole narration was timed at once. Known accent: त sometimes sounds like ट. IndicF5 and Indic Parler-TTS need your Hugging Face account to accept their terms; they are worth a listening test later. A failed voice now fails the reel instead of shipping a placeholder. |
+| 6. Light | **Tried, rejected for now.** three.js r186's LightProbeGridWebGL (one bounce) removed the sun's shadows and flattened rooms, whatever the environment scale. The code is kept behind `renderer.probeGI` (off). |
+| 7. Motion | **Blocked here.** HY-Motion: Tencent community licence plus a 24 GB NVIDIA GPU. Kimodo: built for NVIDIA GPUs plus an 8 GB Llama text encoder. Free alternative to try next: CMU motion capture (free to use) retargeted onto Albie with three.js's own SkeletonUtils. |
+| 8. Music | **Done.** Five instrumental beds (curious, calm, bright, wonder, Indian) made locally with ACE-Step 1.5 turbo (MIT) on the Mac, about a minute each. One per reel replaces the synthesised loop at the same level under the voice. Rebuild: `models/music/venv/bin/python -P scripts/music_beds.py`. |
+| 9. Splat rooms | **Feasible but needs capture:** Spark (MIT) runs on our three.js r186. It needs real rooms filmed on a phone and trained with a free splat trainer (for example Brush or OpenSplat on a Mac). Not started. |
+
 ## Sources
 
 - Image-to-3D licences and Mac tests: [AssetFurnace test](https://assetfurnace.com/blog/open-source-image-to-3d-tested), [2026 tool guide](https://builderai.tools/blog/single-image-to-3d-model-pipeline-2026), [licence comparison](https://2dto3d.app/open-source-image-to-3d), [agency licence guide](https://www.itechguides.com/which-ai-3d-model-generator-can-an-agency-use/)

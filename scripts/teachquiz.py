@@ -62,13 +62,78 @@ def run(job) -> dict:
     return r
 
 
+COUNT_MOVES = {"combine": lambda o: sum(int(g.get("count", 0)) for g in o.get("groups") or [] if isinstance(g, dict)) or None,
+               "groups": lambda o: int(o.get("rows", 2)) * int(o.get("per", 3)),
+               "take_away": lambda o: int(o.get("count", 5)) - int(o.get("take", 1)),
+               "share": lambda o: int(o.get("count", 6)),
+               "tens_ones": lambda o: int(o.get("number", 0)) // 10 or None}
+
+
+def _thing(o):
+    it = o.get("item") or ((o.get("groups") or [{}])[0].get("item") if isinstance((o.get("groups") or [{}])[0], dict) else None) or {}
+    name = (it.get("prefab") or it.get("asset") or it.get("label") or "things").replace("food_", "").replace("_01", "").replace("_", " ")
+    return "bundles of ten sticks" if o.get("move") == "tens_ones" else (name if name.endswith("s") else name + "s")
+
+
+def visual(job) -> dict:
+    """Can a child count what the picture shows? For every beat with a counting piece: its END frame, 'how many <things>?', four
+    choices around the true count (from the design). The share answered right is the reel's visual score."""
+    import random
+    sb = json.loads(job.script_data)["storyboard"]
+    video = next((os.path.join(os.path.dirname(job.local_video_path), f) for f in os.listdir(os.path.dirname(job.local_video_path))
+                  if f.startswith("reel_") and f.endswith(".mp4") and "_hi" not in f), None)
+    qs, truth = [], []
+    tmp = tempfile.mkdtemp(prefix="tqv_")
+    for sc in sb["scenes"]:
+        for o in (sc.get("scene3d") or {}).get("objects") or []:
+            name = None
+            if isinstance(o, dict) and o.get("kit") and o.get("children"):   # an expanded teaching piece: count its real things, the most common kind
+                kinds = {}
+                for c in o["children"]:
+                    if isinstance(c, dict) and c.get("type") in ("prop", "model"):
+                        k = c.get("prefab") or c.get("asset"); kinds[k] = kinds.get(k, 0) + 1
+                k, n = max(kinds.items(), key=lambda kv: kv[1]) if kinds else (None, None)
+                if k in ("rupee_coin",) or not k:
+                    name = "coins" if k else None
+                else:
+                    name = k.replace("food_", "").replace("_01", "").replace("_", " ") + "s"
+            elif isinstance(o, dict) and o.get("type") == "teach" and o.get("move") in COUNT_MOVES:
+                try:
+                    n = COUNT_MOVES[o["move"]](o); name = _thing(o)
+                except (TypeError, ValueError):
+                    n = None
+            else:
+                continue
+            o = {**o, "_name": name}
+            if not n or n > 20:
+                continue
+            p = os.path.join(tmp, f"{sc['scene_number']}.jpg")
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{sc['end_sec'] - 0.3:.2f}", "-i", video, "-frames:v", "1", "-vf", "scale=540:-1", p], check=True)
+            opts = sorted({n, max(0, n - 1), n + 1, n + 2} if n > 1 else {1, 2, 3, 4})[:4]; random.Random(n).shuffle(opts)
+            qs.append({"images": [p], "prompt": f"Count carefully. How many {o.get('_name') or _thing(o)} can you see in this picture?\n" + "\n".join(f"{chr(65 + k)}. {v}" for k, v in enumerate(opts)) + "\nReply with the letter only."})
+            truth.append(opts.index(n)); break
+    if not qs:
+        return {}
+    from src.services import local_vlm
+    ans = local_vlm.ask(qs, max_tokens=8)
+    right = sum(1 for a, t in zip(ans, truth) if (re.search(r"[A-D]", a or "") or [None])[0] == chr(65 + t) if re.search(r"[A-D]", a or ""))
+    return {"job": job.id, "topic": job.topic_title, "count_questions": len(qs), "counted_right": right, "visual": round(right / len(qs), 2)}
+
+
 def main(argv=None):
-    ap = argparse.ArgumentParser(); ap.add_argument("--job", nargs="*", default=[]); ap.add_argument("--class", dest="cls", type=int)
+    ap = argparse.ArgumentParser(); ap.add_argument("--job", nargs="*", default=[]); ap.add_argument("--class", dest="cls", type=int); ap.add_argument("--visual", action="store_true", help="counting questions only the pictures can answer")
     a = ap.parse_args(argv)
     from src.database.session import SessionLocal
     from src.models.entities import ReelJob
     db = SessionLocal(); q = db.query(ReelJob).filter(ReelJob.status == "PUBLISHED")
     jobs = [j for j in (q.filter(ReelJob.class_level == a.cls).all() if a.cls else q.all()) if not a.job or any(j.id.startswith(p) for p in a.job)]
+    if a.visual:
+        res = [r for r in (visual(j) for j in jobs) if r]
+        for r in res:
+            print(f"{r['topic'][:34]:34s} counted right {r['counted_right']}/{r['count_questions']}", flush=True)
+        if res:
+            print(f"visual count score {sum(r['counted_right'] for r in res)}/{sum(r['count_questions'] for r in res)} over {len(res)} reels")
+        return
     tot = []
     for j in jobs:
         r = run(j)
