@@ -97,20 +97,26 @@ def _judge_with_claude_code(items: list, prompt: str, cfg: dict) -> Dict[int, Di
     return {b.beat: {"score": b.score, "issues": [str(x) for x in b.issues]} for b in res.beats}
 
 
+_GEMINI_OFF = False   # set after a no-credit answer, so every later review goes straight to Claude Code
+
+
 def judge_frames(items: list, layout_note: str, prompt_key: str = "batch_prompt") -> Dict[int, Dict[str, Any]]:
     """One request for many frames. items: [{beat, path, narration, intent}]. Returns {beat: {"score", "issues"}}.
     Uses Gemini when it has a key; otherwise (or if Gemini fails) the signed-in Claude Code, looking at one contact sheet of all frames."""
     check_budget('judge_frames')   # refused when the reel's budget is used up
     cfg = load_json("qa.json")
     header = "\n".join(f"- Frame {i + 1} = beat {it['beat']}. Narration: \"{it['narration']}\". Meant to show: \"{it.get('intent') or ''}\"" + (f" Must clearly show: {'; '.join(it['must_show'])}." if it.get('must_show') else "") for i, it in enumerate(items))
-    if settings.GEMINI_API_KEY and cfg.get("vision_engine") != "claude_code":
+    global _GEMINI_OFF
+    if settings.GEMINI_API_KEY and cfg.get("vision_engine") != "claude_code" and not _GEMINI_OFF:
         try:
             return _judge_with_gemini(items, layout_note, cfg, prompt_key)
         except Exception as e:
             from src.services.llm_factory import LLMFactory
             if not LLMFactory.claude_code_status().get("logged_in"):
                 raise
-            print(f"👁️ Gemini frame review failed ({str(e)[:80]}); using Claude Code")
+            if "402" in str(e) or "credit" in str(e).lower() or "quota" in str(e).lower():   # no credit: stop asking Gemini for the rest of this run
+                _GEMINI_OFF = True
+            print(f"👁️ Gemini frame review failed ({str(e)[:80]}); using Claude Code" + (" (Gemini off until restart: no credit)" if _GEMINI_OFF else ""))
     prompt = cfg[prompt_key].replace("{count}", str(len(items))).replace("{frames}", header).replace("{layout_note}", layout_note or "")
     from src.services.llm_factory import LLMFactory
     if not LLMFactory.claude_code_status().get("logged_in"):
