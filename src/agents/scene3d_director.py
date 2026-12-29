@@ -43,7 +43,7 @@ YOUNG_VIEWERS = (
     "real room (look hall_real with set: home_room, market_room, classroom_room or kitchen_room) or a real outdoor look (farm_real, garden_real), "
     "never a flat coloured backdrop or a painted wall of your own. Everything must look REAL, not cartoon: fruit and vegetables "
     "are the props mango and carrot or the scanned food_* models (food_apple_01, food_lime_01, lemon, bananas, sweet_potato, "
-    "yellow_onion), never kenney_* or quaternius_* low-poly models and never coloured spheres.\n\n"
+    "yellow_onion); classroom things are the props ice_cream_stick, bead_string (the ginladi), diya, slate, ruler, flag_string, rupee_coin; never kenney_* or quaternius_* low-poly models and never coloured spheres.\n\n"
 )
 
 
@@ -357,6 +357,9 @@ class Scene3DDirector:
         for b in beats:   # the narration names a thing the engine can build, so the picture must show one
             problems += [f"scene (beat {b['beat']}): {m}" for m in cls._named_not_shown(b.get("text", ""), designs.get(b["beat"]) or {})]
             problems += [f"SAYS BUT NOT SHOWN (beat {b['beat']}): {m}" for m in cls._numbers_not_shown(b.get("text", ""), designs.get(b["beat"]) or {})]
+        for prev, b in zip(beats, beats[1:]):   # a beat that only repeats the last picture teaches nothing new
+            if cls._same_picture(designs.get(prev["beat"]) or {}, designs.get(b["beat"]) or {}):
+                problems.append(f"SAYS BUT NOT SHOWN (beat {b['beat']}): this beat looks the same as beat {prev['beat']} (same things, same labels, same camera, nothing new happens); show what changes as the narration moves on: a new thing, a move, a count, a closer view")
         for msg in problems:
             m = re.search(r"\(beat (\d+)\)", msg)
             beat = int(m.group(1)) if m else 0
@@ -392,6 +395,26 @@ class Scene3DDirector:
         "beaker": "beaker|glass|jar|vessel", "test tube": "test_tube|test tube|vessel", "flask": "flask|vessel", "seedling": "plant|seedling|sprout", "funnel": "funnel|filter", "thermometer": "thermometer", "magnet": "magnet", "compass": "compass", "candle": "candle", "lens": "lens", "prism": "prism", "mirror": "mirror",
         "battery": "battery|cell|circuit", "bulb": "bulb|lamp|circuit", "microscope": "microscope", "magnifying glass": "magnif", "filter paper": "filter|paper",
     }
+
+    @staticmethod
+    def _same_picture(a: Dict[str, Any], b: Dict[str, Any]) -> bool:
+        """Two consecutive designs that would look alike: nearly the same top-level things and label texts, the same camera
+        subjects, and nothing in the second appears, moves or is a teaching piece."""
+        def sig(d):
+            out = set()
+            for o in d.get("objects") or []:
+                if isinstance(o, dict):
+                    out.add((o.get("type"), o.get("prefab") or o.get("asset") or o.get("move") or o.get("text") or o.get("id")))
+            return out
+        sa, sb = sig(a), sig(b)
+        if not sa or not sb:
+            return False
+        jac = len(sa & sb) / len(sa | sb)
+        cam = lambda d: json.dumps((d.get("camera") or {}).get("fit"), sort_keys=True)
+        key = lambda o: (o.get("type"), o.get("prefab") or o.get("asset") or o.get("move") or o.get("text") or o.get("id"))
+        acts = any(isinstance(o, dict) and (o.get("do") or o.get("path") or (key(o) not in sa and (o.get("appear") or o.get("type") in ("teach", "label"))))
+                   for o in b.get("objects") or [])   # something new comes in, or something moves
+        return jac >= 0.8 and cam(a) == cam(b) and not acts
 
     @staticmethod
     def _moves_or_leaves(design: Dict[str, Any], oid: str) -> bool:

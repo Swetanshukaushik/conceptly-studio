@@ -152,7 +152,8 @@ def combine(t: Dict[str, Any]) -> List[Dict[str, Any]]:
 def groups(t: Dict[str, Any]) -> List[Dict[str, Any]]:
     """Equal groups as rows, one row per group, each row set back and raised on a step so every row stays in sight."""
     gid, at, step = t["id"], float(t.get("at", 0.5)), float(t.get("step", 0.8))
-    rows, per, item = max(1, int(t.get("rows", 2))), max(1, int(t.get("per", 3))), t["item"]
+    rows, per, item = max(1, int(t.get("rows", 2))), max(1, int(t.get("per", 3))), t.get("item") or (t.get("groups") or [{}])[0].get("item") if isinstance((t.get("groups") or [{}])[0], dict) else None
+    item = item or {"type": "model", "asset": "food_apple_01", "size": 0.09}   # no item given: real apples, never a crash
     w, h = _w(item), _h(item); out: List[Dict[str, Any]] = []
     dz, dy = 1.4 * w, 0.6 * h
     z0 = (rows - 1) * dz / 2

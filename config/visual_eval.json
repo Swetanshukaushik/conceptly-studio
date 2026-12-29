@@ -234,5 +234,58 @@
       "topic": "Counting Mangoes",
       "class": 1
     }
+  ],
+  "young_note": "Fixed young set (--set young): the ten lowest-scoring Class 1-2 reels after the 2026-12-27 redesigns, one per kind of picture (place value, data, seasons, shadows, sharing, number line, groups, money, shapes, comparing). Keep fixed so runs compare.",
+  "young_topics": [
+    {
+      "subject": "Mathematics",
+      "topic": "Collecting Data",
+      "class": 2
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Sharing Equally",
+      "class": 2
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Numbers On A Number Line",
+      "class": 2
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Seasons And Months",
+      "class": 2
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Matching Objects To Shadows",
+      "class": 2
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Making Groups",
+      "class": 2
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Tens And Ones",
+      "class": 2
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "How Much Can We Spend?",
+      "class": 1
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Shapes In Everyday Things",
+      "class": 2
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Ten Frame Fun",
+      "class": 1
+    }
   ]
 }

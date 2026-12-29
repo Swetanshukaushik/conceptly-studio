@@ -387,6 +387,7 @@ export class Engine {
       }
     }
     { let fo = spec.focus; if (typeof fo === 'string') { try { fo = JSON.parse(fo.replace(/'/g, '"')); } catch { fo = [fo]; } } ctxScope.focus = [].concat(fo || []).filter((x) => typeof x === 'string'); }
+    ctxScope.hasKit = (spec.objects || []).some((o) => o && o.kit);   // a teaching piece is on screen
     if (this.layout.narrator && (spec.objects || []).some((o) => o && o.kit) && spec.narrator_size !== 'full') {   // a teaching piece on screen: Albie steps back (smaller in his corner) so the things being taught get the frame
       const k = this.cfg.renderer.narratorTeachScale ?? 0.72, L = this.layout.narrator; ctxScope.narrSlot = { ...L, heightFrac: L.heightFrac * k };
     }
@@ -1217,7 +1218,8 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     S.shadowFitted = true;
     const box = new THREE.Box3(), b = new THREE.Box3();
     S.root.traverse((n) => {
-      if (!n.isMesh || !n.castShadow || n.userData.background) return;
+      if (!n.isMesh || !n.castShadow) return;
+      for (let q = n; q && q !== S.root; q = q.parent) if (q.userData.background) return;   // the room set (walls, shelves) is not what the shadow map should cover sharply
       b.setFromObject(n); if (!b.isEmpty() && b.getSize(new THREE.Vector3()).length() < 150) box.union(b);
     });
     if (box.isEmpty()) return;
@@ -1262,7 +1264,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     const az0 = (cam.azimuth ?? 0) * DEG, el = (cam.elevation ?? 14) * DEG, orbit = (cam.orbit ?? 0) * DEG, push = cam.push ?? 0.06;
     // Free band: in a window layout (captions and header outside the window) only the scene's own cards take room: a card's top
     // sits at its anchor and it hangs about 0.14 of the window below that. The full-screen layout keeps its fixed UI bands.
-    let topDef = 0.2, capDef = 0.22;
+    let topDef = 0.2, capDef = this.cfg.renderer.fitCaptionFree ?? 0.29;   // two subtitle lines reach about 28% up the frame (safe zone 360 px + 40 px + 2 x 66 px)
     const A = this.layout.overlayAnchors;
     if (!(A && this.win.height < this.cfg.canvas.height)) {   // full screen: the top band is kept only while this beat shows a card up there
       const anchors = this.cfg.overlays?.anchors || {}, topCard = overlays.some((it) => it && !['tag', 'spotlight', 'pop'].includes(it.kind) && (anchors[it.anchor || 'upper'] ?? 0.15) < 0.3);
@@ -1306,7 +1308,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       let nodes;
       if (ids) {   // every node with a listed id (copies made by `repeat` share their id); people in the scene are always framed
         const want = new Set(ids), seen = new Set(); nodes = [];
-        for (const n of root.children) if (cam.people !== false && ['actor', 'presenter'].includes(n.userData.kind) && !want.has(n.name)) { const k = n.userData.acting ? n.name : `${n.name}__head`; want.add(k); ids.push(k); }
+        for (const n of root.children) if (cam.people !== false && !(scope.hasKit && cam.people !== true) && ['actor', 'presenter'].includes(n.userData.kind) && !want.has(n.name)) { const k = n.userData.acting ? n.name : `${n.name}__head`; want.add(k); ids.push(k); }
         const inSet = (n) => { for (let q = n.parent; q && q !== root; q = q.parent) if (q.userData.background) return true; return false; };
         root.traverse((n) => { if (want.has(n.name) && n.userData.kind && !inSet(n) && !nodes.some((m) => { for (let q = n.parent; q; q = q.parent) if (q === m) return true; return false; })) { nodes.push(n); seen.add(n.name); } });
         const missing = ids.filter((id) => !seen.has(id)); if (missing.length) self.warn(`camera.fit: unknown object id ${JSON.stringify(missing)}`);
@@ -1433,7 +1435,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       const own = new Set(); it.n.traverse((m) => own.add(m));
       const others = targets.filter((m) => !own.has(m)), y0 = b.min.y + 0.5 * h, c = b.getCenter(new THREE.Vector3());
       const thing = scope.realLook && (it.n.userData.kind === 'model' || it.n.userData.prefab);   // a real object in a real place never hangs in the air
-      const tolUp = thing ? Math.max(0.35 * h, 0.6 * upm) : Math.max(0.35 * h, 0.02 * upm);
+      const tolUp = thing ? Math.max(0.35 * h, (this.cfg.renderer.realDropMax ?? 40) * upm) : Math.max(0.35 * h, 0.02 * upm);   // a still, real thing falls onto whatever is under it, however far (moving and hanging things are left alone)
       let top = scope.groundY !== undefined && scope.groundY < y0 ? scope.groundY : -Infinity;
       for (const [dx, dz] of [[0, 0], [0.3, 0], [-0.3, 0], [0, 0.3], [0, -0.3]]) {
         ray.set(new THREE.Vector3(c.x + dx * sz.x, y0, c.z + dz * sz.z), down); ray.far = 0.5 * h + tolUp + 0.05 * upm;
@@ -1443,6 +1445,11 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       ray.set(new THREE.Vector3(c.x, b.max.y - 0.02 * h, c.z), new THREE.Vector3(0, 1, 0)); ray.far = 0.04 * h + 0.03 * upm;
       if (ray.intersectObjects(others, false).length) continue;   // hangs from what is above it (a pulley from a beam, a lamp from the ceiling): not dropped or lifted
       const gap = b.min.y - top, tolIn = 0.35 * h, eps = 0.002 * upm;
+      if (thing && gap > Math.max(0.35 * h, 0.6 * upm)) {   // far up: only if nothing holds it from the side (a clock or picture on a wall stays)
+        let mounted = false;
+        for (const d of [[1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1]]) { ray.set(c.clone(), new THREE.Vector3(...d)); ray.far = 0.5 * Math.max(sz.x, sz.z) + 0.06 * upm; if (ray.intersectObjects(others, false).length) { mounted = true; break; } }
+        if (mounted) continue;
+      }
       if ((gap > eps && gap <= tolUp) || (gap < -eps && -gap <= tolIn)) {
         const dy = -gap; it.n.userData.nudge = (it.n.userData.nudge || new THREE.Vector3()).add(new THREE.Vector3(0, dy, 0));
         it.n.position.y += dy; it.n.updateMatrixWorld(true); it.n.userData.settled = dy;
@@ -2143,7 +2150,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     const minShare = this.cfg.renderer.labelMinShare ?? 0.054, maxGrow = 3.2;   // words at least ~2.7% of the frame height: readable on a phone
     const full = !(this.layout.overlayAnchors && this.win.height < this.cfg.canvas.height);
     const minShareW = full ? minShare : Math.max(minShare, 0.04 * this.cfg.canvas.height / this.win.height);   // in a window layout, at least 4% of the whole phone screen
-    const xLim = 0.94, yTop = full ? 0.76 : 0.92, yBot = full ? -0.6 : -0.92;   // the full-screen layout keeps its header and caption bands
+    const xLim = 0.94, yTop = full ? 0.76 : 0.92, yBot = full ? -0.44 : -0.92;   // the full-screen layout keeps its header and caption bands
     const box = new THREE.Box3(), v = new THREE.Vector3(), right = new THREE.Vector3(), up = new THREE.Vector3();
     right.setFromMatrixColumn(cam.matrixWorld, 0); up.setFromMatrixColumn(cam.matrixWorld, 1);
     const tanV = Math.tan(cam.fov * DEG / 2), tanH = tanV * cam.aspect;

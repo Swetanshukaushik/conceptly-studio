@@ -1,0 +1,35 @@
+{
+ "about": "A flat wooden ice-cream stick (11 cm), lying flat. For counting sticks, bundles of ten, tally marks.",
+ "params": {},
+ "bounds": {
+  "size": [
+   0.11,
+   0.004
+  ],
+  "center": [
+   0,
+   0.002
+  ]
+ },
+ "objects": [
+  {
+   "type": "box",
+   "size": [
+    0.11,
+    0.004,
+    0.018
+   ],
+   "position": [
+    0,
+    0.002,
+    0
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#e2c08d",
+    "surface": "wood",
+    "roughness": 0.8
+   }
+  }
+ ]
+}

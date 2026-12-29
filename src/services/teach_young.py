@@ -196,7 +196,10 @@ def pay(t: Dict[str, Any]) -> List[Obj]:
     is bought, with its price tag). The coins wait in rows of five at the front and slide one by one onto the shop's tray (count
     them with count_along), then the thing slides to the front: paid. `label` names the total on the tray."""
     gid, at, step = t["id"], float(t.get("at", 0.6)), float(t.get("step", 0.4))
-    price = int(t.get("price", 5)); coins = [int(c) for c in (t.get("coins") or [1] * price)][:12]
+    price = int(float(t.get("price", 5) or 5)); raw = t.get("coins")   # coins as written: [5, 2, 1], [{value: 5}], a count (5) or nothing
+    if isinstance(raw, (int, float)) and raw > 0:
+        n = int(raw); raw = [price // n] * n if price % n == 0 else [1] * n
+    coins = [int(float((c.get("value") or c.get("denomination") or c.get("rupees") or 1) if isinstance(c, dict) else c)) for c in (raw or [1] * price)][:12]
     out: List[Obj] = [{"type": "box", "id": f"{gid}_tray", "size": [0.9, 0.04, 0.5], "position": [0, 0.02, -0.45], "material": _mat("#8a5a33", surface="wood"), "bevel": 0.01}]
     cw = 0.26; c = min(5, len(coins)) or 1
     for j, v in enumerate(coins):

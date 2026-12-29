@@ -1,0 +1,259 @@
+{
+ "about": "A string of 6 triangle festival flags (bunting) hanging on a cord, about 70 cm wide: for decorating, patterns and counting flags.",
+ "params": {},
+ "bounds": {
+  "size": [
+   0.72,
+   0.32
+  ],
+  "center": [
+   0,
+   0.22
+  ]
+ },
+ "objects": [
+  {
+   "type": "tube",
+   "points": [
+    [
+     -0.36,
+     0.3,
+     0
+    ],
+    [
+     -0.3,
+     0.2896,
+     0
+    ],
+    [
+     -0.24,
+     0.28,
+     0
+    ],
+    [
+     -0.18,
+     0.2717,
+     0
+    ],
+    [
+     -0.12,
+     0.2654,
+     0
+    ],
+    [
+     -0.06,
+     0.2614,
+     0
+    ],
+    [
+     0.0,
+     0.26,
+     0
+    ],
+    [
+     0.06,
+     0.2614,
+     0
+    ],
+    [
+     0.12,
+     0.2654,
+     0
+    ],
+    [
+     0.18,
+     0.2717,
+     0
+    ],
+    [
+     0.24,
+     0.28,
+     0
+    ],
+    [
+     0.3,
+     0.2896,
+     0
+    ],
+    [
+     0.36,
+     0.3,
+     0
+    ]
+   ],
+   "radius": 0.0025,
+   "material": {
+    "preset": "matte",
+    "color": "#e9e2cf"
+   }
+  },
+  {
+   "type": "extrude",
+   "shape": [
+    [
+     -0.045,
+     0
+    ],
+    [
+     0.045,
+     0
+    ],
+    [
+     0,
+     -0.09
+    ]
+   ],
+   "depth": 0.002,
+   "position": [
+    -0.3,
+    0.2896,
+    0
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#e8452c",
+    "roughness": 0.85
+   }
+  },
+  {
+   "type": "extrude",
+   "shape": [
+    [
+     -0.045,
+     0
+    ],
+    [
+     0.045,
+     0
+    ],
+    [
+     0,
+     -0.09
+    ]
+   ],
+   "depth": 0.002,
+   "position": [
+    -0.18,
+    0.2717,
+    0
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#f2b234",
+    "roughness": 0.85
+   }
+  },
+  {
+   "type": "extrude",
+   "shape": [
+    [
+     -0.045,
+     0
+    ],
+    [
+     0.045,
+     0
+    ],
+    [
+     0,
+     -0.09
+    ]
+   ],
+   "depth": 0.002,
+   "position": [
+    -0.06,
+    0.2614,
+    0
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2f9e5a",
+    "roughness": 0.85
+   }
+  },
+  {
+   "type": "extrude",
+   "shape": [
+    [
+     -0.045,
+     0
+    ],
+    [
+     0.045,
+     0
+    ],
+    [
+     0,
+     -0.09
+    ]
+   ],
+   "depth": 0.002,
+   "position": [
+    0.06,
+    0.2614,
+    0
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2f6fd8",
+    "roughness": 0.85
+   }
+  },
+  {
+   "type": "extrude",
+   "shape": [
+    [
+     -0.045,
+     0
+    ],
+    [
+     0.045,
+     0
+    ],
+    [
+     0,
+     -0.09
+    ]
+   ],
+   "depth": 0.002,
+   "position": [
+    0.18,
+    0.2717,
+    0
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#d8327a",
+    "roughness": 0.85
+   }
+  },
+  {
+   "type": "extrude",
+   "shape": [
+    [
+     -0.045,
+     0
+    ],
+    [
+     0.045,
+     0
+    ],
+    [
+     0,
+     -0.09
+    ]
+   ],
+   "depth": 0.002,
+   "position": [
+    0.3,
+    0.2896,
+    0
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#f28a2c",
+    "roughness": 0.85
+   }
+  }
+ ]
+}

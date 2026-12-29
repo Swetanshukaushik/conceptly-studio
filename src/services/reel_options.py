@@ -155,7 +155,11 @@ def apply(spec: Dict[str, Any], job, quiz: Optional[Dict[str, Any]] = None) -> L
             notes.append(f"quiz moment skipped: the last beat is {dur:.1f} s (needs 5.5 s)")
         elif not any(ov.get("kind") == "quiz" for ov in last.get("overlays", [])):
             fits = [x for x in qs if len(x["text"]) <= 80 and all(len(op["text"]) <= 32 for op in x["options"])]   # never cut a question mid-word on screen
-            q = min(fits or qs, key=lambda x: len(x["text"]) + sum(len(op["text"]) for op in x["options"]))   # the shortest one reads best on a phone
+            t_from = float(scenes[max(0, len(scenes) - 3)].get("start", 0) or 0)
+            said = " ".join(str(w.get("w", "")) for w in spec.get("captions", []) if float(w.get("t0", 0) or 0) >= t_from).lower()   # what the last three beats said
+            words = lambda x: set(re.findall(r"[a-z]{3,}|\d+", x.lower()))
+            near = lambda x: len(words(x["text"] + " " + " ".join(op["text"] for op in x["options"])) & words(said))   # about what the reel just showed
+            q = max(fits or qs, key=lambda x: (near(x), -(len(x["text"]) + sum(len(op["text"]) for op in x["options"]))))   # then the shortest reads best on a phone
             ids = [op["id"] for op in q["options"]]
             at = round(max(0.3, dur - 5.2), 2)
             last.setdefault("overlays", [])

@@ -1,0 +1,213 @@
+{
+ "about": "A ginladi (bead string) of 10 beads, 5 red then 5 blue, on a cord between two wooden ends: for counting, adding and making ten, as in the Class 1-2 NCERT books.",
+ "params": {},
+ "bounds": {
+  "size": [
+   0.4,
+   0.07
+  ],
+  "center": [
+   0,
+   0.035
+  ]
+ },
+ "objects": [
+  {
+   "type": "cylinder",
+   "radius": 0.003,
+   "height": 0.36,
+   "rotation": [
+    0,
+    0,
+    90
+   ],
+   "position": [
+    0,
+    0.05,
+    0
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#e9e2cf"
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.02,
+    0.1,
+    0.04
+   ],
+   "position": [
+    -0.19,
+    0.05,
+    0
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#9a6a40",
+    "surface": "wood",
+    "roughness": 0.8
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.02,
+    0.1,
+    0.04
+   ],
+   "position": [
+    0.19,
+    0.05,
+    0
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#9a6a40",
+    "surface": "wood",
+    "roughness": 0.8
+   }
+  },
+  {
+   "type": "sphere",
+   "radius": 0.017,
+   "position": [
+    -0.153,
+    0.05,
+    0
+   ],
+   "material": {
+    "preset": "plastic",
+    "color": "#d8322f",
+    "roughness": 0.35
+   }
+  },
+  {
+   "type": "sphere",
+   "radius": 0.017,
+   "position": [
+    -0.119,
+    0.05,
+    0
+   ],
+   "material": {
+    "preset": "plastic",
+    "color": "#d8322f",
+    "roughness": 0.35
+   }
+  },
+  {
+   "type": "sphere",
+   "radius": 0.017,
+   "position": [
+    -0.085,
+    0.05,
+    0
+   ],
+   "material": {
+    "preset": "plastic",
+    "color": "#d8322f",
+    "roughness": 0.35
+   }
+  },
+  {
+   "type": "sphere",
+   "radius": 0.017,
+   "position": [
+    -0.051,
+    0.05,
+    0
+   ],
+   "material": {
+    "preset": "plastic",
+    "color": "#d8322f",
+    "roughness": 0.35
+   }
+  },
+  {
+   "type": "sphere",
+   "radius": 0.017,
+   "position": [
+    -0.017,
+    0.05,
+    0
+   ],
+   "material": {
+    "preset": "plastic",
+    "color": "#d8322f",
+    "roughness": 0.35
+   }
+  },
+  {
+   "type": "sphere",
+   "radius": 0.017,
+   "position": [
+    0.017,
+    0.05,
+    0
+   ],
+   "material": {
+    "preset": "plastic",
+    "color": "#2f6fd8",
+    "roughness": 0.35
+   }
+  },
+  {
+   "type": "sphere",
+   "radius": 0.017,
+   "position": [
+    0.051,
+    0.05,
+    0
+   ],
+   "material": {
+    "preset": "plastic",
+    "color": "#2f6fd8",
+    "roughness": 0.35
+   }
+  },
+  {
+   "type": "sphere",
+   "radius": 0.017,
+   "position": [
+    0.085,
+    0.05,
+    0
+   ],
+   "material": {
+    "preset": "plastic",
+    "color": "#2f6fd8",
+    "roughness": 0.35
+   }
+  },
+  {
+   "type": "sphere",
+   "radius": 0.017,
+   "position": [
+    0.119,
+    0.05,
+    0
+   ],
+   "material": {
+    "preset": "plastic",
+    "color": "#2f6fd8",
+    "roughness": 0.35
+   }
+  },
+  {
+   "type": "sphere",
+   "radius": 0.017,
+   "position": [
+    0.153,
+    0.05,
+    0
+   ],
+   "material": {
+    "preset": "plastic",
+    "color": "#2f6fd8",
+    "roughness": 0.35
+   }
+  }
+ ]
+}

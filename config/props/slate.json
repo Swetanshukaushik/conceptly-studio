@@ -1,0 +1,54 @@
+{
+ "about": "A school slate (30 x 22 cm) in a wooden frame, lying flat or propped up; for writing sums and numbers with chalk (put a label on it).",
+ "params": {},
+ "bounds": {
+  "size": [
+   0.3,
+   0.012
+  ],
+  "center": [
+   0,
+   0.006
+  ]
+ },
+ "objects": [
+  {
+   "type": "box",
+   "size": [
+    0.3,
+    0.012,
+    0.22
+   ],
+   "position": [
+    0,
+    0.006,
+    0
+   ],
+   "bevel": 0.003,
+   "material": {
+    "preset": "matte",
+    "color": "#b07a45",
+    "surface": "wood",
+    "roughness": 0.8
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.27,
+    0.004,
+    0.19
+   ],
+   "position": [
+    0,
+    0.012,
+    0
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2c3230",
+    "roughness": 0.95
+   }
+  }
+ ]
+}

@@ -1,0 +1,562 @@
+{
+ "about": "A 30 cm wooden ruler with centimetre marks, lying flat: for measuring length.",
+ "params": {},
+ "bounds": {
+  "size": [
+   0.32,
+   0.006
+  ],
+  "center": [
+   0,
+   0.003
+  ]
+ },
+ "objects": [
+  {
+   "type": "box",
+   "size": [
+    0.32,
+    0.006,
+    0.035
+   ],
+   "position": [
+    0,
+    0.003,
+    0
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#d8b47a",
+    "surface": "wood",
+    "roughness": 0.8
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.0012,
+    0.0006,
+    0.02
+   ],
+   "position": [
+    -0.15,
+    0.0063,
+    -0.0075
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2b2b2e"
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.0012,
+    0.0006,
+    0.012
+   ],
+   "position": [
+    -0.14,
+    0.0063,
+    -0.0115
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2b2b2e"
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.0012,
+    0.0006,
+    0.012
+   ],
+   "position": [
+    -0.13,
+    0.0063,
+    -0.0115
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2b2b2e"
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.0012,
+    0.0006,
+    0.012
+   ],
+   "position": [
+    -0.12,
+    0.0063,
+    -0.0115
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2b2b2e"
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.0012,
+    0.0006,
+    0.012
+   ],
+   "position": [
+    -0.11,
+    0.0063,
+    -0.0115
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2b2b2e"
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.0012,
+    0.0006,
+    0.02
+   ],
+   "position": [
+    -0.1,
+    0.0063,
+    -0.0075
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2b2b2e"
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.0012,
+    0.0006,
+    0.012
+   ],
+   "position": [
+    -0.09,
+    0.0063,
+    -0.0115
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2b2b2e"
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.0012,
+    0.0006,
+    0.012
+   ],
+   "position": [
+    -0.08,
+    0.0063,
+    -0.0115
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2b2b2e"
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.0012,
+    0.0006,
+    0.012
+   ],
+   "position": [
+    -0.07,
+    0.0063,
+    -0.0115
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2b2b2e"
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.0012,
+    0.0006,
+    0.012
+   ],
+   "position": [
+    -0.06,
+    0.0063,
+    -0.0115
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2b2b2e"
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.0012,
+    0.0006,
+    0.02
+   ],
+   "position": [
+    -0.05,
+    0.0063,
+    -0.0075
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2b2b2e"
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.0012,
+    0.0006,
+    0.012
+   ],
+   "position": [
+    -0.04,
+    0.0063,
+    -0.0115
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2b2b2e"
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.0012,
+    0.0006,
+    0.012
+   ],
+   "position": [
+    -0.03,
+    0.0063,
+    -0.0115
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2b2b2e"
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.0012,
+    0.0006,
+    0.012
+   ],
+   "position": [
+    -0.02,
+    0.0063,
+    -0.0115
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2b2b2e"
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.0012,
+    0.0006,
+    0.012
+   ],
+   "position": [
+    -0.01,
+    0.0063,
+    -0.0115
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2b2b2e"
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.0012,
+    0.0006,
+    0.02
+   ],
+   "position": [
+    0.0,
+    0.0063,
+    -0.0075
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2b2b2e"
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.0012,
+    0.0006,
+    0.012
+   ],
+   "position": [
+    0.01,
+    0.0063,
+    -0.0115
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2b2b2e"
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.0012,
+    0.0006,
+    0.012
+   ],
+   "position": [
+    0.02,
+    0.0063,
+    -0.0115
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2b2b2e"
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.0012,
+    0.0006,
+    0.012
+   ],
+   "position": [
+    0.03,
+    0.0063,
+    -0.0115
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2b2b2e"
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.0012,
+    0.0006,
+    0.012
+   ],
+   "position": [
+    0.04,
+    0.0063,
+    -0.0115
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2b2b2e"
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.0012,
+    0.0006,
+    0.02
+   ],
+   "position": [
+    0.05,
+    0.0063,
+    -0.0075
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2b2b2e"
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.0012,
+    0.0006,
+    0.012
+   ],
+   "position": [
+    0.06,
+    0.0063,
+    -0.0115
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2b2b2e"
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.0012,
+    0.0006,
+    0.012
+   ],
+   "position": [
+    0.07,
+    0.0063,
+    -0.0115
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2b2b2e"
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.0012,
+    0.0006,
+    0.012
+   ],
+   "position": [
+    0.08,
+    0.0063,
+    -0.0115
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2b2b2e"
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.0012,
+    0.0006,
+    0.012
+   ],
+   "position": [
+    0.09,
+    0.0063,
+    -0.0115
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2b2b2e"
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.0012,
+    0.0006,
+    0.02
+   ],
+   "position": [
+    0.1,
+    0.0063,
+    -0.0075
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2b2b2e"
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.0012,
+    0.0006,
+    0.012
+   ],
+   "position": [
+    0.11,
+    0.0063,
+    -0.0115
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2b2b2e"
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.0012,
+    0.0006,
+    0.012
+   ],
+   "position": [
+    0.12,
+    0.0063,
+    -0.0115
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2b2b2e"
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.0012,
+    0.0006,
+    0.012
+   ],
+   "position": [
+    0.13,
+    0.0063,
+    -0.0115
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2b2b2e"
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.0012,
+    0.0006,
+    0.012
+   ],
+   "position": [
+    0.14,
+    0.0063,
+    -0.0115
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2b2b2e"
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.0012,
+    0.0006,
+    0.02
+   ],
+   "position": [
+    0.15,
+    0.0063,
+    -0.0075
+   ],
+   "material": {
+    "preset": "matte",
+    "color": "#2b2b2e"
+   }
+  }
+ ]
+}
