@@ -32,6 +32,38 @@ PLATE = thali()
 TRAY = {"type": "box", "size": [1.4, 0.05, 0.7], "material": {"preset": "matte", "color": "#9a6a40", "surface": "wood"}, "bevel": 0.02}
 
 
+SIMPLE_SHAPES = {   # everyday things a child knows by shape, drawn from plain solids when no model exists
+    "ball": {"type": "sphere", "radius": 0.1, "material": {"preset": "plastic", "color": "#c8312b"}},
+    "orange": {"type": "sphere", "radius": 0.08, "material": {"preset": "matte", "color": "#f08a24"}},
+    "pencil": {"type": "cylinder", "radius": 0.018, "height": 0.36, "rotation": [0, 0, 90], "material": {"preset": "matte", "color": "#f2c230"}},
+    "stick": {"type": "cylinder", "radius": 0.015, "height": 0.4, "rotation": [0, 0, 90], "material": {"preset": "matte", "color": "#b07a45"}},
+    "bowl": {"type": "sphere", "radius": 0.12, "scale": [1, 0.5, 1], "material": {"preset": "plastic", "color": "#2f5fbf"}},
+    "cup": {"type": "cylinder", "radius": 0.06, "height": 0.12, "material": {"preset": "plastic", "color": "#e0e0e0"}},
+    "glass": {"type": "cylinder", "radius": 0.05, "height": 0.14, "material": {"preset": "plastic", "color": "#cfe3f0"}},
+    "bottle": {"type": "cylinder", "radius": 0.05, "height": 0.28, "material": {"preset": "plastic", "color": "#3b8f5a"}},
+    "cone": {"type": "cone", "radius": 0.1, "height": 0.22, "material": {"preset": "plastic", "color": "#e8a33d"}},
+    "dice": {"type": "box", "size": [0.12, 0.12, 0.12], "material": {"preset": "plastic", "color": "#f4f1ea"}},
+    "ring": {"type": "torus", "radius": 0.09, "tube": 0.02, "material": {"preset": "plastic", "color": "#e0b030"}},
+}
+
+
+def _items_field(o: Dict[str, Any]) -> Dict[str, Any]:
+    """The things of a piece under another name (`objects`, `things`) or as bare names ({"name": "ball"}) mean `items`:
+    read that way they are drawn, not left out (an empty board)."""
+    if o.get("items") is None:
+        for k in ("objects", "things"):
+            if isinstance(o.get(k), list):
+                o = {**{kk: vv for kk, vv in o.items() if kk != k}, "items": o[k]}; break
+    if isinstance(o.get("items"), list):
+        fixed = []
+        for x in o["items"]:
+            if isinstance(x, dict) and "item" not in x and isinstance(x.get("name"), str):
+                x = {**{kk: vv for kk, vv in x.items() if kk != "name"}, "item": x["name"], "label": x.get("label", x["name"])}
+            fixed.append(x)
+        o = {**o, "items": fixed}
+    return o
+
+
 def _items_as_objects(v: Any) -> Any:
     """The designer sometimes names a thing ("item": "mango") instead of describing it: a known prop becomes that prop, anything else a labelled box."""
     if isinstance(v, list):
@@ -44,7 +76,18 @@ def _items_as_objects(v: Any) -> Any:
             from pathlib import Path
             name = x.strip().lower().replace(" ", "_")
             known = (Path(__file__).resolve().parents[2] / "config" / "props" / f"{name}.json").exists()
-            out[k] = {"type": "prop", "prefab": name} if known else {"type": "box", "size": [0.22, 0.22, 0.22], "label": x}
+            if not known:   # a few everyday names have a plain shape that reads right (a ball round, a pencil long and thin)
+                alias = {"tiffin": "steel_tiffin", "tiffin_box": "steel_tiffin", "lunch_box": "steel_tiffin", "books": "book", "notebook": "book"}.get(name)
+                if alias:
+                    name, known = alias, True
+            shape = SIMPLE_SHAPES.get(name.rstrip("s")) if not known else None
+            col = v.get("color") if isinstance(v.get("color"), str) else None
+            if known:
+                out[k] = {"type": "prop", "prefab": name}
+            elif shape:
+                out[k] = {**shape, "label": x, **({"material": {"preset": "plastic", "color": col}} if col else {})}
+            else:
+                out[k] = {"type": "box", "size": [0.22, 0.22, 0.22], "label": x, **({"material": {"preset": "matte", "color": col}} if col else {})}
         else:
             out[k] = _items_as_objects(x)
     return out
@@ -341,7 +384,7 @@ def expand(design: Dict[str, Any]) -> List[str]:
                 o_in = {**o_in, "step": min(float(o_in.get("step", 1.1)), lim / n)}
             if float(o_in.get("dur", 99)) > lim:
                 o_in = {**o_in, "dur": round(lim, 2)}
-        o_in = _items_as_objects(o_in)
+        o_in = _items_as_objects(_items_field(o_in))
         try:
             children = fn(o_in)
         except (KeyError, TypeError, ValueError, AttributeError) as e:
