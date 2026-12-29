@@ -331,7 +331,7 @@ class Scene3DDirector:
         )
 
     # ---------- validation helpers ----------
-    SOFT_MARKERS = ("the subject fills only", "behind the narrator's portrait", "should be a plain number or expression, not a list", "Unknown material preset", "Unknown pose", "pop word", "cropped by the edge", "card", "sits on a bright area", "washed out", "entirely out of shot", "overlap each other", "tiny on screen", "too small to read", "faster than its", "accuracy (check)", "no room beside the other labels")
+    SOFT_MARKERS = ("the subject fills only", "behind the narrator's portrait", "should be a plain number or expression, not a list", "Unknown material preset", "Unknown pose", "pop word", "cropped by the edge", "card", "sits on a bright area", "washed out", "entirely out of shot", "overlap each other", "tiny on screen", "too small to read", "faster than its", "accuracy (check)", "no room beside the other labels", "camera.fit: unknown object id")
 
     @staticmethod
     def _norm(msg: str) -> str:
@@ -357,6 +357,8 @@ class Scene3DDirector:
         for b in beats:   # the narration names a thing the engine can build, so the picture must show one
             problems += [f"scene (beat {b['beat']}): {m}" for m in cls._named_not_shown(b.get("text", ""), designs.get(b["beat"]) or {})]
             problems += [f"SAYS BUT NOT SHOWN (beat {b['beat']}): {m}" for m in cls._numbers_not_shown(b.get("text", ""), designs.get(b["beat"]) or {})]
+            problems += [f"scene (beat {b['beat']}): {m}" for m in cls._blown_up(designs.get(b["beat"]) or {})]
+            problems += [f"scene (beat {b['beat']}): {m}" for m in cls._fake_kits(designs.get(b["beat"]) or {})]
         for prev, b in zip(beats, beats[1:]):   # a beat that only repeats the last picture teaches nothing new
             if cls._same_picture(designs.get(prev["beat"]) or {}, designs.get(b["beat"]) or {}):
                 problems.append(f"SAYS BUT NOT SHOWN (beat {b['beat']}): this beat looks the same as beat {prev['beat']} (same things, same labels, same camera, nothing new happens); show what changes as the narration moves on: a new thing, a move, a count, a closer view")
@@ -395,6 +397,51 @@ class Scene3DDirector:
         "beaker": "beaker|glass|jar|vessel", "test tube": "test_tube|test tube|vessel", "flask": "flask|vessel", "seedling": "plant|seedling|sprout", "funnel": "funnel|filter", "thermometer": "thermometer", "magnet": "magnet", "compass": "compass", "candle": "candle", "lens": "lens", "prism": "prism", "mirror": "mirror",
         "battery": "battery|cell|circuit", "bulb": "bulb|lamp|circuit", "microscope": "microscope", "magnifying glass": "magnif", "filter paper": "filter|paper",
     }
+
+    @staticmethod
+    def _as_written(design: Dict[str, Any]) -> Dict[str, Any]:
+        """The design as the designer wrote it: each staged teaching piece back to its short `teach` object, so a repair
+        edits the piece's fields instead of copying (and losing) dozens of staged parts."""
+        if not isinstance(design, dict):
+            return design
+        out = dict(design)
+        out["objects"] = [dict(o["_teach"]) if isinstance(o, dict) and isinstance(o.get("_teach"), dict) else o for o in design.get("objects") or []]
+        return {k: v for k, v in out.items() if not str(k).startswith("_")}
+
+    @staticmethod
+    def _fake_kits(design: Dict[str, Any]) -> List[str]:
+        """A group that names a teaching piece (`kit`) but was written by hand stages nothing of it (a blank board, no things)."""
+        return [f'"{o.get("id")}" names the teaching piece "{o.get("kit")}" but was written by hand, so it shows almost nothing: write it as {{"type": "teach", "move": "{str(o.get("kit")).split()[0]}", ...its fields}}'
+                for o in design.get("objects") or [] if isinstance(o, dict) and o.get("type") == "group" and o.get("kit") and not o.get("_teach") and len(o.get("children") or []) <= 2]
+
+    @staticmethod
+    def _blown_up(design: Dict[str, Any]) -> List[str]:
+        """Real things drawn many times their size: counted copies (lemons, sticks) enlarged melt into one giant blob, and a
+        4x table dwarfs the room. Things to count stay near real size; the camera comes closer instead."""
+        out: List[str] = []
+
+        def k(o: Dict[str, Any]) -> float:
+            v = o.get("scale")
+            if isinstance(v, (int, float)):
+                return float(v)
+            if isinstance(v, list) and v and all(isinstance(x, (int, float)) for x in v):
+                return float(max(v))
+            return 1.0
+
+        def walk(objs: List[Any], counted: bool) -> None:
+            for o in objs or []:
+                if not isinstance(o, dict):
+                    continue
+                many = counted or int(o.get("repeat") or 1) >= 3
+                if o.get("type") in ("model", "prop"):
+                    f = k(o); lim = 1.6 if many else 4.0
+                    if f > lim:
+                        what = "one of a set to count" if many else "a real thing"
+                        out.append(f'"{o.get("id") or o.get("asset") or o.get("prefab")}" is drawn {f:g}x its real size ({what}; at most {lim:g}x): keep it near real size and bring the camera closer, or space the copies apart')
+                walk(o.get("children") or [], many)
+
+        walk(design.get("objects") or [], False)
+        return out[:3]
 
     @staticmethod
     def _same_picture(a: Dict[str, Any], b: Dict[str, Any]) -> bool:
@@ -722,7 +769,7 @@ class Scene3DDirector:
         """ONE LLM call that re-designs several beats. jobs: [{beat: {beat, text, seconds}, current, instruction}]. `profile` picks the model chain:
         the cheap repair chain by default, the full designer's when the cheap one could not fix a hard problem."""
         blocks = "\n\n".join(
-            f"Beat {j['beat']['beat']} | ~{j['beat']['seconds']}s | \"{j['beat']['text']}\"\nWhat must change: {j['instruction']}\nThe current design:\n{json.dumps(j['current'])}"
+            f"Beat {j['beat']['beat']} | ~{j['beat']['seconds']}s | \"{j['beat']['text']}\"\nWhat must change: {j['instruction']}\nThe current design:\n{json.dumps(cls._as_written(j['current']))}"
             for j in jobs
         )
         user = (

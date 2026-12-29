@@ -369,5 +369,6 @@ def expand(design: Dict[str, Any]) -> List[str]:
         for k in ("rotation", "scale", "appear", "vanish", "visible", "do", "path"):   # the whole piece can move, walk or fly
             if k in o:
                 group[k] = o[k]
+        group["_teach"] = {k: v for k, v in o.items() if not str(k).startswith("_")}   # what the designer wrote: a repair edits this, not the staged parts
         objs[objs.index(o)] = group
     return problems

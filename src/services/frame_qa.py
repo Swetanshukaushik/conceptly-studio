@@ -93,7 +93,14 @@ def _judge_with_claude_code(items: list, prompt: str, cfg: dict) -> Dict[int, Di
               for k in range(0, len(items), per)]
     user = (f"Open and look at {'the image' if len(sheets) == 1 else 'all ' + str(len(sheets)) + ' images, in order'} "
             f"{', '.join(sheets)} (use the Read tool), then answer.\n\n" + prompt)
-    res = LLMFactory._claude_code_generate("You review frames of educational videos. Reply with the JSON only.", user, _V, "vision_qa", read_dir=folder)
+    for attempt in (1, 2):   # a reply that is not valid JSON (a stray quote in an issue) is asked once more, not a lost topic
+        try:
+            res = LLMFactory._claude_code_generate("You review frames of educational videos. Reply with the JSON only.", user, _V, "vision_qa", read_dir=folder)
+            break
+        except ValueError as e:   # json.JSONDecodeError and pydantic's ValidationError are ValueErrors
+            if attempt == 2:
+                raise
+            print(f"  frame review reply was not valid JSON ({str(e)[:80]}); asking again")
     return {b.beat: {"score": b.score, "issues": [str(x) for x in b.issues]} for b in res.beats}
 
 

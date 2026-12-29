@@ -430,7 +430,7 @@ export class Engine {
     for (const o of list) {
       const reps = o.repeat ? Math.min(300, Math.max(1, Math.floor(Number(o.repeat)))) : 1;
       for (let i = 0; i < reps; i++) {
-        const obj = o.repeat ? this.subst({ ...o, repeat: undefined }, { i, n: reps }) : o;
+        const obj = o.repeat ? { ...this.subst({ ...o, repeat: undefined }, { i, n: reps }), _series: reps > 1 } : o;   // one of a series (the numbers along a line): laid out together
         out.push(...this.expandOne(obj, depth));
       }
     }
@@ -1327,9 +1327,20 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
         const want = new Set(ids), seen = new Set(); nodes = [];
         for (const n of root.children) if (cam.people !== false && !(scope.hasKit && cam.people !== true) && ['actor', 'presenter'].includes(n.userData.kind) && !want.has(n.name)) { const k = n.userData.acting ? n.name : `${n.name}__head`; want.add(k); ids.push(k); }
         const inSet = (n) => { for (let q = n.parent; q && q !== root; q = q.parent) if (q.userData.background) return true; return false; };
-        root.traverse((n) => { if (want.has(n.name) && n.userData.kind && !inSet(n) && !nodes.some((m) => { for (let q = n.parent; q; q = q.parent) if (q === m) return true; return false; })) { nodes.push(n); seen.add(n.name); } });
+        root.traverse((n) => { if (!want.has(n.name) || inSet(n)) return; const under = nodes.some((m) => { for (let q = n.parent; q; q = q.parent) if (q === m) return true; return false; }); if (under) seen.add(n.name); else if (n.userData.kind) { nodes.push(n); seen.add(n.name); } });   // a part inside an object already framed is framed with it
         const missing = ids.filter((id) => !seen.has(id)); if (missing.length) self.warn(`camera.fit: unknown object id ${JSON.stringify(missing)}`);
       } else nodes = root.children.filter((n) => n.userData.kind && !skipKinds.has(n.userData.kind) && !n.userData.background);
+      if (nodes.length && nodes.every((n) => n.userData.kind === 'label')) {   // a word alone: the camera would zoom onto it and one object would fill the screen, so frame what it names
+        const things = root.children.filter((n) => n.userData.kind && !['label', 'presenter', 'actor', 'light', 'atmosphere', 'glow'].includes(n.userData.kind) && !n.userData.background && !n.userData.helper);
+        const wp = new THREE.Vector3(), tp = new THREE.Vector3();
+        for (const L of [...nodes]) {
+          let t = L.userData.pinTarget ? things.find((n) => n.name === L.userData.pinTarget) : null;
+          if (!t) { L.getWorldPosition(wp); let best = Infinity; for (const n of things) { const d = n.getWorldPosition(tp).distanceTo(wp); if (d < best) { best = d; t = n; } } }
+          if (!t) continue;
+          const stem = t.name.replace(/[_-]?\d+$/, '');   // its whole set (orange0..orange6), not just the nearest copy
+          for (const n of things) if (n === t || (stem !== t.name && n.name.replace(/[_-]?\d+$/, '') === stem)) if (!nodes.includes(n)) nodes.push(n);
+        }
+      }
       const fitted = new Set(nodes);
       const pinned = (scope.pins || []).filter((p) => fitted.has(p.index[p.o.pin])).map((p) => [p.node, p.index[p.o.pin]]);   // labels on the subjects are framed with them
       const box = new THREE.Box3(), b = new THREE.Box3(), pts = [];
@@ -1899,7 +1910,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       default: warn(`Unknown object type "${o.type}"`); node = new THREE.Group();
     }
 
-    node.name = o.id || o.type; node.userData.kind = o.type; node.userData.autosize = o.type === 'label' && !!(o.id || o.pin) && o.autosize !== false; node.userData.fixed = o.type === 'label' && o.autosize === false; node.userData.noGrass = !!o.noGrass; node.userData.background = !!o.background; node.userData.helper = !!o.helper; if (o.type === 'label') { node.userData.labelText = o.text; node.userData.pinTarget = o.pin || null; node.userData.appearAt = o.appear && typeof o.appear.at === 'number' ? o.appear.at : 0; } if (o.settle === false) node.userData.settle = false; if (o.separate === false) node.userData.separate = false; if (o.prefab) node.userData.prefab = o.prefab; if (o.place && typeof o.place === 'object') node.userData.place = o.place;
+    node.name = o.id || o.type; node.userData.kind = o.type; node.userData.autosize = o.type === 'label' && !!(o.id || o.pin) && o.autosize !== false && !(o._series && !o.pin && o.autosize !== true); /* a series of labels (a scale's numbers) keeps the designer's spacing: growing one pushes its neighbours out of order */ node.userData.fixed = o.type === 'label' && o.autosize === false; node.userData.noGrass = !!o.noGrass; node.userData.background = !!o.background; node.userData.helper = !!o.helper; if (o.type === 'label') { node.userData.labelText = o.text; node.userData.pinTarget = o.pin || null; node.userData.appearAt = o.appear && typeof o.appear.at === 'number' ? o.appear.at : 0; } if (o.settle === false) node.userData.settle = false; if (o.separate === false) node.userData.separate = false; if (o.prefab) node.userData.prefab = o.prefab; if (o.place && typeof o.place === 'object') node.userData.place = o.place;
     if (o.id) index[o.id] = node;
     node.traverse((n) => { if (n.isMesh) { n.castShadow = castShadow; n.receiveShadow = o.receiveShadow !== false; } });
     if (o.silhouette) {   // a flat dark shape of the thing (its shadow on a wall): every part, also model parts that load later, gets one matte colour
