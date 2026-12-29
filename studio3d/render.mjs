@@ -4,7 +4,8 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawn, execFileSync } from 'node:child_process';
+import { spawn, execFileSync, spawnSync } from 'node:child_process';
+const require_stderr = (bin, a) => spawnSync(bin, a, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).stderr || '';
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
 
@@ -118,7 +119,15 @@ try {
     const ff = ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-'];
     if (args.audio) ff.push('-i', args.audio);
     ff.push('-c:v', cfg.encode.codec, '-preset', cfg.encode.preset, ...(cfg.encode.tune ? ['-tune', cfg.encode.tune] : []), '-crf', String(cfg.encode.crf), ...(cfg.encode.maxrate ? ['-maxrate', cfg.encode.maxrate, '-bufsize', cfg.encode.bufsize] : []), '-pix_fmt', cfg.encode.pixFmt, '-r', String(fps));
-    if (args.audio) ff.push(...(cfg.encode.loudnorm ? ['-af', cfg.encode.loudnorm] : []), '-c:a', 'aac', '-b:a', '192k', '-ar', '48000');   // phones and social apps normalise to about -14 LUFS
+    let ln = cfg.encode.loudnorm && cfg.encode.loudnormPre ? `${cfg.encode.loudnormPre},${cfg.encode.loudnorm}` : cfg.encode.loudnorm;   // a gentle compressor and limiter first: the voice's sharp peaks would otherwise stop loudnorm short of -14
+    if (args.audio && ln) {   // two passes: measure the finished mix, then correct it exactly (one pass undershoots short reels with pauses by about 2 LU)
+      try {
+        const out = require_stderr(ffmpeg, ['-hide_banner', '-nostats', '-i', args.audio, '-af', `${ln}:print_format=json`, '-f', 'null', '-']);
+        const m = out.match(/\{[^{}]*"input_i"[^{}]*\}/);
+        if (m) { const d = JSON.parse(m[0]); if (isFinite(+d.input_i) && +d.input_i > -70) ln = `${ln}:measured_I=${d.input_i}:measured_TP=${d.input_tp}:measured_LRA=${d.input_lra}:measured_thresh=${d.input_thresh}:offset=${d.target_offset}:linear=true`; }
+      } catch (e) { void e; }
+    }
+    if (args.audio) ff.push(...(ln ? ['-af', ln] : []), '-c:a', 'aac', '-b:a', '192k', '-ar', '48000');   // phones and social apps normalise to about -14 LUFS
     ff.push('-t', (total / fps).toFixed(3));
     ff.push('-movflags', '+faststart', args.out);
     const enc = spawn(ffmpeg, ff, { stdio: ['pipe', 'inherit', 'inherit'] });

@@ -74,7 +74,8 @@ def main(argv=None):
         print(f"after attempt {attempt + 1}: {done}/{total} published, {len(failed)} failed", flush=True)
         if not failed:
             break
-    print(f"report: {os.path.join(out, 'report.md')}")
+    run(["scripts/audio_report.py", "--class", str(a.cls)], log)   # loudness, music under the voice, words heard: output/class<N>/audio.md
+    print(f"report: {os.path.join(out, 'report.md')} and audio.md")
     return 0
 
 
