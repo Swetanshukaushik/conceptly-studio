@@ -151,4 +151,6 @@ def publish_and_mark(db, job) -> Dict[str, Any]:
     PipelineOrchestrator._update_stage(db, job.id, "GATE_3_REVIEW", "COMPLETED", 100, "Approved and published by creator.")
     job.status = JobStatus.PUBLISHED.value
     db.commit()
+    from src.services import live_folder
+    live_folder.sync_quietly()   # ~/Desktop/Conceptly live always holds what the app serves
     return record

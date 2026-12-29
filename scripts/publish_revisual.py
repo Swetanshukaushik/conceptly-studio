@@ -110,7 +110,10 @@ def main(argv=None):
     job = rerender_job.load(a.job)
     entry = live_entry(job)
     if a.rollback:
-        return rollback(entry)
+        rc = rollback(entry)
+        from src.services import live_folder
+        live_folder.sync_quietly()
+        return rc
     spec, folder = rerender_job.build(job)
     if a.design:
         spec = revisualize_job.apply(spec, json.load(open(a.design, encoding="utf-8")))
@@ -150,6 +153,8 @@ def main(argv=None):
     live = api_reel(entry["id"])["videoUrl"]
     report.update({"published": public.split("/")[-1], "live_now": live.split("/")[-1], "result": "published" if live == public else "published, but the API still shows the old link"})
     print(json.dumps(report, indent=1))
+    from src.services import live_folder
+    live_folder.sync_quietly()   # the Desktop mirror swaps in the new video
     return 0 if live == public else 6
 
 
