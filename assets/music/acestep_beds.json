@@ -1,0 +1,37 @@
+{
+ "curious": {
+  "file": "acestep_curious.mp3",
+  "caption": "gentle curious children's learning music, soft marimba and pizzicato strings, light hand percussion, warm, playful, instrumental, 96 bpm",
+  "seed": 7,
+  "seconds": 75,
+  "model": "ACE-Step 1.5 turbo (MIT)"
+ },
+ "calm": {
+  "file": "acestep_calm.mp3",
+  "caption": "calm warm background music for a children's lesson, soft acoustic guitar and felt piano, slow, peaceful, instrumental, 80 bpm",
+  "seed": 7,
+  "seconds": 75,
+  "model": "ACE-Step 1.5 turbo (MIT)"
+ },
+ "bright": {
+  "file": "acestep_bright.mp3",
+  "caption": "bright cheerful background music for kids, ukulele, glockenspiel, soft claps, happy and light, instrumental, 108 bpm",
+  "seed": 7,
+  "seconds": 75,
+  "model": "ACE-Step 1.5 turbo (MIT)"
+ },
+ "wonder": {
+  "file": "acestep_wonder.mp3",
+  "caption": "wonder and discovery, soft synth pads, celesta, gentle strings, airy and spacious, science documentary for children, instrumental, 84 bpm",
+  "seed": 7,
+  "seconds": 75,
+  "model": "ACE-Step 1.5 turbo (MIT)"
+ },
+ "indian": {
+  "file": "acestep_indian.mp3",
+  "caption": "light Indian classroom background music, soft sitar and bansuri flute, gentle tabla, warm and friendly, instrumental, 90 bpm",
+  "seed": 7,
+  "seconds": 75,
+  "model": "ACE-Step 1.5 turbo (MIT)"
+ }
+}

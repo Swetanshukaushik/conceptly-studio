@@ -9,6 +9,7 @@ import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import { Water } from 'three/addons/objects/Water.js';
 import { Sky } from 'three/addons/objects/Sky.js';
+import { LightProbeGridWebGL } from 'three/addons/lighting/LightProbeGridWebGL.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -450,7 +451,7 @@ export class Engine {
     for (let pass = 0; pass < 6; pass++) params = this.subst(params, params); // parameters may reference one another (poses use ${speed})
     const tree = this.subst(JSON.parse(JSON.stringify(pf.objects)), params);
     { let k = 0; const tag = (xs) => { for (const c of xs) { if (!c.id && c.type !== 'label') c.id = `_${o.id || o.prefab}_${c.type}${k++}`; if (c.children) tag(c.children); } }; tag(tree); }   // unnamed parts must never answer to a scene id such as "box"
-    return [{ type: 'group', id: o.id || o.prefab, silhouette: o.silhouette, background: pf.background || o.background, helper: pf.helper || o.helper, position: o.position, rotation: o.rotation, scale: o.scale, appear: o.appear, vanish: o.vanish, visible: o.visible, parent: o.parent, do: o.do, path: o.path, vars: o.vars, noGrass: o.noGrass, prefab: o.prefab, settle: o.settle, children: this.expandProps(tree, depth + 1) }];   // motions travel with the prop
+    return [{ type: 'group', id: o.id || o.prefab, silhouette: o.silhouette, place: o.place, background: pf.background || o.background, helper: pf.helper || o.helper, position: o.position, rotation: o.rotation, scale: o.scale, appear: o.appear, vanish: o.vanish, visible: o.visible, parent: o.parent, do: o.do, path: o.path, vars: o.vars, noGrass: o.noGrass, prefab: o.prefab, settle: o.settle, children: this.expandProps(tree, depth + 1) }];   // motions travel with the prop
   }
 
   // Reads the sun from a photographed sky (equirectangular HDR): the brightest patch of the upper half gives its direction and
@@ -1214,6 +1215,21 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     su.sun.value.set(p.x * 0.5 + 0.5, p.y * 0.5 + 0.5); su.fade.value = THREE.MathUtils.smoothstep(facing, -0.1, 0.45);
   }
 
+  // Bounce light in a room: a grid of light probes around the subjects is baked once per scene (one bounce), so a wall's colour
+  // tints what stands near it and corners and undersides fall darker, as in a real room. The photographed environment light is
+  // lowered by the same share (renderer.probeEnvScale) so the room is not brighter overall. Only in scenes with a room set.
+  bakeProbes(S) {
+    if (this.cfg.renderer.probeGI === false || !S.aoBox || !S.root.children.some((n) => n.name === '__set')) return;
+    try {
+      const b = S.aoBox.clone(), size = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
+      size.x = Math.max(size.x * 1.4, 2); size.y = Math.max(size.y * 1.3, 1.6); size.z = Math.max(size.z * 1.4, 2);
+      const grid = new LightProbeGridWebGL(size.x, size.y, size.z, 6, 4, 6); grid.position.copy(c); S.scene.add(grid); grid.updateMatrixWorld(true);
+      grid.bake(this.renderer, S.scene, { cubemapSize: 16, near: 0.05, far: Math.max(30, size.length() * 4), bounces: 1 });
+      S.probeGrid = grid;
+      S.scene.environmentIntensity *= this.cfg.renderer.probeEnvScale ?? 0.6;
+    } catch (e) { this.warn(`light probes skipped: ${e.message}`); }
+  }
+
   fitShadows(S) {
     S.shadowFitted = true;
     const box = new THREE.Box3(), b = new THREE.Box3();
@@ -1290,6 +1306,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
           const D = b.isEmpty() ? 0 : Math.max(b.max.x - b.min.x, b.max.y - Math.max(0, b.min.y), b.max.z - b.min.z), k = Math.min(6, D / 1.6);
           if (k > 1) { room.userData.baseScale = [k, k, k]; room.scale.setScalar(k); room.updateMatrixWorld(true); }
         }
+        self.placeRelations(scope, root);   // `place` relations first: on, in, beside, from the real sizes
         if (cam.settle !== false && self.cfg.renderer.settle !== false) self.settle(scope, root, dur);
         if (cam.separate !== false && self.cfg.renderer.separate !== false) self.separate(scope, root, dur);
       }
@@ -1455,6 +1472,45 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
         it.n.position.y += dy; it.n.updateMatrixWorld(true); it.n.userData.settled = dy;
       }
     }
+  }
+
+  // `place` (any object): where it goes, said as a relation instead of numbers. The engine measures both real shapes and puts it there:
+  //   {on: "<id>", at: [u, v]}         standing on that object's top (u, v from -0.5 to 0.5 across its width and depth; default centre)
+  //   {in: "<id>", at: [u, v]}         inside it (a basket, bowl, box): resting just above its floor
+  //   {beside: "<id>", side: left|right|front|behind, gap}   next to it on the same floor, not touching
+  // Targets are placed before what refers to them; a missing target is reported and the object stays where its position put it.
+  placeRelations(scope, root) {
+    const nodes = []; root.traverse((n) => { if (n.userData.place && n.userData.kind) nodes.push(n); }); if (!nodes.length) return;
+    const index = {}; root.traverse((n) => { if (n.name && !(n.name in index) && n.userData.kind) index[n.name] = n; });
+    const upm = scope.unitsPerMetre || 1, done = new Set(), visiting = new Set();
+    const solid = (m) => m.isMesh && m.geometry && !m.userData.helper && !m.isLine2 && !m.isLineSegments2;
+    const box = (n) => { const b = new THREE.Box3(), t = new THREE.Box3(); n.updateMatrixWorld(true); n.traverse((m) => { if (solid(m)) { t.setFromObject(m); if (!t.isEmpty()) b.union(t); } }); return b; };
+    const go = (n) => {
+      if (done.has(n) || visiting.has(n)) return; visiting.add(n);
+      const P = n.userData.place, id = P.on || P.in || P.beside, T = index[id];
+      if (!T) { this.warn(`"${n.name}": place target "${id}" is not an object id`); done.add(n); return; }
+      if (T.userData.place) go(T);
+      const tb = box(T), b = box(n); if (tb.isEmpty() || b.isEmpty()) { done.add(n); return; }
+      const tc = tb.getCenter(new THREE.Vector3()), ts = tb.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3());
+      const [u, v] = Array.isArray(P.at) ? P.at.map((x) => Math.max(-0.5, Math.min(0.5, +x || 0))) : [0, 0];
+      const want = new THREE.Vector3(c.x, c.y, c.z);
+      if (P.on || P.in) {
+        const inner = P.in ? 0.82 : 1;   // inside: keep clear of the walls
+        want.x = tc.x + u * Math.max(0, ts.x * inner - s.x); want.z = tc.z + v * Math.max(0, ts.z * inner - s.z);
+        const floor = P.in ? tb.min.y + Math.min(0.12 * ts.y, 0.03 * upm) : tb.max.y;
+        want.y = floor + s.y / 2;
+      } else {
+        const gap = (P.gap ?? 0.06) * upm, side = P.side || 'right';
+        want.y = tb.min.y + s.y / 2; want.x = tc.x; want.z = tc.z;
+        if (side === 'left') want.x = tb.min.x - gap - s.x / 2; else if (side === 'right') want.x = tb.max.x + gap + s.x / 2;
+        else if (side === 'front') want.z = tb.max.z + gap + s.z / 2; else want.z = tb.min.z - gap - s.z / 2;
+      }
+      const d = want.sub(c), w = n.getWorldPosition(new THREE.Vector3()).add(d);
+      if (n.parent) { n.parent.updateMatrixWorld(true); n.parent.worldToLocal(w); }
+      n.userData.nudge = (n.userData.nudge || new THREE.Vector3()).add(w.clone().sub(n.position)); n.position.copy(w); n.updateMatrixWorld(true);
+      n.userData.placed = true; done.add(n); visiting.delete(n);
+    };
+    for (const n of nodes) go(n);
   }
 
   // Solid things never pass into one another: two still objects whose boxes overlap a lot are pushed apart sideways, the
@@ -1843,7 +1899,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       default: warn(`Unknown object type "${o.type}"`); node = new THREE.Group();
     }
 
-    node.name = o.id || o.type; node.userData.kind = o.type; node.userData.autosize = o.type === 'label' && !!(o.id || o.pin) && o.autosize !== false; node.userData.fixed = o.type === 'label' && o.autosize === false; node.userData.noGrass = !!o.noGrass; node.userData.background = !!o.background; node.userData.helper = !!o.helper; if (o.type === 'label') { node.userData.labelText = o.text; node.userData.pinTarget = o.pin || null; node.userData.appearAt = o.appear && typeof o.appear.at === 'number' ? o.appear.at : 0; } if (o.settle === false) node.userData.settle = false; if (o.separate === false) node.userData.separate = false; if (o.prefab) node.userData.prefab = o.prefab;
+    node.name = o.id || o.type; node.userData.kind = o.type; node.userData.autosize = o.type === 'label' && !!(o.id || o.pin) && o.autosize !== false; node.userData.fixed = o.type === 'label' && o.autosize === false; node.userData.noGrass = !!o.noGrass; node.userData.background = !!o.background; node.userData.helper = !!o.helper; if (o.type === 'label') { node.userData.labelText = o.text; node.userData.pinTarget = o.pin || null; node.userData.appearAt = o.appear && typeof o.appear.at === 'number' ? o.appear.at : 0; } if (o.settle === false) node.userData.settle = false; if (o.separate === false) node.userData.separate = false; if (o.prefab) node.userData.prefab = o.prefab; if (o.place && typeof o.place === 'object') node.userData.place = o.place;
     if (o.id) index[o.id] = node;
     node.traverse((n) => { if (n.isMesh) { n.castShadow = castShadow; n.receiveShadow = o.receiveShadow !== false; } });
     if (o.silhouette) {   // a flat dark shape of the thing (its shadow on a wall): every part, also model parts that load later, gets one matte colour
@@ -2737,7 +2793,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     }
     this.post.sharp.enabled = this.post.dof.enabled; this.post.sharp.scene = S.scene;
     if (S.ctxScope.grass && S.ctxScope.grass.uFocus) S.ctxScope.grass.uFocus.value = this.post.dof.enabled ? this.post.dof.uniforms.focus.value : 0;
-    if (!S.shadowFitted) this.fitShadows(S);
+    if (!S.shadowFitted) { this.fitShadows(S); this.bakeProbes(S); }
     const aoBox = S.aoBox || null; if (this.post.aoBox !== aoBox) { this.post.ao.setSceneClipBox(aoBox); this.post.aoBox = aoBox; }
     {   // AO reaches just past the farthest subject (or 60% of the far plane when there is no subject box)
       let reach = cam.far * 0.6;

@@ -193,7 +193,9 @@ class EdgeTTSEngine(BaseTTSEngine):
             return words
 
         except Exception as e:
-            print(f"⚠️ EdgeTTS synthesis failed: {e}. Falling back to synthetic audio generator...")
+            if not (os.environ.get("PYTEST_CURRENT_TEST") or os.environ.get("ALLOW_MOCK_TTS")):   # a reel must never ship with a placeholder voice
+                raise RuntimeError(f"EdgeTTS synthesis failed: {e}")
+            print(f"⚠️ EdgeTTS synthesis failed: {e}. Falling back to synthetic audio generator (tests only)...")
             return MockTTSEngine().synthesize(text, output_audio_path, voice)
 
 class ElevenLabsEngine(BaseTTSEngine):
@@ -344,12 +346,16 @@ class KokoroEngine(BaseTTSEngine):
         cfg = load_json("local_voice.json")
         return all(os.path.exists(os.path.join(cls._root(), cfg[k])) for k in ("python", "model", "voices"))
 
-    def synthesize(self, text: str, output_audio_path: str, voice: Optional[str] = None, **_: object) -> List[WordTimestamp]:
+    def synthesize(self, text: str, output_audio_path: str, voice: Optional[str] = None, lang: Optional[str] = None, speed: Optional[float] = None, **_: object) -> List[WordTimestamp]:
         import json
         import subprocess
         from src.services.config_loader import load_json
-        cfg = load_json("local_voice.json"); root = self._root()
-        speech_text = AcousticTextNormalizer.normalize_for_speech(text) or text
+        cfg = dict(load_json("local_voice.json")); root = self._root()
+        if lang:
+            cfg["lang"] = lang
+        if speed:
+            cfg["speed"] = speed
+        speech_text = text if str(cfg["lang"]).startswith("h") else (AcousticTextNormalizer.normalize_for_speech(text) or text)   # the normaliser is for English
         try:
             os.makedirs(os.path.dirname(os.path.abspath(output_audio_path)), exist_ok=True)
             job = {"text": speech_text, "out": os.path.abspath(output_audio_path), "voice": voice if voice and "Neural" not in voice else cfg["voice"],
@@ -362,6 +368,8 @@ class KokoroEngine(BaseTTSEngine):
             words = GeminiTTSEngine._weighted_timestamps(speech_text, duration)
             return _measured(words, output_audio_path, "hi" if str(cfg["lang"]).startswith("h") else "en")
         except Exception as e:
+            if str(cfg["lang"]).startswith("h"):
+                raise RuntimeError(f"Hindi voice (Kokoro) failed: {e}")
             print(f"⚠️ Kokoro failed: {e}. Falling back to EdgeTTS...")
             return EdgeTTSEngine().synthesize(text, output_audio_path)
 

@@ -8,5 +8,16 @@
     "chime_db": -23,
     "min_gap": 0.35,
     "note": "Synthesised locally (src/services/sfx.py), so no licences: whoosh on beat changes, pop on cards and tags, chime on the closing sticker. Levels are relative to full scale; the render then normalises the whole track to -14 LUFS."
+  },
+  "music_beds": {
+    "enabled": true,
+    "moods": [
+      "curious",
+      "calm",
+      "bright",
+      "wonder",
+      "indian"
+    ],
+    "note": "Our own instrumental beds (assets/music/acestep_<mood>.mp3), made locally with ACE-Step 1.5 (MIT) by scripts/music_beds.py; one mood per reel, levelled to the old bed so the voice keeps its lead. Missing files fall back to the synthesised bed."
   }
 }

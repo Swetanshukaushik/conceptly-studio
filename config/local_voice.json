@@ -17,10 +17,10 @@
     "note": "Measured word timings: faster-whisper (MIT) listens to the finished narration and each script word gets its real time (src/services/word_align.py). Model: Systran/faster-whisper-small in models/whisper/small (git-ignored)."
   },
   "hindi": {
-    "engine": "edge",
-    "voice": "hi-IN-MadhurNeural",
-    "rate": "-8%",
-    "pitch": "+0Hz",
-    "note": "Hindi teacher voice chosen by the user (2026-12-14). Microsoft neural voice via edge-tts: for commercial use, move to Azure Speech (same voice, licensed)."
+    "engine": "kokoro",
+    "voice": "hm_omega",
+    "lang": "hi",
+    "speed": 0.95,
+    "note": "Local Kokoro Hindi voice (Apache-2.0, already installed; male teacher voice hm_omega; hf_alpha/hf_beta are female). Chosen 2026-12-29 after the Microsoft edge-tts voice stopped returning audio and needs an Azure licence for commercial use. Whisper hears test sentences almost exactly. Old setting: engine edge, voice hi-IN-MadhurNeural."
   }
 }

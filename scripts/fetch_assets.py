@@ -51,7 +51,9 @@ def add_polyhaven(ids, tags, about, res="1k"):
         if pid in known:
             print(f"{pid}: already in the manifest"); continue
         info, files = _api(f"info/{pid}"), _api(f"files/{pid}")
-        g = files["gltf"][res]["gltf"]
+        g = ((files.get("gltf") or {}).get(res) or {}).get("gltf")
+        if not g:   # some models come only as .blend or .fbx: skipped, never a crash
+            print(f"{pid}: no {res} glTF on Poly Haven, skipped"); continue
         base = f"models/{pid}/"
         flist = [{"file": base + os.path.basename(g["url"]), "url": g["url"], "md5": g["md5"], "bytes": g["size"]}]
         flist += [{"file": base + rel, "url": f["url"], "md5": f["md5"], "bytes": f["size"]} for rel, f in g["include"].items()]

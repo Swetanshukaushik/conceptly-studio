@@ -1,548 +1,549 @@
 {
- "coordinate_system": "Right-handed, Y is up, units are metres-like scene units. The ground plane is y=0. The camera looks at `target`; the frame is a tall 9:16 portrait.",
- "expressions": {
-  "summary": "Any numeric field may be a number or a math-expression string. Expressions are evaluated every frame, so they animate.",
-  "variables": {
-   "t": "seconds since this scene started",
-   "p": "scene progress 0..1 (use p for camera moves: it stays correct if the scene is stretched)",
-   "dur": "scene duration in seconds",
-   "params.*": "every key of the scene's `params` object is a variable (e.g. params {\"g\": 9.8} gives variable g)",
-   "u, v": "curve / surface parameters",
-   "i, n, f": "particle index, count and i/(n-1)",
-   "x, y, z": "sample position inside a vectorfield",
-   "ts": "simulated time in seconds for scenes with a `sim` block (scene time x sim.timeScale after sim.start); use it for anything that follows the simulation"
+  "coordinate_system": "Right-handed, Y is up, units are metres-like scene units. The ground plane is y=0. The camera looks at `target`; the frame is a tall 9:16 portrait.",
+  "expressions": {
+    "summary": "Any numeric field may be a number or a math-expression string. Expressions are evaluated every frame, so they animate.",
+    "variables": {
+      "t": "seconds since this scene started",
+      "p": "scene progress 0..1 (use p for camera moves: it stays correct if the scene is stretched)",
+      "dur": "scene duration in seconds",
+      "params.*": "every key of the scene's `params` object is a variable (e.g. params {\"g\": 9.8} gives variable g)",
+      "u, v": "curve / surface parameters",
+      "i, n, f": "particle index, count and i/(n-1)",
+      "x, y, z": "sample position inside a vectorfield",
+      "ts": "simulated time in seconds for scenes with a `sim` block (scene time x sim.timeScale after sim.start); use it for anything that follows the simulation"
+    },
+    "operators": "+ - * / % ^ ( ) < > <= >= == != && || !",
+    "functions": [
+      "sin",
+      "cos",
+      "tan",
+      "asin",
+      "acos",
+      "atan",
+      "atan2",
+      "sinh",
+      "cosh",
+      "tanh",
+      "sqrt",
+      "abs",
+      "exp",
+      "log",
+      "log10",
+      "pow",
+      "min",
+      "max",
+      "floor",
+      "ceil",
+      "round",
+      "sign",
+      "mod(a,b)",
+      "clamp(x,a,b)",
+      "mix(a,b,k)",
+      "smooth(a,b,x) (0..1 ease between a and b)",
+      "smoother(a,b,x)",
+      "pop(a,b,x) (overshoot ease)",
+      "pulse(a,b,x) (1 while a<=x<=b)",
+      "noise(x)",
+      "hash(x) (0..1 pseudo random)",
+      "if(cond,a,b)",
+      "sim(k, i, tau): value of simulated quantity k for body number i (0,1,2 in the order of sim.bodies) at simulated time tau. k: 0 x, 1 y, 2 vx, 3 vy, 4 ax, 5 ay, 6 speed, 7 kinetic energy, 8 potential energy (m*g*y), 9 rotation angle in radians, 10 angular velocity, 11 net force x, 12 net force y. Example: sim(3,0,ts) is the vertical velocity of body 0 now; sim(6,1,X) inside a graph is the speed of body 1 at time X"
+    ],
+    "constants": [
+      "pi",
+      "tau",
+      "e"
+    ],
+    "angles": "sin/cos use radians. `rotation` fields are in DEGREES.",
+    "word_cues": "Any `at`, `until`, `from`, `start`, `end` or `reveal` (objects, overlays, camera, dof) may be {\"word\": \"tadpole\", \"occurrence\": 1, \"offset\": 0, \"edge\": \"start\"|\"end\"}: the moment the narrator says that word."
   },
-  "operators": "+ - * / % ^ ( ) < > <= >= == != && || !",
-  "functions": [
-   "sin",
-   "cos",
-   "tan",
-   "asin",
-   "acos",
-   "atan",
-   "atan2",
-   "sinh",
-   "cosh",
-   "tanh",
-   "sqrt",
-   "abs",
-   "exp",
-   "log",
-   "log10",
-   "pow",
-   "min",
-   "max",
-   "floor",
-   "ceil",
-   "round",
-   "sign",
-   "mod(a,b)",
-   "clamp(x,a,b)",
-   "mix(a,b,k)",
-   "smooth(a,b,x) (0..1 ease between a and b)",
-   "smoother(a,b,x)",
-   "pop(a,b,x) (overshoot ease)",
-   "pulse(a,b,x) (1 while a<=x<=b)",
-   "noise(x)",
-   "hash(x) (0..1 pseudo random)",
-   "if(cond,a,b)",
-   "sim(k, i, tau): value of simulated quantity k for body number i (0,1,2 in the order of sim.bodies) at simulated time tau. k: 0 x, 1 y, 2 vx, 3 vy, 4 ax, 5 ay, 6 speed, 7 kinetic energy, 8 potential energy (m*g*y), 9 rotation angle in radians, 10 angular velocity, 11 net force x, 12 net force y. Example: sim(3,0,ts) is the vertical velocity of body 0 now; sim(6,1,X) inside a graph is the speed of body 1 at time X"
-  ],
-  "constants": [
-   "pi",
-   "tau",
-   "e"
-  ],
-  "angles": "sin/cos use radians. `rotation` fields are in DEGREES.",
-  "word_cues": "Any `at`, `until`, `from`, `start`, `end` or `reveal` (objects, overlays, camera, dof) may be {\"word\": \"tadpole\", \"occurrence\": 1, \"offset\": 0, \"edge\": \"start\"|\"end\"}: the moment the narrator says that word."
- },
- "object_common": {
-  "id": "unique string; needed for tags and parent links",
-  "type": "see object_types",
-  "position": "[x,y,z] numbers or expressions",
-  "rotation": "[x,y,z] DEGREES, numbers or expressions",
-  "scale": "number or [x,y,z], numbers or expressions",
-  "material": "preset name from the look (string) or {preset, color, emissive, emissiveIntensity, opacity, metalness, roughness, transmission, wireframe, doubleSided, surface}. Name what a real thing is made of and it gets that real photographed surface in realistic looks: wood, plywood, floorboards, steel, iron, aluminium, rusty, plastic, cloth, cardboard, paper, leather, marble, concrete, brick, plaster, tiles, gravel, sand, soil, rock (e.g. \"wooden\" or {preset: \"matte\", surface: \"marble\"}); with a color it keeps that colour and takes only the grain and shine. Colours are palette names (ink, muted, primary, secondary, accent, warn, good, surface) or hex strings.",
-  "appear": "{at, duration, style:'pop'|'fade'} reveal the object at scene time `at` (at may be an expression)",
-  "vanish": "{at, duration} remove the object",
-  "visible": "expression; the object shows while it is > 0",
-  "parent": "id of another object to attach to",
-  "children": "array of objects positioned relative to this one",
-  "castShadow": "false to disable",
-  "repeat": "integer N: create N copies; inside the copy use ${i} (0..N-1) and ${n} (N) in any string, e.g. position [\"-3+${i}*0.8\",0,0]",
-  "vars": "{name: expression}: extra variables available to this object's expressions only, e.g. {\"X\": \"ts\"}",
-  "path": "walk/fly along waypoints: {points: [[x,y,z],...] (2+), start, end (scene seconds) or speed (units/s), ease: inout|linear|in|out, face (default true: turns to face the way it moves; use rotation[1] if the model's front is not +z), closed}. Added to `position`. Pair with a walking clip on animals.",
-  "noGrass": "true: no 3D grass grows under this object (water never has grass)",
-  "settle": "false keeps a still object exactly where you put it. By default a still real object (model or prop in a photographed look) is set down on whatever is under it (a table top, the floor, the inside of a bowl), so place things roughly over their support and the renderer rests them on it.",
-  "notToScale": "true: this object is deliberately not at real size (a diagram); exempt from the size checks. Say \"not to scale\" on screen.",
-  "real_height_m": "for a library model: this individual's real height when it differs from the species default (e.g. a kitten 0.14), so the size check stays accurate",
-  "do": "ready-made teaching motions, a list; each has at and dur (scene seconds; expressions allowed, e.g. \"2+${i}*0.3\" for repeat copies): {move:[x,y,z]} slide there and stay; {onto:\"<id>\", offset:[x,y,z]} land on top of that object (notes into a pile, lemons into a group, a coin into a hand); {hop:0.3} small jump to draw the eye; {pulse:0.25} swell and settle (the one being talked about); {spin:360}; {shake:0.06} a 'no' wobble for a wrong answer; {scaleTo:0.5} grow or shrink and stay. Each plays a matching sound (swish, landing thud or coin clink, pop, tick). Prefer these to hand-written position expressions."
- },
- "object_types": {
-  "group": {
-   "about": "Empty container for moving several things together.",
-   "fields": {}
+  "object_common": {
+    "id": "unique string; needed for tags and parent links",
+    "type": "see object_types",
+    "position": "[x,y,z] numbers or expressions",
+    "rotation": "[x,y,z] DEGREES, numbers or expressions",
+    "scale": "number or [x,y,z], numbers or expressions",
+    "material": "preset name from the look (string) or {preset, color, emissive, emissiveIntensity, opacity, metalness, roughness, transmission, wireframe, doubleSided, surface}. Name what a real thing is made of and it gets that real photographed surface in realistic looks: wood, plywood, floorboards, steel, iron, aluminium, rusty, plastic, cloth, cardboard, paper, leather, marble, concrete, brick, plaster, tiles, gravel, sand, soil, rock (e.g. \"wooden\" or {preset: \"matte\", surface: \"marble\"}); with a color it keeps that colour and takes only the grain and shine. Colours are palette names (ink, muted, primary, secondary, accent, warn, good, surface) or hex strings.",
+    "appear": "{at, duration, style:'pop'|'fade'} reveal the object at scene time `at` (at may be an expression)",
+    "vanish": "{at, duration} remove the object",
+    "visible": "expression; the object shows while it is > 0",
+    "parent": "id of another object to attach to",
+    "children": "array of objects positioned relative to this one",
+    "castShadow": "false to disable",
+    "repeat": "integer N: create N copies; inside the copy use ${i} (0..N-1) and ${n} (N) in any string, e.g. position [\"-3+${i}*0.8\",0,0]",
+    "vars": "{name: expression}: extra variables available to this object's expressions only, e.g. {\"X\": \"ts\"}",
+    "path": "walk/fly along waypoints: {points: [[x,y,z],...] (2+), start, end (scene seconds) or speed (units/s), ease: inout|linear|in|out, face (default true: turns to face the way it moves; use rotation[1] if the model's front is not +z), closed}. Added to `position`. Pair with a walking clip on animals.",
+    "noGrass": "true: no 3D grass grows under this object (water never has grass)",
+    "settle": "false keeps a still object exactly where you put it. By default a still real object (model or prop in a photographed look) is set down on whatever is under it (a table top, the floor, the inside of a bowl), so place things roughly over their support and the renderer rests them on it.",
+    "notToScale": "true: this object is deliberately not at real size (a diagram); exempt from the size checks. Say \"not to scale\" on screen.",
+    "real_height_m": "for a library model: this individual's real height when it differs from the species default (e.g. a kitten 0.14), so the size check stays accurate",
+    "do": "ready-made teaching motions, a list; each has at and dur (scene seconds; expressions allowed, e.g. \"2+${i}*0.3\" for repeat copies): {move:[x,y,z]} slide there and stay; {onto:\"<id>\", offset:[x,y,z]} land on top of that object (notes into a pile, lemons into a group, a coin into a hand); {hop:0.3} small jump to draw the eye; {pulse:0.25} swell and settle (the one being talked about); {spin:360}; {shake:0.06} a 'no' wobble for a wrong answer; {scaleTo:0.5} grow or shrink and stay. Each plays a matching sound (swish, landing thud or coin clink, pop, tick). Prefer these to hand-written position expressions.",
+    "place": "where it goes as a relation (any object): {on: id, at: [u, v]} on its top, {in: id} inside it, {beside: id, side: left|right|front|behind, gap}; measured from the real shapes, so nothing floats or overlaps"
   },
-  "sphere": {
-   "about": "Ball, planet, atom, cell, drop.",
-   "fields": {
-    "radius": "number or expression"
-   }
+  "object_types": {
+    "group": {
+      "about": "Empty container for moving several things together.",
+      "fields": {}
+    },
+    "sphere": {
+      "about": "Ball, planet, atom, cell, drop.",
+      "fields": {
+        "radius": "number or expression"
+      }
+    },
+    "box": {
+      "about": "Rounded box: blocks, batteries, buildings, screens.",
+      "fields": {
+        "size": "[x,y,z] static numbers",
+        "bevel": "corner radius"
+      }
+    },
+    "cylinder": {
+      "about": "Rods, wires, tanks, pistons, columns.",
+      "fields": {
+        "radius": "n",
+        "radiusTop": "n",
+        "radiusBottom": "n",
+        "height": "n",
+        "openEnded": "bool"
+      }
+    },
+    "cone": {
+      "about": "Pointed shapes.",
+      "fields": {
+        "radius": "n",
+        "height": "n"
+      }
+    },
+    "torus": {
+      "about": "Rings, coils, orbits, doughnuts.",
+      "fields": {
+        "radius": "n",
+        "tube": "n"
+      }
+    },
+    "capsule": {
+      "about": "Pill shapes: bacteria, organelles, bullets.",
+      "fields": {
+        "radius": "n",
+        "length": "n"
+      }
+    },
+    "plane": {
+      "about": "Flat panel; use with a material for screens, mirrors, walls.",
+      "fields": {
+        "size": "[w,h]"
+      }
+    },
+    "ring": {
+      "about": "Flat annulus.",
+      "fields": {
+        "inner": "n",
+        "outer": "n"
+      }
+    },
+    "lathe": {
+      "about": "Surface of revolution around the Y axis from a profile: flasks, lenses, vases, bottles, bells, vessels.",
+      "fields": {
+        "profile": "[[radius,y],...] points from bottom to top",
+        "smooth": "true to spline the profile"
+      }
+    },
+    "extrude": {
+      "about": "2D outline given as points, extruded into 3D: arrows, gears, letters, maps, prisms.",
+      "fields": {
+        "shape": "[[x,y],...] polygon",
+        "depth": "n",
+        "bevel": "n"
+      }
+    },
+    "tube": {
+      "about": "Pipe following a smooth path through points: wires, veins, DNA strands, roads.",
+      "fields": {
+        "points": "[[x,y,z],...]",
+        "radius": "n",
+        "closed": "bool"
+      }
+    },
+    "curve": {
+      "about": "Glowing line from parametric expressions of u in `range` (default 0..1). Use for trajectories, waves, field lines, graphs.",
+      "fields": {
+        "x": "expr of u,t",
+        "y": "expr",
+        "z": "expr",
+        "range": "[u0,u1]",
+        "samples": "points (default 160)",
+        "points": "alternative: [[x,y,z],...] (each may be an expression)",
+        "color": "palette or hex",
+        "width": "pixels",
+        "draw": "expression 0..1: fraction of the curve already drawn (animate with clamp((t-1)/2,0,1))",
+        "dashed": "bool",
+        "opacity": "n",
+        "plot": "{x:[xmin,xmax], y:[ymin,ymax], w, h}: plot data-space expressions instead of world coordinates; the curve is drawn into a box w x h units. Use with `var` (default X): y is an expression of X, e.g. y 'sim(3,0,X)' for the v-t graph of body 0",
+        "var": "name of the independent variable used with plot (default X)"
+      }
+    },
+    "arrow": {
+      "about": "Vector arrow from `from` to `to` (each [x,y,z] expressions). Use for forces, velocities, fields, flows.",
+      "fields": {
+        "from": "[x,y,z]",
+        "to": "[x,y,z]",
+        "color": "palette or hex",
+        "thickness": "n or expression"
+      }
+    },
+    "surface": {
+      "about": "Parametric surface; shape and motion from expressions of u,v,t: waves, potential wells, terrain, membranes, sheets.",
+      "fields": {
+        "x": "expr of u,v,t",
+        "y": "expr",
+        "z": "expr",
+        "uRange": "[a,b]",
+        "vRange": "[a,b]",
+        "resolution": "[nu,nv]",
+        "wireframe": "bool",
+        "material": "as object material"
+      }
+    },
+    "particles": {
+      "about": "Up to 4000 small spheres each positioned by expressions of i,n,f,t: gas molecules, electrons, ions, stars, dust, crowds, data packets.",
+      "fields": {
+        "count": "n",
+        "x": "expr",
+        "y": "expr",
+        "z": "expr",
+        "radius": "n or expr",
+        "color": "palette or hex"
+      }
+    },
+    "flow": {
+      "about": "Explainer kit: dots that travel along a path, for blood, current, fuel, air, data or money flowing through a system. Optionally drawn inside a translucent pipe. Use several flows with different colours to show different substances (for example red oxygenated and blue deoxygenated blood).",
+      "fields": {
+        "points": "[[x,y,z],...] at least 2 static numbers; the path is a smooth curve through them",
+        "count": "number of dots (default 40, max 600)",
+        "speed": "path lengths per second, number or expression (default 0.25)",
+        "size": "dot radius (default 0.06)",
+        "spread": "random sideways scatter of dots, in units (default 0)",
+        "pipe": "true or a radius to draw a translucent tube along the path",
+        "color": "palette name or hex",
+        "loop": "false to run once instead of repeating"
+      }
+    },
+    "vectorfield": {
+      "about": "Grid of small oriented cones showing a vector field.",
+      "fields": {
+        "grid": "[nx,ny,nz]",
+        "bounds": "[[x0,x1],[y0,y1],[z0,z1]]",
+        "vx": "expr of x,y,z,t",
+        "vy": "expr",
+        "vz": "expr",
+        "scale": "length multiplier",
+        "color": "palette or hex"
+      }
+    },
+    "glow": {
+      "about": "Additive soft light sprite; marks hot spots, energy, stars.",
+      "fields": {
+        "size": "n",
+        "color": "palette or hex",
+        "intensity": "0..1"
+      }
+    },
+    "flame": {
+      "about": "A real flame that flickers and lights what is around it: a candle (teardrop, blue base, bright core), a Bunsen burner (blue cone) or a fire (wide and orange). Its base sits at `position`; put it on the wick, the burner's top or the fuel. Pair with an atmosphere smoke or steam above it when the narration needs it.",
+      "fields": {
+        "kind": "candle | burner | fire",
+        "size": "flame height in scene units (candle about 0.05 m, burner 0.08 m, fire 0.4 m)",
+        "light": "brightness of the light it casts, 1 = natural"
+      }
+    },
+    "label": {
+      "about": "Text floating in 3D space that always faces the camera. Keep to 1-3 words.",
+      "fields": {
+        "text": "string",
+        "size": "world height",
+        "color": "palette or hex",
+        "glow": "bool",
+        "pin": "id of the object this label names: it sits just above that object every frame (then leave out position). Several labels on one object stack upwards.",
+        "pinOffset": "[x,y,z] nudge from the pinned spot",
+        "pinGap": "space between the object's top and the label (0.1 default)"
+      }
+    },
+    "image": {
+      "about": "Textured plane for real photographs, diagrams or archival images. Give a short `query` describing the photo; the pipeline downloads a matching public-domain image and fills `src`.",
+      "fields": {
+        "query": "search phrase",
+        "size": "[w,h] world units; match the photo's likely aspect ratio",
+        "dim": "0..1 brightness"
+      }
+    },
+    "light": {
+      "about": "Extra point light attached to this position, for local glows.",
+      "fields": {
+        "kind": "point|spot",
+        "color": "n",
+        "intensity": "n",
+        "distance": "n"
+      }
+    },
+    "prop": {
+      "about": "A ready-made prefab from the prop library (people, crowds, halls, buildings, flags, books, lamps, trees, atoms, planets...). The list of prefabs, their parameters and poses is given under 'Prop library'. PREFER props for people and places: they carry far more recognisable detail than primitives.",
+      "fields": {
+        "prefab": "prefab name from the library",
+        "pose": "pose name (humanoid only)",
+        "params": "object of prefab parameters, e.g. {\"top\":\"#2b4c7e\",\"turban\":1}; values may be numbers, colours or expressions of t"
+      }
+    },
+    "model": {
+      "about": "A real 3D model from the model library (lab apparatus, instruments, plants, fruit and vegetables, kitchen utensils, furniture, rocks, household objects; photo-scanned or clean low-poly). Prefer it over building the same thing from primitives. Its base sits on y = 0 at `position`. For science, set the scene's `units_per_metre` (e.g. 10: 1 unit = 10 cm) and give no height or size, so every model keeps its true real-world proportions.",
+      "fields": {
+        "asset": "model id from the Model library list (exact spelling)",
+        "height": "height in scene units (or use size)",
+        "size": "largest dimension in scene units (default 1)",
+        "clip": "animation clip name, for models that have one (animal_* have idle and walk; cow/horse/zebra also run, walkslow, jump, death; eagle flying; piranha swimming, bite); false to hold still",
+        "clipSpeed": "clip playback speed (default 1)",
+        "real_scale": "scene units per real metre for this model (true size); default: the scene's `units_per_metre`",
+        "sway": "true or {amount, speed}: wind sway for plants and trees; the base stays planted and the top moves most",
+        "fur": "true or {length, density, shells}: real-time fur for animals",
+        "actions": "sequence of clips over the beat instead of one clip: [{\"clip\": \"walk\", \"at\": 0}, {\"clip\": \"idle\", \"at\": 3.2, \"speed\": 1, \"loop\": true}]; neighbours crossfade. Time the switch to when a `path` ends.",
+        "blend": "crossfade seconds between actions (default 0.35)",
+        "tissue": "anatomy models look like living tissue by default (moist, glossy, mottled; bone stays matte). false for a plain textbook look, or {wet, glow, mottle} to tune"
+      }
+    },
+    "planet": {
+      "about": "A real solar-system body with its NASA surface map, real axial tilt and spin direction, atmosphere glow (Earth, Mars) and Saturn's rings. Bodies: sun, mercury, venus, earth, moon, mars, jupiter, saturn, uranus, neptune, pluto. Use the deep_space look and the scene field sky: \"stars\" for a real star background. For true relative sizes set the scene's `km_per_unit` and give no radius.",
+      "fields": {
+        "body": "one of the bodies listed",
+        "radius": "radius in scene units (or omit and use the scene's km_per_unit)",
+        "spin": "visible spin in degrees per second (default 10), always in the body's real direction",
+        "tilt": "override the real axial tilt (degrees)",
+        "atmosphere": "colour, or false to hide",
+        "rings": "false to hide Saturn's rings",
+        "longitude": "the meridian, in degrees east, that faces the camera at the start (e.g. 78 shows India, 0 shows Africa and Europe)"
+      }
+    },
+    "molecule": {
+      "about": "A real molecule in its true atomic geometry (Protein Data Bank, CC0), with CPK element colours and correct bond orders. Available: dna_1bna (B-DNA double helix, 12 base pairs (Drew-Dickerson dodecamer), PDB 1BNA), haemoglobin_4hhb (human deoxyhaemoglobin: four chains with four heme groups, PDB 4HHB), gfp_1ema (green fluorescent protein (a beta barrel), PDB 1EMA), insulin_4ins (insulin hormone, PDB 4INS), chlorophyll_a (chlorophyll a (ligand CLA, ideal coordinates)), glucose (alpha-D-glucose (ligand GLC)), atp (adenosine triphosphate, ATP), heme (heme (iron porphyrin, ligand HEM)), caffeine (caffeine (ligand CFF)), water (water), carbon_dioxide (carbon dioxide), oxygen (oxygen molecule O2), adenine (adenine (DNA base)), thymine (thymine (DNA base)), guanine (guanine (DNA base)), cytosine (cytosine (DNA base)). Spin it with a rotation expression.",
+      "fields": {
+        "molecule": "id from the list",
+        "style": "ball_and_stick (default for small molecules and DNA), spacefill, sticks, ribbon (protein/DNA backbone) or ribbon_and_ligands (default for large proteins: backbone plus hemes and other ligands as atoms)",
+        "size": "largest dimension in scene units (default 2)",
+        "hydrogens": "true to show hydrogen atoms (PDB files usually have none)"
+      }
+    },
+    "water": {
+      "about": "A realistic water surface: moving ripples, reflections of the sky and the scene, sun glints. For ponds, lakes, rivers, the sea and the water cycle. Lies flat at its position.",
+      "fields": {
+        "size": "[width, depth] in scene units",
+        "color": "water colour (default deep blue-green)",
+        "sun": "[x, y, z] direction of the sun for glints",
+        "distortion": "ripple strength (default 4)",
+        "rippleScale": "ripple frequency (default 40; larger = finer ripples)",
+        "speed": "ripple speed (default 0.6)",
+        "shape": "rect (default) or ellipse (a pond fitting size)",
+        "edge": "true or {rocks, wet, rock (asset id, default rock_07), rockSize_m [min,max], spacing, seed}: a natural bank of real rocks and dark wet soil around the water. Use instead of a ring/torus rim.",
+        "reflectivity": "0..1 how strongly the sky is mirrored (default 0.6; ponds are darker than a mirror)"
+      }
+    },
+    "atmosphere": {
+      "about": "Soft atmospheric particles with real motion: rain (streaks), snow (slow fall with sway), steam (rises from `source`, spreads and fades), smoke (grey, slower, from a flame or something burning), dust and pollen (float and glint in the light), bubbles (rise in liquid). Use for weather, the water cycle, boiling, breathing out, light in a room.",
+      "fields": {
+        "preset": "rain | snow | steam | smoke | dust | pollen | bubbles",
+        "area": "[width, height, depth] of the volume, centred on position (steam and bubbles rise through height)",
+        "source": "[x, y, z] where steam or bubbles start",
+        "count": "number of particles",
+        "size": "particle size in scene units",
+        "color": "colour",
+        "opacity": "0..1",
+        "speed": "motion speed multiplier",
+        "spread": "steam: how wide it spreads"
+      }
+    },
+    "teach": {
+      "about": "A teaching template: code builds a teaching piece with real objects, exact geometry and correct numbers, labels, motions and sounds. USE ONE WHENEVER IT FITS the beat. Counting: combine (adding), take_away (count, take, left, took), groups, share, compare (left front row, right back row). Maths: fraction_shape, number_line, area_grid, working, angle, measure, coordinate_plane, shape_2d, rearrange, symmetry, circle_parts, unit_circle, solid, place_value, decimal_grid, pattern, balance, algebra_tiles, bar_model, double_number_line, factor_tree, chart, chance. Chemistry: beakers, vessel (glass, beaker, test tube, flask with dissolving, settling, sinking, floating, stirring, heating), thermometer, separation (settle, decant, filter, evaporate), particle_box, ph_scale, atom_model, reaction. Physics: forces, rays, circuit, graph_live, wave, magnet_field, orbit, constellation (star patterns, Pole Star), cloth (drying, evaporation). Biology: cell, plant (roots, stem, leaves, flower; growing; bending to light), creature (ant, bee, butterfly, frog, tadpole, fish, bird, snail, earthworm), flow_path, life_cycle, cross_section, labelled. Put a move's fields DIRECTLY on the teach object, e.g. {\"type\":\"teach\",\"move\":\"fraction_shape\",\"id\":\"roti\",\"position\":[0,1,0],\"shape\":\"circle\",\"stages\":[{\"parts\":6,\"shaded\":3,\"at\":0.5}]}. Flat pieces stand upright facing the camera, about 2 units wide, centred on `position`; solids sit on the floor; `scale` resizes. Parts get ids <id>_... ; frame the piece with focus/camera.fit on its id. item = any model or prop spec plus optional width (spacing, default 0.28).",
+      "fields": {
+        "move": "combine | groups | share | compare | fraction_shape | number_line | area_grid | working | angle | measure | coordinate_plane | beakers | particle_box | ph_scale | forces | rays | circuit | graph_live | cell | flow_path | life_cycle | cross_section | labelled | shape_2d | rearrange | symmetry | circle_parts | unit_circle | solid | place_value | decimal_grid | pattern | balance | algebra_tiles | bar_model | double_number_line | factor_tree | chart | chance | atom_model | reaction | wave | magnet_field | orbit | separation | constellation | creature | cloth | vessel | conduction | light_through | thermometer | plant",
+        "position": "where it stands (usually on the table top)",
+        "at": "start second",
+        "step": "seconds between stages",
+        "combine": "groups: [{count, item, label}] slide one group at a time onto a tray; total: label for the sum",
+        "groups": "rows, per, item: rows of `per` items appear one row at a time; label e.g. \"3 × 4 = 12\"",
+        "share": "count, plates, item: a heap dealt one by one onto plates; each: label per plate (\"2 each\")",
+        "compare": "left/right: {count, item, label}; winner: left|right; verdict_at: second when the winner pulses and the other shakes",
+        "fraction_shape": "shape circle|rect|bar, stages [{parts, shaded, at, label, note}] e.g. 1/2 -> 2/4 (note \"×2\") -> 3/6; color, base (unshaded colour, e.g. roti \"#e3b778\"), radius/width/height",
+        "number_line": "from, to, step, label_every, fractions (denominator for k/n labels), marks [{value, label, at, color}], jumps [{from, to, at, label}] drawn as arcs",
+        "area_grid": "cols, rows, fill [{count, color, at, label}] squares filled one by one, triangle {at, color, label} shades half (area of a triangle), width_label, height_label, label",
+        "working": "lines [{text, at}] a worked sum written line by line on a small board (last line green); step, size",
+        "angle": "degrees, arm, at, dur: the angle opens to its size with arc and measure; name (\"acute angle\")",
+        "measure": "from [x,y,z], to [x,y,z], label: a length marking between two points (relative to the teach position)",
+        "coordinate_plane": "x [min,max], y [min,max], step, points [{x, y, label, at}], segments [{from:[x,y], to:[x,y], at}], plot {y: expression of X, at, dur, label}",
+        "beakers": "beakers [{label, liquid colour, level 0..1, changes [{at, color, label}], bubbles {at, until}, precipitate {at, color, label}, strip {at, color, to, label}}]: glasses side by side; colour changes, fizzing, a solid settling, an indicator strip dipped and turning colour",
+        "particle_box": "state solid|liquid|gas, heat_at (flame on, particles speed up), speed, hot_speed, label: particles in a closed box",
+        "ph_scale": "marks [{value, label, at}]: the 0-14 pH scale in indicator colours with acid/neutral/base and pointers",
+        "forces": "on: id of a sim body; arrows [{dir [x,y], size (number or expression such as \"sim(12,0,ts)/20\"), label, color, at}]: force arrows riding on the body",
+        "rays": "kind convex_lens|concave_lens|concave_mirror|convex_mirror|plane_mirror, f, distance, height, at, step: exact ray diagram with the image and its description",
+        "circuit": "cells, close_at, resistor (true or a name), electrons (true: show electron flow instead of current), labels: series circuit; current flows and the bulb lights when the switch closes",
+        "graph_live": "x [min,max], y [min,max], expr (in X; may use sim(k,body,X)), at, dur, xlabel, ylabel, label: a graph traced as time passes",
+        "cell": "kind animal|plant, reveal [{part, at, text}] (parts: cell wall, cell membrane, nucleus, nucleolus, mitochondrion, ribosomes, endoplasmic reticulum, chloroplast, vacuole)",
+        "flow_path": "nodes [{key, label, pos [x,y], item (optional model/prop), at}], links [{from, to, color, label, at}]: substances moving between places",
+        "life_cycle": "stages [{label, item (optional model/prop), at}], close_at: stages round a circle joined by arrows",
+        "cross_section": "layers [{label, color, r, at}] outermost first: concentric layers named from the outside in",
+        "labelled": "item (model/prop/image spec), callouts [{point [x,y,z], text, at}]: a labelled diagram with leader lines",
+        "shape_2d": "kind triangle|right_triangle|rectangle|square|parallelogram|rhombus|trapezium|regular (sides_count) or points [[x,y],...]; width, height; names (vertex letters); sides [labels] or unit (true lengths, unit_name); angles true (arcs, degrees, triangle sum); altitude (vertex index) with base; diagonals [[i,k]]; highlight [{side|angle: i, at, until}]; label",
+        "rearrange": "kind triangle_half_rectangle | parallelogram_to_rectangle | circle_to_rectangle (sectors) | pythagoras (3-4-5 unit squares); base, height, radius; at, dur; label: cut-and-move proofs of area formulas and Pythagoras",
+        "symmetry": "kind (regular with sides_count, rectangle, rhombus, ...), at, dur, label: one half folds over the mirror line onto the other",
+        "circle_parts": "parts [centre, radius, diameter, chord, arc, sector, tangent] drawn and named in order; radius, at, step",
+        "unit_circle": "degrees, at, dur: the angle sweeps; cos (horizontal) and sin (vertical) legs with their true values",
+        "solid": "kind cube|cuboid|cylinder|cone|sphere; length, breadth, height, radius (units), unit_name; unfold_at (cube/cuboid net opens, surface area), fill_at (unit cubes fill, volume), unroll_at (cylinder curved surface as a rectangle)",
+        "place_value": "number (whole), at, step: base-ten blocks by column (thousands cubes, hundreds flats, tens rods, ones) with each column's value",
+        "decimal_grid": "value (0.01..1), at: a 10x10 grid with tenths as columns and hundredths as squares",
+        "pattern": "kind square|triangular|odd_sum|cube|ap (first, diff), stages, at, step, label: a growing pattern stage by stage with each term",
+        "balance": "x (how many x), units, total (a·x + units = total, whole numbers), at, step: the same is done to both pans until x = value; the equation is written at each step",
+        "algebra_tiles": "kind square_sum|diff_squares|distributive, a, b, c: identities as areas",
+        "bar_model": "bars [{label, units}], total (or unit_value): ratio and parts-of-a-whole bars, the unit's value and each bar's amount",
+        "double_number_line": "pairs [[top, bottom], ...], top, bottom (names): two lines in step (proportion, rates, unit price)",
+        "factor_tree": "number: split into factors until primes (ringed), ending with the prime factorisation",
+        "chart": "kind bar|pictograph (per, key)|pie|line, data [{label, value}], title, ylabel: builds up item by item; pie shows percentages",
+        "chance": "kind coin|die, trials [10, 100, 1000], seed: bars of outcome counts settle towards the true probability (dashed line)",
+        "atom_model": "element (symbol or name, Z 1-20), at, step: nucleus with protons and neutrons, electrons filling shells (2, 8, 8, 2), configuration label",
+        "reaction": "equation e.g. \"2H2 + O2 -> 2H2O\" (must balance: refused otherwise), at, dur: atoms leave the reactant molecules and regroup into the products; atoms counted both sides",
+        "wave": "kind transverse|longitudinal, wavelength, amplitude, frequency, label: a moving particle wave with wavelength and amplitude marked (or compressions and rarefactions)",
+        "magnet_field": "lines, compasses [[x,y]], at, label: a bar magnet's real dipole field lines (N to S) drawn in turn, with compass needles along them",
+        "orbit": "kind day_night|phases|eclipse (which solar|lunar)|seasons, at, step: Sun, Earth and Moon geometry (not to scale, said on screen)",
+        "separation": "kind settle | decant | filter | evaporate, solid (\"mud\", \"sand\", \"chalk\"), dissolved (\"salt\"), at, dur, label: separating a mixture in real glassware (mud sinking into sediment; clear water poured off; mud left on filter paper as residue with clear filtrate below; water evaporating from a heated dish leaving the salt)",
+        "constellation": "name big_dipper | orion | cassiopeia (or stars [[name,x,y,magnitude]] and lines [[i,j]]), at, step, pole_star: true (Big Dipper: the pointer stars lead about five gaps on to the Pole Star), turn (degrees the pattern swings round the Pole Star), star_names, label: a star pattern on a night sky with its joining lines drawn one by one",
+        "creature": "kind ant | bee | butterfly | grasshopper | spider | frog | tadpole (legs: true) | fish | bird (flying: true) | snail | earthworm, size, color: a small animal built so it is recognised at a glance; faces +x; move it with do or path on the teach object",
+        "cloth": "kind shirt | towel, color, items [{spread: open | folded, dry_at, dry_dur, label}], line (clothesline, default true), sun, at: wet cloth (darker, dripping, giving off vapour) that lightens as it dries; open and folded side by side show surface area",
+        "vessel": "shape glass | beaker | test_tube | flask | jar | bowl | cup, items [{shape, liquid (\"water\", \"milk\", \"oil\" or a colour), level 0..1, fill {to, at, dur}, changes [{at, color, label}], add [{kind dissolve | settle | sink | float, what (\"sugar\", \"salt\", \"sand\", \"chalk\", ...), at, color, label, object sphere|box}], stir {at, until}, heat {at, boil_after}, label}], spacing: real see-through glassware with the liquid inside and what happens to what is put in it (sugar dissolving and vanishing, sand settling at the bottom, a stone sinking, a cork floating, stirring, heating to boiling)",
+        "thermometer": "range [min, max], from, to, at, dur, step, unit, liquid (colour), label: a thermometer whose column rises or falls to its reading on a numbered scale",
+        "plant": "stage seed | sprout | seedling | plant | flowering, at, grow (seconds to grow from the seed; 0 = already grown), height, leaves, toward_light (degrees the shoot bends toward a light, + toward +x), soil (cut-away showing roots, default true), labels (root, stem, leaf, flower), flower_color: a plant with its parts",
+        "conduction": "kind rod | pan, items (rods: material words such as \"copper\", \"steel\", \"wood\", \"plastic\", \"glass\" or [{material, label}]), material and handle (pan), at, dur, labels: heat travelling through solids from a flame at each material's real pace; metal rods glow along their length and drop their wax beads quickly, wood and plastic stay cool; pan: a hot metal pan with a cool handle; the effect starts just after the beat opens so its first frame shows \"before\" (hot: true when a beat continues one that already heated it)",
+        "light_through": "items (kind words \"transparent\", \"translucent\", \"opaque\" or [{kind, label}]), at, step: a torch shines on each material in turn: clear glass lets the beam through to a bright spot, frosted glass lets some through dim and spread, wood stops it and leaves a shadow; the effect starts just after the beat opens so its first frame shows \"before\" (hot: true when a beat continues one that already heated it)"
+      }
+    }
   },
-  "box": {
-   "about": "Rounded box: blocks, batteries, buildings, screens.",
-   "fields": {
-    "size": "[x,y,z] static numbers",
-    "bevel": "corner radius"
-   }
+  "overlay_kinds": {
+    "title": {
+      "about": "Large headline text, no card. At most 7 words.",
+      "fields": {
+        "text": "string"
+      }
+    },
+    "formula": {
+      "about": "LaTeX equation in a card. Use real LaTeX (\\frac, \\Delta, ^).",
+      "fields": {
+        "latex": "string",
+        "caption": "optional small line under it"
+      }
+    },
+    "callout": {
+      "about": "Short sentence in a card with an accent bar. At most 12 words.",
+      "fields": {
+        "text": "string"
+      }
+    },
+    "stat": {
+      "about": "Big number with a label.",
+      "fields": {
+        "value": "string e.g. '9.8 m/s²'",
+        "label": "string",
+        "count": "true: the number counts up from `from` (default 0) to `value` over countSeconds (1.2), keeping its prefix, suffix and decimals. Only for quantities, not years."
+      }
+    },
+    "tag": {
+      "about": "Small label pinned to a 3D object; follows it as it moves. Add style 'pin' for a dot on the part with a leader line to the label (best for labelling parts of a machine, organ or diagram).",
+      "fields": {
+        "target": "object id",
+        "text": "string, 1-4 words",
+        "offset": "[x,y,z] optional world offset",
+        "style": "optional 'pin'",
+        "side": "for style pin: 'right' (default), 'left', 'up' or 'down'",
+        "distance": "for style pin: pixels from the part to the label (default 150)"
+      }
+    },
+    "derivation": {
+      "about": "Step-by-step derivation: several LaTeX lines that appear one after another. Use for derivations and worked solutions; at most 4 lines per card.",
+      "fields": {
+        "lines": "array of LaTeX strings",
+        "step": "seconds between lines (default 1.2)",
+        "caption": "optional small line"
+      }
+    },
+    "pop": {
+      "about": "Explainer kit: ONE big word flashed in the middle of the screen at the exact moment the narrator says it. Use for the key term of a beat (a single word, at most two words). Not a caption: the normal captions keep running.",
+      "fields": {
+        "word": "the word exactly as it appears in the narration of this beat; the renderer times it to the speech",
+        "occurrence": "1 for the first time the word is said, 2 for the second (default 1)",
+        "text": "optional different display text",
+        "anchor": "top|upper|center|lower (default center)"
+      }
+    },
+    "sticker": {
+      "about": "Explainer kit: loud rounded label in the accent colour with a slight tilt, for the one rule or result the viewer must remember (for example 'PRESSURE UP: SHIFTS RIGHT'). At most 6 words, may contain a line break.",
+      "fields": {
+        "text": "string",
+        "tilt": "degrees, default -3",
+        "at": "scene seconds",
+        "until": "scene seconds"
+      }
+    },
+    "quiz": {
+      "about": "A 'pause and think' moment: the question with 2-4 options and a countdown ring; then the right option lights up green (with a tick-tock and a chime). Use once per reel, near the end, on the key idea. Give it at least reveal+2 s on screen.",
+      "fields": {
+        "question": "short question (<= 60 chars)",
+        "options": "2-4 short answers (<= 28 chars each)",
+        "answer": "index (0-based) of the right option",
+        "reveal": "scene second the answer shows (default at + 3)",
+        "size": "font size px (default 46)"
+      }
+    },
+    "spotlight": {
+      "about": "Dims the 3D picture around one object while the narrator talks about it, so the eye goes there. Not a card: it covers nothing.",
+      "fields": {
+        "target": "object id",
+        "dim": "darkness of the rest, 0..1 (default 0.6)",
+        "pad": "size of the clear area relative to the object (default 0.85)"
+      }
+    }
   },
-  "cylinder": {
-   "about": "Rods, wires, tanks, pistons, columns.",
-   "fields": {
-    "radius": "n",
-    "radiusTop": "n",
-    "radiusBottom": "n",
-    "height": "n",
-    "openEnded": "bool"
-   }
+  "overlay_common": {
+    "at": "scene-local seconds when it appears",
+    "until": "scene-local seconds when it leaves (default end of scene)",
+    "anchor": "top | upper | center | lower (tag ignores)",
+    "color": "palette name or hex"
   },
-  "cone": {
-   "about": "Pointed shapes.",
-   "fields": {
-    "radius": "n",
-    "height": "n"
-   }
+  "camera": {
+    "position": "[x,y,z] expressions",
+    "target": "[x,y,z] expressions: the world point shown at the centre of the screen",
+    "fov": "vertical field of view in degrees, 30-50 typical (40 default)",
+    "roll": "degrees, small values (<6) for energy",
+    "framing": "Prefer `camera.fit` (see camera_fields): the renderer solves the distance from the subjects' real size. Only `tour` waypoints need hand distances: with vertical fov F and distance d, visible height = 2*d*tan(F/2) and visible width = window width/height x that height. Anything closer than ~1.5 units is clipped.",
+    "vertical_layout": "Screen rows (fraction of height from the top): 0-8% app UI, 8-30% 'top' text zone, 30-62% main subject zone, 55-70% 'lower' card zone, 70-100% captions and app UI. Aim the camera so the hero sits at 35-55% from the top: put target.y slightly BELOW the hero's centre (about 0.2 x visible height lower).",
+    "fit": "In scenes with a `sim` block the camera frames the whole simulated motion automatically (side view, all bodies and their paths visible with a margin). Set fit:false to use position and target yourself; margin (default 0.18) adds room.",
+    "tour": "Explainer kit: a camera flight through waypoints instead of position/target expressions: [{\"at\": seconds, \"position\":[x,y,z], \"target\":[x,y,z], \"fov\": optional}, ...], at least 2, sorted by time, at least 0.2 s apart, plain numbers. The camera eases to rest at the first and last waypoint and flows smoothly through the others. Use for tours of a machine, organ or diagram (move at most ~6 units between waypoints so the motion stays readable)."
   },
-  "torus": {
-   "about": "Rings, coils, orbits, doughnuts.",
-   "fields": {
-    "radius": "n",
-    "tube": "n"
-   }
+  "scene_fields": {
+    "look": "optional override of the reel look for this scene",
+    "params": "named numbers usable in expressions",
+    "floor": "false to hide the look's grid floor; in scenes with a sim block the floor is hidden unless you set it to true, because sim surfaces are drawn instead",
+    "transition": "{type:'dip'|'none', duration} for entering this scene",
+    "sim": "Motion simulator (side view in the x-y plane, y up, SI units). Real physics, not animation: results obey Newton's laws, so use it for any motion topic. Fields: gravity [gx,gy] default [0,-9.8]; timeScale (slow motion < 1); start (scene second when it begins); fields {E:[Ex,Ey], B: out-of-screen positive}; nbody {G} (bodies attract each other by inverse-square gravity); bodies [{id, kind:'ball'|'block'|'point'|'ring', m, r (ball radius or block half height), size:[w,h] (block), pos:[x,y], vel:[vx,vy], omega, theta, q (charge), restitution 0..1, drag:{lin, quad}, forces:[{F:[fx,fy], from, to}], torque, I (moment of inertia), pinned, bind (id of a scene object or prefab that becomes the body's picture; otherwise a default ball or box is drawn), color, material, trail:{color,width}, vectors:['v','a','F'] (arrows that follow the body)}]; surfaces [{p1:[x,y], p2:[x,y], mu (friction), e (bounciness), draw (default true), thickness, flip (swap the free side; the free side is to the LEFT of the direction p1 to p2)}]; springs [{a, b, k, L0, c}] (a and b are body ids or [x,y]); joints [{type:'rod'|'rope', a, b, length}] or {type:'pulley', a, b, pulley:[x,y], r (pulley radius), length (rope length without the wrap)}. Balls roll when friction allows; blocks slide flush on surfaces. Everything is computed once per scene, so graphs can plot it with sim(). Start from the recipes below. IMPORTANT: only sim surfaces stop bodies; boxes and other scene objects are just pictures. With gravity and no surfaces a ground at y = 0 is added automatically (set ground:false for free fall in space). Springs (coils), rods, ropes and pulley ropes are DRAWN AUTOMATICALLY between their ends (draw:false to hide, color/width/turns/radius to style); do not draw them again as objects. Anchors given as [x,y] are fixed points: draw a wall, ceiling or pivot there yourself.",
+    "shafts": "{enabled, strength (0.5), threshold (0.8; lower = more of the sky makes beams), color, sun [x,y,z] (default: the main light)}: sunbeams through gaps in trees, windows and clouds",
+    "fog": "{color, near, far} for linear haze, or {color, density} for physical exponential haze; overrides the look's fog",
+    "dof": "lens blur: {enabled, aperture, maxblur, focus, rack}. focus: an object id, or a rack-focus list [{\"at\": 0, \"target\": \"seed\"}, {\"at\": {\"word\": \"root\"}, \"target\": \"root\"}] that pulls focus from one subject to the next over `rack` seconds (default 0.7).",
+    "grass": "false to turn off the 3D grass of a photographed field, or {radius_m, density, height_m: [min,max], wind} to tune it. On by default in field looks; blades take their colour from the photo.",
+    "notToScaleNote": "false to hide the automatic \"Not to scale\" note that appears when planets/stars in the scene are drawn at sizes that do not match each other",
+    "sim_accuracy": "sim.gravity must be Earth's (9.8) unless sim.world names another body (moon, mars, jupiter, ...); restitution e must be 0..1; a sim.timeScale far from 1 should be called slow motion / sped up on screen",
+    "focus": "ids of the 1-4 objects this beat is about; the camera frames them when camera.fit is not given",
+    "set": "a real room around the action: \"lab_room\", \"kitchen_room\", \"classroom_room\" or \"workshop_room\" (real size in metres; the room's back wall stands at z = -2.4, so keep subjects in front of z = -1.5), or false for none. lab_photoreal adds lab_room by itself. Use one when the story happens in that kind of place, so real objects stand in a real room instead of empty space."
   },
-  "capsule": {
-   "about": "Pill shapes: bacteria, organelles, bullets.",
-   "fields": {
-    "radius": "n",
-    "length": "n"
-   }
+  "camera_fields": {
+    "fit": "list of object ids (or \"all\") to frame automatically: the engine measures them over the beat and places the camera so they fill the frame between the card band and the captions. With fit, position/target are not needed. Options: azimuth, elevation (degrees), orbit (degrees swung over the beat), push (0..0.3 dolly-in), margin (1.1 default), fov. Still objects that would hide behind one in front of them are slid sideways until they show (things that touch or stack stay put); spread:false keeps them exactly where you placed them (e.g. an eclipse seen along the line).",
+    "continue": "true or seconds (true = 1.2): the beat opens on the previous beat's last camera view and glides into its own, so a cut between two beats in the same set feels like one continuous shot. Only for beats sharing the same set and coordinates.",
+    "handheld": "true or a strength (1 = subtle): a slow, smooth hand-held drift that makes real-world scenes feel filmed. Leave off for diagrams, graphs and space.",
+    "follow": "object id, or {target, mode: 'pan'|'track', offset: [x,y,z], amount: 0..1}: keep a moving subject in shot. pan (default): the camera stays put and turns with it. track: `position` becomes an offset from the subject, so the camera travels alongside (dolly shot). Pair with a `path`.",
+    "exposure": "stops of exposure (number or expression, e.g. \"-0.5 + 0.5*p\" to brighten over the beat), or {auto: true, autoRange: 0.7, bias: 0}: like a real camera, darker when facing a bright sky or the sun, brighter facing darker sky (photographed outdoor looks)."
   },
-  "plane": {
-   "about": "Flat panel; use with a material for screens, mirrors, walls.",
-   "fields": {
-    "size": "[w,h]"
-   }
-  },
-  "ring": {
-   "about": "Flat annulus.",
-   "fields": {
-    "inner": "n",
-    "outer": "n"
-   }
-  },
-  "lathe": {
-   "about": "Surface of revolution around the Y axis from a profile: flasks, lenses, vases, bottles, bells, vessels.",
-   "fields": {
-    "profile": "[[radius,y],...] points from bottom to top",
-    "smooth": "true to spline the profile"
-   }
-  },
-  "extrude": {
-   "about": "2D outline given as points, extruded into 3D: arrows, gears, letters, maps, prisms.",
-   "fields": {
-    "shape": "[[x,y],...] polygon",
-    "depth": "n",
-    "bevel": "n"
-   }
-  },
-  "tube": {
-   "about": "Pipe following a smooth path through points: wires, veins, DNA strands, roads.",
-   "fields": {
-    "points": "[[x,y,z],...]",
-    "radius": "n",
-    "closed": "bool"
-   }
-  },
-  "curve": {
-   "about": "Glowing line from parametric expressions of u in `range` (default 0..1). Use for trajectories, waves, field lines, graphs.",
-   "fields": {
-    "x": "expr of u,t",
-    "y": "expr",
-    "z": "expr",
-    "range": "[u0,u1]",
-    "samples": "points (default 160)",
-    "points": "alternative: [[x,y,z],...] (each may be an expression)",
-    "color": "palette or hex",
-    "width": "pixels",
-    "draw": "expression 0..1: fraction of the curve already drawn (animate with clamp((t-1)/2,0,1))",
-    "dashed": "bool",
-    "opacity": "n",
-    "plot": "{x:[xmin,xmax], y:[ymin,ymax], w, h}: plot data-space expressions instead of world coordinates; the curve is drawn into a box w x h units. Use with `var` (default X): y is an expression of X, e.g. y 'sim(3,0,X)' for the v-t graph of body 0",
-    "var": "name of the independent variable used with plot (default X)"
-   }
-  },
-  "arrow": {
-   "about": "Vector arrow from `from` to `to` (each [x,y,z] expressions). Use for forces, velocities, fields, flows.",
-   "fields": {
-    "from": "[x,y,z]",
-    "to": "[x,y,z]",
-    "color": "palette or hex",
-    "thickness": "n or expression"
-   }
-  },
-  "surface": {
-   "about": "Parametric surface; shape and motion from expressions of u,v,t: waves, potential wells, terrain, membranes, sheets.",
-   "fields": {
-    "x": "expr of u,v,t",
-    "y": "expr",
-    "z": "expr",
-    "uRange": "[a,b]",
-    "vRange": "[a,b]",
-    "resolution": "[nu,nv]",
-    "wireframe": "bool",
-    "material": "as object material"
-   }
-  },
-  "particles": {
-   "about": "Up to 4000 small spheres each positioned by expressions of i,n,f,t: gas molecules, electrons, ions, stars, dust, crowds, data packets.",
-   "fields": {
-    "count": "n",
-    "x": "expr",
-    "y": "expr",
-    "z": "expr",
-    "radius": "n or expr",
-    "color": "palette or hex"
-   }
-  },
-  "flow": {
-   "about": "Explainer kit: dots that travel along a path, for blood, current, fuel, air, data or money flowing through a system. Optionally drawn inside a translucent pipe. Use several flows with different colours to show different substances (for example red oxygenated and blue deoxygenated blood).",
-   "fields": {
-    "points": "[[x,y,z],...] at least 2 static numbers; the path is a smooth curve through them",
-    "count": "number of dots (default 40, max 600)",
-    "speed": "path lengths per second, number or expression (default 0.25)",
-    "size": "dot radius (default 0.06)",
-    "spread": "random sideways scatter of dots, in units (default 0)",
-    "pipe": "true or a radius to draw a translucent tube along the path",
-    "color": "palette name or hex",
-    "loop": "false to run once instead of repeating"
-   }
-  },
-  "vectorfield": {
-   "about": "Grid of small oriented cones showing a vector field.",
-   "fields": {
-    "grid": "[nx,ny,nz]",
-    "bounds": "[[x0,x1],[y0,y1],[z0,z1]]",
-    "vx": "expr of x,y,z,t",
-    "vy": "expr",
-    "vz": "expr",
-    "scale": "length multiplier",
-    "color": "palette or hex"
-   }
-  },
-  "glow": {
-   "about": "Additive soft light sprite; marks hot spots, energy, stars.",
-   "fields": {
-    "size": "n",
-    "color": "palette or hex",
-    "intensity": "0..1"
-   }
-  },
-  "flame": {
-   "about": "A real flame that flickers and lights what is around it: a candle (teardrop, blue base, bright core), a Bunsen burner (blue cone) or a fire (wide and orange). Its base sits at `position`; put it on the wick, the burner's top or the fuel. Pair with an atmosphere smoke or steam above it when the narration needs it.",
-   "fields": {
-    "kind": "candle | burner | fire",
-    "size": "flame height in scene units (candle about 0.05 m, burner 0.08 m, fire 0.4 m)",
-    "light": "brightness of the light it casts, 1 = natural"
-   }
-  },
-  "label": {
-   "about": "Text floating in 3D space that always faces the camera. Keep to 1-3 words.",
-   "fields": {
-    "text": "string",
-    "size": "world height",
-    "color": "palette or hex",
-    "glow": "bool",
-    "pin": "id of the object this label names: it sits just above that object every frame (then leave out position). Several labels on one object stack upwards.",
-    "pinOffset": "[x,y,z] nudge from the pinned spot",
-    "pinGap": "space between the object's top and the label (0.1 default)"
-   }
-  },
-  "image": {
-   "about": "Textured plane for real photographs, diagrams or archival images. Give a short `query` describing the photo; the pipeline downloads a matching public-domain image and fills `src`.",
-   "fields": {
-    "query": "search phrase",
-    "size": "[w,h] world units; match the photo's likely aspect ratio",
-    "dim": "0..1 brightness"
-   }
-  },
-  "light": {
-   "about": "Extra point light attached to this position, for local glows.",
-   "fields": {
-    "kind": "point|spot",
-    "color": "n",
-    "intensity": "n",
-    "distance": "n"
-   }
-  },
-  "prop": {
-   "about": "A ready-made prefab from the prop library (people, crowds, halls, buildings, flags, books, lamps, trees, atoms, planets...). The list of prefabs, their parameters and poses is given under 'Prop library'. PREFER props for people and places: they carry far more recognisable detail than primitives.",
-   "fields": {
-    "prefab": "prefab name from the library",
-    "pose": "pose name (humanoid only)",
-    "params": "object of prefab parameters, e.g. {\"top\":\"#2b4c7e\",\"turban\":1}; values may be numbers, colours or expressions of t"
-   }
-  },
-  "model": {
-   "about": "A real 3D model from the model library (lab apparatus, instruments, plants, fruit and vegetables, kitchen utensils, furniture, rocks, household objects; photo-scanned or clean low-poly). Prefer it over building the same thing from primitives. Its base sits on y = 0 at `position`. For science, set the scene's `units_per_metre` (e.g. 10: 1 unit = 10 cm) and give no height or size, so every model keeps its true real-world proportions.",
-   "fields": {
-    "asset": "model id from the Model library list (exact spelling)",
-    "height": "height in scene units (or use size)",
-    "size": "largest dimension in scene units (default 1)",
-    "clip": "animation clip name, for models that have one (animal_* have idle and walk; cow/horse/zebra also run, walkslow, jump, death; eagle flying; piranha swimming, bite); false to hold still",
-    "clipSpeed": "clip playback speed (default 1)",
-    "real_scale": "scene units per real metre for this model (true size); default: the scene's `units_per_metre`",
-    "sway": "true or {amount, speed}: wind sway for plants and trees; the base stays planted and the top moves most",
-    "fur": "true or {length, density, shells}: real-time fur for animals",
-    "actions": "sequence of clips over the beat instead of one clip: [{\"clip\": \"walk\", \"at\": 0}, {\"clip\": \"idle\", \"at\": 3.2, \"speed\": 1, \"loop\": true}]; neighbours crossfade. Time the switch to when a `path` ends.",
-    "blend": "crossfade seconds between actions (default 0.35)",
-    "tissue": "anatomy models look like living tissue by default (moist, glossy, mottled; bone stays matte). false for a plain textbook look, or {wet, glow, mottle} to tune"
-   }
-  },
-  "planet": {
-   "about": "A real solar-system body with its NASA surface map, real axial tilt and spin direction, atmosphere glow (Earth, Mars) and Saturn's rings. Bodies: sun, mercury, venus, earth, moon, mars, jupiter, saturn, uranus, neptune, pluto. Use the deep_space look and the scene field sky: \"stars\" for a real star background. For true relative sizes set the scene's `km_per_unit` and give no radius.",
-   "fields": {
-    "body": "one of the bodies listed",
-    "radius": "radius in scene units (or omit and use the scene's km_per_unit)",
-    "spin": "visible spin in degrees per second (default 10), always in the body's real direction",
-    "tilt": "override the real axial tilt (degrees)",
-    "atmosphere": "colour, or false to hide",
-    "rings": "false to hide Saturn's rings",
-    "longitude": "the meridian, in degrees east, that faces the camera at the start (e.g. 78 shows India, 0 shows Africa and Europe)"
-   }
-  },
-  "molecule": {
-   "about": "A real molecule in its true atomic geometry (Protein Data Bank, CC0), with CPK element colours and correct bond orders. Available: dna_1bna (B-DNA double helix, 12 base pairs (Drew-Dickerson dodecamer), PDB 1BNA), haemoglobin_4hhb (human deoxyhaemoglobin: four chains with four heme groups, PDB 4HHB), gfp_1ema (green fluorescent protein (a beta barrel), PDB 1EMA), insulin_4ins (insulin hormone, PDB 4INS), chlorophyll_a (chlorophyll a (ligand CLA, ideal coordinates)), glucose (alpha-D-glucose (ligand GLC)), atp (adenosine triphosphate, ATP), heme (heme (iron porphyrin, ligand HEM)), caffeine (caffeine (ligand CFF)), water (water), carbon_dioxide (carbon dioxide), oxygen (oxygen molecule O2), adenine (adenine (DNA base)), thymine (thymine (DNA base)), guanine (guanine (DNA base)), cytosine (cytosine (DNA base)). Spin it with a rotation expression.",
-   "fields": {
-    "molecule": "id from the list",
-    "style": "ball_and_stick (default for small molecules and DNA), spacefill, sticks, ribbon (protein/DNA backbone) or ribbon_and_ligands (default for large proteins: backbone plus hemes and other ligands as atoms)",
-    "size": "largest dimension in scene units (default 2)",
-    "hydrogens": "true to show hydrogen atoms (PDB files usually have none)"
-   }
-  },
-  "water": {
-   "about": "A realistic water surface: moving ripples, reflections of the sky and the scene, sun glints. For ponds, lakes, rivers, the sea and the water cycle. Lies flat at its position.",
-   "fields": {
-    "size": "[width, depth] in scene units",
-    "color": "water colour (default deep blue-green)",
-    "sun": "[x, y, z] direction of the sun for glints",
-    "distortion": "ripple strength (default 4)",
-    "rippleScale": "ripple frequency (default 40; larger = finer ripples)",
-    "speed": "ripple speed (default 0.6)",
-    "shape": "rect (default) or ellipse (a pond fitting size)",
-    "edge": "true or {rocks, wet, rock (asset id, default rock_07), rockSize_m [min,max], spacing, seed}: a natural bank of real rocks and dark wet soil around the water. Use instead of a ring/torus rim.",
-    "reflectivity": "0..1 how strongly the sky is mirrored (default 0.6; ponds are darker than a mirror)"
-   }
-  },
-  "atmosphere": {
-   "about": "Soft atmospheric particles with real motion: rain (streaks), snow (slow fall with sway), steam (rises from `source`, spreads and fades), smoke (grey, slower, from a flame or something burning), dust and pollen (float and glint in the light), bubbles (rise in liquid). Use for weather, the water cycle, boiling, breathing out, light in a room.",
-   "fields": {
-    "preset": "rain | snow | steam | smoke | dust | pollen | bubbles",
-    "area": "[width, height, depth] of the volume, centred on position (steam and bubbles rise through height)",
-    "source": "[x, y, z] where steam or bubbles start",
-    "count": "number of particles",
-    "size": "particle size in scene units",
-    "color": "colour",
-    "opacity": "0..1",
-    "speed": "motion speed multiplier",
-    "spread": "steam: how wide it spreads"
-   }
-  },
-  "teach": {
-   "about": "A teaching template: code builds a teaching piece with real objects, exact geometry and correct numbers, labels, motions and sounds. USE ONE WHENEVER IT FITS the beat. Counting: combine (adding), take_away (count, take, left, took), groups, share, compare (left front row, right back row). Maths: fraction_shape, number_line, area_grid, working, angle, measure, coordinate_plane, shape_2d, rearrange, symmetry, circle_parts, unit_circle, solid, place_value, decimal_grid, pattern, balance, algebra_tiles, bar_model, double_number_line, factor_tree, chart, chance. Chemistry: beakers, vessel (glass, beaker, test tube, flask with dissolving, settling, sinking, floating, stirring, heating), thermometer, separation (settle, decant, filter, evaporate), particle_box, ph_scale, atom_model, reaction. Physics: forces, rays, circuit, graph_live, wave, magnet_field, orbit, constellation (star patterns, Pole Star), cloth (drying, evaporation). Biology: cell, plant (roots, stem, leaves, flower; growing; bending to light), creature (ant, bee, butterfly, frog, tadpole, fish, bird, snail, earthworm), flow_path, life_cycle, cross_section, labelled. Put a move's fields DIRECTLY on the teach object, e.g. {\"type\":\"teach\",\"move\":\"fraction_shape\",\"id\":\"roti\",\"position\":[0,1,0],\"shape\":\"circle\",\"stages\":[{\"parts\":6,\"shaded\":3,\"at\":0.5}]}. Flat pieces stand upright facing the camera, about 2 units wide, centred on `position`; solids sit on the floor; `scale` resizes. Parts get ids <id>_... ; frame the piece with focus/camera.fit on its id. item = any model or prop spec plus optional width (spacing, default 0.28).",
-   "fields": {
-    "move": "combine | groups | share | compare | fraction_shape | number_line | area_grid | working | angle | measure | coordinate_plane | beakers | particle_box | ph_scale | forces | rays | circuit | graph_live | cell | flow_path | life_cycle | cross_section | labelled | shape_2d | rearrange | symmetry | circle_parts | unit_circle | solid | place_value | decimal_grid | pattern | balance | algebra_tiles | bar_model | double_number_line | factor_tree | chart | chance | atom_model | reaction | wave | magnet_field | orbit | separation | constellation | creature | cloth | vessel | conduction | light_through | thermometer | plant",
-    "position": "where it stands (usually on the table top)",
-    "at": "start second",
-    "step": "seconds between stages",
-    "combine": "groups: [{count, item, label}] slide one group at a time onto a tray; total: label for the sum",
-    "groups": "rows, per, item: rows of `per` items appear one row at a time; label e.g. \"3 × 4 = 12\"",
-    "share": "count, plates, item: a heap dealt one by one onto plates; each: label per plate (\"2 each\")",
-    "compare": "left/right: {count, item, label}; winner: left|right; verdict_at: second when the winner pulses and the other shakes",
-    "fraction_shape": "shape circle|rect|bar, stages [{parts, shaded, at, label, note}] e.g. 1/2 -> 2/4 (note \"×2\") -> 3/6; color, base (unshaded colour, e.g. roti \"#e3b778\"), radius/width/height",
-    "number_line": "from, to, step, label_every, fractions (denominator for k/n labels), marks [{value, label, at, color}], jumps [{from, to, at, label}] drawn as arcs",
-    "area_grid": "cols, rows, fill [{count, color, at, label}] squares filled one by one, triangle {at, color, label} shades half (area of a triangle), width_label, height_label, label",
-    "working": "lines [{text, at}] a worked sum written line by line on a small board (last line green); step, size",
-    "angle": "degrees, arm, at, dur: the angle opens to its size with arc and measure; name (\"acute angle\")",
-    "measure": "from [x,y,z], to [x,y,z], label: a length marking between two points (relative to the teach position)",
-    "coordinate_plane": "x [min,max], y [min,max], step, points [{x, y, label, at}], segments [{from:[x,y], to:[x,y], at}], plot {y: expression of X, at, dur, label}",
-    "beakers": "beakers [{label, liquid colour, level 0..1, changes [{at, color, label}], bubbles {at, until}, precipitate {at, color, label}, strip {at, color, to, label}}]: glasses side by side; colour changes, fizzing, a solid settling, an indicator strip dipped and turning colour",
-    "particle_box": "state solid|liquid|gas, heat_at (flame on, particles speed up), speed, hot_speed, label: particles in a closed box",
-    "ph_scale": "marks [{value, label, at}]: the 0-14 pH scale in indicator colours with acid/neutral/base and pointers",
-    "forces": "on: id of a sim body; arrows [{dir [x,y], size (number or expression such as \"sim(12,0,ts)/20\"), label, color, at}]: force arrows riding on the body",
-    "rays": "kind convex_lens|concave_lens|concave_mirror|convex_mirror|plane_mirror, f, distance, height, at, step: exact ray diagram with the image and its description",
-    "circuit": "cells, close_at, resistor (true or a name), electrons (true: show electron flow instead of current), labels: series circuit; current flows and the bulb lights when the switch closes",
-    "graph_live": "x [min,max], y [min,max], expr (in X; may use sim(k,body,X)), at, dur, xlabel, ylabel, label: a graph traced as time passes",
-    "cell": "kind animal|plant, reveal [{part, at, text}] (parts: cell wall, cell membrane, nucleus, nucleolus, mitochondrion, ribosomes, endoplasmic reticulum, chloroplast, vacuole)",
-    "flow_path": "nodes [{key, label, pos [x,y], item (optional model/prop), at}], links [{from, to, color, label, at}]: substances moving between places",
-    "life_cycle": "stages [{label, item (optional model/prop), at}], close_at: stages round a circle joined by arrows",
-    "cross_section": "layers [{label, color, r, at}] outermost first: concentric layers named from the outside in",
-    "labelled": "item (model/prop/image spec), callouts [{point [x,y,z], text, at}]: a labelled diagram with leader lines",
-    "shape_2d": "kind triangle|right_triangle|rectangle|square|parallelogram|rhombus|trapezium|regular (sides_count) or points [[x,y],...]; width, height; names (vertex letters); sides [labels] or unit (true lengths, unit_name); angles true (arcs, degrees, triangle sum); altitude (vertex index) with base; diagonals [[i,k]]; highlight [{side|angle: i, at, until}]; label",
-    "rearrange": "kind triangle_half_rectangle | parallelogram_to_rectangle | circle_to_rectangle (sectors) | pythagoras (3-4-5 unit squares); base, height, radius; at, dur; label: cut-and-move proofs of area formulas and Pythagoras",
-    "symmetry": "kind (regular with sides_count, rectangle, rhombus, ...), at, dur, label: one half folds over the mirror line onto the other",
-    "circle_parts": "parts [centre, radius, diameter, chord, arc, sector, tangent] drawn and named in order; radius, at, step",
-    "unit_circle": "degrees, at, dur: the angle sweeps; cos (horizontal) and sin (vertical) legs with their true values",
-    "solid": "kind cube|cuboid|cylinder|cone|sphere; length, breadth, height, radius (units), unit_name; unfold_at (cube/cuboid net opens, surface area), fill_at (unit cubes fill, volume), unroll_at (cylinder curved surface as a rectangle)",
-    "place_value": "number (whole), at, step: base-ten blocks by column (thousands cubes, hundreds flats, tens rods, ones) with each column's value",
-    "decimal_grid": "value (0.01..1), at: a 10x10 grid with tenths as columns and hundredths as squares",
-    "pattern": "kind square|triangular|odd_sum|cube|ap (first, diff), stages, at, step, label: a growing pattern stage by stage with each term",
-    "balance": "x (how many x), units, total (a·x + units = total, whole numbers), at, step: the same is done to both pans until x = value; the equation is written at each step",
-    "algebra_tiles": "kind square_sum|diff_squares|distributive, a, b, c: identities as areas",
-    "bar_model": "bars [{label, units}], total (or unit_value): ratio and parts-of-a-whole bars, the unit's value and each bar's amount",
-    "double_number_line": "pairs [[top, bottom], ...], top, bottom (names): two lines in step (proportion, rates, unit price)",
-    "factor_tree": "number: split into factors until primes (ringed), ending with the prime factorisation",
-    "chart": "kind bar|pictograph (per, key)|pie|line, data [{label, value}], title, ylabel: builds up item by item; pie shows percentages",
-    "chance": "kind coin|die, trials [10, 100, 1000], seed: bars of outcome counts settle towards the true probability (dashed line)",
-    "atom_model": "element (symbol or name, Z 1-20), at, step: nucleus with protons and neutrons, electrons filling shells (2, 8, 8, 2), configuration label",
-    "reaction": "equation e.g. \"2H2 + O2 -> 2H2O\" (must balance: refused otherwise), at, dur: atoms leave the reactant molecules and regroup into the products; atoms counted both sides",
-    "wave": "kind transverse|longitudinal, wavelength, amplitude, frequency, label: a moving particle wave with wavelength and amplitude marked (or compressions and rarefactions)",
-    "magnet_field": "lines, compasses [[x,y]], at, label: a bar magnet's real dipole field lines (N to S) drawn in turn, with compass needles along them",
-    "orbit": "kind day_night|phases|eclipse (which solar|lunar)|seasons, at, step: Sun, Earth and Moon geometry (not to scale, said on screen)",
-    "separation": "kind settle | decant | filter | evaporate, solid (\"mud\", \"sand\", \"chalk\"), dissolved (\"salt\"), at, dur, label: separating a mixture in real glassware (mud sinking into sediment; clear water poured off; mud left on filter paper as residue with clear filtrate below; water evaporating from a heated dish leaving the salt)",
-    "constellation": "name big_dipper | orion | cassiopeia (or stars [[name,x,y,magnitude]] and lines [[i,j]]), at, step, pole_star: true (Big Dipper: the pointer stars lead about five gaps on to the Pole Star), turn (degrees the pattern swings round the Pole Star), star_names, label: a star pattern on a night sky with its joining lines drawn one by one",
-    "creature": "kind ant | bee | butterfly | grasshopper | spider | frog | tadpole (legs: true) | fish | bird (flying: true) | snail | earthworm, size, color: a small animal built so it is recognised at a glance; faces +x; move it with do or path on the teach object",
-    "cloth": "kind shirt | towel, color, items [{spread: open | folded, dry_at, dry_dur, label}], line (clothesline, default true), sun, at: wet cloth (darker, dripping, giving off vapour) that lightens as it dries; open and folded side by side show surface area",
-    "vessel": "shape glass | beaker | test_tube | flask | jar | bowl | cup, items [{shape, liquid (\"water\", \"milk\", \"oil\" or a colour), level 0..1, fill {to, at, dur}, changes [{at, color, label}], add [{kind dissolve | settle | sink | float, what (\"sugar\", \"salt\", \"sand\", \"chalk\", ...), at, color, label, object sphere|box}], stir {at, until}, heat {at, boil_after}, label}], spacing: real see-through glassware with the liquid inside and what happens to what is put in it (sugar dissolving and vanishing, sand settling at the bottom, a stone sinking, a cork floating, stirring, heating to boiling)",
-    "thermometer": "range [min, max], from, to, at, dur, step, unit, liquid (colour), label: a thermometer whose column rises or falls to its reading on a numbered scale",
-    "plant": "stage seed | sprout | seedling | plant | flowering, at, grow (seconds to grow from the seed; 0 = already grown), height, leaves, toward_light (degrees the shoot bends toward a light, + toward +x), soil (cut-away showing roots, default true), labels (root, stem, leaf, flower), flower_color: a plant with its parts",
-    "conduction": "kind rod | pan, items (rods: material words such as \"copper\", \"steel\", \"wood\", \"plastic\", \"glass\" or [{material, label}]), material and handle (pan), at, dur, labels: heat travelling through solids from a flame at each material's real pace; metal rods glow along their length and drop their wax beads quickly, wood and plastic stay cool; pan: a hot metal pan with a cool handle; the effect starts just after the beat opens so its first frame shows \"before\" (hot: true when a beat continues one that already heated it)",
-    "light_through": "items (kind words \"transparent\", \"translucent\", \"opaque\" or [{kind, label}]), at, step: a torch shines on each material in turn: clear glass lets the beam through to a bright spot, frosted glass lets some through dim and spread, wood stops it and leaves a shadow; the effect starts just after the beat opens so its first frame shows \"before\" (hot: true when a beat continues one that already heated it)"
-   }
+  "reel_fields": {
+    "keywords": "list of the lesson's key terms (e.g. [\"photosynthesis\", \"chlorophyll\"]): coloured in the captions every time they are said. 3-8 terms."
   }
- },
- "overlay_kinds": {
-  "title": {
-   "about": "Large headline text, no card. At most 7 words.",
-   "fields": {
-    "text": "string"
-   }
-  },
-  "formula": {
-   "about": "LaTeX equation in a card. Use real LaTeX (\\frac, \\Delta, ^).",
-   "fields": {
-    "latex": "string",
-    "caption": "optional small line under it"
-   }
-  },
-  "callout": {
-   "about": "Short sentence in a card with an accent bar. At most 12 words.",
-   "fields": {
-    "text": "string"
-   }
-  },
-  "stat": {
-   "about": "Big number with a label.",
-   "fields": {
-    "value": "string e.g. '9.8 m/s²'",
-    "label": "string",
-    "count": "true: the number counts up from `from` (default 0) to `value` over countSeconds (1.2), keeping its prefix, suffix and decimals. Only for quantities, not years."
-   }
-  },
-  "tag": {
-   "about": "Small label pinned to a 3D object; follows it as it moves. Add style 'pin' for a dot on the part with a leader line to the label (best for labelling parts of a machine, organ or diagram).",
-   "fields": {
-    "target": "object id",
-    "text": "string, 1-4 words",
-    "offset": "[x,y,z] optional world offset",
-    "style": "optional 'pin'",
-    "side": "for style pin: 'right' (default), 'left', 'up' or 'down'",
-    "distance": "for style pin: pixels from the part to the label (default 150)"
-   }
-  },
-  "derivation": {
-   "about": "Step-by-step derivation: several LaTeX lines that appear one after another. Use for derivations and worked solutions; at most 4 lines per card.",
-   "fields": {
-    "lines": "array of LaTeX strings",
-    "step": "seconds between lines (default 1.2)",
-    "caption": "optional small line"
-   }
-  },
-  "pop": {
-   "about": "Explainer kit: ONE big word flashed in the middle of the screen at the exact moment the narrator says it. Use for the key term of a beat (a single word, at most two words). Not a caption: the normal captions keep running.",
-   "fields": {
-    "word": "the word exactly as it appears in the narration of this beat; the renderer times it to the speech",
-    "occurrence": "1 for the first time the word is said, 2 for the second (default 1)",
-    "text": "optional different display text",
-    "anchor": "top|upper|center|lower (default center)"
-   }
-  },
-  "sticker": {
-   "about": "Explainer kit: loud rounded label in the accent colour with a slight tilt, for the one rule or result the viewer must remember (for example 'PRESSURE UP: SHIFTS RIGHT'). At most 6 words, may contain a line break.",
-   "fields": {
-    "text": "string",
-    "tilt": "degrees, default -3",
-    "at": "scene seconds",
-    "until": "scene seconds"
-   }
-  },
-  "quiz": {
-   "about": "A 'pause and think' moment: the question with 2-4 options and a countdown ring; then the right option lights up green (with a tick-tock and a chime). Use once per reel, near the end, on the key idea. Give it at least reveal+2 s on screen.",
-   "fields": {
-    "question": "short question (<= 60 chars)",
-    "options": "2-4 short answers (<= 28 chars each)",
-    "answer": "index (0-based) of the right option",
-    "reveal": "scene second the answer shows (default at + 3)",
-    "size": "font size px (default 46)"
-   }
-  },
-  "spotlight": {
-   "about": "Dims the 3D picture around one object while the narrator talks about it, so the eye goes there. Not a card: it covers nothing.",
-   "fields": {
-    "target": "object id",
-    "dim": "darkness of the rest, 0..1 (default 0.6)",
-    "pad": "size of the clear area relative to the object (default 0.85)"
-   }
-  }
- },
- "overlay_common": {
-  "at": "scene-local seconds when it appears",
-  "until": "scene-local seconds when it leaves (default end of scene)",
-  "anchor": "top | upper | center | lower (tag ignores)",
-  "color": "palette name or hex"
- },
- "camera": {
-  "position": "[x,y,z] expressions",
-  "target": "[x,y,z] expressions: the world point shown at the centre of the screen",
-  "fov": "vertical field of view in degrees, 30-50 typical (40 default)",
-  "roll": "degrees, small values (<6) for energy",
-  "framing": "Prefer `camera.fit` (see camera_fields): the renderer solves the distance from the subjects' real size. Only `tour` waypoints need hand distances: with vertical fov F and distance d, visible height = 2*d*tan(F/2) and visible width = window width/height x that height. Anything closer than ~1.5 units is clipped.",
-  "vertical_layout": "Screen rows (fraction of height from the top): 0-8% app UI, 8-30% 'top' text zone, 30-62% main subject zone, 55-70% 'lower' card zone, 70-100% captions and app UI. Aim the camera so the hero sits at 35-55% from the top: put target.y slightly BELOW the hero's centre (about 0.2 x visible height lower).",
-  "fit": "In scenes with a `sim` block the camera frames the whole simulated motion automatically (side view, all bodies and their paths visible with a margin). Set fit:false to use position and target yourself; margin (default 0.18) adds room.",
-  "tour": "Explainer kit: a camera flight through waypoints instead of position/target expressions: [{\"at\": seconds, \"position\":[x,y,z], \"target\":[x,y,z], \"fov\": optional}, ...], at least 2, sorted by time, at least 0.2 s apart, plain numbers. The camera eases to rest at the first and last waypoint and flows smoothly through the others. Use for tours of a machine, organ or diagram (move at most ~6 units between waypoints so the motion stays readable)."
- },
- "scene_fields": {
-  "look": "optional override of the reel look for this scene",
-  "params": "named numbers usable in expressions",
-  "floor": "false to hide the look's grid floor; in scenes with a sim block the floor is hidden unless you set it to true, because sim surfaces are drawn instead",
-  "transition": "{type:'dip'|'none', duration} for entering this scene",
-  "sim": "Motion simulator (side view in the x-y plane, y up, SI units). Real physics, not animation: results obey Newton's laws, so use it for any motion topic. Fields: gravity [gx,gy] default [0,-9.8]; timeScale (slow motion < 1); start (scene second when it begins); fields {E:[Ex,Ey], B: out-of-screen positive}; nbody {G} (bodies attract each other by inverse-square gravity); bodies [{id, kind:'ball'|'block'|'point'|'ring', m, r (ball radius or block half height), size:[w,h] (block), pos:[x,y], vel:[vx,vy], omega, theta, q (charge), restitution 0..1, drag:{lin, quad}, forces:[{F:[fx,fy], from, to}], torque, I (moment of inertia), pinned, bind (id of a scene object or prefab that becomes the body's picture; otherwise a default ball or box is drawn), color, material, trail:{color,width}, vectors:['v','a','F'] (arrows that follow the body)}]; surfaces [{p1:[x,y], p2:[x,y], mu (friction), e (bounciness), draw (default true), thickness, flip (swap the free side; the free side is to the LEFT of the direction p1 to p2)}]; springs [{a, b, k, L0, c}] (a and b are body ids or [x,y]); joints [{type:'rod'|'rope', a, b, length}] or {type:'pulley', a, b, pulley:[x,y], r (pulley radius), length (rope length without the wrap)}. Balls roll when friction allows; blocks slide flush on surfaces. Everything is computed once per scene, so graphs can plot it with sim(). Start from the recipes below. IMPORTANT: only sim surfaces stop bodies; boxes and other scene objects are just pictures. With gravity and no surfaces a ground at y = 0 is added automatically (set ground:false for free fall in space). Springs (coils), rods, ropes and pulley ropes are DRAWN AUTOMATICALLY between their ends (draw:false to hide, color/width/turns/radius to style); do not draw them again as objects. Anchors given as [x,y] are fixed points: draw a wall, ceiling or pivot there yourself.",
-  "shafts": "{enabled, strength (0.5), threshold (0.8; lower = more of the sky makes beams), color, sun [x,y,z] (default: the main light)}: sunbeams through gaps in trees, windows and clouds",
-  "fog": "{color, near, far} for linear haze, or {color, density} for physical exponential haze; overrides the look's fog",
-  "dof": "lens blur: {enabled, aperture, maxblur, focus, rack}. focus: an object id, or a rack-focus list [{\"at\": 0, \"target\": \"seed\"}, {\"at\": {\"word\": \"root\"}, \"target\": \"root\"}] that pulls focus from one subject to the next over `rack` seconds (default 0.7).",
-  "grass": "false to turn off the 3D grass of a photographed field, or {radius_m, density, height_m: [min,max], wind} to tune it. On by default in field looks; blades take their colour from the photo.",
-  "notToScaleNote": "false to hide the automatic \"Not to scale\" note that appears when planets/stars in the scene are drawn at sizes that do not match each other",
-  "sim_accuracy": "sim.gravity must be Earth's (9.8) unless sim.world names another body (moon, mars, jupiter, ...); restitution e must be 0..1; a sim.timeScale far from 1 should be called slow motion / sped up on screen",
-  "focus": "ids of the 1-4 objects this beat is about; the camera frames them when camera.fit is not given",
-  "set": "a real room around the action: \"lab_room\", \"kitchen_room\", \"classroom_room\" or \"workshop_room\" (real size in metres; the room's back wall stands at z = -2.4, so keep subjects in front of z = -1.5), or false for none. lab_photoreal adds lab_room by itself. Use one when the story happens in that kind of place, so real objects stand in a real room instead of empty space."
- },
- "camera_fields": {
-  "fit": "list of object ids (or \"all\") to frame automatically: the engine measures them over the beat and places the camera so they fill the frame between the card band and the captions. With fit, position/target are not needed. Options: azimuth, elevation (degrees), orbit (degrees swung over the beat), push (0..0.3 dolly-in), margin (1.1 default), fov. Still objects that would hide behind one in front of them are slid sideways until they show (things that touch or stack stay put); spread:false keeps them exactly where you placed them (e.g. an eclipse seen along the line).",
-  "continue": "true or seconds (true = 1.2): the beat opens on the previous beat's last camera view and glides into its own, so a cut between two beats in the same set feels like one continuous shot. Only for beats sharing the same set and coordinates.",
-  "handheld": "true or a strength (1 = subtle): a slow, smooth hand-held drift that makes real-world scenes feel filmed. Leave off for diagrams, graphs and space.",
-  "follow": "object id, or {target, mode: 'pan'|'track', offset: [x,y,z], amount: 0..1}: keep a moving subject in shot. pan (default): the camera stays put and turns with it. track: `position` becomes an offset from the subject, so the camera travels alongside (dolly shot). Pair with a `path`.",
-  "exposure": "stops of exposure (number or expression, e.g. \"-0.5 + 0.5*p\" to brighten over the beat), or {auto: true, autoRange: 0.7, bias: 0}: like a real camera, darker when facing a bright sky or the sun, brighter facing darker sky (photographed outdoor looks)."
- },
- "reel_fields": {
-  "keywords": "list of the lesson's key terms (e.g. [\"photosynthesis\", \"chlorophyll\"]): coloured in the captions every time they are said. 3-8 terms."
- }
 }

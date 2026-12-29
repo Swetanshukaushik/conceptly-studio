@@ -13818,6 +13818,1092 @@
    ],
    "source": "https://polyhaven.com/a/didelta_spinosa",
    "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "brass_goblets",
+   "name": "Brass Goblets",
+   "entry": "models/brass_goblets/brass_goblets_1k.gltf",
+   "files": [
+    {
+     "file": "models/brass_goblets/brass_goblets_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/brass_goblets/brass_goblets_1k.gltf",
+     "md5": "9e76131d099b3dcdadb82c1d2d8bd536",
+     "bytes": 7782
+    },
+    {
+     "file": "models/brass_goblets/textures/brass_goblet_03_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_goblets/brass_goblet_03_nor_gl_1k.jpg",
+     "md5": "6f2a231d3514d414d60abcba0d9250f6",
+     "bytes": 340910
+    },
+    {
+     "file": "models/brass_goblets/textures/brass_goblet_01_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_goblets/brass_goblet_01_arm_1k.jpg",
+     "md5": "c9bdf5da73aef25e691da7a35e788873",
+     "bytes": 548137
+    },
+    {
+     "file": "models/brass_goblets/textures/brass_goblet_01_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_goblets/brass_goblet_01_nor_gl_1k.jpg",
+     "md5": "3089d0223399a4c52e8dabc046c09d57",
+     "bytes": 465530
+    },
+    {
+     "file": "models/brass_goblets/textures/brass_goblet_02_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_goblets/brass_goblet_02_diff_1k.jpg",
+     "md5": "5eadfe540b3eab26739ba84f61b95fc7",
+     "bytes": 656888
+    },
+    {
+     "file": "models/brass_goblets/brass_goblets.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/brass_goblets/brass_goblets.bin",
+     "md5": "56e8be5f54fa2f3567abc1ea7d0f3fbc",
+     "bytes": 261728
+    },
+    {
+     "file": "models/brass_goblets/textures/brass_goblet_01_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_goblets/brass_goblet_01_diff_1k.jpg",
+     "md5": "0d4d1e7376965e48539a1fc27b17e1cd",
+     "bytes": 653366
+    },
+    {
+     "file": "models/brass_goblets/textures/brass_goblet_03_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_goblets/brass_goblet_03_arm_1k.jpg",
+     "md5": "28de0acc731a5acf1c07b505a753c3f6",
+     "bytes": 355069
+    },
+    {
+     "file": "models/brass_goblets/textures/brass_goblet_02_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_goblets/brass_goblet_02_arm_1k.jpg",
+     "md5": "253f069532a05cb23540fa3cf1b84866",
+     "bytes": 544177
+    },
+    {
+     "file": "models/brass_goblets/textures/brass_goblet_02_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_goblets/brass_goblet_02_nor_gl_1k.jpg",
+     "md5": "96d50a779c628ac10a1ac50eb5a52a3c",
+     "bytes": 409051
+    },
+    {
+     "file": "models/brass_goblets/textures/brass_goblet_03_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_goblets/brass_goblet_03_diff_1k.jpg",
+     "md5": "ea621239d3e707d4fdbfd0f0c1266d71",
+     "bytes": 533840
+    }
+   ],
+   "about": "everyday home, kitchen and classroom things for Classes 1-3",
+   "tags": [
+    "antique",
+    "brass",
+    "classroom",
+    "cup",
+    "fancy",
+    "home",
+    "kitchen",
+    "old",
+    "vintage",
+    "young"
+   ],
+   "real_size_m": [
+    0.453,
+    0.298,
+    0.273
+   ],
+   "source": "https://polyhaven.com/a/brass_goblets",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "carved_wooden_plate",
+   "name": "Carved Wooden Plate",
+   "entry": "models/carved_wooden_plate/carved_wooden_plate_1k.gltf",
+   "files": [
+    {
+     "file": "models/carved_wooden_plate/carved_wooden_plate_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/carved_wooden_plate/carved_wooden_plate_1k.gltf",
+     "md5": "c4866bc4fcdf070b992f9b35acf8d13e",
+     "bytes": 2836
+    },
+    {
+     "file": "models/carved_wooden_plate/textures/carved_wooden_plate_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/carved_wooden_plate/carved_wooden_plate_diff_1k.jpg",
+     "md5": "f4c0f569c128db22906a209905cf3e90",
+     "bytes": 476516
+    },
+    {
+     "file": "models/carved_wooden_plate/textures/carved_wooden_plate_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/carved_wooden_plate/carved_wooden_plate_arm_1k.jpg",
+     "md5": "e9a523f6b0a9851b7b9e9855fa83f896",
+     "bytes": 450417
+    },
+    {
+     "file": "models/carved_wooden_plate/textures/carved_wooden_plate_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/carved_wooden_plate/carved_wooden_plate_nor_gl_1k.jpg",
+     "md5": "b492a0465ff80fc5aff3433991fdc554",
+     "bytes": 582309
+    },
+    {
+     "file": "models/carved_wooden_plate/carved_wooden_plate.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/carved_wooden_plate/carved_wooden_plate.bin",
+     "md5": "70499c8019359d859577d9f7eef46091",
+     "bytes": 52160
+    }
+   ],
+   "about": "everyday home, kitchen and classroom things for Classes 1-3",
+   "tags": [
+    "antique",
+    "carved",
+    "classroom",
+    "crafted",
+    "hand made",
+    "home",
+    "kitchen",
+    "vintage",
+    "wood",
+    "young"
+   ],
+   "real_size_m": [
+    0.272,
+    0.269,
+    0.038
+   ],
+   "source": "https://polyhaven.com/a/carved_wooden_plate",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "dirty_football",
+   "name": "Dirty Football",
+   "entry": "models/dirty_football/dirty_football_1k.gltf",
+   "files": [
+    {
+     "file": "models/dirty_football/dirty_football_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/dirty_football/dirty_football_1k.gltf",
+     "md5": "a41294aa1a89eabf78007e2b167dab77",
+     "bytes": 3255
+    },
+    {
+     "file": "models/dirty_football/textures/dirty_football_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/dirty_football/dirty_football_nor_gl_1k.jpg",
+     "md5": "41b10064ca63a7715b5402dca871b796",
+     "bytes": 518245
+    },
+    {
+     "file": "models/dirty_football/textures/dirty_football_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/dirty_football/dirty_football_arm_1k.jpg",
+     "md5": "cb2cfd84269e853068f43574fb193a15",
+     "bytes": 333897
+    },
+    {
+     "file": "models/dirty_football/textures/dirty_football_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/dirty_football/dirty_football_diff_1k.jpg",
+     "md5": "b0155c115acc43c77759ac9812d40710",
+     "bytes": 401120
+    },
+    {
+     "file": "models/dirty_football/dirty_football.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/dirty_football/dirty_football.bin",
+     "md5": "5e3fa176632006e753506c3fc163cb5a",
+     "bytes": 738484
+    }
+   ],
+   "about": "everyday home, kitchen and classroom things for Classes 1-3",
+   "tags": [
+    "ball",
+    "classroom",
+    "home",
+    "kitchen",
+    "shed",
+    "soccer",
+    "sport",
+    "sports",
+    "toy",
+    "young"
+   ],
+   "real_size_m": [
+    0.221,
+    0.22,
+    0.22
+   ],
+   "source": "https://polyhaven.com/a/dirty_football",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "wooden_bucket_02",
+   "name": "Wooden Bucket 02",
+   "entry": "models/wooden_bucket_02/wooden_bucket_02_1k.gltf",
+   "files": [
+    {
+     "file": "models/wooden_bucket_02/wooden_bucket_02_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_bucket_02/wooden_bucket_02_1k.gltf",
+     "md5": "d4f4c816e7f21e7532862935a9b8389c",
+     "bytes": 5625
+    },
+    {
+     "file": "models/wooden_bucket_02/textures/wooden_bucket_02_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_bucket_02/wooden_bucket_02_nor_gl_1k.jpg",
+     "md5": "2c85542496f2ca81528b2bf217774d39",
+     "bytes": 756137
+    },
+    {
+     "file": "models/wooden_bucket_02/textures/wooden_bucket_02_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_bucket_02/wooden_bucket_02_diff_1k.jpg",
+     "md5": "767e56a66acea53b9f6600f8895fcdb4",
+     "bytes": 648386
+    },
+    {
+     "file": "models/wooden_bucket_02/wooden_bucket_02.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wooden_bucket_02/wooden_bucket_02.bin",
+     "md5": "1795ede198f19fe6b81c92690a90fd79",
+     "bytes": 227128
+    },
+    {
+     "file": "models/wooden_bucket_02/textures/wooden_bucket_02_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_bucket_02/wooden_bucket_02_arm_1k.jpg",
+     "md5": "5c84ac7cecbf56c17d173ec77689516f",
+     "bytes": 875674
+    }
+   ],
+   "about": "everyday home, kitchen and classroom things for Classes 1-3",
+   "tags": [
+    "bucket",
+    "classroom",
+    "home",
+    "kitchen",
+    "old",
+    "prop",
+    "vintage",
+    "wood",
+    "wooden",
+    "young"
+   ],
+   "real_size_m": [
+    0.615,
+    0.616,
+    0.35
+   ],
+   "source": "https://polyhaven.com/a/wooden_bucket_02",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "wicker_basket_02",
+   "name": "Wicker Basket 02",
+   "entry": "models/wicker_basket_02/wicker_basket_02_1k.gltf",
+   "files": [
+    {
+     "file": "models/wicker_basket_02/wicker_basket_02_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wicker_basket_02/wicker_basket_02_1k.gltf",
+     "md5": "aed62a99730dec42ef32e51c36187f37",
+     "bytes": 4497
+    },
+    {
+     "file": "models/wicker_basket_02/textures/wicker_basket_02_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wicker_basket_02/wicker_basket_02_nor_gl_1k.jpg",
+     "md5": "502447f7dc5687b386f8c417c31feb07",
+     "bytes": 1041220
+    },
+    {
+     "file": "models/wicker_basket_02/wicker_basket_02.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wicker_basket_02/wicker_basket_02.bin",
+     "md5": "32a855c75791b16826530611f9199e82",
+     "bytes": 432572
+    },
+    {
+     "file": "models/wicker_basket_02/textures/wicker_basket_02_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wicker_basket_02/wicker_basket_02_arm_1k.jpg",
+     "md5": "2967de2f99b85ee52d6bab63978c003a",
+     "bytes": 718943
+    },
+    {
+     "file": "models/wicker_basket_02/textures/wicker_basket_02_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wicker_basket_02/wicker_basket_02_diff_1k.jpg",
+     "md5": "61471823114f02ca04197e7e2af13e8f",
+     "bytes": 867277
+    }
+   ],
+   "about": "everyday home, kitchen and classroom things for Classes 1-3",
+   "tags": [
+    "basket",
+    "classroom",
+    "handcrafted",
+    "handwoven",
+    "home",
+    "home decor",
+    "kitchen",
+    "rattan",
+    "woven",
+    "young"
+   ],
+   "real_size_m": [
+    0.375,
+    0.271,
+    0.218
+   ],
+   "source": "https://polyhaven.com/a/wicker_basket_02",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "brass_pot_02",
+   "name": "Brass Pot 02",
+   "entry": "models/brass_pot_02/brass_pot_02_1k.gltf",
+   "files": [
+    {
+     "file": "models/brass_pot_02/brass_pot_02_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/brass_pot_02/brass_pot_02_1k.gltf",
+     "md5": "97ea07f7de4deb2868c1456789d04107",
+     "bytes": 2683
+    },
+    {
+     "file": "models/brass_pot_02/textures/brass_pot_02_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_pot_02/brass_pot_02_diff_1k.jpg",
+     "md5": "ddf578f47ad5cd0eb158159c8df458f7",
+     "bytes": 548206
+    },
+    {
+     "file": "models/brass_pot_02/textures/brass_pot_02_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_pot_02/brass_pot_02_nor_gl_1k.jpg",
+     "md5": "c7b5cde30878f665e7abe4bd52c63349",
+     "bytes": 329928
+    },
+    {
+     "file": "models/brass_pot_02/brass_pot_02.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/brass_pot_02/brass_pot_02.bin",
+     "md5": "7f36616ebfc02742c0796badfefa0672",
+     "bytes": 86816
+    },
+    {
+     "file": "models/brass_pot_02/textures/brass_pot_02_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_pot_02/brass_pot_02_arm_1k.jpg",
+     "md5": "08c640b747223b63d7a50fb24acb7f3c",
+     "bytes": 444849
+    }
+   ],
+   "about": "everyday home, kitchen and classroom things for Classes 1-3",
+   "tags": [
+    "brass",
+    "classroom",
+    "container",
+    "cooking",
+    "home",
+    "kitchen",
+    "metal",
+    "pot",
+    "prop",
+    "young"
+   ],
+   "real_size_m": [
+    0.367,
+    0.302,
+    0.109
+   ],
+   "source": "https://polyhaven.com/a/brass_pot_02",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "ceramic_vase_01",
+   "name": "Ceramic Vase 01",
+   "entry": "models/ceramic_vase_01/ceramic_vase_01_1k.gltf",
+   "files": [
+    {
+     "file": "models/ceramic_vase_01/ceramic_vase_01_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/ceramic_vase_01/ceramic_vase_01_1k.gltf",
+     "md5": "8f11b5472424578c2c505dee271a0868",
+     "bytes": 2706
+    },
+    {
+     "file": "models/ceramic_vase_01/textures/ceramic_vase_01_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ceramic_vase_01/ceramic_vase_01_nor_gl_1k.jpg",
+     "md5": "46081f52a4e9bb58d706477318627a22",
+     "bytes": 36504
+    },
+    {
+     "file": "models/ceramic_vase_01/textures/ceramic_vase_01_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ceramic_vase_01/ceramic_vase_01_diff_1k.jpg",
+     "md5": "52337c4fedc46490476d46a8950e1d6b",
+     "bytes": 32351
+    },
+    {
+     "file": "models/ceramic_vase_01/textures/ceramic_vase_01_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ceramic_vase_01/ceramic_vase_01_arm_1k.jpg",
+     "md5": "14e56f6d0f810525ddcf9305fa09f495",
+     "bytes": 74240
+    },
+    {
+     "file": "models/ceramic_vase_01/ceramic_vase_01.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/ceramic_vase_01/ceramic_vase_01.bin",
+     "md5": "73f8a0f911f2d377e3b925b0ae9c7d4c",
+     "bytes": 272656
+    }
+   ],
+   "about": "everyday home, kitchen and classroom things for Classes 1-3",
+   "tags": [
+    "classroom",
+    "clean",
+    "decor",
+    "fancy",
+    "home",
+    "kitchen",
+    "modern",
+    "pot",
+    "tall",
+    "young"
+   ],
+   "real_size_m": [
+    0.205,
+    0.206,
+    0.401
+   ],
+   "source": "https://polyhaven.com/a/ceramic_vase_01",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "painted_wooden_stool",
+   "name": "Painted Wooden Stool",
+   "entry": "models/painted_wooden_stool/painted_wooden_stool_1k.gltf",
+   "files": [
+    {
+     "file": "models/painted_wooden_stool/painted_wooden_stool_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/painted_wooden_stool/painted_wooden_stool_1k.gltf",
+     "md5": "d234ba7a3ce1cc2a68847cea4e405b34",
+     "bytes": 2848
+    },
+    {
+     "file": "models/painted_wooden_stool/textures/painted_wooden_stool_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_stool/painted_wooden_stool_nor_gl_1k.jpg",
+     "md5": "4518ff0d1d7dbf0c5cc2d06777e92a97",
+     "bytes": 489911
+    },
+    {
+     "file": "models/painted_wooden_stool/textures/painted_wooden_stool_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_stool/painted_wooden_stool_arm_1k.jpg",
+     "md5": "9ffee9bb29a95f4ef24efb415b14f0b6",
+     "bytes": 751171
+    },
+    {
+     "file": "models/painted_wooden_stool/textures/painted_wooden_stool_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_stool/painted_wooden_stool_diff_1k.jpg",
+     "md5": "3118c86c770a6907d0347276deebd96c",
+     "bytes": 607519
+    },
+    {
+     "file": "models/painted_wooden_stool/painted_wooden_stool.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/painted_wooden_stool/painted_wooden_stool.bin",
+     "md5": "cf312e0df28055cbbf174584a01943c5",
+     "bytes": 23384
+    }
+   ],
+   "about": "everyday home, kitchen and classroom things for Classes 1-3",
+   "tags": [
+    "antique",
+    "classroom",
+    "farmhouse",
+    "home",
+    "kitchen",
+    "old",
+    "painted",
+    "vintage",
+    "worn",
+    "young"
+   ],
+   "real_size_m": [
+    0.385,
+    0.406,
+    0.579
+   ],
+   "source": "https://polyhaven.com/a/painted_wooden_stool",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "wooden_stool_02",
+   "name": "Wooden Stool 02",
+   "entry": "models/wooden_stool_02/wooden_stool_02_1k.gltf",
+   "files": [
+    {
+     "file": "models/wooden_stool_02/wooden_stool_02_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_stool_02/wooden_stool_02_1k.gltf",
+     "md5": "44db244a27f82a7a8536c689e2995e79",
+     "bytes": 4077
+    },
+    {
+     "file": "models/wooden_stool_02/textures/wooden_stool_02_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_stool_02/wooden_stool_02_diff_1k.jpg",
+     "md5": "5a4c15920d70db2a54f98160bf65b32b",
+     "bytes": 829284
+    },
+    {
+     "file": "models/wooden_stool_02/textures/wooden_stool_02_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_stool_02/wooden_stool_02_nor_gl_1k.jpg",
+     "md5": "0ca081d4d50b73f0e4e02b8586c7638d",
+     "bytes": 854910
+    },
+    {
+     "file": "models/wooden_stool_02/textures/wooden_stool_02_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_stool_02/wooden_stool_02_arm_1k.jpg",
+     "md5": "09abba658e10d55597bde0b7a1cd6912",
+     "bytes": 699298
+    },
+    {
+     "file": "models/wooden_stool_02/wooden_stool_02.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wooden_stool_02/wooden_stool_02.bin",
+     "md5": "ea27eb52e71c40319d9ca108843b19a0",
+     "bytes": 268448
+    }
+   ],
+   "about": "everyday home, kitchen and classroom things for Classes 1-3",
+   "tags": [
+    "antique",
+    "classroom",
+    "farmhouse",
+    "home",
+    "kitchen",
+    "old",
+    "vintage",
+    "wood",
+    "wooden",
+    "young"
+   ],
+   "real_size_m": [
+    0.265,
+    0.183,
+    0.182
+   ],
+   "source": "https://polyhaven.com/a/wooden_stool_02",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "WoodenTable_03",
+   "name": "Wooden Table 03",
+   "entry": "models/WoodenTable_03/WoodenTable_03_1k.gltf",
+   "files": [
+    {
+     "file": "models/WoodenTable_03/WoodenTable_03_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/WoodenTable_03/WoodenTable_03_1k.gltf",
+     "md5": "7edc11c61cfdf9e47441c6a2b3059db7",
+     "bytes": 9950
+    },
+    {
+     "file": "models/WoodenTable_03/textures/WoodenTable_03_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/WoodenTable_03/WoodenTable_03_diff_1k.jpg",
+     "md5": "ecae62b62687a36123e7bbd839cb60cb",
+     "bytes": 154264
+    },
+    {
+     "file": "models/WoodenTable_03/WoodenTable_03.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/WoodenTable_03/WoodenTable_03.bin",
+     "md5": "6178a4601d760a85a4e9dcc62909704c",
+     "bytes": 118172
+    },
+    {
+     "file": "models/WoodenTable_03/textures/WoodenTable_03_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/WoodenTable_03/WoodenTable_03_nor_gl_1k.jpg",
+     "md5": "e1f3bc98701e2023e04693a161a1f19e",
+     "bytes": 127455
+    },
+    {
+     "file": "models/WoodenTable_03/textures/WoodenTable_03_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/WoodenTable_03/WoodenTable_03_arm_1k.jpg",
+     "md5": "8660444d93aa788ec5358fe9a7a10476",
+     "bytes": 228450
+    }
+   ],
+   "about": "everyday home, kitchen and classroom things for Classes 1-3",
+   "tags": [
+    "classroom",
+    "furniture",
+    "home",
+    "kitchen",
+    "metal",
+    "prop",
+    "table",
+    "vintage",
+    "wood",
+    "young"
+   ],
+   "real_size_m": [
+    1.327,
+    0.562,
+    0.83
+   ],
+   "source": "https://polyhaven.com/a/WoodenTable_03",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "coffee_table_round_01",
+   "name": "Coffee Table Round 01",
+   "entry": "models/coffee_table_round_01/coffee_table_round_01_1k.gltf",
+   "files": [
+    {
+     "file": "models/coffee_table_round_01/coffee_table_round_01_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/coffee_table_round_01/coffee_table_round_01_1k.gltf",
+     "md5": "fa8772e8942e1863230b6745105c9a8e",
+     "bytes": 2776
+    },
+    {
+     "file": "models/coffee_table_round_01/textures/coffee_table_round_01_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/coffee_table_round_01/coffee_table_round_01_diff_1k.jpg",
+     "md5": "601977ab1b864988194728e1dda076a8",
+     "bytes": 447037
+    },
+    {
+     "file": "models/coffee_table_round_01/textures/coffee_table_round_01_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/coffee_table_round_01/coffee_table_round_01_arm_1k.jpg",
+     "md5": "b44425836ab0c932fe4ff136ce6f2fe8",
+     "bytes": 721708
+    },
+    {
+     "file": "models/coffee_table_round_01/coffee_table_round_01.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/coffee_table_round_01/coffee_table_round_01.bin",
+     "md5": "a664b067fa0ae9b6e0a8fa5878986816",
+     "bytes": 131112
+    },
+    {
+     "file": "models/coffee_table_round_01/textures/coffee_table_round_01_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/coffee_table_round_01/coffee_table_round_01_nor_gl_1k.jpg",
+     "md5": "81a9885a83ff0b259514e8bce38b6b69",
+     "bytes": 260520
+    }
+   ],
+   "about": "everyday home, kitchen and classroom things for Classes 1-3",
+   "tags": [
+    "classroom",
+    "coffee",
+    "home",
+    "kitchen",
+    "marble",
+    "metal",
+    "modern",
+    "sleek",
+    "tea",
+    "young"
+   ],
+   "real_size_m": [
+    1.301,
+    1.301,
+    0.491
+   ],
+   "source": "https://polyhaven.com/a/coffee_table_round_01",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "vintage_oil_lamp",
+   "name": "Vintage Oil Lamp",
+   "entry": "models/vintage_oil_lamp/vintage_oil_lamp_1k.gltf",
+   "files": [
+    {
+     "file": "models/vintage_oil_lamp/vintage_oil_lamp_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/vintage_oil_lamp/vintage_oil_lamp_1k.gltf",
+     "md5": "95aefcb2ccfad1f5e10dd69522ec09ed",
+     "bytes": 7786
+    },
+    {
+     "file": "models/vintage_oil_lamp/textures/vintage_oil_lamp_glass_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_oil_lamp/vintage_oil_lamp_glass_diff_1k.jpg",
+     "md5": "3f2ed8af86381524fb7c02a023950309",
+     "bytes": 39058
+    },
+    {
+     "file": "models/vintage_oil_lamp/textures/vintage_oil_lamp_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_oil_lamp/vintage_oil_lamp_nor_gl_1k.jpg",
+     "md5": "09ac342783f48e29152415890215c3b7",
+     "bytes": 227296
+    },
+    {
+     "file": "models/vintage_oil_lamp/textures/vintage_oil_lamp_flame_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_oil_lamp/vintage_oil_lamp_flame_diff_1k.jpg",
+     "md5": "b37858e7969def84f786a54f8e952904",
+     "bytes": 92425
+    },
+    {
+     "file": "models/vintage_oil_lamp/textures/vintage_oil_lamp_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_oil_lamp/vintage_oil_lamp_diff_1k.jpg",
+     "md5": "fd73c81fc05f116ca4f908badb5b8974",
+     "bytes": 536650
+    },
+    {
+     "file": "models/vintage_oil_lamp/vintage_oil_lamp.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/vintage_oil_lamp/vintage_oil_lamp.bin",
+     "md5": "b43f17a0f09d6c14d45eb1099eb1077f",
+     "bytes": 186096
+    },
+    {
+     "file": "models/vintage_oil_lamp/textures/vintage_oil_lamp_glass_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_oil_lamp/vintage_oil_lamp_glass_nor_gl_1k.jpg",
+     "md5": "40b084dae82420f972a3399e04cea91f",
+     "bytes": 42123
+    },
+    {
+     "file": "models/vintage_oil_lamp/textures/vintage_oil_lamp_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_oil_lamp/vintage_oil_lamp_arm_1k.jpg",
+     "md5": "5a385b1f8bea13f7d8ce47a1f6583db1",
+     "bytes": 655961
+    },
+    {
+     "file": "models/vintage_oil_lamp/textures/vintage_oil_lamp_glass_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_oil_lamp/vintage_oil_lamp_glass_arm_1k.jpg",
+     "md5": "35280190a34ca941710131a51e4c8d2a",
+     "bytes": 282607
+    }
+   ],
+   "about": "everyday home, kitchen and classroom things for Classes 1-3",
+   "tags": [
+    "antique",
+    "classroom",
+    "historic",
+    "home",
+    "kitchen",
+    "lamp",
+    "manor",
+    "oil",
+    "victorian",
+    "young"
+   ],
+   "real_size_m": [
+    0.22,
+    0.22,
+    0.802
+   ],
+   "source": "https://polyhaven.com/a/vintage_oil_lamp",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "wooden_crate_02",
+   "name": "Wooden Crate 02",
+   "entry": "models/wooden_crate_02/wooden_crate_02_1k.gltf",
+   "files": [
+    {
+     "file": "models/wooden_crate_02/wooden_crate_02_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_crate_02/wooden_crate_02_1k.gltf",
+     "md5": "a69eb62fd20e6badb6bb56f052930e06",
+     "bytes": 4150
+    },
+    {
+     "file": "models/wooden_crate_02/textures/wooden_crate_02_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_crate_02/wooden_crate_02_diff_1k.jpg",
+     "md5": "45bca8f49da9d541e06bc926ab001c81",
+     "bytes": 716110
+    },
+    {
+     "file": "models/wooden_crate_02/textures/wooden_crate_02_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_crate_02/wooden_crate_02_arm_1k.jpg",
+     "md5": "a7537612dbfb7fd25e756074eec5624e",
+     "bytes": 819577
+    },
+    {
+     "file": "models/wooden_crate_02/wooden_crate_02.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wooden_crate_02/wooden_crate_02.bin",
+     "md5": "08d98507231cdeda1070d1a2d0646254",
+     "bytes": 150064
+    },
+    {
+     "file": "models/wooden_crate_02/textures/wooden_crate_02_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_crate_02/wooden_crate_02_nor_gl_1k.jpg",
+     "md5": "314226b31765168cd8070898f8a7e18e",
+     "bytes": 546319
+    }
+   ],
+   "about": "everyday home, kitchen and classroom things for Classes 1-3",
+   "tags": [
+    "classroom",
+    "colonial",
+    "home",
+    "kitchen",
+    "old",
+    "vintage",
+    "wood",
+    "wooden",
+    "worn",
+    "young"
+   ],
+   "real_size_m": [
+    1.166,
+    0.529,
+    0.464
+   ],
+   "source": "https://polyhaven.com/a/wooden_crate_02",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "plastic_crate_02",
+   "name": "Plastic Crate 02",
+   "entry": "models/plastic_crate_02/plastic_crate_02_1k.gltf",
+   "files": [
+    {
+     "file": "models/plastic_crate_02/plastic_crate_02_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/plastic_crate_02/plastic_crate_02_1k.gltf",
+     "md5": "ab133a1d655e004fa2f22f039e24efbe",
+     "bytes": 2947
+    },
+    {
+     "file": "models/plastic_crate_02/textures/plastic_crate_02_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/plastic_crate_02/plastic_crate_02_nor_gl_1k.jpg",
+     "md5": "3fd1bb590ead064e6b7cf6eb3cd46fa6",
+     "bytes": 558561
+    },
+    {
+     "file": "models/plastic_crate_02/textures/plastic_crate_02_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/plastic_crate_02/plastic_crate_02_diff_1k.jpg",
+     "md5": "55ddafcf50ffebdb2806e6b863e9b254",
+     "bytes": 492862
+    },
+    {
+     "file": "models/plastic_crate_02/textures/plastic_crate_02_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/plastic_crate_02/plastic_crate_02_arm_1k.jpg",
+     "md5": "032b8738359d2423f7bf8dd0aa6f3e5b",
+     "bytes": 597561
+    },
+    {
+     "file": "models/plastic_crate_02/plastic_crate_02.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/plastic_crate_02/plastic_crate_02.bin",
+     "md5": "a91c131589eae7242c162782cff0290a",
+     "bytes": 186848
+    }
+   ],
+   "about": "everyday home, kitchen and classroom things for Classes 1-3",
+   "tags": [
+    "classroom",
+    "crate",
+    "home",
+    "industrial",
+    "kitchen",
+    "plastic",
+    "stackable",
+    "storage",
+    "utility",
+    "young"
+   ],
+   "real_size_m": [
+    0.506,
+    0.406,
+    0.254
+   ],
+   "source": "https://polyhaven.com/a/plastic_crate_02",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "flower_gazania",
+   "name": "Flower Gazania",
+   "entry": "models/flower_gazania/flower_gazania_1k.gltf",
+   "files": [
+    {
+     "file": "models/flower_gazania/flower_gazania_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/flower_gazania/flower_gazania_1k.gltf",
+     "md5": "78053547581103a0630049ab073e93bd",
+     "bytes": 19686
+    },
+    {
+     "file": "models/flower_gazania/flower_gazania.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/flower_gazania/flower_gazania.bin",
+     "md5": "2ce0f3360d107e2567f8ff47d8fe0d1d",
+     "bytes": 848136
+    },
+    {
+     "file": "models/flower_gazania/textures/flower_gazania_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/flower_gazania/flower_gazania_nor_gl_1k.jpg",
+     "md5": "072dc75b84857662454cdcac932e4732",
+     "bytes": 874324
+    },
+    {
+     "file": "models/flower_gazania/textures/flower_gazania_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/flower_gazania/flower_gazania_diff_1k.jpg",
+     "md5": "617b04076469b00d231225d565f520f4",
+     "bytes": 435784
+    },
+    {
+     "file": "models/flower_gazania/textures/flower_gazania_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/flower_gazania/flower_gazania_arm_1k.jpg",
+     "md5": "7ccebc1c751aa6a012867583e5380f0c",
+     "bytes": 670914
+    }
+   ],
+   "about": "everyday home, kitchen and classroom things for Classes 1-3",
+   "tags": [
+    "botanical",
+    "classroom",
+    "field",
+    "floral",
+    "home",
+    "karoo",
+    "kitchen",
+    "orange",
+    "outdoor",
+    "young"
+   ],
+   "real_size_m": [
+    1.579,
+    0.81,
+    0.401
+   ],
+   "source": "https://polyhaven.com/a/flower_gazania",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "calathea_orbifolia_01",
+   "name": "Calathea Orbifolia 01",
+   "entry": "models/calathea_orbifolia_01/calathea_orbifolia_01_1k.gltf",
+   "files": [
+    {
+     "file": "models/calathea_orbifolia_01/calathea_orbifolia_01_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/calathea_orbifolia_01/calathea_orbifolia_01_1k.gltf",
+     "md5": "7ff4de041509fbaa45f8f3dd52b3113d",
+     "bytes": 9309
+    },
+    {
+     "file": "models/calathea_orbifolia_01/textures/calathea_orbifolia_01_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/calathea_orbifolia_01/calathea_orbifolia_01_arm_1k.jpg",
+     "md5": "195b131e3812528555d2f8c18e148910",
+     "bytes": 421555
+    },
+    {
+     "file": "models/calathea_orbifolia_01/textures/calathea_orbifolia_01_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/calathea_orbifolia_01/calathea_orbifolia_01_diff_1k.jpg",
+     "md5": "a84ed342fdc66b44ddebdb1fd9bee1d5",
+     "bytes": 455819
+    },
+    {
+     "file": "models/calathea_orbifolia_01/calathea_orbifolia_01.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/calathea_orbifolia_01/calathea_orbifolia_01.bin",
+     "md5": "71dd2ea7aaba98bbd675db12ae382bbd",
+     "bytes": 407968
+    },
+    {
+     "file": "models/calathea_orbifolia_01/textures/calathea_orbifolia_01_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/calathea_orbifolia_01/calathea_orbifolia_01_nor_gl_1k.jpg",
+     "md5": "93ff03e73a6483a29c272f8704f9d8dd",
+     "bytes": 581558
+    }
+   ],
+   "about": "everyday home, kitchen and classroom things for Classes 1-3",
+   "tags": [
+    "bush",
+    "classroom",
+    "green",
+    "home",
+    "kitchen",
+    "leaf",
+    "leaves",
+    "nature",
+    "shrub",
+    "young"
+   ],
+   "real_size_m": [
+    2.492,
+    1.194,
+    0.424
+   ],
+   "source": "https://polyhaven.com/a/calathea_orbifolia_01",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "vintage_telephone_wall_clock",
+   "name": "Vintage Telephone Wall Clock",
+   "entry": "models/vintage_telephone_wall_clock/vintage_telephone_wall_clock_1k.gltf",
+   "files": [
+    {
+     "file": "models/vintage_telephone_wall_clock/vintage_telephone_wall_clock_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/vintage_telephone_wall_clock/vintage_telephone_wall_clock_1k.gltf",
+     "md5": "6753221a46fbfd1bd68b360bd731b2b5",
+     "bytes": 4883
+    },
+    {
+     "file": "models/vintage_telephone_wall_clock/textures/vintage_telephone_wall_clock_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_telephone_wall_clock/vintage_telephone_wall_clock_nor_gl_1k.jpg",
+     "md5": "47c765cc6ea1db0763bcca52ef9db3a6",
+     "bytes": 681875
+    },
+    {
+     "file": "models/vintage_telephone_wall_clock/textures/vintage_telephone_wall_clock_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_telephone_wall_clock/vintage_telephone_wall_clock_diff_1k.jpg",
+     "md5": "115bd86db45e48fb912fa0908c625b31",
+     "bytes": 528779
+    },
+    {
+     "file": "models/vintage_telephone_wall_clock/textures/vintage_telephone_wall_clock_arm_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_telephone_wall_clock/vintage_telephone_wall_clock_arm_1k.jpg",
+     "md5": "b2bfa7d8c4264ca647ac7a5ad8eac9ea",
+     "bytes": 1005702
+    },
+    {
+     "file": "models/vintage_telephone_wall_clock/vintage_telephone_wall_clock.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/vintage_telephone_wall_clock/vintage_telephone_wall_clock.bin",
+     "md5": "844065aaee983831086ef5b71a37ad18",
+     "bytes": 504176
+    }
+   ],
+   "about": "everyday home, kitchen and classroom things for Classes 1-3",
+   "tags": [
+    "antique",
+    "classroom",
+    "home",
+    "kitchen",
+    "old",
+    "ornate",
+    "red",
+    "rotary phone",
+    "vintage",
+    "young"
+   ],
+   "real_size_m": [
+    0.343,
+    0.193,
+    0.501
+   ],
+   "source": "https://polyhaven.com/a/vintage_telephone_wall_clock",
+   "licence": "CC0 1.0 (Poly Haven)"
+  },
+  {
+   "id": "carved_wooden_elephant",
+   "name": "Carved Wooden Elephant",
+   "entry": "models/carved_wooden_elephant/carved_wooden_elephant_1k.gltf",
+   "files": [
+    {
+     "file": "models/carved_wooden_elephant/carved_wooden_elephant_1k.gltf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/carved_wooden_elephant/carved_wooden_elephant_1k.gltf",
+     "md5": "7111471b835ce5ca81e7e54cfb4599d5",
+     "bytes": 2791
+    },
+    {
+     "file": "models/carved_wooden_elephant/textures/carved_wooden_elephant_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/carved_wooden_elephant/carved_wooden_elephant_nor_gl_1k.jpg",
+     "md5": "5e512920c44490d06f5f0116b9dcaa6d",
+     "bytes": 564625
+    },
+    {
+     "file": "models/carved_wooden_elephant/textures/carved_wooden_elephant_rough_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/carved_wooden_elephant/carved_wooden_elephant_rough_1k.jpg",
+     "md5": "711a67787c1e0a1bd6fde82ac8c71aa6",
+     "bytes": 648726
+    },
+    {
+     "file": "models/carved_wooden_elephant/textures/carved_wooden_elephant_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/carved_wooden_elephant/carved_wooden_elephant_diff_1k.jpg",
+     "md5": "40a5db4e497b0bd9df48800c5ff89376",
+     "bytes": 578022
+    },
+    {
+     "file": "models/carved_wooden_elephant/carved_wooden_elephant.bin",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/carved_wooden_elephant/carved_wooden_elephant.bin",
+     "md5": "5cd91fb8045cc4bbfa0248b8d2f96b5d",
+     "bytes": 69760
+    }
+   ],
+   "about": "everyday home, kitchen and classroom things for Classes 1-3",
+   "tags": [
+    "animal",
+    "carved",
+    "classroom",
+    "home",
+    "kitchen",
+    "statue",
+    "wood",
+    "wooden",
+    "woodwork",
+    "young"
+   ],
+   "real_size_m": [
+    0.109,
+    0.058,
+    0.096
+   ],
+   "source": "https://polyhaven.com/a/carved_wooden_elephant",
+   "licence": "CC0 1.0 (Poly Haven)"
   }
  ],
  "textures": [

@@ -44,14 +44,15 @@ def _whisper():
 
 def norm(w: str) -> str:
     """Comparable form of a word: lower case, letters and digits only (Devanagari kept, with its vowel signs)."""
-    return re.sub(r"[^0-9a-zऀ-ॿ]", "", (w or "").lower())
+    w = re.sub(r"[ऀ-ः़]", "", (w or "").lower())   # nasal marks, visarga and nukta: Whisper often drops them (तीलियाँ / तीलिया), so they never decide a match
+    return re.sub(r"[^0-9a-zऀ-ॿ]", "", w)
 
 
 def heard_words(audio_path: str, text: str, language: str = "en") -> List[Tuple[str, float, float]]:
     import numpy as np
     with np.errstate(all="ignore"):   # harmless float warnings from the mel filter on silent frames
         segs, _ = _whisper().transcribe(audio_path, language=language, word_timestamps=True, initial_prompt=text[:800],
-                                    beam_size=5, condition_on_previous_text=False, vad_filter=False)
+                                    beam_size=5, condition_on_previous_text=False, vad_filter=(language == "hi"))   # long Hindi audio: the speech filter stops Whisper inventing words at the start
         segs = list(segs)
     return [(w.word.strip(), float(w.start), float(w.end)) for s in segs for w in (s.words or [])]
 

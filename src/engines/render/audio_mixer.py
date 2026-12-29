@@ -80,6 +80,36 @@ class AudioMixer:
         return output_wav_path
 
     @classmethod
+    def _music_bed(cls, bgm_wav: str, key: str, rate: int, seconds: float) -> None:
+        """Replaces the synthesised bed with one of our own ACE-Step tracks (assets/music/acestep_<mood>.mp3, MIT, made locally),
+        looped to length, faded in and out, and matched to the synthesised bed's loudness so the voice keeps its 16-17 dB lead.
+        The mood is fixed per reel (from its file name). Nothing happens when the library or ffmpeg is missing."""
+        import hashlib
+        import json as _json
+        import re as _re
+        import subprocess
+        try:
+            from src.services.config_loader import load_json
+            cfg = load_json("audio.json").get("music_beds") or {}
+            if cfg.get("enabled") is False:
+                return
+            root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+            lib = os.path.join(root, "assets", "music")
+            moods = [m for m in (cfg.get("moods") or ["curious", "calm", "bright", "wonder", "indian"]) if os.path.exists(os.path.join(lib, f"acestep_{m}.mp3"))]
+            if not moods:
+                return
+            mood = moods[int(hashlib.md5(os.path.basename(key).encode()).hexdigest(), 16) % len(moods)]
+            meas = lambda f: _json.loads(_re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", f, "-af", "loudnorm=print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr).group(0))["input_i"]
+            target = float(meas(bgm_wav))
+            tmp = bgm_wav + ".bed.wav"
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-stream_loop", "-1", "-i", os.path.join(lib, f"acestep_{mood}.mp3"), "-t", f"{seconds:.2f}",
+                            "-af", f"afade=t=in:d=1.5,afade=t=out:st={max(0.0, seconds - 2.5):.2f}:d=2.5,loudnorm=I={target:.1f}:TP=-3:LRA=11",
+                            "-ac", "1", "-ar", str(rate), "-c:a", "pcm_s16le", tmp], check=True)
+            os.replace(tmp, bgm_wav)
+        except Exception as _e:
+            from src.services.errors import swallowed; swallowed("audio_mixer._music_bed", _e)
+
+    @classmethod
     def mix_speech_and_bgm(
         cls,
         speech_wav_path: str,
@@ -111,6 +141,7 @@ class AudioMixer:
         # Generate BGM with matching sample rate
         temp_bgm = output_mixed_path.rsplit(".", 1)[0] + "_bgm.wav"
         cls.generate_ambient_lofi_track(temp_bgm, duration_sec=max(60.0, (s_frames / s_rate) + 5.0), sample_rate=s_rate)
+        cls._music_bed(temp_bgm, output_mixed_path, s_rate, max(60.0, (s_frames / s_rate) + 5.0))   # our own ACE-Step music, when the library has it
         bgm_wav_path = temp_bgm
 
         try:

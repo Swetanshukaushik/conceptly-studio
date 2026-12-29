@@ -4,7 +4,7 @@
 
 1. One LLM call (the job's own script engine) writes the Hindi: each beat's narration as a teacher would say it in a Hindi-medium
    class (NCERT Hindi terms), the headline, every on-screen text (titles, callouts, labels, stickers, pop words, stats) and the quiz.
-2. The narration is voiced (config/local_voice.json -> "hindi": Microsoft hi-IN-SwaraNeural at a teaching pace) and its word
+2. The narration is voiced (config/local_voice.json -> "hindi": the local Kokoro Hindi voice hm_omega, or a Microsoft voice) and its word
    timings are measured with Whisper (src/services/word_align.py).
 3. The storyboard is re-timed to the Hindi narration (scenes stretch or shrink to fit), the scenes' texts are swapped, and the
    reel is rendered to reel_<id>_hi.mp4 next to the English one. Saved in script_data["hindi"].
@@ -104,7 +104,30 @@ def translate(job, script: Dict[str, Any], quiz: Optional[Dict[str, Any]]) -> Hi
                                     provider=job.script_generator or "CLAUDE", profile="writer")
 
 
-def make_hindi(job_id: str, force: bool = False) -> Dict[str, Any]:
+def _kokoro_by_beat(lines: List[str], out_wav: str, cfg: Dict[str, Any]) -> list:
+    """Voices each beat with Kokoro, measures its words on that short clip, and joins the clips with a short pause, shifting the
+    word times by each clip's start. Returns the joined WordTimestamps; writes out_wav."""
+    import wave
+    from src.engines.tts.tts_engine import KokoroEngine
+    gap = float(cfg.get("beat_gap", 0.25)); words, frames, params, t0 = [], [], None, 0.0
+    tmp_dir = os.path.dirname(out_wav)
+    for i, line in enumerate(lines):
+        clip = os.path.join(tmp_dir, f"_hi_beat_{i:02d}.wav")
+        ws = KokoroEngine().synthesize(line, clip, voice=cfg["voice"], lang=cfg.get("lang", "hi"), speed=cfg.get("speed", 0.95))
+        with wave.open(clip, "rb") as w:
+            params = params or w.getparams(); data = w.readframes(w.getnframes()); dur = w.getnframes() / float(w.getframerate())
+        for x in ws:
+            x.start_sec += t0; x.end_sec += t0
+        words += ws; frames.append(data)
+        pad = b"\x00" * int(gap * params.framerate) * params.sampwidth * params.nchannels
+        frames.append(pad); t0 += dur + gap
+        os.remove(clip)
+    with wave.open(out_wav, "wb") as w:
+        w.setparams(params); w.writeframes(b"".join(frames))
+    return words
+
+
+def make_hindi(job_id: str, force: bool = False, revoice: bool = False) -> Dict[str, Any]:
     from src.database.session import SessionLocal
     from src.engines.render.tier_free.studio3d_engine import Studio3DEngine
     from src.engines.tts.tts_engine import EdgeTTSEngine, _measured
@@ -120,11 +143,11 @@ def make_hindi(job_id: str, force: bool = False) -> Dict[str, Any]:
     out_dir = os.path.join(settings.LOCAL_STORAGE_DIR, "jobs", job.id)
     out_mp4 = os.path.join(out_dir, f"reel_{job.id}_hi.mp4")
     script = json.loads(job.script_data or "{}"); quiz = json.loads(job.quiz_data or "{}")
-    if not force and (script.get("hindi") or {}).get("video") and os.path.exists(script["hindi"]["video"]):
+    if not (force or revoice) and (script.get("hindi") or {}).get("video") and os.path.exists(script["hindi"]["video"]):
         return script["hindi"]
     # 1. the Hindi text (kept, so a re-render does not ask again)
     cache = os.path.join(out_dir, "hindi.json")
-    if os.path.exists(cache) and not force:
+    if os.path.exists(cache) and (revoice or not force):   # revoice: new voice and render, same Hindi text
         hv = HindiVersion.model_validate(json.load(open(cache, encoding="utf-8")))
     else:
         hv = translate(job, script, quiz)
@@ -139,7 +162,10 @@ def make_hindi(job_id: str, force: bool = False) -> Dict[str, Any]:
     for sc in sb.scenes:
         sc.spoken_line = by_beat[sc.scene_number]
     text = "  ".join(sc.spoken_line for sc in sb.scenes)
-    words = EdgeTTSEngine().synthesize(text, raw, voice=cfg["voice"], rate=cfg["rate"], pitch=cfg["pitch"])
+    if cfg.get("engine") == "kokoro":   # local Kokoro Hindi voice (Apache-2.0): each beat voiced and timed on its own (Whisper loses its way in long Hindi audio), then joined
+        words = _kokoro_by_beat([sc.spoken_line for sc in sb.scenes], raw, cfg)
+    else:
+        words = EdgeTTSEngine().synthesize(text, raw, voice=cfg["voice"], rate=cfg["rate"], pitch=cfg["pitch"])
     if not words:   # the Microsoft voice reports its own word timings; measure only when it gave none
         from src.engines.tts.tts_engine import GeminiTTSEngine
         import wave
