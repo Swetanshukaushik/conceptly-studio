@@ -1277,7 +1277,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
     const st = { solved: null }, self = this; scope.fitSettles = true;   // this fit settles and separates the objects itself, once their sizes are known
     const ids = cam.fit === 'all' || cam.fit === true ? null : [].concat(cam.fit);
     const skipKinds = new Set(['particles', 'light', 'glow', 'curve', 'flow', 'vectorfield', 'label']);
-    const az0 = (cam.azimuth ?? 0) * DEG, el = (cam.elevation ?? 14) * DEG, orbit = (cam.orbit ?? 0) * DEG, push = cam.push ?? 0.06;
+    const az0 = (cam.azimuth ?? 0) * DEG; let el = (cam.elevation ?? 14) * DEG; const orbit = (cam.orbit ?? 0) * DEG, push = cam.push ?? 0.06;
     // Free band: in a window layout (captions and header outside the window) only the scene's own cards take room: a card's top
     // sits at its anchor and it hangs about 0.14 of the window below that. The full-screen layout keeps its fixed UI bands.
     let topDef = 0.2, capDef = this.cfg.renderer.fitCaptionFree ?? 0.29;   // two subtitle lines reach about 28% up the frame (safe zone 360 px + 40 px + 2 x 66 px)
@@ -1309,6 +1309,13 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
         self.placeRelations(scope, root);   // `place` relations first: on, in, beside, from the real sizes
         if (cam.settle !== false && self.cfg.renderer.settle !== false) self.settle(scope, root, dur);
         if (cam.separate !== false && self.cfg.renderer.separate !== false) self.separate(scope, root, dur);
+        const flatMin = self.cfg.renderer.flatPieceElevation ?? 35;   // a teaching piece lying flat (a board of tiles, a picture graph on a mat) is read from above, not edge-on
+        if (el < flatMin * DEG) for (const id of [].concat(cam.fit || [])) {
+          const n = objIndex[id]; if (!n || !n.userData.kit) continue;
+          const b = new THREE.Box3(), t = new THREE.Box3(); n.updateMatrixWorld(true);
+          n.traverse((m) => { if (m.isMesh && m.geometry && !m.userData.sharp && !m.userData.helper) { t.setFromObject(m); if (!t.isEmpty()) b.union(t); } });
+          if (!b.isEmpty()) { const z = b.getSize(new THREE.Vector3()); if (z.y < 0.3 * Math.max(z.x, z.z)) { el = flatMin * DEG; break; } }
+        }
       }
       if (ids && !st.focused && cam.focusFit !== false && (scope.focus || []).length) {   // the lesson's own object must not end up small because a stove or counter is in the fit list
         st.focused = true; const want = new Set(scope.focus), box = (pick) => { const b = new THREE.Box3(), t = new THREE.Box3(); root.updateMatrixWorld(true);
@@ -1450,7 +1457,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
   settle(scope, root, dur) {
     const upm = scope.unitsPerMetre || 1;
     const real = new Set(['model', 'prop', 'group', 'box', 'cylinder', 'sphere', 'capsule', 'cone', 'torus', 'lathe', 'extrude']);
-    const ok = (n) => n.userData.kind && (scope.realLook ? real.has(n.userData.kind) : n.userData.kind === 'model' || n.userData.prefab) && !n.userData.background && !n.userData.helper && n.userData.settle !== false && !['narrator', 'humanoid', 'crowd', 'mascot_m'].includes(n.userData.prefab);
+    const ok = (n) => n.userData.kind && (n.userData.kit || scope.realLook ? real.has(n.userData.kind) : n.userData.kind === 'model' || n.userData.prefab) && !n.userData.background && !n.userData.helper && n.userData.settle !== false && !['narrator', 'humanoid', 'crowd', 'mascot_m'].includes(n.userData.prefab);
     const cand = root.children.filter(ok); if (!cand.length) return;
     const pos = this.stillOver(scope, root, dur, cand);
     const solid = (m) => m.isMesh && !m.isLineSegments2 && !m.isLine2 && !m.isInstancedMesh && m.geometry && !m.userData.helper && !m.userData.sharp && !m.userData.grass && !(m.material && [].concat(m.material).every((x) => x && x.transparent && (x.opacity ?? 1) < 0.3));
@@ -1462,18 +1469,20 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       const b = boxOf(it.n), sz = b.getSize(new THREE.Vector3()), h = sz.y; if (h <= 1e-4 || sz.length() > 60 * upm) continue;
       const own = new Set(); it.n.traverse((m) => own.add(m));
       const others = targets.filter((m) => !own.has(m)), y0 = b.min.y + 0.5 * h, c = b.getCenter(new THREE.Vector3());
-      const thing = scope.realLook && (it.n.userData.kind === 'model' || it.n.userData.prefab);   // a real object in a real place never hangs in the air
+      const kit = !!it.n.userData.kit && !it.n.userData.placed;   /* a teaching piece left hanging over furniture comes down onto its top */
+      const thing = (scope.realLook && (it.n.userData.kind === 'model' || it.n.userData.prefab)) || kit;   // a real object in a real place never hangs in the air
       const tolUp = thing ? Math.max(0.35 * h, (this.cfg.renderer.realDropMax ?? 40) * upm) : Math.max(0.35 * h, 0.02 * upm);   // a still, real thing falls onto whatever is under it, however far (moving and hanging things are left alone)
-      let top = scope.groundY !== undefined && scope.groundY < y0 ? scope.groundY : -Infinity;
+      let mid = null; let top = scope.groundY !== undefined && scope.groundY < y0 ? scope.groundY : -Infinity;
       for (const [dx, dz] of [[0, 0], [0.3, 0], [-0.3, 0], [0, 0.3], [0, -0.3]]) {
         ray.set(new THREE.Vector3(c.x + dx * sz.x, y0, c.z + dz * sz.z), down); ray.far = 0.5 * h + tolUp + 0.05 * upm;
-        const hit = ray.intersectObjects(others, false)[0]; if (hit) top = Math.max(top, hit.point.y);
+        const hit = ray.intersectObjects(others, false)[0]; if (hit) { top = Math.max(top, hit.point.y); if (dx === 0 && dz === 0) mid = hit.point.y; }
       }
+      if (kit && mid !== null) top = mid;   /* a piece rests on what is under its middle, not on a lamp brushing its edge */
       if (!isFinite(top)) continue;
       ray.set(new THREE.Vector3(c.x, b.max.y - 0.02 * h, c.z), new THREE.Vector3(0, 1, 0)); ray.far = 0.04 * h + 0.03 * upm;
       if (ray.intersectObjects(others, false).length) continue;   // hangs from what is above it (a pulley from a beam, a lamp from the ceiling): not dropped or lifted
       const gap = b.min.y - top, tolIn = 0.35 * h, eps = 0.002 * upm;
-      if (thing && gap > Math.max(0.35 * h, 0.6 * upm)) {   // far up: only if nothing holds it from the side (a clock or picture on a wall stays)
+      if (thing && !kit && gap > Math.max(0.35 * h, 0.6 * upm)) {   /* a teaching piece is never hung on a wall */   // far up: only if nothing holds it from the side (a clock or picture on a wall stays)
         let mounted = false;
         for (const d of [[1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1]]) { ray.set(c.clone(), new THREE.Vector3(...d)); ray.far = 0.5 * Math.max(sz.x, sz.z) + 0.06 * upm; if (ray.intersectObjects(others, false).length) { mounted = true; break; } }
         if (mounted) continue;
@@ -1910,7 +1919,7 @@ float cFbm(vec3 p){ return 0.55 * cNoise(p) + 0.3 * cNoise(p * 2.03 + 3.1) + 0.1
       default: warn(`Unknown object type "${o.type}"`); node = new THREE.Group();
     }
 
-    node.name = o.id || o.type; node.userData.kind = o.type; node.userData.autosize = o.type === 'label' && !!(o.id || o.pin) && o.autosize !== false && !(o._series && !o.pin && o.autosize !== true); /* a series of labels (a scale's numbers) keeps the designer's spacing: growing one pushes its neighbours out of order */ node.userData.fixed = o.type === 'label' && o.autosize === false; node.userData.noGrass = !!o.noGrass; node.userData.background = !!o.background; node.userData.helper = !!o.helper; if (o.type === 'label') { node.userData.labelText = o.text; node.userData.pinTarget = o.pin || null; node.userData.appearAt = o.appear && typeof o.appear.at === 'number' ? o.appear.at : 0; } if (o.settle === false) node.userData.settle = false; if (o.separate === false) node.userData.separate = false; if (o.prefab) node.userData.prefab = o.prefab; if (o.place && typeof o.place === 'object') node.userData.place = o.place;
+    node.name = o.id || o.type; node.userData.kind = o.type; node.userData.autosize = o.type === 'label' && !!(o.id || o.pin) && o.autosize !== false && !(o._series && !o.pin && o.autosize !== true); /* a series of labels (a scale's numbers) keeps the designer's spacing: growing one pushes its neighbours out of order */ node.userData.fixed = o.type === 'label' && o.autosize === false; node.userData.noGrass = !!o.noGrass; node.userData.background = !!o.background; node.userData.helper = !!o.helper; if (o.type === 'label') { node.userData.labelText = o.text; node.userData.pinTarget = o.pin || null; node.userData.appearAt = o.appear && typeof o.appear.at === 'number' ? o.appear.at : 0; } if (o.settle === false) node.userData.settle = false; if (o.separate === false) node.userData.separate = false; if (o.prefab) node.userData.prefab = o.prefab; if (o.kit) node.userData.kit = o.kit; if (o.place && typeof o.place === 'object') node.userData.place = o.place;
     if (o.id) index[o.id] = node;
     node.traverse((n) => { if (n.isMesh) { n.castShadow = castShadow; n.receiveShadow = o.receiveShadow !== false; } });
     if (o.silhouette) {   // a flat dark shape of the thing (its shadow on a wall): every part, also model parts that load later, gets one matte colour

@@ -11,7 +11,7 @@ Moves:
   (a ten frame); `total` labels the tray.  (adding)
 - any counting move takes `count_along: true`: each thing hops as the narrator says its number ("one, two, three").
 - groups:  `rows` groups of `per` items appear one group at a time, each with a pulse; `label` (e.g. "3 × 4 = 12") at the end.  (multiplying)
-- share:   `count` items in a heap are dealt one by one onto `plates` plates; `each` labels every plate.  (dividing, a fraction of a set)
+- share:   `count` items in a heap are dealt one by one onto `plates` plates; `each` labels every plate; `amounts` [5, 1, 4, 2] deals an unfair share (each plate its own number, shown on it).  (dividing, a fraction of a set)
 - take_away: `count` things in rows of five; the last `take` slide one by one onto a plate at the side (`away: true`: they fly off);
   `left` labels what stays (e.g. "5 − 2 = 3"), `took` labels the plate.  (subtracting)
 - compare: `left` (front row) and `right` (back row, raised) {count, item, label}, matched one to one from the left so the extra ones
@@ -20,7 +20,7 @@ Moves:
 from __future__ import annotations
 
 import copy
-from typing import Any, Dict, List
+from typing import Optional, Any, Dict, List
 
 def thali(r: float = 0.42) -> Dict[str, Any]:
     """A steel thali (plate) with its raised rim, turned from a profile; brushed steel, as in an Indian kitchen."""
@@ -93,8 +93,44 @@ def _items_as_objects(v: Any) -> Any:
     return out
 
 
+_REAL: Dict[str, float] = {}
+
+
+def _real_width(item: Dict[str, Any]) -> Optional[float]:
+    """A library model's or prop's real width in metres (an orange 8 cm, a laddu 5 cm), so pieces lay real things out at their
+    own size instead of on a 28 cm grid that leaves them lost on huge plates."""
+    key = f"{item.get('type')}:{item.get('asset') or item.get('prefab')}"
+    if key not in _REAL:
+        w = None
+        try:
+            from src.services.config_loader import load_json
+            if item.get("type") == "model" and item.get("asset"):
+                m = next((x for x in load_json("assets", "library.json").get("models", []) if x.get("id") == item["asset"]), None) or {}
+                if m.get("real_size_m"):
+                    w = max(float(v) for v in m["real_size_m"][::2])   # across and deep, not tall
+                elif m.get("real_height_m"):
+                    w = float(m["real_height_m"])
+            elif item.get("type") == "prop" and item.get("prefab"):
+                b = (load_json(f"props/{item['prefab']}.json") or {}).get("bounds") or {}
+                if isinstance(b.get("size"), list) and b["size"]:
+                    w = max(float(b["size"][0]), float(b["size"][-1]))
+        except Exception:
+            w = None
+        _REAL[key] = w
+    w = _REAL[key]
+    if w is None:
+        return None
+    sc = item.get("scale", 1)
+    sc = max(sc) if isinstance(sc, list) and sc else sc
+    return w * float(sc if isinstance(sc, (int, float)) else 1) * 1.15   # a little room between neighbours
+
+
 def _w(item: Dict[str, Any]) -> float:
-    return float(item.get("width", 0.28))
+    if item.get("width") is not None:
+        return float(item["width"])
+    if isinstance(item.get("size"), (int, float)):
+        return float(item["size"]) * 1.15
+    return _real_width(item) or 0.28
 
 
 def _h(item: Dict[str, Any]) -> float:
@@ -216,20 +252,35 @@ def share(t: Dict[str, Any]) -> List[Dict[str, Any]]:
     """A compact heap in front is dealt one by one onto the plates behind it."""
     gid, at, step = t["id"], float(t.get("at", 0.5)), float(t.get("step", 0.35))
     n, k, item = max(1, int(t.get("count", 6))), max(1, int(t.get("plates", 2))), t["item"]
-    w = _w(item); per = (n + k - 1) // k
+    amounts = t.get("amounts")
+    if isinstance(amounts, list) and amounts and all(isinstance(x, (int, float)) and x >= 0 for x in amounts):
+        amounts = [int(x) for x in amounts]; k = len(amounts); n = max(1, sum(amounts))   # an unfair share: each plate gets its own number
+        left, plate_of = list(amounts), []
+        while len(plate_of) < n:   # dealt round the plates, skipping a plate once it has its number
+            for p in range(k):
+                if left[p] > 0:
+                    plate_of.append(p); left[p] -= 1
+    else:
+        amounts, plate_of = None, [j % k for j in range(n)]
+    w = _w(item); per = max(1, max(amounts) if amounts else (n + k - 1) // k)
     pc = min(per, 3)   # items on one plate: at most 3 across, further ones behind
-    pw = max(0.75, pc * w * 0.85 + 0.25)
+    pw = max(0.24, pc * w * 0.85 + 0.6 * w + 0.06)   # a plate sized to what it holds (three oranges: a 30 cm thali)
     px = _row(k, pw + 0.12)
     out = [_thing(thali(pw / 2), f"{gid}_p{p}", [x, 0, -0.1]) for p, x in enumerate(px)]
     hc = _cols(n, 4)
     for j, (x, _, z) in enumerate(_slots(n, w * 0.9, 0.0, hc)):
-        p, slot = j % k, j // k
+        p = plate_of[j]; slot = plate_of[:j].count(p)
         ox, oz = (slot % pc - (pc - 1) / 2) * w * 0.85, -(slot // pc) * w * 0.85 + ((per - 1) // pc) * w * 0.85 / 2
         out.append(_thing(item, f"{gid}_i{j}", [x, 0, 0.55 - z],
                           do=[{"onto": f"{gid}_p{p}", "offset": [round(ox, 3), 0, round(oz, 3)], "at": round(at + j * step, 2), "dur": 0.5}]))
-    if t.get("each"):
+    if amounts:   # each plate shows how many it got
+        for p in range(k):
+            on = [j for j in range(n) if plate_of[j] == p]
+            pin = f"{gid}_i{on[-1]}" if on else f"{gid}_p{p}"
+            out.append(_label(f"{gid}_e{p}", str(amounts[p]), pin, at + n * step + 0.3, color="warn", size=0.24))
+    elif t.get("each"):
         for p in range(min(k, n)):
-            last = max(j for j in range(n) if j % k == p)   # above the last item dealt onto that plate, not hiding the plate's items
+            last = max(j for j in range(n) if plate_of[j] == p)   # above the last item dealt onto that plate, not hiding the plate's items
             out.append(_label(f"{gid}_e{p}", str(t["each"]), f"{gid}_i{last}", at + n * step + 0.3, color="good", size=0.24))
     return out
 

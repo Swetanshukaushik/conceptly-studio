@@ -347,11 +347,16 @@ def seasons(t: Dict[str, Any]) -> List[Obj]:
         if lift:
             tile["do"] = lift
         out.append(tile)
-        out.append(lab(f"{gid}_ml{i}", m, a + 0.08 * (i % 4), [x, 0.08, z], "ink", 0.1) | {"pin": f"{gid}_m{i}", "pinGap": 0.01})
+        # the month is printed flat on its own tile (like a calendar), not a floating tag: twelve tags over twelve tiles crowd into one another
+        name = {**lab(f"{gid}_ml{i}", str(m)[:3], a + 0.08 * (i % 4), [x, 0.0615, z], "ink", 0.11), "plate": False, "billboard": False,
+                "onTop": False, "rotation": [-90, 0, 0], "settle": False, "separate": False}
+        if lift:
+            name["do"] = [{"move": [x, 0.0915, z], "at": lift[0]["at"], "dur": 0.5}]
+        out.append(name)
     for k, x in enumerate(ss):
         now = bool(t.get("now")) and x.get("name", "").lower() == str(t["now"]).lower()
-        row, per = divmod(k, 3); n_row = min(3, len(ss) - 3 * row)   # names in rows of three under the board, each above nothing else
-        out.append(lab(f"{gid}_s{k}", x.get("name", ""), at + k * step, [_r((per - (n_row - 1) / 2) * 0.47), 0.06, _r(0.6 + row * 0.15)], "good" if now else "ink", 0.13 if now else 0.12))
+        row, per = divmod(k, 2); n_row = min(2, len(ss) - 2 * row)   # names in rows of two under the board: "monsoon" and "summer" tags are wide, three to a row touch
+        out.append(lab(f"{gid}_s{k}", x.get("name", ""), at + k * step, [_r((per - (n_row - 1) / 2) * 0.64), 0.06, _r(0.62 + row * 0.24)], "good" if now else "ink", 0.13 if now else 0.12))
     return out
 
 
